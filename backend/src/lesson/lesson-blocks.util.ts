@@ -21,7 +21,8 @@ export const MAX_VIDEO_SECONDS = 15 * 60;
 
 // exercises: 30 so a Teyro Originals Checkpoint (25–30 exercises) fits.
 const LIMITS = { learnCards: 30, exercises: 30, options: 6, lines: 30, pairs: 8, blanks: 6, bank: 12 };
-const RICH = { beats: 14, choiceOptions: 4, turns: 10, replies: 3, steps: 8, notes: 6, hotspots: 8, statements: 6, stdin: 10, checks: 8, labParts: 6, labReplies: 8 };
+const RICH = { beats: 14, choiceOptions: 4, turns: 10, replies: 3, steps: 8, notes: 6, hotspots: 8, statements: 6, stdin: 10, checks: 8, labParts: 6, labReplies: 8, statementLines: 12, statementMoves: 8 };
+const STATEMENT_SECTIONS = ['income', 'expenses', 'assets', 'liabilities'];
 const CAST = ['ada', 'remi', 'lucia', 'arjun', 'grace', 'kofi', 'miracle', 'clinton', 'david', 'efua', 'asante', 'brian', 'zanele', 'achieng', 'kamau', 'felix', 'pauline', 'emeka', 'wanjiku', 'jayden', 'priya', 'femi', 'diego', 'marta', 'sofia', 'tomas', 'carmen', 'njeri', 'kavya', 'joel', 'bisi', 'chidi', 'halima', 'folake', 'emmanuel', 'ama', 'theo', 'linh', 'mai', 'ewane', 'brenda', 'ngozi', 'paul', 'yaw', 'juno', 'walt', 'leo', 'dana', 'nora', 'mags', 'rafa', 'wes', 'ines', 'hal', 'tomoko', 'mateus', 'lars', 'hazel', 'benny', 'ruth'];
 const BLANK_RE = /\[\[(\d+)\]\]/g;
 
@@ -177,6 +178,21 @@ function richLearnCardProblem(c: any): string | null {
         return 'A Prompt Lab reply uses a part that does not exist.';
       if (!replies.some((r: any) => list(r?.uses).length === 0)) return 'A Prompt Lab needs a reply for the bare prompt (uses: []).';
       return Number.isInteger(c.goal) && c.goal >= 0 && c.goal < replies.length ? null : 'A Prompt Lab has no goal reply marked.';
+    }
+    case 'statement': {
+      const moves = list(c.moves);
+      const badLine = (l: any) => !STATEMENT_SECTIONS.includes(l?.section) || blank(l?.label) || typeof l?.amount !== 'number' || !Number.isFinite(l.amount);
+      if (blank(c.owner) || blank(c.period)) return 'A money statement is missing whose it is or the period.';
+      if (list(c.start).length > RICH.statementLines || list(c.start).some(badLine)) return `A money statement starts with up to ${RICH.statementLines} valid lines.`;
+      if (moves.length < 1 || moves.length > RICH.statementMoves) return `A money statement needs 1 to ${RICH.statementMoves} moves.`;
+      for (const m of moves) {
+        const options = list(m?.options);
+        if (blank(m?.prompt)) return 'A money statement move has no prompt.';
+        if (options.length < 1 || options.length > RICH.choiceOptions) return `A money statement move needs 1 to ${RICH.choiceOptions} options.`;
+        if (options.some((o: any) => blank(o?.text) || blank(o?.note))) return 'A money statement option is missing its text or note.';
+        if (options.some((o: any) => list(o?.changes).some(badLine))) return 'A money statement change has a bad section, label or amount.';
+      }
+      return null;
     }
     case 'tryIt':
       if (blank(c.code)) return 'A Try it live card has no code.';

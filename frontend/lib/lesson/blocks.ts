@@ -267,6 +267,19 @@ export type RichLearnCard =
       goal: number;
     })
   /**
+   * Money statement: a live income statement and balance sheet. Each move is
+   * played in order (one option picked when there are several); its changes
+   * add to the matching line (applyStatementChanges). Done after the last move.
+   */
+  | (CardBase & {
+      kind: 'statement';
+      title?: string;
+      owner: string;
+      period: string;
+      start: StatementLine[];
+      moves: { prompt: string; options: { text: string; changes: StatementLine[]; note: string; best?: boolean }[] }[];
+    })
+  /**
    * Try it live: runnable, editable code in the learner's browser
    * (lib/code). Done once it has run without an error (and, for TypeScript,
    * without type errors). `stdin` feeds input(); `challenge` is a nudge to
@@ -292,7 +305,7 @@ export type RichLearnCard =
     });
 
 export type RichLearnCardKind = RichLearnCard['kind'];
-export const RICH_LEARN_KINDS: readonly RichLearnCardKind[] = ['reading', 'story', 'chat', 'steps', 'compare', 'explore', 'myth', 'promptLab', 'tryIt'];
+export const RICH_LEARN_KINDS: readonly RichLearnCardKind[] = ['reading', 'story', 'chat', 'steps', 'compare', 'explore', 'myth', 'promptLab', 'statement', 'tryIt'];
 
 export const RICH_LIMITS = {
   readingChars: 12000,
@@ -311,7 +324,35 @@ export const RICH_LIMITS = {
   /** Prompt Lab parts and authored replies. */
   labParts: 6,
   labReplies: 8,
+  /** Money statement lines at the start, and moves. */
+  statementLines: 12,
+  statementMoves: 8,
 } as const;
+
+export const STATEMENT_SECTIONS = ['income', 'expenses', 'assets', 'liabilities'] as const;
+
+/** One line on a money statement. `passive`: income your money earns, not your work. */
+export interface StatementLine {
+  section: (typeof STATEMENT_SECTIONS)[number];
+  label: string;
+  amount: number;
+  passive?: boolean;
+}
+
+/**
+ * Apply a move's changes: each adds its amount to the line with the same
+ * section and label, adds a new line if there's none, and drops a line that
+ * reaches 0.
+ */
+export function applyStatementChanges(lines: readonly StatementLine[], changes: readonly StatementLine[]): StatementLine[] {
+  const next = lines.map((l) => ({ ...l }));
+  for (const c of changes) {
+    const at = next.findIndex((l) => l.section === c.section && l.label === c.label);
+    if (at < 0) next.push({ ...c });
+    else next[at] = { ...next[at], amount: Math.round((next[at].amount + c.amount) * 100) / 100, passive: next[at].passive || c.passive };
+  }
+  return next.filter((l) => Math.abs(l.amount) >= 0.005);
+}
 
 /**
  * The Prompt Lab reply for a set of picked parts: the most specific reply
@@ -777,6 +818,16 @@ export function richLearnCardIssue(c: RichLearnCard): string | null {
       if (c.replies.some((r) => r.uses.some((u) => !Number.isInteger(u) || u < 0 || u >= c.parts.length))) return 'A Prompt Lab reply uses a part that does not exist.';
       if (!c.replies.some((r) => r.uses.length === 0)) return 'Add a reply for the bare prompt (no parts).';
       return Number.isInteger(c.goal) && c.goal >= 0 && c.goal < c.replies.length ? null : 'Mark the goal reply.';
+    case 'statement': {
+      const badLine = (l: StatementLine) => !STATEMENT_SECTIONS.includes(l.section) || blank(l.label) || !Number.isFinite(l.amount);
+      if (blank(c.owner) || blank(c.period)) return 'Say whose statement it is and what period it covers.';
+      if (c.start.length > RICH_LIMITS.statementLines || c.start.some(badLine)) return `Up to ${RICH_LIMITS.statementLines} valid starting lines.`;
+      if (c.moves.length < 1 || c.moves.length > RICH_LIMITS.statementMoves) return `A money statement needs 1 to ${RICH_LIMITS.statementMoves} moves.`;
+      if (c.moves.some((m) => blank(m.prompt) || m.options.length < 1 || m.options.length > RICH_LIMITS.choiceOptions))
+        return `Every move needs a prompt and 1 to ${RICH_LIMITS.choiceOptions} options.`;
+      if (c.moves.some((m) => m.options.some((o) => blank(o.text) || blank(o.note) || o.changes.some(badLine)))) return 'Every option needs its text, a note and valid changes.';
+      return null;
+    }
     case 'tryIt':
       if (blank(c.code)) return 'Try it live needs code to run.';
       return (c.stdin?.length ?? 0) > RICH_LIMITS.stdin ? `Up to ${RICH_LIMITS.stdin} lines of input.` : null;
