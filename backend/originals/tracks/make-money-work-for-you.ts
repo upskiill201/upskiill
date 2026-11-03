@@ -1,5 +1,6 @@
 import type { OriginalTrackDef } from '../../src/originals/originals-authoring.types';
 import u01 from './make-money-work-for-you/u01';
+import u02 from './make-money-work-for-you/u02';
 
 /**
  * Make Money Work for You — built only from Robert Kiyosaki's "Rich Dad Poor
@@ -36,8 +37,8 @@ const track: OriginalTrackDef = {
         'Start an asset column that pays you while you sleep',
       ],
       skills: ['Financial literacy', 'Cash flow', 'Assets and liabilities', 'Investing mindset', 'Money habits', 'Spotting opportunities'],
-      upcomingUnits: 9,
-      units: [u01],
+      upcomingUnits: 8,
+      units: [u01, u02],
     },
   ],
 };
