@@ -48,6 +48,7 @@ const lesson: OriginalLesson = {
         pairs: [
           [`Type 1`, `Buys a computer off the shelf`],
           [`Type 2`, `Builds one from components`],
+          [`Not investing yet`, `No computer at all`],
         ],
       },
       {
