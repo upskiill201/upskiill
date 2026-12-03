@@ -1,4 +1,5 @@
 import { OnboardingFlowService } from '../onboarding-flow/onboarding-flow.service';
+import { ProAccessService } from '../pro/pro-access.service';
 import { Test, TestingModule } from '@nestjs/testing';
 import { Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -51,6 +52,8 @@ describe('UserOnboardingService — challenge reward claim', () => {
         { provide: PrismaService, useValue: prisma },
         { provide: EventEmitter2, useValue: eventEmitter },
         { provide: OnboardingFlowService, useValue: { linkAnonymousEvents: jest.fn(), settleLessonClaim: jest.fn() } },
+        // The trial gate is open (already Pro) unless a test says otherwise.
+        { provide: ProAccessService, useValue: { invalidate: jest.fn(), hasPro: jest.fn().mockResolvedValue(true), trialEligible: jest.fn().mockResolvedValue(true) } },
       ],
     }).compile();
 
@@ -175,6 +178,8 @@ describe('UserOnboardingService — deferred claim settlement', () => {
         { provide: PrismaService, useValue: prisma },
         { provide: EventEmitter2, useValue: eventEmitter },
         { provide: OnboardingFlowService, useValue: { linkAnonymousEvents: jest.fn(), settleLessonClaim: jest.fn() } },
+        // The trial gate is open (already Pro) unless a test says otherwise.
+        { provide: ProAccessService, useValue: { invalidate: jest.fn(), hasPro: jest.fn().mockResolvedValue(true), trialEligible: jest.fn().mockResolvedValue(true) } },
       ],
     }).compile();
 

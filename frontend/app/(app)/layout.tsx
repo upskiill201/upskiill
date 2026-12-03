@@ -34,6 +34,8 @@ import ShopEngine from "../../components/shop-engine/ShopEngine";
 import ReferralClaimer from "../../components/referral/ReferralClaimer";
 // "Add a photo first?" before buddy requests, squads, duels and posts
 import PhotoAskHost from "../../components/avatar/PhotoAskHost";
+// Signed up but never started the free trial: back to the onboarding paywall
+import OnboardingGate from "../../components/onboarding/v3/OnboardingGate";
 
 /**
  * Rounded display font for the Celebration Engine scenes (Duolingo-style bubbly
@@ -85,6 +87,7 @@ export default function AppGroupLayout({
   return (
     <div className={`${baloo2.variable} contents`}>
       <ThemeSync />
+      <OnboardingGate />
       <TeyActivityProvider />
       <TeyPushSync />
       <TeyWelcomeBanner />

@@ -16,7 +16,7 @@ import type Stripe from 'stripe' with { 'resolution-mode': 'import' };
 import { PrismaService } from '../prisma/prisma.service';
 import { resolveReturnUrl } from '../payment/return-url.util';
 import { declineMessage } from './decline-messages';
-import { ProAccessService } from './pro-access.service';
+import { ProAccessService, trialEligibleFor } from './pro-access.service';
 import { ProCatalogService } from './pro-catalog.service';
 import { ProSubscriptionSyncService } from './pro-subscription-sync.service';
 import {
@@ -93,17 +93,7 @@ export class ProCheckoutService {
 
   /** Can this learner start a free trial at all (ignoring the card)? */
   async trialEligibleForUser(userId: string): Promise<boolean> {
-    const [claim, priorSub] = await Promise.all([
-      this.prisma.proTrialClaim.findUnique({ where: { userId } }),
-      this.prisma.proSubscription.findFirst({
-        where: {
-          userId,
-          OR: [{ trialStart: { not: null } }, { hasPaid: true }],
-        },
-        select: { id: true },
-      }),
-    ]);
-    return !(claim?.status === 'CLAIMED') && !priorSub;
+    return trialEligibleFor(this.prisma, userId);
   }
 
   async subscribe(userId: string, input: SubscribeInput): Promise<CheckoutResult> {

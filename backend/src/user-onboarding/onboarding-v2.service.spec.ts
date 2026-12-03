@@ -3,6 +3,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { UserOnboardingService } from './user-onboarding.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { ProAccessService } from '../pro/pro-access.service';
 import {
   COMMITMENT_TO_DAILY_GOAL_XP,
   PREFERRED_TIME_TO_HOUR,
@@ -141,7 +142,15 @@ describe('UserOnboardingService — v2 persistence', () => {
     $transaction: jest.Mock;
   };
 
+  // The trial gate is open (already Pro) unless a test says otherwise.
+  let proAccess: { invalidate: jest.Mock; hasPro: jest.Mock; trialEligible: jest.Mock };
+
   beforeEach(async () => {
+    proAccess = {
+      invalidate: jest.fn(),
+      hasPro: jest.fn().mockResolvedValue(true),
+      trialEligible: jest.fn().mockResolvedValue(true),
+    };
     prisma = {
       onboardingSession: {
         findUnique: jest.fn(),
@@ -162,6 +171,7 @@ describe('UserOnboardingService — v2 persistence', () => {
         { provide: PrismaService, useValue: prisma },
         { provide: EventEmitter2, useValue: { emit: jest.fn() } },
         { provide: OnboardingFlowService, useValue: { linkAnonymousEvents: jest.fn(), settleLessonClaim: jest.fn() } },
+        { provide: ProAccessService, useValue: proAccess },
       ],
     }).compile();
 
@@ -262,6 +272,61 @@ describe('UserOnboardingService — v2 persistence', () => {
       expect(prisma.onboardingSession.upsert.mock.calls[0][0].create.onboardingComplete).toBe(
         false,
       );
+    });
+
+    describe('free-trial gate (founder, 2026-12-03)', () => {
+      const env = { ...process.env };
+      beforeEach(() => {
+        process.env.PRO_ENABLED = 'true';
+        process.env.STRIPE_SECRET_KEY = 'sk_test_gate';
+        process.env.ONBOARDING_TRIAL_GATE_FROM = '2026-12-04T00:00:00Z';
+        proAccess.hasPro.mockResolvedValue(false);
+        proAccess.trialEligible.mockResolvedValue(true);
+        // A new account, created after the gate went live.
+        prisma.user.findUnique.mockResolvedValue({ createdAt: new Date('2026-12-05T10:00:00Z') });
+      });
+      afterEach(() => {
+        process.env = { ...env };
+      });
+      const complete = async () => {
+        await service.upsertSession('user-1', { onboardingComplete: true, answers: completeAnswers });
+        return prisma.onboardingSession.upsert.mock.calls[0][0];
+      };
+
+      it('refuses completion when a free trial was on offer and not started', async () => {
+        const call = await complete();
+        expect(call.create.onboardingComplete).toBe(false);
+        expect(call.update.onboardingComplete).toBe(false);
+        expect(call.create.completedAt).toBeNull();
+      });
+
+      it('honours completion once they are Pro, with a fresh access read', async () => {
+        proAccess.hasPro.mockResolvedValue(true);
+        const call = await complete();
+        expect(call.create.onboardingComplete).toBe(true);
+        expect(proAccess.invalidate).toHaveBeenCalledWith('user-1');
+      });
+
+      it('lets in a learner who cannot start a trial (already used one)', async () => {
+        proAccess.trialEligible.mockResolvedValue(false);
+        expect((await complete()).create.onboardingComplete).toBe(true);
+      });
+
+      it('never gates an account created before the gate went live', async () => {
+        prisma.user.findUnique.mockResolvedValue({ createdAt: new Date('2026-11-20T10:00:00Z') });
+        expect((await complete()).create.onboardingComplete).toBe(true);
+        expect(proAccess.trialEligible).not.toHaveBeenCalled();
+      });
+
+      it('lets everyone in while Pro is switched off', async () => {
+        process.env.PRO_ENABLED = 'false';
+        expect((await complete()).create.onboardingComplete).toBe(true);
+      });
+
+      it('lets everyone in while card checkout is unavailable', async () => {
+        delete process.env.STRIPE_SECRET_KEY;
+        expect((await complete()).create.onboardingComplete).toBe(true);
+      });
     });
 
     it('leaves the flag alone on an ordinary mid-flow sync', async () => {

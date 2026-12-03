@@ -122,6 +122,25 @@ export function ambassadorAccess(row: { proActive: boolean; graceUntil: Date | n
 }
 
 /**
+ * Can this learner start a free trial at all (ignoring the card)? One trial
+ * per person: never after a claimed trial, a past trial or a paid plan.
+ * Shared by checkout and the onboarding trial gate so they can't drift.
+ */
+export async function trialEligibleFor(prisma: PrismaService, userId: string): Promise<boolean> {
+  const [claim, priorSub] = await Promise.all([
+    prisma.proTrialClaim.findUnique({ where: { userId } }),
+    prisma.proSubscription.findFirst({
+      where: {
+        userId,
+        OR: [{ trialStart: { not: null } }, { hasPaid: true }],
+      },
+      select: { id: true },
+    }),
+  ]);
+  return !(claim?.status === 'CLAIMED') && !priorSub;
+}
+
+/**
  * The one answer to "is this learner Pro right now?". Every gate (lessons,
  * hearts, shop, streak repair, paywall) asks here, never the table directly.
  */
@@ -173,6 +192,11 @@ export class ProAccessService {
       ...subs.filter((s) => evaluateProAccess(s, now).isPro).map((s) => s.userId),
       ...ambassadors.map((a) => a.userId),
     ]);
+  }
+
+  /** Can this learner start a free trial at all? See trialEligibleFor. */
+  trialEligible(userId: string): Promise<boolean> {
+    return trialEligibleFor(this.prisma, userId);
   }
 
   /** Called whenever a subscription row changes. */

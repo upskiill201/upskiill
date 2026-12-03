@@ -5,6 +5,9 @@ import { createHash, randomBytes } from 'crypto';
 import { OnboardingFlowService } from '../onboarding-flow/onboarding-flow.service';
 import { sanitizeLearnerAnswers } from './dto/upsert-onboarding-session.dto';
 import { PrismaService } from '../prisma/prisma.service';
+import { ProAccessService } from '../pro/pro-access.service';
+import { isProEnabled } from '../pro/pro.config';
+import { stripeKeyProblem } from '../pro/stripe/stripe-pro.client';
 import { XpAwardedEvent } from '../league/events/xp-awarded.event';
 import { normalisePhone, maskPhone } from '../whatsapp/phone.util';
 import {
@@ -26,6 +29,24 @@ export const ONBOARDING_CHALLENGE_COINS = 25;
 /** How long a pre-signup claim token stays redeemable after Step 9. */
 export const ONBOARDING_CLAIM_TTL_DAYS = 30;
 
+/**
+ * The free-trial gate is for new learners only (founder, 2026-12-03:
+ * "nothing needs to happen to users already in the app"). Accounts created
+ * before this moment are never gated, whatever state their onboarding is
+ * in. Set ONBOARDING_TRIAL_GATE_FROM (ISO date) to the deploy time on
+ * Render to move it; the default is when the founder shipped it to production.
+ */
+const DEFAULT_TRIAL_GATE_FROM = '2026-12-03T17:45:00Z';
+export function trialGateFrom(): Date {
+  const raw = process.env.ONBOARDING_TRIAL_GATE_FROM;
+  const at = raw ? new Date(raw) : new Date(DEFAULT_TRIAL_GATE_FROM);
+  return Number.isNaN(at.getTime()) ? new Date(DEFAULT_TRIAL_GATE_FROM) : at;
+}
+/** Is this account new enough to need the free trial to get in? */
+export function trialGateApplies(createdAt: Date | null | undefined): boolean {
+  return !!createdAt && createdAt.getTime() >= trialGateFrom().getTime();
+}
+
 @Injectable()
 export class UserOnboardingService {
   private readonly logger = new Logger(UserOnboardingService.name);
@@ -35,7 +56,31 @@ export class UserOnboardingService {
     private eventEmitter: EventEmitter2,
     // Onboarding v3: the lesson played before signup, and its analytics.
     private onboardingFlow: OnboardingFlowService,
+    // The free-trial gate on completion (trialGateOpen).
+    private proAccess: ProAccessService,
   ) {}
+
+  /**
+   * The onboarding trial gate, mirroring the paywall's lock (ProPaywall
+   * `trialRequired`). Open when the learner is Pro (free trial, paid or
+   * Mobile Money), or when no trial was possible for them: Pro switched off,
+   * card checkout unavailable, or a trial already used. Locking those would
+   * force a payment, not a free trial. Always open for accounts created
+   * before the gate (trialGateApplies).
+   */
+  async trialGateOpen(userId: string): Promise<boolean> {
+    if (!isProEnabled()) return true;
+    if (stripeKeyProblem(process.env.STRIPE_SECRET_KEY) !== null) return true;
+    // Fresh read: a trial that started seconds ago must count.
+    this.proAccess.invalidate(userId);
+    if (await this.proAccess.hasPro(userId)) return true;
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { createdAt: true },
+    });
+    if (!trialGateApplies(user?.createdAt)) return true;
+    return !(await this.proAccess.trialEligible(userId));
+  }
 
   /** Get the session for a user. Returns null if no session exists yet. */
   async getSession(userId: string) {
@@ -66,16 +111,24 @@ export class UserOnboardingService {
     // otherwise a crafted request could mark onboarding done with an empty
     // profile and walk straight into the app.
     const claimsComplete = payload.onboardingComplete === true;
+    const answersOk =
+      claimsComplete && answersAreComplete(payload.answers as OnboardingAnswersV2);
+    // Founder, 2026-12-03: the free trial is the way in. Onboarding ends at
+    // the paywall, so completion also needs Pro (trial, paid or Mobile
+    // Money) whenever a trial was really on offer to this learner.
+    const trialOk = answersOk && (await this.trialGateOpen(userId));
     const complete =
-      payload.onboardingComplete === undefined
-        ? undefined
-        : claimsComplete && answersAreComplete(payload.answers as OnboardingAnswersV2);
+      payload.onboardingComplete === undefined ? undefined : answersOk && trialOk;
     const completedAt =
       complete === undefined ? payload.completedAt : complete ? now : null;
 
-    if (claimsComplete && complete === false) {
+    if (claimsComplete && !answersOk) {
       this.logger.warn(
         `Refused onboardingComplete for user ${userId}: required answers missing`,
+      );
+    } else if (claimsComplete && !trialOk) {
+      this.logger.warn(
+        `Refused onboardingComplete for user ${userId}: no free trial or Pro yet`,
       );
     }
 

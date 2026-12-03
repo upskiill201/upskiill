@@ -13,6 +13,14 @@
  *   5. Last door (founder, 2026-10-29): however they leave (closed, survey
  *      skipped, offer declined), the free way in is offered once: invite
  *      friends who keep learning and earn Pro (the ambassador programme).
+ *   6. Trial required (founder, 2026-12-03, onboarding only): with
+ *      `trialRequired`, a learner who can start a free trial has two ways
+ *      forward: start the trial with their card, or pay with Mobile Money
+ *      where it's offered. No close button, no survey, no "Not now", no free
+ *      door. The billing line, prices and "Cancel anytime" stay word for word.
+ *      Whoever can't start a trial (Pro off, card checkout off, trial already
+ *      used) keeps the normal, closable paywall: the gate is the trial, never
+ *      a forced payment.
  *
  * Everything shown is real: prices and savings come from /pro/plans, the
  * offer countdown from the server's expiry, the trial dates from today.
@@ -71,6 +79,12 @@ interface Props {
    * Without it, the paywall joins them and opens /dashboard/ambassador.
    */
   onAmbassador?: () => void;
+  /**
+   * Onboarding: starting the free trial is the only way forward whenever this
+   * learner can start one (see 6. above). Falls back to the normal paywall
+   * when no trial is possible.
+   */
+  trialRequired?: boolean;
 }
 
 type View =
@@ -111,6 +125,7 @@ export default function ProPaywall({
   onPro,
   closeDelaySeconds = 3,
   onAmbassador,
+  trialRequired = false,
 }: Props) {
   const reduce = useReducedMotion();
   const router = useRouter();
@@ -132,9 +147,14 @@ export default function ProPaywall({
     };
   }, []);
 
+  // Trial required and a trial is possible: there is no way out (set below,
+  // once the plans say whether this learner can start a trial).
+  const lockedRef = useRef(false);
+
   // Every way out passes the ambassador offer once, then really leaves.
   const onDismiss = useCallback(
     (why: PaywallDismissal) => {
+      if (lockedRef.current) return;
       if (ambassador && !exitOffered.current) {
         exitOffered.current = true;
         leavingWhy.current = why;
@@ -223,6 +243,10 @@ export default function ProPaywall({
   const monthly = planOf('MONTHLY');
   const trialEligible = !!plans?.trialEligible;
   const trialDays = plans?.trialDays ?? 7;
+  // Locked only when the trial is really on offer: Pro open, card checkout on,
+  // and this learner hasn't had one. Anything else would be a forced payment.
+  const locked = trialRequired && !!plans?.enabled && !!plans?.checkoutReady && trialEligible;
+  lockedRef.current = locked;
   // Pro covers every course, so an old course plan stops renewing once Pro is paid for.
   const renewals = plans?.courseRenewals ?? [];
   const renewalNote =
@@ -365,7 +389,7 @@ export default function ProPaywall({
   // ── Render ────────────────────────────────────────────────────────────────
   if (loadError) {
     return (
-      <Shell onClose={() => dismiss('closed')} showClose>
+      <Shell onClose={() => dismiss('closed')} showClose={!trialRequired}>
         <div className={styles.panel}>
           <h2 className={styles.panelTitle}>Plans didn&apos;t load</h2>
           <p className={styles.panelBody}>Check your connection and try again.</p>
@@ -410,7 +434,10 @@ export default function ProPaywall({
   const reminder = new Date(trialEnd.getTime() - 2 * 86_400_000);
 
   return (
-    <Shell onClose={view === 'plans' ? close : () => onDismiss('closed')} showClose={showClose && view !== 'success'}>
+    <Shell
+      onClose={view === 'plans' ? close : () => onDismiss('closed')}
+      showClose={!locked && showClose && view !== 'success'}
+    >
       <AnimatePresence mode="wait">
         <motion.div
           key={view}
@@ -708,16 +735,18 @@ export default function ProPaywall({
                   Try Monthly instead · {formatPrice(monthly.priceMinor)}/mo
                 </button>
               )}
-              <button
-                type="button"
-                className={styles.ghostLink}
-                onClick={() => {
-                  void track('RECOVERY_DISMISSED', { plan: selected });
-                  onDismiss('closed');
-                }}
-              >
-                Not now
-              </button>
+              {!locked && (
+                <button
+                  type="button"
+                  className={styles.ghostLink}
+                  onClick={() => {
+                    void track('RECOVERY_DISMISSED', { plan: selected });
+                    onDismiss('closed');
+                  }}
+                >
+                  Not now
+                </button>
+              )}
             </div>
           )}
 
@@ -736,9 +765,15 @@ export default function ProPaywall({
                   Pay with Mobile Money instead
                 </button>
               )}
-              <button type="button" className={styles.ghostLink} onClick={() => onDismiss('closed')}>
-                Not now
-              </button>
+              {locked ? (
+                <button type="button" className={styles.ghostLink} onClick={() => setView('plans')}>
+                  Back to plans
+                </button>
+              ) : (
+                <button type="button" className={styles.ghostLink} onClick={() => onDismiss('closed')}>
+                  Not now
+                </button>
+              )}
             </div>
           )}
 
@@ -758,9 +793,16 @@ export default function ProPaywall({
               >
                 Subscribe for {formatPrice(offer && selected === 'YEARLY' ? offer.firstYearMinor : chosen.priceMinor)}
               </button>
-              <button type="button" className={styles.ghostLink} onClick={() => onDismiss('closed')}>
-                Not now
-              </button>
+              {locked ? (
+                // The trial is one per person and per card: another card may still start it.
+                <button type="button" className={styles.ghostLink} onClick={() => openSheet(selected)}>
+                  Use a different card
+                </button>
+              ) : (
+                <button type="button" className={styles.ghostLink} onClick={() => onDismiss('closed')}>
+                  Not now
+                </button>
+              )}
             </div>
           )}
 
