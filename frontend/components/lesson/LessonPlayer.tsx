@@ -1302,7 +1302,9 @@ export function LessonPlayer({
               ? 'Run the code to continue'
               : card.kind === 'promptLab'
                 ? 'Get the reply you need to continue'
-              : 'Finish this card to continue'
+                : card.kind === 'statement'
+                  ? 'Play every move to continue'
+                  : 'Finish this card to continue'
         : undefined,
       onAction: nextCard,
     };

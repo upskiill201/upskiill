@@ -12,6 +12,7 @@
  *   explore   a real artefact with tappable phrases
  *   myth      quick-fire: myth or fact?
  *   promptLab build a prompt from parts, send it to a practice AI
+ *   statement a live income statement and balance sheet, played move by move
  *   tryIt     runnable Python (components/code), done once it runs cleanly
  *
  * None of these cost hearts. The interactive ones call `onDone` once the
@@ -24,7 +25,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Emblem, type EmblemName } from '@/components/art/Emblem';
 import { Glyph } from '@/components/art/Glyph';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CAST_NAMES, promptLabReply, type RichLearnCard, type StorySpeaker } from '@/lib/lesson/blocks';
+import { applyStatementChanges, CAST_NAMES, promptLabReply, type RichLearnCard, type StatementLine, type StorySpeaker } from '@/lib/lesson/blocks';
 import { inlineMarkdown } from '@/lib/lesson/inlineMarkdown';
 import { playHaptic } from '@/lib/haptics';
 import { playSound } from '@/lib/audio/lessonSounds';
@@ -36,7 +37,7 @@ import styles from '../Lesson.module.css';
 const sanitize = (raw: string) => DOMPurify.sanitize(raw, { USE_PROFILES: { html: true } });
 
 /** Kinds that must be finished before Continue lights up. */
-export const GATED_RICH_KINDS = new Set<RichLearnCard['kind']>(['story', 'chat', 'steps', 'explore', 'myth', 'promptLab', 'tryIt']);
+export const GATED_RICH_KINDS = new Set<RichLearnCard['kind']>(['story', 'chat', 'steps', 'explore', 'myth', 'promptLab', 'statement', 'tryIt']);
 
 /** A story without a decision has nothing to finish. */
 export function richCardNeedsAction(card: RichLearnCard): boolean {
@@ -675,6 +676,256 @@ function PromptLab({
   );
 }
 
+// ─── Money statement ──────────────────────────────────────────────────────
+
+/** "$0.30", "$45", "$1,250", "-$200". Cents only when there are cents. */
+function money(n: number): string {
+  const cents = Math.abs(n % 1) >= 0.005;
+  const s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+  return `${n < 0 ? '-' : ''}$${s}`;
+}
+
+const SECTION_NAMES: Record<StatementLine['section'], string> = {
+  income: 'Income',
+  expenses: 'Expenses',
+  assets: 'Assets',
+  liabilities: 'Liabilities',
+};
+
+/** Money in (income, assets) is good news when it grows; money out (expenses, liabilities) is bad news. */
+const GROWTH_IS_GOOD: Record<StatementLine['section'], boolean> = { income: true, expenses: false, assets: true, liabilities: false };
+
+function StatementSection({
+  section,
+  lines,
+  changed,
+}: {
+  section: StatementLine['section'];
+  lines: StatementLine[];
+  changed: Map<string, number>;
+}) {
+  const reduce = useReducedMotion();
+  const mine = lines.filter((l) => l.section === section);
+  const total = mine.reduce((t, l) => t + l.amount, 0);
+  return (
+    <div className="flex flex-col gap-1.5">
+      <p className="flex items-baseline justify-between text-[12px] font-extrabold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+        <span>{SECTION_NAMES[section]}</span>
+        {mine.length > 0 && <span className="tabular-nums">{money(total)}</span>}
+      </p>
+      {mine.length === 0 ? (
+        <p className="rounded-[10px] border-2 border-dashed border-[var(--border)] px-3 py-2 text-[14px] font-bold text-[var(--text-secondary)]">
+          Nothing yet
+        </p>
+      ) : (
+        mine.map((l) => {
+          const delta = changed.get(`${l.section}|${l.label}`);
+          const good = delta !== undefined && delta > 0 === GROWTH_IS_GOOD[section];
+          return (
+            <motion.div
+              key={`${l.label}-${l.amount}`}
+              data-changed={delta !== undefined}
+              initial={reduce || delta === undefined ? false : { scale: 0.96, opacity: 0.4 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="flex items-center justify-between gap-2 rounded-[10px] border-2 px-3 py-2"
+              style={{
+                borderColor: delta === undefined ? 'var(--border)' : good ? 'var(--lesson-correct)' : 'var(--lesson-wrong)',
+                backgroundColor: delta === undefined ? 'var(--bg-card)' : good ? 'var(--lesson-correct-bg)' : 'var(--lesson-wrong-bg)',
+              }}
+            >
+              <span className="text-[15px] font-bold text-ink leading-snug">
+                {l.label}
+                {l.passive && (
+                  <span className="ml-1.5 rounded-full px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-[0.06em] text-white" style={{ backgroundColor: 'var(--lesson-correct)' }}>
+                    works for you
+                  </span>
+                )}
+              </span>
+              <span className="flex items-center gap-1.5 text-[15px] font-extrabold tabular-nums text-ink">
+                {delta !== undefined && (
+                  <span className="text-[12px]" style={{ color: good ? 'var(--lesson-correct)' : 'var(--lesson-wrong)' }}>
+                    {delta > 0 ? '+' : ''}
+                    {money(delta)}
+                  </span>
+                )}
+                {money(l.amount)}
+              </span>
+            </motion.div>
+          );
+        })
+      )}
+    </div>
+  );
+}
+
+function MoneyStatement({
+  card,
+  done,
+  onDone,
+}: {
+  card: Extract<RichLearnCard, { kind: 'statement' }>;
+  done: boolean;
+  onDone: () => void;
+}) {
+  const reduce = useReducedMotion();
+  // The options picked so far, one per played move. A finished card re-opens on the best options.
+  const [picks, setPicks] = useState<number[]>(() =>
+    done ? card.moves.map((m) => Math.max(0, m.options.findIndex((o) => o.best))) : [],
+  );
+  const noteRef = useRef<HTMLDivElement>(null);
+
+  const lines = useMemo(
+    () => picks.reduce((acc, p, i) => applyStatementChanges(acc, card.moves[i]?.options[p]?.changes ?? []), card.start),
+    [picks, card],
+  );
+  const lastPicked = picks.length > 0 ? card.moves[picks.length - 1]?.options[picks[picks.length - 1]] : undefined;
+  // Lines the last move touched, with how much they changed, so they light up.
+  const changed = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const c of lastPicked?.changes ?? []) m.set(`${c.section}|${c.label}`, (m.get(`${c.section}|${c.label}`) ?? 0) + c.amount);
+    return m;
+  }, [lastPicked]);
+
+  // Moves are played one at a time: the next appears once the last note has been read.
+  const [showing, setShowing] = useState(done ? card.moves.length : 1);
+  const move = picks.length < showing ? card.moves[picks.length] : undefined;
+  const finished = picks.length >= card.moves.length;
+
+  useEffect(() => {
+    if (finished && !done) onDone();
+  }, [finished, done, onDone]);
+
+  // After a pick, bring the lines that changed into view (or the note when nothing moved); when the
+  // next move appears, bring its options into view. On a phone both land below the fold otherwise.
+  const panelRef = useRef<HTMLDivElement>(null);
+  const moveRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (picks.length === 0 || done) return;
+    const behavior = reduce ? 'auto' : 'smooth';
+    const lit = panelRef.current?.querySelector('[data-changed="true"]');
+    if (lit) lit.scrollIntoView({ behavior, block: 'center' });
+    else noteRef.current?.scrollIntoView({ behavior, block: 'nearest' });
+  }, [picks.length, done, reduce]);
+  useEffect(() => {
+    if (showing > 1 && !done) moveRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'end' });
+  }, [showing, done, reduce]);
+
+  const sum = (s: StatementLine['section'], passiveOnly = false) =>
+    lines.filter((l) => l.section === s && (!passiveOnly || l.passive)).reduce((t, l) => t + l.amount, 0);
+  const cashFlow = sum('income') - sum('expenses');
+  const working = sum('income', true);
+
+  const pick = (i: number) => {
+    const o = move?.options[i];
+    if (!o) return;
+    tap(i);
+    playSound(o.best || move!.options.length === 1 ? 'correct' : 'cardNext');
+    setPicks((p) => [...p, i]);
+  };
+
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-[0.08em] text-[var(--color-brand)]">
+        <Emblem name="sheet" size={18} />
+        Money statement
+      </p>
+      <CardTitle>{card.title}</CardTitle>
+      <p className="text-[15px] font-bold text-[var(--text-secondary)]">
+        {card.owner} · {card.period}
+      </p>
+
+      <div className="grid grid-cols-2 gap-2">
+        {[
+          { label: 'Cash flow', value: cashFlow, good: cashFlow > 0 },
+          { label: 'Money working for you', value: working, good: working > 0 },
+        ].map((m) => (
+          <div
+            key={m.label}
+            className="flex flex-col gap-0.5 rounded-[16px] border-2 px-3 py-2.5"
+            style={{ borderColor: m.good ? 'var(--lesson-correct)' : 'var(--border)', backgroundColor: m.good ? 'var(--lesson-correct-bg)' : 'var(--bg-section)' }}
+          >
+            <span className="text-[11.5px] font-extrabold uppercase tracking-[0.06em] text-[var(--text-secondary)]">{m.label}</span>
+            <motion.span
+              key={m.value}
+              initial={reduce ? false : { y: -6, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              className="text-[22px] font-black tabular-nums text-ink"
+            >
+              {money(m.value)}
+            </motion.span>
+          </div>
+        ))}
+      </div>
+
+      <div ref={panelRef}>
+        <Panel className="flex flex-col gap-3 !p-4">
+          <p className="text-[13px] font-extrabold uppercase tracking-[0.08em] text-ink">Income statement</p>
+          <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+            <StatementSection section="income" lines={lines} changed={changed} />
+            <StatementSection section="expenses" lines={lines} changed={changed} />
+          </div>
+          <div className="h-0.5 bg-[var(--border)]" />
+          <p className="text-[13px] font-extrabold uppercase tracking-[0.08em] text-ink">Balance sheet</p>
+          <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+            <StatementSection section="assets" lines={lines} changed={changed} />
+            <StatementSection section="liabilities" lines={lines} changed={changed} />
+          </div>
+        </Panel>
+      </div>
+
+      {lastPicked && (
+        <div ref={noteRef} className="flex flex-col gap-2">
+          {/* The answered move stays on screen, so the note always has its question. */}
+          <p className="text-[15px] font-bold leading-snug text-[var(--text-secondary)]">{card.moves[picks.length - 1]?.prompt}</p>
+          <p
+            className="self-start rounded-[12px] border-2 px-3 py-1.5 text-[15px] font-extrabold text-ink"
+            style={{
+              borderColor: lastPicked.best ? 'var(--lesson-correct)' : 'var(--color-brand)',
+              backgroundColor: lastPicked.best ? 'var(--lesson-correct-bg)' : 'var(--lesson-select-bg)',
+            }}
+          >
+            {lastPicked.text}
+          </p>
+          <TeySays pose={lastPicked.best ? 'cheering' : 'thinking'} lineKey={`statement-${card.id}-${picks.length}`}>
+            {lastPicked.note}
+          </TeySays>
+        </div>
+      )}
+
+      {move ? (
+        <div ref={moveRef} className="flex flex-col gap-2.5">
+          <p className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+            Move {picks.length + 1} of {card.moves.length}
+          </p>
+          <p className="text-[18px] font-extrabold text-ink leading-snug">{move.prompt}</p>
+          <div className="flex flex-col gap-2.5" role="group" aria-label="Your move">
+            {move.options.map((o, i) => (
+              <ChoiceButton key={i} onClick={() => pick(i)}>
+                {o.text}
+              </ChoiceButton>
+            ))}
+          </div>
+        </div>
+      ) : (
+        !finished && (
+          <motion.button
+            type="button"
+            onClick={() => {
+              tap();
+              setShowing(picks.length + 1);
+            }}
+            whileTap={reduce ? undefined : { y: 2 }}
+            className="flex min-h-[52px] items-center justify-center gap-2 rounded-[16px] px-4 py-3 text-[16px] font-extrabold uppercase tracking-[0.04em] text-white cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--color-brand)]/25"
+            style={{ backgroundColor: 'var(--color-brand)', boxShadow: '0 4px 0 color-mix(in srgb, var(--color-brand) 70%, black)' }}
+          >
+            Next move
+          </motion.button>
+        )
+      )}
+    </div>
+  );
+}
+
 export function RichLearnCardView({
   card,
   done,
@@ -701,6 +952,8 @@ export function RichLearnCardView({
       return <Myth card={card} done={done} onDone={onDone} />;
     case 'promptLab':
       return <PromptLab card={card} done={done} onDone={onDone} />;
+    case 'statement':
+      return <MoneyStatement card={card} done={done} onDone={onDone} />;
     case 'tryIt':
       return <TryItCard card={card} done={done} onDone={onDone} />;
   }

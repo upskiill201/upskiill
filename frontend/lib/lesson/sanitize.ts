@@ -15,6 +15,7 @@ import {
   LIMITS,
   RICH_LIMITS,
   richLearnCardIssue,
+  STATEMENT_SECTIONS,
   type CastId,
   type RichLearnCard,
   type StorySpeaker,
@@ -167,6 +168,38 @@ function parseRichCard(c: any, cid: string): RichLearnCard | null {
         ...(c.expectError === true ? { expectError: true } : {}),
         ...(Array.isArray(c.stdin) ? { stdin: strList(c.stdin, RICH_LIMITS.stdin, 200) } : {}),
       };
+    case 'statement': {
+      const lines = (v: unknown, max: number) =>
+        Array.isArray(v)
+          ? v.slice(0, max).map((l: any) => ({
+              section: (STATEMENT_SECTIONS as readonly string[]).includes(l?.section) ? l.section : 'expenses',
+              label: str(l?.label, 80),
+              amount: num(l?.amount),
+              ...(l?.passive === true ? { passive: true } : {}),
+            }))
+          : [];
+      return {
+        id: cid,
+        kind: 'statement',
+        title: optStr(c.title, 200),
+        owner: str(c.owner, 80),
+        period: str(c.period, 40),
+        start: lines(c.start, RICH_LIMITS.statementLines),
+        moves: Array.isArray(c.moves)
+          ? c.moves.slice(0, RICH_LIMITS.statementMoves).map((m: any) => ({
+              prompt: str(m?.prompt, 400),
+              options: Array.isArray(m?.options)
+                ? m.options.slice(0, RICH_LIMITS.choiceOptions).map((o: any) => ({
+                    text: str(o?.text, 200),
+                    changes: lines(o?.changes, RICH_LIMITS.statementLines),
+                    note: str(o?.note, 600),
+                    ...(o?.best === true ? { best: true } : {}),
+                  }))
+                : [],
+            }))
+          : [],
+      };
+    }
     case 'myth':
       return {
         id: cid,

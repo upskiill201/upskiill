@@ -83,12 +83,37 @@ export type AuthoredCard =
       goal: number;
     }
   /**
+   * Money statement: a live income statement and balance sheet. The learner
+   * plays each move in order (picking one option when a move has several)
+   * and watches the lines, cash flow and "money working for you" change.
+   * Changes add `amount` to the line with the same section and label (a new
+   * line if none; the line goes when it reaches 0). Done after the last move.
+   */
+  | {
+      kind: 'statement';
+      title?: string;
+      /** Whose money it is: "Robert, age 9". */
+      owner: string;
+      /** What the numbers cover: "a Saturday", "a month". */
+      period: string;
+      start: StatementLine[];
+      moves: { prompt: string; options: { text: string; changes: StatementLine[]; note: string; best?: boolean }[] }[];
+    }
+  /**
    * Try it live: runnable, editable code in the track's `runner` language. Done once it runs without an error.
    * SQL: `database` names the practice database it starts from (frontend/public/sql/db); empty when absent.
    * JavaScript: `page` is the practice page's HTML (body markup, may include <style>), shown live; without
    * it the code runs in the console only. `storage` is what localStorage starts with. `stdin` answers prompt().
    */
   | { kind: 'tryIt'; title?: string; code: string; caption?: string; challenge?: string; stdin?: string[]; /** The code is meant to fail (an errors lesson): done on any run. */ expectError?: boolean; database?: string; page?: string; storage?: Record<string, string> };
+
+/** One line on a money statement. `passive`: income your money earns, not your work. */
+export interface StatementLine {
+  section: 'income' | 'expenses' | 'assets' | 'liabilities';
+  label: string;
+  amount: number;
+  passive?: boolean;
+}
 
 export type AuthoredCardKind = AuthoredCard['kind'];
 
