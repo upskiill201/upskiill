@@ -6,6 +6,7 @@
 
 export const HOT_COURSE_SLUGS: ReadonlySet<string> = new Set([
   'win-and-influence-people', // docs/originals/win-and-influence-people-outline.md
+  'make-money-work-for-you', // docs/originals/make-money-work-for-you-outline.md
 ]);
 
 export function isHotCourse(course: { slug?: string | null }): boolean {

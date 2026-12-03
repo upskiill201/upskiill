@@ -315,9 +315,10 @@ Every lesson cites its book source in `notes`, as in *Win and Influence People*.
 
 ---
 
-## 10. Status (2026-11-03)
+## 10. Status (2026-12-03)
 
-- Title picked: **Make Money Work for You**. Track file: `backend/originals/tracks/make-money-work-for-you.ts`.
-- `statement` card built (backend types and validation, frontend type, sanitiser, player).
-- **Lesson 1 written and play-tested**, waiting for the founder to try it. The rest of the course starts once it's approved.
-- Still to do: Lessons 2–100, the HOT entry in `frontend/lib/courses/hot.ts`, cover art, and the credit line.
+- **All 100 lessons written** (10 chapters × 10), checker clean: 0 errors, 0 warnings. Track file: `backend/originals/tracks/make-money-work-for-you.ts`.
+- `statement` card built and used throughout; Freedom Days tracked at every chapter finale; the finale (Ch10 l10) is a five-year statement across the whole course.
+- HOT: slug added to `frontend/lib/courses/hot.ts`.
+- Branch `feat/make-money-work-for-you`, committed locally, not pushed.
+- Still to do: cover art, the credit line on the course details page, founder read-through, then push and the production deploy (which publishes it).
