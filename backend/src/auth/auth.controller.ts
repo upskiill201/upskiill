@@ -23,6 +23,7 @@ import { BecomeCreatorDto } from './dto/become-creator.dto';
 import { GetUser } from './decorator/get-user.decorator';
 import type { User } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { trialGateApplies } from '../user-onboarding/user-onboarding.service';
 
 import { IsString, IsOptional, IsNotEmpty, IsIn, MinLength, IsObject } from 'class-validator';
 
@@ -276,7 +277,14 @@ export class AuthController {
     return {
       ...enrichedUser,
       onboarding: session
-        ? { complete: session.onboardingComplete, step: session.currentStep, version: isV3 ? 3 : 2 }
+        ? {
+            complete: session.onboardingComplete,
+            step: session.currentStep,
+            version: isV3 ? 3 : 2,
+            // New accounts only: the app's free-trial gate (OnboardingGate)
+            // never touches anyone who was already in the app.
+            trialRequired: trialGateApplies(enrichedUser?.createdAt),
+          }
         : null,
     };
   }

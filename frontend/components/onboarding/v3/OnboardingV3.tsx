@@ -53,6 +53,7 @@ import {
 } from '@/lib/onboarding/v3/flow';
 import { firstName, lineFor, reactionFor, teyArt, topicOf } from '@/lib/onboarding/v3/lines';
 import { clearV3, furthestOf, loadV3, saveV3, type OnboardingV3State } from '@/lib/onboarding/v3/store';
+import { resumeFromAccount } from '@/lib/onboarding/v3/resume';
 import { trackOnboarding } from '@/lib/onboarding/v3/track';
 import { clearClientSession } from '@/lib/user-cache';
 import { markFirstSession } from '@/lib/awareness/firstSession';
@@ -98,6 +99,7 @@ export default function OnboardingV3() {
   const [taste, setTaste] = useState<{ right: number; questions: number; bestCombo: number } | null>(null);
   const viewedAt = useRef(Date.now());
   const musicStarted = useRef(false);
+  const sentBackToPaywall = useRef(false);
 
   // ── Load (client only, so server and first client render agree) ─────────
   // Arriving from a course page (/onboarding?course=<id>&slug=<slug>): that
@@ -112,6 +114,25 @@ export default function OnboardingV3() {
       window.history.replaceState(null, '', '/onboarding');
     }
     let loaded = loadV3();
+    // Sent back by OnboardingGate: signed up, never took the trial. With no
+    // progress on this device (cleared, or another device), pick up from the
+    // account's own copy of the answers, so they land back on the way to the
+    // paywall instead of replaying the whole flow.
+    // (The URL is tidied only once the answer is in: in development React
+    // runs this effect twice, and the second run must still see ?resume=1.)
+    if (q.get('resume') === '1') {
+      if (loaded.signedUp) {
+        window.history.replaceState(null, '', '/onboarding');
+      } else {
+        const local = loaded;
+        void resumeFromAccount(local).then((s) => {
+          window.history.replaceState(null, '', '/onboarding');
+          if (s) saveV3(s);
+          setState(s ?? local);
+        });
+        return;
+      }
+    }
     // Only a learner who hasn't picked a course yet takes the preset.
     if (preset.current && STEP_INDEX[loaded.step] <= STEP_INDEX.learn) {
       loaded = { ...loaded, answers: { ...loaded.answers, courseId: preset.current.courseId } };
@@ -282,11 +303,15 @@ export default function OnboardingV3() {
     [update, state, step, answers],
   );
 
-  /** Server copy of the answers (after signup only; before, there is no account). */
+  /**
+   * Server copy of the answers (after signup only; before, there is no account).
+   * Resolves to whether the server counts onboarding as complete, or null
+   * when the sync failed.
+   */
   const syncServer = useCallback(
-    async (complete = false, s: OnboardingV3State | null = state) => {
-      if (!s) return;
-      await fetch('/api/user-onboarding', {
+    async (complete = false, s: OnboardingV3State | null = state): Promise<boolean | null> => {
+      if (!s) return null;
+      return fetch('/api/user-onboarding', {
         method: 'PUT',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -296,7 +321,9 @@ export default function OnboardingV3() {
           answers: s.answers,
           ...(complete ? { onboardingComplete: true } : {}),
         }),
-      }).catch(() => undefined);
+      })
+        .then(async (r) => (r.ok ? !!((await r.json()) as { onboardingComplete?: boolean }).onboardingComplete : null))
+        .catch(() => null);
     },
     [state],
   );
@@ -476,6 +503,10 @@ export default function OnboardingV3() {
       <ProPaywall
         moment="ONBOARDING"
         context={{ name, goal: goal?.phrase, courseTitle: course?.title }}
+        // Founder, 2026-12-03: the free trial (with a card) is the only way
+        // in. onDismiss / onAmbassador below only run when no trial is
+        // possible for this learner (Pro off, checkout off, trial used).
+        trialRequired
         onDismiss={() => {
           trackOnboarding(state.anonymousId, step, 'PAYWALL', { answerKey: 'outcome', answerValue: 'free' });
           setPro(false);
@@ -540,7 +571,18 @@ export default function OnboardingV3() {
     return (
       <Entering
         onEnter={async () => {
-          await syncServer(true, { ...state, step: 'enter' });
+          const done = await syncServer(true, { ...state, step: 'enter' });
+          // The server refuses to finish onboarding until the free trial (or
+          // Pro) is on whenever a trial was possible: back to the paywall,
+          // once, rather than into the app and bounced by OnboardingGate.
+          if (done === false && !sentBackToPaywall.current) {
+            sentBackToPaywall.current = true;
+            go('paywall', -1);
+            return;
+          }
+          // OnboardingGate reads "onboarding complete" from the cached user:
+          // refresh it now, or the app would send them straight back here.
+          await mutateSwr(ME_KEY).catch(() => undefined);
           trackOnboarding(state.anonymousId, step, 'COMPLETE', { answerKey: 'pro', answerValue: String(pro) });
           update((s) => ({ ...s, completedAt: new Date().toISOString() }));
           clearV3();
