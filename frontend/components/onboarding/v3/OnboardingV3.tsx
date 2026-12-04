@@ -5,9 +5,8 @@
  *
  *   splash → welcome → Tey → "I want to learn…" → name → how did you hear →
  *   why → how much do you know → daily goal → what you'll get → projection →
- *   reminder time → commit → "New to it, or already know some?" →
- *   (lesson hero → 3-minute taste of lesson 1 → great start) or
- *   (jump-ahead hero → placement test) → gift chest → save your progress
+ *   reminder time → commit → (know some: jump-ahead hero → placement test)
+ *   → gift chest for coming this far → save your progress
  *   (signup) → building your plan → Pro paywall → result → install +
  *   reminders → the app (straight back into lesson 1, or the placed chapter).
  *
@@ -54,16 +53,17 @@ import {
 import { firstName, lineFor, reactionFor, teyArt, topicOf } from '@/lib/onboarding/v3/lines';
 import { clearV3, furthestOf, loadV3, saveV3, type OnboardingV3State } from '@/lib/onboarding/v3/store';
 import { resumeFromAccount } from '@/lib/onboarding/v3/resume';
-import { trackOnboarding } from '@/lib/onboarding/v3/track';
+import { flushOnboarding, trackOnboarding } from '@/lib/onboarding/v3/track';
 import { clearClientSession } from '@/lib/user-cache';
 import { markFirstSession } from '@/lib/awareness/firstSession';
 import { Art } from '@/components/art/Art';
 import { InstallStep } from './InstallStep';
 import { SplashStep, WelcomeStep } from './IntroSteps';
-import { ChestStep, LessonStep, PlacementStep } from './LessonSteps';
-import { prefetchStart } from '@/lib/onboarding/v3/prefetch';
+import { ChestStep, PlacementStep, requestGiftClaim } from './LessonSteps';
+import { prefetchChest, prefetchStart } from '@/lib/onboarding/v3/prefetch';
+import { buildsOf, courseFinish, headlineOutcome, isStory, monthDay } from '@/lib/onboarding/v3/value';
 import { CommitStep, OutcomeStep, PlanStep, ProjectionStep } from './MomentSteps';
-import { LessonIntroStep, PlacementIntroStep, TasteDoneStep } from './PathSteps';
+import { PlacementIntroStep } from './PathSteps';
 import { DailyStep, ExperienceStep, GoalStep, LearnStep, NameStep, SourceStep, TimeStep } from './QuestionSteps';
 import { QuitSheet } from './QuitSheet';
 import { SaveStep, type HeldReward } from './SaveStep';
@@ -72,12 +72,12 @@ import { AmbassadorStep } from './AmbassadorStep';
 import { ambassadorApi } from '@/lib/ambassador';
 import { Btn, Footer, Hero, Screen, TeyHero, TeyLine, TopBar, kitCss as css } from '@/components/kit/Kit';
 
-const TRANSITION_MS = 380;
+const TRANSITION_MS = 200;
 const TEY = (pose: string) => `/User onbarding Assets/tey/${pose}.webp`;
 
 /** Which soundtrack mood each step sits in. */
 function moodFor(step: StepId) {
-  if (step === 'taste-done' || step === 'chest' || step === 'save' || step === 'result') return 'reward' as const;
+  if (step === 'chest' || step === 'save' || step === 'result') return 'reward' as const;
   if (step === 'plan' || step === 'paywall') return 'tension' as const;
   if (step === 'splash' || step === 'welcome' || step === 'intro' || step === 'install') return 'intro' as const;
   return 'build' as const;
@@ -96,7 +96,6 @@ export default function OnboardingV3() {
   const [quitOpen, setQuitOpen] = useState(false);
   const [resumeShown, setResumeShown] = useState(false);
   const [pro, setPro] = useState(false);
-  const [taste, setTaste] = useState<{ right: number; questions: number; bestCombo: number } | null>(null);
   const viewedAt = useRef(Date.now());
   const musicStarted = useRef(false);
   const sentBackToPaywall = useRef(false);
@@ -146,7 +145,6 @@ export default function OnboardingV3() {
       setResumeShown(true);
       trackOnboarding(loaded.anonymousId, loaded.step, 'RESUME', { stepIndex: STEP_INDEX[loaded.step] });
     }
-    if (loaded.answers.lesson?.taste) setTaste(loaded.answers.lesson.taste);
   }, []);
 
   const step = state?.step ?? 'splash';
@@ -207,7 +205,7 @@ export default function OnboardingV3() {
   // (handOverMusic), so the wait never falls silent.
   useEffect(() => {
     if (!musicStarted.current) return;
-    if (step === 'lesson' || step === 'placement') return;
+    if (step === 'placement') return;
     startOnboardingMusic(moodFor(step));
     setOnboardingMood(moodFor(step));
     setOnboardingProgress(progressFor(step, path));
@@ -218,8 +216,42 @@ export default function OnboardingV3() {
   // Lesson 1 and the placement test load the moment the course is known, a
   // dozen screens before either opens, so neither keeps the learner waiting.
   useEffect(() => {
-    if (course) prefetchStart(course);
+    if (!course) return;
+    prefetchStart(course);
+    // The chest's engine and art too, a dozen screens before it opens.
+    prefetchChest();
   }, [course]);
+
+  // The gift for coming this far (the taste lesson was cut, 2026-12-04): a
+  // single-use claim, paid into the account at signup like the lesson's was.
+  // A placement test already brought its own claim.
+  const claimToken = state?.answers.lesson?.claimToken;
+  const giftAsked = useRef(false);
+  useEffect(() => {
+    if (step !== 'chest' || !course || claimToken || giftAsked.current) return;
+    giftAsked.current = true;
+    void requestGiftClaim(course).then((claim) => {
+      if (state) {
+        trackOnboarding(state.anonymousId, 'chest', 'ANSWER', {
+          stepIndex: STEP_INDEX.chest,
+          answerKey: 'gift',
+          answerValue: claim ? 'claimed' : 'failed',
+        });
+      }
+      if (!claim) {
+        giftAsked.current = false;
+        return;
+      }
+      update((s) => ({
+        ...s,
+        rewards: { lessonXp: 0, chestCoins: claim.chest.coins, streakFreezes: claim.chest.streakFreezes },
+        answers: {
+          ...s.answers,
+          lesson: { courseId: course.id, lessonId: course.firstLesson.id, claimToken: claim.claimToken, done: false },
+        },
+      }));
+    });
+  }, [step, course, claimToken, update]);
 
   // Leaving the tab after earning something they'd lose: the browser's own prompt.
   const hasProgress = !!state && losesProgress(step) && !state.signedUp;
@@ -333,7 +365,7 @@ export default function OnboardingV3() {
   const quitSheet = (
     <QuitSheet
       open={quitOpen}
-      hasProgress={hasProgress || step === 'lesson' || step === 'placement'}
+      hasProgress={hasProgress || step === 'placement'}
       onStay={() => {
         setQuitOpen(false);
         trackOnboarding(state.anonymousId, step, 'QUIT_STAY');
@@ -341,7 +373,6 @@ export default function OnboardingV3() {
       onLeave={(reason) => {
         trackOnboarding(state.anonymousId, step, 'QUIT', { reason: reason ?? undefined });
         setQuitOpen(false);
-        if (step === 'lesson') return go('lesson-intro', -1);
         if (step === 'placement') return go('placement-intro', -1);
         stopOnboardingMusic(0.3);
         router.push('/');
@@ -358,50 +389,19 @@ export default function OnboardingV3() {
           startMusic();
           go('intro');
         }}
-        onLogin={() => router.push('/login?mode=signin')}
+        onLogin={() => {
+          // Not a drop-off: they already have an account (Teyro HQ leaves
+          // these out of "stopped here").
+          trackOnboarding(state.anonymousId, step, 'ANSWER', {
+            stepIndex: STEP_INDEX[step],
+            ms: Date.now() - viewedAt.current,
+            answerKey: 'login',
+            answerValue: 'welcome',
+          });
+          flushOnboarding();
+          router.push('/login?mode=signin');
+        }}
       />
-    );
-  }
-
-  if (step === 'lesson' && course) {
-    return (
-      <>
-        <LessonStep
-          course={course}
-          onReady={handOverMusic}
-          onStart={(lessonId) => {
-            trackOnboarding(state.anonymousId, step, 'LESSON_START', { stepIndex: STEP_INDEX[step] });
-            update((s) => ({ ...s, answers: { ...s.answers, lesson: { courseId: course.id, lessonId } } }));
-          }}
-          onQuit={() => {
-            trackOnboarding(state.anonymousId, step, 'LESSON_EXIT', { stepIndex: STEP_INDEX[step] });
-            setQuitOpen(true);
-          }}
-          onDone={(r) => {
-            trackOnboarding(state.anonymousId, step, 'LESSON_DONE', {
-              stepIndex: STEP_INDEX[step],
-              ms: Date.now() - viewedAt.current,
-              answerKey: 'right',
-              answerValue: `${r.right}/${r.questions}`,
-            });
-            const t = { questions: r.questions, right: r.right, bestCombo: r.bestCombo };
-            setTaste(t);
-            update((s) => ({
-              ...s,
-              rewards: r.claim
-                ? { lessonXp: r.claim.lessonXp, chestCoins: r.claim.chest.coins, streakFreezes: r.claim.chest.streakFreezes }
-                : s.rewards,
-              answers: {
-                ...s.answers,
-                lesson: { courseId: course.id, lessonId: r.lessonId, claimToken: r.claim?.claimToken, done: false, taste: t },
-              },
-            }));
-            musicStarted.current = true;
-            go('taste-done');
-          }}
-        />
-        {quitSheet}
-      </>
     );
   }
 
@@ -440,33 +440,19 @@ export default function OnboardingV3() {
     );
   }
 
-  if (step === 'taste-done') {
-    const t = taste ?? answers.lesson?.taste ?? { right: 0, questions: 0, bestCombo: 0 };
-    return (
-      <>
-        <Screen
-          stepKey={step}
-          direction={direction}
-          center
-          footer={
-            <Footer>
-              <Btn variant="green" onClick={() => go('chest')}>
-                Continue
-              </Btn>
-            </Footer>
-          }
-        >
-          <TasteDoneStep right={t.right} questions={t.questions} bestCombo={t.bestCombo} name={name} />
-        </Screen>
-        {quitSheet}
-      </>
-    );
-  }
-
   if (step === 'chest') {
     return (
       <>
         <ChestStep
+          name={name}
+          onOpened={(taps) =>
+            trackOnboarding(state.anonymousId, step, 'ANSWER', {
+              stepIndex: STEP_INDEX[step],
+              ms: Date.now() - viewedAt.current,
+              answerKey: 'chest',
+              answerValue: `opened:${taps}`,
+            })
+          }
           coins={state.rewards?.chestCoins ?? 20}
           streakFreezes={state.rewards?.streakFreezes ?? 1}
           onContinue={() => go('save')}
@@ -502,7 +488,22 @@ export default function OnboardingV3() {
     return (
       <ProPaywall
         moment="ONBOARDING"
-        context={{ name, goal: goal?.phrase, courseTitle: course?.title }}
+        context={{
+          name,
+          goal: goal?.phrase,
+          courseTitle: course?.title,
+          // The value story built across onboarding, repeated where it closes.
+          value: course
+            ? {
+                outcome: headlineOutcome(course),
+                builds: buildsOf(course, 3),
+                story: isStory(course),
+                finishDate: monthDay(courseFinish(course, minutes).date),
+                minutesPerDay: minutes,
+                totalLessons: course.totalLessons,
+              }
+            : null,
+        }}
         // Founder, 2026-12-03: the free trial (with a card) is the only way
         // in. onDismiss / onAmbassador below only run when no trial is
         // possible for this learner (Pro off, checkout off, trial used).
@@ -610,9 +611,10 @@ export default function OnboardingV3() {
   const needsCatalog = step === 'learn' || STEP_INDEX[step] > STEP_INDEX.learn;
 
   const held: HeldReward[] = [
+    ...(goal ? [{ art: 'target' as const, label: `Your plan to ${goal.phrase}` }] : []),
     answers.path === 'placement' && answers.placement
       ? { art: 'cap', label: `Your place: Chapter ${answers.placement.chapter}` }
-      : { art: 'cards', label: course ? `Lesson 1 of ${course.title}, under way` : 'Your first lesson, under way' },
+      : { art: 'cards', label: course ? `${course.title}, set up for you` : 'Your course, set up for you' },
     { art: 'coins', label: `+${state.rewards?.chestCoins ?? 20} Coins` },
     { art: 'ice', label: `+${state.rewards?.streakFreezes ?? 1} streak freeze` },
     { art: 'calendar', label: `Your ${minutes}-minute daily plan` },
@@ -638,7 +640,7 @@ export default function OnboardingV3() {
               window.setTimeout(() => {
                 const s = loadV3();
                 advance('learn', s);
-              }, 280);
+              }, 160);
             }}
           />
         );
@@ -673,7 +675,7 @@ export default function OnboardingV3() {
       case 'daily':
         return <DailyStep selected={answers.dailyCommitment} onPick={(id) => answer('dailyCommitment', id as AnswersV3['dailyCommitment'], id)} />;
       case 'outcome':
-        return course ? <OutcomeStep course={course} minutes={minutes} /> : <ListSkeleton />;
+        return course ? <OutcomeStep course={course} minutes={minutes} goalId={answers.goal} goalPhrase={goal?.phrase} /> : <ListSkeleton />;
       case 'projection':
         return course ? <ProjectionStep course={course} minutes={minutes} /> : <ListSkeleton />;
       case 'reminder-time':
@@ -696,8 +698,6 @@ export default function OnboardingV3() {
             onCommitted={() => update((s) => ({ ...s, answers: { ...s.answers, committed: true } }))}
           />
         );
-      case 'lesson-intro':
-        return course ? <LessonIntroStep course={course} name={name} /> : null;
       case 'placement-intro':
         return course ? <PlacementIntroStep course={course} topic={topic} /> : null;
       case 'save':
@@ -773,11 +773,10 @@ export default function OnboardingV3() {
         : def.answerKey
             ? answers[def.answerKey] !== undefined && answers[def.answerKey] !== ''
             : true;
-  const hero = step === 'intro' || step === 'lesson-intro' || step === 'placement-intro';
+  const hero = step === 'intro' || step === 'placement-intro';
 
   const cta = (() => {
     if (step === 'intro') return "Let's go";
-    if (step === 'lesson-intro') return 'Start lesson';
     if (step === 'placement-intro') return 'Start the test';
     return 'Continue';
   })();
@@ -805,12 +804,6 @@ export default function OnboardingV3() {
                 aria-describedby={!canContinue ? 'ob-why-disabled' : undefined}
                 onClick={() => {
                   startMusic();
-                  if (step === 'lesson-intro') {
-                    playHaptic('heavy');
-                    trackOnboarding(state.anonymousId, step, 'ANSWER', { stepIndex: STEP_INDEX[step] });
-                    go('lesson');
-                    return;
-                  }
                   if (step === 'placement-intro') {
                     playHaptic('heavy');
                     trackOnboarding(state.anonymousId, step, 'ANSWER', { stepIndex: STEP_INDEX[step] });
@@ -822,13 +815,34 @@ export default function OnboardingV3() {
               >
                 {cta}
               </Btn>
+              {step === 'name' && (
+                <Btn
+                  variant="ghost"
+                  onClick={() => {
+                    // Founder, 2026-12-04: the name is optional. Every later
+                    // line already reads fine without it.
+                    startMusic();
+                    trackOnboarding(state.anonymousId, step, 'ANSWER', {
+                      stepIndex: STEP_INDEX[step],
+                      ms: Date.now() - viewedAt.current,
+                      answerKey: 'name',
+                      answerValue: 'skipped',
+                    });
+                    update((s) => ({ ...s, answers: { ...s.answers, name: undefined } }));
+                    playHaptic('light');
+                    go(nextOf('name', path));
+                  }}
+                >
+                  Skip
+                </Btn>
+              )}
               {step === 'placement-intro' && (
                 <Btn
                   variant="ghost"
                   onClick={() => {
-                    // Not now: lesson 1 instead, like a brand-new learner.
+                    // Not now: straight on to the gift, like a brand-new learner.
                     update((s) => ({ ...s, answers: { ...s.answers, path: 'start' } }));
-                    go('lesson-intro');
+                    go('chest');
                   }}
                 >
                   Maybe later
@@ -845,7 +859,7 @@ export default function OnboardingV3() {
       >
         {step === 'intro' ? (
           <Hero art={<TeyHero teySrc={teyArt("greeting")} text={line?.text} size={190} />} />
-        ) : step === 'lesson-intro' || step === 'placement-intro' || step === 'install' ? (
+        ) : step === 'placement-intro' || step === 'install' ? (
           content
         ) : (
           <>
@@ -860,7 +874,7 @@ export default function OnboardingV3() {
       {resumeShown && (
         <ResumeCard
           name={name}
-          lessonWaiting={STEP_INDEX[step] <= STEP_INDEX.lesson}
+          lessonWaiting={false}
           onContinue={() => {
             setResumeShown(false);
             startMusic();

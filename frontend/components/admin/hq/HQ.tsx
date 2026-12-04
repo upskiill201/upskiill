@@ -26,6 +26,18 @@ export interface Stat {
 }
 
 export type Range = 7 | 30 | 90;
+/** Growth pages (onboarding, Pro) can also show today, from local midnight. */
+export type GrowthRange = Range | 'today';
+
+/** "today so far" / "last 30 days", for sentences. */
+export function periodOf(range: GrowthRange): string {
+  return range === 'today' ? 'today so far' : `last ${range} days`;
+}
+
+/** The query string for a growth range: today carries the viewer's timezone. */
+export function rangeQuery(range: GrowthRange): string {
+  return range === 'today' ? `range=today&tz=${new Date().getTimezoneOffset()}` : `range=${range}`;
+}
 
 export function compact(n: number): string {
   if (Math.abs(n) >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
@@ -74,8 +86,18 @@ export function Hero({ pose, title, sub, right }: { pose: TeyPose; title: ReactN
   );
 }
 
-export function RangeSwitch({ value, onChange }: { value: Range; onChange: (r: Range) => void }) {
-  const opts: { v: Range; label: string }[] = [
+export function RangeSwitch<T extends GrowthRange = Range>({
+  value,
+  onChange,
+  today = false,
+}: {
+  value: T;
+  onChange: (r: T) => void;
+  /** Offer "Today" first (growth pages). */
+  today?: boolean;
+}) {
+  const opts: { v: GrowthRange; label: string }[] = [
+    ...(today ? [{ v: 'today' as const, label: 'Today' }] : []),
     { v: 7, label: '7 days' },
     { v: 30, label: '30 days' },
     { v: 90, label: '90 days' },
@@ -89,7 +111,7 @@ export function RangeSwitch({ value, onChange }: { value: Range; onChange: (r: R
           role="radio"
           aria-checked={value === o.v}
           className={`${h.segBtn} ${value === o.v ? h.segOn : ''}`}
-          onClick={() => onChange(o.v)}
+          onClick={() => onChange(o.v as T)}
         >
           {o.label}
         </button>
@@ -208,10 +230,21 @@ export interface SeriesTab {
 export function SeriesChart({ tabs, title }: { tabs: SeriesTab[]; title: string }) {
   const [k, setK] = useState(tabs[0].key);
   const tab = tabs.find((t) => t.key === k) ?? tabs[0];
+  // Hour buckets (Today) arrive as full ISO times; days as "YYYY-MM-DD".
+  const hourly = (tab.points[0]?.day.length ?? 0) > 10;
+  const hourOf = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric' });
   const many = tab.points.length > 31;
   const points = tab.points.map((p, i) => {
     const d = new Date(`${p.day}T12:00:00Z`);
     const showAxis = many ? i % 14 === 0 : tab.points.length > 10 ? i % 5 === 0 : true;
+    if (hourly) {
+      return {
+        key: p.day,
+        axis: i % 3 === 0 ? hourOf(p.day) : '',
+        label: `${hourOf(p.day)} – ${hourOf(new Date(new Date(p.day).getTime() + 3_600_000).toISOString())}`,
+        value: p.value,
+      };
+    }
     return {
       key: p.day,
       // Day numbers only: a bar slot is too narrow for "Sep 12". The span
@@ -224,7 +257,9 @@ export function SeriesChart({ tabs, title }: { tabs: SeriesTab[]; title: string 
   const total = tab.points.reduce((s, p) => s + p.value, 0);
   const fmt = (day?: string) =>
     day ? new Date(`${day}T12:00:00Z`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
-  const span = `${fmt(tab.points[0]?.day)} – ${fmt(tab.points[tab.points.length - 1]?.day)}`;
+  const span = hourly
+    ? `${tab.points[0] ? hourOf(tab.points[0].day) : ''} – now`
+    : `${fmt(tab.points[0]?.day)} – ${fmt(tab.points[tab.points.length - 1]?.day)}`;
   return (
     <Panel
       title={title}
@@ -250,7 +285,7 @@ export function SeriesChart({ tabs, title }: { tabs: SeriesTab[]; title: string 
       <p className={h.chartTotal}>
         <strong>{tab.summary ? tab.summary(tab.points) : tab.unit(total)}</strong> · {span}
       </p>
-      <Columns points={points} unit={tab.unit} caption={`${tab.label} per day`} tone={tab.tone} height={180} />
+      <Columns points={points} unit={tab.unit} caption={`${tab.label} per ${hourly ? 'hour' : 'day'}`} tone={tab.tone} height={180} />
     </Panel>
   );
 }

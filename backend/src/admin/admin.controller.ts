@@ -40,7 +40,7 @@ import {
   type ListCouponsQuery,
 } from './admin-coupons.service';
 import { AdminInsightsService, toRange } from './admin-insights.service';
-import { AdminGrowthService } from './admin-growth.service';
+import { AdminGrowthService, toGrowthRange, toTzOffset } from './admin-growth.service';
 import { ProPoolService, parseMonth } from '../pro/pool/pro-pool.service';
 
 interface AuthedUser {
@@ -127,8 +127,8 @@ export class AdminController {
   // ── Teyro HQ growth: onboarding and Pro ──────────────────────────────
 
   @Get('insights/onboarding')
-  insightOnboarding(@Query('range') range?: string) {
-    return this.growth.onboarding(toRange(range));
+  insightOnboarding(@Query('range') range?: string, @Query('tz') tz?: string) {
+    return this.growth.onboarding(toGrowthRange(range), toTzOffset(tz));
   }
 
   @Get('insights/onboarding/journeys')
@@ -145,8 +145,8 @@ export class AdminController {
   }
 
   @Get('insights/pro')
-  insightPro(@Query('range') range?: string) {
-    return this.growth.pro(toRange(range));
+  insightPro(@Query('range') range?: string, @Query('tz') tz?: string) {
+    return this.growth.pro(toGrowthRange(range), toTzOffset(tz));
   }
 
   /** Work a finished month's creator pool out as a draft (body: { month: '2026-10' }). */

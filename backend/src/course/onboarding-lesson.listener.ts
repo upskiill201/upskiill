@@ -30,6 +30,9 @@ export class OnboardingLessonListener {
     try {
       await this.courses.enrollInCourse(event.userId, event.courseId);
 
+      // The gift for coming this far: enrolled, nothing played yet.
+      if (event.mode === 'GIFT') return;
+
       if (event.mode === 'TASTE') {
         await this.courses.recordLessonOpen(event.userId, event.courseId, event.lessonId);
         return;

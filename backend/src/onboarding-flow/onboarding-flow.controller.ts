@@ -48,8 +48,8 @@ export class LessonClaimDto {
   lessonId: string;
 
   @IsOptional()
-  @IsIn(['LESSON', 'TASTE', 'PLACEMENT'])
-  mode?: 'LESSON' | 'TASTE' | 'PLACEMENT';
+  @IsIn(['LESSON', 'TASTE', 'PLACEMENT', 'GIFT'])
+  mode?: 'LESSON' | 'TASTE' | 'PLACEMENT' | 'GIFT';
 
   @IsOptional()
   @ValidateNested()

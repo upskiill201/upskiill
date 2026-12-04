@@ -18,8 +18,12 @@ export const ONBOARDING_CHEST = { coins: 20, streakFreezes: 1 } as const;
  *              is started, not finished, and opens at card 2 after signup
  *   PLACEMENT  the course's placement test; the result places them at signup
  *   LESSON     the whole of lesson 1 (older clients)
+ *   GIFT       nothing played (founder, 2026-12-04: the taste lesson was cut,
+ *              it lost 29% of everyone who reached it). The gift chest for
+ *              coming this far: enrols them and pays the chest at signup;
+ *              lesson 1 is untouched and opens from the start.
  */
-export type OnboardingClaimMode = 'LESSON' | 'TASTE' | 'PLACEMENT';
+export type OnboardingClaimMode = 'LESSON' | 'TASTE' | 'PLACEMENT' | 'GIFT';
 
 /** Event the course module settles into the new account. */
 export const ONBOARDING_LESSON_SETTLED = 'onboarding.lesson_settled';
@@ -55,6 +59,31 @@ export interface CatalogCourse {
   /** Offers the placement test ("I already know some"). */
   placement: boolean;
   firstLesson: { id: string; title: string; durationMinutes: number; exercises: number };
+  /**
+   * The value story (founder, 2026-12-04: show them what they'll be able to
+   * do and build, not features). Straight from the course's own authored
+   * fields, never invented: null / [] when a creator left them empty.
+   */
+  subtitle: string | null;
+  /** "The one concrete thing they can do after, as an action." */
+  endOutcome: string | null;
+  outcomes: string[];
+  skills: string[];
+  /** Things the learner makes (creator courses' "real outputs"). */
+  realOutputs: string[];
+  /** Every published lesson's minutes, for "the whole course by {date}". */
+  totalMinutes: number;
+  /** Each chapter's title and goal ("what you can DO after it"). */
+  chapterGoals: { title: string; goal: string | null }[];
+}
+
+/** A JSON array of non-empty strings, trimmed and capped. */
+function strings(v: unknown, max: number, len = 160): string[] {
+  if (!Array.isArray(v)) return [];
+  return v
+    .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+    .map((x) => (x.trim().length > len ? `${x.trim().slice(0, len - 1)}…` : x.trim()))
+    .slice(0, max);
 }
 
 type Blocks = { apply?: unknown };
@@ -110,10 +139,17 @@ export class OnboardingFlowService {
         thumbnailUrl: true,
         isOriginal: true,
         createdAt: true,
+        subtitle: true,
+        endOutcome: true,
+        outcomes: true,
+        skills: true,
+        realOutputs: true,
         track: { select: { slug: true } },
         sections: {
           orderBy: { orderIndex: 'asc' },
           select: {
+            title: true,
+            goal: true,
             lessons: {
               where: { status: 'published' },
               orderBy: { orderIndex: 'asc' },
@@ -161,6 +197,19 @@ export class OnboardingFlowService {
           durationMinutes: Math.max(1, first.durationMinutes || 3),
           exercises,
         },
+        subtitle: c.subtitle?.trim() || null,
+        endOutcome: c.endOutcome?.trim() || null,
+        outcomes: strings(c.outcomes, 6),
+        skills: strings(c.skills, 8, 40),
+        realOutputs: strings(c.realOutputs, 4),
+        totalMinutes: c.sections.reduce(
+          (m, s) => m + s.lessons.reduce((n, l) => n + Math.max(1, l.durationMinutes || 3), 0),
+          0,
+        ),
+        chapterGoals: c.sections
+          .filter((s) => s.lessons.length > 0)
+          .slice(0, 20)
+          .map((s) => ({ title: s.title, goal: s.goal?.trim() || null })),
       });
     }
     this.catalogCache = { at: Date.now(), courses: out };

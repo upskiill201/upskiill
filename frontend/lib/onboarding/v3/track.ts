@@ -99,3 +99,8 @@ export function trackOnboarding(
   }
   if (!timer) timer = setTimeout(() => flush(false), 1500);
 }
+
+/** Send what's queued now (before a client-side navigation away from onboarding). */
+export function flushOnboarding() {
+  flush(false);
+}

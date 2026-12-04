@@ -52,6 +52,11 @@ async function postClaim(body: Record<string, unknown>): Promise<LessonClaim | n
   }
 }
 
+/** The gift for coming this far: a claim with nothing played (mode GIFT). */
+export function requestGiftClaim(course: Pick<CatalogCourse, 'id' | 'firstLesson'>) {
+  return postClaim({ courseId: course.id, lessonId: course.firstLesson.id, mode: 'GIFT', stats: {} });
+}
+
 function Loading({ label }: { label: string }) {
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-[var(--bg-page)]" aria-busy="true" aria-label={label}>
@@ -280,16 +285,30 @@ export function PlacementStep(props: {
   );
 }
 
-/** Lines while the chest is being tapped open (it takes a few taps, by design). */
-const TAP_LINES = ['Tap the chest to open it.', 'Again!', 'One more!', 'Almost there!'];
+/** Lines while the chest is being tapped open. */
+const TAP_LINES = ['Tap to open it.', 'One more tap!', 'Here it comes…'];
+/**
+ * The .riv needs five clicks to open (TreasureChest's pacing notes). Asking
+ * for five taps felt slow (founder, 2026-12-04), so each tap feeds more than
+ * one: two taps open it. The chest queues and paces them itself.
+ */
+const CLICKS_PER_TAP = [2, 3];
 /** The chest opens on its own animation; past this many taps, something's wrong: open it anyway. */
 const TAPS_BEFORE_FALLBACK = 5;
 
 /** The gift: a real chest, tapped open, with real rewards held until signup. */
-export function ChestStep(props: { coins: number; streakFreezes: number; onContinue: () => void }) {
+export function ChestStep(props: {
+  name?: string;
+  coins: number;
+  streakFreezes: number;
+  onContinue: () => void;
+  /** Teyro HQ: the chest burst open, after this many learner taps. */
+  onOpened?: (taps: number) => void;
+}) {
   const reduce = useReducedMotion();
   const [revealed, setRevealed] = useState(false);
   const [taps, setTaps] = useState(0);
+  const tapsRef = useRef(0);
   const chest = useRef<TreasureChestHandle | null>(null);
   const revealedRef = useRef(false);
   const fallback = useRef<number | null>(null);
@@ -303,15 +322,23 @@ export function ChestStep(props: { coins: number; streakFreezes: number; onConti
     if (revealedRef.current) return;
     revealedRef.current = true;
     setRevealed(true);
+    props.onOpened?.(tapsRef.current);
     playChestRevealFanfare();
     celebrationHaptic('big');
     if (!reduce) fireConfetti({ particleCount: 90, spread: 80, origin: { y: 0.45 } });
   };
 
-  // Every tap (on the chest or the button) is one hit; the shakes grow with
-  // each, and the chest bursts open when its own animation says so.
+  // A learner's tap (on the chest or the button) feeds the chest one or more
+  // of its five clicks; it paces them stage by stage and bursts open on its
+  // own animation.
+  const tapChest = () => {
+    if (revealedRef.current) return;
+    const n = Math.min(taps, CLICKS_PER_TAP.length - 1);
+    for (let k = 0; k < CLICKS_PER_TAP[n]; k++) chest.current?.click();
+    tapsRef.current += 1;
+    setTaps((t) => t + 1);
+  };
   const onTap = (i: number) => {
-    setTaps(i);
     playHaptic(i >= 3 ? 'heavy' : 'medium');
     // Restarted on every tap, and long: the chest feeds a fast tapper's taps
     // in stage by stage, so it can still be opening ~7s after the last one.
@@ -325,10 +352,19 @@ export function ChestStep(props: { coins: number; streakFreezes: number; onConti
     <div className={css.screen}>
       <div className={`${css.body} flex flex-col`}>
         <Hero
-          title={revealed ? 'Your first gift!' : 'You unlocked a gift!'}
-          body={revealed ? "It's yours as soon as you save your progress." : TAP_LINES[Math.min(taps, TAP_LINES.length - 1)]}
+          title={revealed ? 'All yours!' : `A gift for coming this far${props.name ? `, ${props.name}` : ''}!`}
+          body={
+            revealed
+              ? 'Coins to spend in the shop and a freeze that saves your streak on a busy day. Save your progress to keep them.'
+              : `You set your goal and made your promise. That deserves a thank you. ${TAP_LINES[Math.min(taps, TAP_LINES.length - 1)]}`
+          }
           art={
-            <div className="relative w-[min(72vw,300px)] h-[min(38dvh,300px)]">
+            <div
+              className="relative w-[min(72vw,300px)] h-[min(34dvh,300px)] cursor-pointer"
+              onClick={tapChest}
+              aria-hidden="true"
+            >
+              {/* Taps go through tapChest (several clicks each), not the canvas. */}
               <TreasureChest
                 ref={chest}
                 rewardType="coins"
@@ -336,7 +372,7 @@ export function ChestStep(props: { coins: number; streakFreezes: number; onConti
                 onTap={onTap}
                 onRewardReveal={reveal}
                 onError={() => reveal()}
-                className="w-full h-full"
+                className="w-full h-full pointer-events-none"
               />
             </div>
           }
@@ -360,8 +396,8 @@ export function ChestStep(props: { coins: number; streakFreezes: number; onConti
               Continue
             </Btn>
           ) : (
-            <Btn variant="green" onClick={() => chest.current?.click()}>
-              {taps === 0 ? 'Tap to open' : 'Tap!'}
+            <Btn variant="green" onClick={() => tapChest()}>
+              {taps === 0 ? 'Open my gift' : 'Tap!'}
             </Btn>
           )}
         </div>

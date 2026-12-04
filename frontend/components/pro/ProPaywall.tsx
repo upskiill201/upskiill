@@ -104,6 +104,7 @@ type View =
 const TEY = '/User onbarding Assets/tey';
 /** Teyro's own illustrations (components/art), never a stock icon. */
 const BENEFIT_ART: Record<string, ArtName> = {
+  course: 'trophy',
   courses: 'books',
   limit: 'infinity',
   hearts: 'heart',
@@ -256,7 +257,8 @@ export default function ProPaywall({
         ? `Your ${renewals.length} course plans stop renewing once Pro is paid for. You keep each one until it ends, at no extra charge.`
         : null;
   const headline = headlineFor(moment, context);
-  const benefits = benefitsFor(moment);
+  const benefits = benefitsFor(moment, context);
+  const value = context.value ?? null;
 
   const openSheet = useCallback(
     (plan: ProPlan, opts: { offer?: OfferView | null; trial?: boolean } = {}) => {
@@ -433,10 +435,49 @@ export default function ProPaywall({
   const trialEnd = new Date(Date.now() + trialDays * 86_400_000);
   const reminder = new Date(trialEnd.getTime() - 2 * 86_400_000);
 
+  // The plans view's button lives outside the scroll (founder, 2026-12-04:
+  // "the cta button is stable"): pinned to the bottom on every screen size,
+  // never scrolled past, never jumping when the content above changes.
+  const dock =
+    view === 'plans' ? (
+      <div className={styles.dock}>
+        <div className={styles.dockInner}>
+          <button
+            type="button"
+            className={`${styles.cta} ${styles.ctaGreen}`}
+            onClick={() => openSheet(selected)}
+            disabled={!plans.checkoutReady}
+          >
+            {ctaFor({ trial: trialEligible, trialDays, plan: selected, dueTodayMinor: chosen.priceMinor })}
+          </button>
+          <p className={styles.reassure}>
+            {!plans.checkoutReady
+              ? 'Card payments are switched off in this environment.'
+              : trialEligible
+                ? `No charge today. ${formatPrice(chosen.priceMinor)} on ${formatDay(trialEnd)}. Cancel anytime in 2 taps.`
+                : 'Cancel anytime in 2 taps.'}
+          </p>
+          {plans.mobileMoney.enabled && (
+            <button
+              type="button"
+              className={styles.ghostLink}
+              onClick={() => {
+                setView('momo');
+                void track('MOBILE_MONEY_OPEN', { plan: selected });
+              }}
+            >
+              <Art name="wallet" size={22} /> Pay with Mobile Money instead
+            </button>
+          )}
+        </div>
+      </div>
+    ) : null;
+
   return (
     <Shell
       onClose={view === 'plans' ? close : () => onDismiss('closed')}
       showClose={!locked && showClose && view !== 'success'}
+      dock={dock}
     >
       <AnimatePresence mode="wait">
         <motion.div
@@ -462,25 +503,63 @@ export default function ProPaywall({
               <h1 className={styles.title}>{headline.title}</h1>
               <p className={styles.subtitle}>{headline.sub}</p>
 
-              <ul className={styles.benefits}>
-                {benefits.map((b, i) => {
-                  const art = BENEFIT_ART[b.key] ?? 'spark';
-                  return (
-                    <motion.li
-                      key={b.key}
-                      className={styles.benefit}
-                      initial={reduce ? false : { opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 + i * 0.07 }}
-                    >
-                      <span className={styles.benefitIcon}>
-                        <Art name={art} size={34} />
+              {value && (value.outcome || (value.builds?.length ?? 0) > 0) && (
+                <motion.section
+                  className={styles.outcome}
+                  aria-label="Where this takes you"
+                  initial={reduce ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 }}
+                >
+                  <p className={styles.kicker}>Where this takes you</p>
+                  {value.outcome && <p className={styles.outcomeText}>{value.outcome}</p>}
+                  {(value.builds?.length ?? 0) > 0 && (
+                    <ul className={styles.builds}>
+                      {value.builds!.map((b, i) => (
+                        <li key={b}>
+                          <Art name={i === 0 ? 'laptop' : i === 1 ? 'rocket' : 'spark'} size={30} />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {value.finishDate && (
+                    <p className={styles.finish}>
+                      <Art name="trophy" size={26} />
+                      <span>
+                        The whole course by <strong>{value.finishDate}</strong>
+                        {value.minutesPerDay ? ` at ${value.minutesPerDay} min a day` : ''}
                       </span>
-                      <strong title={b.body}>{b.title}</strong>
-                    </motion.li>
-                  );
-                })}
-              </ul>
+                    </p>
+                  )}
+                </motion.section>
+              )}
+
+              <section aria-label="What Pro gives you">
+                {value && <p className={styles.kicker}>What Pro gives you</p>}
+                <ul className={styles.benefits}>
+                  {benefits.map((b, i) => {
+                    const art = BENEFIT_ART[b.key] ?? 'spark';
+                    return (
+                      <motion.li
+                        key={b.key}
+                        className={styles.benefit}
+                        initial={reduce ? false : { opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.15 + i * 0.06 }}
+                      >
+                        <span className={styles.benefitIcon}>
+                          <Art name={art} size={34} />
+                        </span>
+                        <span>
+                          <strong>{b.title}</strong>
+                          <span className={styles.benefitBody}>{b.body}</span>
+                        </span>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+              </section>
 
               <div className={styles.planCards} role="radiogroup" aria-label="Choose a plan">
                 <PlanCard
@@ -516,36 +595,6 @@ export default function ProPaywall({
                   interval={selected === 'YEARLY' ? 'year' : 'month'}
                 />
               )}
-
-              <div className={styles.ctaDock}>
-                <button
-                  type="button"
-                  className={`${styles.cta} ${styles.ctaGreen}`}
-                  onClick={() => openSheet(selected)}
-                  disabled={!plans.checkoutReady}
-                >
-                  {ctaFor({ trial: trialEligible, trialDays, plan: selected, dueTodayMinor: chosen.priceMinor })}
-                </button>
-                <p className={styles.reassure}>
-                  {!plans.checkoutReady
-                    ? 'Card payments are switched off in this environment.'
-                    : trialEligible
-                      ? `No charge today. ${formatPrice(chosen.priceMinor)} on ${formatDay(trialEnd)}. Cancel anytime in 2 taps.`
-                      : 'Cancel anytime in 2 taps.'}
-                </p>
-                {plans.mobileMoney.enabled && (
-                  <button
-                    type="button"
-                    className={styles.ghostLink}
-                    onClick={() => {
-                      setView('momo');
-                      void track('MOBILE_MONEY_OPEN', { plan: selected });
-                    }}
-                  >
-                    <Art name="wallet" size={22} /> Pay with Mobile Money instead
-                  </button>
-                )}
-              </div>
 
               {renewalNote && <p className={styles.fine}>{renewalNote}</p>}
               <p className={styles.fine}>
@@ -900,7 +949,18 @@ export default function ProPaywall({
   );
 }
 
-function Shell({ children, onClose, showClose }: { children: React.ReactNode; onClose: () => void; showClose: boolean }) {
+function Shell({
+  children,
+  onClose,
+  showClose,
+  dock,
+}: {
+  children: React.ReactNode;
+  onClose: () => void;
+  showClose: boolean;
+  /** Pinned below the scroll (the plans view's button). */
+  dock?: React.ReactNode;
+}) {
   return (
     <div className={styles.backdrop} role="dialog" aria-modal="true" aria-label="Teyro Pro">
       <div className={styles.glow} aria-hidden />
@@ -919,7 +979,8 @@ function Shell({ children, onClose, showClose }: { children: React.ReactNode; on
           </motion.button>
         )}
       </AnimatePresence>
-      <div className={styles.scroll}>{children}</div>
+      <div className={`${styles.scroll} ${dock ? styles.scrollDocked : ''}`}>{children}</div>
+      {dock}
     </div>
   );
 }

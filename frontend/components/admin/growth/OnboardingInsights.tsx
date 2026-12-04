@@ -27,7 +27,9 @@ import {
   ago,
   compact,
   hq as h,
-  type Range,
+  periodOf,
+  rangeQuery,
+  type GrowthRange,
   type Stat,
 } from '@/components/admin/hq/HQ';
 import g from '@/components/admin/hq/growth.module.css';
@@ -43,9 +45,17 @@ interface Segment {
 }
 
 interface OnboardingInsights {
-  range: Range;
+  range: GrowthRange;
+  hourly?: boolean;
   totals: {
     started: Stat;
+    wentProStat: Stat;
+    sawPaywall: number;
+    paywallPct: number;
+    gift: number;
+    giftOpened: number;
+    nameSkipped: number;
+    logins: number;
     lessonStarted: number;
     lessonDone: number;
     signedUp: Stat;
@@ -114,10 +124,10 @@ function SegmentPanel({ title, note, rows, answers = true }: { title: string; no
 }
 
 export function OnboardingInsights() {
-  const [range, setRange] = useState<Range>(30);
+  const [range, setRange] = useState<GrowthRange>(30);
   const [filter, setFilter] = useState<string>('all');
   const [page, setPage] = useState(1);
-  const { data, error, mutate } = useAdminData<OnboardingInsights>(`/api/admin/insights/onboarding?range=${range}`);
+  const { data, error, mutate } = useAdminData<OnboardingInsights>(`/api/admin/insights/onboarding?${rangeQuery(range)}`);
   const journeys = useAdminData<Journeys>(
     `/api/admin/insights/onboarding/journeys?page=${page}${filter === 'all' ? '' : `&status=${filter}`}`,
   );
@@ -126,7 +136,9 @@ export function OnboardingInsights() {
   if (!data) return <Skeleton />;
 
   const t = data.totals;
-  const period = `last ${range} days`;
+  const period = periodOf(range);
+  const isToday = range === 'today';
+  const vs = isToday ? 'vs the same hours yesterday' : undefined;
   const worst = [...data.screens].filter((s) => s.reached >= 3).sort((a, b) => b.stoppedPct - a.stoppedPct).slice(0, 3);
   const hot = new Set(worst.filter((s) => s.stopped > 0).map((s) => s.step));
   const maxStopped = Math.max(1, ...data.screens.map((s) => s.stoppedPct));
@@ -136,8 +148,8 @@ export function OnboardingInsights() {
       <Hero
         pose="pointing"
         title="Onboarding"
-        sub={`${compact(t.started.value)} people opened onboarding in the ${period}. Who finishes, where the rest stop, and why.`}
-        right={<RangeSwitch value={range} onChange={setRange} />}
+        sub={`${compact(t.started.value)} ${t.started.value === 1 ? 'person' : 'people'} opened onboarding ${isToday ? 'today so far' : `in the ${period}`}${vs ? ` (${vs})` : ''}. Who finishes, where the rest stop, and why.`}
+        right={<RangeSwitch value={range} onChange={setRange} today />}
       />
 
       <div className={h.tiles}>
@@ -161,14 +173,15 @@ export function OnboardingInsights() {
         <Tile
           icon={<Glyph name="crown" size={19} />}
           tone="var(--warning)"
-          label="Started Pro there"
+          label="Started the trial or Pro"
           value={compact(t.wentPro)}
-          foot={t.started.value ? <>{Math.round((t.wentPro / t.started.value) * 1000) / 10}% of starters</> : 'No one yet'}
+          stat={t.wentProStat}
+          foot={t.sawPaywall ? <>{t.paywallPct}% of the {compact(t.sawPaywall)} who saw the paywall</> : 'No one saw the paywall yet'}
         />
       </div>
 
       <SeriesChart
-        title={`Every day, ${period}`}
+        title={isToday ? 'Every hour, today so far' : `Every day, ${period}`}
         tabs={[
           { key: 'started', label: 'Started', tone: 'var(--color-brand)', unit: (v) => `${compact(v)} started`, points: data.series.map((p) => ({ day: p.day, value: p.started })) },
           { key: 'completed', label: 'Finished', tone: 'var(--success-green)', unit: (v) => `${compact(v)} finished`, points: data.series.map((p) => ({ day: p.day, value: p.completed })) },
@@ -176,35 +189,40 @@ export function OnboardingInsights() {
       />
 
       <div className={h.grid2}>
-        <Panel title="How far people get" note={`Devices that started in the ${period}, followed through everything since`}>
+        <Panel title="How far people get" note={`Devices that started ${isToday ? 'today' : `in the ${period}`}, followed through everything since`}>
           <Funnel steps={data.funnel} />
         </Panel>
 
-        <Panel title="The first lesson" note="The taste of lesson 1, or the placement test">
+        {/* The taste lesson was cut on 2026-12-04: this panel follows the
+            close instead (gift → sign-up → paywall). */}
+        <Panel title="The close" note="The gift, the sign-up and the paywall, where the deal is made">
           <div className={h.bigNums}>
             <span className={h.bigNum}>
-              <strong style={{ color: 'var(--color-brand)' }}>{compact(t.lessonStarted)}</strong>
-              <span>Started it</span>
-              <em>of {compact(t.started.value)} starters</em>
+              <strong style={{ color: 'var(--warning)' }}>{t.paywallPct}%</strong>
+              <span>Paywall conversion</span>
+              <em>
+                {compact(t.wentPro)} of {compact(t.sawPaywall)} who saw it
+              </em>
             </span>
             <span className={h.bigNum}>
-              <strong style={{ color: 'var(--success-green)' }}>{t.lessonFinishPct}%</strong>
-              <span>Finished it</span>
-              <em>{compact(t.lessonDone)} people</em>
+              <strong style={{ color: 'var(--brand-purple)' }}>{t.gift ? Math.round((t.signedUp.value / t.gift) * 100) : 0}%</strong>
+              <span>Signed up after the gift</span>
+              <em>
+                {compact(t.signedUp.value)} of {compact(t.gift)}
+              </em>
             </span>
             <span className={h.bigNum}>
-              <strong style={{ color: 'var(--brand-purple)' }}>{compact(t.resumed)}</strong>
-              <span>Came back</span>
-              <em>resumed later</em>
+              <strong style={{ color: 'var(--success-green)' }}>{compact(t.giftOpened)}</strong>
+              <span>Opened the gift</span>
+              <em>of {compact(t.gift)} who reached it</em>
             </span>
           </div>
           <p className={h.note}>
-            {data.paths.length > 0
-              ? `Paths chosen: ${data.paths.map((p) => `${answerLabel(p.path)} ${p.count}`).join(' · ')}. `
-              : ''}
             {data.signupMethods.length > 0
-              ? `Signed up with ${data.signupMethods.map((m) => `${answerLabel(m.method)} ${m.count}`).join(' · ')}.`
-              : 'No signups yet.'}
+              ? `Signed up with ${data.signupMethods.map((m) => `${answerLabel(m.method)} ${m.count}`).join(' · ')}. `
+              : 'No signups yet. '}
+            {data.paths.length > 0 ? `Said they know: ${data.paths.map((p) => `${answerLabel(p.path)} ${p.count}`).join(' · ')}. ` : ''}
+            {`Skipped their name: ${compact(t.nameSkipped)}. Logged in from Welcome (not counted as drop-offs): ${compact(t.logins)}. Came back later: ${compact(t.resumed)}.`}
           </p>
         </Panel>
       </div>

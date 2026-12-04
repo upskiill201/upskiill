@@ -1,7 +1,33 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
-import type { InsightRange, Stat } from './admin-insights.service';
+import { toRange, type InsightRange, type Stat } from './admin-insights.service';
+
+/**
+ * Growth pages also offer "today" (founder, 2026-12-04): from midnight in the
+ * viewer's own timezone until now, compared with the same hours yesterday,
+ * charted hour by hour.
+ */
+export type GrowthRange = InsightRange | 'today';
+
+export function toGrowthRange(v: unknown): GrowthRange {
+  return v === 'today' ? 'today' : toRange(v);
+}
+
+/** Minutes behind UTC, as the browser's getTimezoneOffset() gives it. */
+export function toTzOffset(v: unknown): number {
+  const m = Math.round(Number(v));
+  return Number.isFinite(m) ? Math.max(-840, Math.min(840, m)) : 0;
+}
+
+interface GrowthWindow {
+  from: Date;
+  to: Date;
+  prevFrom: Date;
+  prevTo: Date;
+  /** Chart buckets: "YYYY-MM-DD" days, or ISO hour starts for today. */
+  hourly: boolean;
+}
 
 /**
  * Teyro HQ — growth: who finishes onboarding (and where and why the rest
@@ -42,6 +68,26 @@ function dayKeys(fromMs: number, toMs = Date.now()): string[] {
   return out;
 }
 
+export function windowOf(range: GrowthRange, tzOffsetMin: number, nowMs = Date.now()): GrowthWindow {
+  const to = new Date(nowMs);
+  if (range === 'today') {
+    const shift = tzOffsetMin * 60_000;
+    const localMidnight = Math.floor((nowMs - shift) / DAY) * DAY;
+    const from = new Date(localMidnight + shift);
+    return { from, to, prevFrom: new Date(from.getTime() - DAY), prevTo: new Date(nowMs - DAY), hourly: true };
+  }
+  const from = new Date(nowMs - range * DAY);
+  return { from, to, prevFrom: new Date(from.getTime() - range * DAY), prevTo: from, hourly: false };
+}
+
+const HOUR = 3_600_000;
+/** Every hour start from `fromMs` (floored) to `toMs`, as ISO strings. */
+function hourKeys(fromMs: number, toMs: number): string[] {
+  const out: string[] = [];
+  for (let t = Math.floor(fromMs / HOUR) * HOUR; t <= toMs; t += HOUR) out.push(new Date(t).toISOString().slice(0, 13) + ':00:00Z');
+  return out;
+}
+
 /** The cohort of devices whose first onboarding event falls in [from, to). */
 const cohort = (from: Date, to: Date) => Prisma.sql`
   cohort AS (
@@ -56,6 +102,14 @@ const LIVE_PAID = Prisma.sql`s.status IN ('ACTIVE', 'PAST_DUE') AND s."hasPaid" 
 
 interface Headline {
   started: bigint;
+  got_started: bigint;
+  picked: bigint;
+  committed: bigint;
+  gift: bigint;
+  gift_opened: bigint;
+  saw_paywall: bigint;
+  name_skipped: bigint;
+  logins: bigint;
   lesson_started: bigint;
   lesson_done: bigint;
   signed_up: bigint;
@@ -94,6 +148,14 @@ export class AdminGrowthService {
       WITH ${cohort(from, to)}
       SELECT
         (SELECT COUNT(*) FROM cohort) AS started,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step = 'intro') AS got_started,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step = 'name') AS picked,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'ANSWER' AND step = 'commit') AS committed,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step = 'chest') AS gift,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'ANSWER' AND "answerKey" = 'chest') AS gift_opened,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step = 'paywall') AS saw_paywall,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'ANSWER' AND "answerKey" = 'name' AND "answerValue" = 'skipped') AS name_skipped,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'ANSWER' AND "answerKey" = 'login') AS logins,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'LESSON_START') AS lesson_started,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'LESSON_DONE') AS lesson_done,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'SIGNUP') AS signed_up,
@@ -103,16 +165,18 @@ export class AdminGrowthService {
       FROM ev`).then((r) => r[0]);
   }
 
-  onboarding(range: InsightRange) {
-    return this.cached(`onboarding:${range}`, async () => {
-      const now = new Date();
-      const since = new Date(now.getTime() - range * DAY);
-      const before = new Date(since.getTime() - range * DAY);
+  onboarding(range: GrowthRange, tzOffsetMin = 0) {
+    return this.cached(`onboarding:${range}:${range === 'today' ? tzOffsetMin : ''}`, async () => {
+      const w = windowOf(range, tzOffsetMin);
+      const now = w.to;
+      const since = w.from;
+      const bucket = w.hourly ? Prisma.sql`'hour'` : Prisma.sql`'day'`;
+      const bucketFmt = w.hourly ? Prisma.sql`'YYYY-MM-DD"T"HH24:00:00"Z"'` : Prisma.sql`'YYYY-MM-DD'`;
 
       const [cur, prev, screens, quitReasons, quitSteps, segments, startedByDay, completedByDay, signupMethods, paths] =
         await Promise.all([
           this.headline(since, now),
-          this.headline(before, since),
+          this.headline(w.prevFrom, w.prevTo),
           this.q<{ step: string; idx: number | null; reached: bigint; stopped: bigint; median_ms: number | null; backs: bigint }>(Prisma.sql`
             WITH ${cohort(since, now)},
             reach AS (
@@ -128,7 +192,12 @@ export class AdminGrowthService {
               SELECT DISTINCT ON ("anonymousId") "anonymousId", step
               FROM ev WHERE type = 'VIEW' ORDER BY "anonymousId", "createdAt" DESC
             ),
-            done AS (SELECT DISTINCT "anonymousId" FROM ev WHERE type = 'COMPLETE'),
+            -- Finished, or left on purpose to log in to an account they already
+            -- have ("I already have an account"): neither is a drop-off.
+            done AS (
+              SELECT DISTINCT "anonymousId" FROM ev
+              WHERE type = 'COMPLETE' OR (type = 'ANSWER' AND "answerKey" = 'login')
+            ),
             stopped AS (
               SELECT l.step, COUNT(*) AS stopped FROM last_view l
               WHERE NOT EXISTS (SELECT 1 FROM done d WHERE d."anonymousId" = l."anonymousId")
@@ -164,11 +233,11 @@ export class AdminGrowthService {
             UNION ALL
             SELECT 'course', course, COUNT(*), COUNT(*) FILTER (WHERE signed_up), COUNT(*) FILTER (WHERE completed) FROM person GROUP BY 2`),
           this.q<{ d: string; c: bigint }>(Prisma.sql`
-            SELECT to_char(date_trunc('day', started), 'YYYY-MM-DD') AS d, COUNT(*) AS c
+            SELECT to_char(date_trunc(${bucket}, started), ${bucketFmt}) AS d, COUNT(*) AS c
             FROM (SELECT MIN("createdAt") AS started FROM onboarding_events GROUP BY "anonymousId") x
             WHERE started >= ${since} GROUP BY 1`),
           this.q<{ d: string; c: bigint }>(Prisma.sql`
-            SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS d, COUNT(DISTINCT "anonymousId") AS c
+            SELECT to_char(date_trunc(${bucket}, "createdAt"), ${bucketFmt}) AS d, COUNT(DISTINCT "anonymousId") AS c
             FROM onboarding_events WHERE type = 'COMPLETE' AND "createdAt" >= ${since} GROUP BY 1`),
           this.q<{ v: string | null; c: bigint }>(Prisma.sql`
             WITH ${cohort(since, now)}
@@ -176,7 +245,7 @@ export class AdminGrowthService {
           this.q<{ v: string | null; c: bigint }>(Prisma.sql`
             WITH ${cohort(since, now)}
             SELECT "answerValue" AS v, COUNT(DISTINCT "anonymousId") AS c FROM ev
-            WHERE type = 'ANSWER' AND "answerKey" = 'path' GROUP BY 1 ORDER BY 2 DESC`),
+            WHERE type = 'ANSWER' AND "answerKey" = 'experienceLevel' GROUP BY 1 ORDER BY 2 DESC`),
         ]);
 
       const courseIds = segments.filter((s) => s.dim === 'course' && s.v).map((s) => s.v as string);
@@ -201,16 +270,27 @@ export class AdminGrowthService {
 
       const startedMap = new Map(startedByDay.map((r) => [r.d, n(r.c)]));
       const completedMap = new Map(completedByDay.map((r) => [r.d, n(r.c)]));
-      const series = dayKeys(since.getTime(), now.getTime()).map((d) => ({
+      const keys = w.hourly ? hourKeys(since.getTime(), now.getTime()) : dayKeys(since.getTime(), now.getTime());
+      const series = keys.map((d) => ({
         day: d,
         started: startedMap.get(d) ?? 0,
         completed: completedMap.get(d) ?? 0,
       }));
+      const sawPaywall = n(cur.saw_paywall);
 
       return {
         range,
+        hourly: w.hourly,
+        window: { from: since.toISOString(), to: now.toISOString() },
         totals: {
           started: stat(started, n(prev.started)),
+          wentProStat: stat(n(cur.went_pro), n(prev.went_pro)),
+          sawPaywall,
+          paywallPct: pct(n(cur.went_pro), sawPaywall),
+          giftOpened: n(cur.gift_opened),
+          gift: n(cur.gift),
+          nameSkipped: n(cur.name_skipped),
+          logins: n(cur.logins),
           lessonStarted: n(cur.lesson_started),
           lessonDone: n(cur.lesson_done),
           signedUp: stat(n(cur.signed_up), n(prev.signed_up)),
@@ -221,14 +301,19 @@ export class AdminGrowthService {
           completionPct: pct(n(cur.completed), started),
           lessonFinishPct: pct(n(cur.lesson_done), n(cur.lesson_started)),
         },
+        // The flow since 2026-12-04 (taste lesson cut): every step a real
+        // screen or event, so each bar is "got at least this far".
         funnel: [
-          { key: 'started', label: 'Opened onboarding', count: started, pctOfSignups: 100 },
-          { key: 'lesson', label: 'Started the lesson or test', count: n(cur.lesson_started), pctOfSignups: pct(n(cur.lesson_started), started) },
-          { key: 'lessonDone', label: 'Finished it', count: n(cur.lesson_done), pctOfSignups: pct(n(cur.lesson_done), started) },
-          { key: 'signup', label: 'Saved progress (signed up)', count: n(cur.signed_up), pctOfSignups: pct(n(cur.signed_up), started) },
-          { key: 'complete', label: 'Finished onboarding', count: n(cur.completed), pctOfSignups: pct(n(cur.completed), started) },
-          { key: 'pro', label: 'Started Pro', count: n(cur.went_pro), pctOfSignups: pct(n(cur.went_pro), started) },
-        ],
+          { key: 'started', label: 'Opened onboarding', count: started },
+          { key: 'getStarted', label: 'Tapped Get started', count: n(cur.got_started) },
+          { key: 'picked', label: 'Picked a course', count: n(cur.picked) },
+          { key: 'committed', label: 'Made the promise', count: n(cur.committed) },
+          { key: 'gift', label: 'Reached the gift', count: n(cur.gift) },
+          { key: 'signup', label: 'Signed up', count: n(cur.signed_up) },
+          { key: 'paywall', label: 'Saw the paywall', count: sawPaywall },
+          { key: 'pro', label: 'Started the trial or Pro', count: n(cur.went_pro) },
+          { key: 'complete', label: 'Entered the app', count: n(cur.completed) },
+        ].map((f) => ({ ...f, pctOfSignups: pct(f.count, started) })),
         screens: screens.map((s) => {
           const reached = n(s.reached);
           const stopped = n(s.stopped);
@@ -350,11 +435,13 @@ export class AdminGrowthService {
 
   /* ─── Pro & payments ──────────────────────────────────────────────────── */
 
-  pro(range: InsightRange) {
-    return this.cached(`pro:${range}`, async () => {
-      const now = new Date();
-      const since = new Date(now.getTime() - range * DAY);
-      const before = new Date(since.getTime() - range * DAY);
+  pro(range: GrowthRange, tzOffsetMin = 0) {
+    return this.cached(`pro:${range}:${range === 'today' ? tzOffsetMin : ''}`, async () => {
+      const w = windowOf(range, tzOffsetMin);
+      const now = w.to;
+      const since = w.from;
+      const bucket = w.hourly ? Prisma.sql`'hour'` : Prisma.sql`'day'`;
+      const bucketFmt = w.hourly ? Prisma.sql`'YYYY-MM-DD"T"HH24:00:00"Z"'` : Prisma.sql`'YYYY-MM-DD'`;
 
       const [
         live,
@@ -390,12 +477,12 @@ export class AdminGrowthService {
             ORDER BY s.id, i."paidAt" DESC
           ) x`),
         this.money(since, now),
-        this.money(before, since),
+        this.money(w.prevFrom, w.prevTo),
         this.q<{ d: string; gross: bigint; payments: bigint }>(Prisma.sql`
-          SELECT to_char(date_trunc('day', "paidAt"), 'YYYY-MM-DD') AS d, SUM("amountPaidMinor") AS gross, COUNT(*) AS payments
+          SELECT to_char(date_trunc(${bucket}, "paidAt"), ${bucketFmt}) AS d, SUM("amountPaidMinor") AS gross, COUNT(*) AS payments
           FROM pro_invoices WHERE "paidAt" >= ${since} AND "amountPaidMinor" > 0 GROUP BY 1`),
         this.q<{ c: bigint }>(Prisma.sql`SELECT COUNT(*) AS c FROM pro_subscriptions WHERE "trialStart" >= ${since}`),
-        this.q<{ c: bigint }>(Prisma.sql`SELECT COUNT(*) AS c FROM pro_subscriptions WHERE "trialStart" >= ${before} AND "trialStart" < ${since}`),
+        this.q<{ c: bigint }>(Prisma.sql`SELECT COUNT(*) AS c FROM pro_subscriptions WHERE "trialStart" >= ${w.prevFrom} AND "trialStart" < ${w.prevTo}`),
         this.q<{ ended: bigint; converted: bigint; canceled: bigint }>(Prisma.sql`
           SELECT COUNT(*) AS ended,
             COUNT(*) FILTER (WHERE "hasPaid") AS converted,
@@ -502,7 +589,8 @@ export class AdminGrowthService {
       const mrrMinor = Math.round(n(mrrRows[0]?.mrr));
 
       const grossByDay = new Map(revenueByDay.map((r) => [r.d, n(r.gross)]));
-      const series = dayKeys(since.getTime(), now.getTime()).map((d) => ({ day: d, grossMinor: grossByDay.get(d) ?? 0 }));
+      const keys = w.hourly ? hourKeys(since.getTime(), now.getTime()) : dayKeys(since.getTime(), now.getTime());
+      const series = keys.map((d) => ({ day: d, grossMinor: grossByDay.get(d) ?? 0 }));
 
       const te = trialEnds[0];
       const outcomeOf = new Map(momentOutcomes.map((m) => [m.moment ?? 'unknown', m]));
@@ -532,6 +620,7 @@ export class AdminGrowthService {
 
       return {
         range,
+        hourly: w.hourly,
         now: {
           subscribers,
           activeTrials: count((r) => r.status === 'TRIALING'),

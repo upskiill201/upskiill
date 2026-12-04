@@ -68,6 +68,11 @@ export function loadV3(): OnboardingV3State {
       if ((parsed.step as string) === 'path') parsed.step = 'commit';
       if ((parsed.furthest as string) === 'path') parsed.furthest = 'commit';
     }
+    // The taste lesson was cut (2026-12-04): a save parked on any of its
+    // screens picks up at the gift chest, with brand new learners' path kept.
+    const CUT = ['lesson-intro', 'lesson', 'taste-done'];
+    if (CUT.includes(parsed?.step as string)) parsed.step = 'chest';
+    if (CUT.includes(parsed?.furthest as string)) parsed.furthest = 'chest';
     if (parsed?.schemaVersion !== 3 || !(parsed.step in STEP_INDEX)) return fresh();
     return parsed;
   } catch {

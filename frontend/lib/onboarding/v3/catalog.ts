@@ -20,6 +20,14 @@ export interface CatalogCourse {
   /** Offers the placement test ("I already know some"). */
   placement: boolean;
   firstLesson: { id: string; title: string; durationMinutes: number; exercises: number };
+  /** The value story, from the course's own fields (lib/onboarding/v3/value.ts). Optional: older servers don't send them. */
+  subtitle?: string | null;
+  endOutcome?: string | null;
+  outcomes?: string[];
+  skills?: string[];
+  realOutputs?: string[];
+  totalMinutes?: number;
+  chapterGoals?: { title: string; goal: string | null }[];
 }
 
 let cache: Promise<CatalogCourse[]> | null = null;

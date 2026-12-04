@@ -14,44 +14,139 @@ import { playOnboardingCue, resetCommitTicks } from '@/lib/audio/onboardingAudio
 import { duckOnboardingMusic } from '@/lib/audio/onboardingMusic';
 import { celebrationHaptic, playHaptic } from '@/lib/haptics';
 import { chapterOneFinish, type CatalogCourse } from '@/lib/onboarding/v3/catalog';
+import { buildsOf, canDoOf, courseFinish, day, goalWhy, headlineOutcome, isStory, monthDay, spanOf } from '@/lib/onboarding/v3/value';
 import { kitCss as css } from '@/components/kit/Kit';
 
-function day(d: Date) {
-  return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+
+/** A small section label inside the value screens. */
+function Kicker({ children }: { children: React.ReactNode }) {
+  return <p className="mb-2 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[var(--text-muted)]">{children}</p>;
 }
 
-/** "Here's what you'll get": only things the course really has. */
-export function OutcomeStep(props: { course: CatalogCourse; minutes: number }) {
+/** A row with a green tick: something they'll be able to do. */
+function Can({ text, i, reduce }: { text: string; i: number; reduce: boolean | null }) {
+  return (
+    <motion.li
+      className="flex items-start gap-3 text-[15.5px] font-bold leading-snug text-[var(--color-ink)]"
+      initial={reduce ? false : { opacity: 0, x: -12 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 0.2 + i * 0.08, duration: 0.25 }}
+    >
+      <span className="mt-[1px] grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[var(--success-green)] text-[var(--bg-page)]">
+        <Glyph name="check" size={14} strokeWidth={3.6} />
+      </span>
+      {text}
+    </motion.li>
+  );
+}
+
+/**
+ * "Here's what you'll get" (founder, 2026-12-04): the result first (what
+ * they'll be able to do and build, tied to their goal), then how Teyro gets
+ * them there. Only what the course's own fields say.
+ */
+export function OutcomeStep(props: { course: CatalogCourse; minutes: number; goalId?: string; goalPhrase?: string }) {
   const reduce = useReducedMotion();
   const c = props.course;
-  const facts: { art: ArtName; title: string; sub: string }[] = [
+  const headline = headlineOutcome(c);
+  const canDo = canDoOf(c, 4);
+  const builds = buildsOf(c, 3);
+  const why = goalWhy(props.goalId);
+  const how: { art: ArtName; title: string; sub: string }[] = [
+    isStory(c)
+      ? { art: 'book', title: 'Lessons that read like a story', sub: 'Follow characters through real problems, so you want to open the next one.' }
+      : { art: 'cards', title: `${c.totalLessons} bite-size lessons`, sub: `${c.chapters} ${c.chapters === 1 ? 'chapter' : 'chapters'}, about ${c.firstLesson.durationMinutes} minutes each` },
     {
-      art: 'cards',
-      title: `${c.totalLessons} bite-size lessons`,
-      sub: `${c.chapters} ${c.chapters === 1 ? 'chapter' : 'chapters'}, about ${c.firstLesson.durationMinutes} minutes each`,
+      art: 'target',
+      title: 'You do it, not just watch it',
+      sub: c.firstLesson.exercises > 0 ? `${c.firstLesson.exercises} hands-on questions in lesson 1 alone, with instant feedback.` : 'Real questions and practice in every lesson.',
     },
-    { art: 'target', title: 'Learn by doing', sub: 'Real questions and practice in every lesson' },
-    { art: 'calendar', title: 'A habit that sticks', sub: `${props.minutes} minutes a day, reminders at your time, a streak to keep` },
-    { art: 'certificate', title: 'A certificate when you finish', sub: 'With your name on it, ready to share' },
+    { art: 'calendar', title: 'A habit that sticks', sub: `${props.minutes} minutes a day, reminders at your time, a streak to keep.` },
+    { art: 'certificate', title: 'A certificate with your name', sub: 'Proof of what you can do, ready to share.' },
   ];
+
   return (
-    <ul className={css.facts}>
-      {facts.map((f, i) => (
-        <motion.li
-          key={f.title}
-          className={css.fact}
-          initial={reduce ? false : { opacity: 0, x: -16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.15 + i * 0.12, duration: 0.3 }}
+    <div className="flex flex-col gap-5">
+      {headline && (
+        <motion.div
+          className="rounded-[20px] border-2 p-4"
+          style={{
+            borderColor: 'color-mix(in srgb, var(--color-brand) 35%, var(--border))',
+            background: 'color-mix(in srgb, var(--color-brand) 7%, var(--bg-page))',
+            boxShadow: '0 4px 0 color-mix(in srgb, var(--color-brand) 35%, var(--border))',
+          }}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
         >
-          <Art name={f.art} size={52} />
-          <span>
-            <span className={`${css.factTitle} block`}>{f.title}</span>
-            <span className={`${css.factSub} block`}>{f.sub}</span>
-          </span>
-        </motion.li>
-      ))}
-    </ul>
+          <Kicker>By the end, you&apos;ll</Kicker>
+          <p className="text-[18px] font-extrabold leading-snug text-[var(--color-ink)]" style={{ fontFamily: 'var(--font-celebration), var(--font-jakarta), sans-serif' }}>
+            {headline}
+          </p>
+          {why && (
+            <p className="mt-3 flex items-start gap-2 text-[14px] font-semibold leading-snug text-[var(--text-secondary)]">
+              <Art name="target" size={24} />
+              <span>
+                {props.goalPhrase ? <strong className="text-[var(--color-ink)]">For your goal to {props.goalPhrase}: </strong> : null}
+                {why}
+              </span>
+            </p>
+          )}
+        </motion.div>
+      )}
+
+      {canDo.length > 0 && (
+        <section>
+          <Kicker>You&apos;ll be able to</Kicker>
+          <ul className="flex flex-col gap-2.5">
+            {canDo.map((t, i) => (
+              <Can key={t} text={t} i={i} reduce={reduce} />
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {builds.length > 0 && (
+        <section>
+          <Kicker>You&apos;ll build</Kicker>
+          <ul className="flex flex-col gap-2.5">
+            {builds.map((b, i) => (
+              <motion.li
+                key={b}
+                className={css.fact}
+                initial={reduce ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + i * 0.08, duration: 0.25 }}
+              >
+                <Art name={i === 0 ? 'laptop' : i === 1 ? 'rocket' : 'spark'} size={44} />
+                <span className={`${css.factTitle} block`}>{b}</span>
+              </motion.li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section>
+        <Kicker>How Teyro gets you there</Kicker>
+        <ul className={css.facts}>
+          {how.map((f, i) => (
+            <motion.li
+              key={f.title}
+              className={css.fact}
+              initial={reduce ? false : { opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.35 + i * 0.08, duration: 0.25 }}
+            >
+              <Art name={f.art} size={48} />
+              <span>
+                <span className={`${css.factTitle} block`}>{f.title}</span>
+                <span className={`${css.factSub} block`}>{f.sub}</span>
+              </span>
+            </motion.li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }
 
@@ -59,6 +154,9 @@ export function OutcomeStep(props: { course: CatalogCourse; minutes: number }) {
 export function ProjectionStep(props: { course: CatalogCourse; minutes: number }) {
   const reduce = useReducedMotion();
   const { days, date } = chapterOneFinish(props.course, props.minutes);
+  const finish = courseFinish(props.course, props.minutes);
+  const headline = headlineOutcome(props.course);
+  const builds = buildsOf(props.course, 2);
   const [drawn, setDrawn] = useState(false);
 
   useEffect(() => {
@@ -131,6 +229,44 @@ export function ProjectionStep(props: { course: CatalogCourse; minutes: number }
         {props.course.chapterOneLessons} lessons, about {props.course.chapterOneMinutes} minutes in all. That&apos;s {days}{' '}
         {days === 1 ? 'day' : 'days'} from now.
       </p>
+
+      {/* The finish line (founder, 2026-12-04): not just Chapter 1, the whole
+          course, and what they'll be able to do by then. Real minutes. */}
+      <motion.div
+        className="rounded-[20px] border-2 p-4"
+        style={{
+          borderColor: 'color-mix(in srgb, var(--success-green) 45%, var(--border))',
+          background: 'color-mix(in srgb, var(--success-green) 7%, var(--bg-page))',
+          boxShadow: '0 4px 0 color-mix(in srgb, var(--success-green) 45%, var(--border))',
+        }}
+        initial={reduce ? false : { opacity: 0, y: 12 }}
+        animate={{ opacity: drawn ? 1 : 0, y: drawn ? 0 : 12 }}
+        transition={{ delay: reduce ? 0 : 0.25, duration: 0.3 }}
+      >
+        <div className="flex items-center gap-3">
+          <Art name="trophy" size={52} />
+          <div>
+            <p className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-[var(--text-muted)]">The finish line</p>
+            <p className="text-[17px] font-extrabold leading-snug text-[var(--color-ink)]">
+              The whole course by {monthDay(finish.date)}
+            </p>
+            <p className="text-[13.5px] font-semibold text-[var(--text-secondary)]">
+              {props.course.totalLessons} lessons, {spanOf(finish.days)} at {props.minutes} min a day
+            </p>
+          </div>
+        </div>
+        {(headline || builds.length > 0) && (
+          <div className="mt-3 border-t-2 border-dashed border-[var(--border)] pt-3">
+            <p className="mb-2 text-[14px] font-extrabold text-[var(--color-ink)]">By then, you&apos;ll be able to:</p>
+            <ul className="flex flex-col gap-2">
+              {headline && <Can text={headline} i={0} reduce={reduce} />}
+              {builds.map((b, i) => (
+                <Can key={b} text={b} i={i + 1} reduce={reduce} />
+              ))}
+            </ul>
+          </div>
+        )}
+      </motion.div>
     </div>
   );
 }
@@ -251,7 +387,7 @@ export function PlanStep(props: { name?: string; goalPhrase?: string; courseTitl
   const pctText = useTransform(pct, (v) => `${Math.round(v)}%`);
 
   useEffect(() => {
-    const per = reduce ? 150 : 650;
+    const per = reduce ? 150 : 380;
     const timers = lines.map((_, i) =>
       window.setTimeout(() => {
         setShown(i + 1);
@@ -265,7 +401,7 @@ export function PlanStep(props: { name?: string; goalPhrase?: string; courseTitl
       playOnboardingCue('planReady');
       celebrationHaptic('soft');
       props.onDone();
-    }, total + 400);
+    }, total + 250);
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
       window.clearTimeout(end);
