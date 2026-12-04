@@ -193,7 +193,7 @@ export function SaveStep(props: {
         {view === 'options' && (
           <>
             <div className="rounded-[20px] border-2 border-[var(--border)] p-4" style={{ boxShadow: '0 4px 0 var(--border)' }}>
-              <p className="mb-3 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[var(--text-muted)]">Waiting for you</p>
+              <p className="mb-3 text-[12px] font-extrabold uppercase tracking-[0.12em] text-[var(--text-muted)]">Your plan, waiting for you</p>
               <ul className="flex flex-col gap-3">
                 {props.held.map((h) => (
                   <li key={h.label} className="flex items-center gap-3 text-[16px] font-extrabold text-[var(--color-ink)]">
@@ -204,16 +204,19 @@ export function SaveStep(props: {
               </ul>
             </div>
             {errorLine}
-            <Btn variant="outline" onClick={google} disabled={busy} className="!normal-case !tracking-normal">
+            {/* Google first and filled (founder, 2026-12-04: 1 in 3 stopped
+                here): one tap, no password, no code to wait for. */}
+            <Btn onClick={google} disabled={busy}>
               <span className="inline-flex items-center justify-center gap-3">
-                <FaGoogle aria-hidden="true" style={{ color: 'var(--color-brand)' }} /> Continue with Google
+                <FaGoogle aria-hidden="true" /> Continue with Google
               </span>
             </Btn>
-            <Btn onClick={() => go('email')}>
+            <Btn variant="outline" onClick={() => go('email')}>
               <span className="inline-flex items-center justify-center gap-2">
-                <Glyph name="mail" size={22} strokeWidth={2.6} /> Sign up with email
+                <Glyph name="mail" size={22} strokeWidth={2.6} /> Use my email
               </span>
             </Btn>
+            <p className="-mt-1 text-center text-[13px] font-semibold text-[var(--text-muted)]">Takes about 10 seconds.</p>
             <p className="text-center text-[14px] font-semibold text-[var(--text-secondary)]">
               Already have an account?{' '}
               <button type="button" onClick={props.onLogin} className="font-extrabold text-[var(--color-brand)]">

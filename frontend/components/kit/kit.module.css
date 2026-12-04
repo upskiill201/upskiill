@@ -5,23 +5,32 @@
  */
 
 .screen {
-  min-height: 100dvh;
+  /* App-shell layout (2026-12-04): the screen is exactly the visible
+     viewport and never scrolls itself; only .body scrolls. The footer is a
+     plain flex child, not sticky, so iOS Safari's collapsing toolbar and the
+     keyboard can't float it off the bottom (sticky footers on a scrolling
+     document were drifting on iPhones). */
+  position: fixed;
+  left: 0;
+  right: 0;
+  /* Follows the visual viewport (set by useVisualViewport in Kit.tsx), so
+     with the iOS keyboard open the button sits right above it. */
+  top: var(--ob-vt, 0px);
+  height: var(--ob-vh, 100dvh);
   display: flex;
   flex-direction: column;
   background: var(--bg-page);
   color: var(--color-ink);
   font-family: var(--font-jakarta), system-ui, sans-serif;
-  /* The chest's canvas is drawn wider than the screen (its art is scaled up
-     inside it). Clip, not hidden: hidden would make this a scroll container
-     and break the sticky footer. Without it the page widens and wobbles
-     sideways on a phone. */
-  overflow-x: clip;
+  /* The chest's canvas is drawn wider than the screen: clip it sideways. */
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 /* ── Top bar ───────────────────────────────────────────────────────────── */
 .top {
-  position: sticky;
-  top: 0;
+  flex: none;
+  position: relative;
   z-index: 5;
   background: var(--bg-page);
   padding: calc(env(safe-area-inset-top) + 10px) 16px 6px;
@@ -78,11 +87,15 @@
 
 /* ── Body ──────────────────────────────────────────────────────────────── */
 .body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 6px 16px 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Full-width scroller (scrollbar at the window edge) with a 640px column. */
+  padding: 6px max(16px, calc((100% - 608px) / 2)) 24px;
 }
 .center {
   display: flex;
@@ -458,8 +471,8 @@
 
 /* ── Footer ────────────────────────────────────────────────────────────── */
 .footer {
-  position: sticky;
-  bottom: 0;
+  flex: none;
+  position: relative;
   z-index: 5;
   padding: 14px 16px calc(env(safe-area-inset-bottom) + 14px);
   background: var(--bg-page);

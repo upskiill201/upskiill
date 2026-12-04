@@ -2,9 +2,9 @@
 
 /** The first two screens: the splash, and Duolingo's "Get started / I have an account". */
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { playOnboardingCue } from '@/lib/audio/onboardingAudio';
 import { playHaptic } from '@/lib/haptics';
 import { Art, type ArtName } from '@/components/art/Art';
@@ -14,7 +14,7 @@ import { Btn, kitCss as css } from '@/components/kit/Kit';
 export function SplashStep({ onDone }: { onDone: () => void }) {
   const reduce = useReducedMotion();
   useEffect(() => {
-    const t = window.setTimeout(onDone, reduce ? 300 : 1500);
+    const t = window.setTimeout(onDone, reduce ? 300 : 700);
     return () => window.clearTimeout(t);
   }, [onDone, reduce]);
   return (
@@ -27,7 +27,7 @@ export function SplashStep({ onDone }: { onDone: () => void }) {
       <motion.div
         initial={reduce ? false : { scale: 0.4, y: 40, opacity: 0 }}
         animate={{ scale: [0.4, 1.12, 1], y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, times: [0, 0.6, 1], ease: 'easeOut' }}
+        transition={{ duration: 0.5, times: [0, 0.6, 1], ease: 'easeOut' }}
       >
         <TeyMark size={132} priority className="rounded-[28px]" />
       </motion.div>
@@ -80,24 +80,91 @@ export function SkillOrbit({ teySrc = '/User onbarding Assets/tey/welcome.webp' 
   );
 }
 
-export function WelcomeStep({ onStart, onLogin }: { onStart: () => void; onLogin: () => void }) {
+/**
+ * What people come away with, not how the app works (founder, 2026-12-04:
+ * the welcome screen lost a quarter of everyone on "Learn real skills").
+ * Each one is a real Teyro course's result, so none of it is a made-up promise.
+ */
+const WELCOME_OUTCOMES = [
+  'write Python that really works',
+  'put AI to work in your day',
+  'negotiate without caving',
+  'ace your next job interview',
+  'build a budget you actually keep',
+  'lead a team with confidence',
+  'pitch any idea in 30 seconds',
+];
+
+const WELCOME_VALUE: { art: ArtName; title: string; sub: string }[] = [
+  { art: 'book', title: 'Lessons that read like stories', sub: 'Characters, stakes and twists you want to follow' },
+  { art: 'laptop', title: 'Real practice, real results', sub: 'You do the thing in every lesson, not just watch' },
+  { art: 'certificate', title: 'A certificate with your name', sub: 'Proof of what you can do, ready to share' },
+];
+
+function RotatingOutcome() {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    const id = window.setInterval(() => setI((n) => (n + 1) % WELCOME_OUTCOMES.length), 2400);
+    return () => window.clearInterval(id);
+  }, [reduce]);
   return (
-    <div className={css.screen} style={{ background: 'linear-gradient(180deg, var(--color-band) 0%, var(--bg-page) 62%)' }}>
-      <div className="flex-1 flex flex-col items-center justify-center gap-8 px-6 pt-10 text-center">
-        <SkillOrbit />
-        <div>
+    <span className="relative block min-h-[2.3em] text-[var(--color-brand)]">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={i}
+          className="block"
+          initial={reduce ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? undefined : { opacity: 0, y: -14 }}
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+        >
+          {WELCOME_OUTCOMES[i]}.
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+export function WelcomeStep({ onStart, onLogin }: { onStart: () => void; onLogin: () => void }) {
+  const reduce = useReducedMotion();
+  return (
+    <div className={css.screen} style={{ background: 'linear-gradient(180deg, var(--color-band) 0%, var(--bg-page) 55%)' }}>
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+        <div className="mx-auto flex min-h-full w-full max-w-[460px] flex-col items-center justify-center gap-4 px-6 pt-[calc(env(safe-area-inset-top)+12px)] pb-4 text-center">
+          <div className="origin-center scale-[0.58] -my-[60px] [@media(min-height:760px)]:scale-[0.86] [@media(min-height:760px)]:-my-5">
+            <SkillOrbit />
+          </div>
           <h1
-            className="text-[clamp(28px,8vw,38px)] font-extrabold leading-[1.1] text-[var(--color-ink)]"
+            className="text-[clamp(26px,7.4vw,36px)] font-extrabold leading-[1.12] text-[var(--color-ink)]"
             style={{ fontFamily: 'var(--font-celebration), var(--font-jakarta), sans-serif' }}
           >
-            Learn real skills, <span className="text-[var(--color-brand)]">one fun lesson at a time.</span>
+            <span className="sr-only">A few minutes a day, and you&apos;ll learn real skills: coding, AI, money, career and more.</span>
+            <span aria-hidden="true">
+              A few minutes a day, and you&apos;ll <RotatingOutcome />
+            </span>
           </h1>
-          <p className="mt-3 text-[16px] font-semibold text-[var(--text-secondary)]">
-            Coding, AI, communication, leadership and more. A few minutes a day.
-          </p>
+          <ul className="flex w-full flex-col gap-2.5 text-left">
+            {WELCOME_VALUE.map((v, i) => (
+              <motion.li
+                key={v.title}
+                className="flex items-center gap-3 rounded-[16px] border-2 border-[var(--border)] bg-[var(--bg-page)] px-3 py-2.5"
+                initial={reduce ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 + i * 0.08, duration: 0.25 }}
+              >
+                <Art name={v.art} size={40} />
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-extrabold leading-tight text-[var(--color-ink)]">{v.title}</span>
+                  <span className="block text-[13px] font-semibold leading-snug text-[var(--text-secondary)]">{v.sub}</span>
+                </span>
+              </motion.li>
+            ))}
+          </ul>
         </div>
       </div>
-      <div className="w-full max-w-[460px] mx-auto flex flex-col gap-3 px-6 pb-[calc(env(safe-area-inset-bottom)+24px)] pt-4">
+      <div className="w-full max-w-[460px] mx-auto flex flex-none flex-col gap-3 px-6 pb-[calc(env(safe-area-inset-bottom)+20px)] pt-3">
         <Btn
           onClick={() => {
             playHaptic('medium');

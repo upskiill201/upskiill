@@ -64,13 +64,16 @@ export function TopBar(props: {
 
 // ── Tey talking ───────────────────────────────────────────────────────────
 
-function useTypewriter(text: string, speed = 24) {
+function useTypewriter(text: string, speed = 14) {
   const reduce = useReducedMotion();
   // Progress belongs to one line of text: a new line starts again from 0.
   const [progress, setProgress] = useState({ text, n: 0 });
-  const shown = reduce ? text.length : progress.text === text ? progress.n : 0;
+  // A tap on the bubble shows the whole line at once (nobody waits on Tey).
+  const [skipped, setSkipped] = useState<string | null>(null);
+  const instant = reduce || skipped === text;
+  const shown = instant ? text.length : progress.text === text ? progress.n : 0;
   useEffect(() => {
-    if (reduce) return;
+    if (instant) return;
     let i = 0;
     const id = window.setInterval(() => {
       i += 1;
@@ -82,16 +85,16 @@ function useTypewriter(text: string, speed = 24) {
       if (i >= text.length) window.clearInterval(id);
     }, speed);
     return () => window.clearInterval(id);
-  }, [text, speed, reduce]);
-  return { typed: text.slice(0, shown), done: shown >= text.length };
+  }, [text, speed, instant]);
+  return { typed: text.slice(0, shown), done: shown >= text.length, finish: () => setSkipped(text) };
 }
 
 /** The bubble's text types itself out; screen readers get it whole at once. */
 function Spoken({ text }: { text: string }) {
-  const { typed, done } = useTypewriter(text);
+  const { typed, done, finish } = useTypewriter(text);
   return (
     <>
-      <span aria-hidden="true">
+      <span aria-hidden="true" onClick={finish}>
         {typed}
         {!done && <span className={css.caret} />}
         {/* Holds the bubble at its final size so nothing jumps as it types. */}
@@ -268,6 +271,37 @@ export function Footer(props: { reaction?: string | null; children: ReactNode })
 
 // ── Screens ───────────────────────────────────────────────────────────────
 
+/**
+ * Keeps --ob-vh / --ob-vt on <html> equal to the visual viewport, so a
+ * .screen shrinks above the iOS keyboard instead of hiding its button under
+ * it. Without visualViewport the CSS falls back to 100dvh.
+ */
+export function useVisualViewport() {
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const root = document.documentElement;
+    let raf = 0;
+    const sync = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        root.style.setProperty('--ob-vh', `${Math.round(vv.height)}px`);
+        root.style.setProperty('--ob-vt', `${Math.round(vv.offsetTop)}px`);
+      });
+    };
+    sync();
+    vv.addEventListener('resize', sync);
+    vv.addEventListener('scroll', sync);
+    return () => {
+      cancelAnimationFrame(raf);
+      vv.removeEventListener('resize', sync);
+      vv.removeEventListener('scroll', sync);
+      root.style.removeProperty('--ob-vh');
+      root.style.removeProperty('--ob-vt');
+    };
+  }, []);
+}
+
 /** One onboarding screen: top bar, a sliding body, a footer. */
 export function Screen(props: {
   top?: ReactNode;
@@ -278,6 +312,7 @@ export function Screen(props: {
   center?: boolean;
 }) {
   const reduce = useReducedMotion();
+  useVisualViewport();
   return (
     <div className={css.screen}>
       {props.top}
@@ -286,10 +321,9 @@ export function Screen(props: {
           key={props.stepKey}
           className={`${css.body} ${props.center ? css.center : ''}`}
           custom={props.direction}
-          initial={reduce ? false : { opacity: 0, x: 36 * props.direction }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={reduce ? undefined : { opacity: 0, x: -36 * props.direction }}
-          transition={{ duration: 0.22, ease: 'easeOut' }}
+          initial={reduce ? false : { opacity: 0, x: 28 * props.direction }}
+          animate={{ opacity: 1, x: 0, transition: { duration: 0.18, ease: 'easeOut' } }}
+          exit={reduce ? undefined : { opacity: 0, x: -20 * props.direction, transition: { duration: 0.08, ease: 'easeIn' } }}
         >
           {props.children}
         </motion.main>

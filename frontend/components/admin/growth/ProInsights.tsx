@@ -27,7 +27,9 @@ import {
   compact,
   hq as h,
   money,
-  type Range,
+  periodOf,
+  rangeQuery,
+  type GrowthRange,
   type Stat,
 } from '@/components/admin/hq/HQ';
 import g from '@/components/admin/hq/growth.module.css';
@@ -41,7 +43,7 @@ import {
 } from '@/lib/admin/growthLabels';
 
 interface ProInsights {
-  range: Range;
+  range: GrowthRange;
   now: {
     subscribers: number;
     activeTrials: number;
@@ -126,8 +128,8 @@ const date = (iso: string | null) =>
 const monthName = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 export function ProInsights() {
-  const [range, setRange] = useState<Range>(30);
-  const { data, error, mutate } = useAdminData<ProInsights>(`/api/admin/insights/pro?range=${range}`);
+  const [range, setRange] = useState<GrowthRange>(30);
+  const { data, error, mutate } = useAdminData<ProInsights>(`/api/admin/insights/pro?${rangeQuery(range)}`);
   const [poolBusy, setPoolBusy] = useState(false);
   const [poolError, setPoolError] = useState<string | null>(null);
   const [confirmRun, setConfirmRun] = useState<ProInsights['poolRuns'][number] | null>(null);
@@ -171,7 +173,8 @@ export function ProInsights() {
   if (!data) return <Skeleton />;
 
   const { now: live, money: m, trials, checkout, offers } = data;
-  const period = `last ${range} days`;
+  const period = periodOf(range);
+  const within = range === 'today' ? 'today' : `in the ${period}`;
   const plan = (p: string) => live.byPlan.find((x) => x.plan === p)?.count ?? 0;
   const provider = (p: string) => live.byProvider.find((x) => x.provider === p)?.count ?? 0;
   // One bar per reason (the same reason can be routed two ways).
@@ -187,7 +190,7 @@ export function ProInsights() {
         pose="podium"
         title="Pro & payments"
         sub={`${compact(live.subscribers)} paying subscriber${live.subscribers === 1 ? '' : 's'} and ${compact(live.activeTrials)} on a free trial right now.`}
-        right={<RangeSwitch value={range} onChange={setRange} />}
+        right={<RangeSwitch value={range} onChange={setRange} today />}
       />
 
       <div className={h.tiles}>
@@ -222,7 +225,7 @@ export function ProInsights() {
       </div>
 
       <SeriesChart
-        title={`Money taken every day, ${period}`}
+        title={range === 'today' ? 'Money taken every hour, today so far' : `Money taken every day, ${period}`}
         tabs={[
           {
             key: 'gross',
@@ -235,7 +238,7 @@ export function ProInsights() {
       />
 
       <div className={h.grid2}>
-        <Panel title="Free trials" note={`Trials that ended in the ${period}`}>
+        <Panel title="Free trials" note={`Trials that ended ${within}`}>
           <div className={h.bigNums}>
             <span className={h.bigNum}>
               <strong style={{ color: 'var(--color-brand)' }}>{compact(trials.started.value)}</strong>
@@ -261,7 +264,7 @@ export function ProInsights() {
           </p>
         </Panel>
 
-        <Panel title="Leaving" note={`Cancellations and endings in the ${period}`}>
+        <Panel title="Leaving" note={`Cancellations and endings ${within}`}>
           <div className={h.bigNums} style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
             <span className={h.bigNum}>
               <strong style={{ color: 'var(--error-red)' }}>{compact(data.churn.ended)}</strong>
@@ -404,7 +407,7 @@ export function ProInsights() {
         </Panel>
       </div>
 
-      <Panel title="Money in detail" note={`Payments taken in the ${period}: ${m.payments} payment${m.payments === 1 ? '' : 's'} from ${m.payers} ${m.payers === 1 ? 'person' : 'people'}`}>
+      <Panel title="Money in detail" note={`Payments taken ${within}: ${m.payments} payment${m.payments === 1 ? '' : 's'} from ${m.payers} ${m.payers === 1 ? 'person' : 'people'}`}>
         <div className={h.bigNums} style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))' }}>
           <span className={h.bigNum}>
             <strong style={{ color: 'var(--success-green)' }}>{money(m.grossMinor)}</strong>

@@ -36,9 +36,9 @@ Duolingo's order (founder, 2026-10-23: "follow Duolingo closely, make it ours, b
 | `reminder-time` | When should Tey remind you, with a live preview of the notification | Sets the reminder hour |
 | `commit` | Hold-to-commit (1.5 s) on "my promise" | Commitment and consistency |
 | `path` | **"New to {topic}?" / "Already know some {topic}?"** (Duolingo's path cards) | Beginner or placement |
-| `lesson-intro` → `lesson` → `taste-done` | Tey introduces it, then the **3-minute taste** (below), then "Perfect start!" | The aha moment |
+| ~~`lesson-intro` → `lesson` → `taste-done`~~ | **Cut 2026-12-04** (founder): the taste lost 29% of everyone who reached it. Brand-new learners go commit → chest | |
 | `placement-intro` → `placement` | "Take a test to jump ahead!", then the course's real placement test | For people who know some |
-| `chest` | Gift chest: tapped open (it takes a few taps by design); +20 Coins, +1 freeze, held until saved | Variable reward |
+| `chest` | "A gift for coming this far": two taps open it (each tap feeds the .riv several of its 5 clicks); +20 Coins, +1 freeze via a `GIFT` claim, held until saved. Rive wasm + .riv are prefetched when the course is picked | Variable reward |
 | `save` | What's waiting, then Google, or email → password → code, one field per screen | Loss aversion |
 | `plan` | "Building {name}'s plan" naming their answers | Name the goal right before the paywall |
 | `paywall` | `ProPaywall moment="ONBOARDING"` | Paywall moment 1 |
@@ -51,7 +51,21 @@ A question that changes nothing gets cut, not kept "for data".
 
 ---
 
-## The aha, before signup: a taste or a placement test
+## Conversion pass (founder, 2026-12-04)
+
+- **Layout:** `.screen` is `position: fixed` at the visual viewport's height
+  (`useVisualViewport` in Kit.tsx sets `--ob-vh/--ob-vt`); only `.body`
+  scrolls and the footer is a plain flex child. Never go back to a sticky
+  footer on a scrolling document: it drifted on iOS.
+- **Value story:** `lib/onboarding/v3/value.ts` turns the course's own
+  `endOutcome`, `outcomes`, `realOutputs` and chapter goals (sent by
+  `/onboarding-flow/catalog`) into "you'll be able to / you'll build / the
+  finish line". Welcome, outcome, projection and the paywall all use it.
+  Never write an outcome by hand there.
+- **Name is optional** (Skip): the server no longer requires it.
+- **The paywall's CTA** sits in a dock outside the scroll (`Shell dock`).
+
+## The aha, before signup: a placement test (the taste was cut 2026-12-04)
 
 - `GET /onboarding-flow/catalog` lists published courses whose lesson 1 has
   exercises (an intro video with nothing to do is no aha moment), with

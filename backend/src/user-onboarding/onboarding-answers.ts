@@ -53,8 +53,11 @@ export const SOURCES = [
 
 export const V3_EXPERIENCE = ['new', 'some', 'lots'] as const;
 
-/** v3 answers required before the flow may be marked complete. */
-export const V3_REQUIRED_ANSWER_KEYS = ['name', 'goal', 'courseId', 'dailyCommitment'] as const;
+/**
+ * v3 answers required before the flow may be marked complete. The name is
+ * skippable (founder, 2026-12-04): signup falls back to the account's name.
+ */
+export const V3_REQUIRED_ANSWER_KEYS = ['goal', 'courseId', 'dailyCommitment'] as const;
 
 /** Course.category → the v2 learning track, where one exists. */
 export function trackForCategory(category: unknown): 'coding' | 'ai' | null {

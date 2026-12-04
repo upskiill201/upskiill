@@ -27,6 +27,25 @@ export interface PaywallContext {
   /** The outcome they chose in onboarding, as a phrase: "land a tech job". */
   goal?: string | null;
   courseTitle?: string | null;
+  /**
+   * Onboarding's value story, repeated whole where the deal is closed
+   * (founder, 2026-12-04). Every line is the course's own authored outcome
+   * (lib/onboarding/v3/value.ts), never written here.
+   */
+  value?: PaywallValue | null;
+}
+
+export interface PaywallValue {
+  /** "By the end you'll…": the course's endOutcome. */
+  outcome?: string | null;
+  /** Things they'll make. */
+  builds?: string[];
+  /** Teyro Originals: lessons written as stories. */
+  story?: boolean;
+  /** The whole course at their pace, e.g. "March 3". */
+  finishDate?: string | null;
+  minutesPerDay?: number;
+  totalLessons?: number;
 }
 
 /** First name only, and only if it looks like a name. */
@@ -41,9 +60,11 @@ export function headlineFor(moment: PaywallMoment, ctx: PaywallContext): { title
   switch (moment) {
     case 'ONBOARDING':
       return {
-        title: ctx.goal ? `${name ? `${name}, your` : 'Your'} plan to ${ctx.goal}` : `${name ? `${name}, your` : 'Your'} plan is ready`,
+        title: ctx.goal ? `${name ? `${name}, your` : 'Your'} plan to ${ctx.goal} is ready` : `${name ? `${name}, your` : 'Your'} plan is ready`,
         sub: course
-          ? `Keep going with ${course}, a few minutes a day, with every Teyro course unlocked.`
+          ? ctx.value?.story
+            ? `All of ${course}, written like a story you'll want to finish, with practice you do yourself.`
+            : `All of ${course}, a few minutes a day, with practice you do yourself.`
           : 'A few minutes a day, with every Teyro course unlocked.',
       };
     case 'LOCKED_LESSON':
@@ -85,7 +106,8 @@ export function headlineFor(moment: PaywallMoment, ctx: PaywallContext): { title
 }
 
 /** Benefits as results, in the order that matters for this moment. */
-export function benefitsFor(moment: PaywallMoment): { key: string; title: string; body: string }[] {
+export function benefitsFor(moment: PaywallMoment, ctx: PaywallContext = {}): { key: string; title: string; body: string }[] {
+  const course = ctx.courseTitle?.trim();
   const all = {
     courses: {
       key: 'courses',
@@ -109,6 +131,17 @@ export function benefitsFor(moment: PaywallMoment): { key: string; title: string
     },
   };
   switch (moment) {
+    case 'ONBOARDING':
+      // Their course first: what Pro means for the goal they just set.
+      return course
+        ? [
+            { key: 'course', title: `All of ${course}`, body: 'Every chapter, start to finish. Free covers one chapter.' },
+            { ...all.limit, body: 'Free is two lessons a day. With Pro, keep going as long as you like.' },
+            all.hearts,
+            all.streak,
+            { ...all.courses, title: 'Every other course too' },
+          ]
+        : [all.courses, all.limit, all.hearts, all.streak];
     case 'DAILY_LIMIT':
       return [all.limit, all.courses, all.hearts, all.streak];
     case 'OUT_OF_HEARTS':

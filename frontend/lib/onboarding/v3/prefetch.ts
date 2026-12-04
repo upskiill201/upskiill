@@ -32,8 +32,28 @@ export function placementOf(courseId: string) {
   return once(tests, courseId, `/api/onboarding-flow/courses/${courseId}/placement`);
 }
 
-/** Warm both before the learner has said whether they know some. */
+/**
+ * Warm the placement test before the learner has said whether they know some.
+ * (Lesson 1 is no longer played in onboarding since the taste was cut.)
+ */
 export function prefetchStart(course: Pick<CatalogCourse, 'id' | 'placement'>) {
-  firstLessonOf(course.id).catch(() => undefined);
   if (course.placement) placementOf(course.id).catch(() => undefined);
+}
+
+/**
+ * The gift chest's Rive engine (~1.9 MB wasm, from Rive's CDN) and its .riv
+ * file (~0.5 MB) used to start downloading only when the chest screen opened,
+ * so the chest sat blank for seconds (founder, 2026-12-04). Warmed a few
+ * screens ahead instead; the browser cache serves the chest when it mounts.
+ */
+let chestWarm = false;
+export function prefetchChest() {
+  if (chestWarm || typeof window === 'undefined') return;
+  chestWarm = true;
+  fetch('/Rive/treasure_chest.riv').catch(() => {
+    chestWarm = false;
+  });
+  import('@rive-app/react-canvas')
+    .then(({ RuntimeLoader }) => RuntimeLoader.awaitInstance())
+    .catch(() => undefined);
 }

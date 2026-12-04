@@ -9,9 +9,11 @@ describe('onboarding v3 flow', () => {
 
   it('lets the experience answer pick the path: no separate "new or know some?" screen', () => {
     expect(flowFor('start').some((s) => (s.id as string) === 'path')).toBe(false);
-    expect(nextOf('commit', 'start')).toBe('lesson-intro');
+    // The taste lesson was cut (2026-12-04): brand new goes straight to the gift.
+    expect(nextOf('commit', 'start')).toBe('chest');
     expect(nextOf('commit', 'placement')).toBe('placement-intro');
-    expect(nextOf('taste-done', 'start')).toBe('chest');
+    expect(flowFor('start').map((s) => s.id)).not.toEqual(expect.arrayContaining(['lesson-intro']));
+    expect(flowFor('start').some((s) => ['lesson', 'taste-done'].includes(s.id))).toBe(false);
     expect(nextOf('placement', 'placement')).toBe('chest');
     expect(prevOf('chest', 'placement')).toBe('placement');
   });
@@ -31,8 +33,6 @@ describe('onboarding v3 flow', () => {
 
   it('warns about leaving only once there is something real to lose', () => {
     expect(losesProgress('commit')).toBe(false);
-    expect(losesProgress('lesson-intro')).toBe(false);
-    expect(losesProgress('taste-done')).toBe(true);
     expect(losesProgress('chest')).toBe(true);
     expect(losesProgress('save')).toBe(true);
     expect(losesProgress('plan')).toBe(false);
