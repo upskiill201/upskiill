@@ -9,6 +9,8 @@ export default function FooterWrapper() {
   if (
     // Full-bleed app surfaces — see the matching note in HeaderWrapper.
     pathname === '/start' ||
+    // Social campaign landing pages: one hero, one button, no exits.
+    pathname === '/money' ||
     pathname === '/launch' ||
     pathname === '/join' ||
     // Student auth screens are app screens too (Duolingo-style, full-bleed).

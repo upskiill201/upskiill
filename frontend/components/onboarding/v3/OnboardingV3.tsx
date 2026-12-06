@@ -54,6 +54,7 @@ import { firstName, lineFor, reactionFor, teyArt, topicOf } from '@/lib/onboardi
 import { clearV3, furthestOf, loadV3, saveV3, type OnboardingV3State } from '@/lib/onboarding/v3/store';
 import { resumeFromAccount } from '@/lib/onboarding/v3/resume';
 import { flushOnboarding, trackOnboarding } from '@/lib/onboarding/v3/track';
+import { CAMPAIGN_COURSE_SLUG, readCampaign } from '@/lib/acquisition/campaign';
 import { clearClientSession } from '@/lib/user-cache';
 import { markFirstSession } from '@/lib/awareness/firstSession';
 import { Art } from '@/components/art/Art';
@@ -191,6 +192,15 @@ export default function OnboardingV3() {
     go(nextOf('learn', state.answers.path));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [catalog, step, state?.anonymousId]);
+
+  // Campaign visitors (e.g. /money → Make Money Work for You) find their
+  // course already selected on "I want to learn…": one tap on Continue.
+  useEffect(() => {
+    if (!catalog || !state || answers.courseId || STEP_INDEX[step] > STEP_INDEX.learn) return;
+    const slug = CAMPAIGN_COURSE_SLUG[readCampaign()?.campaign ?? ''];
+    const c = slug ? catalog.find((x) => x.slug === slug) : undefined;
+    if (c) update((s) => ({ ...s, answers: { ...s.answers, courseId: c.id, category: c.category } }));
+  }, [catalog, state, answers.courseId, step, update]);
 
   // Analytics: one VIEW per screen.
   useEffect(() => {

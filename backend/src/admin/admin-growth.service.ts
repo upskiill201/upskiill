@@ -88,13 +88,21 @@ function hourKeys(fromMs: number, toMs: number): string[] {
   return out;
 }
 
+/**
+ * Campaign landing pages (e.g. /money) log into onboarding_events
+ * too (steps prefixed `lp_`, lib/acquisition/campaign.ts) so one device can be
+ * followed from an Instagram bio into the app. They are not onboarding
+ * screens: the onboarding funnel leaves them out, the campaign funnel reads them.
+ */
+const IN_ONBOARDING = Prisma.sql`left(step, 3) <> 'lp_'`;
+
 /** The cohort of devices whose first onboarding event falls in [from, to). */
 const cohort = (from: Date, to: Date) => Prisma.sql`
   cohort AS (
-    SELECT "anonymousId" AS a FROM onboarding_events
+    SELECT "anonymousId" AS a FROM onboarding_events WHERE ${IN_ONBOARDING}
     GROUP BY 1 HAVING MIN("createdAt") >= ${from} AND MIN("createdAt") < ${to}
   ),
-  ev AS (SELECT e.* FROM onboarding_events e JOIN cohort c ON c.a = e."anonymousId")`;
+  ev AS (SELECT e.* FROM onboarding_events e JOIN cohort c ON c.a = e."anonymousId" WHERE ${IN_ONBOARDING})`;
 
 /** Live paid subscriptions: what MRR and "subscribers" count. */
 const LIVE_PAID = Prisma.sql`s.status IN ('ACTIVE', 'PAST_DUE') AND s."hasPaid" = true
@@ -234,7 +242,7 @@ export class AdminGrowthService {
             SELECT 'course', course, COUNT(*), COUNT(*) FILTER (WHERE signed_up), COUNT(*) FILTER (WHERE completed) FROM person GROUP BY 2`),
           this.q<{ d: string; c: bigint }>(Prisma.sql`
             SELECT to_char(date_trunc(${bucket}, started), ${bucketFmt}) AS d, COUNT(*) AS c
-            FROM (SELECT MIN("createdAt") AS started FROM onboarding_events GROUP BY "anonymousId") x
+            FROM (SELECT MIN("createdAt") AS started FROM onboarding_events WHERE ${IN_ONBOARDING} GROUP BY "anonymousId") x
             WHERE started >= ${since} GROUP BY 1`),
           this.q<{ d: string; c: bigint }>(Prisma.sql`
             SELECT to_char(date_trunc(${bucket}, "createdAt"), ${bucketFmt}) AS d, COUNT(DISTINCT "anonymousId") AS c
@@ -378,7 +386,7 @@ export class AdminGrowthService {
           (ARRAY_AGG("answerValue" ORDER BY "createdAt" DESC) FILTER (WHERE type = 'ANSWER' AND "answerKey" = 'courseId'))[1] AS course,
           (ARRAY_AGG(reason ORDER BY "createdAt" DESC) FILTER (WHERE type = 'QUIT' AND reason IS NOT NULL))[1] AS quit_reason,
           COUNT(*) AS events
-        FROM onboarding_events GROUP BY 1
+        FROM onboarding_events WHERE ${IN_ONBOARDING} GROUP BY 1
       )
       SELECT p.*, u."fullName" AS full_name, u."avatarUrl" AS avatar_url,
         EXISTS (SELECT 1 FROM pro_subscriptions s WHERE s."userId" = p.uid AND s.status IN ('TRIALING', 'ACTIVE', 'PAST_DUE')) AS pro,
@@ -431,6 +439,105 @@ export class AdminGrowthService {
       FROM onboarding_events WHERE "anonymousId" = ${anonymousId}
       ORDER BY "createdAt" ASC LIMIT 400`);
     return { anonymousId, events };
+  }
+
+  /* ─── Social campaigns (landing page → onboarding) ────────────────────── */
+
+  /**
+   * One campaign's funnel, day by day in the viewer's timezone. A device
+   * counts on the day it first saw the landing page and is followed through
+   * everything it did after (so a sign-up the next morning still counts for
+   * the day they landed). Split by the platform its bio link carried.
+   */
+  campaign(campaign: string, range: InsightRange, tzOffsetMin = 0) {
+    return this.cached(`campaign:${campaign}:${range}:${tzOffsetMin}`, async () => {
+      const now = Date.now();
+      const shift = tzOffsetMin * 60_000;
+      const todayLocal = Math.floor((now - shift) / DAY) * DAY;
+      const from = new Date(todayLocal - (range - 1) * DAY + shift);
+      const step = `lp_${campaign}`;
+
+      const rows = await this.q<{
+        d: string;
+        src: string | null;
+        landed: bigint;
+        tapped: bigint;
+        onboarding: bigint;
+        signed_up: bigint;
+        trial: bigint;
+        completed: bigint;
+      }>(Prisma.sql`
+        WITH lp AS (
+          SELECT "anonymousId" AS a, MIN("createdAt") AS landed,
+            (ARRAY_AGG(split_part(source, ':', 2) ORDER BY "createdAt") FILTER (WHERE source IS NOT NULL))[1] AS src
+          FROM onboarding_events WHERE step = ${step} AND type = 'VIEW'
+          GROUP BY 1 HAVING MIN("createdAt") >= ${from}
+        ),
+        p AS (
+          SELECT lp.a, lp.landed, lp.src,
+            BOOL_OR(e.step = ${step} AND e.type = 'ANSWER' AND e."answerKey" = 'cta') AS tapped,
+            BOOL_OR(left(e.step, 3) <> 'lp_' AND e.type = 'VIEW') AS onboarding,
+            BOOL_OR(e.type = 'SIGNUP') AS signed_up,
+            BOOL_OR(e.type = 'PAYWALL' AND e."answerValue" = 'pro') AS trial,
+            BOOL_OR(e.type = 'COMPLETE') AS completed
+          FROM lp JOIN onboarding_events e ON e."anonymousId" = lp.a AND e."createdAt" >= lp.landed
+          GROUP BY 1, 2, 3
+        )
+        SELECT to_char(landed - (${tzOffsetMin}::int * interval '1 minute'), 'YYYY-MM-DD') AS d, src,
+          COUNT(*) AS landed,
+          COUNT(*) FILTER (WHERE tapped) AS tapped,
+          COUNT(*) FILTER (WHERE onboarding) AS onboarding,
+          COUNT(*) FILTER (WHERE signed_up) AS signed_up,
+          COUNT(*) FILTER (WHERE trial) AS trial,
+          COUNT(*) FILTER (WHERE completed) AS completed
+        FROM p GROUP BY 1, 2`);
+
+      const STAGES = ['landed', 'tapped', 'onboarding', 'signedUp', 'trial', 'completed'] as const;
+      type Stage = (typeof STAGES)[number];
+      type Counts = Record<Stage, number>;
+      const zero = (): Counts => ({ landed: 0, tapped: 0, onboarding: 0, signedUp: 0, trial: 0, completed: 0 });
+      const add = (into: Counts, r: (typeof rows)[number]) => {
+        into.landed += n(r.landed);
+        into.tapped += n(r.tapped);
+        into.onboarding += n(r.onboarding);
+        into.signedUp += n(r.signed_up);
+        into.trial += n(r.trial);
+        into.completed += n(r.completed);
+      };
+
+      const keys: string[] = [];
+      for (let i = 0; i < range; i++) keys.push(dayKey(new Date(todayLocal - (range - 1 - i) * DAY)));
+      const byDay = new Map(keys.map((k) => [k, zero()]));
+      const bySrc = new Map<string, Counts>();
+      const totals = zero();
+      for (const r of rows) {
+        const day = byDay.get(r.d);
+        if (day) add(day, r);
+        const src = r.src || 'other';
+        if (!bySrc.has(src)) bySrc.set(src, zero());
+        add(bySrc.get(src)!, r);
+        add(totals, r);
+      }
+
+      return {
+        campaign,
+        range,
+        window: { from: from.toISOString(), to: new Date(now).toISOString() },
+        stages: [
+          { key: 'landed', label: 'Landed on the page' },
+          { key: 'tapped', label: 'Tapped the button' },
+          { key: 'onboarding', label: 'Opened onboarding' },
+          { key: 'signedUp', label: 'Signed up' },
+          { key: 'trial', label: 'Started the trial or Pro' },
+          { key: 'completed', label: 'Entered the app' },
+        ],
+        totals,
+        funnel: STAGES.map((k) => ({ key: k, count: totals[k], pctOfLanded: pct(totals[k], totals.landed) })),
+        bySource: [...bySrc.entries()].map(([source, c]) => ({ source, ...c })).sort((a, b) => b.landed - a.landed),
+        // Newest day first: the table reads from today down.
+        days: keys.reverse().map((day) => ({ day, ...byDay.get(day)! })),
+      };
+    });
   }
 
   /* ─── Pro & payments ──────────────────────────────────────────────────── */
