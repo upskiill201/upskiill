@@ -10,6 +10,7 @@ import { playHaptic } from '@/lib/haptics';
 import { Art, type ArtName } from '@/components/art/Art';
 import { TeyMark } from '@/components/brand/TeyMark';
 import { Btn, kitCss as css } from '@/components/kit/Kit';
+import { readCampaign } from '@/lib/acquisition/campaign';
 
 export function SplashStep({ onDone }: { onDone: () => void }) {
   const reduce = useReducedMotion();
@@ -46,11 +47,27 @@ const ORBIT: { art: ArtName; x: number; y: number; size: number; delay: number }
 ];
 
 /** Tey with the skills floating round him: the front door of onboarding and log in. */
-export function SkillOrbit({ teySrc = '/User onbarding Assets/tey/welcome.webp' }: { teySrc?: string }) {
+/** The money campaign's orbit: the page's own secrets (lib/acquisition). */
+const MONEY_ORBIT: typeof ORBIT = [
+  { art: 'chart', x: -128, y: -96, size: 58, delay: 0.1 },
+  { art: 'coins', x: 122, y: -104, size: 54, delay: 0.2 },
+  { art: 'briefcase', x: -146, y: 18, size: 52, delay: 0.3 },
+  { art: 'piggy', x: 140, y: 6, size: 54, delay: 0.4 },
+  { art: 'shield', x: -106, y: 112, size: 52, delay: 0.5 },
+  { art: 'mountain', x: 112, y: 110, size: 54, delay: 0.6 },
+];
+
+export function SkillOrbit({
+  teySrc = '/User onbarding Assets/tey/welcome.webp',
+  orbit = ORBIT,
+}: {
+  teySrc?: string;
+  orbit?: typeof ORBIT;
+}) {
   const reduce = useReducedMotion();
   return (
     <div className="relative w-[300px] h-[280px] flex items-center justify-center" aria-hidden="true">
-      {ORBIT.map((o, i) => (
+      {orbit.map((o, i) => (
         <motion.div
           key={o.art}
           className="absolute"
@@ -101,14 +118,43 @@ const WELCOME_VALUE: { art: ArtName; title: string; sub: string }[] = [
   { art: 'certificate', title: 'A certificate with your name', sub: 'Proof of what you can do, ready to share' },
 ];
 
-function RotatingOutcome() {
+/**
+ * Visitors from the Money with Teyro landing page (/money) see only what that
+ * page and the accounts' bio promise (founder, 2026-12-06): the secrets on
+ * the page, the 47 legal tax moves, the roadmap to financial freedom.
+ */
+const MONEY_OUTCOMES = [
+  'use the money secrets the rich use',
+  'buy assets that pay you',
+  'borrow against assets, not sell them',
+  'pay yourself first, before any bill',
+  'learn 47 legal ways to cut your taxes',
+  'map your road to financial freedom',
+];
+
+const MONEY_VALUE: typeof WELCOME_VALUE = [
+  { art: 'chart', title: 'The money secrets the rich use', sub: 'How wealthy people really grow their money' },
+  { art: 'shield', title: '47 legal ways to reduce your taxes', sub: 'Keep more of what you earn' },
+  { art: 'mountain', title: 'Your roadmap to financial freedom', sub: 'Wealth made simple, one move at a time' },
+];
+
+/** Which welcome copy this device gets: the money campaign's, or everyone's. */
+function useWelcomeCopy() {
+  // The welcome screen only mounts on the client, after the splash.
+  const [money] = useState(() => readCampaign()?.campaign === 'money');
+  return money
+    ? { outcomes: MONEY_OUTCOMES, value: MONEY_VALUE, orbit: MONEY_ORBIT, srOnly: 'the money secrets the rich use, 47 legal ways to reduce your taxes, and your roadmap to financial freedom.' }
+    : { outcomes: WELCOME_OUTCOMES, value: WELCOME_VALUE, orbit: ORBIT, srOnly: 'learn real skills: coding, AI, money, career and more.' };
+}
+
+function RotatingOutcome({ outcomes }: { outcomes: string[] }) {
   const reduce = useReducedMotion();
   const [i, setI] = useState(0);
   useEffect(() => {
     if (reduce) return;
-    const id = window.setInterval(() => setI((n) => (n + 1) % WELCOME_OUTCOMES.length), 2400);
+    const id = window.setInterval(() => setI((n) => (n + 1) % outcomes.length), 2400);
     return () => window.clearInterval(id);
-  }, [reduce]);
+  }, [reduce, outcomes.length]);
   return (
     <span className="relative block min-h-[2.3em] text-[var(--color-brand)]">
       <AnimatePresence mode="wait" initial={false}>
@@ -120,7 +166,7 @@ function RotatingOutcome() {
           exit={reduce ? undefined : { opacity: 0, y: -14 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
         >
-          {WELCOME_OUTCOMES[i]}.
+          {outcomes[i]}.
         </motion.span>
       </AnimatePresence>
     </span>
@@ -129,24 +175,25 @@ function RotatingOutcome() {
 
 export function WelcomeStep({ onStart, onLogin }: { onStart: () => void; onLogin: () => void }) {
   const reduce = useReducedMotion();
+  const copy = useWelcomeCopy();
   return (
     <div className={css.screen} style={{ background: 'linear-gradient(180deg, var(--color-band) 0%, var(--bg-page) 55%)' }}>
       <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
         <div className="mx-auto flex min-h-full w-full max-w-[460px] flex-col items-center justify-center gap-4 px-6 pt-[calc(env(safe-area-inset-top)+12px)] pb-4 text-center">
           <div className="origin-center scale-[0.58] -my-[60px] [@media(min-height:760px)]:scale-[0.86] [@media(min-height:760px)]:-my-5">
-            <SkillOrbit />
+            <SkillOrbit orbit={copy.orbit} />
           </div>
           <h1
             className="text-[clamp(26px,7.4vw,36px)] font-extrabold leading-[1.12] text-[var(--color-ink)]"
             style={{ fontFamily: 'var(--font-celebration), var(--font-jakarta), sans-serif' }}
           >
-            <span className="sr-only">A few minutes a day, and you&apos;ll learn real skills: coding, AI, money, career and more.</span>
+            <span className="sr-only">A few minutes a day, and you&apos;ll {copy.srOnly}</span>
             <span aria-hidden="true">
-              A few minutes a day, and you&apos;ll <RotatingOutcome />
+              A few minutes a day, and you&apos;ll <RotatingOutcome outcomes={copy.outcomes} />
             </span>
           </h1>
           <ul className="flex w-full flex-col gap-2.5 text-left">
-            {WELCOME_VALUE.map((v, i) => (
+            {copy.value.map((v, i) => (
               <motion.li
                 key={v.title}
                 className="flex items-center gap-3 rounded-[16px] border-2 border-[var(--border)] bg-[var(--bg-page)] px-3 py-2.5"

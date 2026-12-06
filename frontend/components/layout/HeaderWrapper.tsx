@@ -19,6 +19,8 @@ export default function HeaderWrapper() {
     // "I'm entering Teyro" handoff and, on /start, push the CTA off a short
     // phone's viewport.
     pathname === '/start' ||
+    // Social campaign landing pages: one hero, one button, no exits.
+    pathname === '/money' ||
     pathname === '/launch' ||
     pathname === '/join' ||
     pathname === '/signup' ||

@@ -5,6 +5,7 @@
  */
 
 import { STEP_INDEX, type AnswersV3, type StepId } from './flow';
+import { readCampaign } from '@/lib/acquisition/campaign';
 
 export const V3_STORAGE_KEY = 'teyro_onboarding_v3';
 
@@ -38,7 +39,9 @@ function uuid(): string {
 
 function fresh(): OnboardingV3State {
   const now = new Date().toISOString();
-  const anonymousId = uuid();
+  // A device that came in through a campaign landing page (lib/acquisition)
+  // keeps the id it was given there, so HQ sees one journey, not two.
+  const anonymousId = readCampaign()?.funnelId ?? uuid();
   return {
     schemaVersion: 3,
     step: 'splash',

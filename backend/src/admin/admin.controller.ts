@@ -144,6 +144,13 @@ export class AdminController {
     return this.growth.onboardingJourney(anonymousId);
   }
 
+  /** Social campaign funnel (landing page → onboarding), per day. */
+  @Get('insights/campaigns/:campaign')
+  insightCampaign(@Param('campaign') campaign: string, @Query('range') range?: string, @Query('tz') tz?: string) {
+    const slug = /^[a-z0-9-]{1,30}$/.test(campaign) ? campaign : 'money';
+    return this.growth.campaign(slug, toRange(range), toTzOffset(tz));
+  }
+
   @Get('insights/pro')
   insightPro(@Query('range') range?: string, @Query('tz') tz?: string) {
     return this.growth.pro(toGrowthRange(range), toTzOffset(tz));

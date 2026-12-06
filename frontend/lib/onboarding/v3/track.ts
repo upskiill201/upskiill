@@ -7,6 +7,7 @@
  */
 
 import { captureEvent } from '@/lib/analytics';
+import { campaignSource } from '@/lib/acquisition/campaign';
 
 export type OnboardingEventType =
   | 'VIEW'
@@ -91,7 +92,9 @@ export function trackOnboarding(
   type: OnboardingEventType,
   extra: { stepIndex?: number; answerKey?: string; answerValue?: string; ms?: number; reason?: string; source?: string } = {},
 ) {
-  queue.push({ anonymousId, sessionId: SESSION_ID, step, type, device: device(), clientTs: new Date().toISOString(), ...extra });
+  // Campaign devices ("money:instagram") carry their source on every event.
+  const source = extra.source ?? campaignSource();
+  queue.push({ anonymousId, sessionId: SESSION_ID, step, type, device: device(), clientTs: new Date().toISOString(), ...extra, source });
   captureEvent(`onboarding_v3_${type.toLowerCase()}`, { step, ...extra });
   if (type === 'QUIT' || type === 'COMPLETE' || type === 'SIGNUP') {
     flush(type === 'QUIT');
