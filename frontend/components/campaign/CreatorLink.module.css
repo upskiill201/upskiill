@@ -1,0 +1,14 @@
+.wrap {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: var(--bg-page);
+}
+
+.line {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+}
