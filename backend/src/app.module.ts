@@ -47,6 +47,7 @@ import { CouponsModule } from './coupons/coupons.module';
 import { EmailModule } from './email/email.module';
 import { ProModule } from './pro/pro.module';
 import { OnboardingFlowModule } from './onboarding-flow/onboarding-flow.module';
+import { PartnerModule } from './partner/partner.module';
 
 @Module({
   imports: [
@@ -100,6 +101,7 @@ import { OnboardingFlowModule } from './onboarding-flow/onboarding-flow.module';
     EmailModule,
     ProModule,
     OnboardingFlowModule,
+    PartnerModule,
   ],
   controllers: [AppController],
   providers: [

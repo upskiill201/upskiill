@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { isCreatorLink } from '@/lib/acquisition/creators';
 import WaitlistHeader from './WaitlistHeader';
 
 /**
@@ -21,6 +22,9 @@ export default function HeaderWrapper() {
     pathname === '/start' ||
     // Social campaign landing pages: one hero, one button, no exits.
     pathname === '/money' ||
+    // Creator partner links and their private dashboards (lib/acquisition/creators).
+    isCreatorLink(pathname) ||
+    pathname.startsWith('/partners/') ||
     pathname === '/launch' ||
     pathname === '/join' ||
     pathname === '/signup' ||

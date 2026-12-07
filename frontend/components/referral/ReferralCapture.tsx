@@ -7,6 +7,7 @@
  */
 
 import { useEffect } from 'react';
+import { captureCreator, isCreatorCode } from '@/lib/acquisition/creators';
 
 export const REFERRAL_STORAGE_KEY = 'teyro_ref';
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
@@ -49,7 +50,10 @@ export function rememberReferral(code: string | null | undefined) {
 
 export default function ReferralCapture() {
   useEffect(() => {
-    rememberReferral(new URLSearchParams(window.location.search).get('ref'));
+    const ref = new URLSearchParams(window.location.search).get('ref');
+    // ?ref=<creator code> is a creator partner's backup link, not a friend's invite.
+    if (isCreatorCode(ref)) captureCreator(ref!);
+    else rememberReferral(ref);
   }, []);
   return null;
 }
