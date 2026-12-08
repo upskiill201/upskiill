@@ -163,42 +163,6 @@ export function CampaignInsights() {
           </table>
         </div>
       </Panel>
-
-      <CreatorPartners />
     </div>
-  );
-}
-
-/** Creator partners (backend/src/partner): each one's tracked link and private dashboard link to send them. */
-function CreatorPartners() {
-  const { data } = useAdminData<{ code: string; name: string; trackedLink: string; dashboardLink: string }[]>('/api/admin/partners');
-  if (!data?.length) return null;
-  return (
-    <Panel title="Creator partners" note="Send each creator their dashboard link. Anyone holding it can see that creator's counts, nothing more.">
-      <div className={g.scroll}>
-        <table className={g.table}>
-          <thead>
-            <tr>
-              <th>Creator</th>
-              <th>Tracked link</th>
-              <th>Dashboard link</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((p) => (
-              <tr key={p.code}>
-                <td>{p.name}</td>
-                <td>{p.trackedLink.replace(/^https:\/\//, '')}</td>
-                <td>
-                  <a href={p.dashboardLink} target="_blank" rel="noreferrer">
-                    Open dashboard
-                  </a>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </Panel>
   );
 }
