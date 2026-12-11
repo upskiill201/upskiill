@@ -9,16 +9,18 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { Art } from '@/components/art/Art';
+import { StreakDay } from '@/components/lesson/outro/StreakDay';
 import type { CatalogCourse } from '@/lib/onboarding/v3/catalog';
 import { Hero, TeyHero, kitCss as css } from '@/components/kit/Kit';
 
 const TEY = (pose: string) => `/User onbarding Assets/tey/${pose}.webp`;
 
-/** About how long the taste takes: the first card plus a few questions. */
+/**
+ * The taste (founder, 2026-12-10): every Learn card of lesson 1, then only
+ * its first few questions. The rest of lesson 1 waits behind the trial.
+ */
 export const TASTE_QUESTIONS = 3;
 export const TASTE_MINUTES = 3;
-
-/** "Your first lesson!": Tey, the lesson card, what to expect. */
 export function LessonIntroStep(props: { course: CatalogCourse; name?: string }) {
   const reduce = useReducedMotion();
   const c = props.course;
@@ -51,10 +53,10 @@ export function LessonIntroStep(props: { course: CatalogCourse; name?: string })
         transition={{ delay: 0.45 }}
       >
         <li className={css.chip}>
-          <Art name="clock" size={26} /> About {TASTE_MINUTES} min
+          <Art name="bulb" size={26} /> Learn it first
         </li>
         <li className={css.chip}>
-          <Art name="target" size={26} /> {TASTE_QUESTIONS} quick questions
+          <Art name="target" size={26} /> Then {TASTE_QUESTIONS} quick questions
         </li>
       </motion.ul>
     </div>
@@ -81,29 +83,44 @@ export function PlacementIntroStep(props: { course: CatalogCourse; topic: string
   );
 }
 
-/** After the taste: a real win, and the rest of lesson 1 waiting. */
+/**
+ * After the taste: their streak starts (founder, 2026-12-10: "when they
+ * finish this lesson in the onboarding, that's the start of their streak").
+ * The same Day 1 moment the app plays after a first lesson (StreakDay,
+ * 'start'): the flame catches, the counter rolls to 1, today is stamped.
+ * The account isn't made yet, so it's held until signup, where the server
+ * starts the streak for real (OnboardingLessonListener → startFirstDay).
+ */
 export function TasteDoneStep(props: { right: number; questions: number; bestCombo: number; name?: string }) {
-  const perfect = props.questions > 0 && props.right === props.questions;
+  const reduce = useReducedMotion();
   return (
-    <Hero
-      art={<TeyHero teySrc={TEY('cheering')} size={170} />}
-      title={perfect ? 'Perfect start!' : "You're off to a great start!"}
-      body={
-        props.name
-          ? `Lesson 1 is under way, ${props.name}. The rest of it is waiting for you.`
-          : 'Lesson 1 is under way. The rest of it is waiting for you.'
-      }
-    >
-      <ul className={css.chips}>
-        <li className={css.chip}>
-          <Art name="target" size={26} /> {props.right} of {props.questions} right
-        </li>
-        {props.bestCombo >= 2 && (
+    <div className="w-full flex flex-col items-center">
+      <StreakDay
+        days={1}
+        kind="start"
+        calendar={[]}
+        moment={STARTED}
+        line={`${props.name ? `${props.name}, you` : 'You'} learned it and used it. Come back tomorrow for day 2.`}
+      />
+      {props.questions > 0 && (
+        <motion.ul
+          className={css.chips}
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: reduce ? 0 : 2.1 }}
+        >
           <li className={css.chip}>
-            <Art name="pace20" size={26} /> {props.bestCombo} in a row
+            <Art name="target" size={26} /> {props.right} of {props.questions} right
           </li>
-        )}
-      </ul>
-    </Hero>
+          {props.bestCombo >= 2 && (
+            <li className={css.chip}>
+              <Art name="pace20" size={26} /> {props.bestCombo} in a row
+            </li>
+          )}
+        </motion.ul>
+      )}
+    </div>
   );
 }
+
+const STARTED = { title: 'Streak started!', personalBest: false, milestone: false };

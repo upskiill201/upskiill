@@ -65,7 +65,9 @@ export const FOUNDING_OPEN = process.env.NEXT_PUBLIC_FOUNDING_OPEN !== 'off';
 /** Where "start learning" goes: the app, or the notify-me form while gated. */
 export const LEARNER_ENTRY = LEARNER_GATE
   ? { href: '/#launch', label: 'Get notified', gated: true }
-  : { href: '/start', label: 'Get started', gated: false };
+  : // Straight into onboarding (founder, 2026-12-10): the /start install
+    // screen in between lost a lot of people. /start now redirects (proxy.ts).
+    { href: '/onboarding', label: 'Get started', gated: false };
 
 /** Where "start teaching" goes: Studio onboarding, or the apply form while gated. */
 export const STUDIO_ENTRY = STUDIO_GATE

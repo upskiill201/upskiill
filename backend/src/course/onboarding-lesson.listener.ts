@@ -5,6 +5,8 @@ import {
   type OnboardingLessonSettledEvent,
 } from '../onboarding-flow/onboarding-flow.service';
 import { TestOutService } from '../originals/test-out.service';
+import { ProgressService } from '../progress/progress.service';
+import { StreakService } from '../streak/streak.service';
 import { CourseService } from './course.service';
 
 /**
@@ -12,7 +14,8 @@ import { CourseService } from './course.service';
  * new account, through the same code as the app, so XP, streaks, quests,
  * leagues and the first-lesson journey behave as if it happened in the app.
  *
- *   TASTE      enrol, and lesson 1 is started (it opens at card 2 next)
+ *   TASTE      enrol, lesson 1 is started (it opens on its questions next)
+ *              and the streak starts: day 1 (founder, 2026-12-10)
  *   PLACEMENT  enrol, and the placement result places them in the course
  *   LESSON     enrol, and lesson 1 is complete (XP, streak day 1)
  */
@@ -23,6 +26,8 @@ export class OnboardingLessonListener {
   constructor(
     private readonly courses: CourseService,
     private readonly testOut: TestOutService,
+    private readonly streak: StreakService,
+    private readonly progress: ProgressService,
   ) {}
 
   @OnEvent(ONBOARDING_LESSON_SETTLED, { async: true, promisify: true })
@@ -35,6 +40,16 @@ export class OnboardingLessonListener {
 
       if (event.mode === 'TASTE') {
         await this.courses.recordLessonOpen(event.userId, event.courseId, event.lessonId);
+        // Day 1: the streak fields, then today's activity row, which is what
+        // the streak calendar reads to draw the day as a lesson day.
+        if (await this.streak.startFirstDay(event.userId)) {
+          await this.progress.recordLearningActivity(
+            event.userId,
+            0,
+            event.timezoneOffsetMinutes,
+            event.timeSpentSeconds ?? 180,
+          );
+        }
         return;
       }
 

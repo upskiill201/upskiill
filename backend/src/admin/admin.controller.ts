@@ -144,6 +144,12 @@ export class AdminController {
     return this.growth.onboardingJourney(anonymousId);
   }
 
+  /** Website funnel (public pages → onboarding → app), per day and per page. */
+  @Get('insights/website')
+  insightWebsite(@Query('range') range?: string, @Query('tz') tz?: string) {
+    return this.growth.website(toRange(range), toTzOffset(tz));
+  }
+
   /** Social campaign funnel (landing page → onboarding), per day. */
   @Get('insights/campaigns/:campaign')
   insightCampaign(@Param('campaign') campaign: string, @Query('range') range?: string, @Query('tz') tz?: string) {

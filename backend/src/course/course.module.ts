@@ -12,6 +12,8 @@ import { ShopModule } from '../shop/shop.module';
 import { CourseReviewModule } from '../course-review/course-review.module';
 import { OriginalsModule } from '../originals/originals.module';
 import { ProAccessModule } from '../pro/pro-access.module';
+import { StreakModule } from '../streak/streak.module';
+import { ProgressModule } from '../progress/progress.module';
 
 @Module({
   imports: [
@@ -30,6 +32,9 @@ import { ProAccessModule } from '../pro/pro-access.module';
     OriginalsModule,
     // Teyro Pro: lesson gates and the free tier (leaf module, no billing).
     ProAccessModule,
+    // Onboarding's taste lesson starts the streak at signup (day 1).
+    StreakModule,
+    ProgressModule,
   ],
   controllers: [CourseController],
   providers: [CourseService, CourseSlugService, OnboardingLessonListener],

@@ -203,3 +203,49 @@ describe('StreakService.getStreakCalendar', () => {
     expect(frozen).toEqual([10, 11]);
   });
 });
+
+describe('StreakService.startFirstDay (onboarding taste lesson, 2026-12-10)', () => {
+  function db(profile: Record<string, any>) {
+    const hit = (where: Record<string, any>) =>
+      (where.OR ?? [where]).some((w: Record<string, any>) =>
+        Object.entries(w).every(([k, v]) => {
+          if (k === 'userId') return true;
+          if (v && typeof v === 'object' && 'lte' in v) return profile[k] <= v.lte;
+          if (v && typeof v === 'object' && 'lt' in v) return profile[k] < v.lt;
+          return profile[k] === v;
+        }),
+      ) && (!where.OR || Object.entries(where).every(([k, v]) => k === 'OR' || k === 'userId' || profile[k] === v));
+    return {
+      profile,
+      prisma: {
+        studentProfile: {
+          upsert: jest.fn(async () => profile),
+          updateMany: jest.fn(async ({ where, data }) => {
+            if (!hit(where)) return { count: 0 };
+            Object.assign(profile, data);
+            return { count: 1 };
+          }),
+        },
+      },
+    };
+  }
+
+  it('starts day 1 for a learner with no streak', async () => {
+    const d = db({ userId: 'u1', streakDays: 0, longestStreak: 0, lastStreakEarnedAt: null });
+    const svc = new StreakService(d.prisma as any);
+    await expect(svc.startFirstDay('u1')).resolves.toBe(true);
+    expect(d.profile.streakDays).toBe(1);
+    expect(d.profile.longestStreak).toBe(1);
+    expect(d.profile.lastStreakEarnedAt).toBeInstanceOf(Date);
+  });
+
+  it('never touches a streak that is already running', async () => {
+    const earned = new Date(Date.now() - DAY);
+    const d = db({ userId: 'u1', streakDays: 12, longestStreak: 30, lastStreakEarnedAt: earned });
+    const svc = new StreakService(d.prisma as any);
+    await expect(svc.startFirstDay('u1')).resolves.toBe(false);
+    expect(d.profile.streakDays).toBe(12);
+    expect(d.profile.longestStreak).toBe(30);
+    expect(d.profile.lastStreakEarnedAt).toBe(earned);
+  });
+});

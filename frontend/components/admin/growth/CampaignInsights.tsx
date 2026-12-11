@@ -16,10 +16,10 @@ import { useAdminData } from '@/components/admin/AdminUI';
 import { Funnel, Hero, LoadError, Panel, RangeSwitch, Skeleton, Tile, compact, hq as h, type Range } from '@/components/admin/hq/HQ';
 import g from '@/components/admin/hq/growth.module.css';
 
-type StageKey = 'landed' | 'tapped' | 'onboarding' | 'signedUp' | 'trial' | 'completed';
-type Counts = Record<StageKey, number>;
+export type StageKey = 'landed' | 'tapped' | 'onboarding' | 'signedUp' | 'trial' | 'completed';
+export type Counts = Record<StageKey, number>;
 
-interface CampaignData {
+export interface CampaignData {
   campaign: string;
   range: Range;
   stages: { key: StageKey; label: string }[];
@@ -32,7 +32,7 @@ interface CampaignData {
 const CAMPAIGNS = [{ slug: 'money', label: 'Money with Teyro', page: 'teyro.app/money' }];
 const SOURCE_LABEL: Record<string, string> = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', other: 'Other / untagged' };
 /** Table columns: one per funnel step. */
-const COLS: { key: StageKey; label: string }[] = [
+export const COLS: { key: StageKey; label: string }[] = [
   { key: 'landed', label: 'Landed' },
   { key: 'tapped', label: 'Tapped' },
   { key: 'onboarding', label: 'Onboarding' },
@@ -41,8 +41,8 @@ const COLS: { key: StageKey; label: string }[] = [
   { key: 'completed', label: 'In the app' },
 ];
 
-const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0);
-const fmtDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+export const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : 0);
+export const fmtDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
 
 export function CampaignInsights() {
   const [range, setRange] = useState<Range>(30);

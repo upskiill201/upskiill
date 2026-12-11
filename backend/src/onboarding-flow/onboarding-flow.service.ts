@@ -14,8 +14,9 @@ export const ONBOARDING_CHEST = { coins: 20, streakFreezes: 1 } as const;
 
 /**
  * What the learner did before signing up (founder, 2026-10-23):
- *   TASTE      the start of lesson 1 (first card + a few questions); lesson 1
- *              is started, not finished, and opens at card 2 after signup
+ *   TASTE      the start of lesson 1 (since 2026-12-10: every Learn card, then
+ *              the first 3 questions); lesson 1 is started, not finished, and
+ *              opens on its questions after signup
  *   PLACEMENT  the course's placement test; the result places them at signup
  *   LESSON     the whole of lesson 1 (older clients)
  *   GIFT       nothing played (founder, 2026-12-04: the taste lesson was cut,

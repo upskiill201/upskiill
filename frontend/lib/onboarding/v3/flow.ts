@@ -7,7 +7,8 @@
  *   start; the separate "New to it, or know some?" screen was folded into it,
  *   2026-10-27) → daily goal → what you'll get → projection → reminder time →
  *   commit →
- *     new:        straight on (the taste lesson was cut 2026-12-04)
+ *     new:        first-lesson hero → taste of lesson 1 (every Learn card, then
+ *                 3 questions; back 2026-12-10) → what you earned
  *     know some:  "jump ahead" hero → placement test (ends on where you placed)
  *   → gift chest for coming this far → save your progress (signup) → pick your character →
  *   meet your class (founder, 2026-10-28) → your plan → Pro → result →
@@ -75,9 +76,14 @@ export const STEPS: StepDef[] = [
   { id: 'projection', chrome: true },
   { id: 'reminder-time', chrome: true, answerKey: 'preferredTime' },
   { id: 'commit', chrome: true, answerKey: 'committed' },
-  // The 3-minute taste of lesson 1 (lesson-intro → lesson → taste-done) was
-  // cut on 2026-12-04 (founder): 29% of everyone who reached it stopped
-  // there. Brand-new learners go straight from their promise to the gift.
+  // The taste of lesson 1, back on 2026-12-10 (founder): people must see
+  // what their money gets them before the trial is asked for. It was cut on
+  // 2026-12-04 because 29% stopped in it, but that version showed one Learn
+  // card and then asked about things it hadn't taught. Now: every Learn
+  // card, then only the first 3 questions.
+  { id: 'lesson-intro', chrome: true, branch: 'start' },
+  { id: 'lesson', chrome: false, branch: 'start' },
+  { id: 'taste-done', chrome: false, branch: 'start' },
   { id: 'placement-intro', chrome: true, branch: 'placement' },
   { id: 'placement', chrome: false, branch: 'placement' },
   { id: 'chest', chrome: false },
@@ -124,7 +130,7 @@ export function prevOf(step: StepId, path: LessonPath | undefined): StepId {
  * After the lesson or test and before signup, leaving would lose what they
  * just earned, so the quit sheet steps in (and only then).
  */
-const LOSS_STEPS: StepId[] = ['chest', 'save'];
+const LOSS_STEPS: StepId[] = ['taste-done', 'chest', 'save'];
 export function losesProgress(step: StepId): boolean {
   return LOSS_STEPS.includes(step);
 }

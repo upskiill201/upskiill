@@ -500,6 +500,18 @@ export function LessonPlayer({
       return;
     }
     const next = nextPhase(content, 'learn') ?? 'reflect';
+    // Onboarding's taste of a lesson with no questions: it ends with Learn.
+    if (onTasteDone && next !== 'apply') {
+      stopLessonMusic(0.5);
+      playHaptic('success', false);
+      onTasteDone({
+        questions: 0,
+        right: 0,
+        bestCombo: 0,
+        seconds: Math.max(0, Math.round((Date.now() - startedAt.current) / 1000)),
+      });
+      return;
+    }
     if (next === 'apply') say('pointing', pickPhaseUnlockLine('apply', { watchedVideo: mediaEnded }));
     if (adminReviewMode) {
       goTo(next);

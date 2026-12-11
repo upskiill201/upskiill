@@ -5,7 +5,7 @@
  */
 
 import { STEP_INDEX, type AnswersV3, type StepId } from './flow';
-import { readCampaign } from '@/lib/acquisition/campaign';
+import { readCampaign, storedVisitorId } from '@/lib/acquisition/campaign';
 
 export const V3_STORAGE_KEY = 'teyro_onboarding_v3';
 
@@ -40,8 +40,9 @@ function uuid(): string {
 function fresh(): OnboardingV3State {
   const now = new Date().toISOString();
   // A device that came in through a campaign landing page (lib/acquisition)
-  // keeps the id it was given there, so HQ sees one journey, not two.
-  const anonymousId = readCampaign()?.funnelId ?? uuid();
+  // keeps the id it was given there, so HQ sees one journey, not two. So
+  // does a device that read the website first (components/analytics/SiteTracker).
+  const anonymousId = readCampaign()?.funnelId ?? storedVisitorId() ?? uuid();
   return {
     schemaVersion: 3,
     step: 'splash',
@@ -71,11 +72,9 @@ export function loadV3(): OnboardingV3State {
       if ((parsed.step as string) === 'path') parsed.step = 'commit';
       if ((parsed.furthest as string) === 'path') parsed.furthest = 'commit';
     }
-    // The taste lesson was cut (2026-12-04): a save parked on any of its
-    // screens picks up at the gift chest, with brand new learners' path kept.
-    const CUT = ['lesson-intro', 'lesson', 'taste-done'];
-    if (CUT.includes(parsed?.step as string)) parsed.step = 'chest';
-    if (CUT.includes(parsed?.furthest as string)) parsed.furthest = 'chest';
+    // A save parked inside the taste lesson reopens on its intro: the player
+    // can't resume mid-lesson, so the lesson starts over from there.
+    if ((parsed?.step as string) === 'lesson') parsed.step = 'lesson-intro';
     if (parsed?.schemaVersion !== 3 || !(parsed.step in STEP_INDEX)) return fresh();
     return parsed;
   } catch {

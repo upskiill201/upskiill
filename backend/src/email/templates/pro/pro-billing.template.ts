@@ -76,7 +76,7 @@ export interface ProBillingEmailData {
   preferencesUrl?: string;
 }
 
-const PRO_BENEFITS = [
+export const PRO_BENEFITS = [
   'Every course on Teyro, including creator courses',
   'As many lessons a day as you want',
   'Unlimited hearts, so mistakes never stop you',

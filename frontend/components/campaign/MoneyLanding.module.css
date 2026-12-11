@@ -1,36 +1,14 @@
-/* /money — Money with Teyro landing page. Brand tokens only; the money green
-   and its shades are derived from --success-green, the ink from --ink-fixed. */
+/* /money — Money with Teyro landing page. The layout, type, buttons and
+   feature rows are the homepage's (components/homepage/v3/Home.module.css);
+   this file only adds the money touches. Brand tokens only: the money green
+   and its shades are derived from --success-green. */
 
-.page {
-  --m-green: var(--success-green);
-  --m-green-dark: color-mix(in srgb, var(--success-green) 72%, black);
-  --m-green-soft: color-mix(in srgb, var(--success-green) 14%, white);
-  --m-ink: var(--ink-fixed);
-  --m-ink-soft: color-mix(in srgb, var(--ink-fixed) 62%, white);
-  --m-line: color-mix(in srgb, var(--ink-fixed) 10%, white);
-
-  min-height: 100dvh;
-  background: var(--bg-card, white);
-  color: var(--m-ink);
-  font-family: var(--font-jakarta), sans-serif;
-  display: flex;
-}
-
-.inner {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 16px 24px 48px;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ── Brand row ── */
 .brand {
+  --m-ink-soft: color-mix(in srgb, var(--color-ink) 62%, var(--bg-page));
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 56px;
+  height: 64px;
 }
 .brand img {
   border-radius: 10px;
@@ -39,6 +17,7 @@
   font-family: var(--font-celebration), var(--font-jakarta), sans-serif;
   font-weight: 800;
   font-size: 18px;
+  color: var(--color-ink);
 }
 .socials {
   margin-left: auto;
@@ -48,18 +27,15 @@
   color: var(--m-ink-soft);
 }
 
-/* ── Hero ── */
+/* The homepage hero, a little tighter under the brand row. */
 .hero {
-  flex: 1;
-  display: grid;
-  gap: 32px;
-  align-content: center;
+  --m-green-dark: color-mix(in srgb, var(--success-green) 72%, black);
+  --m-green-soft: color-mix(in srgb, var(--success-green) 14%, var(--bg-page));
   padding-top: 24px;
 }
 
 .kicker {
   display: inline-block;
-  margin: 0 0 16px;
   padding: 8px 16px;
   border-radius: 999px;
   background: var(--m-green-soft);
@@ -68,92 +44,42 @@
   font-weight: 700;
 }
 
-.title {
-  margin: 0;
-  font-family: var(--font-celebration), var(--font-jakarta), sans-serif;
-  font-weight: 800;
-  font-size: clamp(40px, 9vw, 72px);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-
-/* A marker swipe under "the rich", not a gradient fill. */
-.mark {
-  white-space: nowrap;
-  background: linear-gradient(transparent 62%, var(--m-green-soft) 62%, var(--m-green-soft) 92%, transparent 92%);
-  color: var(--m-green-dark);
-}
-
-.sub {
-  margin: 16px 0 0;
-  max-width: 34ch;
-  font-size: 18px;
-  line-height: 1.5;
-  color: var(--m-ink-soft);
-}
-
 .tax {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 16px 0 0;
+  margin: 0;
   font-size: 16px;
   font-weight: 600;
+  color: var(--color-ink);
 }
 .tax strong {
   color: var(--m-green-dark);
   font-weight: 800;
 }
 
-.ctaWrap {
-  margin-top: 24px;
+/* ── What you'll learn ── */
+.learnBand {
+  --m-green-dark: color-mix(in srgb, var(--success-green) 72%, black);
+  --m-line: color-mix(in srgb, var(--color-ink) 10%, var(--bg-page));
 }
 
-/* Tactile, Duolingo-style: a darker underside that the press sinks into. */
-.cta {
+.learnHead {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 400px;
-  min-height: 56px;
-  padding: 16px 24px;
-  border-radius: 16px;
-  background: var(--m-green);
-  color: white;
-  font-family: var(--font-celebration), var(--font-jakarta), sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-  text-decoration: none;
-  box-shadow: 0 5px 0 var(--m-green-dark);
-  transform: translateY(0);
-  transition: transform 100ms ease-out, box-shadow 100ms ease-out, filter 150ms;
-}
-.cta:hover {
-  filter: brightness(1.05);
-}
-.cta:active {
-  transform: translateY(5px);
-  box-shadow: 0 0 0 var(--m-green-dark);
-}
-.cta:focus-visible {
-  outline: 3px solid var(--m-ink);
-  outline-offset: 4px;
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto 48px;
+  text-align: center;
 }
 
-.ctaNote {
-  margin: 16px 0 0;
-  font-size: 14px;
-  color: var(--m-ink-soft);
-}
-
-/* ── Roadmap ── */
 .road {
   position: relative;
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
+  max-width: 560px;
   display: grid;
   gap: 16px;
 }
@@ -177,6 +103,7 @@
   margin-left: 24px;
 }
 
+/* Flat (tactile only for actions): a card with a hairline, no 3D edge. */
 .stopArt {
   flex: none;
   display: grid;
@@ -184,9 +111,8 @@
   width: 64px;
   height: 64px;
   border-radius: 16px;
-  background: white;
+  background: var(--bg-card);
   border: 2px solid var(--m-line);
-  box-shadow: 0 3px 0 var(--m-line);
 }
 
 .stopText {
@@ -201,37 +127,12 @@
   color: var(--m-green-dark);
 }
 .stopLabel {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
-}
-
-/* Phones: the button comes first; the road follows below it. */
-@media (max-width: 899px) {
-  .road {
-    padding-top: 8px;
-  }
+  color: var(--color-ink);
 }
 
 @media (min-width: 900px) {
-  .inner {
-    padding: 24px 48px 64px;
-  }
-  .hero {
-    grid-template-columns: 1.25fr 1fr;
-    align-items: center;
-    gap: 64px;
-  }
-  .road {
-    padding: 32px;
-    border: 2px solid var(--m-line);
-    border-radius: 24px;
-    background: color-mix(in srgb, var(--m-green-soft) 40%, white);
-  }
-  .road::before {
-    left: 64px;
-    top: 64px;
-    bottom: 64px;
-  }
   .stop:nth-child(even) {
     margin-left: 48px;
   }

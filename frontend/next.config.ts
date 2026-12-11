@@ -126,7 +126,8 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/join',
-        destination: '/start',
+        // /start is retired (proxy.ts sends it on to onboarding): go direct.
+        destination: '/onboarding',
         permanent: true,
       },
       // The first /alternatives pages (retired 2026-09-28, sources kept in
