@@ -51,7 +51,9 @@ const NAV: NavGroup[] = [
     items: [
       { href: '/admin/learning', label: 'Learning', icon: 'cap', tone: 'var(--success-green)' },
       { href: '/admin/onboarding', label: 'Onboarding', icon: 'funnel', tone: 'var(--color-brand)' },
+      { href: '/admin/website', label: 'Website', icon: 'globe', tone: 'var(--success-green)' },
       { href: '/admin/campaigns', label: 'Campaigns', icon: 'megaphone', tone: 'var(--warning)' },
+      { href: '/admin/trial-campaign', label: 'Trial emails', icon: 'mail', tone: 'var(--brand-purple)' },
       { href: '/admin/partners', label: 'Partners', icon: 'link', tone: 'var(--success-green)' },
       { href: '/admin/users', label: 'Users', icon: 'users', tone: 'var(--brand-purple)' },
       { href: '/admin/reach', label: 'Reach', icon: 'bellRing', tone: 'var(--error-red)' },

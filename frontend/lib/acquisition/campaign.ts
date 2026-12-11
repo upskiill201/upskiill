@@ -105,6 +105,37 @@ export function captureCampaign(campaign: string, search: string, userAgent: str
   return c;
 }
 
+const VISITOR_KEY = 'teyro:visitor';
+
+/**
+ * The website's device id (2026-12-10). Every page view and button tap on the
+ * public site is stamped with it, and a fresh onboarding flow adopts it as its
+ * anonymousId, so HQ can follow one device from the page it first read to the
+ * app. A campaign device and a running onboarding flow keep the id they have.
+ */
+export function visitorId(): string {
+  const known = readCampaign()?.funnelId ?? existingOnboardingId();
+  if (known) return known;
+  try {
+    const stored = window.localStorage.getItem(VISITOR_KEY);
+    if (stored) return stored;
+    const id = uuid();
+    window.localStorage.setItem(VISITOR_KEY, id);
+    return id;
+  } catch {
+    return uuid();
+  }
+}
+
+/** The stored website id, without minting one (onboarding's fresh flow). */
+export function storedVisitorId(): string | null {
+  try {
+    return window.localStorage.getItem(VISITOR_KEY);
+  } catch {
+    return null;
+  }
+}
+
 /** "money:instagram": the `source` stamped on every onboarding event this device sends. */
 export function campaignSource(): string | undefined {
   const c = readCampaign();

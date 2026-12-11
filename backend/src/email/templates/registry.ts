@@ -71,6 +71,15 @@ export const TEMPLATE_REGISTRY: Record<string, TemplateMeta> = {
     description:
       'Daily batch job — streak alive but no activity logged yet today.',
   },
+  'pro.trial-campaign': {
+    templateKey: 'pro.trial-campaign',
+    category: EmailCategory.CONVERSION,
+    audience: EmailAudience.STUDENT,
+    channel: EmailChannel.EMAIL,
+    enabled: true,
+    description:
+      'Tey’s free-trial campaign (2026-12-10): 6 emails over 7 days from sign-up to learners with no Pro and an unused trial, plus a one-off backfill run from HQ. Stops the moment any Pro starts; day 7 carries the once-ever exit offer.',
+  },
   'learning.first-lesson': {
     templateKey: 'learning.first-lesson',
     category: EmailCategory.ENGAGEMENT,

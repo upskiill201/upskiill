@@ -33,6 +33,11 @@ export interface PaywallContext {
    * (lib/onboarding/v3/value.ts), never written here.
    */
   value?: PaywallValue | null;
+  /**
+   * They played the taste of lesson 1 in onboarding, which started their
+   * streak (founder, 2026-12-10): the paywall picks up from there.
+   */
+  tasteStarted?: boolean;
 }
 
 export interface PaywallValue {
@@ -61,7 +66,9 @@ export function headlineFor(moment: PaywallMoment, ctx: PaywallContext): { title
     case 'ONBOARDING':
       return {
         title: ctx.goal ? `${name ? `${name}, your` : 'Your'} plan to ${ctx.goal} is ready` : `${name ? `${name}, your` : 'Your'} plan is ready`,
-        sub: course
+        sub: ctx.tasteStarted
+          ? `Your streak has started. Start your free trial to keep it going, finish lesson 1 and get all of ${course ?? 'every course'}.`
+          : course
           ? ctx.value?.story
             ? `All of ${course}, written like a story you'll want to finish, with practice you do yourself.`
             : `All of ${course}, a few minutes a day, with practice you do yourself.`

@@ -7,3 +7,5 @@ dist
 # Dev server logs
 frontend/frontend_dev.log
 frontend/frontend.log
+.vercel
+.env*

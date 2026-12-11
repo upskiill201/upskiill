@@ -219,6 +219,12 @@ These appear in one Original only and don't join the shared cast.
 | Linh Nguyen | React Native for Beginners | 51, Theo's mum. Has run Pho Real, the family's pho food truck in Austin, for 12 years. Sharp, practical, allergic to anything that slows the line ("Paper never crashes"). Her approval is the real finish line. CastId `linh`. |
 | Mai Nguyen | React Native for Beginners | 16, Theo's sister. Always filming, brutally honest tester ("this font is giving 2009"), the voice of every impatient customer. CastId `mai`. |
 | Ray | React Native for Beginners | Pho Real's cook. Speaks only in order numbers. Narrated. |
+| Maya Collins | Money Psychology: Why You're Not Rich Yet | Lead, 28, physical therapist in Denver ($68,000 a year). Inherits $20,000 and her great-aunt Nora's green money notebook; reads it over one year and writes her own rules. Narrated. |
+| Nora Collins | Money Psychology: Why You're Not Rich Yet | Maya's great-aunt in Dayton, Ohio. School caretaker for 38 years, Saturdays at a hardware store, drove a 14-year-old car; invested quietly for 65 years and left $2.4 million (mostly to the library and school). Died at 91. Appears through her notebook. |
+| Victor Hale | Money Psychology: Why You're Not Rich Yet | Nora's schoolmate. Star fund manager worth $30 million at 44, built a lakefront mansion on debt, bankrupt in 2009; now 66 and runs a bike-repair shop in Dayton. Narrated. |
+| Ray Collins | Money Psychology: Why You're Not Rich Yet | Maya's dad, 58. Lost his job and house in 2009, keeps everything in cash; slowly starts investing $200 a month. Narrated. |
+| Sam Ortiz, Theo, Jordan | Money Psychology: Why You're Not Rich Yet | Maya's friends: Sam (29, hot tips and coins), Theo (23, sales job, wants a $62,000 car) and Jordan (Sam's colleague, high earner and day trader). Narrated. |
+| Danny Price, Ruth, Gary, June, Dee | Money Psychology: Why You're Not Rich Yet | Victor's school friend Danny; Nora's coworkers Ruth and Gary; Nora's sister June in Chicago; Maya's lottery-playing neighbour Dee. Narrated. |
 
 ## Decisions
 

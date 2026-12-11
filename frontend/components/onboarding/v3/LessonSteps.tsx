@@ -78,13 +78,14 @@ function LoadError({ message, onRetry }: { message: string; onRetry: () => void 
 }
 
 /**
- * Lesson 1, trimmed to its taste: the first Learn card (the intro card, if
- * any, rides along and is skipped by the player) and the first questions.
- * Reflect and Deepen wait for the real lesson.
+ * Lesson 1, trimmed to its taste (founder, 2026-12-10): EVERY Learn card,
+ * then only the first few questions. The 2026-10 taste kept one Learn card
+ * and asked about things it hadn't taught yet, which is why people quit it.
+ * The rest of the questions, Reflect and Deepen wait for the real lesson
+ * after the free trial starts.
  */
 /** A lesson block as stored: a type and a value of that type's shape. */
 type StoredBlock = { type?: string; value?: unknown };
-type Card = { kind?: string };
 const blocksIn = (v: unknown): StoredBlock[] => (Array.isArray(v) ? (v as StoredBlock[]) : []);
 const listIn = (v: unknown, key: string): unknown[] | null => {
   const list = (v as Record<string, unknown> | null)?.[key];
@@ -93,30 +94,27 @@ const listIn = (v: unknown, key: string): unknown[] | null => {
 
 function tasteOf<L extends Record<string, unknown>>(lesson: L) {
   const blocks = { ...((lesson.contentBlocks as Record<string, unknown>) ?? {}) };
-  let realCards = 0;
-  const learn = blocksIn(blocks.learn).map((b) => {
-    if (b?.type !== 'learnCards' || !Array.isArray(b.value)) return b;
-    const cards = b.value as Card[];
-    const real = (c: Card) => !!c?.kind && c.kind !== 'intro';
-    realCards = cards.filter(real).length;
-    const first = cards.findIndex(real);
-    return { ...b, value: first === -1 ? cards : cards.slice(0, first + 1) };
-  });
-  const apply = blocksIn(blocks.apply).map((b) => {
-    const items = b?.type === 'exercises' ? listIn(b.value, 'items') : null;
-    if (items) return { ...b, value: { ...(b.value as object), items: items.slice(0, TASTE_QUESTIONS) } };
-    const questions = b?.type === 'mcqActivity' ? listIn(b.value, 'questions') : null;
-    if (questions) return { ...b, value: { ...(b.value as object), questions: questions.slice(0, TASTE_QUESTIONS) } };
-    return b;
-  });
+  // The whole Learn phase: nobody is asked about something they weren't taught.
+  const learn = blocksIn(blocks.learn);
+  // TASTE_QUESTIONS in total, across however many question blocks Apply has;
+  // anything after that (more questions, other activities) waits.
+  let left = TASTE_QUESTIONS;
+  const apply: StoredBlock[] = [];
+  for (const b of blocksIn(blocks.apply)) {
+    if (left <= 0) break;
+    const key = b?.type === 'exercises' ? 'items' : b?.type === 'mcqActivity' ? 'questions' : null;
+    const list = key ? listIn(b.value, key) : null;
+    if (!key || !list?.length) continue;
+    const take = list.slice(0, left);
+    left -= take.length;
+    apply.push({ ...b, value: { ...(b.value as object), [key]: take } });
+  }
   return {
     lesson: { ...lesson, durationMinutes: TASTE_MINUTES, contentBlocks: { ...blocks, learn, apply, reflect: [], deepen: [] } },
-    realCards,
   };
 }
 
 export interface TasteResult {
-  claim: LessonClaim | null;
   lessonId: string;
   questions: number;
   right: number;
@@ -129,9 +127,12 @@ export function LessonStep(props: {
   /** The lesson is on screen: onboarding's music hands over to the lesson's. */
   onReady?: () => void;
   onQuit: () => void;
+  /** Straight away: the win screen never waits on the network. */
   onDone: (result: TasteResult) => void;
+  /** A moment later: the reward's claim (null if it couldn't be saved). */
+  onClaim: (claim: LessonClaim | null) => void;
 }) {
-  const [data, setData] = useState<{ lesson: Record<string, unknown> & { id: string }; realCards: number } | null>(null);
+  const [data, setData] = useState<{ lesson: Record<string, unknown> & { id: string } } | null>(null);
   const [error, setError] = useState(false);
   const [run, setRun] = useState(0);
 
@@ -150,7 +151,7 @@ export function LessonStep(props: {
           }
         }
         const taste = tasteOf({ ...d.lesson, contentBlocks: blocks || {} });
-        setData({ lesson: taste.lesson, realCards: taste.realCards });
+        setData({ lesson: taste.lesson });
         props.onStart(d.lesson.id);
       })
       .catch(() => !cancelled && setError(true));
@@ -192,16 +193,19 @@ export function LessonStep(props: {
       onExit={props.onQuit}
       onCompleted={() => undefined}
       onFinished={() => undefined}
-      onTasteDone={async (r) => {
-        // On this device, lesson 1 picks up at the next card after signup.
-        saveSpot(data.lesson.id, data.realCards > 1 ? 'learn' : 'apply', data.realCards > 1 ? 1 : 0);
-        const claim = await postClaim({
+      onTasteDone={(r) => {
+        // The Learn phase is done: after the trial starts, lesson 1 opens on
+        // its questions on this device, not back at the first card.
+        saveSpot(data.lesson.id, 'apply', 0);
+        // The win screen shows at once (founder, 2026-12-10: nothing may sit
+        // loading); the reward is saved behind it, well before signup.
+        props.onDone({ lessonId: data.lesson.id, questions: r.questions, right: r.right, bestCombo: r.bestCombo });
+        void postClaim({
           courseId: props.course.id,
           lessonId: data.lesson.id,
           mode: 'TASTE',
           stats: { timeSpentSeconds: Math.min(3600, r.seconds), correctAnswers: r.right, bestCombo: Math.min(50, r.bestCombo) },
-        });
-        props.onDone({ claim, lessonId: data.lesson.id, questions: r.questions, right: r.right, bestCombo: r.bestCombo });
+        }).then(props.onClaim);
       }}
     />
   );

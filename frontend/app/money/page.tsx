@@ -19,7 +19,7 @@ import MoneyLanding from '@/components/campaign/MoneyLanding';
 const baloo2 = Baloo_2({
   variable: '--font-celebration',
   subsets: ['latin'],
-  weight: ['700', '800'],
+  weight: ['600', '700', '800'],
   display: 'swap',
 });
 

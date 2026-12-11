@@ -337,7 +337,7 @@ export function WhyItWorks() {
 
 // ─── Feature rows ────────────────────────────────────────────────────────────
 
-function Split({
+export function Split({
   id,
   eyebrow,
   title,

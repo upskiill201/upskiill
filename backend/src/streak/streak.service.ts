@@ -254,6 +254,31 @@ export class StreakService {
     return { profile, streakStatus: 'RESET', lostStreakCount: lost, freezesUsed: 0 };
   }
 
+  /**
+   * Day 1 from onboarding's taste of lesson 1 (founder, 2026-12-10: "when
+   * they finish this lesson in the onboarding, that's the start of their
+   * streak"). Settled at signup, so it's today in the learner's timezone.
+   *
+   * Sets the same fields a finished lesson does (streakDays,
+   * lastStreakEarnedAt, longestStreak), so reconcile, the flame, the calendar
+   * and Tey all read it the same way. Only for someone with no streak running:
+   * a returning learner's streak is never touched. Returns true if it started.
+   */
+  async startFirstDay(userId: string): Promise<boolean> {
+    await this.prisma.studentProfile.upsert({ where: { userId }, create: { userId }, update: {} });
+    const now = new Date();
+    const started = await this.prisma.studentProfile.updateMany({
+      where: { userId, OR: [{ streakDays: { lte: 0 } }, { lastStreakEarnedAt: null }] },
+      data: { streakDays: 1, lastStreakEarnedAt: now, lastActiveAt: now },
+    });
+    if (started.count === 0) return false;
+    await this.prisma.studentProfile.updateMany({
+      where: { userId, longestStreak: { lt: 1 } },
+      data: { longestStreak: 1 },
+    });
+    return true;
+  }
+
   /** Canonical streak stats (reconciled), plus the goal and repair offer. */
   async getStreakStats(userId: string, tzOffsetMinutes = 0): Promise<StreakStatsResponse> {
     const { profile, streakStatus } = await this.reconcile(userId, tzOffsetMinutes);

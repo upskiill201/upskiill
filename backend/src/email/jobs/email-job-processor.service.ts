@@ -53,6 +53,9 @@ import {
   type AccessEndingDay,
 } from '../templates/payment/access-ending.template';
 import { processProBillingEmail } from './pro-billing-email.processor';
+import { processTrialCampaignEmail, TRIAL_CAMPAIGN_EVENT } from './trial-campaign.processor';
+import { trialCampaignAudience } from '../../common/trial-campaign.util';
+import { trialGateApplies } from '../../user-onboarding/trial-gate';
 
 export interface ProcessOutcome {
   sent: boolean;
@@ -113,6 +116,8 @@ export class EmailJobProcessorService {
         return this.processCommunityActivity(job);
       case 'PRO_BILLING':
         return processProBillingEmail(this.prisma, this.dispatch, this.unsubscribe, job);
+      case TRIAL_CAMPAIGN_EVENT:
+        return processTrialCampaignEmail(this.prisma, this.dispatch, this.unsubscribe, job);
       default:
         this.logger.warn(`No handler for email job eventType=${job.eventType}`);
         return { sent: false, skipReason: 'NO_HANDLER' };
@@ -440,10 +445,21 @@ export class EmailJobProcessorService {
         id: true,
         email: true,
         fullName: true,
-        onboardingSession: { select: { answers: true } },
+        createdAt: true,
+        onboardingSession: { select: { answers: true, onboardingComplete: true } },
       },
     });
     if (!user) return { sent: false, skipReason: 'USER_NOT_FOUND' };
+    // Behind the trial gate, "start lesson 1" is a dead end: the link lands
+    // on the paywall. Tey's trial campaign talks to them instead (2026-12-10).
+    if (
+      emailConfig.trialCampaignEnabled &&
+      trialGateApplies(user.createdAt) &&
+      !user.onboardingSession?.onboardingComplete &&
+      (await trialCampaignAudience(this.prisma, user.id)).eligible
+    ) {
+      return { sent: false, skipReason: 'TRIAL_CAMPAIGN' };
+    }
     const answers = (user.onboardingSession?.answers ?? {}) as {
       goals?: unknown;
       dailyCommitment?: unknown;

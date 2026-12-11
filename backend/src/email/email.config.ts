@@ -65,6 +65,15 @@ export const emailConfig = {
   get abandonedCheckoutEnabled(): boolean {
     return bool(process.env.EMAIL_ABANDONED_CHECKOUT_ENABLED, true);
   },
+  /** Tey's free-trial campaign (2026-12-10). The off switch if it ever needs one. */
+  get trialCampaignEnabled(): boolean {
+    return bool(process.env.EMAIL_TRIAL_CAMPAIGN_ENABLED, true);
+  },
+  /** Most backfill emails started per day (deliverability and the Resend plan). */
+  get trialCampaignBackfillPerDay(): number {
+    const n = Number(process.env.EMAIL_TRIAL_CAMPAIGN_BACKFILL_PER_DAY);
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 100;
+  },
   get reengagementEnabled(): boolean {
     return bool(process.env.EMAIL_REENGAGEMENT_ENABLED, true);
   },

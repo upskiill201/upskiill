@@ -32,11 +32,56 @@ export function placementOf(courseId: string) {
   return once(tests, courseId, `/api/onboarding-flow/courses/${courseId}/placement`);
 }
 
+/** Image files a lesson's cards show, wherever they sit in its blocks. */
+const IMAGE_URL = /^(https?:\/\/|\/)[^\s"']+\.(png|jpe?g|webp|gif|svg|avif)(\?[^\s"']*)?$/i;
+function imagesIn(v: unknown, out: Set<string>, depth = 0) {
+  if (depth > 8 || out.size >= 24) return;
+  if (typeof v === 'string') {
+    if (IMAGE_URL.test(v)) out.add(v);
+  } else if (Array.isArray(v)) {
+    for (const x of v) imagesIn(x, out, depth + 1);
+  } else if (v && typeof v === 'object') {
+    for (const x of Object.values(v)) imagesIn(x, out, depth + 1);
+  }
+}
+
+const warmedImages = new Set<string>();
+function warmLessonImages(payload: FirstLessonPayload) {
+  if (typeof window === 'undefined') return;
+  let blocks: unknown = payload.lesson.contentBlocks;
+  if (typeof blocks === 'string') {
+    try {
+      blocks = JSON.parse(blocks);
+    } catch {
+      return;
+    }
+  }
+  // The taste plays Learn and the first questions: those are the ones to warm.
+  const b = (blocks ?? {}) as Record<string, unknown>;
+  const urls = new Set<string>();
+  imagesIn(b.learn, urls);
+  imagesIn(b.apply, urls);
+  for (const u of urls) {
+    if (warmedImages.has(u)) continue;
+    warmedImages.add(u);
+    const img = new window.Image();
+    img.decoding = 'async';
+    img.src = u;
+  }
+}
+
 /**
- * Warm the placement test before the learner has said whether they know some.
- * (Lesson 1 is no longer played in onboarding since the taste was cut.)
+ * Warm what comes after the questions, as soon as the course is known (a
+ * dozen screens ahead), so neither ever shows a loader (founder, 2026-12-10:
+ * "it must not stay loading, or people leave"):
+ *  - lesson 1 for the taste (founder brought it back 2026-12-10), and the
+ *    pictures on its cards;
+ *  - the placement test, for people who say they know some.
  */
 export function prefetchStart(course: Pick<CatalogCourse, 'id' | 'placement'>) {
+  firstLessonOf(course.id)
+    .then(warmLessonImages)
+    .catch(() => undefined);
   if (course.placement) placementOf(course.id).catch(() => undefined);
 }
 

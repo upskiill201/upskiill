@@ -96,6 +96,16 @@ function hourKeys(fromMs: number, toMs: number): string[] {
  */
 const IN_ONBOARDING = Prisma.sql`left(step, 3) <> 'lp_'`;
 
+/**
+ * A website view by someone who already had an account (a learner reading the
+ * blog while signed in) is not a visitor to convert. Sign-up back-fills userId
+ * onto the device's earlier events, so "had a userId" isn't enough: the
+ * account must predate the view (15 min slack for batched events).
+ */
+const NOT_A_MEMBER = (alias: string) => Prisma.sql`NOT EXISTS (
+  SELECT 1 FROM "User" u WHERE u.id = ${Prisma.raw(`${alias}."userId"`)}
+    AND u."createdAt" < ${Prisma.raw(`${alias}."createdAt"`)} - interval '15 minutes')`;
+
 /** The cohort of devices whose first onboarding event falls in [from, to). */
 const cohort = (from: Date, to: Date) => Prisma.sql`
   cohort AS (
@@ -120,6 +130,8 @@ interface Headline {
   logins: bigint;
   lesson_started: bigint;
   lesson_done: bigint;
+  taste_started: bigint;
+  taste_done: bigint;
   signed_up: bigint;
   completed: bigint;
   resumed: bigint;
@@ -166,6 +178,8 @@ export class AdminGrowthService {
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'ANSWER' AND "answerKey" = 'login') AS logins,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'LESSON_START') AS lesson_started,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'LESSON_DONE') AS lesson_done,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'LESSON_START' AND step = 'lesson') AS taste_started,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'LESSON_DONE' AND step = 'lesson') AS taste_done,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'SIGNUP') AS signed_up,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'COMPLETE') AS completed,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'RESUME') AS resumed,
@@ -309,13 +323,16 @@ export class AdminGrowthService {
           completionPct: pct(n(cur.completed), started),
           lessonFinishPct: pct(n(cur.lesson_done), n(cur.lesson_started)),
         },
-        // The flow since 2026-12-04 (taste lesson cut): every step a real
-        // screen or event, so each bar is "got at least this far".
+        // The flow since 2026-12-10 (taste lesson back: every Learn card + 3
+        // questions, which starts the streak). Each bar is "got at least this
+        // far"; people who took the placement test skip the two lesson bars.
         funnel: [
           { key: 'started', label: 'Opened onboarding', count: started },
           { key: 'getStarted', label: 'Tapped Get started', count: n(cur.got_started) },
           { key: 'picked', label: 'Picked a course', count: n(cur.picked) },
           { key: 'committed', label: 'Made the promise', count: n(cur.committed) },
+          { key: 'lessonStarted', label: 'Started lesson 1', count: n(cur.taste_started) },
+          { key: 'lessonDone', label: 'Finished it (streak started)', count: n(cur.taste_done) },
           { key: 'gift', label: 'Reached the gift', count: n(cur.gift) },
           { key: 'signup', label: 'Signed up', count: n(cur.signed_up) },
           { key: 'paywall', label: 'Saw the paywall', count: sawPaywall },
@@ -456,6 +473,7 @@ export class AdminGrowthService {
       const todayLocal = Math.floor((now - shift) / DAY) * DAY;
       const from = new Date(todayLocal - (range - 1) * DAY + shift);
       const step = `lp_${campaign}`;
+      const visitorsOnly = campaign === 'site' ? Prisma.sql`AND ${NOT_A_MEMBER('v')}` : Prisma.empty;
 
       const rows = await this.q<{
         d: string;
@@ -470,7 +488,7 @@ export class AdminGrowthService {
         WITH lp AS (
           SELECT "anonymousId" AS a, MIN("createdAt") AS landed,
             (ARRAY_AGG(split_part(source, ':', 2) ORDER BY "createdAt") FILTER (WHERE source IS NOT NULL))[1] AS src
-          FROM onboarding_events WHERE step = ${step} AND type = 'VIEW'
+          FROM onboarding_events v WHERE step = ${step} AND type = 'VIEW' ${visitorsOnly}
           GROUP BY 1 HAVING MIN("createdAt") >= ${from}
         ),
         p AS (
@@ -536,6 +554,87 @@ export class AdminGrowthService {
         bySource: [...bySrc.entries()].map(([source, c]) => ({ source, ...c })).sort((a, b) => b.landed - a.landed),
         // Newest day first: the table reads from today down.
         days: keys.reverse().map((day) => ({ day, ...byDay.get(day)! })),
+      };
+    });
+  }
+
+  /* ─── Website (public pages → onboarding), 2026-12-10 ─────────────────── */
+
+  /**
+   * The website funnel: the public pages report every view and every tap
+   * into onboarding as step `lp_site` (frontend components/analytics/
+   * SiteTracker), under the same device id onboarding then uses. The day-by-
+   * day funnel and the split by where visits came from are the campaign
+   * funnel run on that step; on top, which pages people read, which page they
+   * entered on, and which pages' buttons send people into onboarding.
+   */
+  website(range: InsightRange, tzOffsetMin = 0) {
+    return this.cached(`website:${range}:${tzOffsetMin}`, async () => {
+      const funnel = await this.campaign('site', range, tzOffsetMin);
+      const from = new Date(funnel.window.from);
+
+      const [entries, pages, taps] = await Promise.all([
+        // Where each visitor came in, and how far they got from there.
+        this.q<{ page: string | null; visitors: bigint; tapped: bigint; onboarding: bigint; signed_up: bigint; trial: bigint }>(Prisma.sql`
+          WITH first AS (
+            SELECT DISTINCT ON ("anonymousId") "anonymousId" AS a, "createdAt" AS at, "answerValue" AS page
+            FROM onboarding_events v WHERE step = 'lp_site' AND type = 'VIEW' AND ${NOT_A_MEMBER('v')}
+            ORDER BY "anonymousId", "createdAt"
+          ),
+          p AS (
+            SELECT f.a, f.page,
+              BOOL_OR(e.step = 'lp_site' AND e.type = 'ANSWER' AND e."answerKey" = 'cta') AS tapped,
+              BOOL_OR(left(e.step, 3) <> 'lp_' AND e.type = 'VIEW') AS onboarding,
+              BOOL_OR(e.type = 'SIGNUP') AS signed_up,
+              BOOL_OR(e.type = 'PAYWALL' AND e."answerValue" = 'pro') AS trial
+            FROM first f JOIN onboarding_events e ON e."anonymousId" = f.a AND e."createdAt" >= f.at
+            WHERE f.at >= ${from}
+            GROUP BY 1, 2
+          )
+          SELECT page, COUNT(*) AS visitors,
+            COUNT(*) FILTER (WHERE tapped) AS tapped,
+            COUNT(*) FILTER (WHERE onboarding) AS onboarding,
+            COUNT(*) FILTER (WHERE signed_up) AS signed_up,
+            COUNT(*) FILTER (WHERE trial) AS trial
+          FROM p GROUP BY 1 ORDER BY 2 DESC LIMIT 25`),
+        // Every page read in the window (one view per page per tab session).
+        this.q<{ page: string | null; views: bigint; visitors: bigint }>(Prisma.sql`
+          SELECT "answerValue" AS page, COUNT(*) AS views, COUNT(DISTINCT "anonymousId") AS visitors
+          FROM onboarding_events v
+          WHERE step = 'lp_site' AND type = 'VIEW' AND "createdAt" >= ${from} AND ${NOT_A_MEMBER('v')}
+          GROUP BY 1 ORDER BY 3 DESC LIMIT 30`),
+        // The page whose button they tapped into onboarding from.
+        this.q<{ page: string | null; taps: bigint; people: bigint; onboarding: bigint }>(Prisma.sql`
+          WITH t AS (
+            SELECT "anonymousId" AS a, "answerValue" AS page, MIN("createdAt") AS at, COUNT(*) AS taps
+            FROM onboarding_events v
+            WHERE step = 'lp_site' AND type = 'ANSWER' AND "answerKey" = 'cta' AND "createdAt" >= ${from}
+              AND ${NOT_A_MEMBER('v')}
+            GROUP BY 1, 2
+          )
+          SELECT t.page, SUM(t.taps) AS taps, COUNT(*) AS people,
+            COUNT(*) FILTER (WHERE EXISTS (
+              SELECT 1 FROM onboarding_events e
+              WHERE e."anonymousId" = t.a AND left(e.step, 3) <> 'lp_' AND e.type = 'VIEW' AND e."createdAt" >= t.at
+            )) AS onboarding
+          FROM t GROUP BY 1 ORDER BY 3 DESC LIMIT 25`),
+      ]);
+
+      return {
+        ...funnel,
+        stages: funnel.stages.map((s) =>
+          s.key === 'landed' ? { ...s, label: 'Visited the website' } : s.key === 'tapped' ? { ...s, label: 'Tapped into onboarding' } : s,
+        ),
+        entryPages: entries.map((r) => ({
+          page: r.page ?? '/',
+          visitors: n(r.visitors),
+          tapped: n(r.tapped),
+          onboarding: n(r.onboarding),
+          signedUp: n(r.signed_up),
+          trial: n(r.trial),
+        })),
+        pages: pages.map((r) => ({ page: r.page ?? '/', views: n(r.views), visitors: n(r.visitors) })),
+        ctaPages: taps.map((r) => ({ page: r.page ?? '/', taps: n(r.taps), people: n(r.people), onboarding: n(r.onboarding) })),
       };
     });
   }

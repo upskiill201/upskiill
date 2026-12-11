@@ -95,6 +95,41 @@ function route(request: NextRequest): NextResponse {
     }
   }
 
+  // ── /start retired (founder, 2026-12-10) ────────────────────────────────
+  // The install screen between the site and onboarding lost a lot of people.
+  // Every button now goes straight to /onboarding; the old URL (bios, share
+  // cards with ?ref=, emails, /join) answers with a redirect before anything
+  // renders. Signed in → home; anyone else → onboarding, query kept (?ref).
+  if (path === '/start') {
+    const to = request.nextUrl.clone();
+    to.pathname = token ? '/dashboard' : '/onboarding';
+    if (token) to.search = '';
+    const res = NextResponse.redirect(to, 307);
+    res.headers.set('Cache-Control', 'no-store');
+    return res;
+  }
+
+  // ── /continue: the button in Tey's trial emails (2026-12-10) ────────────
+  // Back to their own onboarding at the free-trial screen. Signed in → there
+  // directly (?resume=1 rebuilds their place from the account, on any
+  // device); signed out (the 7-day session ran out) → log in first, then
+  // there. The email's utm tags come along.
+  if (path === '/continue') {
+    const resume = new URLSearchParams(request.nextUrl.search);
+    resume.set('resume', '1');
+    const onboarding = `/onboarding?${resume.toString()}`;
+    const to = new URL(token ? onboarding : '/login', request.url);
+    if (!token) {
+      to.searchParams.set('next', onboarding);
+      to.searchParams.set('mode', 'signin');
+    } else {
+      to.search = `?${resume.toString()}`;
+    }
+    const res = NextResponse.redirect(to, 307);
+    res.headers.set('Cache-Control', 'no-store');
+    return res;
+  }
+
   // Paths that are public and require no token
   const isStudentLogin = path === '/login';
   const isStudentSignup = path === '/signup';

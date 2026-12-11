@@ -132,10 +132,10 @@ const lesson: OriginalLesson = {
     starters: ['I could start...', 'This month I\'ll...'],
   },
   deepen: {
-    title: 'The Psychology of Money',
-    summary: 'Morgan Housel\'s The Psychology of Money (2020) argues that how you behave with money matters more than how clever you are. Time, patience and avoiding big mistakes do most of the work.',
+    title: 'Behaviour beats brains',
+    summary: 'How you behave with money matters more than how clever you are. Time, patience and avoiding a few big mistakes do most of the work, which is why quiet savers so often end up ahead of brilliant earners.',
   },
-  notes: 'Folake backstory (fictional, new detail). General principles; no products (playbook §9). Housel (2020).',
+  notes: 'Folake backstory (fictional, new detail). General principles; no products (playbook §9). Behaviour-over-intelligence idea, paraphrased.',
 };
 
 export default lesson;

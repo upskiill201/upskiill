@@ -159,6 +159,7 @@ import { ServiceWorkerRegistrar } from "../components/providers/ServiceWorkerReg
 import { TeyPushNavigation } from "../components/providers/TeyPushProvider";
 import { PostHogProvider } from "../components/PostHogProvider";
 import ReferralCapture from "../components/referral/ReferralCapture";
+import SiteTracker from "../components/analytics/SiteTracker";
 
 /**
  * Root layout — deliberately light.
@@ -196,6 +197,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <ServiceWorkerRegistrar />
         <ReferralCapture />
+        <SiteTracker />
         <TeyPushNavigation />
         <SWRProvider>
           <PostHogProvider>

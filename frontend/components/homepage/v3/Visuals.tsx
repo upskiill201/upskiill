@@ -80,7 +80,9 @@ export function Pop({
  * teaches (one course each, real Originals), so the first screen shows more
  * than code. Holds on the first one for reduced motion and the deck export.
  */
-const HERO_UNITS = [
+export type HeroUnitItem = { subject: string; title: string; unit?: number };
+
+const HERO_UNITS: HeroUnitItem[] = [
   { subject: "Coding", title: "Python functions" },
   { subject: "Money", title: "Build your first budget" },
   { subject: "Leadership", title: "Run a great one-to-one" },
@@ -89,27 +91,29 @@ const HERO_UNITS = [
   { subject: "Business", title: "Price your product" },
 ];
 
-function HeroUnit({ still }: { still: boolean }) {
+function HeroUnit({ still, units }: { still: boolean; units: HeroUnitItem[] }) {
   const reduce = useReducedMotion() ?? false;
   const [i, setI] = React.useState(0);
   React.useEffect(() => {
-    if (still || reduce) return;
-    const id = window.setInterval(() => setI((n) => (n + 1) % HERO_UNITS.length), 2600);
+    if (still || reduce || units.length < 2) return;
+    const id = window.setInterval(() => setI((n) => (n + 1) % units.length), 2600);
     return () => window.clearInterval(id);
-  }, [still, reduce]);
-  const unit = HERO_UNITS[i];
+  }, [still, reduce, units.length]);
+  const unit = units[i % units.length];
   return (
     <div className={s.unit}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
-          key={unit.subject}
+          key={`${unit.subject}-${unit.title}`}
           className={s.unitInner}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
         >
-          <span className={s.unitNum}>{unit.subject} · Unit 3</span>
+          <span className={s.unitNum}>
+            {unit.subject} · Unit {unit.unit ?? 3}
+          </span>
           <span className={s.unitTitle}>{unit.title}</span>
         </motion.span>
       </AnimatePresence>
@@ -119,8 +123,18 @@ function HeroUnit({ still }: { still: boolean }) {
 
 // ─── Hero: the app's home path, mid-course ──────────────────────────────────
 
-/** `bare`: just the phone — no floating cards, no Tey (pitch-deck export). */
-export function HeroPhone({ bare = false }: { bare?: boolean }) {
+/**
+ * `bare`: just the phone — no floating cards, no Tey (pitch-deck export).
+ * `units`: the banner's topics; a campaign page passes its own course's
+ * units so the phone shows what that visitor will learn (founder, 2026-12-10).
+ */
+export function HeroPhone({
+  bare = false,
+  units = HERO_UNITS,
+}: {
+  bare?: boolean;
+  units?: HeroUnitItem[];
+}) {
   return (
     <div className={s.heroVisual}>
       {!bare && (
@@ -169,7 +183,7 @@ export function HeroPhone({ bare = false }: { bare?: boolean }) {
               <Image src="/Icons/heart.png" alt="" width={18} height={18} />5
             </span>
           </div>
-          <HeroUnit still={bare} />
+          <HeroUnit still={bare} units={units} />
           <div className={s.path}>
             <span
               className={`${s.node} ${s.nodeDone}`}
@@ -242,7 +256,11 @@ export function HeroPhone({ bare = false }: { bare?: boolean }) {
 
 const CHOICES = ["return a + b", "print(a + b)", "a + b = result"];
 
-export function LessonVisual() {
+/** A topic's own question for LessonVisual; the first choice is the right one. */
+export type LessonVisualQuestion = { prompt: string; choices: string[] };
+
+export function LessonVisual({ question }: { question?: LessonVisualQuestion } = {}) {
+  const choices = question?.choices ?? CHOICES;
   return (
     <div className={`${s.card} ${v.lesson}`} aria-hidden="true">
       <div className={v.lessonTop}>
@@ -262,8 +280,9 @@ export function LessonVisual() {
       </div>
       <span className={v.kicker}>Apply</span>
       <p className={v.question}>
-        Finish the function so it gives back the total:
+        {question ? question.prompt : "Finish the function so it gives back the total:"}
       </p>
+      {!question && (
       <pre className={v.code}>
         <span className={v.kw}>function</span> <span className={v.fn}>add</span>
         (a, b) {"{"}
@@ -271,14 +290,15 @@ export function LessonVisual() {
         {"\n"}
         {"}"}
       </pre>
+      )}
       <div className={v.choices}>
-        {CHOICES.map((c, i) => (
+        {choices.map((c, i) => (
           <Pop
             key={c}
             delay={0.2 + i * 0.1}
             className={`${v.choice} ${i === 0 ? v.choiceRight : ""}`}
           >
-            <code>{c}</code>
+            {question ? <span>{c}</span> : <code>{c}</code>}
           </Pop>
         ))}
       </div>
@@ -441,18 +461,24 @@ export function LeagueVisual() {
 
 // ─── Friends: streaks side by side, cheers on your wins ─────────────────────
 
-const FRIENDS = [
+export type FriendItem = { name: string; streak: number; note: string };
+export type FriendsPost = { community: string; body: string };
+
+const FRIENDS: FriendItem[] = [
   { name: "Kemi", streak: 64, note: "finished Unit 4" },
   { name: "Daniel", streak: 31, note: "on a 7-lesson day" },
   { name: "Priya", streak: 22, note: "joined your league" },
 ];
 
-export function FriendsVisual() {
+export function FriendsVisual({
+  friends = FRIENDS,
+  post = { community: "JavaScript Foundations community", body: "Built my first to-do app today!" },
+}: { friends?: FriendItem[]; post?: FriendsPost } = {}) {
   return (
     <div className={v.friendsStack} aria-hidden="true">
       <div className={`${s.card} ${v.friends}`}>
         <strong className={v.cardTitle}>Friends</strong>
-        {FRIENDS.map((f, i) => (
+        {friends.map((f, i) => (
           <Pop key={f.name} delay={0.1 + i * 0.1} className={v.friend}>
             <span
               className={v.avatar}
@@ -476,10 +502,10 @@ export function FriendsVisual() {
           <Image src="/art/posts/WIN.svg" alt="" width={36} height={36} />
           <span>
             <strong>You shared a win</strong>
-            <span className={v.postMeta}>JavaScript Foundations community</span>
+            <span className={v.postMeta}>{post.community}</span>
           </span>
         </span>
-        <p className={v.postBody}>Built my first to-do app today!</p>
+        <p className={v.postBody}>{post.body}</p>
         <span className={v.postStats}>
           <span className={v.liked}>
             <Image src="/art/ui/like.svg" alt="" width={20} height={20} /> 24
