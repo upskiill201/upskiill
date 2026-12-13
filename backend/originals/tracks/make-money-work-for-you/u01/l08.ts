@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l08',
   title: `Seeing What Others Miss`,
-  summary: `No pay means no comic books. Then, on a Saturday like any other, Robert sees Mrs. Martin do something to a comic she's never done before. Most people would walk past it. He doesn't.`,
+  summary: `No pay means no comic books. Then, on a Saturday like any other, Leo sees Mrs. Martin do something to a comic she's never done before. Most people would walk past it. He doesn't.`,
   minutes: 13,
   outcomes: [
     `Explain how working for free forced the boys to spot an opportunity`,
@@ -16,35 +16,35 @@ const lesson: OriginalLesson = {
       kind: `story`,
       title: `Half a cover`,
       beats: [
-        { speaker: `narrator`, text: `Rich dad's parting words: "The sooner you forget about needing a paycheck, the easier your adult life will be. Keep using your brain, work for free, and soon your mind will show you ways of making money far beyond what I could ever pay you."` },
-        { speaker: `narrator`, text: `Two Saturdays later, Robert gazes at the comic stand. No dimes, no comics. Then he sees Mrs. Martin cut a comic's front cover in half, keep the top half, and drop the rest into a big cardboard box.` },
+        { speaker: `narrator`, text: `Mr. Grant's parting words: "The sooner you forget about needing a paycheck, the easier your adult life will be. Keep using your brain, work for free, and soon your mind will show you ways of making money far beyond what I could ever pay you."` },
+        { speaker: `narrator`, text: `Two Saturdays later, Leo gazes at the comic stand. No dimes, no comics. Then he sees Mrs. Martin cut a comic's front cover in half, keep the top half, and drop the rest into a big cardboard box.` },
         { speaker: `narrator`, text: `"I throw them away," she says. "The distributor gives me credit for the top halves when he brings the new ones. He's coming in an hour."` },
       ],
       choice: {
-        prompt: `What does Robert do?`,
+        prompt: `What does Leo do?`,
         options: [
-          { text: `Ask if he can take a few home to read`, outcome: `Close, but bigger. He and Mike waited the hour and asked the distributor for all of them.` },
+          { text: `Ask if he can take a few home to read`, outcome: `Close, but bigger. He and Danny waited the hour and asked the distributor for all of them.` },
           { text: `Wait for the distributor and ask for the whole box`, outcome: `That's what they did. "You can have them if you work for this store and don't resell them." They had their raw material, for free.`, best: true },
-          { text: `Nothing: they're rubbish`, outcome: `That's what everyone else saw. Rich dad said most people never see opportunities because they're only looking for money and security.` },
+          { text: `Nothing: they're rubbish`, outcome: `That's what everyone else saw. Mr. Grant said most people never see opportunities because they're only looking for money and security.` },
         ],
       },
     },
     {
       kind: `statement`,
       title: `The comic-book library`,
-      owner: `Robert and Mike, age 9`,
+      owner: `Leo and Danny, age 9`,
       period: `one week`,
       start: [],
       moves: [
         {
-          prompt: `They can't sell the comics. So they open a library in Mike's basement: 10 cents to get in, read as many as you like, 2:30 to 4:30 every school day. Who runs the door?`,
+          prompt: `They can't sell the comics. So they open a library in Danny's basement: 10 cents to get in, read as many as you like, 2:30 to 4:30 every school day. Who runs the door?`,
           options: [
-            { text: `Hire Mike's sister, who loves to study, as head librarian for $1 a week`, changes: [{ section: `income`, label: `Library admissions`, amount: 9.5, passive: true }, { section: `expenses`, label: `Librarian's pay`, amount: 1 }], note: `They averaged $9.50 a week for three months. And look: "Money working for you" isn't $0 any more. The library earned while they were somewhere else.`, best: true },
+            { text: `Hire Danny's sister, who loves to study, as head librarian for $1 a week`, changes: [{ section: `income`, label: `Library admissions`, amount: 9.5, passive: true }, { section: `expenses`, label: `Librarian's pay`, amount: 1 }], note: `They averaged $9.50 a week for three months. And look: "Money working for you" isn't $0 any more. The library earned while they were somewhere else.`, best: true },
             { text: `Run it themselves every afternoon`, changes: [{ section: `income`, label: `Library admissions`, amount: 9.5 }], note: `More money for them, but now it's another job: no boys, no library. They chose to hire her, so the money came in even when they weren't there.` },
           ],
         },
         {
-          prompt: `Rich dad said what he'd given them was worth far more than pay. Look at the two top numbers. What changed?`,
+          prompt: `Mr. Grant said what he'd given them was worth far more than pay. Look at the two top numbers. What changed?`,
           options: [
             { text: `For the first time, money is coming in that doesn't need their hours`, changes: [], note: `That's lesson 1 done. "By starting our own business, we were in control of our own finances, not dependent on an employer. Our money worked for us."`, best: true },
             { text: `They earn more than at the store`, changes: [], note: `True, but that's not the point. The point is where the money comes from: an asset, not their time.` },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       {
         kind: `orderLines`,
         prompt: `How the library happened.`,
-        lines: [`Working for no pay`, `Noticing the comics thrown away`, `Asking the distributor`, `Opening the basement library`, `Hiring Mike's sister`],
+        lines: [`Working for no pay`, `Noticing the comics thrown away`, `Asking the distributor`, `Opening the basement library`, `Hiring Danny's sister`],
       },
       {
         kind: `fillBlank`,
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why did hiring Mike's sister matter so much?`,
+        prompt: `Why did hiring Danny's sister matter so much?`,
         options: [
           { text: `She was cheaper than they were`, why: `It's about where they were, not the cost.` },
           { text: `She was a better reader`, why: `She rarely read them: she was always studying.` },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build rich dad's promise.`,
+        prompt: `Build Mr. Grant's promise.`,
         tiles: [`You`, `will`, `see`, `things`, `other`, `people`, `never`, `see.`],
         distractors: [`buy`],
       },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
         prompt: `Match each part of the library to its lesson.`,
         pairs: [
           [`Free comics`, `Opportunity others threw away`],
-          [`Mike's sister at the door`, `Money working without you`],
+          [`Danny's sister at the door`, `Money working without you`],
           [`The no-resale deal`, `Keep your agreements`],
           [`Closing after the fight`, `Businesses end; learning stays`],
         ],
@@ -148,9 +148,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `How the library ended`,
-    summary: `They tried opening a branch, but couldn't find anyone as trustworthy as Mike's sister: their first lesson in how hard good staff are to find. Three months in, bullies from another neighbourhood pushed in and started a fight, and rich dad suggested they close. He wasn't disappointed. The boys had learned lesson 1 so well that he had new things to teach them.`,
+    summary: `They tried opening a branch, but couldn't find anyone as trustworthy as Danny's sister: their first lesson in how hard good staff are to find. Three months in, bullies from another neighbourhood pushed in and started a fight, and Mr. Grant suggested they close. He wasn't disappointed. The boys had learned lesson 1 so well that he had new things to teach them.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 1: "Seeing What Others Miss" — "the sooner you forget about needing a paycheck", Mrs. Martin cutting comic covers for distributor credit, the no-resale condition, the basement library (10 cents, 2:30–4:30, Mike's sister as librarian at $1 a week), $9.50 a week over three months, failed branch, closing after a fight, "our money worked for us". The café question is our own scenario. Retold in our own words.`,
+  notes: `Source: source book, Lesson 1: "Seeing What Others Miss" — "the sooner you forget about needing a paycheck", Mrs. Martin cutting comic covers for distributor credit, the no-resale condition, the basement library (10 cents, 2:30–4:30, Danny's sister as librarian at $1 a week), $9.50 a week over three months, failed branch, closing after a fight, "our money worked for us". The café question is our own scenario. Retold in our own words.`,
 };
 
 export default lesson;

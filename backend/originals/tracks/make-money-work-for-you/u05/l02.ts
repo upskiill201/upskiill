@@ -1,32 +1,32 @@
 import type { OriginalLesson } from '../../../../src/originals/originals-authoring.types';
 
-/** Chapter 5 · Lesson 2 — the history of taxes as rich dad told it. */
+/** Chapter 5 · Lesson 2 — the history of taxes as Mr. Grant told it. */
 const lesson: OriginalLesson = {
   key: 'l02',
   title: `How Taxes Began`,
-  summary: `Rich dad fancied himself an expert on the history of taxes. His version: taxes started small and temporary, were sold to people as a way to punish the rich, and ended up landing on the very people who voted for them.`,
+  summary: `Mr. Grant fancied himself an expert on the history of taxes. His version: taxes started small and temporary, were sold to people as a way to punish the rich, and ended up landing on the very people who voted for them.`,
   minutes: 12,
   outcomes: [
-    `Tell the history of income tax as rich dad did`,
+    `Tell the history of income tax as Mr. Grant did`,
     `Explain why "tax only the rich" was popular`,
-    `Say why government spending keeps growing, in rich dad's view`,
+    `Say why government spending keeps growing, in Mr. Grant's view`,
   ],
   learn: [
     {
       kind: `steps`,
-      title: `Rich dad's history of taxes`,
+      title: `Mr. Grant's history of taxes`,
       steps: [
         { title: `Once, no regular taxes`, body: `In England and America there were no permanent income taxes. Temporary ones paid for wars: Britain against Napoleon (1799 to 1816), America's Civil War (1861 to 1865).` },
         { title: `Taxes become permanent`, body: `England made income tax permanent in 1874. The United States followed in 1913, with the 16th Amendment. Americans had once been fiercely anti-tax: a tax on tea started the Boston Tea Party.` },
         { title: `Sold as a tax on the rich`, body: `It took about 50 years in both countries to sell the idea. What the dates don't show: both taxes were first aimed only at the rich. That's how the majority voted for them.` },
-        { title: `The appetite grows`, body: `"Once government got a taste of money, its appetite grew," said rich dad. Spending rose, more money was needed, and the tax spread to lower incomes.` },
+        { title: `The appetite grows`, body: `"Once government got a taste of money, its appetite grew," said Mr. Grant. Spending rose, more money was needed, and the tax spread to lower incomes.` },
         { title: `It lands on the voters`, body: `Meant to punish the rich, it ended up punishing the people who voted for it: the poor and the middle class.` },
       ],
     },
     {
       kind: `callout`,
       tone: `remember`,
-      text: `Rich dad's history in one line: taxes were sold as a punishment for the rich, and ended up landing on the middle class.`,
+      text: `Mr. Grant's history in one line: taxes were sold as a punishment for the rich, and ended up landing on the middle class.`,
     },
   ],
   apply: {
@@ -34,14 +34,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `orderLines`,
-        prompt: `Put rich dad's history in order.`,
+        prompt: `Put Mr. Grant's history in order.`,
         lines: [`Temporary taxes for wars`, `Taxes made permanent`, `Sold as a tax on the rich`, `Government's appetite grows`, `Taxes reach the middle class`],
       },
       {
         kind: `mcq`,
         prompt: `Who were income taxes first levied against, in both England and the United States?`,
         options: [
-          { text: `Everyone equally`, why: `Rich dad's point was that they started with the rich.` },
+          { text: `Everyone equally`, why: `Mr. Grant's point was that they started with the rich.` },
           { text: `Only the rich` },
           { text: `Only businesses`, why: `He said the rich.` },
         ],
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad on government.`,
+        prompt: `Mr. Grant on government.`,
         template: `Once government got a taste of money, its [[1]] grew.`,
         blanks: [[`appetite`]],
         distractors: [`debt`, `budget`],
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why did the majority vote for income tax, in rich dad's telling?`,
+        prompt: `Why did the majority vote for income tax, in Mr. Grant's telling?`,
         options: [
           { text: `They were told it would punish only the rich` },
           { text: `They wanted to pay more`, why: `They thought someone else would pay.` },
@@ -82,11 +82,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `findBug`,
-        prompt: `A friend summarises the history. Which line is wrong, by rich dad's account?`,
+        prompt: `A friend summarises the history. Which line is wrong, by Mr. Grant's account?`,
         lines: [`Early taxes paid for wars and were temporary.`, `The income tax was always meant for everyone.`, `It spread to the middle class as spending grew.`],
         bug: 1,
         fix: `The income tax was first aimed only at the rich.`,
-        explanation: `That's how it won votes, rich dad said.`,
+        explanation: `That's how it won votes, Mr. Grant said.`,
       },
       {
         kind: `typeAnswer`,
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build rich dad's conclusion.`,
+        prompt: `Build Mr. Grant's conclusion.`,
         tiles: [`It`, `punished`, `the`, `people`, `who`, `voted`, `for`, `it.`],
         distractors: [`rich`],
       },
@@ -118,9 +118,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Two experts`,
-    summary: `Robert's highly educated dad was an expert on the history of education. His rich dad made himself an expert on the history of taxes. Each studied what mattered to his world. Rich dad's point: to understand how things happen with money, look at where the rules came from.`,
+    summary: `Leo's highly educated dad was an expert on the history of education. Mr. Grant made himself an expert on the history of taxes. Each studied what mattered to his world. Mr. Grant's point: to understand how things happen with money, look at where the rules came from.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 4: rich dad's history of taxes (temporary war taxes: Britain vs Napoleon 1799–1816, U.S. Civil War 1861–1865; England permanent 1874; U.S. 1913 and the 16th Amendment; the Boston Tea Party; about 50 years to sell the idea; initially levied only against the rich; "once government got a taste of money, its appetite grew"; ended up punishing the poor and middle class who voted for it), poor dad as expert on the history of education. Retold in our own words.`,
+  notes: `Source: source book, Lesson 4: Mr. Grant's history of taxes (temporary war taxes: Britain vs Napoleon 1799–1816, U.S. Civil War 1861–1865; England permanent 1874; U.S. 1913 and the 16th Amendment; the Boston Tea Party; about 50 years to sell the idea; initially levied only against the rich; "once government got a taste of money, its appetite grew"; ended up punishing the poor and middle class who voted for it), Leo's dad as expert on the history of education. Retold in our own words.`,
 };
 
 export default lesson;

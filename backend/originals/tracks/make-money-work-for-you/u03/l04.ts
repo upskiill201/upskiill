@@ -1,15 +1,15 @@
 import type { OriginalLesson } from '../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 4 — the three losses of a too-expensive house: time, capital, education; and poor dad's statement. */
+/** Chapter 3 · Lesson 4 — the three losses of a too-expensive house: time, capital, education; and Leo's dad's statement. */
 const lesson: OriginalLesson = {
   key: 'l04',
   title: `The Three Losses`,
-  summary: `Choose a house that's too expensive instead of starting to invest, and Robert says you lose three things. Only one of them is money. The third is the one that keeps people out of the best deals forever.`,
+  summary: `Choose a house that's too expensive instead of starting to invest, and Leo says you lose three things. Only one of them is money. The third is the one that keeps people out of the best deals forever.`,
   minutes: 12,
   outcomes: [
     `Name the three losses of buying too much house too soon`,
     `Explain why lost education costs the most`,
-    `Read poor dad's financial statement`,
+    `Read Leo's dad's financial statement`,
   ],
   learn: [
     {
@@ -26,15 +26,15 @@ const lesson: OriginalLesson = {
       kind: `compare`,
       title: `Two statements`,
       before: {
-        label: `Poor dad`,
+        label: `Leo's dad`,
         text: `Income and expenses equal: nothing left over to invest. Liabilities bigger than assets. "Worth a thousand words."`,
       },
       after: {
-        label: `Rich dad`,
+        label: `Mr. Grant`,
         text: `A life spent investing and keeping liabilities low. The asset column produces more than enough income to cover expenses, and the rest goes back into assets.`,
       },
       notes: [
-        `Poor dad's statement is the Rat Race on paper: expenses match income, so there's never anything left to buy assets.`,
+        `Leo's dad's statement is the Rat Race on paper: expenses match income, so there's never anything left to buy assets.`,
       ],
     },
   ],
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `orderLines`,
-        prompt: `Robert's three losses, in the order he lists them.`,
+        prompt: `Leo's three losses, in the order he lists them.`,
         lines: [`Time`, `Capital`, `Education`],
       },
       {
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Poor dad's statement.`,
+        prompt: `Leo's dad's statement.`,
         template: `His expenses [[1]] his income, so there was never enough left to invest.`,
         blanks: [[`matched`, `equalled`, `equaled`]],
         distractors: [`beat`, `doubled`],
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Poor dad's liabilities compared to his assets?`,
+        prompt: `Leo's dad's liabilities compared to his assets?`,
         options: [
           { text: `Smaller`, why: `It was the other way round.` },
           { text: `About equal`, why: `His liabilities were bigger.` },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What does rich dad's statement show that poor dad's doesn't?`,
+        prompt: `What does Mr. Grant's statement show that Leo's dad's doesn't?`,
         options: [
           { text: `A bigger salary`, why: `It shows assets producing income.` },
           { text: `An asset column that pays more than the expenses` },
@@ -131,9 +131,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `A vehicle for more debt`,
-    summary: `Robert noticed something else: all too often, a house only becomes a way to take out a home-equity loan to pay for growing expenses. The dream couple did exactly that with their credit cards. If a young couple put more into the asset column early, he says, their later years would be easier, because their assets would have grown and could help cover expenses.`,
+    summary: `Leo noticed something else: all too often, a house only becomes a way to take out a home-equity loan to pay for growing expenses. The dream couple did exactly that with their credit cards. If a young couple put more into the asset column early, he says, their later years would be easier, because their assets would have grown and could help cover expenses.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: the three losses of an overly expensive house instead of an investment portfolio (time, capital, education), counting house/savings/retirement as the whole asset column, no investment experience, the sophisticated investor and best deals sold first to them, poor dad's statement (income equals expenses, liabilities larger than assets), rich dad's statement, the house as a vehicle for a home-equity loan. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: the three losses of an overly expensive house instead of an investment portfolio (time, capital, education), counting house/savings/retirement as the whole asset column, no investment experience, the sophisticated investor and best deals sold first to them, Leo's dad's statement (income equals expenses, liabilities larger than assets), Mr. Grant's statement, the house as a vehicle for a home-equity loan. Retold in our own words.`,
 };
 
 export default lesson;

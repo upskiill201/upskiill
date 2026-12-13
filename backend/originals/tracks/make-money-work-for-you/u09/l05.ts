@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l05',
   title: `Checkpoint: Fear and Doubt`,
-  summary: `Two of the five obstacles down. Robert says the road is technically easy: "It doesn't take much education." So the real test is attitude. Check yourself on the Alamo, focus, Chicken Little and the toilets.`,
+  summary: `Two of the five obstacles down. Leo says the road is technically easy: "It doesn't take much education." So the real test is attitude. Check yourself on the Alamo, focus, Chicken Little and the toilets.`,
   minutes: 14,
   milestone: 'CHECKPOINT',
   outcomes: [
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Technically easy`,
       html:
-        `<p>"Getting out of the Rat Race is technically easy," Robert writes. "It doesn't take much education, but those doubts are cripplers for most people."</p>` +
+        `<p>"Getting out of the Rat Race is technically easy," Leo writes. "It doesn't take much education, but those doubts are cripplers for most people."</p>` +
         `<p>He says the real world is simply waiting for you to get rich. <strong>"Only a person's doubts keep them poor."</strong></p>` +
         `<p>Stacking the asset column is a low-aptitude game, but a high-attitude one: it takes guts, patience and a great attitude toward failure. So far you've met the first two obstacles. Three more are coming, and one of them hides inside being very, very busy.</p>`,
     },
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `fillBlank`,
-        prompt: `Robert's verdict.`,
+        prompt: `Leo's verdict.`,
         template: `Only a person's [[1]] keep them poor.`,
         blanks: [[`doubts`]],
         distractors: [`jobs`, `taxes`],
@@ -94,18 +94,18 @@ const lesson: OriginalLesson = {
         prompt: `Which line about Chapter 9 is wrong?`,
         lines: [`Everyone feels fear about money.`, `Rich people never lose money.`, `A stop can limit your losses.`],
         bug: 1,
-        fix: `Robert has never met a rich person who never lost money.`,
+        fix: `Leo has never met a rich person who never lost money.`,
         explanation: `Losing is part of the process.`,
       },
       {
         kind: `tapBuild`,
-        prompt: `Build rich dad's line.`,
+        prompt: `Build Mr. Grant's line.`,
         tiles: [`Cynics`, `never`, `win.`],
         distractors: [`always`],
       },
       {
         kind: `mcq`,
-        prompt: `Why did Richard's neighbour's advice not count, by Robert's test?`,
+        prompt: `Why did Richard's neighbour's advice not count, by Leo's test?`,
         options: [
           { text: `He lived in Boston`, why: `He'd never invested.` },
           { text: `He was rude`, why: `He'd never done it.` },
@@ -142,9 +142,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Listen to both`,
-    summary: `On TV, Robert says, one expert will say the market will crash and another that it will boom. "If you're smart, you listen to both." Both have valid points. The trouble is that frightened people only hear Chicken Little. An open mind hears both and then analyses.`,
+    summary: `On TV, Leo says, one expert will say the market will crash and another that it will boom. "If you're smart, you listen to both." Both have valid points. The trouble is that frightened people only hear Chicken Little. An open mind hears both and then analyses.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Overcoming Obstacles and Getting Started: "getting out of the Rat Race is technically easy… those doubts are cripplers", "the real world is simply waiting for you to get rich; only a person's doubts keep them poor", low-aptitude game, listening to both experts; plus review of lessons 1–4. Retold in our own words.`,
+  notes: `Source: source book, Overcoming Obstacles and Getting Started: "getting out of the Rat Race is technically easy… those doubts are cripplers", "the real world is simply waiting for you to get rich; only a person's doubts keep them poor", low-aptitude game, listening to both experts; plus review of lessons 1–4. Retold in our own words.`,
 };
 
 export default lesson;

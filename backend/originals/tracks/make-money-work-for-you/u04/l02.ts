@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l02',
   title: `Profession vs Business`,
-  summary: `Robert asks people, "What's your business?" They say, "I'm a banker." "Do you own the bank?" "No, I work there." That's the most common money mix-up there is, and it hides in a single word.`,
+  summary: `Leo asks people, "What's your business?" They say, "I'm a banker." "Do you own the bank?" "No, I work there." That's the most common money mix-up there is, and it hides in a single word.`,
   minutes: 11,
   outcomes: [
     `Tell your profession from your business`,
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `You become what you study`,
       html:
-        `<p>A problem with school, Robert says, is that you often become what you study. Study cooking, become a chef. Study law, become a lawyer. Nothing wrong with that, except that too many people forget to mind their own business. <strong>They spend their lives minding someone else's business, and making that person rich.</strong></p>` +
+        `<p>A problem with school, Leo says, is that you often become what you study. Study cooking, become a chef. Study law, become a lawyer. Nothing wrong with that, except that too many people forget to mind their own business. <strong>They spend their lives minding someone else's business, and making that person rich.</strong></p>` +
         `<p>Listen to how people talk about getting ahead: "I need a raise." "If only I had a promotion." "I'm going back to school so I can get a better job." "I'll work overtime." "Maybe I can get a second job."</p>` +
         `<p>Sensible ideas, he says. But they all focus on the income column. They only help if the extra money is used to buy income-generating assets.</p>`,
     },
@@ -64,14 +64,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert's warning about school.`,
+        prompt: `Leo's warning about school.`,
         template: `You often become what you [[1]].`,
         blanks: [[`study`]],
         distractors: [`earn`, `eat`],
       },
       {
         kind: `mcq`,
-        prompt: `"I'll work overtime and get a second job." When does Robert say ideas like this actually help?`,
+        prompt: `"I'll work overtime and get a second job." When does Leo say ideas like this actually help?`,
         options: [
           { text: `Always`, why: `Only with one condition.` },
           { text: `Never`, why: `They can help, with one condition.` },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build the question Robert asks people.`,
+        prompt: `Build the question Leo asks people.`,
         tiles: [`What`, `is`, `your`, `business?`],
         distractors: [`job?`, `salary?`],
       },
@@ -126,14 +126,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: `Money move: answer Robert's two questions. "What is your profession?" and "What is your business?" If the second is empty, write the first asset you'd like to put there.`,
+    prompt: `Money move: answer Leo's two questions. "What is your profession?" and "What is your business?" If the second is empty, write the first asset you'd like to put there.`,
     starters: [`My profession:...`, `My business (my asset column):...`, `The first asset I'd like to own:...`],
   },
   deepen: {
     title: `Can't afford risks`,
-    summary: `The main reason most people are financially conservative, Robert says ("I can't afford to take risks"), is that they have no financial foundation. They have to cling to their jobs and play it safe. A business of your own, even a tiny asset column, is what slowly gives you room to take smarter risks.`,
+    summary: `The main reason most people are financially conservative, Leo says ("I can't afford to take risks"), is that they have no financial foundation. They have to cling to their jobs and play it safe. A business of your own, even a tiny asset column, is what slowly gives you room to take smarter risks.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 3: profession vs business ("I'm a banker." "Do you own the bank?"), "you often become what you study", minding someone else's business, the income-column ideas (raise, promotion, back to school, overtime, second job) that only help if the extra buys income-generating assets, "I can't afford to take risks" because of no financial foundation. Retold in our own words.`,
+  notes: `Source: source book, Lesson 3: profession vs business ("I'm a banker." "Do you own the bank?"), "you often become what you study", minding someone else's business, the income-column ideas (raise, promotion, back to school, overtime, second job) that only help if the extra buys income-generating assets, "I can't afford to take risks" because of no financial foundation. Retold in our own words.`,
 };
 
 export default lesson;

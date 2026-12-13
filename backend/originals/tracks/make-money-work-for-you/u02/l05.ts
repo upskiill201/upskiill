@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l05',
   title: `Checkpoint: Read the Rule`,
-  summary: `Rich dad said if people struggle with money, there's something they don't understand, in words or in numbers. Check yourself on both before you meet the three money patterns of the poor, the middle class and the rich.`,
+  summary: `Mr. Grant said if people struggle with money, there's something they don't understand, in words or in numbers. Check yourself on both before you meet the three money patterns of the poor, the middle class and the rich.`,
   minutes: 14,
   milestone: 'CHECKPOINT',
   outcomes: [
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Words and numbers`,
       html:
-        `<p>"Illiteracy, both in words and numbers, is the foundation of financial struggle," Robert writes. If someone is struggling with money, there's something they don't understand, either in words or in numbers.</p>` +
+        `<p>"Illiteracy, both in words and numbers, is the foundation of financial struggle," Leo writes. If someone is struggling with money, there's something they don't understand, either in words or in numbers.</p>` +
         `<p>The rich are rich because they're more literate in different areas than people who struggle. To get rich and stay rich, you need both: the words (asset, liability, cash flow) and the numbers (what's actually flowing where).</p>` +
         `<p>"If you want to be rich, simply spend your life buying assets. If you want to be poor or middle class, spend your life buying liabilities."</p>`,
     },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: `The balance sheet` },
           { text: `The income statement`, why: `That's income and expenses.` },
-          { text: `A bank statement`, why: `Rich dad's drawing has two pages: this is the lower one.` },
+          { text: `A bank statement`, why: `Mr. Grant's drawing has two pages: this is the lower one.` },
         ],
         answer: 0,
       },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         pairs: [
           [`The six-inch slab`, `No money foundation`],
           [`Lottery winners`, `Making isn't keeping`],
-          [`Rich dad's drawings`, `Teach it simply, in pictures`],
+          [`Mr. Grant's drawings`, `Teach it simply, in pictures`],
           [`The dictionary`, `Words confuse; numbers decide`],
         ],
       },
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why did rich dad teach with drawings?`,
+        prompt: `Why did Mr. Grant teach with drawings?`,
         options: [
           { text: `He couldn't do the maths`, why: `He ran a large business.` },
           { text: `Accountants told him to`, why: `It was his own method.` },
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Rich dad's teaching, in order.`,
+        prompt: `Mr. Grant's teaching, in order.`,
         lines: [`Pictures`, `Words`, `The movement of money`, `Numbers`],
       },
       {
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
           { text: `Worth more`, why: `The question is the arrow, not the price.` },
         ],
         answer: 1,
-        explanation: `Rich dad's rule doesn't care what a thing is called. It cares which way the money moves this month.`,
+        explanation: `Mr. Grant's rule doesn't care what a thing is called. It cares which way the money moves this month.`,
       },
     ],
   },
@@ -142,9 +142,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Why simple is hard`,
-    summary: `Rich dad took only a few minutes to explain assets and liabilities to two boys. Robert says he struggles to explain it to adults, because adults have to unlearn what professionals taught them and "become children again". If the idea feels too simple, that's the sign you're close.`,
+    summary: `Mr. Grant took only a few minutes to explain assets and liabilities to two boys. Leo says he struggles to explain it to adults, because adults have to unlearn what professionals taught them and "become children again". If the idea feels too simple, that's the sign you're close.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: "illiteracy, both in words and numbers, is the foundation of financial struggle", "the rich are more literate in different areas", "simply spend your life buying assets", adults needing to unlearn, plus review of lessons 1–4. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: "illiteracy, both in words and numbers, is the foundation of financial struggle", "the rich are more literate in different areas", "simply spend your life buying assets", adults needing to unlearn, plus review of lessons 1–4. Retold in our own words.`,
 };
 
 export default lesson;

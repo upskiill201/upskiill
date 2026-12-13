@@ -4,11 +4,11 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l09',
   title: `The Windfall`,
-  summary: `An inheritance, a bonus, a win. Ten thousand dollars lands in your account. Robert says sudden money usually puts people back in the same mess, or worse. Here's why, and what to do instead.`,
+  summary: `An inheritance, a bonus, a win. Ten thousand dollars lands in your account. Leo says sudden money usually puts people back in the same mess, or worse. Here's why, and what to do instead.`,
   minutes: 13,
   outcomes: [
     `Explain why a windfall follows your existing cash-flow pattern`,
-    `Choose where a windfall goes using rich dad's rule`,
+    `Choose where a windfall goes using Mr. Grant's rule`,
     `Spot "I need more money" when the real problem is the pattern`,
   ],
   learn: [
@@ -29,15 +29,15 @@ const lesson: OriginalLesson = {
         {
           prompt: `Jordan's aunt leaves her $10,000. Jordan's pattern so far: spend whatever comes in. What happens?`,
           options: [
-            { text: `A new car deposit and a holiday: "I deserve it"`, changes: [{ section: `expenses`, label: `New car payment`, amount: 400 }, { section: `liabilities`, label: `Car loan`, amount: 22000 }], note: `The $10,000 is gone in a month, and it left a new $400 monthly payment behind. Robert: money only accentuates the cash-flow pattern running in your head.` },
+            { text: `A new car deposit and a holiday: "I deserve it"`, changes: [{ section: `expenses`, label: `New car payment`, amount: 400 }, { section: `liabilities`, label: `Car loan`, amount: 22000 }], note: `The $10,000 is gone in a month, and it left a new $400 monthly payment behind. Leo: money only accentuates the cash-flow pattern running in your head.` },
             { text: `Clear the credit card first`, changes: [{ section: `liabilities`, label: `Credit card`, amount: -6000 }, { section: `expenses`, label: `Card payment`, amount: -300 }, { section: `assets`, label: `Cash set aside for an asset`, amount: 4000 }], note: `That frees $300 a month and keeps $4,000 to work with. The arrows just changed direction.`, best: true },
           ],
         },
         {
-          prompt: `Say Jordan kept $4,000. A friend offers a share in her vending machines: $4,000 for a slice that pays about $60 a month. What does rich dad's rule say?`,
+          prompt: `Say Jordan kept $4,000. A friend offers a share in her vending machines: $4,000 for a slice that pays about $60 a month. What does Mr. Grant's rule say?`,
           options: [
             { text: `Buy it: an arrow into income`, changes: [{ section: `assets`, label: `Cash set aside for an asset`, amount: -4000 }, { section: `assets`, label: `Share of vending machines`, amount: 4000 }, { section: `income`, label: `Vending income`, amount: 60, passive: true }], note: `Small, but it's the first money that works without Jordan. The pattern in her head is changing, not just the balance.`, best: true },
-            { text: `Keep it as cash, just in case`, changes: [], note: `Safe, but the cash sends no arrow anywhere. Rich dad would say it's not working yet. Cash is a tool for buying assets.` },
+            { text: `Keep it as cash, just in case`, changes: [], note: `Safe, but the cash sends no arrow anywhere. Mr. Grant would say it's not working yet. Cash is a tool for buying assets.` },
           ],
         },
       ],
@@ -46,9 +46,9 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `"I'm in debt, so I need to make more money"`,
       html:
-        `<p>Robert hears it all the time. But more money often doesn't solve the problem. It may make it worse. <strong>Money shines a spotlight on what we don't know.</strong></p>` +
+        `<p>Leo hears it all the time. But more money often doesn't solve the problem. It may make it worse. <strong>Money shines a spotlight on what we don't know.</strong></p>` +
         `<p>That's why so many people who get a sudden windfall (an inheritance, a pay rise, lottery winnings) soon end up in the same financial mess, or worse. If your pattern is to spend everything you get, more cash most likely just means more spending.</p>` +
-        `<p>Hence the saying, as Robert tells it: <em>"A fool and his money is one big party."</em></p>`,
+        `<p>Hence the saying, as Leo tells it: <em>"A fool and his money is one big party."</em></p>`,
     },
   ],
   apply: {
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `Why do windfalls so often disappear, according to Robert?`,
+        prompt: `Why do windfalls so often disappear, according to Leo?`,
         options: [
           { text: `Banks take most of it`, why: `It's the person's own pattern.` },
           { text: `Money only accentuates the cash-flow pattern in your head` },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert's line.`,
+        prompt: `Leo's line.`,
         template: `Money often makes obvious our human flaws, putting a [[1]] on what we don't know.`,
         blanks: [[`spotlight`]],
         distractors: [`price`, `tax`],
@@ -98,17 +98,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `"I'm in debt, so I need to make more money." What does Robert say?`,
+        prompt: `"I'm in debt, so I need to make more money." What does Leo say?`,
         options: [
           { text: `"Yes, more income is the answer."`, why: `He says more money often doesn't solve it.` },
-          { text: `"Declare bankruptcy."`, why: `Not in the book.` },
+          { text: `"Declare bankruptcy."`, why: `That's not what happened.` },
           { text: `"More money will often not solve the problem; it may make it worse."` },
         ],
         answer: 2,
       },
       {
         kind: `orderLines`,
-        prompt: `A windfall, rich dad's way.`,
+        prompt: `A windfall, Mr. Grant's way.`,
         lines: [`Don't spend it yet`, `Look at your statement`, `Kill payments that drain you`, `Buy an asset that pays`, `Let it pay for luxuries later`],
       },
       {
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Jordan kept $4,000 as cash "just in case". Rich dad would say:`,
+        prompt: `Jordan kept $4,000 as cash "just in case". Mr. Grant would say:`,
         options: [
           { text: `Cash isn't working until it buys an asset` },
           { text: `Perfect, cash is the best asset`, why: `It sends no arrow into income.` },
@@ -145,9 +145,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Every raise is a small windfall`,
-    summary: `You don't need to win the lottery to face this test. Every raise, bonus and tax refund is a small windfall, and Robert says most people's pattern is to spend the increase. Rich dad's question is the same at every size: will this money end up in the expense column or the asset column?`,
+    summary: `You don't need to win the lottery to face this test. Every raise, bonus and tax refund is a small windfall, and Leo says most people's pattern is to spend the increase. Mr. Grant's question is the same at every size: will this money end up in the expense column or the asset column?`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: "I'm in debt, so I need to make more money", more money may compound the problem, money puts a spotlight on what we don't know, windfalls (inheritance, pay raise, lottery) returning people to the same mess, "money only accentuates the cash-flow pattern running in your head", "a fool and his money is one big party". Jordan's numbers and the vending share are our worked example. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: "I'm in debt, so I need to make more money", more money may compound the problem, money puts a spotlight on what we don't know, windfalls (inheritance, pay raise, lottery) returning people to the same mess, "money only accentuates the cash-flow pattern running in your head", "a fool and his money is one big party". Jordan's numbers and the vending share are our worked example. Retold in our own words.`,
 };
 
 export default lesson;

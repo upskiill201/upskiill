@@ -1,35 +1,35 @@
 import type { OriginalLesson } from '../../../../src/originals/originals-authoring.types';
 
-/** Chapter 6 · Lesson 3 — "How can I afford it?" in depth: the lazy mind vs the spirit, and rich dad's kids paying for college. */
+/** Chapter 6 · Lesson 3 — "How can I afford it?" in depth: the lazy mind vs the spirit, and Mr. Grant's kids paying for college. */
 const lesson: OriginalLesson = {
   key: 'l03',
   title: `How Can I Afford It?`,
-  summary: `You met rich dad's question in Chapter 1. Here's why he cared about it so much: he believed "I can't afford it" is a lie, and that a war breaks out inside you every time you say it.`,
+  summary: `You met Mr. Grant's question in Chapter 1. Here's why he cared about it so much: he believed "I can't afford it" is a lie, and that a war breaks out inside you every time you say it.`,
   minutes: 12,
   outcomes: [
-    `Explain why rich dad called "I can't afford it" a lie`,
+    `Explain why Mr. Grant called "I can't afford it" a lie`,
     `Hear the lazy mind arguing with the spirit`,
-    `Turn a real want into a plan with rich dad's question`,
+    `Turn a real want into a plan with Mr. Grant's question`,
   ],
   learn: [
     {
       kind: `explore`,
       title: `The war inside`,
-      text: `The spirit says: "Come on, let's go to the gym." The lazy mind says: "But I'm tired. I worked really hard today." The spirit says: "I'm sick of being poor. Let's get out there and get rich." The lazy mind says: "Rich people are greedy. It's too much bother. I might lose money." Rich dad: "How can I afford it?" opens up possibilities, excitement and dreams.`,
+      text: `The spirit says: "Come on, let's go to the gym." The lazy mind says: "But I'm tired. I worked really hard today." The spirit says: "I'm sick of being poor. Let's get out there and get rich." The lazy mind says: "Rich people are greedy. It's too much bother. I might lose money." Mr. Grant: "How can I afford it?" opens up possibilities, excitement and dreams.`,
       hotspots: [
-        { phrase: `I'm tired. I worked really hard today`, note: `The lazy mind defending its lie. Rich dad said "I can't afford it" is a lie, and the human spirit knows it.` },
+        { phrase: `I'm tired. I worked really hard today`, note: `The lazy mind defending its lie. Mr. Grant said "I can't afford it" is a lie, and the human spirit knows it.` },
         { phrase: `Rich people are greedy`, note: `A favourite excuse. If they're bad, you don't have to try.` },
         { phrase: `I might lose money`, note: `Fear dressed up as wisdom. Chapter 9 deals with it head-on.` },
-        { phrase: `"How can I afford it?" opens up possibilities`, note: `Rich dad: "I can't afford it" causes sadness and helplessness. The question creates a stronger mind and a dynamic spirit.` },
+        { phrase: `"How can I afford it?" opens up possibilities`, note: `Mr. Grant: "I can't afford it" causes sadness and helplessness. The question creates a stronger mind and a dynamic spirit.` },
       ],
     },
     {
       kind: `reading`,
       title: `Even college`,
       html:
-        `<p>"The human spirit is very, very powerful," rich dad said. "It knows it can do anything." So when a lazy mind says "I can't afford it", a war breaks out inside.</p>` +
-        `<p>Rich dad rarely gave Mike or Robert anything. He'd ask, <strong>"How can you afford it?"</strong> That included college, which they paid for themselves. "It was not the goal, but the process of attaining the goal that he wanted us to learn."</p>` +
-        `<p>When Robert decided to leave the Rat Race, he asked himself: <strong>"How can I afford to never work again?"</strong> And his mind began to come up with answers.</p>`,
+        `<p>"The human spirit is very, very powerful," Mr. Grant said. "It knows it can do anything." So when a lazy mind says "I can't afford it", a war breaks out inside.</p>` +
+        `<p>Mr. Grant rarely gave Danny or Leo anything. He'd ask, <strong>"How can you afford it?"</strong> That included college, which they paid for themselves. "It was not the goal, but the process of attaining the goal that he wanted us to learn."</p>` +
+        `<p>When Leo decided to leave the Rat Race, he asked himself: <strong>"How can I afford to never work again?"</strong> And his mind began to come up with answers.</p>`,
     },
   ],
   apply: {
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `Why did rich dad call "I can't afford it" a lie?`,
+        prompt: `Why did Mr. Grant call "I can't afford it" a lie?`,
         options: [
           { text: `Because the human spirit knows it can find a way` },
           { text: `Because everyone can afford everything`, why: `He didn't mean that.` },
@@ -58,26 +58,26 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `What rich dad wanted the boys to learn.`,
+        prompt: `What Mr. Grant wanted the boys to learn.`,
         template: `It was not the [[1]], but the [[2]] of attaining the goal.`,
         blanks: [[`goal`], [`process`]],
         distractors: [`money`, `speed`],
       },
       {
         kind: `typeAnswer`,
-        prompt: `Who paid for Mike's and Robert's college? (one word: "they paid for it ______")`,
+        prompt: `Who paid for Danny's and Leo's college? (one word: "they paid for it ______")`,
         answers: [`themselves`],
         placeholder: `One word`,
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's big question.`,
+        prompt: `Build Leo's big question.`,
         tiles: [`How`, `can`, `I`, `afford`, `to`, `never`, `work`, `again?`],
         distractors: [`can't`],
       },
       {
         kind: `mcq`,
-        prompt: `What does "I can't afford it" lead to, according to rich dad?`,
+        prompt: `What does "I can't afford it" lead to, according to Mr. Grant?`,
         options: [
           { text: `Saving money`, why: `He said sadness and helplessness.` },
           { text: `Sadness and helplessness` },
@@ -95,12 +95,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Using rich dad's question on a real want.`,
+        prompt: `Using Mr. Grant's question on a real want.`,
         lines: [`Notice the want`, `Catch "I can't afford it"`, `Ask "How can I afford it?"`, `List real options`, `Pick one and act`],
       },
       {
         kind: `mcq`,
-        prompt: `Did rich dad mean "buy everything you want"?`,
+        prompt: `Did Mr. Grant mean "buy everything you want"?`,
         options: [
           { text: `Yes`, why: `He said he didn't mean that.` },
           { text: `Only luxuries`, why: `It wasn't about buying.` },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         pairs: [
           [`"I can't afford it."`, `Stops the brain`],
           [`"How can I afford it?"`, `Starts the brain`],
-          [`"How can you afford it?"`, `Rich dad's reply to his kids`],
+          [`"How can you afford it?"`, `Mr. Grant's reply to his kids`],
         ],
       },
     ],
@@ -125,9 +125,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Guilt`,
-    summary: `Robert says millions of people feel guilty about wanting nicer things. It's old childhood conditioning: "Do you think money grows on trees?" "Stop thinking only about yourself." The hardest part of leaving the Rat Race, he says, was fighting his own parents' "We can't afford that." Chapter 9 calls it the cure for laziness: a little greed.`,
+    summary: `Leo says millions of people feel guilty about wanting nicer things. It's old childhood conditioning: "Do you think money grows on trees?" "Stop thinking only about yourself." The hardest part of leaving the Rat Race, he says, was fighting his own parents' "We can't afford that." Chapter 9 calls it the cure for laziness: a little greed.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Overcoming Laziness: rich dad forbidding "I can't afford it", "how can I afford it?" opening the brain, "I can't afford it" as a lie the human spirit knows, the spirit vs the lazy mind dialogue (gym, tired, rich people are greedy, I might lose money), sadness and helplessness vs possibilities and dreams, rich dad rarely giving the boys anything and asking "how can you afford it?" including college, "not the goal but the process", "how can I afford to never work again?", guilt conditioning. Retold in our own words.`,
+  notes: `Source: source book, Overcoming Laziness: Mr. Grant forbidding "I can't afford it", "how can I afford it?" opening the brain, "I can't afford it" as a lie the human spirit knows, the spirit vs the lazy mind dialogue (gym, tired, rich people are greedy, I might lose money), sadness and helplessness vs possibilities and dreams, Mr. Grant rarely giving the boys anything and asking "how can you afford it?" including college, "not the goal but the process", "how can I afford to never work again?", guilt conditioning. Retold in our own words.`,
 };
 
 export default lesson;

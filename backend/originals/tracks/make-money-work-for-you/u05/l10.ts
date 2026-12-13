@@ -9,7 +9,7 @@ const lesson: OriginalLesson = {
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
     `Use every Chapter 5 lesson in one month`,
-    `Choose the rich dad order under pressure`,
+    `Choose Mr. Grant order under pressure`,
     `Update your Freedom Days`,
   ],
   learn: [
@@ -34,16 +34,16 @@ const lesson: OriginalLesson = {
           ],
         },
         {
-          prompt: `Your rental flat has gone up to $180,000. Selling means tax on the gain. Rich dad's way?`,
+          prompt: `Your rental flat has gone up to $180,000. Selling means tax on the gain. Mr. Grant's way?`,
           options: [
             { text: `Sell, pay the tax, enjoy the cash`, changes: [], note: `Legal, but the tax comes out of your asset column, and the cash stops working.` },
-            { text: `Trade up to a bigger property using the rules that delay tax on the gain`, changes: [{ section: `assets`, label: `Small rental flat`, amount: -120000 }, { section: `liabilities`, label: `Rental mortgage`, amount: -90000 }, { section: `income`, label: `Small rental flat`, amount: -400 }, { section: `assets`, label: `Bigger rental property`, amount: 300000 }, { section: `liabilities`, label: `Bigger rental mortgage`, amount: 210000 }, { section: `income`, label: `Bigger rental property`, amount: 900, passive: true }], note: `Robert's strategy: start small, keep trading up, and let the value grow while tax is delayed. In the US that's a 1031 exchange; ask what your country allows.`, best: true },
+            { text: `Trade up to a bigger property using the rules that delay tax on the gain`, changes: [{ section: `assets`, label: `Small rental flat`, amount: -120000 }, { section: `liabilities`, label: `Rental mortgage`, amount: -90000 }, { section: `income`, label: `Small rental flat`, amount: -400 }, { section: `assets`, label: `Bigger rental property`, amount: 300000 }, { section: `liabilities`, label: `Bigger rental mortgage`, amount: 210000 }, { section: `income`, label: `Bigger rental property`, amount: 900, passive: true }], note: `Leo's strategy: start small, keep trading up, and let the value grow while tax is delayed. In the US that's a 1031 exchange; ask what your country allows.`, best: true },
           ],
         },
         {
           prompt: `A letter from the tax office questions one of your deductions. It's a legitimate one. You feel sick.`,
           options: [
-            { text: `Pay whatever they ask to make it go away`, changes: [{ section: `expenses`, label: `Paid out of fear`, amount: 300 }], note: `Robert was shocked how many people pay more simply because they're afraid of the government.` },
+            { text: `Pay whatever they ask to make it go away`, changes: [{ section: `expenses`, label: `Paid out of fear`, amount: 300 }], note: `Leo was shocked how many people pay more simply because they're afraid of the government.` },
             { text: `Send it to your accountant with the receipts`, changes: [{ section: `expenses`, label: `Accountant's fee`, amount: 100 }], note: `"If you know you're right, you're not afraid of fighting back." Knowledge is power; paying a good accountant is cheaper than paying out of fear.`, best: true },
           ],
         },
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Who did rich dad say ends up paying for the Robin Hood idea?`,
+        prompt: `Who did Mr. Grant say ends up paying for the Robin Hood idea?`,
         options: [
           { text: `The rich`, why: `They react.` },
           { text: `The middle class` },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad on power.`,
+        prompt: `Mr. Grant on power.`,
         template: `If money works for you, you keep the [[1]] and control it.`,
         blanks: [[`power`]],
         distractors: [`job`],
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `In what year did Robert form his first corporation? (a number)`,
+        prompt: `In what year did Leo form his first corporation? (a number)`,
         answers: [`1974`],
         placeholder: `Year`,
       },
@@ -120,19 +120,19 @@ const lesson: OriginalLesson = {
       {
         kind: `findBug`,
         prompt: `Which line about Chapter 5 is wrong?`,
-        lines: [`Taxes began as temporary war taxes.`, `Rich dad avoided the law to save tax.`, `Government is rewarded for spending, business for efficiency.`],
+        lines: [`Taxes began as temporary war taxes.`, `Mr. Grant avoided the law to save tax.`, `Government is rewarded for spending, business for efficiency.`],
         bug: 1,
-        fix: `Rich dad knew and used the law, legally.`,
+        fix: `Mr. Grant knew and used the law, legally.`,
         explanation: `He was law-abiding: "it was expensive to not know the law."`,
       },
       {
         kind: `tapBuild`,
-        prompt: `Build rich dad's question.`,
+        prompt: `Build Mr. Grant's question.`,
         tiles: [`Who`, `are`, `you`, `making`, `rich?`],
       },
       {
         kind: `mcq`,
-        prompt: `Who was the biggest bully, according to rich dad?`,
+        prompt: `Who was the biggest bully, according to Mr. Grant?`,
         options: [
           { text: `The tax man` },
           { text: `The boss`, why: `Not the boss.` },
@@ -153,11 +153,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `The hard one. Why did Robert become a better employee after starting his corporation?`,
+        prompt: `The hard one. Why did Leo become a better employee after starting his corporation?`,
         options: [
           { text: `He was scared of being fired`, why: `He had a purpose.` },
           { text: `Every extra commission meant more money for his asset column` },
-          { text: `Xerox paid him more for owning a company`, why: `They didn't know.` },
+          { text: `Copyline paid him more for owning a company`, why: `They didn't know.` },
         ],
         answer: 1,
       },
@@ -169,9 +169,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Next: money is an idea`,
-    summary: `Chapter 6 opens with a TV show about Alexander Graham Bell, and the news story that came on straight after it. Together they made Robert ask why some people turn change into fortunes while others beg for their jobs.`,
+    summary: `Chapter 6 opens with a TV show about Alexander Graham Bell, and the news story that came on straight after it. Together they made Leo ask why some people turn change into fortunes while others beg for their jobs.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 4 (whole chapter): Robin Hood, history of taxes, the two scoreboards, earn-spend-tax, corporations, protection from lawsuits, "who are you making rich?", knowledge is power, the tax man as bully, 1031, the four pillars. The month is our challenge scenario; rules vary by country. Retold in our own words.`,
+  notes: `Source: source book, Lesson 4 (whole chapter): Robin Hood, history of taxes, the two scoreboards, earn-spend-tax, corporations, protection from lawsuits, "who are you making rich?", knowledge is power, the tax man as bully, 1031, the four pillars. The month is our challenge scenario; rules vary by country. Retold in our own words.`,
 };
 
 export default lesson;

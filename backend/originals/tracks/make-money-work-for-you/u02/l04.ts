@@ -4,37 +4,37 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l04',
   title: `Two Pages`,
-  summary: `Rich dad's whole money education fits on two simple drawings: one shows money coming in and going out, the other shows what you own and owe. The secret isn't either page. It's the arrows that connect them.`,
+  summary: `Mr. Grant's whole money education fits on two simple drawings: one shows money coming in and going out, the other shows what you own and owe. The secret isn't either page. It's the arrows that connect them.`,
   minutes: 12,
   outcomes: [
-    `Name the four boxes of rich dad's drawing`,
+    `Name the four boxes of Mr. Grant's drawing`,
     `Explain how the income statement and balance sheet connect`,
     `Draw the arrows for an asset and for a liability`,
   ],
   learn: [
     {
       kind: `explore`,
-      title: `Rich dad's drawing`,
+      title: `Mr. Grant's drawing`,
       text: `The top page is the Income Statement: Income and Expenses, money in and money out. The bottom page is the Balance Sheet: Assets and Liabilities. An asset sends an arrow up into Income. A liability sends an arrow up into Expenses. The arrows are the cash flow, and the cash flow tells the story.`,
       hotspots: [
         { phrase: `Income Statement`, note: `Often called a profit-and-loss statement. It measures money in and money out over a month or a year.` },
         { phrase: `Balance Sheet`, note: `What you own and what you owe. It's meant to balance assets against liabilities.` },
         { phrase: `An asset sends an arrow up into Income`, note: `That's how you spot an asset: follow its arrow. It puts money in the income column.` },
         { phrase: `A liability sends an arrow up into Expenses`, note: `A loan, a car, a house you live in: each one shows up as a payment in expenses.` },
-        { phrase: `the cash flow tells the story`, note: `Rich dad: "It's not the numbers, but what the numbers are telling you." Reading statements is looking for the plot.` },
+        { phrase: `the cash flow tells the story`, note: `Mr. Grant: "It's not the numbers, but what the numbers are telling you." Reading statements is looking for the plot.` },
       ],
     },
     {
       kind: `reading`,
       title: `Why the connection matters`,
       html:
-        `<p>Many beginners don't know that the two pages are connected, Robert says, and it's vital to understand how.</p>` +
+        `<p>Many beginners don't know that the two pages are connected, Leo says, and it's vital to understand how.</p>` +
         `<p>Buy a rental flat: it appears on your balance sheet as an asset, and its rent appears on your income statement as income. Buy a car on credit: the loan appears on your balance sheet as a liability, and the payment appears every month in your expenses.</p>` +
         `<p>So every time you buy something, ask which way its arrow will point. <strong>Income or expenses?</strong> That's the whole skill.</p>`,
     },
   ],
   apply: {
-    scenario: `Reading rich dad's two pages.`,
+    scenario: `Reading Mr. Grant's two pages.`,
     items: [
       {
         kind: `matchPairs`,
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad on numbers.`,
+        prompt: `Mr. Grant on numbers.`,
         template: `It's not the numbers, but what the numbers are [[1]] you.`,
         blanks: [[`telling`]],
         distractors: [`costing`, `hiding`],
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `What do the arrows on rich dad's drawing show? (two words)`,
+        prompt: `What do the arrows on Mr. Grant's drawing show? (two words)`,
         answers: [`cash flow`, `the cash flow`, `cashflow`],
         placeholder: `Two words`,
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why did Robert say beginners must understand how the two pages connect?`,
+        prompt: `Why did Leo say beginners must understand how the two pages connect?`,
         options: [
           { text: `Because everything you own or owe shows up as money in or out` },
           { text: `Because accountants require it`, why: `It's about seeing where your money goes.` },
@@ -122,14 +122,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: `Money move: on paper, draw rich dad's two boxes, one above the other. Put your biggest monthly payment in expenses, and draw the arrow back down to whatever caused it.`,
+    prompt: `Money move: on paper, draw Mr. Grant's two boxes, one above the other. Put your biggest monthly payment in expenses, and draw the arrow back down to whatever caused it.`,
     starters: [`My biggest monthly payment is...`, `It comes from (the liability):...`],
   },
   deepen: {
     title: `Like reading a story`,
-    summary: `Rich dad compared it to reading words: "It's not the words, but the story the words are telling you." Numbers alone mean little, just like words out of context. Reading a statement is looking for the plot: where is the cash going? In about 80 percent of families, Robert says, the plot is hard work to get ahead, undone by buying liabilities instead of assets.`,
+    summary: `Mr. Grant compared it to reading words: "It's not the words, but the story the words are telling you." Numbers alone mean little, just like words out of context. Reading a statement is looking for the plot: where is the cash going? In about 80 percent of families, Leo says, the plot is hard work to get ahead, undone by buying liabilities instead of assets.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: the cash-flow drawings of an asset and a liability, income statement (profit-and-loss) and balance sheet, the relationship between them, arrows as cash flow, "it's not the numbers but what the numbers are telling you", "it's the story that counts", 80 percent of families. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: the cash-flow drawings of an asset and a liability, income statement (profit-and-loss) and balance sheet, the relationship between them, arrows as cash flow, "it's not the numbers but what the numbers are telling you", "it's the story that counts", 80 percent of families. Retold in our own words.`,
 };
 
 export default lesson;

@@ -1,13 +1,13 @@
 import type { OriginalLesson } from '../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 7 — keep your day job: why Robert doesn't push people to start companies. */
+/** Chapter 4 · Lesson 7 — keep your day job: why Leo doesn't push people to start companies. */
 const lesson: OriginalLesson = {
   key: 'l07',
   title: `Keep Your Day Job`,
-  summary: `You might expect a man who loves starting companies to tell everyone to quit and start one. Robert says the opposite. Here's what he did instead for years, in the Marines and at Xerox, and why it worked.`,
+  summary: `You might expect a man who loves starting companies to tell everyone to quit and start one. Leo says the opposite. Here's what he did instead for years, in the Marines and at Copyline, and why it worked.`,
   minutes: 11,
   outcomes: [
-    `Explain why Robert says "keep your day job"`,
+    `Explain why Leo says "keep your day job"`,
     `Describe how he built assets while employed`,
     `Plan an asset column alongside a job`,
   ],
@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `The odds`,
       html:
-        `<p>"I don't encourage anyone to start a company unless they really want to." Knowing what he knows about running one, Robert wouldn't wish the job on anyone.</p>` +
+        `<p>"I don't encourage anyone to start a company unless they really want to." Knowing what he knows about running one, Leo wouldn't wish the job on anyone.</p>` +
         `<p>His numbers: <strong>nine out of ten companies fail within five years.</strong> Of those that survive, nine out of ten of <em>those</em> eventually fail too. So he only recommends it if you really have the desire to own your own company. <strong>"Otherwise, keep your day job and mind your own business."</strong></p>` +
-        `<p>That's what he did for years. In the Marine Corps and at Xerox, he kept the job and stayed active in his asset column, trading real estate and small stocks. Rich dad kept stressing financial literacy: the better Robert got at accounting and cash management, the better he got at analysing investments.</p>`,
+        `<p>That's what he did for years. In the Marine Corps and at Copyline, he kept the job and stayed active in his asset column, trading real estate and small stocks. Mr. Grant kept stressing financial literacy: the better Leo got at accounting and cash management, the better he got at analysing investments.</p>`,
     },
     {
       kind: `compare`,
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
         text: `Do the job well, keep expenses low, and send money into real assets every month. The salary pays the bills; the assets slowly take over.`,
       },
       notes: [
-        `Robert: keep your day job, be a great hardworking employee, but keep building that asset column.`,
+        `Leo: keep your day job, be a great hardworking employee, but keep building that asset column.`,
       ],
     },
   ],
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `When does Robert recommend starting your own company?`,
+        prompt: `When does Leo recommend starting your own company?`,
         options: [
           { text: `As soon as possible`, why: `He said only if you really want to.` },
           { text: `Only if you really have the desire to own one` },
@@ -51,21 +51,21 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert's odds.`,
+        prompt: `Leo's odds.`,
         template: `Nine out of [[1]] companies fail within [[2]] years.`,
         blanks: [[`ten`, `10`], [`five`, `5`]],
         distractors: [`twenty`, `two`],
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's advice.`,
+        prompt: `Build Leo's advice.`,
         tiles: [`Keep`, `your`, `day`, `job`, `and`, `mind`, `your`, `own`, `business.`],
         distractors: [`quit`],
       },
       {
         kind: `sortGroups`,
-        prompt: `Robert's way, or the gamble?`,
-        groups: [`Robert's way`, `The gamble`],
+        prompt: `Leo's way, or the gamble?`,
+        groups: [`Leo's way`, `The gamble`],
         items: [
           { text: `Keep the salary, buy assets monthly`, group: 0 },
           { text: `Quit tomorrow with no plan`, group: 1 },
@@ -75,15 +75,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `Name one organisation Robert worked for while building his asset column. (one or two words)`,
+        prompt: `Name one organisation Leo worked for while building his asset column. (one or two words)`,
         answers: [`xerox`, `marines`, `marine corps`, `the marine corps`, `the marines`],
         placeholder: `Organisation`,
       },
       {
         kind: `mcq`,
-        prompt: `Why did rich dad keep stressing accounting and cash management while Robert was employed?`,
+        prompt: `Why did Mr. Grant keep stressing accounting and cash management while Leo was employed?`,
         options: [
-          { text: `So Robert could become an accountant`, why: `So he could analyse investments.` },
+          { text: `So Leo could become an accountant`, why: `So he could analyse investments.` },
           { text: `So he'd be better at analysing investments and building a company` },
           { text: `So he'd get promoted`, why: `It was for his asset column.` },
         ],
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `findBug`,
-        prompt: `Ella wants freedom. Which step is the gamble Robert warns against?`,
+        prompt: `Ella wants freedom. Which step is the gamble Leo warns against?`,
         lines: [`Keep my job and set aside money for assets each month.`, `Quit, max out cards and open a restaurant though I've never run one.`, `Learn to read financial statements first.`],
         bug: 1,
         fix: `Keep my job while I learn and build assets.`,
@@ -99,12 +99,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Robert's path while employed.`,
+        prompt: `Leo's path while employed.`,
         lines: [`Do the job well`, `Keep expenses low`, `Buy small assets`, `Learn from each one`, `Trade up`],
       },
       {
         kind: `mcq`,
-        prompt: `Of companies that survive five years, how many eventually fail, according to Robert?`,
+        prompt: `Of companies that survive five years, how many eventually fail, according to Leo?`,
         options: [
           { text: `Nine out of ten` },
           { text: `None`, why: `He said most of them.` },
@@ -129,9 +129,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `A better employee`,
-    summary: `Many employers fear that workers who mind their own business will slack off. Robert found the opposite: having his own asset column gave him a purpose. In Chapter 5 you'll see him become one of Xerox's top salespeople precisely because every commission meant more money for his assets.`,
+    summary: `Many employers fear that workers who mind their own business will slack off. Leo found the opposite: having his own asset column gave him a purpose. In Chapter 5 you'll see him become one of Copyline's top salespeople precisely because every commission meant more money for his assets.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 3: "I don't encourage anyone to start a company unless they really want to", nine out of ten companies fail in five years and nine out of ten survivors eventually fail, "keep your day job and mind your own business", keeping the job in the Marine Corps and at Xerox while trading real estate and small stocks, rich dad stressing accounting and cash management; deepen from Lesson 4 (a better employee). Retold in our own words.`,
+  notes: `Source: source book, Lesson 3: "I don't encourage anyone to start a company unless they really want to", nine out of ten companies fail in five years and nine out of ten survivors eventually fail, "keep your day job and mind your own business", keeping the job in the Marine Corps and at Copyline while trading real estate and small stocks, Mr. Grant stressing accounting and cash management; deepen from Lesson 4 (a better employee). Retold in our own words.`,
 };
 
 export default lesson;

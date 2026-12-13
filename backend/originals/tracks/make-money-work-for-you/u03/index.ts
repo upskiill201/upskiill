@@ -17,7 +17,7 @@ import l10 from './l10';
 const unit: OriginalUnit = {
   key: `u03`,
   title: `The House, the Raise and the Race`,
-  marker: `Rich dad lesson 2`,
+  marker: `Mr. Grant lesson 2`,
   story: `A dream home, two incomes, a credit card in the post, and a loan that looks smart.`,
   goal: `See why working harder doesn't get you out, and measure wealth in days.`,
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],

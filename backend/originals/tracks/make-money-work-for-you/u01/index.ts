@@ -17,8 +17,8 @@ import l10 from './l10';
 const unit: OriginalUnit = {
   key: 'u01',
   title: 'The Ten-Cent Job',
-  marker: 'Rich dad lesson 1',
-  story: 'Hawaii, 1956. Two poor kids, a lead nickel, and a job that pays ten cents an hour.',
+  marker: 'Mr. Grant lesson 1',
+  story: '1956. Two poor kids, a lead nickel, and a job that pays ten cents an hour.',
   goal: 'See the trap of working for money, and the two emotions that set it.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

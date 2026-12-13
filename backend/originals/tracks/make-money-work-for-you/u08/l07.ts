@@ -4,10 +4,10 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l07',
   title: `Three Things to Manage`,
-  summary: `In his entrepreneur classes, Robert tells people to stop obsessing over their product. The skills that decide whether a business survives are three things to manage, and he says they run a family, a charity and a country just as much as a company.`,
+  summary: `In his entrepreneur classes, Leo tells people to stop obsessing over their product. The skills that decide whether a business survives are three things to manage, and he says they run a family, a charity and a country just as much as a company.`,
   minutes: 12,
   outcomes: [
-    `Name the main management skills Robert lists`,
+    `Name the main management skills Leo lists`,
     `Diagnose which one is failing in a situation`,
     `Apply them to your own life`,
   ],
@@ -19,8 +19,8 @@ const lesson: OriginalLesson = {
       hotspots: [
         { phrase: `management of cash flow`, note: `Knowing where the money is going, every month. The statement you built in Chapter 2 is cash-flow management for one person.` },
         { phrase: `management of systems`, note: `McDonald's lesson: how the work gets done, repeatably, without depending on one brilliant person.` },
-        { phrase: `management of people`, note: `Rich dad said the hardest part of running a company is managing people. It's why he told Robert to learn leadership in the Marines.` },
-        { phrase: `management of personal time`, note: `Robert's addition for entrepreneurs. He says these skills matter for an individual, a family, a business, a charity, a city or a nation.` },
+        { phrase: `management of people`, note: `Mr. Grant said the hardest part of running a company is managing people. It's why he told Leo to learn leadership in the Marines.` },
+        { phrase: `management of personal time`, note: `Leo's addition for entrepreneurs. He says these skills matter for an individual, a family, a business, a charity, a city or a nation.` },
         { phrase: `sales and marketing`, note: `"The ability to sell, to communicate to another human being, is the base skill of personal success." Next lesson.` },
       ],
     },
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `orderLines`,
-        prompt: `Robert's management skills, in his order.`,
+        prompt: `Leo's management skills, in his order.`,
         lines: [`Cash flow`, `Systems`, `People`],
       },
       {
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What did rich dad say was the hardest part of running a company?`,
+        prompt: `What did Mr. Grant say was the hardest part of running a company?`,
         options: [
           { text: `Managing people` },
           { text: `Paying tax`, why: `He said managing people.` },
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert on selling.`,
+        prompt: `Leo on selling.`,
         template: `The ability to [[1]] is the base skill of personal success.`,
         blanks: [[`sell`, `communicate`]],
         distractors: [`save`, `code`],
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `Besides cash flow, systems and people, what does Robert add for entrepreneurs? (two words: management of personal ______)`,
+        prompt: `Besides cash flow, systems and people, what does Leo add for entrepreneurs? (two words: management of personal ______)`,
         answers: [`time`],
         placeholder: `One word`,
       },
@@ -88,11 +88,11 @@ const lesson: OriginalLesson = {
         lines: [`I'll check my cash flow every week.`, `I'll keep perfecting the menu and let the rest sort itself out.`, `I'll write down how to open and close so staff can do it.`],
         bug: 1,
         fix: `I'll manage cash flow, systems and people, not just the menu.`,
-        explanation: `Robert tells entrepreneurs not to focus on the product, but on management skills.`,
+        explanation: `Leo tells entrepreneurs not to focus on the product, but on management skills.`,
       },
       {
         kind: `mcq`,
-        prompt: `Where does Robert say these management skills matter?`,
+        prompt: `Where does Leo say these management skills matter?`,
         options: [
           { text: `Only in big companies`, why: `He said everywhere.` },
           { text: `In an individual life, a family, a business, a charity, a city or a nation` },
@@ -102,13 +102,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's advice to entrepreneurs.`,
+        prompt: `Build Leo's advice to entrepreneurs.`,
         tiles: [`Focus`, `on`, `management,`, `not`, `just`, `the`, `product.`],
         distractors: [`price.`],
       },
       {
         kind: `mcq`,
-        prompt: `Which skills does Robert call the most important specialised skills?`,
+        prompt: `Which skills does Leo call the most important specialised skills?`,
         options: [
           { text: `Coding and design`, why: `He named sales and marketing.` },
           { text: `Accounting and law`, why: `Those are pillars. He named sales and marketing here.` },
@@ -124,9 +124,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Self-discipline underneath`,
-    summary: `In Chapter 10, Robert says each of these management skills is strengthened by one thing: self-discipline. "If you cannot get control of yourself, do not try to get rich." Cash flow, people and time all start with managing yourself.`,
+    summary: `In Chapter 10, Leo says each of these management skills is strengthened by one thing: self-discipline. "If you cannot get control of yourself, do not try to get rich." Cash flow, people and time all start with managing yourself.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 6 (main management skills: management of cash flow, systems, people; most important specialized skills: sales and marketing; "the ability to sell… is the base skill of personal success"), Lesson 6 on rich dad saying the hardest part of running a company is managing people, and Getting Started step 5 (cash flow, people, personal time; applying to an individual, family, business, charity, city or nation; self-discipline). Retold in our own words.`,
+  notes: `Source: source book, Lesson 6 (main management skills: management of cash flow, systems, people; most important specialized skills: sales and marketing; "the ability to sell… is the base skill of personal success"), Lesson 6 on Mr. Grant saying the hardest part of running a company is managing people, and Getting Started step 5 (cash flow, people, personal time; applying to an individual, family, business, charity, city or nation; self-discipline). Retold in our own words.`,
 };
 
 export default lesson;

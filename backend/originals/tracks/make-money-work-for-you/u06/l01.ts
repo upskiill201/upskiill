@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l01',
   title: `The $100,000 Phone`,
-  summary: `One evening Robert watched a programme about Alexander Graham Bell trying to sell his telephone patent. Straight after it, the news showed a man begging security guards to let him keep his job. Two stories, one lesson about change.`,
+  summary: `One evening Leo watched a programme about Alexander Graham Bell trying to sell his telephone patent. Straight after it, the news showed a man begging security guards to let him keep his job. Two stories, one lesson about change.`,
   minutes: 12,
   outcomes: [
     `Tell the Bell and Western Union story`,
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
       title: `The news, straight after`,
       beats: [
         { speaker: `narrator`, text: `The evening news came on. Another round of job cuts at a local company. A manager of about 45 had brought his wife and two babies to the plant. He was begging the guards to let him in to ask the owners to reconsider. He'd just bought a house, and he was afraid of losing it.` },
-        { speaker: `narrator`, text: `Robert couldn't stop thinking about the two stories side by side. One man was making the future. The other was being run over by it.` },
+        { speaker: `narrator`, text: `Leo couldn't stop thinking about the two stories side by side. One man was making the future. The other was being run over by it.` },
       ],
     },
     {
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         prompt: `What came of Bell's invention.`,
         template: `A multi-billion-dollar industry emerged, and [[1]] was born.`,
         blanks: [[`AT&T`, `ATT`, `AT and T`]],
-        distractors: [`Xerox`, `Western Union`],
+        distractors: [`Copyline`, `Western Union`],
       },
       {
         kind: `matchPairs`,
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's thought.`,
+        prompt: `Build Leo's thought.`,
         tiles: [`I'd`, `rather`, `welcome`, `change`, `than`, `dread`, `it.`],
         distractors: [`avoid`],
       },
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Robert's evening, in order.`,
+        prompt: `Leo's evening, in order.`,
         lines: [`A programme on Bell`, `Western Union says no`, `The evening news`, `A manager begs for his job`],
       },
     ],
@@ -135,9 +135,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `The death of the old`,
-    summary: `Robert believed he lived in the most exciting time in history: "the death of the old and the birth of the new". There would be more people like Bell and more companies like Microsoft every year, and also more layoffs and bankruptcies. Why develop your financial IQ? "Because if you do, you will prosper greatly. And if you don't, this period of time will be a frightening one."`,
+    summary: `Leo believed he lived in the most exciting time in history: "the death of the old and the birth of the new". There would be more people like Bell and more companies like Microsoft every year, and also more layoffs and bankruptcies. Why develop your financial IQ? "Because if you do, you will prosper greatly. And if you don't, this period of time will be a frightening one."`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5: the TV programme on Alexander Graham Bell, Western Union turning down the $100,000 patent and company as ridiculous, AT&T born, the evening news on downsizing and the 45-year-old manager with his wife and two babies who had just bought a house, more Bells and Microsofts and more layoffs, "death of the old and birth of the new", why develop financial IQ. Retold in our own words.`,
+  notes: `Source: source book, Lesson 5: the TV programme on Alexander Graham Bell, Western Union turning down the $100,000 patent and company as ridiculous, AT&T born, the evening news on downsizing and the 45-year-old manager with his wife and two babies who had just bought a house, more Bells and Microsofts and more layoffs, "death of the old and birth of the new", why develop financial IQ. Retold in our own words.`,
 };
 
 export default lesson;

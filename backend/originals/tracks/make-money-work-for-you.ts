@@ -11,10 +11,10 @@ import u09 from './make-money-work-for-you/u09';
 import u10 from './make-money-work-for-you/u10';
 
 /**
- * Make Money Work for You — built only from Robert Kiyosaki's "Rich Dad Poor
- * Dad" (founder, 2026-11-03). The book's own story (Robert at nine, Mike, rich
- * dad, poor dad) told by a narrator; every lesson ends on a real money move.
- * The signature card is the money statement (kind: 'statement'): rich dad's
+ * Make Money Work for You (founder, 2026-11-03). Never name the source book or
+ * its author anywhere a learner can see (founder, 2026-12-13). The story (Leo at
+ * nine, his friend Danny, Danny's dad Mr. Grant, Leo's dad) told by a narrator; every lesson ends on a real money move.
+ * The signature card is the money statement (kind: 'statement'): Mr. Grant's
  * income statement and balance sheet, played move by move. 10 chapters × 10
  * lessons (short format). HOT course (frontend/lib/courses/hot.ts keys on the level slug).
  * Outline and voice guide: docs/originals/make-money-work-for-you-outline.md.
@@ -33,11 +33,11 @@ const track: OriginalTrackDef = {
       title: 'Make Money Work for You',
       subtitle: 'The six money lessons the rich teach their kids, and schools never do',
       shortDescription:
-        'Stop working for money and start making it work for you: assets and liabilities, cash flow, the Rat Race and how to get out, from Robert Kiyosaki\'s Rich Dad Poor Dad.',
+        'Stop working for money and start making it work for you: assets and liabilities, cash flow, the Rat Race and how to get out.',
       description:
-        'Built on the lessons of Robert Kiyosaki\'s Rich Dad Poor Dad. Two fathers, one rich and one poor, gave a nine-year-old boy opposite advice about money. You follow his story, make his choices before you find out what he did, and watch every decision move the numbers on a real income statement and balance sheet. Every lesson ends with one money move to make that day.',
+        'Two dads, his own and his best friend\'s, one rich and one poor, gave a nine-year-old boy opposite advice about money. You follow his story, make his choices before you find out what he did, and watch every decision move the numbers on a real income statement and balance sheet. Every lesson ends with one money move to make that day.',
       startingPoint: 'Anyone who earns money and wants to keep more of it. No finance knowledge needed: fifth-grade math will do.',
-      endOutcome: 'Read your own money like rich dad did, build assets that pay you, and have a plan to get out of the Rat Race.',
+      endOutcome: 'Read your own money like Mr. Grant did, build assets that pay you, and have a plan to get out of the Rat Race.',
       outcomes: [
         'Tell an asset from a liability, every time',
         'Read the story in any income statement and balance sheet',

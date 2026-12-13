@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l09',
   title: `The College Fund`,
-  summary: `A friend with four children was saving $300 a month for college and had $12,000 after years of trying. Twelve years to go, and nowhere near enough. Robert suggested something most parents would never dare. Watch $7,900 do the work.`,
+  summary: `A friend with four children was saving $300 a month for college and had $12,000 after years of trying. Twelve years to go, and nowhere near enough. Leo suggested something most parents would never dare. Watch $7,900 do the work.`,
   minutes: 14,
   outcomes: [
     `Follow the college-fund chain step by step`,
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: `statement`,
       title: `Four children, one college fund`,
-      owner: `Robert's friend`,
+      owner: `Leo's friend`,
       period: `one month`,
       start: [
         { section: `assets`, label: `College fund savings`, amount: 12000 },
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
           prompt: `Phoenix property is depressed. A downsized owner must sell a 3-bed house today; he wants $102,000. They offer $79,000, and he agrees to carry back the loan with 10% down. Use $7,900 from the college fund?`,
           options: [
             { text: `Buy it and rent it out`, changes: [{ section: `assets`, label: `College fund savings`, amount: -7900 }, { section: `assets`, label: `Rental house`, amount: 79000 }, { section: `liabilities`, label: `Seller-financed loan`, amount: 71100 }, { section: `income`, label: `Rental cash flow`, amount: 125, passive: true }], note: `After every expense, including the mortgage, about $125 a month. The plan: keep it 12 years and pay the loan down faster with the $125.`, best: true },
-            { text: `Keep saving $300 a month`, changes: [], note: `Safe, slow, and at this pace nowhere near four college educations. Robert's friend chose the house.` },
+            { text: `Keep saving $300 a month`, changes: [], note: `Safe, slow, and at this pace nowhere near four college educations. Leo's friend chose the house.` },
           ],
         },
         {
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
           prompt: `A couple of years later, the mini-storage sells for nearly $330,000. What now?`,
           options: [
             { text: `Roll it into a new project paying over $3,000 a month`, changes: [{ section: `assets`, label: `Mini-storage facility`, amount: -80000 }, { section: `income`, label: `Mini-storage income`, amount: -1000 }, { section: `assets`, label: `New income project`, amount: 330000 }, { section: `income`, label: `New project income`, amount: 3000, passive: true }], note: `Over $3,000 a month into the college fund, from $7,900. The children's education is covered, and the asset can pay for his retirement afterwards.`, best: true },
-            { text: `Cash out and spend it`, changes: [{ section: `assets`, label: `Mini-storage facility`, amount: -80000 }, { section: `income`, label: `Mini-storage income`, amount: -1000 }], note: `That would stop the arrow. The book's friend kept it working.` },
+            { text: `Cash out and spend it`, changes: [{ section: `assets`, label: `Mini-storage facility`, amount: -80000 }, { section: `income`, label: `Mini-storage income`, amount: -1000 }], note: `That would stop the arrow. Leo's friend kept it working.` },
           ],
         },
       ],
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `"It takes money to make money"`,
       html:
-        `<p>"It only took $7,900 to start and a little financial intelligence," Robert writes.</p>` +
+        `<p>"It only took $7,900 to start and a little financial intelligence," Leo writes.</p>` +
         `<p>The idea that it takes money to make money, he says, is the thinking of financially unsophisticated people: not unintelligent, just untrained in "the science of money making money". Every self-made person started small with an idea.</p>` +
         `<p>He's seen people put a large nest egg into one big deal and lose most of it quickly. "They may have been good workers, but they were not good investors." <strong>Start small. Learn. Practise.</strong></p>`,
     },
@@ -78,14 +78,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert on the start.`,
+        prompt: `Leo on the start.`,
         template: `It only took $7,900 to start and a little financial [[1]].`,
         blanks: [[`intelligence`]],
         distractors: [`luck`, `debt`],
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert say about "it takes money to make money"?`,
+        prompt: `What does Leo say about "it takes money to make money"?`,
         options: [
           { text: `It's true`, why: `He calls it unsophisticated thinking.` },
           { text: `It's the thinking of people untrained in money making money` },
@@ -106,17 +106,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's advice.`,
+        prompt: `Build Leo's advice.`,
         tiles: [`Start`, `small.`, `Learn.`, `Practise.`],
         distractors: [`Wait.`],
       },
       {
         kind: `findBug`,
-        prompt: `A parent's college plan. Which line would Robert call "good worker, not good investor"?`,
+        prompt: `A parent's college plan. Which line would Leo call "good worker, not good investor"?`,
         lines: [`Start small with one asset and learn.`, `Put the whole nest egg into one big deal I don't understand.`, `Let each asset's income flow into the fund.`],
         bug: 1,
         fix: `Start small and grow it as I learn.`,
-        explanation: `Robert has seen people lose a large nest egg fast in one big deal.`,
+        explanation: `Leo has seen people lose a large nest egg fast in one big deal.`,
       },
       {
         kind: `mcq`,
@@ -146,9 +146,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Think and grow rich`,
-    summary: `Robert points to a famous book title: "Think and Grow Rich". "The title is not Work Hard and Grow Rich." Money is only an idea, he says. If you want more money, change your thinking. He turned $5,000 cash into a million-dollar asset producing $5,000 a month in under six years, but he started learning as a kid.`,
+    summary: `Leo points to a famous book title: "Think and Grow Rich". "The title is not Work Hard and Grow Rich." Money is only an idea, he says. If you want more money, change your thinking. He turned $5,000 cash into a million-dollar asset producing $5,000 a month in under six years, but he started learning as a kid.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Final Thoughts: the friend with four children saving $300 a month and $12,000 after years, Phoenix depressed, a downsized owner asking $102,000, $79,000 offer with the owner carrying back the loan at 10% down ($7,900), about $125 a month, the 12-year plan, the tenant's $156,000 offer three years later, 1031 exchange, nearly $80,000 into a mini-storage in Austin paying a little under $1,000 a month, sold for nearly $330,000 into a project paying over $3,000 a month, "it only took $7,900 to start", "it takes money to make money" as unsophisticated thinking, big nest eggs lost in one deal, "start small", Think and Grow Rich, $5,000 into a million-dollar asset in under six years. Retold in our own words.`,
+  notes: `Source: source book, Final Thoughts: the friend with four children saving $300 a month and $12,000 after years, Phoenix depressed, a downsized owner asking $102,000, $79,000 offer with the owner carrying back the loan at 10% down ($7,900), about $125 a month, the 12-year plan, the tenant's $156,000 offer three years later, 1031 exchange, nearly $80,000 into a mini-storage in Austin paying a little under $1,000 a month, sold for nearly $330,000 into a project paying over $3,000 a month, "it only took $7,900 to start", "it takes money to make money" as unsophisticated thinking, big nest eggs lost in one deal, "start small", Think and Grow Rich, $5,000 into a million-dollar asset in under six years. Retold in our own words.`,
 };
 
 export default lesson;

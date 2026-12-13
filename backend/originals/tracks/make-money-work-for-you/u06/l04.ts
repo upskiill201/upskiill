@@ -4,11 +4,11 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l04',
   title: `The Boat Card`,
-  summary: `A recently divorced woman came to one of Robert's game nights. In the first round she drew a card: a boat. She was delighted. Twenty minutes later she was furious, and by the end she demanded her money back. Here's what the game showed her.`,
+  summary: `A recently divorced woman came to one of Leo's game nights. In the first round she drew a card: a boat. She was delighted. Twenty minutes later she was furious, and by the end she demanded her money back. Here's what the game showed her.`,
   minutes: 12,
   outcomes: [
     `Tell the story of the boat card`,
-    `Explain why Robert teaches with games`,
+    `Explain why Leo teaches with games`,
     `Treat money setbacks as feedback, not insults`,
   ],
   learn: [
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: `story`,
       title: `Game night`,
       beats: [
-        { speaker: `narrator`, text: `Robert was teaching with a board game he invented to show how the income statement and balance sheet work together. The goal: grow the cash flow from your assets until it beats your monthly expenses, and escape the Rat Race.` },
+        { speaker: `narrator`, text: `Leo was teaching with a board game he invented to show how the income statement and balance sheet work together. The goal: grow the cash flow from your assets until it beats your monthly expenses, and escape the Rat Race.` },
         { speaker: `narrator`, text: `A friend brought along a woman who'd just been through a painful divorce. In the opening round she drew a "doodad" card: a boat. "Oh, I've got a boat!"` },
         { speaker: `narrator`, text: `Her friend explained how the numbers worked. She'd never liked maths, and she got frustrated. Then it dawned on her: the boat was eating her alive. Later she was downsized and had a child. It was a horrible game for her.` },
       ],
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
       html:
         `<p>Later, her friend called. Once she'd calmed down, the woman could see the link. She and her husband never owned a boat, but they'd owned everything else imaginable. Twenty years of marriage, incredible fun, and almost no assets to split: "a ton of doodads".</p>` +
         `<p>Her anger at the numbers came from embarrassment at not understanding them. She'd believed finances were the man's job. Now she was sure he'd hidden money from her in the last years of the marriage.</p>` +
-        `<p>"Games reflect behaviour," Robert writes. <strong>"They are instant feedback systems."</strong> Instead of a teacher lecturing you, the game gives you a lecture made just for you. And so does the world: Robert once complained the dry cleaner had shrunk his trousers. His wife poked his stomach. The trousers hadn't shrunk.</p>`,
+        `<p>"Games reflect behaviour," Leo writes. <strong>"They are instant feedback systems."</strong> Instead of a teacher lecturing you, the game gives you a lecture made just for you. And so does the world: Leo once complained the dry cleaner had shrunk his trousers. His wife poked his stomach. The trousers hadn't shrunk.</p>`,
     },
   ],
   apply: {
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert on games.`,
+        prompt: `Leo on games.`,
         template: `Games reflect behaviour. They are instant [[1]] systems.`,
         blanks: [[`feedback`]],
         distractors: [`reward`, `learning`],
@@ -133,9 +133,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `The purpose of the game`,
-    summary: `If you draw the boat card and it puts you in debt, Robert says the question is: "Now what can you do? How many different financial options can you come up with?" That's the point of the game: to teach players to think and create options. The players who escape the Rat Race fastest understand numbers and have creative financial minds. That's next.`,
+    summary: `If you draw the boat card and it puts you in debt, Leo says the question is: "Now what can you do? How many different financial options can you come up with?" That's the point of the game: to teach players to think and create options. The players who escape the Rat Race fastest understand numbers and have creative financial minds. That's next.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5: the CASHFLOW game (interaction of income statement and balance sheet, getting out of the Rat Race onto the Fast Track), the recently divorced woman, the doodad boat card, frustration with maths, "her boat was eating her alive", downsized and a child, demanding a refund, later seeing 20 years of doodads and no assets, believing finances were the man's job and suspecting hidden money, "games reflect behavior… instant feedback systems", the shrunk pants, "now what can you do?". Retold in our own words.`,
+  notes: `Source: source book, Lesson 5: the CASHFLOW game (interaction of income statement and balance sheet, getting out of the Rat Race onto the Fast Track), the recently divorced woman, the doodad boat card, frustration with maths, "her boat was eating her alive", downsized and a child, demanding a refund, later seeing 20 years of doodads and no assets, believing finances were the man's job and suspecting hidden money, "games reflect behavior… instant feedback systems", the shrunk pants, "now what can you do?". Retold in our own words.`,
 };
 
 export default lesson;

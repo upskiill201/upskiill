@@ -1,14 +1,14 @@
 import type { OriginalLesson } from '../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 5 (Checkpoint) — the trap so far, plus rich dad's root cause: fear and ignorance, not the economy. */
+/** Chapter 1 · Lesson 5 (Checkpoint) — the trap so far, plus Mr. Grant's root cause: fear and ignorance, not the economy. */
 const lesson: OriginalLesson = {
   key: 'l05',
   title: `Checkpoint: The Trap`,
-  summary: `Ten cents, two dads, a price, and a month on the wheel. Before the boys learn the way out, rich dad names the real cause of money struggle. It isn't the economy, the government or the rich.`,
+  summary: `Ten cents, two dads, a price, and a month on the wheel. Before the boys learn the way out, Mr. Grant names the real cause of money struggle. It isn't the economy, the government or the rich.`,
   minutes: 14,
   milestone: 'CHECKPOINT',
   outcomes: [
-    `Name the real cause of money struggle in rich dad's words`,
+    `Name the real cause of money struggle in Mr. Grant's words`,
     `Bring together everything from lessons 1 to 4`,
     `Explain why school is a beginning, not an end`,
   ],
@@ -17,16 +17,16 @@ const lesson: OriginalLesson = {
       kind: `story`,
       title: `"So how do we avoid the trap?"`,
       beats: [
-        { speaker: `narrator`, text: `"So how do we avoid the trap?" Robert asked.` },
-        { speaker: `narrator`, text: `"The main cause of poverty or money struggle is fear and ignorance," said rich dad. "Not the economy. Not the government. Not the rich. It's fear and ignorance we bring on ourselves that keep people trapped."` },
+        { speaker: `narrator`, text: `"So how do we avoid the trap?" Leo asked.` },
+        { speaker: `narrator`, text: `"The main cause of poverty or money struggle is fear and ignorance," said Mr. Grant. "Not the economy. Not the government. Not the rich. It's fear and ignorance we bring on ourselves that keep people trapped."` },
         { speaker: `narrator`, text: `"So you boys go to school and get your degrees. School is very important. But for most people, school is the end. It should be the beginning. And I'll teach you how to stay out of the trap."` },
       ],
       choice: {
-        prompt: `Which is rich dad's view of school?`,
+        prompt: `Which is Mr. Grant's view of school?`,
         options: [
           { text: `Skip it: it's a waste of time`, outcome: `No. He sent the boys to college. He just knew it wouldn't teach them about money.` },
           { text: `Go, but don't let it be where your learning ends`, outcome: `That's it. Every society needs teachers, doctors, mechanics and police, and schools train them. The trouble is when learning stops at graduation.`, best: true },
-          { text: `School will make you rich if you get good grades`, outcome: `That's poor dad's hope. Rich dad saw smart, well-educated people struggle with money all their lives.` },
+          { text: `School will make you rich if you get good grades`, outcome: `That's Leo's dad's hope. Mr. Grant saw smart, well-educated people struggle with money all their lives.` },
         ],
       },
     },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `What did rich dad say was the main cause of money struggle?`,
+        prompt: `What did Mr. Grant say was the main cause of money struggle?`,
         options: [
           { text: `A bad economy`, why: `He said it was not the economy.` },
           { text: `Fear and ignorance` },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's lesson 1.`,
+        prompt: `Mr. Grant's lesson 1.`,
         template: `The poor and the middle class work for [[1]]. The rich have money work for [[2]].`,
         blanks: [[`money`], [`them`]],
         distractors: [`free`, `taxes`],
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
       {
         kind: `sortGroups`,
         prompt: `Which dad said it?`,
-        groups: [`Poor dad`, `Rich dad`],
+        groups: [`Leo's dad`, `Mr. Grant`],
         items: [
           { text: `"I can't afford it."`, group: 0 },
           { text: `"How can I afford it?"`, group: 1 },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Robert stormed in calling rich dad a crook. What was rich dad's reply?`,
+        prompt: `Leo stormed in calling Mr. Grant a crook. What was Mr. Grant's reply?`,
         options: [
           { text: `"Fine, you can have a raise."`, why: `He gave him less, not more.` },
           { text: `"You're fired."`, why: `He kept teaching.` },
@@ -100,21 +100,21 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `findBug`,
-        prompt: `Kim's plan to get ahead. Which step is the trap?`,
+        prompt: `Maya's plan to get ahead. Which step is the trap?`,
         lines: [`Notice when fear or desire is making the decision.`, `Count on the next promotion to fix my money problems.`, `Keep learning about money after school ends.`],
         bug: 1,
         fix: `Learn to have money work for me, not just earn more.`,
-        explanation: `A promotion is still money for your time. Rich dad said more money alone rarely fixes the problem.`,
+        explanation: `A promotion is still money for your time. Mr. Grant said more money alone rarely fixes the problem.`,
       },
       {
         kind: `tapBuild`,
-        prompt: `Rich dad on school.`,
+        prompt: `Mr. Grant on school.`,
         tiles: [`For`, `many`, `people,`, `school`, `is`, `the`, `end,`, `not`, `the`, `beginning.`],
         distractors: [`always`],
       },
       {
         kind: `mcq`,
-        prompt: `Why couldn't Robert's poor dad pay his bills, despite a big salary?`,
+        prompt: `Why couldn't Leo's dad pay his bills, despite a big salary?`,
         options: [
           { text: `He never learned about money in school, and believed in working for it` },
           { text: `He was lazy`, why: `He worked hard all his life.` },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `The hard one. Which of these is NOT something rich dad blamed for people's money struggle?`,
+        prompt: `The hard one. Which of these is NOT something Mr. Grant blamed for people's money struggle?`,
         options: [
           { text: `Their fear`, why: `He blamed fear.` },
           { text: `The rich`, },
@@ -159,9 +159,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Money is not real`,
-    summary: `Rich dad told the boys something strange: when they cast lead nickels, they were very close to how the rich think. The rich really do "make money", he said. Creating money is legal for governments and banks, and there are legal ways for you too. Money, he said, is an agreement held together by billions of people believing in it. You'll come back to this idea in Chapter 6.`,
+    summary: `Mr. Grant told the boys something strange: when they cast lead nickels, they were very close to how the rich think. The rich really do "make money", he said. Creating money is legal for governments and banks, and there are legal ways for you too. Money, he said, is an agreement held together by billions of people believing in it. You'll come back to this idea in Chapter 6.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 1: "the main cause of poverty or financial struggle is fear and ignorance, not the economy or the government or the rich"; school is important but "for many people school is the end, not the beginning"; plus review of lessons 1–4; deepen: money is an illusion / the rich make money. Retold in our own words.`,
+  notes: `Source: source book, Lesson 1: "the main cause of poverty or financial struggle is fear and ignorance, not the economy or the government or the rich"; school is important but "for many people school is the end, not the beginning"; plus review of lessons 1–4; deepen: money is an illusion / the rich make money. Retold in our own words.`,
 };
 
 export default lesson;

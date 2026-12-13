@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
       ],
       moves: [
         {
-          prompt: `First, diagnose. Which of rich dad's three patterns is this?`,
+          prompt: `First, diagnose. Which of Mr. Grant's three patterns is this?`,
           options: [
             { text: `Poor`, changes: [], note: `Not quite: there's a balance sheet full of loans. The poor pattern has no balance sheet at all.` },
             { text: `Middle class`, changes: [], note: `Right: a good salary, and liabilities they probably call assets. Cash flow: zero.`, best: true },
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
           prompt: `Last move. One of the cars could be sold for $12,000, clearing its $450 payment and leaving $4,000. What turns this into the start of the rich pattern?`,
           options: [
             { text: `Sell it and put the $4,000 into a dividend fund paying $15 a month`, changes: [{ section: `expenses`, label: `Two car payments`, amount: -450 }, { section: `liabilities`, label: `Car loans`, amount: -8000 }, { section: `assets`, label: `Dividend fund`, amount: 4000 }, { section: `income`, label: `Dividends`, amount: 15, passive: true }], note: `Two arrows flipped: $450 stopped leaving, and $15 started arriving. Small numbers, big change in direction.`, best: true },
-            { text: `Keep both cars: they're assets`, changes: [], note: `They cost $900 a month between them. By rich dad's rule, they're liabilities.` },
+            { text: `Keep both cars: they're assets`, changes: [], note: `They cost $900 a month between them. By Mr. Grant's rule, they're liabilities.` },
           ],
         },
       ],
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Which saying did Robert use about windfalls?`,
+        prompt: `Which saying did Leo use about windfalls?`,
         options: [
           { text: `"A penny saved is a penny earned."`, why: `Not his line.` },
           { text: `"Time is money."`, why: `Not this one.` },
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's warning.`,
+        prompt: `Build Leo's warning.`,
         tiles: [`Money`, `without`, `financial`, `intelligence`, `is`, `money`, `soon`, `gone.`],
       },
       {
@@ -151,7 +151,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: `What you do with money once you make it` },
           { text: `How much you earn`, why: `That's making money.` },
-          { text: `Your credit score`, why: `Not Robert's definition.` },
+          { text: `Your credit score`, why: `Not Leo's definition.` },
         ],
         answer: 0,
       },
@@ -159,12 +159,12 @@ const lesson: OriginalLesson = {
         kind: `mcq`,
         prompt: `The hard one. A friend says: "My car is an asset, the bank counted it on my loan form." Best reply from Chapter 2?`,
         options: [
-          { text: `"Then it's an asset."`, why: `The bank's form isn't rich dad's rule.` },
+          { text: `"Then it's an asset."`, why: `The bank's form isn't Mr. Grant's rule.` },
           { text: `"Does it put money in your pocket, or take it out every month?"` },
           { text: `"Sell it today."`, why: `Maybe, maybe not. The question comes first.` },
         ],
         answer: 1,
-        explanation: `Rich dad's test is the arrow, not the form.`,
+        explanation: `Mr. Grant's test is the arrow, not the form.`,
       },
     ],
   },
@@ -176,7 +176,7 @@ const lesson: OriginalLesson = {
     title: `Next: the race`,
     summary: `You can now read the numbers. Chapter 3 shows what happens when a happy, hardworking young couple doesn't: a dream home, two incomes, a credit card in the post, and a loan that looks like the smart thing to do. It's the most common money story in the world.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2 (whole chapter so far): 1923 meeting, "it's how much you keep", Rule #1, asset/liability definitions, income statement and balance sheet, the three patterns, financial aptitude, windfalls, "a fool and his money". The mystery statement, doodad card (CASHFLOW game term from the book) and car sale are our challenge scenario. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2 (whole chapter so far): 1923 meeting, "it's how much you keep", Rule #1, asset/liability definitions, income statement and balance sheet, the three patterns, financial aptitude, windfalls, "a fool and his money". The mystery statement, doodad card (CASHFLOW game term from the book) and car sale are our challenge scenario. Retold in our own words.`,
 };
 
 export default lesson;

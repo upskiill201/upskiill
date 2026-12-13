@@ -17,8 +17,8 @@ import l10 from './l10';
 const unit: OriginalUnit = {
   key: `u06`,
   title: `Money Is an Idea`,
-  marker: `Rich dad lesson 5`,
-  story: `A telephone nobody wanted, a boat card, and the four words rich dad used for money.`,
+  marker: `Mr. Grant lesson 5`,
+  story: `A telephone nobody wanted, a boat card, and the four words Mr. Grant used for money.`,
   goal: `Replace I can't afford it with options, and see money as something a trained mind creates.`,
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

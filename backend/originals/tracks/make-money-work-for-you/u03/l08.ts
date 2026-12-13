@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l08',
   title: `Why the Rich Get Richer`,
-  summary: `It's not a conspiracy, Robert says. It's a loop. One loop keeps feeding the asset column; the other keeps feeding the expense column. And when a deal of a lifetime comes along, only one of them can say yes.`,
+  summary: `It's not a conspiracy, Leo says. It's a loop. One loop keeps feeding the asset column; the other keeps feeding the expense column. And when a deal of a lifetime comes along, only one of them can say yes.`,
   minutes: 12,
   outcomes: [
     `Explain the reinvestment loop that makes the rich richer`,
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Too busy for the deal of a lifetime`,
       html:
-        `<p>Average middle-class people, Robert says, are too busy working to pay taxes and mortgages, save for college and pay off cards. They don't have time to study investing, so they rely on fund managers and on being "diversified".</p>` +
+        `<p>Average middle-class people, Leo says, are too busy working to pay taxes and mortgages, save for college and pay off cards. They don't have time to study investing, so they rely on fund managers and on being "diversified".</p>` +
         `<p>The real tragedy: <strong>it's the lack of early financial education that creates the risk.</strong> Their only income is a paycheck, their livelihood depends entirely on an employer, and when a genuine "deal of a lifetime" comes along, they can't take it. They're working too hard, taxed to the max and loaded with debt.</p>` +
         `<p>Build the asset column first, keep liabilities and expenses down, and in time the base is deep enough to take bigger swings, investments the middle class call "too risky". <strong>"The investment is not risky for the financially literate."</strong></p>`,
     },
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why do the middle class have to "play it safe", according to Robert?`,
+        prompt: `Why do the middle class have to "play it safe", according to Leo?`,
         options: [
           { text: `Their finances are shaky: liabilities and one income` },
           { text: `Safe investments always pay best`, why: `He says the opposite.` },
@@ -68,14 +68,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert on risk.`,
+        prompt: `Leo on risk.`,
         template: `The investment is not risky for the financially [[1]].`,
         blanks: [[`literate`]],
         distractors: [`lucky`, `rich`],
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert say really creates the middle-class risk?`,
+        prompt: `What does Leo say really creates the middle-class risk?`,
         options: [
           { text: `The stock market`, why: `He said lack of education.` },
           { text: `The rich`, why: `Not the rich.` },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `When a great investment comes, Robert says the middle class can't take the "deal of a ______". (one word)`,
+        prompt: `When a great investment comes, Leo says the middle class can't take the "deal of a ______". (one word)`,
         answers: [`lifetime`],
         placeholder: `One word`,
       },
@@ -131,9 +131,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Pensions and paychecks`,
-    summary: `When Robert wrote the book, company pensions were being replaced by riskier personal retirement plans, and he warned that state pensions couldn't be relied on. His point wasn't about one country's system. It was that a life resting on one employer and one paycheck is the riskiest position of all, whatever it looks like from outside.`,
+    summary: `When Leo was writing about money, company pensions were being replaced by riskier personal retirement plans, and he warned that state pensions couldn't be relied on. His point wasn't about one country's system. It was that a life resting on one employer and one paycheck is the riskiest position of all, whatever it looks like from outside.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: "Why the Rich Get Richer" (asset column generates more than expenses, balance reinvested), "Why the Middle Class Struggle" (salary, taxes rise with wages, expenses rise with salary, home as primary asset), mutual funds and "diversified", lack of early financial education creating the risk, one paycheck and dependence on an employer, missing "deals of a lifetime", building a deep asset base before speculative investments, "the investment is not risky for the financially literate", pensions replaced by 401(k)s. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: "Why the Rich Get Richer" (asset column generates more than expenses, balance reinvested), "Why the Middle Class Struggle" (salary, taxes rise with wages, expenses rise with salary, home as primary asset), mutual funds and "diversified", lack of early financial education creating the risk, one paycheck and dependence on an employer, missing "deals of a lifetime", building a deep asset base before speculative investments, "the investment is not risky for the financially literate", pensions replaced by 401(k)s. Retold in our own words.`,
 };
 
 export default lesson;

@@ -4,11 +4,11 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l05',
   title: `Checkpoint: Manage the Risk`,
-  summary: `Is Robert's way of investing gambling? He says it depends entirely on one thing: what you know. Here's his line between gambling and investing, and a check on the Phoenix deal, the Portland chain and the two kinds of investor.`,
+  summary: `Is Leo's way of investing gambling? He says it depends entirely on one thing: what you know. Here's his line between gambling and investing, and a check on the Phoenix deal, the Portland chain and the two kinds of investor.`,
   minutes: 14,
   milestone: 'CHECKPOINT',
   outcomes: [
-    `Explain Robert's line between gambling and investing`,
+    `Explain Leo's line between gambling and investing`,
     `Say why risk differs from person to person`,
     `Bring together lessons 1 to 4`,
   ],
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       title: `Gambling or knowing?`,
       html:
         `<p><strong>"It is not gambling if you know what you're doing. It is gambling if you're just throwing money into a deal and praying."</strong></p>` +
-        `<p>The idea, Robert says, is to use your technical knowledge, wisdom and love of the game to cut the odds and lower the risk. There's always risk. Financial intelligence improves the odds. <strong>So what's risky for one person is less risky for someone else.</strong></p>` +
+        `<p>The idea, Leo says, is to use your technical knowledge, wisdom and love of the game to cut the odds and lower the risk. There's always risk. Financial intelligence improves the odds. <strong>So what's risky for one person is less risky for someone else.</strong></p>` +
         `<p>That's why he encourages people to invest more in their financial education than in stocks or property. "The smarter you are, the better chance you have of beating the odds."</p>` +
         `<p>And the line he ends the chapter on: <strong>"There is always risk, so learn to manage risk instead of avoiding it."</strong></p>`,
     },
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `fillBlank`,
-        prompt: `Robert's line.`,
+        prompt: `Leo's line.`,
         template: `It is not gambling if you [[1]] what you're doing. It is gambling if you're just throwing money into a deal and [[2]].`,
         blanks: [[`know`], [`praying`]],
         distractors: [`love`, `waiting`],
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert say to do with risk?`,
+        prompt: `What does Leo say to do with risk?`,
         options: [
           { text: `Avoid it completely`, why: `He said manage it.` },
           { text: `Ignore it`, why: `He said manage it.` },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `sortGroups`,
-        prompt: `Gambling or investing, by Robert's line?`,
+        prompt: `Gambling or investing, by Leo's line?`,
         groups: [`Gambling`, `Investing`],
         items: [
           { text: `Putting savings into a tip you don't understand`, group: 0 },
@@ -93,14 +93,14 @@ const lesson: OriginalLesson = {
       {
         kind: `findBug`,
         prompt: `Which line about Chapter 7 is wrong?`,
-        lines: [`Type-2 investors create investments from parts.`, `"Secure" investments always grow fastest.`, `Robert's chain started with a $40-a-month house.`],
+        lines: [`Type-2 investors create investments from parts.`, `"Secure" investments always grow fastest.`, `Leo's chain started with a $40-a-month house.`],
         bug: 1,
         fix: `"Secure" investments are often sanitized: the gains are less.`,
-        explanation: `Robert: made so safe that the gains are less.`,
+        explanation: `Leo: made so safe that the gains are less.`,
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's advice on education.`,
+        prompt: `Build Leo's advice on education.`,
         tiles: [`Invest`, `more`, `in`, `your`, `financial`, `education.`],
         distractors: [`luck.`],
       },
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: `Find opportunities, raise money, organise smart people` },
           { text: `Save, budget, diversify`, why: `Those are type-1 habits.` },
-          { text: `Luck, timing, connections`, why: `Robert named three learnable skills.` },
+          { text: `Luck, timing, connections`, why: `Leo named three learnable skills.` },
         ],
         answer: 0,
       },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `The hard one. Robert's high-risk stock plays: did he recommend them?`,
+        prompt: `The hard one. Leo's high-risk stock plays: did he recommend them?`,
         options: [
           { text: `Yes, to everyone`, why: `He said absolutely not recommended for most people.` },
           { text: `No: extremely high-risk for most people, but less so if you set your life up with the knowledge` },
@@ -138,14 +138,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: `Checkpoint money move: think of an investment you've made or considered. By Robert's line, was it gambling or investing? What would you need to know to make it investing?`,
-    starters: [`The investment:...`, `By Robert's line it was...`, `To make it investing, I'd need to know...`],
+    prompt: `Checkpoint money move: think of an investment you've made or considered. By Leo's line, was it gambling or investing? What would you need to know to make it investing?`,
+    starters: [`The investment:...`, `By Leo's line it was...`, `To make it investing, I'd need to know...`],
   },
   deepen: {
     title: `Paying dues`,
-    summary: `Robert says he'd been playing the small-company stock game since 1979 "and paid more than my share in dues". Some years $25,000 grew to a million in under a year. He's clear it was high-risk for most people and not a recommendation. His point: if you reread why it's risky, you might set your life up so it's low-risk for you.`,
+    summary: `Leo says he'd been playing the small-company stock game since 1979 "and paid more than my share in dues". Some years $25,000 grew to a million in under a year. He's clear it was high-risk for most people and not a recommendation. His point: if you reread why it's risky, you might set your life up so it's low-risk for you.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5: "it is not gambling if you know what you're doing; it is gambling if you're just throwing money into a deal and praying", knowledge lowering the odds, risky for one person and less for another, invest more in financial education, playing since 1979 and paying dues, $25,000 to a million, "absolutely not recommended", "what you know is your greatest wealth… what you do not know is your greatest risk", "learn to manage risk instead of avoiding it"; plus review of lessons 1–4. Retold in our own words.`,
+  notes: `Source: source book, Lesson 5: "it is not gambling if you know what you're doing; it is gambling if you're just throwing money into a deal and praying", knowledge lowering the odds, risky for one person and less for another, invest more in financial education, playing since 1979 and paying dues, $25,000 to a million, "absolutely not recommended", "what you know is your greatest wealth… what you do not know is your greatest risk", "learn to manage risk instead of avoiding it"; plus review of lessons 1–4. Retold in our own words.`,
 };
 
 export default lesson;

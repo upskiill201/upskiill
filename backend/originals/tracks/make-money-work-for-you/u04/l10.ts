@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
       ],
       moves: [
         {
-          prompt: `First, clean up. Your car is listed as an asset. By rich dad's rule, should it stay there?`,
+          prompt: `First, clean up. Your car is listed as an asset. By Mr. Grant's rule, should it stay there?`,
           options: [
             { text: `Yes: it's worth $12,000`, changes: [], note: `Value isn't the test. It takes money out every month. Net worth is often worth less than you think.` },
             { text: `No: it costs me every month, so it doesn't count`, changes: [{ section: `assets`, label: `Car (on your loan form)`, amount: -12000 }], note: `Honest statement. Now the asset column shows what really works for you: so far, nothing.`, best: true },
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
         {
           prompt: `A friend offers you half of her sandwich shop for $8,000, if you work the counter every weekend.`,
           options: [
-            { text: `Buy it and work weekends`, changes: [{ section: `assets`, label: `Savings`, amount: -8000 }], note: `If you have to work there, it's not a business: it's a second job. Robert would call it your job, not your asset.` },
+            { text: `Buy it and work weekends`, changes: [{ section: `assets`, label: `Savings`, amount: -8000 }], note: `If you have to work there, it's not a business: it's a second job. Leo would call it your job, not your asset.` },
             { text: `Pass, and look for something that runs without you`, changes: [], note: `Right. Keep your day job, and mind your own business with assets that don't need your presence.`, best: true },
           ],
         },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
           [`Ray Kroc`, `Know your real business`],
           [`"Do you own the bank?"`, `Profession vs business`],
           [`The padded loan form`, `Net worth is worth less`],
-          [`Kim's Mercedes`, `Let assets buy luxuries`],
+          [`Maya's Mercedes`, `Let assets buy luxuries`],
         ],
       },
       {
@@ -113,11 +113,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why did Robert keep his day job for years?`,
+        prompt: `Why did Leo keep his day job for years?`,
         options: [
           { text: `He couldn't find anything else`, why: `He chose to.` },
           { text: `Most new companies fail, so he built assets alongside the job` },
-          { text: `He was told to by Xerox`, why: `It was rich dad's advice.` },
+          { text: `He was told to by Copyline`, why: `It was Mr. Grant's advice.` },
         ],
         answer: 1,
       },
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build rich dad's rule.`,
+        prompt: `Build Mr. Grant's rule.`,
         tiles: [`If`, `you`, `don't`, `love`, `it,`, `you`, `won't`, `take`, `care`, `of`, `it.`],
       },
       {
@@ -164,7 +164,7 @@ const lesson: OriginalLesson = {
         kind: `mcq`,
         prompt: `The hard one. Your sandwich-shop friend says, "But it's a business, so it's an asset!" Best reply?`,
         options: [
-          { text: `"You're right, all businesses are assets."`, why: `Not by Robert's rule.` },
+          { text: `"You're right, all businesses are assets."`, why: `Not by Leo's rule.` },
           { text: `"Only if it runs without us. If we have to work there, it's a job."` },
           { text: `"Businesses always fail."`, why: `Many do, but that's not the point.` },
         ],
@@ -178,9 +178,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Next: the tax game`,
-    summary: `You've started your own business. Chapter 5 is what rich dad called the biggest secret of the rich. It starts with Robin Hood, whom rich dad called a crook, and ends with the order in which the rich earn, spend and pay tax.`,
+    summary: `You've started your own business. Chapter 5 is what Mr. Grant called the biggest secret of the rich. It starts with Robin Hood, whom Mr. Grant called a crook, and ends with the order in which the rich earn, spend and pay tax.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 3 (whole chapter): Kroc, profession vs business, net worth worth less, real assets and "if I have to work there it's a job", buy what you love, keep your day job, dollar employees, luxuries last. The month is our challenge scenario. Retold in our own words.`,
+  notes: `Source: source book, Lesson 3 (whole chapter): Kroc, profession vs business, net worth worth less, real assets and "if I have to work there it's a job", buy what you love, keep your day job, dollar employees, luxuries last. The month is our challenge scenario. Retold in our own words.`,
 };
 
 export default lesson;

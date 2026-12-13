@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l04',
   title: `See It With Your Mind`,
-  summary: `A friend of Robert's bought a run-down, spooky old house. Everyone wondered why. Two months later he'd made $75,000 from it. What did he see that nobody else did?`,
+  summary: `A friend of Leo's bought a run-down, spooky old house. Everyone wondered why. Two months later he'd made $75,000 from it. What did he see that nobody else did?`,
   minutes: 12,
   outcomes: [
     `Explain how the friend found what others missed`,
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: `story`,
       title: `The spooky house`,
       beats: [
-        { speaker: `narrator`, text: `A friend of Robert's bought a run-down old house. It was spooky to look at. Everyone wondered why on earth he'd bought it.` },
+        { speaker: `narrator`, text: `A friend of Leo's bought a run-down old house. It was spooky to look at. Everyone wondered why on earth he'd bought it.` },
         { speaker: `narrator`, text: `He'd gone to the title company and read the records. What he found there, nobody else had bothered to look for.` },
       ],
       choice: {
@@ -32,8 +32,8 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `There is gold everywhere`,
       html:
-        `<p>In Peru, Robert asked a gold miner of 45 years how he was so confident of finding gold. The miner said: <strong>"There is gold everywhere. Most people are not trained to see it."</strong></p>` +
-        `<p>Robert says it's true of money too. In real estate, he can go out and find four or five great potential deals in a day, while someone else in the same neighbourhood finds nothing. The difference isn't the neighbourhood. It's a trained financial genius.</p>` +
+        `<p>In Peru, Leo asked a gold miner of 45 years how he was so confident of finding gold. The miner said: <strong>"There is gold everywhere. Most people are not trained to see it."</strong></p>` +
+        `<p>Leo says it's true of money too. In real estate, he can go out and find four or five great potential deals in a day, while someone else in the same neighbourhood finds nothing. The difference isn't the neighbourhood. It's a trained financial genius.</p>` +
         `<p>Skill one of the type-2 investor: <strong>"You see with your mind what others miss with their eyes."</strong> And it's not technically difficult. It's mostly knowing where to look, and bothering to look.</p>`,
     },
   ],
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `How did Robert's friend find out about the extra lots?`,
+        prompt: `How did Leo's friend find out about the extra lots?`,
         options: [
           { text: `He went to the title company and read the records` },
           { text: `The seller told him`, why: `He found it himself.` },
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `How many good potential deals does Robert say he can find in a day?`,
+        prompt: `How many good potential deals does Leo say he can find in a day?`,
         options: [
           { text: `None, they're rare`, why: `He said four or five.` },
           { text: `One a year`, why: `Four or five a day.` },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
         prompt: `Match each person to what they saw.`,
         pairs: [
           [`Everyone else`, `A spooky house`],
-          [`Robert's friend`, `Five valuable lots`],
+          [`Leo's friend`, `Five valuable lots`],
           [`The gold miner`, `Gold everywhere`],
         ],
       },
@@ -130,9 +130,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Not technically difficult`,
-    summary: `Robert stresses that his friend's deal wasn't technically difficult. "It's not a lot of money, but it sure beats minimum wage." The hard part wasn't the maths. It was being the one person who went to the title company. Most opportunities, he says, are hidden in plain sight behind a little homework.`,
+    summary: `Leo stresses that his friend's deal wasn't technically difficult. "It's not a lot of money, but it sure beats minimum wage." The hard part wasn't the maths. It was being the one person who went to the title company. Most opportunities, he says, are hidden in plain sight behind a little homework.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5 and Getting Started: the friend's run-down spooky house with four extra empty lots found at the title company, torn down, five lots sold to a builder for three times the price, $75,000 for two months' work, "it sure beats minimum wage", "see with your mind what others miss with their eyes"; the Peruvian gold miner of 45 years ("there is gold everywhere, most people are not trained to see it"), four or five deals in a day. Retold in our own words.`,
+  notes: `Source: source book, Lesson 5 and Getting Started: the friend's run-down spooky house with four extra empty lots found at the title company, torn down, five lots sold to a builder for three times the price, $75,000 for two months' work, "it sure beats minimum wage", "see with your mind what others miss with their eyes"; the Peruvian gold miner of 45 years ("there is gold everywhere, most people are not trained to see it"), four or five deals in a day. Retold in our own words.`,
 };
 
 export default lesson;

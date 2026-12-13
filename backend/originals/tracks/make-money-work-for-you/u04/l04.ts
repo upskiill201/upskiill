@@ -4,22 +4,22 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l04',
   title: `Real Assets`,
-  summary: `So what should you actually buy? Robert gives a short list of what he calls real assets. The first item has a rule attached that most small business owners break: if you have to work there, it isn't a business.`,
+  summary: `So what should you actually buy? Leo gives a short list of what he calls real assets. The first item has a rule attached that most small business owners break: if you have to work there, it isn't a business.`,
   minutes: 12,
   outcomes: [
-    `Name the categories of real assets in Robert's list`,
+    `Name the categories of real assets in Leo's list`,
     `Explain why a business you must work in is a job`,
     `Test any purchase against the list`,
   ],
   learn: [
     {
       kind: `explore`,
-      title: `Robert's list of real assets`,
+      title: `Leo's list of real assets`,
       text: `Businesses that do not require my presence. Stocks. Bonds. Income-generating real estate. Notes (IOUs). Royalties from intellectual property such as music, scripts and patents. Anything else that has value, produces income or appreciates, and has a ready market.`,
       hotspots: [
         { phrase: `Businesses that do not require my presence`, note: `"I own them, but they are managed or run by other people. If I have to work there, it's not a business. It becomes my job."` },
-        { phrase: `Income-generating real estate`, note: `Not the house you live in: property that brings in more than it costs. Robert's personal favourite.` },
-        { phrase: `Notes (IOUs)`, note: `A promise from someone to pay you, with interest. In Chapter 7 you'll see Robert create one by selling a house.` },
+        { phrase: `Income-generating real estate`, note: `Not the house you live in: property that brings in more than it costs. Leo's personal favourite.` },
+        { phrase: `Notes (IOUs)`, note: `A promise from someone to pay you, with interest. In Chapter 7 you'll see Leo create one by selling a house.` },
         { phrase: `Royalties from intellectual property`, note: `Make it once, get paid every time it's used: songs, books, scripts, patents.` },
         { phrase: `has a ready market`, note: `You can sell it when you need to. A rare stamp nobody wants to buy doesn't count.` },
       ],
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `sortGroups`,
-        prompt: `On Robert's real-asset list, or not?`,
+        prompt: `On Leo's real-asset list, or not?`,
         groups: [`Real asset`, `Not on the list`],
         items: [
           { text: `A laundrette run by a manager`, group: 0 },
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `When is a business NOT a real asset, by Robert's rule?`,
+        prompt: `When is a business NOT a real asset, by Leo's rule?`,
         options: [
           { text: `When it's small`, why: `Size isn't the test.` },
           { text: `When you have to work there yourself` },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert's rule.`,
+        prompt: `Leo's rule.`,
         template: `If I have to work there, it's not a business. It becomes my [[1]].`,
         blanks: [[`job`]],
         distractors: [`hobby`, `asset`],
@@ -75,13 +75,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `What does Robert call an IOU on his list? (one word)`,
+        prompt: `What does Leo call an IOU on his list? (one word)`,
         answers: [`notes`, `note`],
         placeholder: `One word`,
       },
       {
         kind: `mcq`,
-        prompt: `What's the last item on Robert's list?`,
+        prompt: `What's the last item on Leo's list?`,
         options: [
           { text: `Anything that has value, produces income or appreciates, and has a ready market` },
           { text: `Gold coins`, why: `Not named on its own; it falls under the last item if it fits.` },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `findBug`,
-        prompt: `Mo lists his business assets. Which isn't a real asset by Robert's rule?`,
+        prompt: `Mo lists his business assets. Which isn't a real asset by Leo's rule?`,
         lines: [`Two vending machines restocked by a service`, `My barber shop, where I cut hair 50 hours a week`, `A share in a storage business run by its manager`],
         bug: 1,
         fix: `Hire barbers and step back, so it runs without me.`,
@@ -121,14 +121,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: `Money move: pick the asset type from Robert's list that interests you most. Write why, and one thing you'd need to learn before buying your first one.`,
+    prompt: `Money move: pick the asset type from Leo's list that interests you most. Write why, and one thing you'd need to learn before buying your first one.`,
     starters: [`The asset type that interests me most:...`, `Why:...`, `What I'd need to learn first:...`],
   },
   deepen: {
     title: `Start before you leave home`,
-    summary: `Robert urges parents to teach their kids the difference between an asset and a liability, and to help them start an asset column before they leave home, marry, buy a house and have kids. Too many young couples, he says, trap themselves into a lifestyle that keeps them in debt for most of their working years.`,
+    summary: `Leo urges parents to teach their kids the difference between an asset and a liability, and to help them start an asset column before they leave home, marry, buy a house and have kids. Too many young couples, he says, trap themselves into a lifestyle that keeps them in debt for most of their working years.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 3: the list of real assets (businesses that do not require my presence, "if I have to work there, it's not a business, it becomes my job", stocks, bonds, income-generating real estate, notes/IOUs, royalties from intellectual property, anything else that has value, produces income or appreciates and has a ready market), teaching children before they leave home. Retold in our own words.`,
+  notes: `Source: source book, Lesson 3: the list of real assets (businesses that do not require my presence, "if I have to work there, it's not a business, it becomes my job", stocks, bonds, income-generating real estate, notes/IOUs, royalties from intellectual property, anything else that has value, produces income or appreciates and has a ready market), teaching children before they leave home. Retold in our own words.`,
 };
 
 export default lesson;

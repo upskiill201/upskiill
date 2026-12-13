@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l09',
   title: `The Layoff`,
-  summary: `Friday afternoon. Your company is "restructuring" and your job is gone. You have three months of savings, a skill, and a choice: the one obvious option, or the options financial intelligence can find. This is Robert's high-school friend's moment, with a different ending.`,
+  summary: `Friday afternoon. Your company is "restructuring" and your job is gone. You have three months of savings, a skill, and a choice: the one obvious option, or the options financial intelligence can find. This is Leo's high-school friend's moment, with a different ending.`,
   minutes: 13,
   outcomes: [
     `Generate options under pressure instead of one`,
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         {
           prompt: `The job is gone. What's Dev's first move?`,
           options: [
-            { text: `Panic, and take the first job offered at any pay`, changes: [{ section: `income`, label: `Salary (after tax)`, amount: -1300 }], note: `Like Robert's school friend: one option, work hard. A lower salary, same expenses, and the same trap.` },
+            { text: `Panic, and take the first job offered at any pay`, changes: [{ section: `income`, label: `Salary (after tax)`, amount: -1300 }], note: `Like Leo's school friend: one option, work hard. A lower salary, same expenses, and the same trap.` },
             { text: `Breathe, write his statement, and list every option`, changes: [{ section: `income`, label: `Salary (after tax)`, amount: -3800 }], note: `Scary: the salary is gone. But he's thinking, not reacting. "Financial intelligence is simply having more options."`, best: true },
           ],
         },
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `What made Dev's path different from Robert's school friend's?`,
+        prompt: `What made Dev's path different from Leo's school friend's?`,
         options: [
           { text: `Dev found more than one option` },
           { text: `Dev was luckier`, why: `Luck is created. He created options.` },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert's line.`,
+        prompt: `Leo's line.`,
         template: `It's not so much what happens, but how many financial [[1]] you can think of.`,
         blanks: [[`solutions`, `options`]],
         distractors: [`problems`, `excuses`],
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Handling a layoff, rich dad's way.`,
+        prompt: `Handling a layoff, Mr. Grant's way.`,
         lines: [`Breathe, don't react`, `Write your statement`, `List every option`, `Act on several`, `Keep the new income when work returns`],
       },
       {
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What did Robert's school friend do when the plantation closed?`,
+        prompt: `What did Leo's school friend do when the plantation closed?`,
         options: [
           { text: `Started a business`, why: `He saw one option: work hard.` },
           { text: `Took the old option, work hard, and now works three jobs` },
@@ -149,9 +149,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Lemons`,
-    summary: `Robert says everyone is handed lemons sometimes. At each market change, some people are on their knees begging for their jobs, and others take the lemons and turn them into millions. "That's financial intelligence." He'd rather welcome change than cling to the past.`,
+    summary: `Leo says everyone is handed lemons sometimes. At each market change, some people are on their knees begging for their jobs, and others take the lemons and turn them into millions. "That's financial intelligence." He'd rather welcome change than cling to the past.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5: financial intelligence as more options, the high-school friend with three jobs after the plantation closed, "it is not so much what happens, but how many different financial solutions you can think of to turn a lemon into millions", lemons and market changes. Dev's layoff is our pressure scenario. Retold in our own words.`,
+  notes: `Source: source book, Lesson 5: financial intelligence as more options, the high-school friend with three jobs after the plantation closed, "it is not so much what happens, but how many different financial solutions you can think of to turn a lemon into millions", lemons and market changes. Dev's layoff is our pressure scenario. Retold in our own words.`,
 };
 
 export default lesson;

@@ -18,14 +18,14 @@ const lesson: OriginalLesson = {
       title: `Back on the front step`,
       beats: [
         { speaker: `narrator`, text: `Remember the boy in the plaster dust, holding a lead nickel? His father told him: "You're only poor if you give up. Most people only talk and dream of getting rich. You've done something."` },
-        { speaker: `narrator`, text: `Thirty years of lessons later, Robert put it in one sentence for the end of his book: "It's what is in your head that determines what is in your hands."` },
+        { speaker: `narrator`, text: `Thirty years of lessons later, Leo put it in one sentence for the end of his book: "It's what is in your head that determines what is in your hands."` },
       ],
       choice: {
         prompt: `Which line best sums up the whole course?`,
         options: [
           { text: `"Work hard, save, and you'll be fine."`, outcome: `That's the one formula most people know, and the one this course set out to replace.` },
           { text: `"The poor and middle class work for money. The rich have money work for them."`, outcome: `Lesson 1, and the whole course. Everything since has been how: read the numbers, buy assets, mind your own business, learn the rules, create options, make deals, learn to sell, beat the obstacles.`, best: true },
-          { text: `"Money is the root of all evil."`, outcome: `That was poor dad. Rich dad said the lack of money is.` },
+          { text: `"Money is the root of all evil."`, outcome: `That was Leo's dad. Mr. Grant said the lack of money is.` },
         ],
       },
     },
@@ -72,8 +72,8 @@ const lesson: OriginalLesson = {
         {
           prompt: `Year 5. Look at the top-right box. Count your Freedom Days: what's working for you, divided by your expenses, times 30. (Chapter 3.)`,
           options: [
-            { text: `About a third of every month is covered`, changes: [], note: `On the best path, about $900 a month works for you against about $2,900 of expenses: roughly nine days in every month bought back from work, from a start of zero. And it grows every time you reinvest. Robert took until 47. You've started.`, best: true },
-            { text: `Still zero`, changes: [], note: `Only if every move went the other way. Look at the box: on the rich dad path, about $900 a month is working for you.` },
+            { text: `About a third of every month is covered`, changes: [], note: `On the best path, about $900 a month works for you against about $2,900 of expenses: roughly nine days in every month bought back from work, from a start of zero. And it grows every time you reinvest. Leo took until 47. You've started.`, best: true },
+            { text: `Still zero`, changes: [], note: `Only if every move went the other way. Look at the box: on Mr. Grant path, about $900 a month is working for you.` },
           ],
         },
       ],
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `What did rich dad pay Robert after he complained about ten cents an hour?`,
+        prompt: `What did Mr. Grant pay Leo after he complained about ten cents an hour?`,
         options: [
           { text: `Twenty-five cents`, why: `Less, not more.` },
           { text: `Nothing at all` },
@@ -117,8 +117,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `sortGroups`,
-        prompt: `Rich dad or poor dad?`,
-        groups: [`Poor dad`, `Rich dad`],
+        prompt: `Mr. Grant or Leo's dad?`,
+        groups: [`Leo's dad`, `Mr. Grant`],
         items: [
           { text: `"Our home is our biggest investment."`, group: 0 },
           { text: `"How can I afford it?"`, group: 1 },
@@ -136,12 +136,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Rich dad's six lessons, in order.`,
+        prompt: `Mr. Grant's six lessons, in order.`,
         lines: [`The rich don't work for money`, `Financial literacy`, `Mind your own business`, `Taxes and corporations`, `The rich invent money`, `Work to learn`],
       },
       {
         kind: `mcq`,
-        prompt: `What is the key to financial freedom, in rich dad's words?`,
+        prompt: `What is the key to financial freedom, in Mr. Grant's words?`,
         options: [
           { text: `Converting earned income into passive and portfolio income` },
           { text: `A bigger salary`, why: `That's more earned income.` },
@@ -159,7 +159,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's closing line.`,
+        prompt: `Build Leo's closing line.`,
         tiles: [`Don't`, `play`, `it`, `safe.`, `Play`, `it`, `smart.`],
         distractors: [`slow.`],
       },
@@ -169,7 +169,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: `Taxes, debt, bosses, banks and markets`, why: `They're inside us.` },
           { text: `Fear, cynicism, laziness, bad habits and arrogance` },
-          { text: `Age, luck, family, country and school`, why: `Robert named five inner obstacles.` },
+          { text: `Age, luck, family, country and school`, why: `Leo named five inner obstacles.` },
         ],
         answer: 1,
       },
@@ -213,7 +213,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Two gifts`,
-    summary: `Robert ends the book with two gifts we all have: our minds and our time. "With each dollar bill that enters your hand, you, and only you, have the power to determine your destiny. Spend it foolishly, and you choose to be poor. Spend it on liabilities, and you join the middle class. Invest it in your mind and learn how to acquire assets, and you will be choosing wealth." Every day, with every dollar, you decide. Come back to this course whenever a big money decision arrives.`,
+    summary: `Leo's story ends with two gifts we all have: our minds and our time. "With each dollar bill that enters your hand, you, and only you, have the power to determine your destiny. Spend it foolishly, and you choose to be poor. Spend it on liabilities, and you join the middle class. Invest it in your mind and learn how to acquire assets, and you will be choosing wealth." Every day, with every dollar, you decide. Come back to this course whenever a big money decision arrives.`,
   },
   notes: `Course finale: synthesis of the whole book — the lead nickels and "you're only poor if you give up" (Lesson 1), "it's what is in your head that determines what is in your hands" and "today, don't play it safe, play it smart" (Final Thoughts), the six lessons, Rule #1, the patterns, three bosses, Kroc, Robin Hood, the Phoenix note, the reporter, the five obstacles, the ten steps, three incomes, and "Take Action!" (two gifts: mind and time; every dollar a choice to be rich, poor or middle class). The five-year statement is our challenge scenario. Retold in our own words.`,
 };

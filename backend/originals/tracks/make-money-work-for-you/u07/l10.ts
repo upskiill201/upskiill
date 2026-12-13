@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l10',
   title: `Real Month: Deal Month`,
-  summary: `A slump in your city, a neighbourhood you've watched for a year, a deal the bank won't fund, and an adviser to choose. Robert says on ten investments he hits two or three home runs, five or six do nothing, and two or three lose. Play the month.`,
+  summary: `A slump in your city, a neighbourhood you've watched for a year, a deal the bank won't fund, and an adviser to choose. Leo says on ten investments he hits two or three home runs, five or six do nothing, and two or three lose. Play the month.`,
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         {
           prompt: `Local factory closures have scared buyers off. But you've noticed a new transit line being built nearby. A small duplex has had a For Sale sign up for a year.`,
           options: [
-            { text: `It's a bad area, everyone says so`, changes: [], note: `That's the news talking. A bargain plus change is exactly what Robert looks for.` },
+            { text: `It's a bad area, everyone says so`, changes: [], note: `That's the news talking. A bargain plus change is exactly what Leo looks for.` },
             { text: `Bargain plus change: make an offer, well below asking, with an escape clause`, changes: [], note: `Seller accepts $70,000 on a duplex asking $95,000. You've learned the price by offering.`, best: true },
           ],
         },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `On ten investments, how many home runs does Robert say he usually hits?`,
+        prompt: `On ten investments, how many home runs does Leo say he usually hits?`,
         options: [
           { text: `Two or three` },
           { text: `All ten`, why: `He also loses on some.` },
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert say "secure" investments often are?`,
+        prompt: `What does Leo say "secure" investments often are?`,
         options: [
           { text: `The fastest-growing`, why: `Sanitized: gains are less.` },
           { text: `Sanitized: made so safe the gains are less` },
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
         lines: [`Investing is more knowing than buying.`, `Wait for the perfect deal before making any offer.`, `Start small and plant seeds.`],
         bug: 1,
         fix: `Make lots of offers.`,
-        explanation: `Robert's friend waited for the perfect deal and was still looking years later.`,
+        explanation: `Leo's friend waited for the perfect deal and was still looking years later.`,
       },
       {
         kind: `tapBuild`,
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What's Robert's line between gambling and investing?`,
+        prompt: `What's Leo's line between gambling and investing?`,
         options: [
           { text: `How much money you put in`, why: `It's what you know.` },
           { text: `Whether a broker sold it to you`, why: `It's what you know.` },
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `The hard one. A deal looks great, but you don't understand how the business makes money. Robert's rule?`,
+        prompt: `The hard one. A deal looks great, but you don't understand how the business makes money. Leo's rule?`,
         options: [
           { text: `Buy it fast before someone else does`, why: `That's praying, not knowing.` },
           { text: `If I don't understand the investment, I don't do it` },
@@ -171,9 +171,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Next: work to learn`,
-    summary: `Chapter 8 starts in a hotel lobby in Singapore with a talented young reporter who wants to be a best-selling author. Robert gives her one piece of advice, and she storms out. Rich dad's sixth lesson is about why.`,
+    summary: `Chapter 8 starts in a hotel lobby in Singapore with a talented young reporter who wants to be a best-selling author. Leo gives her one piece of advice, and she storms out. Mr. Grant's sixth lesson is about why.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5 (second half) and the to-do list: the Phoenix note, two kinds of investor and three skills, gambling vs knowing, "if I don't understand the investment, I don't do it", sanitized investments, profits in the buying, bargain plus change, making offers, "on an average 10 investments, I hit home runs on two or three, five or six do nothing, and I lose on two or three", gold everywhere. The deal month is our challenge scenario. Retold in our own words.`,
+  notes: `Source: source book, Lesson 5 (second half) and the to-do list: the Phoenix note, two kinds of investor and three skills, gambling vs knowing, "if I don't understand the investment, I don't do it", sanitized investments, profits in the buying, bargain plus change, making offers, "on an average 10 investments, I hit home runs on two or three, five or six do nothing, and I lose on two or three", gold everywhere. The deal month is our challenge scenario. Retold in our own words.`,
 };
 
 export default lesson;

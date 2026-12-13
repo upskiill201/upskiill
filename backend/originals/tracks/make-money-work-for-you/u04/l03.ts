@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l03',
   title: `Worth Less Than You Think`,
-  summary: `Robert once padded a loan application with his golf clubs, art, Armani suits and watches. He was turned down anyway, and the reason was so backwards it's funny. Here's why "net worth" so often means "worth less".`,
+  summary: `Leo once padded a loan application with his golf clubs, art, Armani suits and watches. He was turned down anyway, and the reason was so backwards it's funny. Here's why "net worth" so often means "worth less".`,
   minutes: 12,
   outcomes: [
     `Explain why net worth often overstates real wealth`,
@@ -26,23 +26,23 @@ const lesson: OriginalLesson = {
       ],
       moves: [
         {
-          prompt: `Drive the car off the lot. What does Robert say happens to its value?`,
+          prompt: `Drive the car off the lot. What does Leo say happens to its value?`,
           options: [
             { text: `It loses nearly 25%`, changes: [{ section: `assets`, label: `New car (just bought)`, amount: -10000 }], note: `"A new car loses nearly 25 percent of the price you pay for it the moment you drive it off the lot." The loan didn't shrink with it.`, best: true },
-            { text: `Nothing, it's still new`, changes: [{ section: `assets`, label: `New car (just bought)`, amount: -10000 }], note: `Robert says it loses nearly 25 percent the moment it leaves the lot.` },
+            { text: `Nothing, it's still new`, changes: [{ section: `assets`, label: `New car (just bought)`, amount: -10000 }], note: `Leo says it loses nearly 25 percent the moment it leaves the lot.` },
           ],
         },
         {
-          prompt: `Robert's $400 titanium golf driver. One swing later, what's it worth?`,
+          prompt: `Leo's $400 titanium golf driver. One swing later, what's it worth?`,
           options: [
             { text: `About $150`, changes: [{ section: `assets`, label: `Golf clubs`, amount: -600 }], note: `"My $400 new titanium driver was worth $150 the moment I teed off." Most personal effects sell for a fraction of what you paid.`, best: true },
-            { text: `Still $400`, changes: [{ section: `assets`, label: `Golf clubs`, amount: -600 }], note: `Only on the form. Robert said $150, after one swing.` },
+            { text: `Still $400`, changes: [{ section: `assets`, label: `Golf clubs`, amount: -600 }], note: `Only on the form. Leo said $150, after one swing.` },
           ],
         },
         {
           prompt: `Need cash fast? Sell the suits, watches and electronics. What do they really fetch?`,
           options: [
-            { text: `A fraction of what's on the form`, changes: [{ section: `assets`, label: `Designer suits and watches`, amount: -6000 }, { section: `assets`, label: `Electronics`, amount: -3000 }], note: `That's why Robert says net worth is often "worth less" than people think. And none of it ever sent an arrow into income.`, best: true },
+            { text: `A fraction of what's on the form`, changes: [{ section: `assets`, label: `Designer suits and watches`, amount: -6000 }, { section: `assets`, label: `Electronics`, amount: -3000 }], note: `That's why Leo says net worth is often "worth less" than people think. And none of it ever sent an arrow into income.`, best: true },
             { text: `Full price`, changes: [{ section: `assets`, label: `Designer suits and watches`, amount: -6000 }, { section: `assets`, label: `Electronics`, amount: -3000 }], note: `Personal effects can usually be sold for only a fraction of the value people list.` },
           ],
         },
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Turned down for the wrong reason`,
       html:
-        `<p>Robert's loan application was rejected, but not because of the golf clubs. <strong>He had too much investment real estate.</strong> The loan committee didn't like that so much of his income came from rent. They wanted to know why he didn't have a normal job with a salary. They never questioned the suits or the art.</p>` +
+        `<p>Leo's loan application was rejected, but not because of the golf clubs. <strong>He had too much investment real estate.</strong> The loan committee didn't like that so much of his income came from rent. They wanted to know why he didn't have a normal job with a salary. They never questioned the suits or the art.</p>` +
         `<p>"Life is sometimes tough when you don't fit the standard profile."</p>` +
         `<p>Two more reasons net worth misleads: when you sell an asset at a gain, you're usually taxed on the gain. And people short of cash sell their "assets" for a fraction of the listed value. <strong>Net worth is often worth less than you think.</strong></p>`,
     },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `Why was Robert's loan application turned down?`,
+        prompt: `Why was Leo's loan application turned down?`,
         options: [
           { text: `His golf clubs weren't worth enough`, why: `They never questioned the clubs.` },
           { text: `Too much income from investment real estate, and no normal salary` },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `Robert's $400 driver was worth how many dollars after one swing? (a number)`,
+        prompt: `Leo's $400 driver was worth how many dollars after one swing? (a number)`,
         answers: [`150`, `$150`],
         placeholder: `A number`,
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why is net worth often "worth less", according to Robert?`,
+        prompt: `Why is net worth often "worth less", according to Leo?`,
         options: [
           { text: `Banks always undervalue it`, why: `Banks often let people overvalue it.` },
           { text: `Inflation`, why: `He gave other reasons.` },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's line about net worth.`,
+        prompt: `Build Leo's line about net worth.`,
         tiles: [`Net`, `worth`, `is`, `often`, `worth`, `less`, `than`, `you`, `think.`],
         distractors: [`more`],
       },
@@ -152,9 +152,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `When downsizing came`,
-    summary: `When companies started cutting jobs, Robert says, millions of workers found that their biggest "asset", their home, was eating them alive. The car was eating them alive. The $1,000 golf clubs weren't worth $1,000 any more. With no job security, what they'd called assets couldn't help them survive.`,
+    summary: `When companies started cutting jobs, Leo says, millions of workers found that their biggest "asset", their home, was eating them alive. The car was eating them alive. The $1,000 golf clubs weren't worth $1,000 any more. With no job security, what they'd called assets couldn't help them survive.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 3: the net-worth section of credit applications, Robert adding golf clubs, art, books, electronics, Armani suits, wristwatches, shoes; turned down for too much investment real estate and no normal salaried job; "life is sometimes tough when you do not fit the standard profile"; net worth "worth less" (taxed on gains, personal assets sold for a fraction); new car loses nearly 25%; $400 titanium driver worth $150; downsizing and homes eating people alive. The form values are our worked example. Retold in our own words.`,
+  notes: `Source: source book, Lesson 3: the net-worth section of credit applications, Leo adding golf clubs, art, books, electronics, Armani suits, wristwatches, shoes; turned down for too much investment real estate and no normal salaried job; "life is sometimes tough when you do not fit the standard profile"; net worth "worth less" (taxed on gains, personal assets sold for a fraction); new car loses nearly 25%; $400 titanium driver worth $150; downsizing and homes eating people alive. The form values are our worked example. Retold in our own words.`,
 };
 
 export default lesson;

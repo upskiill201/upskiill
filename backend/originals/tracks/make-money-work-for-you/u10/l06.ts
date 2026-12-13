@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l06',
   title: `How Fast Do I Get My Money Back?`,
-  summary: `Robert says a sophisticated investor's first question isn't "How much will I make?" It's "How fast do I get my money back?" The second question is "What do I get for free?" Here's a condominium that answered both.`,
+  summary: `Leo says a sophisticated investor's first question isn't "How much will I make?" It's "How fast do I get my money back?" The second question is "What do I get for free?" Here's a condominium that answered both.`,
   minutes: 13,
   outcomes: [
     `Ask the sophisticated investor's first question`,
@@ -15,28 +15,28 @@ const lesson: OriginalLesson = {
     {
       kind: `statement`,
       title: `The vacation condo`,
-      owner: `Robert's investment company`,
+      owner: `Leo's investment company`,
       period: `one year`,
       start: [
         { section: `assets`, label: `Cash`, amount: 50000 },
       ],
       moves: [
         {
-          prompt: `A small condominium a few blocks away is in foreclosure. The bank wants $60,000. Robert bids $50,000, with a cashier's check for the full amount attached. Would most investors do this?`,
+          prompt: `A small condominium a few blocks away is in foreclosure. The bank wants $60,000. Leo bids $50,000, with a cashier's check for the full amount attached. Would most investors do this?`,
           options: [
-            { text: `No: most would say "Get a loan, don't tie up your cash"`, changes: [{ section: `assets`, label: `Cash`, amount: -50000 }, { section: `assets`, label: `Vacation condo`, amount: 50000 }], note: `"Not in this case," says Robert. The bank took $50,000 because the cashier's check showed he was serious.`, best: true },
+            { text: `No: most would say "Get a loan, don't tie up your cash"`, changes: [{ section: `assets`, label: `Cash`, amount: -50000 }, { section: `assets`, label: `Vacation condo`, amount: 50000 }], note: `"Not in this case," says Leo. The bank took $50,000 because the cashier's check showed he was serious.`, best: true },
             { text: `Yes, everyone pays cash`, changes: [{ section: `assets`, label: `Cash`, amount: -50000 }, { section: `assets`, label: `Vacation condo`, amount: 50000 }], note: `Most investors would ask, "Aren't you tying up a lot of cash?" The bank accepted $50,000 because the check proved he was serious.` },
           ],
         },
         {
           prompt: `He rents it to winter visitors for $2,500 a month for four months, and $1,000 a month the rest of the year. What's the year's rent, roughly?`,
           options: [
-            { text: `About $18,000`, changes: [{ section: `income`, label: `Rent (winter and off-season)`, amount: 18000, passive: true }], note: `$10,000 in winter plus $8,000 the rest of the year. After costs, Robert says he had his money back in about three years.`, best: true },
+            { text: `About $18,000`, changes: [{ section: `income`, label: `Rent (winter and off-season)`, amount: 18000, passive: true }], note: `$10,000 in winter plus $8,000 the rest of the year. After costs, Leo says he had his money back in about three years.`, best: true },
             { text: `About $30,000`, changes: [{ section: `income`, label: `Rent (winter and off-season)`, amount: 18000, passive: true }], note: `Four months at $2,500 is $10,000, plus eight at $1,000 is $8,000: about $18,000.` },
           ],
         },
         {
-          prompt: `Three years later, the $50,000 is back. What does Robert own now?`,
+          prompt: `Three years later, the $50,000 is back. What does Leo own now?`,
           options: [
             { text: `A condo that pays him every month, and cost him nothing net`, changes: [{ section: `assets`, label: `Cash`, amount: 50000 }], note: `"Now I own this asset, which pumps money out for me, month in and month out." His money is back, ready for the next asset.`, best: true },
             { text: `Nothing: he's just broken even`, changes: [{ section: `assets`, label: `Cash`, amount: 50000 }], note: `Broken even on the cash, and he still owns the condo and its rent. That's the "something for free".` },
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Something for free`,
       html:
-        `<p>"The sophisticated investor's first question is: <strong>How fast do I get my money back?</strong>" Robert writes. They also want to know what they get for free, "a piece of the action".</p>` +
+        `<p>"The sophisticated investor's first question is: <strong>How fast do I get my money back?</strong>" Leo writes. They also want to know what they get for free, "a piece of the action".</p>` +
         `<p>He does it with shares too: when his broker spots a company about to make a move, he puts money in for a week or a month while it rises, then pulls his original amount out. What's left is an asset that was "technically free", and his starting money is ready for the next one.</p>` +
         `<p>He's honest that he loses sometimes. On ten investments he says he hits home runs on two or three, five or six do nothing, and he loses on two or three. <strong>"I only play with money I can afford to lose."</strong> Ray Kroc's real estate, he adds, was the same idea: sell the franchise, get the land for free.</p>`,
     },
@@ -74,20 +74,20 @@ const lesson: OriginalLesson = {
         options: [
           { text: `The cashier's check for the full amount showed he was serious` },
           { text: `The condo was damaged`, why: `It was a serious cash offer.` },
-          { text: `Robert knew the bank manager`, why: `The check did it.` },
+          { text: `Leo knew the bank manager`, why: `The check did it.` },
         ],
         answer: 0,
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert's rule on risk.`,
+        prompt: `Leo's rule on risk.`,
         template: `I only play with money I can afford to [[1]].`,
         blanks: [[`lose`]],
         distractors: [`borrow`, `spend`],
       },
       {
         kind: `mcq`,
-        prompt: `On ten investments, what does Robert say usually happens?`,
+        prompt: `On ten investments, what does Leo say usually happens?`,
         options: [
           { text: `All ten win`, why: `He's honest about losses.` },
           { text: `Two or three home runs, five or six do nothing, two or three lose` },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `findBug`,
-        prompt: `Ade's stock plan, Robert-style. Which step breaks it?`,
+        prompt: `Ade's stock plan, Leo-style. Which step breaks it?`,
         lines: [`Buy into a company before an expected move.`, `Keep all the money in, whatever happens.`, `Once it rises, take my original amount out.`],
         bug: 1,
         fix: `Take my starting money back out once it has risen.`,
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
         prompt: `Match each number to the condo.`,
         pairs: [
           [`$60,000`, `The bank's asking price`],
-          [`$50,000`, `Robert's cash bid`],
+          [`$50,000`, `Leo's cash bid`],
           [`$2,500`, `Monthly winter rent`],
           [`About three years`, `Money back`],
         ],
@@ -147,9 +147,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `More than ROI`,
-    summary: `"Wise investors must look at more than ROI," Robert says. They look at the assets they get for free once their money is back. Every one of his investments, he says, needs an upside (something for free, like a condo or a piece of land) and limited risk. "That is financial intelligence."`,
+    summary: `"Wise investors must look at more than ROI," Leo says. They look at the assets they get for free once their money is back. Every one of his investments, he says, needs an upside (something for free, like a condo or a piece of land) and limited risk. "That is financial intelligence."`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Getting Started step 7 (the book's own label is replaced by its question, "How fast do I get my money back?"): the sophisticated investor's first question, something for free / a piece of the action, ROI, the foreclosed condo ($60,000 asked, $50,000 bid with a cashier's check), winter rent $2,500 for four months and $1,000 off-season, money back in about three years, "pumps money out for me", moving money in and out of stocks, ten investments (two or three home runs, five or six nothing, two or three losses), "only play with money I can afford to lose", Ray Kroc's free real estate, upside and limited risk. Retold in our own words.`,
+  notes: `Source: source book, Getting Started step 7 (the book's own label is replaced by its question, "How fast do I get my money back?"): the sophisticated investor's first question, something for free / a piece of the action, ROI, the foreclosed condo ($60,000 asked, $50,000 bid with a cashier's check), winter rent $2,500 for four months and $1,000 off-season, money back in about three years, "pumps money out for me", moving money in and out of stocks, ten investments (two or three home runs, five or six nothing, two or three losses), "only play with money I can afford to lose", Ray Kroc's free real estate, upside and limited risk. Retold in our own words.`,
 };
 
 export default lesson;

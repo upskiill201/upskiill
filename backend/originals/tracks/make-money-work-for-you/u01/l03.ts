@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l03',
   title: `What's Your Price?`,
-  summary: `Three weeks of dusting cans for nothing. Then rich dad buys the boys an ice cream, sits them at a picnic table and starts offering money. Twenty-five cents an hour. A dollar. Two dollars. How high would you let him go?`,
+  summary: `Three weeks of dusting cans for nothing. Then Mr. Grant buys the boys an ice cream, sits them at a picnic table and starts offering money. Twenty-five cents an hour. A dollar. Two dollars. How high would you let him go?`,
   minutes: 12,
   outcomes: [
     `Name the two emotions that run most people's money lives`,
@@ -16,15 +16,15 @@ const lesson: OriginalLesson = {
       kind: `story`,
       title: `The picnic table`,
       beats: [
-        { speaker: `narrator`, text: `Three more Saturdays dusting cans, now for nothing. Then rich dad pulls up, buys two ice creams and walks the boys to a picnic table in the park, where grown-ups are playing softball.` },
+        { speaker: `narrator`, text: `Three more Saturdays dusting cans, now for nothing. Then Mr. Grant pulls up, buys two ice creams and walks the boys to a picnic table in the park, where grown-ups are playing softball.` },
         { speaker: `narrator`, text: `"Those are good, hardworking people. They work hard for little money, hold on to the idea of job security, and look forward to a three-week holiday and maybe a small pension. If that excites you, I'll give you a raise to 25 cents an hour."` },
-        { speaker: `narrator`, text: `The boys say nothing. "Okay. A dollar an hour." Robert's heart races. "Two dollars an hour." It's 1956. Two dollars would make him the richest kid in town. The ice cream is melting down his hand.` },
+        { speaker: `narrator`, text: `The boys say nothing. "Okay. A dollar an hour." Leo's heart races. "Two dollars an hour." It's 1956. Two dollars would make him the richest kid in town. The ice cream is melting down his hand.` },
       ],
       choice: {
-        prompt: `Two dollars an hour. What's going on inside Robert?`,
+        prompt: `Two dollars an hour. What's going on inside Leo?`,
         options: [
           { text: `He's calm: money doesn't tempt him`, outcome: `Not at all. His brain is screaming "Take it! Take it!" He pictures a new bike and a baseball glove, and nobody calling him poor again.`, best: false },
-          { text: `He badly wants it, but keeps his mouth shut`, outcome: `Exactly. Part of him is desperate to say yes. Somehow his mouth stays shut, and rich dad keeps going.`, best: true },
+          { text: `He badly wants it, but keeps his mouth shut`, outcome: `Exactly. Part of him is desperate to say yes. Somehow his mouth stays shut, and Mr. Grant keeps going.`, best: true },
           { text: `He's angry: it's an insult`, outcome: `No. It's more money than he's ever imagined, and every part of him wants it. He just doesn't say so.` },
         ],
       },
@@ -34,15 +34,15 @@ const lesson: OriginalLesson = {
       title: `Five dollars`,
       beats: [
         { speaker: `narrator`, text: `"Okay. Five dollars an hour." In 1956, not many grown-ups earn that.` },
-        { speaker: `narrator`, text: `And suddenly the offer is so big it's ridiculous, and something changes. The temptation goes quiet. Robert looks at Mike. Mike looks back. The needy part of them has gone silent, and the part with no price has taken over.` },
-        { speaker: `narrator`, text: `"Good," says rich dad softly. "Most people have a price. And they have a price because of two emotions: fear and greed."` },
+        { speaker: `narrator`, text: `And suddenly the offer is so big it's ridiculous, and something changes. The temptation goes quiet. Leo looks at Danny. Danny looks back. The needy part of them has gone silent, and the part with no price has taken over.` },
+        { speaker: `narrator`, text: `"Good," says Mr. Grant softly. "Most people have a price. And they have a price because of two emotions: fear and greed."` },
       ],
     },
     {
       kind: `reading`,
       title: `Fear first, then greed`,
       html:
-        `<p>Rich dad explained the pattern. <strong>First, the fear of being without money</strong> makes us work hard. Then the paycheck arrives, and <strong>greed, or desire,</strong> starts us thinking about all the wonderful things money can buy.</p>` +
+        `<p>Mr. Grant explained the pattern. <strong>First, the fear of being without money</strong> makes us work hard. Then the paycheck arrives, and <strong>greed, or desire,</strong> starts us thinking about all the wonderful things money can buy.</p>` +
         `<p>Get up, go to work, pay bills. Get up, go to work, pay bills. Offer people more money and they just keep the cycle going, at a higher level of spending. <strong>He called it the Rat Race.</strong></p>` +
         `<p>Every person has a weak, needy part that can be bought, he said, and a part that can never be bought. The question is only which one is stronger.</p>` +
         `<p>That's why he tempted the boys. When they stopped reacting and stayed quiet, they were thinking in spite of strong emotions. "That's the first step."</p>`,
@@ -53,19 +53,19 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `orderLines`,
-        prompt: `Put rich dad's offers in order.`,
+        prompt: `Put Mr. Grant's offers in order.`,
         lines: [`25 cents an hour`, `1 dollar an hour`, `2 dollars an hour`, `5 dollars an hour`],
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's diagnosis.`,
+        prompt: `Mr. Grant's diagnosis.`,
         template: `Most people have a price, because of two emotions: [[1]] and [[2]].`,
         blanks: [[`fear`], [`greed`, `desire`]],
         distractors: [`pride`, `love`],
       },
       {
         kind: `mcq`,
-        prompt: `In rich dad's pattern, which emotion pushes people out the door to work first?`,
+        prompt: `In Mr. Grant's pattern, which emotion pushes people out the door to work first?`,
         options: [
           { text: `Greed`, why: `Greed comes second, once the paycheck arrives.` },
           { text: `Boredom`, why: `Not part of his pattern.` },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why did rich dad keep raising the offer?`,
+        prompt: `Why did Mr. Grant keep raising the offer?`,
         options: [
           { text: `To test whether the boys' emotions or their heads would answer` },
           { text: `He'd decided to pay them after all`, why: `He wanted to see if they could think in spite of temptation.` },
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `What name did rich dad give the get-up, work, pay-bills cycle? (two words)`,
+        prompt: `What name did Mr. Grant give the get-up, work, pay-bills cycle? (two words)`,
         answers: [`rat race`, `the rat race`],
         placeholder: `Two words`,
       },
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `You're offered a big pay rise to move to a job you'd hate. Your heart is racing. What's rich dad's first step?`,
+        prompt: `You're offered a big pay rise to move to a job you'd hate. Your heart is racing. What's Mr. Grant's first step?`,
         options: [
           { text: `Say yes before they change their mind`, why: `That's the emotion answering.` },
           { text: `Admit to yourself what you feel, then think before you answer` },
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
         kind: `matchPairs`,
         prompt: `Match each moment to what it showed.`,
         pairs: [
-          [`Robert's heart racing at $2`, `The part of us that can be bought`],
+          [`Leo's heart racing at $2`, `The part of us that can be bought`],
           [`Silence at $5`, `The part with no price`],
           [`The softball players`, `Hard work for little money`],
           [`A raise spent on a bigger car`, `The cycle at a higher level`],
@@ -144,9 +144,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Tell the truth`,
-    summary: `"Any hints?" Mike asked. "The first step is telling the truth," said rich dad. Not to anyone else: to yourself. Most people feel the fear of not having money and react instead of thinking. They go to work hoping the paycheck will calm the fear, and it never does. Next lesson: what happens when you name the feeling before you act on it.`,
+    summary: `"Any hints?" Danny asked. "The first step is telling the truth," said Mr. Grant. Not to anyone else: to yourself. Most people feel the fear of not having money and react instead of thinking. They go to work hoping the paycheck will calm the fear, and it never does. Next lesson: what happens when you name the feeling before you act on it.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 1: working for free, the picnic table and ice cream, the softball players, offers of 25 cents/$1/$2/$5, "most people have a price" because of fear and greed, the get-up-go-to-work-pay-bills pattern called the Rat Race, the weak needy part vs the part that can't be bought, "the first step is telling the truth". Retold in our own words.`,
+  notes: `Source: source book, Lesson 1: working for free, the picnic table and ice cream, the softball players, offers of 25 cents/$1/$2/$5, "most people have a price" because of fear and greed, the get-up-go-to-work-pay-bills pattern called the Rat Race, the weak needy part vs the part that can't be bought, "the first step is telling the truth". Retold in our own words.`,
 };
 
 export default lesson;

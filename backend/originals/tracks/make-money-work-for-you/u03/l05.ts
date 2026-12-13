@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l05',
   title: `Checkpoint: The Biggest Bill`,
-  summary: `Ask people their biggest expense and they'll say rent, or the mortgage. Robert says for most people it's something they never even see leave their account. Then check yourself on the couple, the three bosses, the house and the three losses.`,
+  summary: `Ask people their biggest expense and they'll say rent, or the mortgage. Leo says for most people it's something they never even see leave their account. Then check yourself on the couple, the three bosses, the house and the three losses.`,
   minutes: 14,
   milestone: 'CHECKPOINT',
   outcomes: [
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `The number-one expense`,
       html:
-        `<p>"The number-one expense for most people is taxes," Robert writes.</p>` +
+        `<p>"The number-one expense for most people is taxes," Leo writes.</p>` +
         `<p>For most American workers in his day, the biggest tax wasn't even income tax. It was the payroll tax for Social Security and Medicare, about 7.5 percent of pay, and really about 15 percent, because the employer has to match it. That's money the employer can't pay you. And you still pay income tax on the part taken out.</p>` +
         `<p>Rules differ by country, but the pattern is the same: as incomes rise, taxes rise, sometimes faster. The dream couple called it "bracket creep". Every raise they got pushed more of their income into higher tax bands.</p>`,
     },
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `What does Robert say is the number-one expense for most people?`,
+        prompt: `What does Leo say is the number-one expense for most people?`,
         options: [
           { text: `Rent or mortgage`, why: `He named something bigger.` },
           { text: `Taxes` },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What's Robert's rule before buying a bigger house?`,
+        prompt: `What's Leo's rule before buying a bigger house?`,
         options: [
           { text: `Wait for prices to fall`, why: `He said buy assets first.` },
           { text: `Get the longest loan possible`, why: `That's more debt, not more cash flow.` },
@@ -141,9 +141,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Taxes, part two`,
-    summary: `Rich dad was sure he earned more than Robert's father yet paid less tax. How? Chapter 5 is the tax game: where taxes came from, who they were meant for, and the order rich dad used to earn, spend and pay tax.`,
+    summary: `Mr. Grant was sure he earned more than Leo's father yet paid less tax. How? Chapter 5 is the tax game: where taxes came from, who they were meant for, and the order Mr. Grant used to earn, spend and pay tax.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: "the number-one expense for most people is taxes", Social Security and Medicare payroll tax roughly 7.5% that is really 15% with the employer match, income tax on the withheld amount, bracket creep in the young couple's story; plus review of lessons 1–4. The note that rules differ by country is our framing for a global audience. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: "the number-one expense for most people is taxes", Social Security and Medicare payroll tax roughly 7.5% that is really 15% with the employer match, income tax on the withheld amount, bracket creep in the young couple's story; plus review of lessons 1–4. The note that rules differ by country is our framing for a global audience. Retold in our own words.`,
 };
 
 export default lesson;

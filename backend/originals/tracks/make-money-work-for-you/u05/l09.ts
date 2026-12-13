@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
           ],
         },
         {
-          prompt: `Her accountant asks: "Did you pay for equipment, travel to shoots, software, a share of your phone?" Robert lists the kinds of costs a business can pay first: car costs, insurance, repairs, some meals. Ana's genuine business costs come to $7,000.`,
+          prompt: `Her accountant asks: "Did you pay for equipment, travel to shoots, software, a share of your phone?" Leo lists the kinds of costs a business can pay first: car costs, insurance, repairs, some meals. Ana's genuine business costs come to $7,000.`,
           options: [
             { text: `Earn, spend, then pay tax on what's left`, changes: [{ section: `expenses`, label: `Tax on all of it`, amount: -6000 }, { section: `expenses`, label: `Business costs (paid first)`, amount: 7000 }, { section: `expenses`, label: `Tax on what's left`, amount: 3900 }], note: `Same year, same work. Tax falls from $6,000 to $3,900 because it's charged on what's left after real costs. The law pillar at work, done legally, with an accountant who knows the local rules.`, best: true },
           ],
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
           prompt: `She has $9,100 left after costs and tax. What does she do with it?`,
           options: [
             { text: `Put it into an asset that pays her`, changes: [{ section: `assets`, label: `Dividend shares`, amount: 9100 }, { section: `income`, label: `Dividends`, amount: 450, passive: true }], note: `The business funds the asset column. Each dollar becomes an employee.`, best: true },
-            { text: `A holiday: she earned it`, changes: [{ section: `expenses`, label: `Holiday`, amount: 9100 }], note: `She did earn it. But in rich dad's order, the asset buys the holiday, not the other way round.` },
+            { text: `A holiday: she earned it`, changes: [{ section: `expenses`, label: `Holiday`, amount: 9100 }], note: `She did earn it. But in Mr. Grant's order, the asset buys the holiday, not the other way round.` },
           ],
         },
       ],
@@ -51,9 +51,9 @@ const lesson: OriginalLesson = {
       choice: {
         prompt: `What's the reply closest to Chapter 5?`,
         options: [
-          { text: `"You're right, tax them more!"`, outcome: `That's the Robin Hood idea. Rich dad said that every time it's tried, the rich react, and the bill lands on the middle class.` },
-          { text: `"In rich dad's view, the rich find legal ways round it and the middle class end up paying. I'd rather learn the rules."`, outcome: `Calm, and true to the book. You're not defending anyone: you're refusing to stay uninformed.`, best: true },
-          { text: `"Taxes are theft, I won't pay."`, outcome: `Rich dad was law-abiding. He knew the law because not knowing it was expensive. He played by the rules, smarter.` },
+          { text: `"You're right, tax them more!"`, outcome: `That's the Robin Hood idea. Mr. Grant said that every time it's tried, the rich react, and the bill lands on the middle class.` },
+          { text: `"In Mr. Grant's view, the rich find legal ways round it and the middle class end up paying. I'd rather learn the rules."`, outcome: `Calm, and true to Mr. Grant's lesson. You're not defending anyone: you're refusing to stay uninformed.`, best: true },
+          { text: `"Taxes are theft, I won't pay."`, outcome: `Mr. Grant was law-abiding. He knew the law because not knowing it was expensive. He played by the rules, smarter.` },
         ],
       },
     },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Ana's business, done the rich dad way.`,
+        prompt: `Ana's business, done Mr. Grant way.`,
         lines: [`Earn`, `Pay genuine business costs`, `Pay tax on what's left`, `Buy an asset with the rest`],
       },
       {
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad on the law.`,
+        prompt: `Mr. Grant on the law.`,
         template: `He knew the law because it was [[1]] not to know it.`,
         blanks: [[`expensive`]],
         distractors: [`illegal`, `easy`],
@@ -112,11 +112,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `findBug`,
-        prompt: `Ana's friend has a side business too. Which line breaks rich dad's rules?`,
+        prompt: `Ana's friend has a side business too. Which line breaks Mr. Grant's rules?`,
         lines: [`I'll keep records of every business cost.`, `I'll just not declare the cash jobs.`, `I'll ask an accountant what I can pay before tax.`],
         bug: 1,
         fix: `I'll declare everything and use the legal rules.`,
-        explanation: `Rich dad played the game smarter, not dishonestly. He was law-abiding.`,
+        explanation: `Mr. Grant played the game smarter, not dishonestly. He was law-abiding.`,
       },
       {
         kind: `tapBuild`,
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
         kind: `mcq`,
         prompt: `Why does the $9,100 belong in an asset first, by Chapter 4 and 5 logic?`,
         options: [
-          { text: `Holidays are wasteful`, why: `Rich dad loved luxuries, bought last.` },
+          { text: `Holidays are wasteful`, why: `Mr. Grant loved luxuries, bought last.` },
           { text: `Assets are tax-free`, why: `Not the point.` },
           { text: `So the asset can pay for luxuries later, and keep working` },
         ],
@@ -151,10 +151,10 @@ const lesson: OriginalLesson = {
     starters: [`Side income (or planned):...`, `Its genuine costs:...`, `My question for an accountant:...`],
   },
   deepen: {
-    title: `Robert's own list`,
-    summary: `Robert wrote that by owning a corporation, "your vacations can be board meetings in Hawaii", and that car payments, insurance, repairs and health-club memberships could be company expenses, with restaurant meals partly so, "but it's done legally with pre-tax dollars". The details depend on the country and the rules of the day, which is exactly why rich dad paid for the best advice.`,
+    title: `Leo's own list`,
+    summary: `Leo learned that by owning a corporation, "your vacations can be board meetings", and that car payments, insurance, repairs and health-club memberships could be company expenses, with restaurant meals partly so, "but it's done legally with pre-tax dollars". The details depend on the country and the rules of the day, which is exactly why Mr. Grant paid for the best advice.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 4: tax advantages of a corporation (earn, spend, pay taxes; vacations as board meetings in Hawaii; car payments, insurance, repairs, health-club memberships; restaurant meals partial; "done legally with pre-tax dollars"), the four pillars, the Robin Hood idea, rich dad as law-abiding. Ana's photography business and the dinner scene are our pressure scenario; tax rates and allowable costs vary by country. Retold in our own words.`,
+  notes: `Source: source book, Lesson 4: tax advantages of a corporation (earn, spend, pay taxes; vacations as board meetings in Hawaii; car payments, insurance, repairs, health-club memberships; restaurant meals partial; "done legally with pre-tax dollars"), the four pillars, the Robin Hood idea, Mr. Grant as law-abiding. Ana's photography business and the dinner scene are our pressure scenario; tax rates and allowable costs vary by country. Retold in our own words.`,
 };
 
 export default lesson;

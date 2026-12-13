@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 8 — luxuries last: Kim's Mercedes, bought by the apartment houses. */
+/** Chapter 4 · Lesson 8 — luxuries last: Maya's Mercedes, bought by the apartment houses. */
 const lesson: OriginalLesson = {
   key: 'l08',
   title: `Luxuries Last`,
-  summary: `Robert's wife Kim wanted a Mercedes. She got one, without a loan, without extra work and without any risk. She just had to wait four years. Here's how an apartment building bought her a car.`,
+  summary: `Leo's wife Maya wanted a Mercedes. She got one, without a loan, without extra work and without any risk. She just had to wait four years. Here's how an apartment building bought her a car.`,
   minutes: 12,
   outcomes: [
     `Explain "the rich buy luxuries last"`,
@@ -14,9 +14,9 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: `story`,
-      title: `Kim's Mercedes`,
+      title: `Maya's Mercedes`,
       beats: [
-        { speaker: `narrator`, text: `Kim and Robert owned apartment buildings. Kim wanted a Mercedes. The easy road was obvious: a car loan, paid from their salaries, like everyone else.` },
+        { speaker: `narrator`, text: `Maya and Leo owned apartment buildings. Maya wanted a Mercedes. The easy road was obvious: a car loan, paid from their salaries, like everyone else.` },
         { speaker: `narrator`, text: `Instead, she waited. For four years, the real estate portfolio grew, until it threw off enough extra cash flow to pay for the car.` },
       ],
       choice: {
@@ -54,9 +54,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `Who bought Kim's Mercedes?`,
+        prompt: `Who bought Maya's Mercedes?`,
         options: [
-          { text: `Robert, from his salary`, why: `Neither salary paid for it.` },
+          { text: `Leo, from his salary`, why: `Neither salary paid for it.` },
           { text: `A bank loan`, why: `No loan.` },
           { text: `The apartment buildings' cash flow` },
         ],
@@ -64,13 +64,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `How many years did Kim wait for the Mercedes? (a number)`,
+        prompt: `How many years did Maya wait for the Mercedes? (a number)`,
         answers: [`4`, `four`],
         placeholder: `A number`,
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's rule.`,
+        prompt: `Mr. Grant's rule.`,
         template: `The rich buy luxuries [[1]]. The poor and middle class buy them [[2]].`,
         blanks: [[`last`], [`first`]],
         distractors: [`never`, `cheap`],
@@ -91,14 +91,14 @@ const lesson: OriginalLesson = {
         prompt: `Why do people often end up resenting luxuries bought on credit?`,
         options: [
           { text: `The debt becomes a burden` },
-          { text: `They go out of fashion`, why: `Robert's point was the debt.` },
+          { text: `They go out of fashion`, why: `Leo's point was the debt.` },
           { text: `Friends get jealous`, why: `It's the payments.` },
         ],
         answer: 0,
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's line.`,
+        prompt: `Build Leo's line.`,
         tiles: [`The`, `apartment`, `house`, `bought`, `the`, `car.`],
         distractors: [`bank`],
       },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why did the Mercedes mean more to Kim than "just another pretty car"?`,
+        prompt: `Why did the Mercedes mean more to Maya than "just another pretty car"?`,
         options: [
           { text: `It was a rare model`, why: `It was what it proved.` },
           { text: `It proved she knew how to grow her asset column` },
@@ -142,9 +142,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Bored and on credit`,
-    summary: `Most people, Robert says, buy a new car or another luxury on impulse, on credit. They feel bored and want a new toy. The old-money families do it the other way round: build the asset column first, then let its income buy the luxuries. "The poor and middle class buy luxuries with their own sweat, blood and children's inheritance."`,
+    summary: `Most people, Leo says, buy a new car or another luxury on impulse, on credit. They feel bored and want a new toy. The old-money families do it the other way round: build the asset column first, then let its income buy the luxuries. "The poor and middle class buy luxuries with their own sweat, blood and children's inheritance."`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 3: "rich people buy luxuries last, while the poor and middle class tend to buy luxuries first", looking rich while getting deeper in debt, old money building the asset column first, "a true luxury is a reward for investing in and developing a real asset", Kim's Mercedes paid for by the apartment houses after four years ("the apartment house bought the car"), luxuries on credit resented, buying on impulse when bored, "sweat, blood and children's inheritance". The two-buyer statement is our worked example. Retold in our own words.`,
+  notes: `Source: source book, Lesson 3: "rich people buy luxuries last, while the poor and middle class tend to buy luxuries first", looking rich while getting deeper in debt, old money building the asset column first, "a true luxury is a reward for investing in and developing a real asset", Maya's Mercedes paid for by the apartment houses after four years ("the apartment house bought the car"), luxuries on credit resented, buying on impulse when bored, "sweat, blood and children's inheritance". The two-buyer statement is our worked example. Retold in our own words.`,
 };
 
 export default lesson;

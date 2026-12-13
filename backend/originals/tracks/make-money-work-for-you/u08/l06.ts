@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l06',
   title: `The Better Hamburger`,
-  summary: `Robert asks his classes: "How many of you can cook a better hamburger than McDonald's?" Nearly every hand goes up. Then he asks the next question, and the room goes quiet.`,
+  summary: `Leo asks his classes: "How many of you can cook a better hamburger than McDonald's?" Nearly every hand goes up. Then he asks the next question, and the room goes quiet.`,
   minutes: 12,
   outcomes: [
     `Explain why McDonald's out-earns better cooks`,
@@ -32,9 +32,9 @@ const lesson: OriginalLesson = {
       kind: `story`,
       title: `The artist's advert`,
       beats: [
-        { speaker: `narrator`, text: `A friend of Robert's in Hawaii is a great artist and makes good money. His mother dies and leaves him $35,000 after the lawyer and the government take their shares.` },
+        { speaker: `narrator`, text: `A friend of Leo's is a great artist and makes good money. His mother dies and leaves him $35,000 after the lawyer and the government take their shares.` },
         { speaker: `narrator`, text: `He spends it on a four-colour, full-page advert in an expensive magazine for the very rich. It runs for three months. Not one reply. The inheritance is gone, and he wants to sue the magazine.` },
-        { speaker: `narrator`, text: `Robert asks what he learned. "Advertising salespeople are crooks." Would he take a course in sales and direct marketing? "I don't have the time, and I don't want to waste my money."` },
+        { speaker: `narrator`, text: `Leo asks what he learned. "Advertising salespeople are crooks." Would he take a course in sales and direct marketing? "I don't have the time, and I don't want to waste my money."` },
       ],
     },
   ],
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert on McDonald's.`,
+        prompt: `Leo on McDonald's.`,
         template: `They are the best at [[1]] and delivering a basic average burger.`,
         blanks: [[`selling`]],
         distractors: [`cooking`, `pricing`],
@@ -95,13 +95,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's line about talented people.`,
+        prompt: `Build Leo's line about talented people.`,
         tiles: [`They`, `focus`, `on`, `building`, `a`, `better`, `hamburger.`],
         distractors: [`system.`],
       },
       {
         kind: `mcq`,
-        prompt: `Why does Robert say so many talented people are poor?`,
+        prompt: `Why does Leo say so many talented people are poor?`,
         options: [
           { text: `Because of what they know`, why: `Because of what they don't know.` },
           { text: `Bad luck`, why: `What they don't know.` },
@@ -131,9 +131,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `More talented, earning less`,
-    summary: `Robert says the world is full of people who earn less than they're capable of, not because of what they know but because of what they don't. They perfect their skill at building a better hamburger instead of the skills of selling and delivering it. The next lesson names the three skills that run any business.`,
+    summary: `Leo says the world is full of people who earn less than they're capable of, not because of what they know but because of what they don't. They perfect their skill at building a better hamburger instead of the skills of selling and delivering it. The next lesson names the three skills that run any business.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 6: "how many of you can cook a better hamburger than McDonald's?", "McDonald's is excellent at business systems", talented people focusing on a better hamburger, the artist in Hawaii and his $35,000 inheritance spent on a four-color full-page ad in a magazine for the very rich, three months with no replies, wanting to sue, "advertising salespeople are crooks", refusing a sales and direct-marketing course, "the best at selling and delivering a basic average burger". Retold in our own words.`,
+  notes: `Source: source book, Lesson 6: "how many of you can cook a better hamburger than McDonald's?", "McDonald's is excellent at business systems", talented people focusing on a better hamburger, the artist in Hawaii and his $35,000 inheritance spent on a four-color full-page ad in a magazine for the very rich, three months with no replies, wanting to sue, "advertising salespeople are crooks", refusing a sales and direct-marketing course, "the best at selling and delivering a basic average burger". Retold in our own words.`,
 };
 
 export default lesson;
