@@ -23,8 +23,9 @@ const baloo2 = Baloo_2({
   display: 'swap',
 });
 
-const TITLE = 'The money secrets the rich use — Money with Teyro';
-const DESCRIPTION = 'Making wealth simple, one move at a time. Your roadmap to financial freedom starts here.';
+const TITLE = "The money lessons you don't learn in school — Money with Teyro";
+const DESCRIPTION =
+  'Budgeting, saving, investing and building wealth, in short daily lessons you play like a game. Ten minutes a day.';
 
 export const metadata: Metadata = {
   title: TITLE,
