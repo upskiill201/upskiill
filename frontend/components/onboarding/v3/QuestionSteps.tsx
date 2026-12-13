@@ -15,7 +15,7 @@ import { Art, topicArt, type ArtName } from '@/components/art/Art';
 import { Glyph } from '@/components/art/Glyph';
 import { HotFlame } from '@/components/kit/HotBadge';
 import { isHotCourse } from '@/lib/courses/hot';
-import { GOALS } from '@/lib/onboarding/goals';
+import { goalsForTopic } from '@/lib/onboarding/goals';
 import type { CatalogCourse } from '@/lib/onboarding/v3/catalog';
 import { DAILY_OPTIONS, EXPERIENCE_OPTIONS, SOURCE_OPTIONS, TIME_OPTIONS } from '@/lib/onboarding/v3/flow';
 import { topicOf } from '@/lib/onboarding/v3/lines';
@@ -241,21 +241,25 @@ export function SourceStep({ selected, onPick }: { selected?: string; onPick: (i
 
 // ── Why ───────────────────────────────────────────────────────────────────
 
-const GOAL_ART: Record<string, ArtName> = {
-  'tech-job': 'laptop',
-  'grow-at-work': 'chart',
-  'build-my-own': 'rocket',
-  money: 'piggy',
-  'lead-team': 'team',
-  'speak-confidently': 'mic',
-  'keep-up-ai': 'chip',
-  'stay-sharp': 'brain',
-};
-
-export function GoalStep({ selected, onPick, topic }: { selected?: string; onPick: (id: string) => void; topic?: string }) {
+/**
+ * The goals come from the topic (founder, 2026-12-13): 4 per course
+ * category, the obvious one already selected when the screen opens.
+ */
+export function GoalStep({
+  selected,
+  onPick,
+  topic,
+  category,
+}: {
+  selected?: string;
+  onPick: (id: string) => void;
+  topic?: string;
+  category?: string | null;
+}) {
+  const goals = goalsForTopic(category);
   return (
     <ChoiceGroup label={`Why are you learning ${topic ?? 'this'}?`} layout="grid2">
-      {GOALS.map((g, i) => (
+      {goals.map((g, i) => (
         <Choice
           key={g.id}
           index={i}
@@ -263,7 +267,7 @@ export function GoalStep({ selected, onPick, topic }: { selected?: string; onPic
           selected={selected === g.id}
           onSelect={() => onPick(g.id)}
           label={g.label}
-          art={GOAL_ART[g.id] ?? 'spark'}
+          art={g.art}
         />
       ))}
     </ChoiceGroup>
