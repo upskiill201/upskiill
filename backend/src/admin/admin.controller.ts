@@ -41,6 +41,12 @@ import {
 } from './admin-coupons.service';
 import { AdminInsightsService, toRange } from './admin-insights.service';
 import { AdminGrowthService, toGrowthRange, toTzOffset } from './admin-growth.service';
+import { PAYWALL_MOMENTS } from '../pro/pro.config';
+
+/** A known paywall moment, or null for all of them. */
+function toMoment(v: unknown): string | null {
+  return typeof v === 'string' && (PAYWALL_MOMENTS as readonly string[]).includes(v) ? v : null;
+}
 import { ProPoolService, parseMonth } from '../pro/pool/pro-pool.service';
 
 interface AuthedUser {
@@ -155,6 +161,22 @@ export class AdminController {
   insightCampaign(@Param('campaign') campaign: string, @Query('range') range?: string, @Query('tz') tz?: string) {
     const slug = /^[a-z0-9-]{1,30}$/.test(campaign) ? campaign : 'money';
     return this.growth.campaign(slug, toRange(range), toTzOffset(tz));
+  }
+
+  /** Paywall: funnel, plan picks, scroll, time, exits, errors. ?moment=ONBOARDING for one moment. */
+  @Get('insights/paywall')
+  insightPaywall(@Query('range') range?: string, @Query('tz') tz?: string, @Query('moment') moment?: string) {
+    return this.growth.paywall(toGrowthRange(range), toTzOffset(tz), toMoment(moment));
+  }
+
+  /** The newest paywall sessions, each with every event in order. */
+  @Get('insights/paywall/sessions')
+  insightPaywallSessions(@Query('moment') moment?: string, @Query('outcome') outcome?: string, @Query('page') page?: string) {
+    return this.growth.paywallSessions({
+      moment: toMoment(moment),
+      outcome: outcome === 'won' || outcome === 'lost' ? outcome : undefined,
+      page: page ? Math.max(1, Math.min(200, parseInt(page, 10) || 1)) : 1,
+    });
   }
 
   @Get('insights/pro')

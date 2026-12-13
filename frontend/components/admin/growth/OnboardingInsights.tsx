@@ -34,6 +34,7 @@ import {
 } from '@/components/admin/hq/HQ';
 import g from '@/components/admin/hq/growth.module.css';
 import { answerLabel, quitLabel, stepLabel } from '@/lib/admin/growthLabels';
+import { PaywallInsights } from '@/components/admin/growth/PaywallInsights';
 
 interface Segment {
   key: string;
@@ -114,7 +115,7 @@ function SegmentPanel({ title, note, rows, answers = true }: { title: string; no
           tone="var(--success-green)"
           unit={(v) => `${v}%`}
           rows={rows.slice(0, 8).map((r) => ({
-            label: `${answers && r.key ? answerLabel(r.label) : r.label} · ${compact(r.people)}`,
+            label: `${answers && r.key ? answerLabel(r.label) : r.label || 'Not answered'} · ${compact(r.people)}`,
             value: r.completionPct,
           }))}
         />
@@ -123,11 +124,60 @@ function SegmentPanel({ title, note, rows, answers = true }: { title: string; no
   );
 }
 
+const ZERO: Stat = { value: 0, prev: 0, deltaPct: 0 };
+
+/**
+ * The API grows a field at a time, and a backend one release behind the page
+ * (or a cohort with no rows of a kind) leaves some out. Every list and stat
+ * the page reads gets a safe default here, so a missing one shows as "none"
+ * instead of taking the whole page down.
+ */
+function normalize(d: OnboardingInsights): OnboardingInsights {
+  const t = (d.totals ?? {}) as Partial<OnboardingInsights['totals']>;
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+  const stat = (v: unknown): Stat => (v && typeof v === 'object' ? { ...ZERO, ...(v as Stat) } : ZERO);
+  const arr = <T,>(v: T[] | undefined | null): T[] => (Array.isArray(v) ? v : []);
+  return {
+    ...d,
+    totals: {
+      started: stat(t.started),
+      wentProStat: stat(t.wentProStat),
+      signedUp: stat(t.signedUp),
+      completed: stat(t.completed),
+      sawPaywall: num(t.sawPaywall),
+      paywallPct: num(t.paywallPct),
+      gift: num(t.gift),
+      giftOpened: num(t.giftOpened),
+      nameSkipped: num(t.nameSkipped),
+      logins: num(t.logins),
+      lessonStarted: num(t.lessonStarted),
+      lessonDone: num(t.lessonDone),
+      resumed: num(t.resumed),
+      wentPro: num(t.wentPro),
+      signupPct: num(t.signupPct),
+      completionPct: num(t.completionPct),
+      lessonFinishPct: num(t.lessonFinishPct),
+    },
+    funnel: arr(d.funnel),
+    screens: arr(d.screens),
+    quitReasons: arr(d.quitReasons),
+    quitSteps: arr(d.quitSteps),
+    bySource: arr(d.bySource),
+    byGoal: arr(d.byGoal),
+    byCourse: arr(d.byCourse),
+    byDevice: arr(d.byDevice),
+    signupMethods: arr(d.signupMethods),
+    paths: arr(d.paths),
+    series: arr(d.series),
+  };
+}
+
 export function OnboardingInsights() {
   const [range, setRange] = useState<GrowthRange>(30);
   const [filter, setFilter] = useState<string>('all');
   const [page, setPage] = useState(1);
-  const { data, error, mutate } = useAdminData<OnboardingInsights>(`/api/admin/insights/onboarding?${rangeQuery(range)}`);
+  const { data: raw, error, mutate } = useAdminData<OnboardingInsights>(`/api/admin/insights/onboarding?${rangeQuery(range)}`);
+  const data = raw ? normalize(raw) : undefined;
   const journeys = useAdminData<Journeys>(
     `/api/admin/insights/onboarding/journeys?page=${page}${filter === 'all' ? '' : `&status=${filter}`}`,
   );
@@ -296,6 +346,12 @@ export function OnboardingInsights() {
         <SegmentPanel title="Finish rate by device" note="Share who finished onboarding · people" rows={data.byDevice} />
       </div>
 
+      <header style={{ display: 'grid', gap: 4, marginTop: 16 }}>
+        <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: 'var(--text-primary)' }}>The paywall at the end of onboarding</h2>
+        <p style={{ margin: 0, color: 'var(--text-secondary)' }}>What people do on it: how far they read, which plan they pick, what they tap, and how they leave.</p>
+      </header>
+      <PaywallInsights range={range} moment="ONBOARDING" />
+
       <Panel
         title="Each person's journey"
         note="One row per device, newest activity first. Open one to see every screen, answer and quit."
@@ -314,7 +370,7 @@ export function OnboardingInsights() {
         }
         flush
       >
-        {!journeys.data ? (
+        {!journeys.data || !Array.isArray(journeys.data.rows) ? (
           journeys.error ? (
             <p className={h.empty}>Couldn&apos;t load journeys. Try again in a moment.</p>
           ) : (

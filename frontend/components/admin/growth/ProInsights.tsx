@@ -10,6 +10,7 @@
  * Data: GET /admin/insights/pro. Money is in minor units (US cents).
  */
 
+import { PaywallInsights } from '@/components/admin/growth/PaywallInsights';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Glyph } from '@/components/art/Glyph';
@@ -526,6 +527,11 @@ export function ProInsights() {
           onConfirm={() => void post(confirmRun.id)}
         />
       )}
+      <header style={{ display: 'grid', gap: 4, marginTop: 16 }}>
+        <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: 'var(--text-primary)' }}>Every paywall, up close</h2>
+        <p style={{ margin: 0, color: 'var(--text-secondary)' }}>All moments together: the funnel, plan picks, scroll, time, exits, card problems and each visit replayed.</p>
+      </header>
+      <PaywallInsights range={range} moment={null} />
     </div>
   );
 }

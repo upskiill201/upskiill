@@ -73,6 +73,18 @@ export const PAYWALL_EVENT_TYPES = [
   'RECOVERY_DISMISSED',
   'SURVEY_SHOWN',
   'MOBILE_MONEY_OPEN',
+  // Founder, 2026-12-13: see everything people do on the paywall.
+  'SCROLL_DEPTH',
+  'PLANS_SEEN',
+  'TIMELINE_SEEN',
+  'CTA_TAP',
+  'TERMS_OPEN',
+  'PRIVACY_OPEN',
+  'APP_HIDDEN',
+  'APP_RETURN',
+  'SCREEN_LEFT',
+  'CARD_ERROR',
+  'MOBILE_MONEY_STEP',
 ] as const;
 
 export class PaywallEventDto {

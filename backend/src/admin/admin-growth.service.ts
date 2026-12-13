@@ -965,4 +965,201 @@ export class AdminGrowthService {
       surveys,
     };
   }
+
+  /* ─── Paywall: everything people do on it (founder, 2026-12-13) ──────── */
+
+  /**
+   * One paywall moment (or all of them), per paywall session: the step funnel,
+   * plan picks, how far people scroll, how long they stay, how they leave,
+   * card and Mobile Money problems, and a day-by-day line.
+   */
+  paywall(range: GrowthRange, tzOffsetMin = 0, moment: string | null = null) {
+    return this.cached(`paywall:${moment ?? 'all'}:${range}:${range === 'today' ? tzOffsetMin : ''}`, async () => {
+      const w = windowOf(range, tzOffsetMin);
+      const since = w.from;
+      const now = w.to;
+      const bucket = w.hourly ? Prisma.sql`'hour'` : Prisma.sql`'day'`;
+      const bucketFmt = w.hourly ? Prisma.sql`'YYYY-MM-DD"T"HH24:00:00"Z"'` : Prisma.sql`'YYYY-MM-DD'`;
+      const momentSql = moment ? Prisma.sql`AND moment = ${moment}` : Prisma.empty;
+      const ev = Prisma.sql`ev AS (
+        SELECT * FROM paywall_events WHERE "createdAt" >= ${since} AND "createdAt" < ${now} ${momentSql}
+      )`;
+
+      const [funnelRows, planRows, depthRows, timeRows, leftRows, surveyRows, errorRows, momoRows, seriesRows] =
+        await Promise.all([
+          this.q<Record<string, bigint>>(Prisma.sql`
+            WITH ${ev}
+            SELECT
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'VIEW') AS saw,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PLANS_SEEN') AS plans_seen,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'TIMELINE_SEEN') AS timeline_seen,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PLAN_SELECT') AS switched,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type IN ('CTA_TAP', 'SHEET_OPEN')) AS tapped,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'SHEET_OPEN') AS sheet,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PAYMENT_SUBMIT') AS submitted,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'MOBILE_MONEY_OPEN') AS momo,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PAYMENT_SUCCEEDED') AS won,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'CLOSE') AS closed,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type IN ('TERMS_OPEN', 'PRIVACY_OPEN')) AS read_terms,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'APP_HIDDEN') AS hid_app,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'CTA_TAP' AND meta->>'enabled' = 'false') AS tapped_disabled
+            FROM ev`),
+          this.q<{ type: string; plan: string | null; c: bigint }>(Prisma.sql`
+            WITH ${ev}
+            SELECT type, plan, COUNT(DISTINCT "sessionId") AS c FROM ev
+            WHERE type IN ('PLAN_SELECT', 'CTA_TAP', 'SHEET_OPEN', 'PAYMENT_SUCCEEDED') GROUP BY 1, 2`),
+          this.q<{ depth: number; c: bigint }>(Prisma.sql`
+            WITH ${ev},
+            s AS (
+              SELECT "sessionId", MAX(COALESCE((meta->>'depth')::int, 0)) AS depth FROM ev
+              WHERE type IN ('VIEW', 'SCROLL_DEPTH') GROUP BY 1
+            )
+            SELECT depth, COUNT(*) AS c FROM s GROUP BY 1 ORDER BY 1`),
+          this.q<{ median: number | null; p75: number | null; n: bigint }>(Prisma.sql`
+            WITH ${ev}
+            SELECT
+              percentile_cont(0.5) WITHIN GROUP (ORDER BY (meta->>'ms')::numeric) AS median,
+              percentile_cont(0.75) WITHIN GROUP (ORDER BY (meta->>'ms')::numeric) AS p75,
+              COUNT(*) AS n
+            FROM ev WHERE type = 'SCREEN_LEFT' AND meta->>'ms' ~ '^[0-9]+$'`),
+          this.q<{ how: string | null; c: bigint }>(Prisma.sql`
+            WITH ${ev}
+            SELECT meta->>'how' AS how, COUNT(DISTINCT "sessionId") AS c FROM ev
+            WHERE type = 'SCREEN_LEFT'
+              AND "sessionId" NOT IN (SELECT "sessionId" FROM ev WHERE type = 'PAYMENT_SUCCEEDED')
+            GROUP BY 1 ORDER BY 2 DESC`),
+          this.q<{ reason: string; c: bigint }>(Prisma.sql`
+            SELECT r.reason::text AS reason, COUNT(*) AS c FROM exit_survey_responses r
+            WHERE r."createdAt" >= ${since} AND r."createdAt" < ${now}
+              ${moment ? Prisma.sql`AND r."sessionId" IN (SELECT "sessionId" FROM paywall_events WHERE moment = ${moment})` : Prisma.empty}
+            GROUP BY 1 ORDER BY 2 DESC`),
+          this.q<{ type: string; code: string | null; c: bigint }>(Prisma.sql`
+            WITH ${ev}
+            SELECT type, COALESCE("declineCode", "errorCode", meta->>'message') AS code, COUNT(*) AS c FROM ev
+            WHERE type IN ('CARD_ERROR', 'PAYMENT_FAILED') GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 12`),
+          this.q<{ step: string | null; c: bigint }>(Prisma.sql`
+            WITH ${ev}
+            SELECT meta->>'step' AS step, COUNT(DISTINCT "sessionId") AS c FROM ev
+            WHERE type = 'MOBILE_MONEY_STEP' GROUP BY 1 ORDER BY 2 DESC`),
+          this.q<{ d: string; views: bigint; won: bigint }>(Prisma.sql`
+            WITH ${ev}
+            SELECT to_char(date_trunc(${bucket}, "createdAt"), ${bucketFmt}) AS d,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'VIEW') AS views,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PAYMENT_SUCCEEDED') AS won
+            FROM ev GROUP BY 1`),
+        ]);
+
+      const f = funnelRows[0] ?? {};
+      const saw = n(f.saw);
+      const step = (key: string, label: string, count: number) => ({ key, label, count, pct: pct(count, saw) });
+      const planCount = (type: string, plan: string) => n(planRows.find((r) => r.type === type && r.plan === plan)?.c);
+      const seriesMap = new Map(seriesRows.map((r) => [r.d, r]));
+      const keys = w.hourly ? hourKeys(since.getTime(), now.getTime()) : dayKeys(since.getTime(), now.getTime());
+
+      return {
+        range,
+        moment,
+        hourly: w.hourly,
+        funnel: [
+          step('saw', 'Saw the paywall', saw),
+          step('plansSeen', 'Scrolled to the plans', n(f.plans_seen)),
+          step('timelineSeen', 'Saw how the trial works', n(f.timeline_seen)),
+          step('tapped', 'Tapped Start my free trial', n(f.tapped)),
+          step('sheet', 'Card form opened', n(f.sheet)),
+          step('submitted', 'Sent their card', n(f.submitted)),
+          step('won', 'Started the trial or paid', n(f.won)),
+        ],
+        totals: {
+          saw,
+          won: n(f.won),
+          winPct: pct(n(f.won), saw),
+          switched: n(f.switched),
+          closed: n(f.closed),
+          readTerms: n(f.read_terms),
+          hidApp: n(f.hid_app),
+          mobileMoney: n(f.momo),
+          tappedDisabled: n(f.tapped_disabled),
+          medianSeconds: timeRows[0]?.median != null ? Math.round(Number(timeRows[0].median) / 1000) : null,
+          p75Seconds: timeRows[0]?.p75 != null ? Math.round(Number(timeRows[0].p75) / 1000) : null,
+        },
+        plans: ['MONTHLY', 'YEARLY'].map((plan) => ({
+          plan,
+          pickedTo: planCount('PLAN_SELECT', plan),
+          tapped: Math.max(planCount('CTA_TAP', plan), planCount('SHEET_OPEN', plan)),
+          won: planCount('PAYMENT_SUCCEEDED', plan),
+        })),
+        depth: [0, 25, 50, 75, 100].map((d) => ({
+          depth: d,
+          sessions: depthRows.filter((r) => Number(r.depth) >= d && Number(r.depth) < (d === 100 ? 101 : d + 25)).reduce((a, r) => a + n(r.c), 0),
+        })),
+        left: leftRows.map((r) => ({ how: r.how ?? 'unknown', count: n(r.c) })),
+        surveys: surveyRows.map((r) => ({ reason: r.reason, count: n(r.c) })),
+        errors: errorRows.map((r) => ({ type: r.type, code: r.code ?? 'unknown', count: n(r.c) })),
+        mobileMoney: momoRows.map((r) => ({ step: r.step ?? 'unknown', count: n(r.c) })),
+        series: keys.map((d) => ({ day: d, views: n(seriesMap.get(d)?.views), won: n(seriesMap.get(d)?.won) })),
+      };
+    });
+  }
+
+  /**
+   * The newest paywall sessions, each with its event-by-event timeline, so HQ
+   * can replay exactly what one person did.
+   */
+  async paywallSessions(opts: { moment: string | null; outcome?: string; page: number }) {
+    const PAGE = 20;
+    const momentSql = opts.moment ? Prisma.sql`AND moment = ${opts.moment}` : Prisma.empty;
+    const outcomeSql =
+      opts.outcome === 'won'
+        ? Prisma.sql`HAVING BOOL_OR(type = 'PAYMENT_SUCCEEDED')`
+        : opts.outcome === 'lost'
+          ? Prisma.sql`HAVING NOT BOOL_OR(type = 'PAYMENT_SUCCEEDED')`
+          : Prisma.empty;
+    const rows = await this.q<{
+      session_id: string;
+      user_id: string | null;
+      name: string | null;
+      moment: string;
+      started: Date;
+      last: Date;
+      won: boolean;
+      events: unknown;
+      total: bigint;
+    }>(Prisma.sql`
+      WITH s AS (
+        SELECT "sessionId", MIN("createdAt") AS started, MAX("createdAt") AS last,
+          (ARRAY_AGG("userId") FILTER (WHERE "userId" IS NOT NULL))[1] AS user_id,
+          (ARRAY_AGG(moment))[1] AS moment,
+          BOOL_OR(type = 'PAYMENT_SUCCEEDED') AS won
+        FROM paywall_events WHERE "createdAt" >= now() - interval '90 days' ${momentSql}
+        GROUP BY 1 ${outcomeSql}
+      ),
+      page AS (SELECT *, COUNT(*) OVER () AS total FROM s ORDER BY last DESC LIMIT ${PAGE} OFFSET ${(opts.page - 1) * PAGE})
+      SELECT p."sessionId" AS session_id, p.user_id, u."fullName" AS name, p.moment, p.started, p.last, p.won, p.total,
+        (SELECT json_agg(json_build_object('type', e.type, 'plan', e.plan, 'code', COALESCE(e."declineCode", e."errorCode"),
+            'meta', e.meta, 'at', e."createdAt") ORDER BY e."createdAt")
+         FROM (SELECT * FROM paywall_events e2 WHERE e2."sessionId" = p."sessionId" ORDER BY e2."createdAt" LIMIT 80) e) AS events
+      FROM page p LEFT JOIN "User" u ON u.id = p.user_id
+      ORDER BY p.last DESC`);
+    return {
+      page: opts.page,
+      pageSize: PAGE,
+      total: n(rows[0]?.total),
+      rows: rows.map((r) => ({
+        sessionId: r.session_id,
+        userId: r.user_id,
+        name: r.name,
+        moment: r.moment,
+        startedAt: r.started,
+        lastAt: r.last,
+        won: r.won,
+        events: (Array.isArray(r.events) ? r.events : []) as {
+          type: string;
+          plan: string | null;
+          code: string | null;
+          meta: Record<string, unknown> | null;
+          at: string;
+        }[],
+      })),
+    };
+  }
 }

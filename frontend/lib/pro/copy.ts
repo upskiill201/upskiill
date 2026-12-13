@@ -166,6 +166,6 @@ export function planLabel(plan: ProPlan): string {
 
 /** What the main button says: exactly what happens next. */
 export function ctaFor(opts: { trial: boolean; trialDays: number; plan: ProPlan; dueTodayMinor: number }): string {
-  if (opts.trial) return `Start my ${opts.trialDays}-day free trial`;
+  if (opts.trial) return 'Start my free trial';
   return `Subscribe for ${formatPrice(opts.dueTodayMinor)}`;
 }
