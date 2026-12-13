@@ -468,12 +468,13 @@
   filter: brightness(1.05);
 }
 
-.cta:active:not(:disabled) {
+.cta:active:not(:disabled):not([aria-disabled='true']) {
   transform: translateY(4px);
   box-shadow: 0 2px 0 var(--pw-blue-deep);
 }
 
-.cta:disabled {
+.cta:disabled,
+.cta[aria-disabled='true'] {
   opacity: 0.55;
   cursor: default;
 }

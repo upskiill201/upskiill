@@ -4,11 +4,11 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l07',
   title: `Follow the Arrows`,
-  summary: `A surgeon earning $25,000 a month, and nothing to show for it. How? Robert says a person can be highly educated, professionally successful and financially illiterate, all at once. Read her statement like rich dad would.`,
+  summary: `A surgeon earning $25,000 a month, and nothing to show for it. How? Leo says a person can be highly educated, professionally successful and financially illiterate, all at once. Read her statement like Mr. Grant would.`,
   minutes: 12,
   outcomes: [
     `Read the story in a high earner's statement`,
-    `Define financial aptitude in Robert's words`,
+    `Define financial aptitude in Leo's words`,
     `Explain how someone can earn a lot and still struggle`,
   ],
   learn: [
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
       title: `Financial aptitude`,
       html:
         `<p>Students leave school without money skills, so millions of educated people succeed in their profession and still struggle financially. <strong>They work harder but don't get ahead.</strong></p>` +
-        `<p>What's missing isn't how to <em>make</em> money. It's how to manage it. Robert calls it <strong>financial aptitude</strong>: what you do with money once you make it, how to keep people from taking it, how to keep it longer, and how to make it work hard for you.</p>` +
+        `<p>What's missing isn't how to <em>make</em> money. It's how to manage it. Leo calls it <strong>financial aptitude</strong>: what you do with money once you make it, how to keep people from taking it, how to keep it longer, and how to make it work hard for you.</p>` +
         `<p>"A person can be highly educated, professionally successful, and financially illiterate." Such people often work harder than they need to, because they learned how to work hard, but not how to make their money work hard for them.</p>`,
     },
   ],
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert's warning about smart people.`,
+        prompt: `Leo's warning about smart people.`,
         template: `A person can be highly educated, professionally successful, and financially [[1]].`,
         blanks: [[`illiterate`]],
         distractors: [`secure`, `free`],
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         prompt: `Why do educated professionals often work harder than they need to?`,
         options: [
           { text: `They learned to work hard, but not to make money work hard for them` },
-          { text: `Their jobs demand it`, why: `Robert's point is what they never learned.` },
+          { text: `Their jobs demand it`, why: `Leo's point is what they never learned.` },
           { text: `They enjoy it`, why: `It's what's missing from their education.` },
         ],
         answer: 0,
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `How to read any statement, rich dad's way.`,
+        prompt: `How to read any statement, Mr. Grant's way.`,
         lines: [`Find where the income comes from`, `Follow where it goes`, `Check the asset column`, `Tell the story in one sentence`],
       },
       {
@@ -128,9 +128,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Doctors used to be the dream`,
-    summary: `When Robert was in high school, the brightest students were expected to become doctors, the profession that promised the biggest financial reward. By the time he wrote the book, he said doctors faced money challenges he wouldn't wish on his worst enemy. Professional success, he noticed, was no longer the same thing as financial success.`,
+    summary: `When Leo was in high school, the brightest students were expected to become doctors, the profession that promised the biggest financial reward. Years later, he said doctors faced money challenges he wouldn't wish on his worst enemy. Professional success, he noticed, was no longer the same thing as financial success.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: educated people who pursue their profession successfully but struggle financially, "they work harder but don't get ahead", financial aptitude (what you do with money once you make it, keeping people from taking it, keeping it longer, making it work for you), "a person can be highly educated, professionally successful, and financially illiterate", doctors in the 1960s and later. Dr. Hale's statement is our worked example. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: educated people who pursue their profession successfully but struggle financially, "they work harder but don't get ahead", financial aptitude (what you do with money once you make it, keeping people from taking it, keeping it longer, making it work for you), "a person can be highly educated, professionally successful, and financially illiterate", doctors in the 1960s and later. Dr. Hale's statement is our worked example. Retold in our own words.`,
 };
 
 export default lesson;

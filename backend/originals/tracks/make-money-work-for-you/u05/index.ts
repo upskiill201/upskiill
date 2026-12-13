@@ -17,7 +17,7 @@ import l10 from './l10';
 const unit: OriginalUnit = {
   key: `u05`,
   title: `The Tax Game`,
-  marker: `Rich dad lesson 4`,
+  marker: `Mr. Grant lesson 4`,
   story: `Robin Hood, sailing ships, and the order the rich do things in.`,
   goal: `Understand why the order matters (earn, spend, then tax) and why knowledge is power.`,
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],

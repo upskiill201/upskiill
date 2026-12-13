@@ -16,11 +16,11 @@ const lesson: OriginalLesson = {
       kind: `story`,
       title: `Richard from Boston`,
       beats: [
-        { speaker: `narrator`, text: `Phoenix's property prices are depressed. Robert and Kim show their friend Richard a two-bedroom townhome: $42,000, when similar ones go for $65,000. He needs only $5,000 down. Excited, he buys it and flies home to Boston.` },
-        { speaker: `narrator`, text: `Two weeks later, the agent calls: Richard has backed out. Robert calls him. Richard says he talked to his neighbour, and the neighbour told him it was a bad deal. He was paying too much.` },
+        { speaker: `narrator`, text: `Phoenix's property prices are depressed. Leo and Maya show their friend Richard a two-bedroom townhome: $42,000, when similar ones go for $65,000. He needs only $5,000 down. Excited, he buys it and flies home to Boston.` },
+        { speaker: `narrator`, text: `Two weeks later, the agent calls: Richard has backed out. Leo calls him. Richard says he talked to his neighbour, and the neighbour told him it was a bad deal. He was paying too much.` },
       ],
       choice: {
-        prompt: `"Is your neighbour an investor?" Robert asks. What does Richard say?`,
+        prompt: `"Is your neighbour an investor?" Leo asks. What does Richard say?`,
         options: [
           { text: `"No." And he gets defensive`, outcome: `"He said he was not. When I asked why he listened to him, Richard got defensive and said he wanted to keep looking." A few years later the unit rented for $1,000 a month ($2,500 in peak months) and was worth $95,000. Richard still had done nothing.`, best: true },
           { text: `"Yes, a very successful one"`, outcome: `No. The neighbour had never invested. That's the point of the story.` },
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `The sky is falling`,
       html:
-        `<p>There's a Chicken Little in each of us, Robert says, running round the barnyard shouting "The sky is falling!" <strong>A cynic is really a little chicken.</strong></p>` +
+        `<p>There's a Chicken Little in each of us, Leo says, running round the barnyard shouting "The sky is falling!" <strong>A cynic is really a little chicken.</strong></p>` +
         `<p>Doubts come from inside ("I'm not smart enough", "What if the economy crashes right after I invest?") and from friends and family ("What makes you think you can do that?" "If it's such a good idea, why hasn't someone else done it?"). The fund manager Peter Lynch calls these warnings <strong>noise</strong>.</p>` +
         `<p>Savvy investors know the seemingly worst of times is actually the best time to make money: when everyone else is too afraid to act, they act. <strong>"Doubt is expensive."</strong></p>`,
     },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's two-word verdict.`,
+        prompt: `Build Leo's two-word verdict.`,
         tiles: [`Doubt`, `is`, `expensive.`],
         distractors: [`free.`, `wise.`],
       },
@@ -96,11 +96,11 @@ const lesson: OriginalLesson = {
         lines: [`I'll ask an investor who owns this kind of property.`, `My hairdresser says it's risky, so I'll drop it.`, `I'll check the rental numbers myself.`],
         bug: 1,
         fix: `I'll ask, "Have you ever done this yourself?"`,
-        explanation: `Robert's question to Richard: "Is your neighbour an investor?"`,
+        explanation: `Leo's question to Richard: "Is your neighbour an investor?"`,
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert call the regret that hits after buying?`,
+        prompt: `What does Leo call the regret that hits after buying?`,
         options: [
           { text: `Bad luck`, why: `He named it.` },
           { text: `Good sense`, why: `He said it affects all of us, and lost Richard the deal.` },
@@ -130,9 +130,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Fallout shelters`,
-    summary: `Peter Lynch recalled the 1950s, when fear of nuclear war led people to build fallout shelters. Had they invested that money in the market instead, he said, they'd probably be financially independent today. Robert's own example: he earned 16% on secured tax-lien certificates while friends told him it was too risky. They got their information from a friend or a magazine. They'd never done it.`,
+    summary: `Peter Lynch recalled the 1950s, when fear of nuclear war led people to build fallout shelters. Had they invested that money in the market instead, he said, they'd probably be financially independent today. Leo's own example: he earned 16% on secured tax-lien certificates while friends told him it was too risky. They got their information from a friend or a magazine. They'd never done it.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Overcoming Cynicism: Chicken Little, "the cynic is really a little chicken", the doubts and "what if?" game, friends' discouraging lines, Peter Lynch and noise, fallout shelters, "the seemingly worst of times is actually the best of times to make money", Richard from Boston ($42,000 townhome vs $65,000, $5,000 down, neighbour not an investor, buyer's remorse, later $1,000/$2,500 rent and worth $95,000), tax-lien certificates at 16%, "doubt is expensive". Retold in our own words.`,
+  notes: `Source: source book, Overcoming Cynicism: Chicken Little, "the cynic is really a little chicken", the doubts and "what if?" game, friends' discouraging lines, Peter Lynch and noise, fallout shelters, "the seemingly worst of times is actually the best of times to make money", Richard from Boston ($42,000 townhome vs $65,000, $5,000 down, neighbour not an investor, buyer's remorse, later $1,000/$2,500 rent and worth $95,000), tax-lien certificates at 16%, "doubt is expensive". Retold in our own words.`,
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l01',
   title: `The Dream Couple`,
-  summary: `Newly married, well educated, two good incomes. They do everything right, and every step pulls them deeper into the race. Robert says he meets this couple all the time. Only their names change.`,
+  summary: `Newly married, well educated, two good incomes. They do everything right, and every step pulls them deeper into the race. Leo says he meets this couple all the time. Only their names change.`,
   minutes: 13,
   outcomes: [
     `Tell the young couple's story step by step`,
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
         prompt: `They take the loan. Their cards are clear. What happens next?`,
         options: [
           { text: `They stay debt-free from then on`, outcome: `Not quite. A neighbour invites them to a holiday sale. They promise they'll only window-shop, but they take a card, just in case.` },
-          { text: `They go shopping "just to look", and take a card just in case`, outcome: `That's how Robert tells it. The cards fill up again, and now the old card debt is also tied to their house for 30 years.`, best: true },
+          { text: `They go shopping "just to look", and take a card just in case`, outcome: `That's how Leo tells it. The cards fill up again, and now the old card debt is also tied to their house for 30 years.`, best: true },
           { text: `They start investing the money they saved`, outcome: `If only. With nothing in the asset column and new payments on everything, there's nothing left to invest.` },
         ],
       },
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `"Can you tell us how to make more money?"`,
       html:
-        `<p>They come to Robert's talks and ask the same question: how to make more money.</p>` +
+        `<p>They come to Leo's talks and ask the same question: how to make more money.</p>` +
         `<p>But their trouble isn't how much they earn. It's <strong>how they choose to spend the money they have.</strong> It comes from not knowing the difference between an asset and a liability.</p>` +
         `<p>Every raise in the story went straight into something with an arrow pointing out: a bigger house, a car, furniture, card payments. The incomes went up; the expenses went up as well. That's the race.</p>`,
     },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build the couple's question to Robert.`,
+        prompt: `Build the couple's question to Leo.`,
         tiles: [`Can`, `you`, `tell`, `us`, `how`, `to`, `make`, `more`, `money?`],
         distractors: [`keep`],
       },
@@ -133,9 +133,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Stop digging`,
-    summary: `A friend of Robert's has a saying for people in debt: "If you find you have dug yourself into a hole... stop digging." More money rarely solves money problems, Robert says. Intelligence does. You'll see the rest of the couple's trap through the rest of this chapter.`,
+    summary: `A friend of Leo's has a saying for people in debt: "If you find you have dug yourself into a hole... stop digging." More money rarely solves money problems, Leo says. Intelligence does. You'll see the rest of the couple's trap through the rest of this chapter.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2, "How the Quest for a Financial Dream Turns into a Financial Nightmare": the highly educated young couple, two can live as cheaply as one, dream home, property tax, new car/furniture/appliances, baby, bracket creep, maxed card, the loan company and the bill-consolidation loan (30 years, tax-deductible interest), the holiday sale "just in case", "can you tell us how to make more money?", "if you find you have dug yourself into a hole, stop digging". Retold in our own words.`,
+  notes: `Source: source book, Lesson 2, "How the Quest for a Financial Dream Turns into a Financial Nightmare": the highly educated young couple, two can live as cheaply as one, dream home, property tax, new car/furniture/appliances, baby, bracket creep, maxed card, the loan company and the bill-consolidation loan (30 years, tax-deductible interest), the holiday sale "just in case", "can you tell us how to make more money?", "if you find you have dug yourself into a hole, stop digging". Retold in our own words.`,
 };
 
 export default lesson;

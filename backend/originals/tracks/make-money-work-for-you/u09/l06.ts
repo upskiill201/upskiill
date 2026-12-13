@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l06',
   title: `Too Busy`,
-  summary: `A man works long hours to provide for his wife and children. He brings work home at weekends. One day he comes home to an empty house. Robert says this is the most common form of laziness, and it doesn't look lazy at all.`,
+  summary: `A man works long hours to provide for his wife and children. He brings work home at weekends. One day he comes home to an empty house. Leo says this is the most common form of laziness, and it doesn't look lazy at all.`,
   minutes: 11,
   outcomes: [
     `Explain "laziness by staying busy"`,
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: `myth`,
       statements: [
         { text: `Busy people can't be lazy.`, isFact: false, explain: `"Busy people are often the most lazy." They stay busy to avoid something they don't want to face.` },
-        { text: `People can be too busy to look after their wealth, just as they can be too busy for their health.`, isFact: true, explain: `Robert says the cause is the same: they're avoiding something.` },
+        { text: `People can be too busy to look after their wealth, just as they can be too busy for their health.`, isFact: true, explain: `Leo says the cause is the same: they're avoiding something.` },
         { text: `Deep down, busy people usually know what they're avoiding.`, isFact: true, explain: `"Nobody has to tell them. Deep down they know." Remind them and they often get angry.` },
         { text: `Only work can be a way of staying busy.`, isFact: false, explain: `If it isn't work or the kids, it's TV, fishing, golf or shopping. Anything can fill the time.` },
       ],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `The empty house`,
       html:
-        `<p>We've all heard the story, Robert says. A businessman works hard to be a good provider. Long hours at the office, work at weekends. One day he comes home to an empty house: his wife has left with the kids. He knew they had problems, but rather than work on the relationship, he stayed busy at work. Dismayed, his performance slips, and he loses his job.</p>` +
-        `<p>Robert meets people too busy to take care of their wealth, and too busy to take care of their health. <strong>"That's the most common form of laziness: laziness by staying busy."</strong></p>` +
+        `<p>We've all heard the story, Leo says. A businessman works hard to be a good provider. Long hours at the office, work at weekends. One day he comes home to an empty house: his wife has left with the kids. He knew they had problems, but rather than work on the relationship, he stayed busy at work. Dismayed, his performance slips, and he loses his job.</p>` +
+        `<p>Leo meets people too busy to take care of their wealth, and too busy to take care of their health. <strong>"That's the most common form of laziness: laziness by staying busy."</strong></p>` +
         `<p>You've built your statement. If you stopped updating it because you've been "so busy", now you know what to call that.</p>`,
     },
   ],
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `fillBlank`,
-        prompt: `Robert's line.`,
+        prompt: `Leo's line.`,
         template: `Busy people are often the most [[1]].`,
         blanks: [[`lazy`]],
         distractors: [`successful`, `tired`],
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `Robert calls it "laziness by staying ____". (one word)`,
+        prompt: `Leo calls it "laziness by staying ____". (one word)`,
         answers: [`busy`],
         placeholder: `One word`,
       },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         lines: [`I earn well, but I don't know where it goes.`, `I've been far too busy to deal with it.`, `I'll sit down with my statement on Sunday.`],
         bug: 1,
         fix: `I've been avoiding it. I'll deal with it now.`,
-        explanation: `"Too busy" is the most common form of laziness, Robert says.`,
+        explanation: `"Too busy" is the most common form of laziness, Leo says.`,
       },
       {
         kind: `orderLines`,
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Which of these does Robert list as ways of staying busy?`,
+        prompt: `Which of these does Leo list as ways of staying busy?`,
         options: [
           { text: `Only work`, why: `He lists many.` },
           { text: `Only hobbies`, why: `Work too.` },
@@ -123,9 +123,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `What's the cure?`,
-    summary: `If laziness is the disease, Robert's cure surprised people. It isn't discipline or guilt. In his words: "a little greed". That's the next lesson, and it's the opposite of what most of us were taught as children.`,
+    summary: `If laziness is the disease, Leo's cure surprised people. It isn't discipline or guilt. In his words: "a little greed". That's the next lesson, and it's the opposite of what most of us were taught as children.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Overcoming Laziness: "busy people are often the most lazy", the businessman who comes home to an empty house and loses his job, too busy for wealth and health, staying busy to avoid something, "deep down they know", anger when reminded, TV, fishing, golf, shopping, "laziness by staying busy". Retold in our own words.`,
+  notes: `Source: source book, Overcoming Laziness: "busy people are often the most lazy", the businessman who comes home to an empty house and loses his job, too busy for wealth and health, staying busy to avoid something, "deep down they know", anger when reminded, TV, fishing, golf, shopping, "laziness by staying busy". Retold in our own words.`,
 };
 
 export default lesson;

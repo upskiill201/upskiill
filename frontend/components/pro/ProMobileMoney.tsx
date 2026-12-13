@@ -23,12 +23,14 @@ interface Props {
   initialPlan: ProPlan;
   onBack: () => void;
   onPro: (status: ProStatus) => void;
+  /** Each step of the Mobile Money flow, for HQ (submitted, waiting, error, timeout). */
+  onStep?: (step: string, meta?: Record<string, unknown>) => void;
 }
 
 const POLL_MS = 3000;
 const POLL_LIMIT = 60; // three minutes to approve on the phone
 
-export default function ProMobileMoney({ plans, initialPlan, onBack, onPro }: Props) {
+export default function ProMobileMoney({ plans, initialPlan, onBack, onPro, onStep }: Props) {
   const countries = useMemo(() => MOMO_COUNTRIES.filter((c) => c.enabled), []);
   const [plan, setPlan] = useState<ProPlan>(initialPlan);
   const [countryCode, setCountryCode] = useState(DEFAULT_MOMO_COUNTRY_CODE);
@@ -62,6 +64,7 @@ export default function ProMobileMoney({ plans, initialPlan, onBack, onPro }: Pr
       if (polls.current >= POLL_LIMIT) {
         window.clearInterval(id);
         setWaiting(false);
+        onStep?.('timeout');
         setError("We haven't seen the payment yet. If you approved it, it can take a minute: check back shortly.");
       }
     }, POLL_MS);
@@ -73,20 +76,24 @@ export default function ProMobileMoney({ plans, initialPlan, onBack, onPro }: Pr
     const normalized = normalizeMomoPhone(phone, country);
     if (!normalized.ok || !normalized.national) {
       setError(normalized.error ?? 'Check your number.');
+      onStep?.('bad_number', { country: country.code });
       return;
     }
     setBusy(true);
     setError(null);
+    onStep?.('submitted', { plan, country: country.code, operator });
     try {
       const res = await proApi.mobileMoney({ plan, phone: normalized.national, service: operator, country: country.code });
       if (res.status === 'ACTIVE') {
         onPro(await proApi.status());
       } else {
         polls.current = 0;
+        onStep?.('waiting_approval', { plan });
         setWaiting(true);
       }
     } catch (err) {
       setError(err instanceof ProApiError ? err.message : 'Mobile Money is unavailable right now. Try a card instead.');
+      onStep?.('error', { code: err instanceof ProApiError ? err.code : 'unknown' });
     } finally {
       setBusy(false);
     }

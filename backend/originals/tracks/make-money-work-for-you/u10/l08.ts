@@ -4,23 +4,23 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l08',
   title: `Three Kinds of Income`,
-  summary: `When poor dad said "get a safe job", he was recommending one kind of income. When rich dad said "the rich don't work for money", he meant two others. Robert says turning the first into the other two is the whole key to financial freedom.`,
+  summary: `When Leo's dad said "get a safe job", he was recommending one kind of income. When Mr. Grant said "the rich don't work for money", he meant two others. Leo says turning the first into the other two is the whole key to financial freedom.`,
   minutes: 12,
   outcomes: [
     `Name the three kinds of income`,
     `Sort real income into the right kind`,
-    `State the key to financial freedom in rich dad's words`,
+    `State the key to financial freedom in Mr. Grant's words`,
   ],
   learn: [
     {
       kind: `reading`,
       title: `Earned, portfolio, passive`,
       html:
-        `<p>In accounting, Robert writes, there are three kinds of income:</p>` +
-        `<p><strong>1. Ordinary earned income</strong>: money you work for. Poor dad's "go to school, get good grades, find a safe, secure job" was a recommendation to work for earned income.</p>` +
+        `<p>In accounting, Leo writes, there are three kinds of income:</p>` +
+        `<p><strong>1. Ordinary earned income</strong>: money you work for. Leo's dad's "go to school, get good grades, find a safe, secure job" was a recommendation to work for earned income.</p>` +
         `<p><strong>2. Portfolio income</strong>: income from paper assets such as stocks and bonds.</p>` +
         `<p><strong>3. Passive income</strong>: in most cases, income from real estate.</p>` +
-        `<p>Rich dad: <strong>"The key to becoming wealthy is the ability to convert earned income into passive income or portfolio income as quickly as possible."</strong> And: "Taxes are highest on earned income. The least-taxed income is passive income. The government taxes the income you work hard for more than the income your money works hard for."</p>` +
+        `<p>Mr. Grant: <strong>"The key to becoming wealthy is the ability to convert earned income into passive income or portfolio income as quickly as possible."</strong> And: "Taxes are highest on earned income. The least-taxed income is passive income. The government taxes the income you work hard for more than the income your money works hard for."</p>` +
         `<p>His summary: "Ordinary earned income is money you work for, and passive and portfolio income is money working for you."</p>`,
     },
     {
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `orderLines`,
-        prompt: `The three kinds of income, in Robert's order.`,
+        prompt: `The three kinds of income, in Leo's order.`,
         lines: [`Ordinary earned`, `Portfolio`, `Passive`],
       },
       {
@@ -60,14 +60,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's key.`,
+        prompt: `Mr. Grant's key.`,
         template: `Convert [[1]] income into passive or [[2]] income as quickly as possible.`,
         blanks: [[`earned`], [`portfolio`]],
         distractors: [`taxed`, `salary`],
       },
       {
         kind: `mcq`,
-        prompt: `Which income did rich dad say is taxed most?`,
+        prompt: `Which income did Mr. Grant say is taxed most?`,
         options: [
           { text: `Earned income` },
           { text: `Passive income`, why: `He said that's least taxed.` },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Poor dad's "get a safe, secure job" recommended which income?`,
+        prompt: `Leo's dad's "get a safe, secure job" recommended which income?`,
         options: [
           { text: `Passive`, why: `A job is earned income.` },
           { text: `Earned` },
@@ -101,13 +101,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build rich dad's summary.`,
+        prompt: `Build Mr. Grant's summary.`,
         tiles: [`Passive`, `and`, `portfolio`, `income`, `is`, `money`, `working`, `for`, `you.`],
         distractors: [`against`],
       },
       {
         kind: `mcq`,
-        prompt: `What did rich dad say all a real investor does?`,
+        prompt: `What did Mr. Grant say all a real investor does?`,
         options: [
           { text: `Picks lucky stocks`, why: `He said converts income.` },
           { text: `Avoids all risk`, why: `He said converts income.` },
@@ -123,9 +123,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Not risky, just common sense`,
-    summary: `Rich dad used to say: "All a real investor does is convert earned income into passive and portfolio income. If you know what you're doing, investing is not risky. It's just common sense." Robert says that one skill is why he and Kim never need to work again, and still choose to.`,
+    summary: `Mr. Grant used to say: "All a real investor does is convert earned income into passive and portfolio income. If you know what you're doing, investing is not risky. It's just common sense." Leo says that one skill is why he and Maya never need to work again, and still choose to.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Final Thoughts "The Three Incomes" and "The Key to Financial Freedom": ordinary earned, portfolio and passive income; poor dad recommending earned income; passive mostly from real estate, portfolio from paper assets; "the key to becoming wealthy is the ability to convert earned income into passive income or portfolio income as quickly as possible"; taxes highest on earned and least on passive; "all a real investor does is convert earned income into passive and portfolio income… it's just common sense"; "ordinary earned income is money you work for, and passive and portfolio income is money working for you". Retold in our own words.`,
+  notes: `Source: source book, Final Thoughts "The Three Incomes" and "The Key to Financial Freedom": ordinary earned, portfolio and passive income; Leo's dad recommending earned income; passive mostly from real estate, portfolio from paper assets; "the key to becoming wealthy is the ability to convert earned income into passive income or portfolio income as quickly as possible"; taxes highest on earned and least on passive; "all a real investor does is convert earned income into passive and portfolio income… it's just common sense"; "ordinary earned income is money you work for, and passive and portfolio income is money working for you". Retold in our own words.`,
 };
 
 export default lesson;

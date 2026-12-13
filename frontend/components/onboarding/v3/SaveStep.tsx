@@ -17,6 +17,7 @@ import type { AnswersV3 } from '@/lib/onboarding/v3/flow';
 import { Art, type ArtName } from '@/components/art/Art';
 import { Glyph } from '@/components/art/Glyph';
 import { Btn, kitCss as css } from '@/components/kit/Kit';
+import { InlineSpinner, SettingUpPanel, isPopupDismissed } from '@/components/auth/SettingUpPanel';
 
 function messageOf(data: unknown, fallback: string): string {
   const d = data as { error?: { message?: string }; message?: string | string[] } | null;
@@ -26,7 +27,7 @@ function messageOf(data: unknown, fallback: string): string {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-type View = 'options' | 'email' | 'password' | 'code';
+type View = 'options' | 'email' | 'password' | 'code' | 'setup';
 
 export interface HeldReward {
   art: ArtName;
@@ -49,6 +50,10 @@ export function SaveStep(props: {
   const [busy, setBusy] = useState(false);
   const [exists, setExists] = useState(false);
   const [cooldown, setCooldown] = useState(0);
+  // Google's popup is open (the button says so) / the server has answered
+  // and the setup panel ticks its last step.
+  const [popup, setPopup] = useState(false);
+  const [ready, setReady] = useState(false);
 
   // Already signed in (finished onboarding from inside the app): nothing to
   // create, the answers sync to the account instead.
@@ -71,11 +76,38 @@ export function SaveStep(props: {
   });
   const cleanEmail = email.trim().toLowerCase();
 
+  /** The server said yes: tick "Ready" for a beat, then hand over. */
+  const finish = (how: 'google' | 'email') => {
+    setReady(true);
+    playHaptic('success');
+    window.setTimeout(() => props.onSaved(how), reduce ? 0 : 450);
+  };
+
+  /** Back from the setup panel to the form the learner was on, with why. */
+  const failTo = (back: View, err: unknown, fallback: string) => {
+    setReady(false);
+    setError(err instanceof Error && err.message ? err.message : fallback);
+    setView(back);
+  };
+
   const google = async () => {
     setError('');
     setBusy(true);
+    setPopup(true);
+    let result: Awaited<ReturnType<typeof signInWithGoogle>>;
     try {
-      const result = await signInWithGoogle();
+      result = await signInWithGoogle();
+    } catch (err) {
+      setPopup(false);
+      setBusy(false);
+      // Closing the popup is a change of mind, not an error.
+      if (!isPopupDismissed(err)) setError("Google didn't cooperate. Try again?");
+      return;
+    }
+    // An account was picked: show progress right away, not a silent screen.
+    setPopup(false);
+    setView('setup');
+    try {
       const idToken = await result.user.getIdToken();
       const res = await fetch('/api/auth/firebase', {
         method: 'POST',
@@ -86,10 +118,9 @@ export function SaveStep(props: {
       const data = await res.json().catch(() => null);
       if (!res.ok) throw new Error(messageOf(data, 'Google sign-in failed. Try again?'));
       if (result.user.email) saveAccount({ email: result.user.email, fullName: result.user.displayName, avatarUrl: result.user.photoURL });
-      playHaptic('success');
-      props.onSaved('google');
+      finish('google');
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Google didn't cooperate. Try again?");
+      failTo('options', err, "Google didn't cooperate. Try again?");
     } finally {
       setBusy(false);
     }
@@ -98,6 +129,7 @@ export function SaveStep(props: {
   const signup = async () => {
     setError('');
     setBusy(true);
+    setView('setup');
     try {
       const res = await fetch('/api/auth/signup', {
         method: 'POST',
@@ -121,13 +153,13 @@ export function SaveStep(props: {
       }
       if (data?.linked && data?.verified) {
         saveAccount({ email: cleanEmail, fullName: props.answers.name });
-        props.onSaved('email');
+        finish('email');
         return;
       }
       setView('code');
       setCooldown(60);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "That didn't go through. Try again?");
+      failTo('password', err, "That didn't go through. Try again?");
     } finally {
       setBusy(false);
     }
@@ -140,6 +172,7 @@ export function SaveStep(props: {
     }
     setError('');
     setBusy(true);
+    setView('setup');
     try {
       const res = await fetch('/api/auth/verify-code', {
         method: 'POST',
@@ -150,10 +183,9 @@ export function SaveStep(props: {
       const data = await res.json().catch(() => null);
       if (!res.ok) throw new Error(messageOf(data, "That code doesn't look right. Try again?"));
       saveAccount({ email: cleanEmail, fullName: props.answers.name });
-      playHaptic('success');
-      props.onSaved('email');
+      finish('email');
     } catch (err) {
-      setError(err instanceof Error ? err.message : "That didn't work. Try again?");
+      failTo('code', err, "That didn't work. Try again?");
     } finally {
       setBusy(false);
     }
@@ -190,6 +222,8 @@ export function SaveStep(props: {
         transition={{ duration: 0.2 }}
         className="flex flex-col gap-4"
       >
+        {view === 'setup' && <SettingUpPanel done={ready} />}
+
         {view === 'options' && (
           <>
             <div className="rounded-[20px] border-2 border-[var(--border)] p-4" style={{ boxShadow: '0 4px 0 var(--border)' }}>
@@ -206,12 +240,13 @@ export function SaveStep(props: {
             {errorLine}
             {/* Google first and filled (founder, 2026-12-04: 1 in 3 stopped
                 here): one tap, no password, no code to wait for. */}
-            <Btn onClick={google} disabled={busy}>
+            <Btn onClick={google} disabled={busy} aria-busy={popup}>
               <span className="inline-flex items-center justify-center gap-3">
-                <FaGoogle aria-hidden="true" /> Continue with Google
+                {popup ? <InlineSpinner /> : <FaGoogle aria-hidden="true" />}
+                {popup ? 'Opening Google…' : 'Continue with Google'}
               </span>
             </Btn>
-            <Btn variant="outline" onClick={() => go('email')}>
+            <Btn variant="outline" onClick={() => go('email')} disabled={popup}>
               <span className="inline-flex items-center justify-center gap-2">
                 <Glyph name="mail" size={22} strokeWidth={2.6} /> Use my email
               </span>

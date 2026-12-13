@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { PrismaModule } from '../prisma/prisma.module';
+import { ProAccessModule } from '../pro/pro-access.module';
 import { AuthEmailService } from './auth-email.service';
 import { CheckoutIntentService } from './checkout-intent.service';
 import { EmailController } from './email.controller';
@@ -16,7 +17,8 @@ import { EMAIL_PROVIDER } from './providers/email-provider.interface';
 import { ResendEmailProvider } from './providers/resend-email.provider';
 
 @Module({
-  imports: [PrismaModule],
+  // ProAccessModule (leaf): lifecycle scans email subscribers only.
+  imports: [PrismaModule, ProAccessModule],
   controllers: [EmailController],
   providers: [
     { provide: EMAIL_PROVIDER, useClass: ResendEmailProvider },

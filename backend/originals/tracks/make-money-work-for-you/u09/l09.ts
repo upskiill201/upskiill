@@ -4,12 +4,12 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l09',
   title: `Arrogance`,
-  summary: `"What I know makes me money. What I don't know loses me money." Rich dad said every time he got arrogant, he lost money. The last obstacle is the hardest to see in yourself, because it feels exactly like being smart.`,
+  summary: `"What I know makes me money. What I don't know loses me money." Mr. Grant said every time he got arrogant, he lost money. The last obstacle is the hardest to see in yourself, because it feels exactly like being smart.`,
   minutes: 11,
   outcomes: [
-    `Explain rich dad's link between arrogance and losing money`,
+    `Explain Mr. Grant's link between arrogance and losing money`,
     `Spot arrogance covering ignorance`,
-    `Listen the way Robert learned to`,
+    `Listen the way Leo learned to`,
   ],
   learn: [
     {
@@ -21,11 +21,11 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: `Humble intelligence`,
-        text: `Admits what they don't know, and finds an expert or a book. Welcomes new ideas. Asks questions instead of arguing. Robert replayed five minutes of an investor he disagreed with at least 20 times, until he understood why the man said it.`,
+        text: `Admits what they don't know, and finds an expert or a book. Welcomes new ideas. Asks questions instead of arguing. Leo replayed five minutes of an investor he disagreed with at least 20 times, until he understood why the man said it.`,
       },
       notes: [
-        `Rich dad: "Every time I have been arrogant, I have lost money."`,
-        `Robert: "intelligence combined with arrogance equals ignorance". And "if listening weren't more important than talking, God wouldn't have given us two ears and one mouth."`,
+        `Mr. Grant: "Every time I have been arrogant, I have lost money."`,
+        `Leo: "intelligence combined with arrogance equals ignorance". And "if listening weren't more important than talking, God wouldn't have given us two ears and one mouth."`,
         `If you've read this far, he says, arrogance probably isn't your problem. Arrogant people rarely listen to experts.`,
       ],
     },
@@ -40,14 +40,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's line.`,
+        prompt: `Mr. Grant's line.`,
         template: `What I know makes me money. What I don't know [[1]] me money.`,
         blanks: [[`loses`]],
         distractors: [`saves`, `makes`],
       },
       {
         kind: `mcq`,
-        prompt: `What happened every time rich dad was arrogant?`,
+        prompt: `What happened every time Mr. Grant was arrogant?`,
         options: [
           { text: `He lost money` },
           { text: `He made more`, why: `He lost money.` },
@@ -68,19 +68,19 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `How many times did Robert replay the five minutes he disagreed with? (a number, "at least...")`,
+        prompt: `How many times did Leo replay the five minutes he disagreed with? (a number, "at least...")`,
         answers: [`20`, `twenty`],
         placeholder: `A number`,
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's formula.`,
+        prompt: `Build Leo's formula.`,
         tiles: [`Intelligence`, `plus`, `arrogance`, `equals`, `ignorance.`],
         distractors: [`wealth.`],
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert say most people in the money industry are often doing?`,
+        prompt: `What does Leo say most people in the money industry are often doing?`,
         options: [
           { text: `Giving perfect advice`, why: `He's sceptical.` },
           { text: `Spouting sales pitches like used-car salesmen` },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `findBug`,
-        prompt: `Which line would rich dad call arrogance?`,
+        prompt: `Which line would Mr. Grant call arrogance?`,
         lines: [`I don't understand this contract; I'll ask a lawyer.`, `Reading the small print is for beginners; I've done deals before.`, `What am I missing here?`],
         bug: 1,
         fix: `I'll read every deal as if it's my first.`,
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why are arrogant or critical people often afraid of learning something new, according to Robert?`,
+        prompt: `Why are arrogant or critical people often afraid of learning something new, according to Leo?`,
         options: [
           { text: `They have no time`, why: `He said mistakes.` },
           { text: `New ideas cost money`, why: `He said mistakes.` },
@@ -128,9 +128,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `"They're not lying"`,
-    summary: `Robert says people who bluster about money aren't lying, "but they are not telling the truth". He sees it with accountants and investors who talk past what they know. His test is the balance sheet: plenty of highly educated people believe they're smart, while their balance sheet paints a different picture.`,
+    summary: `Leo says people who bluster about money aren't lying, "but they are not telling the truth". He sees it with accountants and investors who talk past what they know. His test is the balance sheet: plenty of highly educated people believe they're smart, while their balance sheet paints a different picture.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Overcoming Arrogance and Getting Started step 2: "what I know makes me money; what I don't know loses me money", "every time I have been arrogant, I have lost money", arrogance hiding ignorance, blustering about financial statements, "they're not lying, but they are not telling the truth", money-industry sales pitches, finding an expert or a book, listening to five minutes at least 20 times, new ideas requiring mistakes, "intelligence combined with arrogance equals ignorance", two ears and one mouth, thinking with their mouth, "if you have read this far, arrogance is not one of your problems". Retold in our own words.`,
+  notes: `Source: source book, Overcoming Arrogance and Getting Started step 2: "what I know makes me money; what I don't know loses me money", "every time I have been arrogant, I have lost money", arrogance hiding ignorance, blustering about financial statements, "they're not lying, but they are not telling the truth", money-industry sales pitches, finding an expert or a book, listening to five minutes at least 20 times, new ideas requiring mistakes, "intelligence combined with arrogance equals ignorance", two ears and one mouth, thinking with their mouth, "if you have read this far, arrogance is not one of your problems". Retold in our own words.`,
 };
 
 export default lesson;

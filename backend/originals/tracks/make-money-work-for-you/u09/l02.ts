@@ -4,10 +4,10 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l02',
   title: `Start Early, Stay Focused`,
-  summary: `Rich dad had a little rhyme for people terrified of losing money. And Robert has a claim that upsets financial planners: if you have little money and want to be rich, don't be balanced. Be focused.`,
+  summary: `Mr. Grant had a little rhyme for people terrified of losing money. And Leo has a claim that upsets financial planners: if you have little money and want to be rich, don't be balanced. Be focused.`,
   minutes: 12,
   outcomes: [
-    `Use rich dad's rhyme for people who hate risk`,
+    `Use Mr. Grant's rhyme for people who hate risk`,
     `Explain the $24 Manhattan example`,
     `Tell balanced from focused, and know which you're choosing`,
   ],
@@ -17,14 +17,14 @@ const lesson: OriginalLesson = {
       title: `Two honest choices`,
       before: {
         label: `If you hate risk: start early`,
-        text: `"If you hate risk and worry, start early." Keep your day job, buy balanced, safe investments, and start young, because it takes time. Robert says Manhattan's $24 in trinkets, invested at 8% a year, would have grown to over $28 trillion by 1995.`,
+        text: `"If you hate risk and worry, start early." Keep your day job, buy balanced, safe investments, and start young, because it takes time. Leo says Manhattan's $24 in trinkets, invested at 8% a year, would have grown to over $28 trillion by 1995.`,
       },
       after: {
         label: `If you want to get rich from little: focus`,
         text: `"If you have little money and you want to be rich, you must first be focused, not balanced." Put a lot of your eggs in a few baskets. F.O.C.U.S.: Follow One Course Until Successful.`,
       },
       notes: [
-        `Robert: balanced people stay in one spot. To walk forward, you first have to go off-balance.`,
+        `Leo: balanced people stay in one spot. To walk forward, you first have to go off-balance.`,
         `Edison, Gates and Patton's tanks, he says, were focused. The French went wide with the Maginot Line.`,
         `"The first question to ask yourself is, 'How do I respond to failure?'" If it makes you weak, play it safe, and start early.`,
       ],
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Playing not to lose`,
       html:
-        `<p>Most people, Robert says, buy a safe, sensible, balanced portfolio: cash, low-yield bonds, a few funds. It's better than most people have. "But it is not a winning portfolio. It is a portfolio of someone playing not to lose."</p>` +
+        `<p>Most people, Leo says, buy a safe, sensible, balanced portfolio: cash, low-yield bonds, a few funds. It's better than most people have. "But it is not a winning portfolio. It is a portfolio of someone playing not to lose."</p>` +
         `<p>Stacking the asset column is easy, he says: "It's really a low-aptitude game. Fifth-grade math will do." What it takes is <strong>guts, patience and a great attitude toward failure.</strong></p>`,
     },
   ],
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `tapBuild`,
-        prompt: `Build rich dad's rhyme.`,
+        prompt: `Build Mr. Grant's rhyme.`,
         tiles: [`If`, `you`, `hate`, `risk`, `and`, `worry,`, `start`, `early.`],
         distractors: [`late.`],
       },
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert call the typical safe, balanced portfolio?`,
+        prompt: `What does Leo call the typical safe, balanced portfolio?`,
         options: [
           { text: `A portfolio of someone playing not to lose` },
           { text: `A winning portfolio`, why: `He said it isn't.` },
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `How does Robert use walking to explain focus?`,
+        prompt: `How does Leo use walking to explain focus?`,
         options: [
           { text: `Walking is slow, so run`, why: `It's about balance.` },
           { text: `Walk daily for health`, why: `It's a picture.` },
@@ -130,9 +130,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `A staggering difference`,
-    summary: `Robert says there's a staggering difference between someone who starts investing at 20 and someone who starts at 30. If you're over 25 and terrified of risk, he says, don't change: play it safe, but start accumulating your nest egg early, because it will take time.`,
+    summary: `Leo says there's a staggering difference between someone who starts investing at 20 and someone who starts at 30. If you're over 25 and terrified of risk, he says, don't change: play it safe, but start accumulating your nest egg early, because it will take time.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Overcoming Fear: "if you hate risk and worry, start early", starting at 20 vs 30, Manhattan's $24 at 8% worth over $28 trillion by 1995, playing not to lose, the balanced portfolio, "if you have little money and you want to be rich, you must first be focused, not balanced", walking, Edison, Gates, Patton, the Maginot Line, FOCUS (Follow One Course Until Successful), "how do I respond to failure?", low-aptitude game, fifth-grade math, guts, patience and attitude toward failure. Retold in our own words.`,
+  notes: `Source: source book, Overcoming Fear: "if you hate risk and worry, start early", starting at 20 vs 30, Manhattan's $24 at 8% worth over $28 trillion by 1995, playing not to lose, the balanced portfolio, "if you have little money and you want to be rich, you must first be focused, not balanced", walking, Edison, Gates, Patton, the Maginot Line, FOCUS (Follow One Course Until Successful), "how do I respond to failure?", low-aptitude game, fifth-grade math, guts, patience and attitude toward failure. Retold in our own words.`,
 };
 
 export default lesson;

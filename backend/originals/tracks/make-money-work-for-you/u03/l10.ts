@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What's the number-one expense for most people, according to Robert?`,
+        prompt: `What's the number-one expense for most people, according to Leo?`,
         options: [
           { text: `Housing`, why: `He named taxes.` },
           { text: `Food`, why: `He named taxes.` },
@@ -132,11 +132,11 @@ const lesson: OriginalLesson = {
         lines: [`A raise can push you into a higher tax band.`, `Your home is usually your best asset.`, `The best deals go to sophisticated investors first.`],
         bug: 1,
         fix: `The home you live in usually takes money out every month.`,
-        explanation: `By rich dad's rule, it's a liability.`,
+        explanation: `By Mr. Grant's rule, it's a liability.`,
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert do before upgrading his house?`,
+        prompt: `What does Leo do before upgrading his house?`,
         options: [
           { text: `Waits for a raise`, why: `He buys assets first.` },
           { text: `Buys assets that generate the cash flow to pay for it` },
@@ -167,7 +167,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: `They're not told about it`, why: `Often they are. They can't act.` },
           { text: `Working hard, taxed to the max and loaded with debt, they have nothing to buy it with` },
-          { text: `Deals of a lifetime are scams`, why: `Robert says real ones exist.` },
+          { text: `Deals of a lifetime are scams`, why: `Leo says real ones exist.` },
         ],
         answer: 1,
       },
@@ -181,7 +181,7 @@ const lesson: OriginalLesson = {
     title: `Next: your own business`,
     summary: `You've seen why working harder doesn't get you out. Chapter 4 opens with Ray Kroc in a bar with a room full of MBA students, asking "What business am I in?" Their answer is wrong, and so is almost everyone's.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2 (rest of the chapter): the young couple, the three bosses, the house argument, three losses, taxes as the biggest expense, the three powers, Fuller's wealth, why the rich get richer, deals of a lifetime. The year of choices is our challenge scenario. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2 (rest of the chapter): the young couple, the three bosses, the house argument, three losses, taxes as the biggest expense, the three powers, Fuller's wealth, why the rich get richer, deals of a lifetime. The year of choices is our challenge scenario. Retold in our own words.`,
 };
 
 export default lesson;

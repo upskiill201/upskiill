@@ -4,20 +4,20 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l08',
   title: `Profit Is in the Buying`,
-  summary: `When the supermarket has a sale on toilet paper, people rush in. When the property or stock market has a sale, the same people run away. Robert says that one habit is why consumers stay poor, and that profit is made when you buy, not when you sell.`,
+  summary: `When the supermarket has a sale on toilet paper, people rush in. When the property or stock market has a sale, the same people run away. Leo says that one habit is why consumers stay poor, and that profit is made when you buy, not when you sell.`,
   minutes: 12,
   outcomes: [
     `Explain "profits are made in the buying"`,
     `Name the two things every profitable deal needs`,
-    `Use Robert's ten-minutes-a-month habit`,
+    `Use Leo's ten-minutes-a-month habit`,
   ],
   learn: [
     {
       kind: `myth`,
       statements: [
-        { text: `You make your profit when you sell.`, isFact: false, explain: `Robert: "Profits are made in the buying, not in the selling." His neighbour paid $100,000 for a condo; Robert bought the identical one next door for $50,000.` },
-        { text: `A market crash is a sale.`, isFact: true, explain: `Consumers stock up when the supermarket has a sale, and run away when markets do. Robert does the opposite.` },
-        { text: `A bargain alone is enough to make money.`, isFact: false, explain: `There are lots of bargains. Robert says a profitable deal needs a bargain AND change: something improving that turns the bargain into an opportunity.` },
+        { text: `You make your profit when you sell.`, isFact: false, explain: `Leo: "Profits are made in the buying, not in the selling." His neighbour paid $100,000 for a condo; Leo bought the identical one next door for $50,000.` },
+        { text: `A market crash is a sale.`, isFact: true, explain: `Consumers stock up when the supermarket has a sale, and run away when markets do. Leo does the opposite.` },
+        { text: `A bargain alone is enough to make money.`, isFact: false, explain: `There are lots of bargains. Leo says a profitable deal needs a bargain AND change: something improving that turns the bargain into an opportunity.` },
         { text: `If a great deal is on the front page, it's usually too late.`, isFact: true, explain: `The crowd that shows up late is the one that gets hurt. "There is always another wave."` },
       ],
     },
@@ -25,9 +25,9 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Ten minutes a month`,
       html:
-        `<p>Robert picks a neighbourhood he might invest in and jogs, walks or drives it for about ten minutes a month, sometimes for a year. <strong>It's the repetition that makes him notice small changes.</strong></p>` +
+        `<p>Leo picks a neighbourhood he might invest in and jogs, walks or drives it for about ten minutes a month, sometimes for a year. <strong>It's the repetition that makes him notice small changes.</strong></p>` +
         `<p>He looks for For Sale signs that have been up a long time (the seller may deal). He watches moving trucks and talks to the drivers. He talks to postal workers, who know an area well. He finds an area the news has scared everyone away from, and waits for signs of it changing for the better. He asks new shops why they're moving in.</p>` +
-        `<p>And he looks in the right places: his neighbour bought from an agent who owned no property herself. Robert bought at a foreclosure auction, after a $500 class. The neighbour said he couldn't afford the class, or the time. He's still waiting for the price to go up.</p>`,
+        `<p>And he looks in the right places: his neighbour bought from an agent who owned no property herself. Leo bought at a foreclosure auction, after a $500 class. The neighbour said he couldn't afford the class, or the time. He's still waiting for the price to go up.</p>`,
     },
   ],
   apply: {
@@ -35,14 +35,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `fillBlank`,
-        prompt: `Robert's rule.`,
+        prompt: `Leo's rule.`,
         template: `Profits are made in the [[1]], not in the [[2]].`,
         blanks: [[`buying`], [`selling`]],
         distractors: [`waiting`, `saving`],
       },
       {
         kind: `mcq`,
-        prompt: `What two things does Robert say a profitable deal needs?`,
+        prompt: `What two things does Leo say a profitable deal needs?`,
         options: [
           { text: `A bargain and change` },
           { text: `A loan and luck`, why: `He said a bargain and change.` },
@@ -63,13 +63,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `How many minutes a month does Robert spend watching a neighbourhood? (a number)`,
+        prompt: `How many minutes a month does Leo spend watching a neighbourhood? (a number)`,
         answers: [`10`, `ten`],
         placeholder: `A number`,
       },
       {
         kind: `mcq`,
-        prompt: `Robert's neighbour paid $100,000 for a condo. What did Robert pay for the identical one next door?`,
+        prompt: `Leo's neighbour paid $100,000 for a condo. What did Leo pay for the identical one next door?`,
         options: [
           { text: `$100,000`, why: `Half that.` },
           { text: `$50,000` },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `findBug`,
-        prompt: `Which habit would Robert say keeps consumers poor?`,
+        prompt: `Which habit would Leo say keeps consumers poor?`,
         lines: [`Watch an area for signs of change.`, `Wait for prices to rise, then rush in.`, `Shop where the bargains are, like auctions.`],
         bug: 1,
         fix: `Buy when it's on sale, not when everyone's excited.`,
@@ -87,18 +87,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Robert's neighbourhood habit.`,
+        prompt: `Leo's neighbourhood habit.`,
         lines: [`Pick an area`, `Walk it ten minutes a month`, `Notice signs, trucks and new shops`, `Talk to people who know it`, `Act when bargain meets change`],
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's surfing line.`,
+        prompt: `Build Leo's surfing line.`,
         tiles: [`There`, `is`, `always`, `another`, `wave.`],
         distractors: [`never`],
       },
       {
         kind: `mcq`,
-        prompt: `Why did Robert pay $500 for a class his neighbour wouldn't?`,
+        prompt: `Why did Leo pay $500 for a class his neighbour wouldn't?`,
         options: [
           { text: `He had more money`, why: `He saw it as an investment.` },
           { text: `It was required by law`, why: `It was his choice.` },
@@ -124,9 +124,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Like a surfer`,
-    summary: `Smart investors don't time the markets, Robert says. Like surfers, they get in position for the next swell. Buying what isn't popular is frightening, so timid investors follow the crowd, or let greed pull them in after the wise money has left. "Wise investors buy an investment when it's not popular. They know their profits are made when they buy."`,
+    summary: `Smart investors don't time the markets, Leo says. Like surfers, they get in position for the next swell. Buying what isn't popular is frightening, so timid investors follow the crowd, or let greed pull them in after the wise money has left. "Wise investors buy an investment when it's not popular. They know their profits are made when they buy."`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Getting Started step 3 and the to-do list: "profits are made in the buying, not in the selling", the toilet-paper sale vs market crashes, a bargain plus change, jogging an area ten minutes a month (long-standing signs, moving trucks, postal carriers, scary-news areas, new retailers), the neighbour's $100,000 condo vs Robert's $50,000 at a foreclosure auction after a $500 class, front-page deals being too late, "there is always another wave", not timing the market. Retold in our own words.`,
+  notes: `Source: source book, Getting Started step 3 and the to-do list: "profits are made in the buying, not in the selling", the toilet-paper sale vs market crashes, a bargain plus change, jogging an area ten minutes a month (long-standing signs, moving trucks, postal carriers, scary-news areas, new retailers), the neighbour's $100,000 condo vs Leo's $50,000 at a foreclosure auction after a $500 class, front-page deals being too late, "there is always another wave", not timing the market. Retold in our own words.`,
 };
 
 export default lesson;

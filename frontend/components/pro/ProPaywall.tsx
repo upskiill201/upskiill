@@ -41,6 +41,7 @@ import {
   newId,
   proApi,
   trackPaywall,
+  trackPaywallOnExit,
   type ExitReason,
   type ExitRoute,
   type OfferView,
@@ -189,7 +190,9 @@ export default function ProPaywall({
   const [plans, setPlans] = useState<ProPlans | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [view, setView] = useState<View>('plans');
-  const [selected, setSelected] = useState<ProPlan>('YEARLY');
+  // Onboarding opens on Monthly (founder, 2026-12-13): the smaller number
+  // first. Every other moment still opens on the yearly saving.
+  const [selected, setSelected] = useState<ProPlan>(moment === 'ONBOARDING' ? 'MONTHLY' : 'YEARLY');
   const [sheet, setSheet] = useState<SheetPlan | null>(null);
   const [offer, setOffer] = useState<OfferView | null>(null);
   const [failure, setFailure] = useState<SheetFailure | null>(null);
@@ -204,7 +207,17 @@ export default function ProPaywall({
   const viewed = useRef(false);
 
   const track = useCallback(
-    (type: PaywallEventType, extra: { plan?: ProPlan; offerId?: string; attemptId?: string; errorCode?: string; declineCode?: string } = {}) => {
+    (
+      type: PaywallEventType,
+      extra: {
+        plan?: ProPlan;
+        offerId?: string;
+        attemptId?: string;
+        errorCode?: string;
+        declineCode?: string;
+        meta?: Record<string, unknown>;
+      } = {},
+    ) => {
       captureEvent(`paywall_${type.toLowerCase()}`, { moment, ...extra });
       return trackPaywall({ sessionId, moment, type, ...extra });
     },
@@ -229,9 +242,117 @@ export default function ProPaywall({
   useEffect(() => {
     if (!plans || viewed.current) return;
     viewed.current = true;
-    void track('VIEW');
+    shownAt.current = Date.now();
+    void track('VIEW', { meta: { trialEligible: !!plans.trialEligible, checkoutReady: plans.checkoutReady } });
     playWhoosh('up');
   }, [plans, track]);
+
+  // ── Everything else people do here (founder, 2026-12-13) ────────────────
+  // How far they scroll, whether the plans and the trial timeline were ever
+  // on screen, leaving the app and coming back, and how long they stayed.
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const plansRef = useRef<HTMLDivElement | null>(null);
+  const timelineRef = useRef<HTMLDivElement | null>(null);
+  const shownAt = useRef(0);
+  const maxDepth = useRef(0);
+  const depthSent = useRef(new Set<number>());
+  const seen = useRef(new Set<string>());
+  const hiddenAt = useRef<number | null>(null);
+  const live = useRef({ view: 'plans' as string, selected: 'YEARLY' as ProPlan });
+  live.current = { view, selected };
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!plans || !el) return;
+    const onScroll = () => {
+      const room = el.scrollHeight - el.clientHeight;
+      const depth = room <= 0 ? 100 : Math.round((el.scrollTop / room) * 100);
+      if (depth > maxDepth.current) maxDepth.current = depth;
+      for (const mark of [25, 50, 75, 100]) {
+        if (depth >= mark && !depthSent.current.has(mark)) {
+          depthSent.current.add(mark);
+          void track('SCROLL_DEPTH', { meta: { depth: mark, ms: Date.now() - shownAt.current } });
+        }
+      }
+    };
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, [plans, track]);
+
+  useEffect(() => {
+    if (!plans || view !== 'plans' || typeof IntersectionObserver === 'undefined') return;
+    const targets: [Element | null, 'PLANS_SEEN' | 'TIMELINE_SEEN'][] = [
+      [plansRef.current, 'PLANS_SEEN'],
+      [timelineRef.current, 'TIMELINE_SEEN'],
+    ];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const type = (e.target as HTMLElement).dataset.seen as 'PLANS_SEEN' | 'TIMELINE_SEEN' | undefined;
+          if (!type || !e.isIntersecting || seen.current.has(type)) continue;
+          seen.current.add(type);
+          void track(type, { meta: { ms: Date.now() - shownAt.current } });
+        }
+      },
+      { threshold: 0.6 },
+    );
+    for (const [el, type] of targets) {
+      if (!el || seen.current.has(type)) continue;
+      (el as HTMLElement).dataset.seen = type;
+      io.observe(el);
+    }
+    return () => io.disconnect();
+  }, [plans, view, track]);
+
+  useEffect(() => {
+    if (!plans) return;
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        hiddenAt.current = Date.now();
+        trackPaywallOnExit({
+          sessionId,
+          moment,
+          type: 'APP_HIDDEN',
+          plan: live.current.selected,
+          meta: { view: live.current.view, ms: Date.now() - shownAt.current, maxDepth: maxDepth.current },
+        });
+      } else if (hiddenAt.current !== null) {
+        void track('APP_RETURN', { meta: { awayMs: Date.now() - hiddenAt.current, view: live.current.view } });
+        hiddenAt.current = null;
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [plans, sessionId, moment, track]);
+
+  // Leaving the paywall for good (it unmounts, or the page itself goes).
+  useEffect(() => {
+    if (!plans) return;
+    let sent = false;
+    const leave = (how: string) => {
+      if (sent) return;
+      sent = true;
+      trackPaywallOnExit({
+        sessionId,
+        moment,
+        type: 'SCREEN_LEFT',
+        plan: live.current.selected,
+        meta: {
+          how,
+          view: live.current.view,
+          ms: Date.now() - shownAt.current,
+          maxDepth: maxDepth.current,
+          seen: [...seen.current],
+        },
+      });
+    };
+    const onPageHide = () => leave('page_closed');
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.removeEventListener('pagehide', onPageHide);
+      leave('left_screen');
+    };
+  }, [plans, sessionId, moment]);
 
   useEffect(() => {
     if (showClose) return;
@@ -445,8 +566,16 @@ export default function ProPaywall({
           <button
             type="button"
             className={`${styles.cta} ${styles.ctaGreen}`}
-            onClick={() => openSheet(selected)}
-            disabled={!plans.checkoutReady}
+            onClick={() => {
+              void track('CTA_TAP', {
+                plan: selected,
+                meta: { enabled: plans.checkoutReady, ms: Date.now() - shownAt.current, maxDepth: maxDepth.current },
+              });
+              if (!plans.checkoutReady) return;
+              openSheet(selected);
+            }}
+            aria-disabled={!plans.checkoutReady}
+            data-disabled={!plans.checkoutReady || undefined}
           >
             {ctaFor({ trial: trialEligible, trialDays, plan: selected, dueTodayMinor: chosen.priceMinor })}
           </button>
@@ -454,7 +583,7 @@ export default function ProPaywall({
             {!plans.checkoutReady
               ? 'Card payments are switched off in this environment.'
               : trialEligible
-                ? `No charge today. ${formatPrice(chosen.priceMinor)} on ${formatDay(trialEnd)}. Cancel anytime in 2 taps.`
+                ? `You pay us nothing today. Only pay ${formatPrice(chosen.priceMinor)} on ${formatDay(trialEnd)}. Cancel anytime in 2 taps.`
                 : 'Cancel anytime in 2 taps.'}
           </p>
           {plans.mobileMoney.enabled && (
@@ -478,6 +607,7 @@ export default function ProPaywall({
       onClose={view === 'plans' ? close : () => onDismiss('closed')}
       showClose={!locked && showClose && view !== 'success'}
       dock={dock}
+      scrollRef={scrollRef}
     >
       <AnimatePresence mode="wait">
         <motion.div
@@ -561,12 +691,12 @@ export default function ProPaywall({
                 </ul>
               </section>
 
-              <div className={styles.planCards} role="radiogroup" aria-label="Choose a plan">
+              <div ref={plansRef} className={styles.planCards} role="radiogroup" aria-label="Choose a plan">
                 <PlanCard
                   active={selected === 'YEARLY'}
                   onClick={() => {
+                    if (selected !== 'YEARLY') void track('PLAN_SELECT', { plan: 'YEARLY', meta: { from: selected } });
                     setSelected('YEARLY');
-                    void track('PLAN_SELECT', { plan: 'YEARLY' });
                   }}
                   label="Yearly"
                   badge={yearly.savingsPct > 0 ? `Best value · Save ${yearly.savingsPct}%` : 'Best value'}
@@ -577,8 +707,8 @@ export default function ProPaywall({
                 <PlanCard
                   active={selected === 'MONTHLY'}
                   onClick={() => {
+                    if (selected !== 'MONTHLY') void track('PLAN_SELECT', { plan: 'MONTHLY', meta: { from: selected } });
                     setSelected('MONTHLY');
-                    void track('PLAN_SELECT', { plan: 'MONTHLY' });
                   }}
                   label="Monthly"
                   price={`${formatPrice(monthly.priceMinor)}/mo`}
@@ -587,23 +717,25 @@ export default function ProPaywall({
               </div>
 
               {trialEligible && (
-                <TrialTimeline
-                  trialDays={trialDays}
-                  reminder={reminder}
-                  charge={trialEnd}
-                  amount={formatPrice(chosen.priceMinor)}
-                  interval={selected === 'YEARLY' ? 'year' : 'month'}
-                />
+                <div ref={timelineRef}>
+                  <TrialTimeline
+                    trialDays={trialDays}
+                    reminder={reminder}
+                    charge={trialEnd}
+                    amount={formatPrice(chosen.priceMinor)}
+                    interval={selected === 'YEARLY' ? 'year' : 'month'}
+                  />
+                </div>
               )}
 
               {renewalNote && <p className={styles.fine}>{renewalNote}</p>}
               <p className={styles.fine}>
                 Teyro Pro renews automatically until you cancel. Manage or cancel anytime in Settings.{' '}
-                <a href="/terms" target="_blank" rel="noreferrer">
+                <a href="/terms" target="_blank" rel="noreferrer" onClick={() => void track('TERMS_OPEN')}>
                   Terms
                 </a>{' '}
                 ·{' '}
-                <a href="/privacy" target="_blank" rel="noreferrer">
+                <a href="/privacy" target="_blank" rel="noreferrer" onClick={() => void track('PRIVACY_OPEN')}>
                   Privacy
                 </a>
               </p>
@@ -861,6 +993,7 @@ export default function ProPaywall({
               initialPlan={selected}
               onBack={() => setView('plans')}
               onPro={(status) => onSucceeded(status, false)}
+              onStep={(step, meta) => void track('MOBILE_MONEY_STEP', { meta: { step, ...meta } })}
             />
           )}
 
@@ -937,6 +1070,9 @@ export default function ProPaywall({
           paywallSessionId={sessionId}
           onClose={onSheetClosed}
           onSubmit={(attemptId) => void track('PAYMENT_SUBMIT', { plan: sheet.plan, attemptId, offerId: sheet.offerId })}
+          onCardError={(message, code) =>
+            void track('CARD_ERROR', { plan: sheet.plan, errorCode: code ?? undefined, meta: { message: message.slice(0, 160) } })
+          }
           onSuccess={onSucceeded}
           onFailed={onFailed}
           onTrialUsed={() => {
@@ -954,12 +1090,15 @@ function Shell({
   onClose,
   showClose,
   dock,
+  scrollRef,
 }: {
   children: React.ReactNode;
   onClose: () => void;
   showClose: boolean;
   /** Pinned below the scroll (the plans view's button). */
   dock?: React.ReactNode;
+  /** The scrolling area, so the paywall can see how far people read. */
+  scrollRef?: React.Ref<HTMLDivElement>;
 }) {
   return (
     <div className={styles.backdrop} role="dialog" aria-modal="true" aria-label="Teyro Pro">
@@ -979,7 +1118,9 @@ function Shell({
           </motion.button>
         )}
       </AnimatePresence>
-      <div className={`${styles.scroll} ${dock ? styles.scrollDocked : ''}`}>{children}</div>
+      <div ref={scrollRef} className={`${styles.scroll} ${dock ? styles.scrollDocked : ''}`}>
+        {children}
+      </div>
       {dock}
     </div>
   );
@@ -1025,9 +1166,9 @@ function PlanCard(props: {
 /** Playbook: remove the fear of forgetting to cancel, right on the paywall. */
 function TrialTimeline(props: { trialDays: number; reminder: Date; charge: Date; amount: string; interval: string }) {
   const steps = [
-    { art: 'gift' as ArtName, title: 'Today', body: 'Every course opens. No limits, unlimited hearts.' },
+    { art: 'gift' as ArtName, title: 'Today', body: 'You pay nothing, you start learning. No limits, unlimited hearts.' },
     { art: 'bell' as ArtName, title: formatDay(props.reminder), body: 'We remind you your trial ends in 2 days.' },
-    { art: 'card' as ArtName, title: formatDay(props.charge), body: `You're charged ${props.amount}/${props.interval}. Cancel anytime before.` },
+    { art: 'card' as ArtName, title: formatDay(props.charge), body: `You pay ${props.amount}/${props.interval}. Cancel anytime before.` },
   ];
   return (
     <ol className={styles.timeline} aria-label="How your free trial works">

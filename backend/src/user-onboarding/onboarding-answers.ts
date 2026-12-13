@@ -19,16 +19,9 @@ export const ONBOARDING_SCHEMA_VERSION = 3;
 // outcome first, then a category and a real course, and plays that course's
 // first lesson before signup.
 
-export const GOAL_IDS = [
-  'tech-job',
-  'grow-at-work',
-  'build-my-own',
-  'money',
-  'lead-team',
-  'speak-confidently',
-  'keep-up-ai',
-  'stay-sharp',
-] as const;
+// Goals now come per topic: see onboarding-goals.ts.
+import { GOAL_IDS } from './onboarding-goals';
+export { GOAL_IDS };
 
 export const SITUATIONS = [
   'job-hunting',

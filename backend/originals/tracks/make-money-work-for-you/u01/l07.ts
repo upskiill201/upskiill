@@ -4,11 +4,11 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l07',
   title: `Choose Your Thoughts`,
-  summary: `"Can you tell the difference between emotions thinking and the head thinking?" Mike asked. "Oh yes," said rich dad. "I hear it all the time." Here's how to hear it too, and the one question that switches your head back on.`,
+  summary: `"Can you tell the difference between emotions thinking and the head thinking?" Danny asked. "Oh yes," said Mr. Grant. "I hear it all the time." Here's how to hear it too, and the one question that switches your head back on.`,
   minutes: 12,
   outcomes: [
     `Recognise money sentences that are emotions doing the thinking`,
-    `Use rich dad's question to break an emotional reaction`,
+    `Use Mr. Grant's question to break an emotional reaction`,
     `Be an observer of your emotions, not a reactor`,
   ],
   learn: [
@@ -18,9 +18,9 @@ const lesson: OriginalLesson = {
       text: `"Well, everyone has to work." "The rich are crooks." "I'll get another job. I deserve this raise. You can't push me around." "I like this job because it's secure." Nobody asks: "Is there something I'm missing here?"`,
       hotspots: [
         { phrase: `everyone has to work`, note: `Fear, dressed up as fact. It stops the question "Is there another way?" before it starts.` },
-        { phrase: `The rich are crooks`, note: `A reason not to learn from them. Rich dad heard it about himself, and used it as a teaching moment.` },
+        { phrase: `The rich are crooks`, note: `A reason not to learn from them. Mr. Grant heard it about himself, and used it as a teaching moment.` },
         { phrase: `I'll get another job`, note: `The knee-jerk answer when life pushes: quit and find the same trap with a different sign on the door.` },
-        { phrase: `it's secure`, note: `Fear choosing. Rich dad said thinking a job makes you secure is lying to yourself.` },
+        { phrase: `it's secure`, note: `Fear choosing. Mr. Grant said thinking a job makes you secure is lying to yourself.` },
         { phrase: `Is there something I'm missing here?`, note: `The question that breaks through emotional thinking and gives you time to think clearly.` },
       ],
     },
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         text: `You notice the fear, admit it, and ask: "Is working harder at this the best solution to this problem?" Then you decide.`,
       },
       notes: [
-        `Rich dad: "Be an observer, not a reactor, to your emotions. Most people don't know it's their emotions doing the thinking."`,
+        `Mr. Grant: "Be an observer, not a reactor, to your emotions. Most people don't know it's their emotions doing the thinking."`,
         `He called fear and greed the briar patch: confronting them by choosing your thoughts is the way out.`,
       ],
     },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What did rich dad mean by "be an observer, not a reactor"?`,
+        prompt: `What did Mr. Grant mean by "be an observer, not a reactor"?`,
         options: [
           { text: `Never feel fear or greed`, why: `He said that would be a waste of time: emotions make us human.` },
           { text: `Notice the emotion, then do your own thinking` },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad on emotions.`,
+        prompt: `Mr. Grant on emotions.`,
         template: `Your emotions are your emotions, but you have got to learn to do your own [[1]].`,
         blanks: [[`thinking`]],
         distractors: [`feeling`, `spending`],
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What did rich dad call "the briar patch"?`,
+        prompt: `What did Mr. Grant call "the briar patch"?`,
         options: [
           { text: `A dangerous investment`, why: `It's inside us, not in the market.` },
           { text: `School`, why: `Not school.` },
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `Finish rich dad's question: "Is working harder at this the best ______ to this problem?" (one word)`,
+        prompt: `Finish Mr. Grant's question: "Is working harder at this the best ______ to this problem?" (one word)`,
         answers: [`solution`],
         placeholder: `One word`,
       },
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `"I need to find a job." Rich dad said that sentence is most likely what?`,
+        prompt: `"I need to find a job." Mr. Grant said that sentence is most likely what?`,
         options: [
           { text: `An emotion doing the thinking: fear of not having money` },
           { text: `Always a mistake`, why: `People do need money for bills. The point is who's deciding.` },
@@ -137,9 +137,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `The Tar Baby`,
-    summary: `Rich dad used the old Brer Rabbit story. Most people have only one problem in mind, and it's short-term: the bills at the end of the month. That's the Tar Baby they're stuck to. Money, or really fear and ignorance about money, controls their lives. So they do as their parents did, without ever asking "Is there another way?"`,
+    summary: `Mr. Grant used the old Brer Rabbit story. Most people have only one problem in mind, and it's short-term: the bills at the end of the month. That's the Tar Baby they're stuck to. Money, or really fear and ignorance about money, controls their lives. So they do as their parents did, without ever asking "Is there another way?"`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 1: "Can you tell the difference between emotions thinking and the head thinking?"; the overheard lines ("everyone has to work", "the rich are crooks", "I'll get another job, I deserve this raise", "I like this job because it's secure"); "Is there something I'm missing here?"; be an observer not a reactor; "I need to find a job" as fear thinking; the briar patch and Tar Baby; "Is working harder at this the best solution to this problem?". Retold in our own words.`,
+  notes: `Source: source book, Lesson 1: "Can you tell the difference between emotions thinking and the head thinking?"; the overheard lines ("everyone has to work", "the rich are crooks", "I'll get another job, I deserve this raise", "I like this job because it's secure"); "Is there something I'm missing here?"; be an observer not a reactor; "I need to find a job" as fear thinking; the briar patch and Tar Baby; "Is working harder at this the best solution to this problem?". Retold in our own words.`,
 };
 
 export default lesson;

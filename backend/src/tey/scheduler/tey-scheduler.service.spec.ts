@@ -9,6 +9,7 @@ import { TeyDeliveryService } from '../delivery/tey-delivery.service';
 import { CourseUnlockJourney } from '../notify/course-unlock.journey';
 import { FirstLessonJourney } from '../notify/first-lesson.journey';
 import { ProBillingJourney } from '../notify/pro-billing.journey';
+import { ProAccessService } from '../../pro/pro-access.service';
 
 const learner = (
   over: Partial<LearnerStateSnapshot> = {},
@@ -69,6 +70,7 @@ describe('TeySchedulerService', () => {
   };
   let prisma: any;
   let unlockJourney: { process: jest.Mock };
+  let proAccess: { isSubscriber: jest.Mock };
   const originalEnv = { ...process.env };
 
   beforeEach(async () => {
@@ -101,7 +103,12 @@ describe('TeySchedulerService', () => {
       },
       teyDelivery: { create: jest.fn().mockResolvedValue({}) },
       teyNotificationPrefs: { findUnique: jest.fn().mockResolvedValue(null) },
+      teyScheduledAction: { updateMany: jest.fn().mockResolvedValue({ count: 3 }) },
+      $executeRaw: jest.fn().mockResolvedValue(0),
+      $queryRaw: jest.fn().mockResolvedValue([]),
     };
+    // Existing cases are all subscribers (trial or paid).
+    proAccess = { isSubscriber: jest.fn().mockResolvedValue(true) };
     unlockJourney = { process: jest.fn().mockResolvedValue({ sent: true }) };
 
     const moduleRef = await Test.createTestingModule({
@@ -115,6 +122,7 @@ describe('TeySchedulerService', () => {
         { provide: CourseUnlockJourney, useValue: unlockJourney },
         { provide: FirstLessonJourney, useValue: { process: jest.fn().mockResolvedValue({ sent: true }) } },
         { provide: ProBillingJourney, useValue: { process: jest.fn().mockResolvedValue({ sent: true }) } },
+        { provide: ProAccessService, useValue: proAccess },
       ],
     }).compile();
 
@@ -393,6 +401,62 @@ describe('TeySchedulerService', () => {
       (actions.claimDue as jest.Mock).mockRejectedValue(new Error('db down'));
 
       await expect(service.scheduledTick()).resolves.toBeUndefined();
+    });
+  });
+  describe('subscribers only', () => {
+    it('planFor does no decision work for a non-subscriber and empties their queue', async () => {
+      proAccess.isSubscriber.mockResolvedValue(false);
+      await expect(service.planFor('u1')).resolves.toBe(0);
+      expect(learnerState.get).not.toHaveBeenCalled();
+      expect(actions.upsertIntent).not.toHaveBeenCalled();
+      expect(prisma.teyScheduledAction.updateMany).toHaveBeenCalledWith({
+        where: { userId: 'u1', status: 'PENDING', ruleId: { notIn: ['PRO_BILLING'] } },
+        data: { status: 'CANCELLED', skipReason: 'NOT_SUBSCRIBER' },
+      });
+    });
+
+    it('planFor plans as before for a subscriber (trial or paid)', async () => {
+      const n = await service.planFor('u1', learner());
+      expect(n).toBeGreaterThan(0);
+      expect(actions.upsertIntent).toHaveBeenCalled();
+      expect(prisma.teyScheduledAction.updateMany).not.toHaveBeenCalled();
+    });
+
+    it('a due reminder for a non-subscriber is skipped before any projection', async () => {
+      proAccess.isSubscriber.mockResolvedValue(false);
+      (actions.claimDue as jest.Mock).mockResolvedValue([dueAction()]);
+      const summary = await service.tick();
+      expect(summary.skipReasons).toEqual({ NOT_SUBSCRIBER: 1 });
+      expect(actions.markSkipped).toHaveBeenCalledWith('a1', 'NOT_SUBSCRIBER');
+      expect(learnerState.project).not.toHaveBeenCalled();
+      expect(delivery.deliver).not.toHaveBeenCalled();
+    });
+
+    it('a due reminder for a subscriber is still delivered', async () => {
+      process.env.TEY_DELIVERY_ENABLED = 'true';
+      (actions.claimDue as jest.Mock).mockResolvedValue([dueAction()]);
+      const summary = await service.tick();
+      expect(summary.sent).toBe(1);
+    });
+
+    it('Pro billing steps still run for a non-subscriber', async () => {
+      proAccess.isSubscriber.mockResolvedValue(false);
+      (actions.claimDue as jest.Mock).mockResolvedValue([dueAction({ ruleId: 'PRO_BILLING' })]);
+      const summary = await service.tick();
+      expect(summary.sent).toBe(1);
+      expect(proAccess.isSubscriber).not.toHaveBeenCalled();
+    });
+
+    it('reseed drains non-subscriber queues and only reseeds subscribers', async () => {
+      process.env.TEY_SCHEDULER_ENABLED = 'true';
+      await service.reseedPlanners();
+      expect(prisma.$executeRaw).toHaveBeenCalledTimes(1);
+      const cleanupSql = (prisma.$executeRaw.mock.calls[0][0] as string[]).join('?');
+      expect(cleanupSql).toContain('NOT_SUBSCRIBER');
+      const reseedSql = (prisma.$queryRaw.mock.calls[0][0] as string[]).join('?');
+      expect(reseedSql).toContain('EXISTS (');
+      const values = prisma.$queryRaw.mock.calls[0].slice(1);
+      expect(JSON.stringify(values)).toContain('pro_subscriptions');
     });
   });
 });

@@ -147,6 +147,7 @@ export async function trialEligibleFor(prisma: PrismaService, userId: string): P
 @Injectable()
 export class ProAccessService {
   private readonly cache = new Map<string, { value: ProAccess; expiresAt: number }>();
+  private readonly subscriberCache = new Map<string, { value: boolean; expiresAt: number }>();
 
   constructor(private readonly prisma: PrismaService) {}
 
@@ -194,6 +195,38 @@ export class ProAccessService {
     ]);
   }
 
+  /**
+   * Subscriber = a live trial or paid subscription (card or Mobile Money),
+   * judged by evaluateProAccess. Ambassador Pro does NOT count. Only
+   * subscribers get Tey's automations, push and lesson-reminder emails
+   * (founder, 2026-12-13: server cost). Cached like getAccess.
+   */
+  async isSubscriber(userId: string): Promise<boolean> {
+    const hit = this.subscriberCache.get(userId);
+    if (hit && hit.expiresAt > Date.now()) return hit.value;
+    const subs = await this.prisma.proSubscription.findMany({
+      where: { userId, status: { in: LIVE_PRO_STATUSES } },
+    });
+    const now = new Date();
+    const value = subs.some((s) => evaluateProAccess(s, now).isPro);
+    this.subscriberCache.set(userId, {
+      value,
+      expiresAt: Date.now() + (value ? POSITIVE_TTL_MS : NEGATIVE_TTL_MS),
+    });
+    return value;
+  }
+
+  /** Bulk isSubscriber for scans and fan-outs; bypasses the cache. */
+  async subscribersAmong(userIds: string[]): Promise<Set<string>> {
+    const ids = [...new Set(userIds)];
+    if (ids.length === 0) return new Set();
+    const subs = await this.prisma.proSubscription.findMany({
+      where: { userId: { in: ids }, status: { in: LIVE_PRO_STATUSES } },
+    });
+    const now = new Date();
+    return new Set(subs.filter((s) => evaluateProAccess(s, now).isPro).map((s) => s.userId));
+  }
+
   /** Can this learner start a free trial at all? See trialEligibleFor. */
   trialEligible(userId: string): Promise<boolean> {
     return trialEligibleFor(this.prisma, userId);
@@ -202,5 +235,6 @@ export class ProAccessService {
   /** Called whenever a subscription row changes. */
   invalidate(userId: string): void {
     this.cache.delete(userId);
+    this.subscriberCache.delete(userId);
   }
 }

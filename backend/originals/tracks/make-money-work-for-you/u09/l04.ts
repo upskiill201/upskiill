@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l04',
   title: `Criticise or Analyse`,
-  summary: `Mention real estate and someone always says "I don't want to fix toilets." Robert wants to fire back: "What makes you think I want to?" Rich dad said your I-don't-wants hold the key to your success. Here's how.`,
+  summary: `Mention real estate and someone always says "I don't want to fix toilets." Leo wants to fire back: "What makes you think I want to?" Mr. Grant said your I-don't-wants hold the key to your success. Here's how.`,
   minutes: 12,
   outcomes: [
     `Tell criticising from analysing`,
@@ -17,9 +17,9 @@ const lesson: OriginalLesson = {
       title: `"I don't want to fix toilets"`,
       text: `Cynics criticise, and winners analyse. When someone says "I don't want to fix toilets", they're saying a toilet is more important than what they want. I don't want to fix toilets either, so I shop hard for a great property manager. In the stock market, people say "I don't want to lose money." What makes them think I do? A stop can sell automatically if the price begins to drop.`,
       hotspots: [
-        { phrase: `Cynics criticise, and winners analyse`, note: `Rich dad's saying. Criticism blinds you; analysis opens your eyes. And finding what others miss is the key to any success.` },
-        { phrase: `a toilet is more important than what they want`, note: `Robert talks about freedom from the Rat Race, and they focus on toilets. That thought pattern, he says, keeps most people poor.` },
-        { phrase: `a great property manager`, note: `Finding one is more important to Robert than the property: cash flow goes up, he can buy more, and managers often hear of deals first.` },
+        { phrase: `Cynics criticise, and winners analyse`, note: `Mr. Grant's saying. Criticism blinds you; analysis opens your eyes. And finding what others miss is the key to any success.` },
+        { phrase: `a toilet is more important than what they want`, note: `Leo talks about freedom from the Rat Race, and they focus on toilets. That thought pattern, he says, keeps most people poor.` },
+        { phrase: `a great property manager`, note: `Finding one is more important to Leo than the property: cash flow goes up, he can buy more, and managers often hear of deals first.` },
         { phrase: `A stop`, note: `An instruction that sells your stock automatically if the price falls, limiting losses. "A great tool for those who are terrified of losing."` },
       ],
     },
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: `narrator`, text: `At 66, Harlan Sanders lost his business and was living on his Social Security cheque. It wasn't enough. He went around the country selling his fried chicken recipe.` },
         { speaker: `narrator`, text: `He was turned down 1,009 times before someone said yes. He became a multimillionaire at an age when most people are quitting.` },
-        { speaker: `narrator`, text: `So when you're in doubt and feeling a little afraid, rich dad said, do what Colonel Sanders did to his little chicken. He fried it.` },
+        { speaker: `narrator`, text: `So when you're in doubt and feeling a little afraid, Mr. Grant said, do what Colonel Sanders did to his little chicken. He fried it.` },
       ],
     },
   ],
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's saying.`,
+        prompt: `Mr. Grant's saying.`,
         template: `Cynics [[1]], and winners [[2]].`,
         blanks: [[`criticize`, `criticise`], [`analyze`, `analyse`]],
         distractors: [`complain`, `guess`],
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `How did Robert solve his own "I don't want to fix toilets"?`,
+        prompt: `How did Leo solve his own "I don't want to fix toilets"?`,
         options: [
           { text: `He shopped hard for a great property manager` },
           { text: `He stopped buying property`, why: `He bought more.` },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build rich dad's line.`,
+        prompt: `Build Mr. Grant's line.`,
         tiles: [`I-don't-wants`, `hold`, `the`, `key`, `to`, `your`, `success.`],
         distractors: [`failure.`],
       },
@@ -126,9 +126,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `The friend at the gas station`,
-    summary: `A worrying friend showed Robert stats on why oil prices would rise. He complained; Robert looked for an undervalued oil company and bought 15,000 shares at 65 cents. Within months they hit over $3, while the friend was still complaining at the pump. Same information. One criticised, one analysed.`,
+    summary: `A worrying friend showed Leo stats on why oil prices would rise. He complained; Leo looked for an undervalued oil company and bought 15,000 shares at 65 cents. Within months they hit over $3, while the friend was still complaining at the pump. Same information. One criticised, one analysed.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Overcoming Cynicism: "cynics never win", "cynics criticize, and winners analyze", "I don't want to fix toilets", "I-don't-wants hold the key to your success", a great property manager, "I don't want to lose money", stops, the friend at the gas station and 15,000 oil shares at 65 cents reaching over $3, Colonel Sanders at 66 turned down 1,009 times, "he fried it". Retold in our own words.`,
+  notes: `Source: source book, Overcoming Cynicism: "cynics never win", "cynics criticize, and winners analyze", "I don't want to fix toilets", "I-don't-wants hold the key to your success", a great property manager, "I don't want to lose money", stops, the friend at the gas station and 15,000 oil shares at 65 cents reaching over $3, Colonel Sanders at 66 turned down 1,009 times, "he fried it". Retold in our own words.`,
 };
 
 export default lesson;

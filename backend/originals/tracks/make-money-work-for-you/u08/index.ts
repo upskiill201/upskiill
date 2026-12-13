@@ -17,7 +17,7 @@ import l10 from './l10';
 const unit: OriginalUnit = {
   key: `u08`,
   title: `Work to Learn`,
-  marker: `Rich dad lesson 6`,
+  marker: `Mr. Grant lesson 6`,
   story: `A Singapore reporter, a better hamburger, and a job chosen for what it teaches.`,
   goal: `Pick work for what it teaches, and learn the skills that multiply the rest.`,
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],

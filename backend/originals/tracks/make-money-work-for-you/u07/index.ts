@@ -17,7 +17,7 @@ import l10 from './l10';
 const unit: OriginalUnit = {
   key: `u07`,
   title: `Make Deals`,
-  marker: `Rich dad lesson 5`,
+  marker: `Mr. Grant lesson 5`,
   story: `Phoenix in a slump, a gingerbread house, and a spooky house with four extra lots.`,
   goal: `See, fund and put together deals: find what others miss, raise money, organise smart people.`,
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],

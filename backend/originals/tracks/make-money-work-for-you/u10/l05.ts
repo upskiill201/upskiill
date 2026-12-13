@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l05',
   title: `Checkpoint: Choose Heroes`,
-  summary: `As a nine-year-old at bat, Robert wasn't Robert. He was a baseball star. He says adults lose that, and it's one of the most powerful ways to learn. Step nine, then a check on your reason, choices, friends and formula.`,
+  summary: `As a nine-year-old at bat, Leo wasn't Leo. He was a baseball star. He says adults lose that, and it's one of the most powerful ways to learn. Step nine, then a check on your reason, choices, friends and formula.`,
   minutes: 14,
   milestone: 'CHECKPOINT',
   outcomes: [
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `"If they can do it, so can I"`,
       html:
-        `<p>As a boy, Robert knew every stat of his baseball heroes. At bat, he pretended to be one of them. Kids on basketball courts still do it. <strong>"Copying or emulating heroes is true power learning."</strong> As adults, he says, we often lose our heroes.</p>` +
+        `<p>As a boy, Leo knew every stat of his baseball heroes. At bat, he pretended to be one of them. Kids on basketball courts still do it. <strong>"Copying or emulating heroes is true power learning."</strong> As adults, he says, we often lose our heroes.</p>` +
         `<p>His adult heroes were investors and deal-makers: he read everything about how they chose investments and put deals together, and when he negotiated or analysed a trend, he did it "as though" they were doing it. "By having heroes, we tap into a tremendous source of raw genius."</p>` +
         `<p>Heroes do more than inspire, he says. <strong>They make things look easy</strong>, and that convinces us we can do it too. "When it comes to investing, too many people make it sound hard. Instead, find heroes who make it look easy."</p>`,
     },
@@ -32,14 +32,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `fillBlank`,
-        prompt: `Robert on heroes.`,
+        prompt: `Leo on heroes.`,
         template: `Copying or emulating heroes is true [[1]] learning.`,
         blanks: [[`power`]],
         distractors: [`slow`, `school`],
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert say heroes do besides inspire us?`,
+        prompt: `What does Leo say heroes do besides inspire us?`,
         options: [
           { text: `Make things look easy` },
           { text: `Give us money`, why: `They make it look easy.` },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `Robert's $385 seminar was in what year? (a number)`,
+        prompt: `Leo's $385 seminar was in what year? (a number)`,
         answers: [`1973`],
         placeholder: `Year`,
       },
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Which saying robs you of time and learning, by Robert's list?`,
+        prompt: `Which saying robs you of time and learning, by Leo's list?`,
         options: [
           { text: `"How can I afford it?"`, why: `That one switches your brain on.` },
           { text: `"What's my reason?"`, why: `That's step one.` },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `The hard one. Your hero made a fortune in property. You've never bought any. What's the Robert move?`,
+        prompt: `The hard one. Your hero made a fortune in property. You've never bought any. What's the Leo move?`,
         options: [
           { text: `Copy their biggest deal tomorrow`, why: `Learn the formula first.` },
           { text: `Study how they started small, learn their formula, and copy the first step` },
@@ -142,9 +142,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Acting "as though"`,
-    summary: `Robert says when he's negotiating, he's subconsciously acting with the bravado of one of his heroes, and when analysing a trend, looking at it as another might. It's the same trick as the nine-year-old at bat. You borrow someone's confidence until it becomes your own.`,
+    summary: `Leo says when he's negotiating, he's subconsciously acting with the bravado of one of his heroes, and when analysing a trend, looking at it as another might. It's the same trick as the nine-year-old at bat. You borrow someone's confidence until it becomes your own.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Getting Started step 9 "Choose heroes: the power of myth": baseball heroes and their stats, pretending at bat, kids on basketball courts, "copying or emulating heroes is true power learning", adult investor heroes, acting as though they were doing it, "tap into a tremendous source of raw genius", "heroes make things look easy", "if they can do it, so can I", "find heroes who make it look easy"; plus review of lessons 1–4. Retold in our own words.`,
+  notes: `Source: source book, Getting Started step 9 "Choose heroes: the power of myth": baseball heroes and their stats, pretending at bat, kids on basketball courts, "copying or emulating heroes is true power learning", adult investor heroes, acting as though they were doing it, "tap into a tremendous source of raw genius", "heroes make things look easy", "if they can do it, so can I", "find heroes who make it look easy"; plus review of lessons 1–4. Retold in our own words.`,
 };
 
 export default lesson;

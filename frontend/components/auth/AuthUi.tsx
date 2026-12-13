@@ -9,6 +9,7 @@
 import React from 'react';
 import { Glyph } from '@/components/art/Glyph';
 import { FaGoogle } from 'react-icons/fa';
+import { InlineSpinner } from './SettingUpPanel';
 import { playSound } from '@/lib/audio/lessonSounds';
 import { playHaptic } from '@/lib/haptics';
 import styles from './Auth.module.css';
@@ -67,19 +68,20 @@ export function SecondaryButton({ children, ...rest }: React.ButtonHTMLAttribute
   );
 }
 
-export function GoogleButton({ onClick, disabled }: { onClick: () => void; disabled?: boolean }) {
+export function GoogleButton({ onClick, disabled, busy = false }: { onClick: () => void; disabled?: boolean; busy?: boolean }) {
   return (
     <SecondaryButton
       type="button"
-      disabled={disabled}
+      disabled={disabled || busy}
+      aria-busy={busy}
       onClick={() => {
         playSound('navTap', 2);
         playHaptic('light', false);
         onClick();
       }}
     >
-      <FaGoogle className={styles.google} aria-hidden="true" />
-      Continue with Google
+      {busy ? <InlineSpinner /> : <FaGoogle className={styles.google} aria-hidden="true" />}
+      {busy ? 'Opening Google…' : 'Continue with Google'}
     </SecondaryButton>
   );
 }

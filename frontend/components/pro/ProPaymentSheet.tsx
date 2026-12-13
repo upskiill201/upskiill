@@ -64,6 +64,8 @@ interface Props {
   onFailed: (failure: SheetFailure, attemptId: string | null) => void;
   onTrialUsed: () => void;
   onSubmit: (attemptId: string) => void;
+  /** A card problem caught before any charge (bad number, incomplete form): for HQ. */
+  onCardError?: (message: string, code: string | null) => void;
 }
 
 export default function ProPaymentSheet(props: Props) {
@@ -118,7 +120,7 @@ export default function ProPaymentSheet(props: Props) {
   );
 }
 
-function SheetBody({ sheet, moment, paywallSessionId, onClose, onSuccess, onFailed, onTrialUsed, onSubmit }: Props) {
+function SheetBody({ sheet, moment, paywallSessionId, onClose, onSuccess, onFailed, onTrialUsed, onSubmit, onCardError }: Props) {
   const stripe = useStripe();
   const elements = useElements();
   const [busy, setBusy] = useState(false);
@@ -139,12 +141,14 @@ function SheetBody({ sheet, moment, paywallSessionId, onClose, onSuccess, onFail
     if (submitError) {
       // Field-level problems (incomplete card) stay inline: no attempt yet.
       setInlineError(submitError.message ?? 'Check your card details.');
+      onCardError?.(submitError.message ?? 'Check your card details.', submitError.code ?? null);
       setBusy(false);
       return;
     }
     const { error: tokenError, confirmationToken } = await stripe.createConfirmationToken({ elements });
     if (tokenError || !confirmationToken) {
       setInlineError(tokenError?.message ?? 'Check your card details.');
+      onCardError?.(tokenError?.message ?? 'Check your card details.', tokenError?.code ?? null);
       setBusy(false);
       return;
     }
@@ -271,7 +275,7 @@ function SheetBody({ sheet, moment, paywallSessionId, onClose, onSuccess, onFail
         disabled={!stripe || !ready || busy}
         onClick={pay}
       >
-        {busy ? 'Confirming…' : sheet.trial ? `Start my ${sheet.trialDays}-day free trial` : `Pay ${formatPrice(sheet.amountMinor)}`}
+        {busy ? 'Confirming…' : sheet.trial ? 'Start my free trial' : `Pay ${formatPrice(sheet.amountMinor)}`}
       </button>
 
       <p className={styles.sheetFine}>

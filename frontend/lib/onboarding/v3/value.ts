@@ -9,7 +9,7 @@
  */
 
 import type { CatalogCourse } from './catalog';
-import type { GoalId } from '../goals';
+import { goalById } from '../goals';
 
 /** Starts with a verb that makes something: those are "what you'll build". */
 // "Make decisions with loops" is a skill, "Make a budget tracker" is a thing:
@@ -84,19 +84,8 @@ export function spanOf(days: number): string {
  * Why this course matters for the goal they picked: a plain statement of
  * what the skill is for, never a promise of a job, a raise or a result.
  */
-const GOAL_WHY: Record<GoalId, string> = {
-  'tech-job': 'Practical skills you can show when you apply, not just a course title on your CV.',
-  'grow-at-work': 'The things that get you noticed at work, practised until they feel natural.',
-  'build-my-own': 'Real things you make yourself, step by step, for your own idea.',
-  money: 'Calmer, clearer money decisions, every month.',
-  'lead-team': 'The moments that make or break a team, rehearsed before they happen.',
-  'speak-confidently': 'Saying what you mean, clearly, when it counts.',
-  'keep-up-ai': 'Using AI with confidence instead of feeling left behind.',
-  'stay-sharp': 'Something new every day that keeps your mind working.',
-};
-
 export function goalWhy(goalId: string | undefined): string | null {
-  return goalId && goalId in GOAL_WHY ? GOAL_WHY[goalId as GoalId] : null;
+  return goalById(goalId)?.why ?? null;
 }
 
 export function day(d: Date) {

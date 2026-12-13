@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l06',
   title: `Stop Digging`,
-  summary: `"Your home is your biggest investment." "Diversify." "Get a safe job." People repeat these lines without asking if they make sense. Robert's father told him about three Japanese powers. The one that matters most here is a mirror.`,
+  summary: `"Your home is your biggest investment." "Diversify." "Get a safe job." People repeat these lines without asking if they make sense. Leo's father told him about three Japanese powers. The one that matters most here is a mirror.`,
   minutes: 12,
   outcomes: [
     `Name the three powers: the sword, the jewel and the mirror`,
@@ -15,17 +15,17 @@ const lesson: OriginalLesson = {
     {
       kind: `myth`,
       statements: [
-        { text: `"Your home is your biggest investment."`, isFact: false, explain: `Rich dad: if your house is your largest investment, you're in trouble. It takes money out every month.` },
+        { text: `"Your home is your biggest investment."`, isFact: false, explain: `Mr. Grant: if your house is your largest investment, you're in trouble. It takes money out every month.` },
         { text: `"You get a tax break for going into greater debt, so it's smart."`, isFact: false, explain: `The deduction covers only interest. You still pay the debt, and everything else, with after-tax money.` },
         { text: `"Work harder and you'll get ahead."`, isFact: false, explain: `Each of the three bosses takes a bigger share of your extra effort.` },
-        { text: `Many money problems come from trying to keep up with the Joneses.`, isFact: true, explain: `Robert's own line. Spending to look like the neighbours is fear of standing out, dressed up as success.` },
+        { text: `Many money problems come from trying to keep up with the Joneses.`, isFact: true, explain: `Leo's own line. Spending to look like the neighbours is fear of standing out, dressed up as success.` },
       ],
     },
     {
       kind: `reading`,
       title: `The sword, the jewel and the mirror`,
       html:
-        `<p>Robert's father told him the Japanese were aware of three powers. <strong>The sword</strong>: the power of weapons. <strong>The jewel</strong>: the power of money ("he who has the gold makes the rules"). <strong>The mirror</strong>: the power of self-knowledge, the most treasured of the three.</p>` +
+        `<p>Leo's father told him the Japanese were aware of three powers. <strong>The sword</strong>: the power of weapons. <strong>The jewel</strong>: the power of money ("he who has the gold makes the rules"). <strong>The mirror</strong>: the power of self-knowledge, the most treasured of the three.</p>` +
         `<p>Most people let the power of money control them. They get up and work harder without asking whether what they do makes sense. If they used the mirror, they'd ask: <strong>"Does this make sense?"</strong></p>` +
         `<p>Instead, they follow the crowd. Why? The same reason people fear public speaking more than death: fear of standing out, of criticism, of ridicule, of being an outcast. <strong>The fear of being different stops people looking for new ways to solve their problems.</strong> So they repeat what they've been told: "Diversify." "Get a bill-consolidation loan." "Mutual funds are safe." "When I get a raise, I'll buy us a bigger house."</p>`,
     },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What did Robert say causes the fear of public speaking?`,
+        prompt: `What did Leo say causes the fear of public speaking?`,
         options: [
           { text: `Fear of ostracism, criticism and standing out` },
           { text: `Lack of practice`, why: `He named social fears.` },
@@ -124,9 +124,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Separate from the crowd`,
-    summary: `By 16, Robert and Mike began to have problems at school. They weren't bad kids. They sat in on rich dad's meetings with bankers, lawyers and accountants, and grew distant from teachers who said money wasn't important. Rich dad hated the words "we have to do it this way because everyone else does". He also hated "can't". To get him to do something, you only had to say "I don't think you can do it."`,
+    summary: `By 16, Leo and Danny began to have problems at school. They weren't bad kids. They sat in on Mr. Grant's meetings with bankers, lawyers and accountants, and grew distant from teachers who said money wasn't important. Mr. Grant hated the words "we have to do it this way because everyone else does". He also hated "can't". To get him to do something, you only had to say "I don't think you can do it."`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: the three Japanese powers (sword, jewel, mirror), the golden rule ("he who has the gold makes the rules"), "Does this make sense?", following the crowd, the dogma list ("diversify", "your home is an asset/your biggest investment", "tax break for greater debt", "get a safe job", "bill-consolidation loan", "mutual funds are safe", "when I get a raise I'll buy a bigger house"), fear of public speaking and ostracism, keeping up with the Joneses, Robert and Mike separating from the crowd at 16, rich dad hating "can't". Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: the three Japanese powers (sword, jewel, mirror), the golden rule ("he who has the gold makes the rules"), "Does this make sense?", following the crowd, the dogma list ("diversify", "your home is an asset/your biggest investment", "tax break for greater debt", "get a safe job", "bill-consolidation loan", "mutual funds are safe", "when I get a raise I'll buy a bigger house"), fear of public speaking and ostracism, keeping up with the Joneses, Leo and Danny separating from the crowd at 16, Mr. Grant hating "can't". Retold in our own words.`,
 };
 
 export default lesson;

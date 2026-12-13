@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l03',
   title: `Two Kinds of Investor`,
-  summary: `Some people buy a computer off the shelf. Others buy parts and build one. Robert says investors split the same way, and rich dad wanted the boys to be the second kind, the one who builds deals instead of buying them.`,
+  summary: `Some people buy a computer off the shelf. Others buy parts and build one. Leo says investors split the same way, and Mr. Grant wanted the boys to be the second kind, the one who builds deals instead of buying them.`,
   minutes: 12,
   outcomes: [
     `Describe the two kinds of investor`,
@@ -24,19 +24,19 @@ const lesson: OriginalLesson = {
         text: `Puts a deal together from pieces, the way someone builds a computer from components. Sometimes it takes years. Sometimes the pieces never come together. This is where the huge wins live, and some huge losses.`,
       },
       notes: [
-        `Rich dad encouraged Robert to be the second type: the more professional investor.`,
-        `If you don't want to learn the skills, Robert says, being a type-one investor is highly recommended.`,
+        `Mr. Grant encouraged Leo to be the second type: the more professional investor.`,
+        `If you don't want to learn the skills, Leo says, being a type-one investor is highly recommended.`,
       ],
     },
     {
       kind: `reading`,
       title: `Three skills`,
       html:
-        `<p>To be the second type, Robert says you need three main skills:</p>` +
+        `<p>To be the second type, Leo says you need three main skills:</p>` +
         `<p><strong>1. Find an opportunity everyone else missed.</strong> See with your mind what others miss with their eyes.</p>` +
         `<p><strong>2. Raise money.</strong> The average person only goes to the bank. There are many other ways.</p>` +
         `<p><strong>3. Organise smart people.</strong> Work with, or hire, people more intelligent than you, and choose your advisers wisely.</p>` +
-        `<p>The next lessons take each skill in turn. Robert's summary: <strong>"Investing is not buying. It's more a case of knowing."</strong></p>`,
+        `<p>The next lessons take each skill in turn. Leo's summary: <strong>"Investing is not buying. It's more a case of knowing."</strong></p>`,
     },
   ],
   apply: {
@@ -64,12 +64,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `The three skills of the type-2 investor, in Robert's order.`,
+        prompt: `The three skills of the type-2 investor, in Leo's order.`,
         lines: [`Find an opportunity others missed`, `Raise money`, `Organise smart people`],
       },
       {
         kind: `mcq`,
-        prompt: `Which type did rich dad want Robert to be?`,
+        prompt: `Which type did Mr. Grant want Leo to be?`,
         options: [
           { text: `Type 1`, why: `He wanted him to create investments.` },
           { text: `Type 2` },
@@ -79,14 +79,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert's summary.`,
+        prompt: `Leo's summary.`,
         template: `Investing is not [[1]]. It's more a case of [[2]].`,
         blanks: [[`buying`], [`knowing`]],
         distractors: [`saving`, `luck`],
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert recommend if you don't want to learn the type-2 skills?`,
+        prompt: `What does Leo recommend if you don't want to learn the type-2 skills?`,
         options: [
           { text: `Being a type-1 investor` },
           { text: `Not investing at all`, why: `He recommends type 1.` },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `Where does the average person go to raise money, according to Robert? (one word: "the ______")`,
+        prompt: `Where does the average person go to raise money, according to Leo? (one word: "the ______")`,
         answers: [`bank`],
         placeholder: `One word`,
       },
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Where do the huge wins (and losses) live, according to Robert?`,
+        prompt: `Where do the huge wins (and losses) live, according to Leo?`,
         options: [
           { text: `In packaged funds`, why: `Those are clean and simple.` },
           { text: `In savings accounts`, why: `No.` },
@@ -132,9 +132,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Your greatest risk`,
-    summary: `Robert ends this part of the book with two lines worth remembering: "It is what you know that is your greatest wealth. It is what you do not know that is your greatest risk." There's always risk, he says, so learn to manage risk instead of avoiding it. You'll see that idea again in the Checkpoint.`,
+    summary: `Leo sums this part up with two lines worth remembering: "It is what you know that is your greatest wealth. It is what you do not know that is your greatest risk." There's always risk, he says, so learn to manage risk instead of avoiding it. You'll see that idea again in the Checkpoint.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5: two kinds of investors (packaged investments like buying a computer off the shelf; creating investments like assembling components), rich dad encouraging the second type, huge wins and losses, the three skills (find an opportunity everyone else missed, raise money, organize smart people), "investing is not buying, it's more a case of knowing", type one highly recommended if you don't want to learn the skills, "what you know is your greatest wealth; what you do not know is your greatest risk". Retold in our own words.`,
+  notes: `Source: source book, Lesson 5: two kinds of investors (packaged investments like buying a computer off the shelf; creating investments like assembling components), Mr. Grant encouraging the second type, huge wins and losses, the three skills (find an opportunity everyone else missed, raise money, organize smart people), "investing is not buying, it's more a case of knowing", type one highly recommended if you don't want to learn the skills, "what you know is your greatest wealth; what you do not know is your greatest risk". Retold in our own words.`,
 };
 
 export default lesson;

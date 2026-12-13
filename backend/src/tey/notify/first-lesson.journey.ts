@@ -6,6 +6,7 @@ import { LESSON_QUIT_EVENT, type LessonQuitEvent } from '../../common/events/les
 import { firstLessonState, type FirstLessonInfo } from '../../common/first-lesson.util';
 import { EmailJobRepository } from '../../email/jobs/email-job.repository';
 import { PrismaService } from '../../prisma/prisma.service';
+import { ProAccessService } from '../../pro/pro-access.service';
 import type { TeyReason } from '../contracts/tey-context.types';
 import { resolveLocalNow } from '../state/local-time.util';
 import {
@@ -56,6 +57,7 @@ export class FirstLessonJourney {
     private readonly actions: TeyActionRepository,
     private readonly hub: TeyNotifyService,
     private readonly emailJobs: EmailJobRepository,
+    private readonly proAccess: ProAccessService,
   ) {}
 
   @OnEvent('enrollment.created', { async: true })
@@ -101,8 +103,11 @@ export class FirstLessonJourney {
       select: { userId: true, courseId: true, createdAt: true, completedLessons: true },
       take: 5000,
     });
+    // Subscribers only (trial or paid): one bulk read instead of per-row work.
+    const subscribers = await this.proAccess.subscribersAmong(rows.map((r) => r.userId));
     let queued = 0;
     for (const r of rows) {
+      if (!subscribers.has(r.userId)) continue;
       if (Array.isArray(r.completedLessons) && r.completedLessons.length > 0) continue;
       queued += await this.topUp(r.userId, r.courseId, r.createdAt, now);
     }
@@ -121,6 +126,8 @@ export class FirstLessonJourney {
    * steps it queued.
    */
   async topUp(userId: string, courseId: string, enrolledAt: Date, now = new Date()): Promise<number> {
+    // Tey's reminders are for subscribers only (trial or paid; 2026-12-13).
+    if (!(await this.proAccess.isSubscriber(userId))) return 0;
     const state = await firstLessonState(this.prisma, userId, courseId, { now });
     // Busy learning elsewhere: keep the ladder alive; it re-checks at send.
     if (!state.eligible && state.reason !== 'LEARNING_ELSEWHERE') return 0;
@@ -207,6 +214,7 @@ export class FirstLessonJourney {
 
   /** They opened their first lesson and left part-way: one push, one email. */
   async startResume(event: LessonQuitEvent, quitAt: Date) {
+    if (!(await this.proAccess.isSubscriber(event.userId))) return;
     const state = await firstLessonState(this.prisma, event.userId, event.courseId, {
       lessonId: event.lessonId,
       now: quitAt,
@@ -244,6 +252,10 @@ export class FirstLessonJourney {
     if (!hint.courseId || !hint.stage) {
       await this.actions.markSkipped(action.id, 'BAD_CONTEXT');
       return { sent: false, skipReason: 'BAD_CONTEXT' };
+    }
+    if (!(await this.proAccess.isSubscriber(action.userId))) {
+      await this.actions.markSkipped(action.id, 'NOT_SUBSCRIBER');
+      return { sent: false, skipReason: 'NOT_SUBSCRIBER' };
     }
 
     const state = await firstLessonState(this.prisma, action.userId, hint.courseId, {

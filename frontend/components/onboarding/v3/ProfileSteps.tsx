@@ -7,13 +7,14 @@
  *               personality (Crack Coder, Per My Last Email, Objection!…).
  *               No builder here — "make it yours later from your profile".
  *               A real photo is offered, but quietly: few upload one now.
- *   class     → "Meet your class": the people who started the same course
- *               the same week, with one-tap buddy requests — your first
- *               connections before your first full lesson.
+ *   class     → "Meet your class": everyone who joined Teyro this week, on
+ *               any topic (founder, 2026-12-13: by-course classes were
+ *               empty), with one-tap buddy requests that answer instantly —
+ *               your first connections before your first full lesson.
  */
 
-import React, { useState } from 'react';
-import useSWR from 'swr';
+import React, { useEffect, useState } from 'react';
+import useSWR, { useSWRConfig } from 'swr';
 import { motion, useReducedMotion } from 'framer-motion';
 import Avatar from '@/components/ui/Avatar';
 import AvatarSheet from '@/components/avatar/AvatarSheet';
@@ -26,6 +27,7 @@ import { PERSONAS, type Persona } from '@/lib/avatar/personas';
 import { useMe } from '@/hooks/useMe';
 import { NETWORK_KEYS, requestBuddy, type CohortPayload } from '@/lib/network';
 import { fetcher } from '@/lib/swr';
+import { prefetchCohort } from '@/lib/onboarding/v3/prefetch';
 import { playOnboardingCue } from '@/lib/audio/onboardingAudio';
 import { celebrationHaptic, playHaptic } from '@/lib/haptics';
 import styles from './ProfileSteps.module.css';
@@ -41,6 +43,10 @@ export function CharacterStep(props: { direction: 1 | -1; name?: string; onDone:
   const [error, setError] = useState<string | null>(null);
   const [photoSheet, setPhotoSheet] = useState(false);
   const hasPhoto = isPhoto(avatarUrl);
+  const { mutate } = useSWRConfig();
+
+  // Warm the next screen's class list while they pick, so it opens full.
+  useEffect(() => prefetchCohort(mutate), [mutate]);
 
   const confirm = async () => {
     if (!picked) return props.onDone();
@@ -145,23 +151,22 @@ export function ClassStep(props: { direction: 1 | -1; courseTitle?: string; onDo
   const hydrated = useHydrated();
   const res = useSWR<CohortPayload>(NETWORK_KEYS.cohort, fetcher, { revalidateOnFocus: false });
   const data = hydrated ? res.data : undefined;
-  const [sent, setSent] = useState<Record<string, 'sending' | 'sent' | 'error'>>({});
+  const [sent, setSent] = useState<Record<string, 'sent' | 'error'>>({});
   const others = (data?.members ?? []).filter((m) => !m.isMe);
   const shown = others.slice(0, SHOW);
   const count = data?.members.length ?? 0;
-  const courseTitle = data?.course?.title ?? props.courseTitle;
 
-  const add = async (id: string) => {
-    playOnboardingCue('optionSelect');
-    playHaptic('selection');
-    setSent((s) => ({ ...s, [id]: 'sending' }));
-    try {
-      // They picked their face a screen ago: no "add a photo?" ask here.
-      await requestBuddy(id, data?.course?.id, { askPhoto: false });
-      setSent((s) => ({ ...s, [id]: 'sent' }));
-    } catch {
+  // Optimistic: the tap answers at once (cue, haptic, "Sent"); the request
+  // runs behind it and only a failure flips the row to "Try again".
+  const add = (id: string) => {
+    playOnboardingCue('reactionPositive');
+    celebrationHaptic('soft');
+    setSent((s) => ({ ...s, [id]: 'sent' }));
+    // They picked their face a screen ago: no "add a photo?" ask here.
+    requestBuddy(id, undefined, { askPhoto: false }).catch(() => {
+      playHaptic('error');
       setSent((s) => ({ ...s, [id]: 'error' }));
-    }
+    });
   };
 
   const loading = !data && !res.error;
@@ -182,11 +187,11 @@ export function ClassStep(props: { direction: 1 | -1; courseTitle?: string; onDo
         <div className={styles.head}>
           <h1 className={styles.title}>Meet your class</h1>
           <p className={styles.lead}>
-            {count > 1 && courseTitle
-              ? `${count} people started ${courseTitle} the same week as you. Learn together and you'll keep going.`
-              : courseTitle
-                ? `You're one of the first to start ${courseTitle} this week. Your classmates will show up here as they join.`
-                : 'Everyone who starts your course the same week as you is your class.'}
+            {count > 1
+              ? `${count} people joined Teyro this week. Learn together and you'll keep going.`
+              : loading
+                ? 'Everyone who joined Teyro this week, learning anything.'
+                : "You're one of the first to join this week. Your classmates will show up here as they arrive."}
           </p>
         </div>
 
@@ -221,13 +226,14 @@ export function ClassStep(props: { direction: 1 | -1; courseTitle?: string; onDo
                   <Avatar src={m.avatar} seed={m.id} name={m.name} px={48} />
                   <span className={styles.classText}>
                     <strong>{m.name}</strong>
-                    <span>{m.progress > 0 ? `${m.progress}% through` : 'Just started'}</span>
+                    <span>{m.learning ? `Learning ${m.learning}` : 'Just joined'}</span>
                   </span>
                   <button
                     type="button"
                     className={`${styles.addBtn} ${st === 'sent' ? styles.addBtnSent : ''}`}
-                    disabled={st === 'sending' || st === 'sent'}
-                    onClick={() => void add(m.id)}
+                    disabled={st === 'sent'}
+                    aria-live="polite"
+                    onClick={() => add(m.id)}
                   >
                     {st === 'sent' ? (
                       <>

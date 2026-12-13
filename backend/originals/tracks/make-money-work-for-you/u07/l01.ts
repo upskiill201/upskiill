@@ -4,10 +4,10 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l01',
   title: `Five Hours, $40,000`,
-  summary: `Phoenix, early 1990s. The economy is terrible, and a financial planner on TV tells everyone to save $100 a month for 40 years. Robert does something else, borrows $2,000 from a friend, and creates $40,000 in about five hours.`,
+  summary: `Phoenix, early 1990s. The economy is terrible, and a financial planner on TV tells everyone to save $100 a month for 40 years. Leo does something else, borrows $2,000 from a friend, and creates $40,000 in about five hours.`,
   minutes: 14,
   outcomes: [
-    `Walk through Robert's Phoenix deal step by step`,
+    `Walk through Leo's Phoenix deal step by step`,
     `Find where the money was "invented"`,
     `Compare it with saving $100 a month`,
   ],
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: `steps`,
       title: `The deal`,
       steps: [
-        { title: `1. A terrible market`, body: `Phoenix's economy is in a slump. Houses once worth $100,000 sell for $75,000. For investors, Robert says, it's the perfect market.` },
+        { title: `1. A terrible market`, body: `Phoenix's economy is in a slump. Houses once worth $100,000 sell for $75,000. For investors, Leo says, it's the perfect market.` },
         { title: `2. Shop where others don't`, body: `Instead of estate agents, he shops at the bankruptcy lawyer's office and on the courthouse steps. There, a $75,000 house can sometimes be bought for $20,000 or less.` },
         { title: `3. Borrow the deposit`, body: `A friend lends him $2,000 for 90 days, for a $200 fee. He gives the lawyer a cashier's check as the down payment.` },
         { title: `4. Advertise`, body: `While the purchase goes through, he runs an ad: a $75,000 house for only $60,000, no money down. The phone rings hard and heavy.` },
@@ -27,12 +27,12 @@ const lesson: OriginalLesson = {
     {
       kind: `statement`,
       title: `Where the money appeared`,
-      owner: `Robert, one deal`,
+      owner: `Leo, one deal`,
       period: `one year`,
       start: [],
       moves: [
         {
-          prompt: `He bought for $20,000 and sold for $60,000. The buyer paid with a promissory note. What lands in Robert's asset column?`,
+          prompt: `He bought for $20,000 and sold for $60,000. The buyer paid with a promissory note. What lands in Leo's asset column?`,
           options: [
             { text: `A $40,000 note paying 10%`, changes: [{ section: `assets`, label: `Promissory note from the buyer`, amount: 40000 }, { section: `income`, label: `Interest on the note (10%)`, amount: 4000, passive: true }], note: `$40,000 created in the asset column, untaxed, paying $4,000 a year. "An example of money being invented."`, best: true },
           ],
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Where did Robert shop for houses instead of estate agents?`,
+        prompt: `Where did Leo shop for houses instead of estate agents?`,
         options: [
           { text: `Online auctions`, why: `The bankruptcy lawyer's office and the courthouse steps.` },
           { text: `The bankruptcy lawyer's office and the courthouse steps` },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why does Robert say his return on investment was "infinity"?`,
+        prompt: `Why does Leo say his return on investment was "infinity"?`,
         options: [
           { text: `He had none of his own money left in the deal` },
           { text: `The house was worth infinitely more`, why: `It's about money invested.` },
@@ -90,8 +90,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `sortGroups`,
-        prompt: `The planner's advice, or Robert's move?`,
-        groups: [`The TV planner`, `Robert`],
+        prompt: `The planner's advice, or Leo's move?`,
+        groups: [`The TV planner`, `Leo`],
         items: [
           { text: `Save $100 a month for 40 years`, group: 0 },
           { text: `Buy at a bargain and create a note`, group: 1 },
@@ -101,16 +101,16 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's description.`,
+        prompt: `Build Leo's description.`,
         tiles: [`No`, `money`, `making`, `a`, `lot`, `of`, `money.`],
         distractors: [`work`],
       },
       {
         kind: `mcq`,
-        prompt: `What did Robert say happens if a buyer stops paying?`,
+        prompt: `What did Leo say happens if a buyer stops paying?`,
         options: [
           { text: `He loses everything`, why: `He called it good news.` },
-          { text: `He sues the bank`, why: `Not in the book.` },
+          { text: `He sues the bank`, why: `That's not what happened.` },
           { text: `He takes the house back, resells it and collects another fee` },
         ],
         answer: 2,
@@ -136,14 +136,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: `Money move: in the Phoenix deal, which of the four pillars (accounting, investing, markets, law) did Robert use? Write one example of each, then the one you'd most need to learn.`,
+    prompt: `Money move: in the Phoenix deal, which of the four pillars (accounting, investing, markets, law) did Leo use? Write one example of each, then the one you'd most need to learn.`,
     starters: [`Accounting:... Investing:... Markets:... Law:...`, `The one I'd most need to learn:...`],
   },
   deepen: {
     title: `Six of them`,
-    summary: `Robert and Kim did six of these deals in their spare time during that slump, creating more than $190,000 in notes at 10%: about $19,000 a year, much of it sheltered through their corporation. How long would it take to save $190,000? "It may be safe, but it's not smart." He also warned: it may not work in your area. Markets differ. The idea is what matters: money as an agreement.`,
+    summary: `Leo and Maya did six of these deals in their spare time during that slump, creating more than $190,000 in notes at 10%: about $19,000 a year, much of it sheltered through their corporation. How long would it take to save $190,000? "It may be safe, but it's not smart." He also warned: it may not work in your area. Markets differ. The idea is what matters: money as an agreement.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5: Phoenix in the early 1990s, the TV planner ("put $100 away every month… in 40 years you'll be a multimillionaire"), houses down from $100,000 to $75,000, shopping at the bankruptcy attorney's office and courthouse steps for $20,000, $2,000 borrowed for 90 days for $200, ad for a $75,000 house at $60,000 no money down, $2,500 processing fee, $40,000 promissory note at 10% ($4,000 a year), five hours, ROI infinity, taking back and reselling if unpaid, six transactions creating $190,000 in notes, "it may not work in your area". Retold in our own words.`,
+  notes: `Source: source book, Lesson 5: Phoenix in the early 1990s, the TV planner ("put $100 away every month… in 40 years you'll be a multimillionaire"), houses down from $100,000 to $75,000, shopping at the bankruptcy attorney's office and courthouse steps for $20,000, $2,000 borrowed for 90 days for $200, ad for a $75,000 house at $60,000 no money down, $2,500 processing fee, $40,000 promissory note at 10% ($4,000 a year), five hours, ROI infinity, taking back and reselling if unpaid, six transactions creating $190,000 in notes, "it may not work in your area". Retold in our own words.`,
 };
 
 export default lesson;

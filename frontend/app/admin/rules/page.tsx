@@ -83,7 +83,7 @@ export default function AdminRulesPage() {
     <>
       <PageHeader
         title="Rules"
-        subtitle={`Per-rule funnel over the last ${data.windowDays} days`}
+        subtitle={`Subscribers only (trial or paid) · Per-rule funnel over the last ${data.windowDays} days`}
       />
 
       <div className={s.tableWrap} style={{ marginBottom: 24 }}>

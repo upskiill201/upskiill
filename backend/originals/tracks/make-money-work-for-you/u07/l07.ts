@@ -4,23 +4,23 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l07',
   title: `Organise Smart People`,
-  summary: `Rich dad left school at 13, yet bankers, lawyers and accountants came when he called. His secret was skill three: hire people smarter than you, pay them well, and choose them carefully. Robert adds one question he asks every adviser before hiring them.`,
+  summary: `Mr. Grant left school at 13, yet bankers, lawyers and accountants came when he called. His secret was skill three: hire people smarter than you, pay them well, and choose them carefully. Leo adds one question he asks every adviser before hiring them.`,
   minutes: 12,
   outcomes: [
-    `Explain why rich dad paid professionals well`,
-    `Ask Robert's question before hiring an adviser`,
+    `Explain why Mr. Grant paid professionals well`,
+    `Ask Leo's question before hiring an adviser`,
     `Learn a formula fast from someone who's done it`,
   ],
   learn: [
     {
       kind: `explore`,
-      title: `Robert's advisers`,
+      title: `Leo's advisers`,
       text: `I have expensive attorneys, accountants, real estate brokers and stockbrokers. A good broker is my eyes and ears in the market. People happily tip waiters 15 to 20 percent, then complain about paying a broker three to seven. Before I hire anyone, I ask how much property or stock they own, and what percentage they pay in tax. You should have a board of directors too.`,
       hotspots: [
-        { phrase: `expensive attorneys, accountants`, note: `Rich dad's policy: if they're real professionals, their services should make you money. "The more money they make, the more money I make."` },
+        { phrase: `expensive attorneys, accountants`, note: `Mr. Grant's policy: if they're real professionals, their services should make you money. "The more money they make, the more money I make."` },
         { phrase: `my eyes and ears in the market`, note: `A good broker is there every day, so you don't have to be, and often hears about deals first.` },
-        { phrase: `tip waiters 15 to 20 percent`, note: `Robert's point: people are generous in the expense column and stingy in the asset column. "That is not financially intelligent."` },
-        { phrase: `how much property or stock they own`, note: `Most brokers are only salespeople who own little themselves. Robert wants advisers who mind their own business, like his accountant, whose business is real estate.` },
+        { phrase: `tip waiters 15 to 20 percent`, note: `Leo's point: people are generous in the expense column and stingy in the asset column. "That is not financially intelligent."` },
+        { phrase: `how much property or stock they own`, note: `Most brokers are only salespeople who own little themselves. Leo wants advisers who mind their own business, like his accountant, whose business is real estate.` },
         { phrase: `a board of directors`, note: `The real skill is managing and rewarding people smarter than you in some area. That's why companies have a board, and why you should too.` },
       ],
     },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Take them to lunch`,
       html:
-        `<p>From Robert's to-do list: <strong>find someone who has done what you want to do, take them to lunch, and ask for tips.</strong></p>` +
+        `<p>From Leo's to-do list: <strong>find someone who has done what you want to do, take them to lunch, and ask for tips.</strong></p>` +
         `<p>He read a book about earning 16% interest on tax-lien certificates. He went to the county tax office, found the employee who worked there, and learned she invested in them too. He invited her to lunch. She spent the afternoon showing him how. The next day he found two properties that have paid 16% ever since.</p>` +
         `<p>"A day to read the book, a day to take action, an hour for lunch, and a day to acquire two great deals." His neighbour told him why 16% wouldn't work. "I did not listen to him because he's never done it."</p>`,
     },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `Why did rich dad pay professionals well?`,
+        prompt: `Why did Mr. Grant pay professionals well?`,
         options: [
           { text: `If they're real professionals, they make you more money than they cost` },
           { text: `To show off`, why: `It was about return.` },
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert's question for every adviser.`,
+        prompt: `Leo's question for every adviser.`,
         template: `How much [[1]] or stock do you own, and what percentage do you pay in [[2]]?`,
         blanks: [[`property`, `real estate`], [`tax`, `taxes`]],
         distractors: [`salary`, `fees`],
@@ -66,13 +66,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `What interest rate did Robert's tax-lien certificates pay? (a number, percent)`,
+        prompt: `What interest rate did Leo's tax-lien certificates pay? (a number, percent)`,
         answers: [`16`, `16%`, `sixteen`],
         placeholder: `A number`,
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert say a good broker is?`,
+        prompt: `What does Leo say a good broker is?`,
         options: [
           { text: `An expense to cut`, why: `He called them an asset.` },
           { text: `Your eyes and ears in the market` },
@@ -82,12 +82,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Robert's tax-lien week, in order.`,
+        prompt: `Leo's tax-lien week, in order.`,
         lines: [`Read the book`, `Go to the county tax office`, `Take the employee to lunch`, `Find two properties`],
       },
       {
         kind: `findBug`,
-        prompt: `Tom chooses an adviser. Which step breaks Robert's rule?`,
+        prompt: `Tom chooses an adviser. Which step breaks Leo's rule?`,
         lines: [`I'll ask what investments she owns herself.`, `I'll pick the cheapest one, whatever they know.`, `I'll look for someone whose business matches mine.`],
         bug: 1,
         fix: `I'll pick the one who makes me the most money.`,
@@ -95,13 +95,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's to-do.`,
+        prompt: `Build Leo's to-do.`,
         tiles: [`Find`, `someone`, `who`, `has`, `done`, `it`, `and`, `take`, `them`, `to`, `lunch.`],
         distractors: [`never`],
       },
       {
         kind: `mcq`,
-        prompt: `Why did Robert ignore his neighbour's warning about 16%?`,
+        prompt: `Why did Leo ignore his neighbour's warning about 16%?`,
         options: [
           { text: `The neighbour was rude`, why: `It was about experience.` },
           { text: `He'd already bought`, why: `It was about experience.` },
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `matchPairs`,
-        prompt: `Match each adviser to what Robert wants from them.`,
+        prompt: `Match each adviser to what Leo wants from them.`,
         pairs: [
           [`Broker`, `Information and deals`],
           [`Accountant`, `Owns real estate too`],
@@ -127,9 +127,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `The vacant land`,
-    summary: `A good broker saves time as well as making money, Robert says: like when he bought vacant land for $9,000 and sold it straight away for over $25,000, so he could buy his Porsche sooner. "A broker is my eyes and ears in the market. They're there every day so I do not have to be. I'd rather play golf."`,
+    summary: `A good broker saves time as well as making money, Leo says: like when he bought vacant land for $9,000 and sold it straight away for over $25,000, so he could buy his Porsche sooner. "A broker is my eyes and ears in the market. They're there every day so I do not have to be. I'd rather play golf."`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2 (rich dad hiring smarter people), Lesson 5 (skill three: organize smart people), Getting Started step 6 (pay your brokers well: expensive professionals, information, eyes and ears, tipping 15–20% vs 3–7% commissions, most brokers are only salespeople, asking how much property or stock they own and what percentage they pay in tax, the accountant whose business is real estate, a board of directors, the $9,000 land sold for $25,000) and the to-do list (find someone who has done it and take them to lunch; The 16 Percent Solution, the county tax office employee, two properties at 16%, the neighbour who'd never done it). Retold in our own words.`,
+  notes: `Source: source book, Lesson 2 (Mr. Grant hiring smarter people), Lesson 5 (skill three: organize smart people), Getting Started step 6 (pay your brokers well: expensive professionals, information, eyes and ears, tipping 15–20% vs 3–7% commissions, most brokers are only salespeople, asking how much property or stock they own and what percentage they pay in tax, the accountant whose business is real estate, a board of directors, the $9,000 land sold for $25,000) and the to-do list (find someone who has done it and take them to lunch; The 16 Percent Solution, the county tax office employee, two properties at 16%, the neighbour who'd never done it). Retold in our own words.`,
 };
 
 export default lesson;

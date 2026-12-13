@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l09',
   title: `The Offer`,
-  summary: `Rich dad tested two boys with an ice cream and a climbing pay offer. Life tests adults the same way, with bigger numbers. Here's your picnic table: a promotion with a fat raise, and a catch.`,
+  summary: `Mr. Grant tested two boys with an ice cream and a climbing pay offer. Life tests adults the same way, with bigger numbers. Here's your picnic table: a promotion with a fat raise, and a catch.`,
   minutes: 13,
   outcomes: [
     `Run a big offer through the statement before saying yes`,
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         {
           prompt: `Maya's boss offers her a regional manager job: +$1,200 a month after tax. The catch: 60-hour weeks and a three-year contract. Her heart is racing. What does she do first?`,
           options: [
-            { text: `Say yes on the spot`, changes: [{ section: `income`, label: `Salary (after tax)`, amount: 1200 }], note: `The emotion answered. Rich dad's boys stayed quiet at $2 and $5. Let's see where the yes leads anyway.` },
+            { text: `Say yes on the spot`, changes: [{ section: `income`, label: `Salary (after tax)`, amount: 1200 }], note: `The emotion answered. Mr. Grant's boys stayed quiet at $2 and $5. Let's see where the yes leads anyway.` },
             { text: `Ask for a day, and admit to herself how badly she wants it`, changes: [{ section: `income`, label: `Salary (after tax)`, amount: 1200 }], note: `That's the picnic table. She feels the pull, tells herself the truth, and thinks. She takes the job, but with a plan.`, best: true },
           ],
         },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad on picnic-table moments.`,
+        prompt: `Mr. Grant on picnic-table moments.`,
         template: `By not giving in to your emotions, you were able to delay your [[1]] and [[2]].`,
         blanks: [[`reactions`], [`think`]],
         distractors: [`spending`, `quit`],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why did Robert go quiet when rich dad offered $5 an hour?`,
+        prompt: `Why did Leo go quiet when Mr. Grant offered $5 an hour?`,
         options: [
           { text: `The offer was so big it was ridiculous, and the temptation disappeared` },
           { text: `He didn't hear it`, why: `He heard every word.` },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Handling a big offer, rich dad's way.`,
+        prompt: `Handling a big offer, Mr. Grant's way.`,
         lines: [`Feel the pull`, `Admit it to yourself`, `Ask where the money will go`, `Decide`, `Give the extra a job`],
       },
       {
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `A friend says: "If I earned $10,000 more, my money worries would be over." What would rich dad say?`,
+        prompt: `A friend says: "If I earned $10,000 more, my money worries would be over." What would Mr. Grant say?`,
         options: [
           { text: `"Probably true."`, why: `He watched the opposite happen to his own employees.` },
           { text: `"Then work harder."`, why: `Working harder for more pay is the wheel.` },
@@ -149,9 +149,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Not a cruel lesson`,
-    summary: `"I've been a little cruel today," rich dad admitted at the picnic table. "But I want you to always remember this talk. I want you to always think of Mrs. Martin. And always remember that donkey." To live by the size of your paycheck, he said, is not really living. Robert said he didn't understand all of it that day, but the words kept teaching him for years.`,
+    summary: `"I've been a little cruel today," Mr. Grant admitted at the picnic table. "But I want you to always remember this talk. I want you to always think of Mrs. Martin. And always remember that donkey." To live by the size of your paycheck, he said, is not really living. Leo said he didn't understand all of it that day, but the words kept teaching him for years.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 1: the picnic-table offers, "by not giving in to your emotions, you were able to delay your reactions and think", "most people, given more money, only get into more debt", "I've been a little cruel today… remember Mrs. Martin… that donkey", "to live a life dictated by the size of a paycheck is not really living". Maya's promotion is our modern pressure scenario. Retold in our own words.`,
+  notes: `Source: source book, Lesson 1: the picnic-table offers, "by not giving in to your emotions, you were able to delay your reactions and think", "most people, given more money, only get into more debt", "I've been a little cruel today… remember Mrs. Martin… that donkey", "to live a life dictated by the size of a paycheck is not really living". Maya's promotion is our modern pressure scenario. Retold in our own words.`,
 };
 
 export default lesson;

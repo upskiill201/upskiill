@@ -35,7 +35,7 @@ import {
 } from '@/lib/audio/onboardingMusic';
 import { celebrationHaptic, playHaptic } from '@/lib/haptics';
 import { courseHomeHref } from '@/lib/homeCourse';
-import { goalById } from '@/lib/onboarding/goals';
+import { defaultGoalFor, goalById, goalsForTopic } from '@/lib/onboarding/goals';
 import type { Beat } from '@/lib/onboarding/dialogue/types';
 import { fetchCatalog, type CatalogCourse } from '@/lib/onboarding/v3/catalog';
 import {
@@ -213,6 +213,17 @@ export default function OnboardingV3() {
     if (c) update((s) => ({ ...s, answers: { ...s.answers, courseId: c.id, category: c.category } }));
   }, [catalog, state, answers.courseId, step, update]);
 
+  // "Why are you learning X?" opens with the obvious goal for that topic
+  // already picked (founder, 2026-12-13), so Continue works at once. A goal
+  // from another topic (they went back and changed course) is replaced.
+  useEffect(() => {
+    if (step !== 'goal' || !course) return;
+    const options = goalsForTopic(course.category);
+    if (answers.goal && options.some((o) => o.id === answers.goal)) return;
+    const pick = defaultGoalFor(course.category).id;
+    update((s) => ({ ...s, answers: { ...s.answers, goal: pick } }));
+  }, [step, course, answers.goal, update]);
+
   // Analytics: one VIEW per screen.
   useEffect(() => {
     if (!state) return;
@@ -319,17 +330,34 @@ export default function OnboardingV3() {
         ms: Date.now() - viewedAt.current,
         ...(key && key !== 'name' && typeof value !== 'object' ? { answerKey: String(key), answerValue: String(value) } : {}),
       });
+      // HQ: did they keep the pre-picked goal or choose another?
+      if (from === 'goal') {
+        const picked = s.answers.goal;
+        const cat = catalog?.find((c) => c.id === s.answers.courseId)?.category;
+        trackOnboarding(s.anonymousId, from, 'ANSWER', {
+          stepIndex: STEP_INDEX[from],
+          answerKey: 'goalDefault',
+          answerValue: picked === defaultGoalFor(cat).id ? 'kept' : 'changed',
+        });
+      }
       playOnboardingCue('continue');
       playHaptic('light');
       go(nextOf(from, s.answers.path));
     },
-    [step, state, busy, go],
+    [step, state, busy, go, catalog],
   );
 
   const back = useCallback(() => {
     if (!state) return;
     playHaptic('light');
     playOnboardingCue('back');
+    // Skipped lesson 1: there's nothing to lose yet, so Back on the save
+    // screen returns to where they skipped it.
+    if (step === 'save' && !state.signedUp && !state.answers.lesson && !state.answers.placement) {
+      trackOnboarding(state.anonymousId, step, 'BACK', { stepIndex: STEP_INDEX[step] });
+      go(path === 'placement' ? 'placement-intro' : 'lesson-intro', -1);
+      return;
+    }
     // After the lesson or test, going back would mean losing it: ask instead.
     if (losesProgress(step) && !state.signedUp) {
       setQuitOpen(true);
@@ -734,8 +762,14 @@ export default function OnboardingV3() {
     answers.path === 'placement' && answers.placement
       ? { art: 'cap', label: `Your place: Chapter ${answers.placement.chapter}` }
       : { art: 'cards', label: course ? `${course.title}, set up for you` : 'Your course, set up for you' },
-    { art: 'coins', label: `+${state.rewards?.chestCoins ?? 20} Coins` },
-    { art: 'ice', label: `+${state.rewards?.streakFreezes ?? 1} streak freeze` },
+    // The gift chest only comes with lesson 1 or the test: someone who
+    // skipped it (founder, 2026-12-13) isn't promised what they won't get.
+    ...(answers.lesson || answers.placement
+      ? [
+          { art: 'coins' as const, label: `+${state.rewards?.chestCoins ?? 20} Coins` },
+          { art: 'ice' as const, label: `+${state.rewards?.streakFreezes ?? 1} streak freeze` },
+        ]
+      : []),
     { art: 'calendar', label: `Your ${minutes}-minute daily plan` },
   ];
 
@@ -774,7 +808,9 @@ export default function OnboardingV3() {
       case 'source':
         return <SourceStep selected={answers.source} onPick={(id) => answer('source', id, id)} />;
       case 'goal':
-        return <GoalStep topic={topic} selected={answers.goal} onPick={(id) => answer('goal', id, id)} />;
+        return (
+          <GoalStep topic={topic} category={course?.category} selected={answers.goal} onPick={(id) => answer('goal', id, id)} />
+        );
       case 'experience':
         return (
           <ExperienceStep
@@ -964,6 +1000,27 @@ export default function OnboardingV3() {
                   }}
                 >
                   Skip
+                </Btn>
+              )}
+              {step === 'lesson-intro' && (
+                <Btn
+                  variant="ghost"
+                  onClick={() => {
+                    // Founder, 2026-12-13: lesson 1 is optional here. Skipping
+                    // goes straight to saving their plan; the lesson waits in
+                    // the app (no taste lesson, so no gift chest either).
+                    startMusic();
+                    trackOnboarding(state.anonymousId, step, 'ANSWER', {
+                      stepIndex: STEP_INDEX[step],
+                      ms: Date.now() - viewedAt.current,
+                      answerKey: 'lesson',
+                      answerValue: 'skipped',
+                    });
+                    playHaptic('light');
+                    go('save');
+                  }}
+                >
+                  Skip for now
                 </Btn>
               )}
               {step === 'placement-intro' && (

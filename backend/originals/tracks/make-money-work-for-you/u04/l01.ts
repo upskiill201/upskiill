@@ -33,9 +33,9 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Mind your own business`,
       html:
-        `<p>Kroc knew the land and its location were the biggest factors in each franchise's success. Robert writes that McDonald's became the largest single owner of real estate in the world, owning some of the most valuable street corners on the planet.</p>` +
-        `<p>The friend who told Robert this story was in that MBA class. Today he owns car washes, but his business is the real estate under them.</p>` +
-        `<p>That's rich dad's lesson 3: <strong>mind your own business.</strong> Money struggle is often the direct result of working all your life for someone else, and having nothing to show for it at the end. "The rich focus on their asset columns, while everyone else focuses on their income statements."</p>`,
+        `<p>Kroc knew the land and its location were the biggest factors in each franchise's success. Leo writes that McDonald's became the largest single owner of real estate in the world, owning some of the most valuable street corners on the planet.</p>` +
+        `<p>The friend who told Leo this story was in that MBA class. Today he owns car washes, but his business is the real estate under them.</p>` +
+        `<p>That's Mr. Grant's lesson 3: <strong>mind your own business.</strong> Money struggle is often the direct result of working all your life for someone else, and having nothing to show for it at the end. "The rich focus on their asset columns, while everyone else focuses on their income statements."</p>`,
     },
   ],
   apply: {
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's lesson 3.`,
+        prompt: `Mr. Grant's lesson 3.`,
         template: `Mind your own [[1]].`,
         blanks: [[`business`]],
         distractors: [`money`, `manners`],
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert say is often the result of working all your life for someone else?`,
+        prompt: `What does Leo say is often the result of working all your life for someone else?`,
         options: [
           { text: `A big pension`, why: `He said nothing to show for it.` },
           { text: `Promotion to the top`, why: `Not his point.` },
@@ -110,11 +110,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Who told Robert this story?`,
+        prompt: `Who told Leo this story?`,
         options: [
           { text: `A friend who was in that MBA class, and now owns car washes` },
           { text: `Ray Kroc himself`, why: `A friend in the class told him.` },
-          { text: `Rich dad`, why: `Rich dad taught the same lesson, but didn't tell this story.` },
+          { text: `Mr. Grant`, why: `Mr. Grant taught the same lesson, but didn't tell this story.` },
         ],
         answer: 0,
       },
@@ -131,9 +131,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `No McDonald's in sight`,
-    summary: `There was no McDonald's near Robert as a boy, but rich dad taught the boys the same lesson Kroc taught the MBA students. He called it secret number three of the rich. Remember the three bosses from Chapter 3? This chapter is how you start working for a fourth one: yourself.`,
+    summary: `There was no McDonald's near Leo as a boy, but Mr. Grant taught the boys the same lesson Kroc taught the MBA students. He called it secret number three of the rich. Remember the three bosses from Chapter 3? This chapter is how you start working for a fourth one: yourself.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 3: Ray Kroc at the University of Texas at Austin in 1974, "what business am I in?", "I'm not in the hamburger business. My business is real estate.", franchisees buying the land, McDonald's as the largest single owner of real estate, the friend with car washes, "mind your own business", working for someone else and having nothing to show, "the rich focus on their asset columns while everyone else focuses on their income statements". Retold in our own words.`,
+  notes: `Source: source book, Lesson 3: Ray Kroc at the University of Texas at Austin in 1974, "what business am I in?", "I'm not in the hamburger business. My business is real estate.", franchisees buying the land, McDonald's as the largest single owner of real estate, the friend with car washes, "mind your own business", working for someone else and having nothing to show, "the rich focus on their asset columns while everyone else focuses on their income statements". Retold in our own words.`,
 };
 
 export default lesson;

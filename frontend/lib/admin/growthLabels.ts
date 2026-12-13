@@ -5,9 +5,10 @@
  * screen or moment still reads sensibly before it gets a label here.
  */
 
-const tidy = (v: string) => {
-  const s = v.replace(/[-_]+/g, ' ').trim().toLowerCase();
-  return s ? s.charAt(0).toUpperCase() + s.slice(1) : v;
+const tidy = (v: string | null | undefined) => {
+  if (v === null || v === undefined || v === '') return 'Unknown';
+  const s = String(v).replace(/[-_]+/g, ' ').trim().toLowerCase();
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : String(v);
 };
 
 const STEP: Record<string, string> = {
@@ -126,12 +127,12 @@ const STATUS: Record<string, string> = {
 };
 
 export const stepLabel = (v: string | null | undefined) => (v ? STEP[v] ?? tidy(v) : 'Nothing yet');
-export const quitLabel = (v: string) => QUIT[v] ?? tidy(v);
-export const answerLabel = (v: string) => ANSWER[v] ?? tidy(v);
+export const quitLabel = (v: string | null | undefined) => (v ? QUIT[v] ?? tidy(v) : tidy(v));
+export const answerLabel = (v: string | null | undefined) => (v ? ANSWER[v] ?? tidy(v) : tidy(v));
 export const momentLabel = (v: string | null | undefined) => (v ? MOMENT[v] ?? tidy(v) : 'Unknown');
-export const exitReasonLabel = (v: string) => EXIT_REASON[v] ?? tidy(v);
-export const exitRouteLabel = (v: string) => EXIT_ROUTE[v] ?? tidy(v);
-export const proStatusLabel = (v: string) => STATUS[v] ?? tidy(v);
-export const planLabel = (v: string) => (v === 'YEARLY' ? 'Yearly' : v === 'MONTHLY' ? 'Monthly' : tidy(v));
-export const providerLabel = (v: string) => (v === 'MESOMB' ? 'Mobile Money' : v === 'STRIPE' ? 'Card' : tidy(v));
-export const eventLabel = (v: string) => tidy(v);
+export const exitReasonLabel = (v: string | null | undefined) => (v ? EXIT_REASON[v] ?? tidy(v) : tidy(v));
+export const exitRouteLabel = (v: string | null | undefined) => (v ? EXIT_ROUTE[v] ?? tidy(v) : tidy(v));
+export const proStatusLabel = (v: string | null | undefined) => (v ? STATUS[v] ?? tidy(v) : tidy(v));
+export const planLabel = (v: string | null | undefined) => (v === 'YEARLY' ? 'Yearly' : v === 'MONTHLY' ? 'Monthly' : tidy(v));
+export const providerLabel = (v: string | null | undefined) => (v === 'MESOMB' ? 'Mobile Money' : v === 'STRIPE' ? 'Card' : tidy(v));
+export const eventLabel = (v: string | null | undefined) => tidy(v);

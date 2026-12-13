@@ -1,5 +1,6 @@
 import { Test } from '@nestjs/testing';
 import { PrismaService } from '../../prisma/prisma.service';
+import { ProAccessService } from '../../pro/pro-access.service';
 import type { TeyContext } from '../contracts/tey-context.types';
 import type { TeyLocalNow } from '../state/local-time.util';
 import { TeyPolicyService } from './tey-policy.service';
@@ -45,6 +46,22 @@ const ctx = (over: Partial<TeyContext> = {}): TeyContext =>
     ...over,
   }) as TeyContext;
 
+const DAY = 86_400_000;
+const sub = (over: Record<string, unknown> = {}) => ({
+  id: 's1',
+  userId: 'u1',
+  status: 'TRIALING',
+  plan: 'YEARLY',
+  provider: 'STRIPE',
+  trialEnd: new Date(Date.now() + 5 * DAY),
+  currentPeriodEnd: null,
+  cancelAtPeriodEnd: false,
+  autoRenew: true,
+  graceUntil: null,
+  ...over,
+});
+const liveTrial = () => sub();
+
 describe('TeyPolicyService', () => {
   let service: TeyPolicyService;
   let prisma: any;
@@ -58,10 +75,16 @@ describe('TeyPolicyService', () => {
         findFirst: jest.fn().mockResolvedValue(null),
       },
       pushSubscription: { count: jest.fn().mockResolvedValue(1) },
+      // A live free trial by default: every existing case is a subscriber.
+      proSubscription: { findMany: jest.fn().mockResolvedValue([liveTrial()]) },
     };
 
     const moduleRef = await Test.createTestingModule({
-      providers: [TeyPolicyService, { provide: PrismaService, useValue: prisma }],
+      providers: [
+        TeyPolicyService,
+        ProAccessService,
+        { provide: PrismaService, useValue: prisma },
+      ],
     }).compile();
 
     service = moduleRef.get(TeyPolicyService);
@@ -83,6 +106,53 @@ describe('TeyPolicyService', () => {
     expect(result).toEqual({ allow: false, reason: 'GLOBALLY_DISABLED' });
     // Cheapest check first: it should not have touched the database at all.
     expect(prisma.teyNotificationPrefs.findUnique).not.toHaveBeenCalled();
+  });
+
+  describe('subscribers only', () => {
+    it('blocks a learner with no subscription, before any other read', async () => {
+      prisma.proSubscription.findMany.mockResolvedValue([]);
+      const result = await service.check('u1', ctx(), at(20));
+      expect(result).toEqual({ allow: false, reason: 'NOT_SUBSCRIBER' });
+      expect(prisma.teyNotificationPrefs.findUnique).not.toHaveBeenCalled();
+    });
+
+    it('blocks a trial that has ended', async () => {
+      prisma.proSubscription.findMany.mockResolvedValue([
+        sub({ trialEnd: new Date(Date.now() - 2 * DAY) }),
+      ]);
+      await expect(service.check('u1', ctx(), at(20))).resolves.toEqual({
+        allow: false,
+        reason: 'NOT_SUBSCRIBER',
+      });
+    });
+
+    it('lets a free-trial learner through', async () => {
+      await expect(service.check('u1', ctx(), at(20))).resolves.toEqual({ allow: true });
+    });
+
+    it('lets a paying learner through (card or Mobile Money)', async () => {
+      for (const provider of ['STRIPE', 'MESOMB']) {
+        prisma.proSubscription.findMany.mockResolvedValue([
+          sub({
+            id: provider,
+            status: 'ACTIVE',
+            provider,
+            trialEnd: null,
+            currentPeriodEnd: new Date(Date.now() + 20 * DAY),
+          }),
+        ]);
+        await expect(service.check(`u-${provider}`, ctx(), at(20))).resolves.toEqual({
+          allow: true,
+        });
+      }
+    });
+
+    it('denies a creator nudge push to a non-subscriber', async () => {
+      prisma.proSubscription.findMany.mockResolvedValue([]);
+      await expect(
+        service.allowsDirectPush({ id: 'u1', timezone: null, timezoneOffsetMinutes: null }, 'milestones'),
+      ).resolves.toBe(false);
+    });
   });
 
   describe('preferences', () => {

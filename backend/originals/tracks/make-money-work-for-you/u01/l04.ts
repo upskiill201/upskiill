@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l04',
   title: `Fear Pushes, Desire Pulls`,
-  summary: `Rich dad said fear pushes you out the door and desire calls you back to the shops. Watch it happen to one month of a real paycheck, and see why the people who earn more often feel the most afraid.`,
+  summary: `Mr. Grant said fear pushes you out the door and desire calls you back to the shops. Watch it happen to one month of a real paycheck, and see why the people who earn more often feel the most afraid.`,
   minutes: 13,
   outcomes: [
     `Trace the Rat Race on a monthly statement`,
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
         {
           prompt: `The layoffs don't come. Instead, Dana gets a raise. Desire wakes up. What happens?`,
           options: [
-            { text: `A nicer flat and a newer car`, changes: [{ section: `income`, label: `Salary (after tax)`, amount: 400 }, { section: `expenses`, label: `Rent`, amount: 350 }, { section: `expenses`, label: `Car payment`, amount: 200 }, { section: `liabilities`, label: `Car loan`, amount: 9000 }], note: `Income up, spending up more, debt up. Rich dad: "Offer them more money and they continue the cycle by increasing their spending."` },
+            { text: `A nicer flat and a newer car`, changes: [{ section: `income`, label: `Salary (after tax)`, amount: 400 }, { section: `expenses`, label: `Rent`, amount: 350 }, { section: `expenses`, label: `Car payment`, amount: 200 }, { section: `liabilities`, label: `Car loan`, amount: 9000 }], note: `Income up, spending up more, debt up. Mr. Grant: "Offer them more money and they continue the cycle by increasing their spending."` },
             { text: `Keep life the same and park the raise`, changes: [{ section: `income`, label: `Salary (after tax)`, amount: 400 }, { section: `assets`, label: `Savings`, amount: 400 }], note: `Better. But notice that "Money working for you" is still $0. Savings alone don't get her off the wheel.`, best: true },
           ],
         },
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Even the rich are afraid`,
       html:
-        `<p>"Even rich people do this?" Mike asked. "Rich people included," said rich dad.</p>` +
+        `<p>"Even rich people do this?" Danny asked. "Rich people included," said Mr. Grant.</p>` +
         `<p>Many people get rich <em>because</em> of fear. They believe money will end the fear of being poor, so they pile it up, and the fear gets worse: now they're afraid of losing it. He knew millionaires more frightened than when they were poor, terrified of losing the big house and the cars and what their friends would think.</p>` +
         `<p>The joy money brings is often short-lived, he said. So people need more money for more joy, more comfort, more security, and keep working, hoping money will soothe a soul troubled by fear and desire. It can't.</p>` +
         `<p>"I don't just want to teach you to be rich," he told the boys. "If you get rich without first handling fear and desire, you'll only be a highly paid slave."</p>`,
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `On Dana's statement, the raise went on a nicer flat and car. What did rich dad call that?`,
+        prompt: `On Dana's statement, the raise went on a nicer flat and car. What did Mr. Grant call that?`,
         options: [
           { text: `A smart reward for hard work`, why: `It just made the wheel spin faster.` },
           { text: `Continuing the cycle by increasing spending` },
@@ -86,14 +86,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's warning.`,
+        prompt: `Mr. Grant's warning.`,
         template: `If you get rich without handling fear and desire, you'll only be a highly paid [[1]].`,
         blanks: [[`slave`]],
         distractors: [`boss`, `winner`],
       },
       {
         kind: `mcq`,
-        prompt: `Why did some of rich dad's millionaire friends feel more afraid than when they were poor?`,
+        prompt: `Why did some of Mr. Grant's millionaire friends feel more afraid than when they were poor?`,
         options: [
           { text: `Taxes went up`, why: `It wasn't about taxes.` },
           { text: `They had nothing left to buy`, why: `It was fear, not boredom.` },
@@ -119,11 +119,11 @@ const lesson: OriginalLesson = {
         lines: [`I feel anxious about money, and I'll admit that.`, `So I'll take the first job offer that pays more, today.`, `Then I'll ask whether a job is really the answer to this fear.`],
         bug: 1,
         fix: `So I'll stop and ask what would really fix this long term.`,
-        explanation: `Grabbing the first paycheck is fear deciding. Rich dad wanted the boys to think first.`,
+        explanation: `Grabbing the first paycheck is fear deciding. Mr. Grant wanted the boys to think first.`,
       },
       {
         kind: `tapBuild`,
-        prompt: `Build rich dad's line about joy.`,
+        prompt: `Build Mr. Grant's line about joy.`,
         tiles: [`The`, `joy`, `money`, `brings`, `is`, `often`, `short-lived.`],
         distractors: [`forever.`],
       },
@@ -155,9 +155,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `"I'm not interested in money"`,
-    summary: `A man rummaging in a rubbish bin walked past the picnic table. Rich dad gave him a dollar, and he hurried off delighted. "He's not much different from most of my employees," rich dad said. People who say "I'm not interested in money" still work eight hours a day for it. Avoiding money, he said, is just as unhealthy as being attached to it.`,
+    summary: `A man rummaging in a rubbish bin walked past the picnic table. Mr. Grant gave him a dollar, and he hurried off delighted. "He's not much different from most of my employees," Mr. Grant said. People who say "I'm not interested in money" still work eight hours a day for it. Avoiding money, he said, is just as unhealthy as being attached to it.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 1: fear and desire, "offer them more money and they continue the cycle by increasing their spending", rich people included, millionaires more afraid than when poor, short-lived joy, "highly paid slave", the derelict and the dollar, "I'm not interested in money" as a denial of truth. Dana's month is our worked example. Retold in our own words.`,
+  notes: `Source: source book, Lesson 1: fear and desire, "offer them more money and they continue the cycle by increasing their spending", rich people included, millionaires more afraid than when poor, short-lived joy, "highly paid slave", the derelict and the dollar, "I'm not interested in money" as a denial of truth. Dana's month is our worked example. Retold in our own words.`,
 };
 
 export default lesson;

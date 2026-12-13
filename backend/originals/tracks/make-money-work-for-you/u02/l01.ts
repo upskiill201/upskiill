@@ -9,7 +9,7 @@ const lesson: OriginalLesson = {
   outcomes: [
     `Explain why making money and keeping it are different skills`,
     `Use the 1923 titans to show that money alone doesn't protect you`,
-    `Say rich dad's answer to "How do I start?"`,
+    `Say Mr. Grant's answer to "How do I start?"`,
   ],
   learn: [
     {
@@ -32,10 +32,10 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Money soon gone`,
       html:
-        `<p>Robert doesn't claim to know exactly what happened to each man. But the 1929 crash and the Great Depression came soon after, and his point is this: <strong>too many people focus on money and not on their greatest wealth, their education.</strong></p>` +
+        `<p>Leo doesn't claim to know exactly what happened to each man. But the 1929 crash and the Great Depression came soon after, and his point is this: <strong>too many people focus on money and not on their greatest wealth, their education.</strong></p>` +
         `<p>"Intelligence solves problems and produces money. <strong>Money without financial intelligence is money soon gone.</strong>"</p>` +
         `<p>You've heard the stories. Lottery winners, poor, then suddenly rich, then poor again. A young basketball player who earned millions, and at 29 was wiping cars at a car wash for minimum wage, fired for refusing to take off his championship ring.</p>` +
-        `<p>"It's not how much money you make. It's how much money you keep, and for how many generations." So when people ask Robert "How do I start?" or "How do I get rich quick?", he gives them rich dad's answer, which disappoints most of them: <strong>"If you want to be rich, you need to be financially literate."</strong></p>`,
+        `<p>"It's not how much money you make. It's how much money you keep, and for how many generations." So when people ask Leo "How do I start?" or "How do I get rich quick?", he gives them Mr. Grant's answer, which disappoints most of them: <strong>"If you want to be rich, you need to be financially literate."</strong></p>`,
     },
   ],
   apply: {
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's warning.`,
+        prompt: `Build Leo's warning.`,
         tiles: [`Money`, `without`, `financial`, `intelligence`, `is`, `money`, `soon`, `gone.`],
         distractors: [`saved.`],
       },
@@ -83,10 +83,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Someone asks Robert, "How do I get rich quick?" What does he tell them?`,
+        prompt: `Someone asks Leo, "How do I get rich quick?" What does he tell them?`,
         options: [
           { text: `"Buy real estate."`, why: `That's a tool, not the start.` },
-          { text: `"Work harder."`, why: `That's poor dad's advice.` },
+          { text: `"Work harder."`, why: `That's Leo's dad's advice.` },
           { text: `"If you want to be rich, you need to be financially literate."` },
         ],
         answer: 2,
@@ -132,9 +132,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `How many generations?`,
-    summary: `Robert adds a line most people skip: it's how much you keep, "and how many generations you keep it." Mike took over rich dad's empire in 1990 and is grooming his own son to take over, the way rich dad groomed the boys. The money lasted because the education was passed down with it.`,
+    summary: `Leo adds a line most people skip: it's how much you keep, "and how many generations you keep it." Danny took over Mr. Grant's empire in 1990 and is grooming his own son to take over, the way Mr. Grant groomed the boys. The money lasted because the education was passed down with it.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: Mike taking over in 1990, the 1923 Edgewater Beach Hotel meeting and what happened to the men 25 years later, "money without financial intelligence is money soon gone", lottery winners, the basketball player at the car wash, "it's not how much money you make, it's how much money you keep, and how many generations", "if you want to be rich, you need to be financially literate". Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: Danny taking over in 1990, the 1923 Edgewater Beach Hotel meeting and what happened to the men 25 years later, "money without financial intelligence is money soon gone", lottery winners, the basketball player at the car wash, "it's not how much money you make, it's how much money you keep, and how many generations", "if you want to be rich, you need to be financially literate". Retold in our own words.`,
 };
 
 export default lesson;

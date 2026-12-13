@@ -1,14 +1,14 @@
 import type { OriginalLesson } from '../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 2 — the Empire State Building on a six-inch slab, and rich dad's pictures. */
+/** Chapter 2 · Lesson 2 — the Empire State Building on a six-inch slab, and Mr. Grant's pictures. */
 const lesson: OriginalLesson = {
   key: 'l02',
   title: `Skyscraper on a Slab`,
-  summary: `To build the Empire State Building, you start by digging a deep hole. Most people trying to get rich are building a skyscraper on the six-inch slab you'd pour for a garden shed. Rich dad poured a deeper foundation, with pictures.`,
+  summary: `To build the Empire State Building, you start by digging a deep hole. Most people trying to get rich are building a skyscraper on the six-inch slab you'd pour for a garden shed. Mr. Grant poured a deeper foundation, with pictures.`,
   minutes: 11,
   outcomes: [
     `Explain the skyscraper-on-a-slab picture`,
-    `Say why rich dad taught accounting with drawings`,
+    `Say why Mr. Grant taught accounting with drawings`,
     `Spot get-rich-quick plans with no foundation`,
   ],
   learn: [
@@ -20,11 +20,11 @@ const lesson: OriginalLesson = {
         text: `Leave school with no money foundation. Get a job, a house, a family, debt. One sleepless night, decide the answer is to get rich quick. The skyscraper goes up fast, on a six-inch slab, and starts to lean.`,
       },
       after: {
-        label: `Mike and Robert`,
-        text: `Learn the foundation first, as kids: how money moves, what an asset is, how to read the numbers. Build on it slowly, for decades. Mike runs an empire; Robert retired at 47.`,
+        label: `Danny and Leo`,
+        text: `Learn the foundation first, as kids: how money moves, what an asset is, how to read the numbers. Build on it slowly, for decades. Danny runs an empire; Leo retired at 47.`,
       },
       notes: [
-        `Robert says the school system, designed long ago, still believes in houses with no foundation: "Dirt floors are still the rage."`,
+        `Leo says the school system, designed long ago, still believes in houses with no foundation: "Dirt floors are still the rage."`,
         `Accounting may be the most boring subject in the world. Long-term, it may also be the most important.`,
       ],
     },
@@ -32,9 +32,9 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Pictures first`,
       html:
-        `<p>How do you teach a boring, confusing subject to two little boys? Rich dad's answer: <strong>make it simple, and teach it in pictures.</strong></p>` +
-        `<p>For years he only drew pictures and used few words. The boys learned the drawings, the words and the movement of money. Only years later did he add numbers. Mike went on to master complex accounting to run the empire. Robert's analysis stayed simpler. But both stood on the same foundation.</p>` +
-        `<p>Rich dad believed in KISS: <strong>Keep It Super Simple.</strong> Adults find this hard, Robert says. They were taught by professionals, and simple definitions feel beneath them. "An intelligent adult often feels it is demeaning to pay attention to simplistic definitions." That's exactly why the simple idea gets missed.</p>`,
+        `<p>How do you teach a boring, confusing subject to two little boys? Mr. Grant's answer: <strong>make it simple, and teach it in pictures.</strong></p>` +
+        `<p>For years he only drew pictures and used few words. The boys learned the drawings, the words and the movement of money. Only years later did he add numbers. Danny went on to master complex accounting to run the empire. Leo's analysis stayed simpler. But both stood on the same foundation.</p>` +
+        `<p>Mr. Grant believed in KISS: <strong>Keep It Super Simple.</strong> Adults find this hard, Leo says. They were taught by professionals, and simple definitions feel beneath them. "An intelligent adult often feels it is demeaning to pay attention to simplistic definitions." That's exactly why the simple idea gets missed.</p>`,
     },
     {
       kind: `callout`,
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `mcq`,
-        prompt: `What's the "six-inch slab" in Robert's picture?`,
+        prompt: `What's the "six-inch slab" in Leo's picture?`,
         options: [
           { text: `A cheap house`, why: `It's about knowledge, not houses.` },
           { text: `A weak money foundation, like the one school gives you` },
@@ -57,14 +57,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's teaching rule.`,
+        prompt: `Mr. Grant's teaching rule.`,
         template: `KISS: Keep It Super [[1]].`,
         blanks: [[`simple`]],
         distractors: [`safe`, `smart`],
       },
       {
         kind: `orderLines`,
-        prompt: `How rich dad taught the boys.`,
+        prompt: `How Mr. Grant taught the boys.`,
         lines: [`Simple drawings`, `A few words`, `How money moves`, `Numbers, years later`],
       },
       {
@@ -80,13 +80,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `Robert called the leaning skyscraper "the Leaning Tower of ______". (one word)`,
+        prompt: `Leo called the leaning skyscraper "the Leaning Tower of ______". (one word)`,
         answers: [`suburbia`],
         placeholder: `One word`,
       },
       {
         kind: `mcq`,
-        prompt: `Why do adults often miss the simple idea, according to Robert?`,
+        prompt: `Why do adults often miss the simple idea, according to Leo?`,
         options: [
           { text: `They're less intelligent than children`, why: `They're often very intelligent.` },
           { text: `It's too complicated`, why: `It's simple.` },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's line about accounting.`,
+        prompt: `Build Leo's line about accounting.`,
         tiles: [`It`, `could`, `be`, `the`, `most`, `important`, `subject.`],
         distractors: [`boring`, `useless`],
       },
@@ -110,11 +110,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Mike's accounting became far more advanced than Robert's. Why does Robert say they're still alike?`,
+        prompt: `Danny's accounting became far more advanced than Leo's. Why does Leo say they're still alike?`,
         options: [
           { text: `They came from the same simple foundation` },
-          { text: `They went to the same school`, why: `The foundation came from rich dad, not school.` },
-          { text: `They own the same businesses`, why: `Mike ran the empire; Robert built his own.` },
+          { text: `They went to the same school`, why: `The foundation came from Mr. Grant, not school.` },
+          { text: `They own the same businesses`, why: `Danny ran the empire; Leo built his own.` },
         ],
         answer: 0,
       },
@@ -136,9 +136,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Why they could choose`,
-    summary: `Robert retired at 47 and Mike chose to keep running the empire. Robert says both choices were only possible because they were taught to pour a strong foundation as kids. "Retirement" for him didn't mean not working. It meant his assets were deep enough to grow on their own, "like planting a tree": you water it for years, then one day it gives you shade.`,
+    summary: `Leo retired at 47 and Danny chose to keep running the empire. Leo says both choices were only possible because they were taught to pour a strong foundation as kids. "Retirement" for him didn't mean not working. It meant his assets were deep enough to grow on their own, "like planting a tree": you water it for years, then one day it gives you shade.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: Empire State Building vs a six-inch slab, the Leaning Tower of Suburbia, dirt floors, accounting as boring but important, rich dad teaching in pictures and adding numbers later, KISS, adults finding simple definitions demeaning, Mike's sophisticated analysis vs Robert's, retirement at 47 and the tree. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: Empire State Building vs a six-inch slab, the Leaning Tower of Suburbia, dirt floors, accounting as boring but important, Mr. Grant teaching in pictures and adding numbers later, KISS, adults finding simple definitions demeaning, Danny's sophisticated analysis vs Leo's, retirement at 47 and the tree. Retold in our own words.`,
 };
 
 export default lesson;

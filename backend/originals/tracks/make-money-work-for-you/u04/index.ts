@@ -17,7 +17,7 @@ import l10 from './l10';
 const unit: OriginalUnit = {
   key: `u04`,
   title: `Mind Your Own Business`,
-  marker: `Rich dad lesson 3`,
+  marker: `Mr. Grant lesson 3`,
   story: `Ray Kroc in a bar in Austin, and the question almost everyone gets wrong.`,
   goal: `Know your profession from your business, and build the asset column while keeping your job.`,
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],

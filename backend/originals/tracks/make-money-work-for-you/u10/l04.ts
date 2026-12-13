@@ -4,11 +4,11 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l04',
   title: `Master a Formula`,
-  summary: `Every baker follows a recipe, even if it's only in their head. Robert says making money works the same way, and most people only know one recipe, learned at school. Here's how he swapped it, at 26, with one weekend class.`,
+  summary: `Every baker follows a recipe, even if it's only in their head. Leo says making money works the same way, and most people only know one recipe, learned at school. Here's how he swapped it, at 26, with one weekend class.`,
   minutes: 12,
   outcomes: [
     `Explain "you become what you study"`,
-    `Follow Robert's path from one formula to the next`,
+    `Follow Leo's path from one formula to the next`,
     `Choose your first formula to master`,
   ],
   learn: [
@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       title: `From one formula to the next`,
       steps: [
         { title: `The default formula`, body: `Most people learned one recipe at school: get up, go to work, earn money, pay bills, balance the books, buy a few funds, go back to work. "Working hard for money is an old formula born in the day of cavemen."` },
-        { title: `A weekend class`, body: `At 26, Robert took a weekend class called "How to Buy Real Estate Foreclosures". He learned a formula.` },
-        { title: `The discipline to use it`, body: `"The next trick was to have the discipline to actually put into action what I had learned. That is where most people stop." For three years, while working at Xerox, he spent his spare time mastering it.` },
+        { title: `A weekend class`, body: `At 26, Leo took a weekend class called "How to Buy Real Estate Foreclosures". He learned a formula.` },
+        { title: `The discipline to use it`, body: `"The next trick was to have the discipline to actually put into action what I had learned. That is where most people stop." For three years, while working at Copyline, he spent his spare time mastering it.` },
         { title: `Mastery pays`, body: `He says he made several million dollars from that one formula.` },
         { title: `Then a new one`, body: `He went looking for others: classes for derivative traders, commodity options traders, even chaos theory. He was out of his league, and still learned a lot that improved his investing.` },
       ],
@@ -34,14 +34,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `fillBlank`,
-        prompt: `Robert's twist on "you are what you eat".`,
+        prompt: `Leo's twist on "you are what you eat".`,
         template: `You become what you [[1]].`,
         blanks: [[`study`]],
         distractors: [`earn`, `buy`],
       },
       {
         kind: `mcq`,
-        prompt: `What was the weekend class Robert took at 26?`,
+        prompt: `What was the weekend class Leo took at 26?`,
         options: [
           { text: `How to Buy Real Estate Foreclosures` },
           { text: `Stock Trading for Beginners`, why: `It was foreclosures.` },
@@ -51,18 +51,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `How many years did Robert spend mastering the foreclosure formula in his spare time? (a number)`,
+        prompt: `How many years did Leo spend mastering the foreclosure formula in his spare time? (a number)`,
         answers: [`3`, `three`],
         placeholder: `A number`,
       },
       {
         kind: `orderLines`,
-        prompt: `Robert's formula path.`,
+        prompt: `Leo's formula path.`,
         lines: [`Learn a formula`, `Have the discipline to use it`, `Master it`, `Look for a new one`],
       },
       {
         kind: `mcq`,
-        prompt: `Where does Robert say most people stop?`,
+        prompt: `Where does Leo say most people stop?`,
         options: [
           { text: `Before finding a class`, why: `After learning it.` },
           { text: `At putting what they learned into action` },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's line.`,
+        prompt: `Build Leo's line.`,
         tiles: [`It`, `is`, `how`, `fast`, `you`, `learn.`],
         distractors: [`much`],
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `How does Robert describe "working hard for money"?`,
+        prompt: `How does Leo describe "working hard for money"?`,
         options: [
           { text: `The fastest formula`, why: `The oldest.` },
           { text: `A modern formula`, why: `He called it old.` },
@@ -122,9 +122,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Stop doing what's not working`,
-    summary: `Robert's to-do list starts with "Stop doing what you're doing." Take a break and assess what's working and what isn't. "The definition of insanity is doing the same thing over and over and expecting a different result." Then look for new ideas: he goes to bookstores and buys how-to books on formulas he knows nothing about.`,
+    summary: `Leo's to-do list starts with "Stop doing what you're doing." Take a break and assess what's working and what isn't. "The definition of insanity is doing the same thing over and over and expecting a different result." Then look for new ideas: he goes to bookstores and buys how-to books on formulas he knows nothing about.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Getting Started step 4 "Master a formula and then learn a new one: the power of learning quickly": recipes, "you become what you study", the masses' formula, the weekend foreclosure class at 26, the discipline to act, three years while at Xerox, several million dollars, classes for derivative traders, commodity options traders and chaologists, "it is how fast you learn", working for money as an old formula; deepen from the to-do list (stop doing what you're doing, the definition of insanity, new ideas from bookstores). Retold in our own words.`,
+  notes: `Source: source book, Getting Started step 4 "Master a formula and then learn a new one: the power of learning quickly": recipes, "you become what you study", the masses' formula, the weekend foreclosure class at 26, the discipline to act, three years while at Copyline, several million dollars, classes for derivative traders, commodity options traders and chaologists, "it is how fast you learn", working for money as an old formula; deepen from the to-do list (stop doing what you're doing, the definition of insanity, new ideas from bookstores). Retold in our own words.`,
 };
 
 export default lesson;

@@ -34,8 +34,8 @@ const lesson: OriginalLesson = {
         {
           prompt: `Your friend's weekend market stall needs someone to sell. It pays little, and selling terrifies you.`,
           options: [
-            { text: `Say no: too much hassle`, changes: [], note: `Robert: "So you'd rather work all your life giving 50% to the government?"` },
-            { text: `Do it for a few months to beat the fear of rejection`, changes: [{ section: `income`, label: `Weekend stall`, amount: 200 }], note: `A second job for a second skill. Even if it paid nothing, Robert says the communication skills would be priceless.`, best: true },
+            { text: `Say no: too much hassle`, changes: [], note: `Leo: "So you'd rather work all your life giving 50% to the government?"` },
+            { text: `Do it for a few months to beat the fear of rejection`, changes: [{ section: `income`, label: `Weekend stall`, amount: 200 }], note: `A second job for a second skill. Even if it paid nothing, Leo says the communication skills would be priceless.`, best: true },
           ],
         },
         {
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's career advice.`,
+        prompt: `Mr. Grant's career advice.`,
         template: `Seek work for what you will [[1]], more than what you will [[2]].`,
         blanks: [[`learn`], [`earn`]],
         distractors: [`spend`, `save`],
@@ -102,12 +102,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Robert's main management skills.`,
+        prompt: `Leo's main management skills.`,
         lines: [`Cash flow`, `Systems`, `People`],
       },
       {
         kind: `mcq`,
-        prompt: `What's Robert's rule of thumb for highly specialised people?`,
+        prompt: `What's Leo's rule of thumb for highly specialised people?`,
         options: [
           { text: `"Specialise even more."`, why: `He said: then unionise.` },
           { text: `"Highly specialised; then unionise."` },
@@ -130,9 +130,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why did Robert quit flying, which he loved, for Xerox?`,
+        prompt: `Why did Leo quit flying, which he loved, for Copyline?`,
         options: [
-          { text: `Xerox paid more`, why: `He wanted the sales training.` },
+          { text: `Copyline paid more`, why: `He wanted the sales training.` },
           { text: `He was fired`, why: `He resigned.` },
           { text: `To learn to sell and beat his shyness` },
         ],
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: `Code even better`, why: `That's the better hamburger.` },
           { text: `Learn to communicate and sell your ideas: the one skill away` },
-          { text: `Demand a raise or quit`, why: `That's ten-cent Robert at rich dad's door.` },
+          { text: `Demand a raise or quit`, why: `That's ten-cent Leo at Mr. Grant's door.` },
         ],
         answer: 1,
       },
@@ -167,9 +167,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Next: the five obstacles`,
-    summary: `You now know rich dad's six lessons. Robert says even financially literate people can still get stuck, for five reasons. Chapter 9 opens in Texas, at the Alamo.`,
+    summary: `You now know Mr. Grant's six lessons. Leo says even financially literate people can still get stuck, for five reasons. Chapter 9 opens in Texas, at the Alamo.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 6 (whole chapter): the Singapore reporter, one skill away, know a little about a lot, Just Over Broke, highly specialized then unionize, the better hamburger, the artist, management skills, learn to sell, give first. The month is our challenge scenario. Retold in our own words.`,
+  notes: `Source: source book, Lesson 6 (whole chapter): the Singapore reporter, one skill away, know a little about a lot, Just Over Broke, highly specialized then unionize, the better hamburger, the artist, management skills, learn to sell, give first. The month is our challenge scenario. Retold in our own words.`,
 };
 
 export default lesson;

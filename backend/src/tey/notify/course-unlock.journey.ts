@@ -6,6 +6,7 @@ import { courseUnlockState, SOCIAL_PROOF_MIN_LEARNERS } from '../../common/cours
 import { LessonCompletedEvent } from '../../course/events/lesson-completed.event';
 import { EmailJobRepository } from '../../email/jobs/email-job.repository';
 import { PrismaService } from '../../prisma/prisma.service';
+import { ProAccessService } from '../../pro/pro-access.service';
 import type { TeyReason } from '../contracts/tey-context.types';
 import { resolveLocalNow } from '../state/local-time.util';
 import { TeyActionRepository, ScheduledActionRow } from '../scheduler/tey-action.repository';
@@ -38,12 +39,15 @@ export class CourseUnlockJourney {
     private readonly actions: TeyActionRepository,
     private readonly hub: TeyNotifyService,
     private readonly emailJobs: EmailJobRepository,
+    private readonly proAccess: ProAccessService,
   ) {}
 
   @OnEvent('lesson.completed', { async: true })
   async onLessonCompleted(event: LessonCompletedEvent) {
     if (!event.isFirstCompletion) return;
     try {
+      // Tey's journeys are for subscribers only (trial or paid; 2026-12-13).
+      if (!(await this.proAccess.isSubscriber(event.userId))) return;
       const state = await courseUnlockState(this.prisma, event.userId, event.courseId);
       if (!state.eligible) return;
       // One journey per course, ever: a later free lesson must not restart
@@ -61,6 +65,7 @@ export class CourseUnlockJourney {
 
   /** Starts (or continues) the journey: queues its next push and email. */
   async start(userId: string, courseId: string, hitAt: Date, now = new Date()) {
+    if (!(await this.proAccess.isSubscriber(userId))) return;
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: { timezone: true, timezoneOffsetMinutes: true },
@@ -152,7 +157,11 @@ export class CourseUnlockJourney {
         // after the wall, created right at the wall.
         journeys.set(key, { userId: r.userId, courseId, hitAt: hint.hitAt ? new Date(hint.hitAt) : r.createdAt });
       }
+      const subscribers = await this.proAccess.subscribersAmong(
+        [...journeys.values()].map((j) => j.userId),
+      );
       for (const j of journeys.values()) {
+        if (!subscribers.has(j.userId)) continue;
         const state = await courseUnlockState(this.prisma, j.userId, j.courseId);
         if (state.eligible) await this.start(j.userId, j.courseId, j.hitAt);
       }
@@ -167,6 +176,10 @@ export class CourseUnlockJourney {
     if (!hint.courseId || !hint.stage) {
       await this.actions.markSkipped(action.id, 'BAD_CONTEXT');
       return { sent: false, skipReason: 'BAD_CONTEXT' };
+    }
+    if (!(await this.proAccess.isSubscriber(action.userId))) {
+      await this.actions.markSkipped(action.id, 'NOT_SUBSCRIBER');
+      return { sent: false, skipReason: 'NOT_SUBSCRIBER' };
     }
 
     const state = await courseUnlockState(this.prisma, action.userId, hint.courseId);

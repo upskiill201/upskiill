@@ -177,7 +177,18 @@ export type PaywallEventType =
   | 'RECOVERY_ACCEPTED'
   | 'RECOVERY_DISMISSED'
   | 'SURVEY_SHOWN'
-  | 'MOBILE_MONEY_OPEN';
+  | 'MOBILE_MONEY_OPEN'
+  | 'SCROLL_DEPTH'
+  | 'PLANS_SEEN'
+  | 'TIMELINE_SEEN'
+  | 'CTA_TAP'
+  | 'TERMS_OPEN'
+  | 'PRIVACY_OPEN'
+  | 'APP_HIDDEN'
+  | 'APP_RETURN'
+  | 'SCREEN_LEFT'
+  | 'CARD_ERROR'
+  | 'MOBILE_MONEY_STEP';
 
 export interface PaywallNext {
   type: 'EXIT_SURVEY' | 'LEAVE' | 'RECOVERY';
@@ -208,6 +219,24 @@ export async function trackPaywall(event: {
     return res.next ?? null;
   } catch {
     return null;
+  }
+}
+
+/**
+ * The same event, sent so it survives the page closing (tab closed, app
+ * swiped away): a keepalive request the browser finishes on its own.
+ */
+export function trackPaywallOnExit(event: Parameters<typeof trackPaywall>[0]): void {
+  try {
+    void fetch('/api/pro/paywall-events', {
+      method: 'POST',
+      credentials: 'include',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ events: [{ ...event, clientTs: new Date().toISOString() }] }),
+    }).catch(() => undefined);
+  } catch {
+    /* the page is going away: nothing to do */
   }
 }
 

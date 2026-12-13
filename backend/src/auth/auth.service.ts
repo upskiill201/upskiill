@@ -3,6 +3,7 @@ import {
   ForbiddenException,
   HttpException,
   Injectable,
+  Logger,
   UnauthorizedException,
   ConflictException,
 } from '@nestjs/common';
@@ -28,8 +29,42 @@ const DUMMY_BCRYPT_HASH = bcrypt.hashSync('teyro-timing-equalizer', 12);
 // Failed verify-code submissions allowed before the pending code is voided.
 const MAX_VERIFY_ATTEMPTS = 5;
 
+/**
+ * Step timings for a sign-in, logged as one line so a slow Google sign-up
+ * shows which step ate the time (founder, 2026-12-13: "slow, no feedback").
+ */
+function stepTimer() {
+  const start = Date.now();
+  let last = start;
+  const laps: string[] = [];
+  return {
+    lap(label: string) {
+      const now = Date.now();
+      laps.push(`${label}=${now - last}ms`);
+      last = now;
+    },
+    summary() {
+      return `${Date.now() - start}ms (${laps.join(', ')})`;
+    },
+  };
+}
+
+/**
+ * Runs a non-fatal step: a failure is logged, never thrown. Calling `fn`
+ * inside an async function also tolerates a step that returns no promise.
+ */
+async function bestEffort(fn: () => unknown, warn: (err: unknown) => void): Promise<void> {
+  try {
+    await fn();
+  } catch (err) {
+    warn(err);
+  }
+}
+
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private prisma: PrismaService,
     private jwt: JwtService,
@@ -45,6 +80,12 @@ export class AuthService {
   }
 
   async signup(dto: SignupDto) {
+    const timer = stepTimer();
+    // The cost-12 hash is the slowest step of a new signup (it runs on the
+    // libuv pool, not the event loop), so it starts while the lookup is in
+    // flight instead of after it. Unused when the email already exists.
+    const hashing = bcrypt.hash(dto.password, 12);
+    hashing.catch(() => undefined);
     // dto.email arrives trimmed and lowercased (NormalizeEmail on the DTO).
     let existing = await this.prisma.user.findUnique({
       where: { email: dto.email },
@@ -83,21 +124,23 @@ export class AuthService {
       }
 
       if (wantsInstructorUpgrade) {
-        // Upgrade account to INSTRUCTOR, set creator access flag
-        existing = await this.prisma.user.update({
-          where: { id: existing.id },
-          data: { role: 'INSTRUCTOR', hasCreatorAccess: true },
-          include: { studentProfile: true },
-        });
+        // Upgrade account to INSTRUCTOR, set creator access flag, and make
+        // sure the creator profile row exists: different rows, one trip.
+        const existingId = existing.id;
+        [existing] = await Promise.all([
+          this.prisma.user.update({
+            where: { id: existingId },
+            data: { role: 'INSTRUCTOR', hasCreatorAccess: true },
+            include: { studentProfile: true },
+          }),
+          this.prisma.profile.upsert({
+            where: { userId: existingId },
+            create: { userId: existingId },
+            update: {},
+          }),
+        ]);
 
         this.markCreatorJoined(existing.id);
-
-        // Ensure creator profile row exists
-        await this.prisma.profile.upsert({
-          where: { userId: existing.id },
-          create: { userId: existing.id },
-          update: {},
-        });
 
         if (dto.draftId) {
           try {
@@ -114,17 +157,18 @@ export class AuthService {
         }
 
         if (dto.onboarding) {
-          try {
-            await this.profileService.hydrateFromOnboarding(
-              existing.id,
-              dto.onboarding as any,
-            );
-          } catch (err) {
-            console.warn(
-              `Profile hydration failed for linked user ${existing.id}:`,
-              err,
-            );
-          }
+          // After the response; non-fatal (completable from settings).
+          const linkedId = existing.id;
+          const answers = dto.onboarding as any;
+          void bestEffort(
+            () => this.profileService.hydrateFromOnboarding(linkedId, answers),
+            (err) => {
+              console.warn(
+                `Profile hydration failed for linked user ${linkedId}:`,
+                err,
+              );
+            },
+          );
         }
 
         const hasBothRoles =
@@ -136,6 +180,7 @@ export class AuthService {
             existing.email,
             existing.fullName,
             existing.role,
+            existing,
           );
           return {
             ...tokens,
@@ -155,19 +200,21 @@ export class AuthService {
       }
 
       if (wantsStudentLink) {
-        // Enable student access on existing user
-        existing = await this.prisma.user.update({
-          where: { id: existing.id },
-          data: { hasStudentAccess: true },
-          include: { studentProfile: true },
-        });
-
-        // Ensure student profile row exists
-        await this.prisma.studentProfile.upsert({
-          where: { userId: existing.id },
-          create: { userId: existing.id },
-          update: {},
-        });
+        // Enable student access on existing user and make sure the student
+        // profile row exists: different rows, one trip.
+        const existingId = existing.id;
+        [existing] = await Promise.all([
+          this.prisma.user.update({
+            where: { id: existingId },
+            data: { hasStudentAccess: true },
+            include: { studentProfile: true },
+          }),
+          this.prisma.studentProfile.upsert({
+            where: { userId: existingId },
+            create: { userId: existingId },
+            update: {},
+          }),
+        ]);
 
         // The learner may have completed pre-signup steps (WhatsApp
         // verification, Step 9 challenge) before linking the account —
@@ -195,6 +242,7 @@ export class AuthService {
             existing.email,
             existing.fullName,
             existing.role,
+            existing,
           );
           return {
             ...tokens,
@@ -232,7 +280,9 @@ export class AuthService {
       }
     }
 
-    const hash = await bcrypt.hash(dto.password, 12);
+    timer.lap('findUser');
+    const hash = await hashing;
+    timer.lap('hashPassword');
 
     // CSPRNG — Math.random is predictable, fatal for a 6-digit code space.
     const code = crypto.randomInt(100_000, 1_000_000).toString();
@@ -261,58 +311,13 @@ export class AuthService {
       },
     });
 
-    if (dto.draftId) {
-      try {
-        await this.prisma.creatorOnboardingDraft.update({
-          where: { id: dto.draftId },
-          data: { userId: user.id },
-        });
-      } catch (err) {
-        console.warn(
-          `Could not link draft ${dto.draftId} to user ${user.id}:`,
-          err,
-        );
-      }
-    }
-
-    if (requestedRole === 'INSTRUCTOR') this.markCreatorJoined(user.id);
-
-    // Hydrate the creator profile from onboarding answers if provided
-    if (dto.onboarding && requestedRole === 'INSTRUCTOR') {
-      try {
-        await this.profileService.hydrateFromOnboarding(
-          user.id,
-          dto.onboarding as any,
-        );
-      } catch (err) {
-        console.warn(`Profile hydration failed for user ${user.id}:`, err);
-        // Non-fatal — profile can be completed later from the settings page
-      }
-    }
-
-    // Students carry pre-signup proofs inside their onboarding answers:
-    // WhatsApp verification (Step 6) and the deferred challenge reward
-    // (Step 9). Settle both now that the account exists. Best-effort,
-    // non-fatal — must never block the verification email below.
-    if (dto.onboarding) {
-      try {
-        await this.userOnboarding.applyPreSignupAnswers(
-          user.id,
-          dto.onboarding,
-        );
-      } catch (err) {
-        console.warn(
-          `Pre-signup answer reconciliation failed for user ${user.id}:`,
-          err,
-        );
-      }
-    }
+    timer.lap('createUser');
 
     // Send verification email — the magic link carries the RAW code plus the
     // email, and goes through verifyCode() like a typed code (sending the
     // stored hash made the link double-hash and never verify).
-    // Not awaited-to-block: the response returns as soon as this call is
-    // issued, the send itself still happens immediately in the background.
+    // Not awaited-to-block, and issued first: the code is on its way while
+    // the onboarding answers settle below.
     void this.authEmails.sendVerificationEmail(
       user.email,
       code,
@@ -322,6 +327,52 @@ export class AuthService {
       tokenExpiry.getTime().toString(),
     );
 
+    if (requestedRole === 'INSTRUCTOR') this.markCreatorJoined(user.id);
+
+    // Draft link and pre-signup answers don't depend on each other: run them
+    // together. Students carry pre-signup proofs inside their onboarding
+    // answers (WhatsApp verification, the deferred challenge reward, the
+    // lesson they played); they settle inside the request because the app
+    // reads them on its next screen. Both best-effort, non-fatal.
+    await Promise.all([
+      dto.draftId
+        ? bestEffort(
+            () =>
+              this.prisma.creatorOnboardingDraft.update({
+                where: { id: dto.draftId },
+                data: { userId: user.id },
+              }),
+            (err) =>
+              console.warn(
+                `Could not link draft ${dto.draftId} to user ${user.id}:`,
+                err,
+              ),
+          )
+        : undefined,
+      dto.onboarding
+        ? bestEffort(
+            () => this.userOnboarding.applyPreSignupAnswers(user.id, dto.onboarding),
+            (err) =>
+              console.warn(
+                `Pre-signup answer reconciliation failed for user ${user.id}:`,
+                err,
+              ),
+          )
+        : undefined,
+    ]);
+    timer.lap('preSignupAnswers');
+
+    // Hydrate the creator profile from onboarding answers, after the
+    // response. Non-fatal: the profile can be completed from settings.
+    if (dto.onboarding && requestedRole === 'INSTRUCTOR') {
+      const answers = dto.onboarding as any;
+      void bestEffort(
+        () => this.profileService.hydrateFromOnboarding(user.id, answers),
+        (err) => console.warn(`Profile hydration failed for user ${user.id}:`, err),
+      );
+    }
+
+    this.logger.log(`signup new user ${timer.summary()}`);
     return {
       message: 'Check your email to verify your account',
       userId: user.id,
@@ -710,9 +761,11 @@ export class AuthService {
     draftId?: string,
     onboarding?: Record<string, unknown>,
   ) {
+    const timer = stepTimer();
     try {
       // 1. Verify token with Firebase Admin
       const decodedToken = await firebaseAdmin.auth().verifyIdToken(idToken);
+      timer.lap('verifyToken');
       const email = decodedToken.email;
       const name = decodedToken.name || decodedToken.displayName || 'User';
 
@@ -738,18 +791,21 @@ export class AuthService {
       let user = await this.prisma.user.findUnique({
         where: { email },
       });
+      timer.lap('findUser');
 
       // Hydration only fires when onboarding JUST completed for a creator
       // account that didn't have one before — never re-hydrate an existing
       // creator's profile (their settings-page edits would be clobbered by
       // stale localStorage answers).
       const hadCreatorAccess = user?.hasCreatorAccess ?? false;
+      const createdNow = !user;
 
       if (!user) {
         // Create user with generic password since they use social login
-        const salt = await bcrypt.genSalt(10);
+        // (cost 10, as before; hash() salts it itself, one call not two).
         const randomPassword = crypto.randomBytes(32).toString('hex');
-        const hash = await bcrypt.hash(randomPassword, salt);
+        const hash = await bcrypt.hash(randomPassword, 10);
+        timer.lap('hashPassword');
 
         user = await this.prisma.user.create({
           data: {
@@ -770,11 +826,25 @@ export class AuthService {
             ...(isStudent ? { studentProfile: { create: {} } } : {}),
           },
         });
+        timer.lap('createUser');
       } else {
         // User exists — update role and access flags as needed. Never
         // downgrade an ADMIN to INSTRUCTOR just because they signed in
         // through a creator-facing path — ADMIN already supersedes it.
+        // The profile/studentProfile upserts and the user update touch
+        // different rows, so they go out together rather than one by one.
         const updates: any = {};
+        const rowWrites: Promise<unknown>[] = [];
+        const existingId = user.id;
+        const ensureCreatorProfile = () =>
+          this.prisma.profile.upsert({
+            where: { userId: existingId },
+            create: {
+              userId: existingId,
+              avatarUrl: decodedToken.picture || null,
+            },
+            update: {},
+          });
         if (
           isInstructor &&
           user.role !== 'INSTRUCTOR' &&
@@ -784,91 +854,98 @@ export class AuthService {
           updates.hasCreatorAccess = true;
           this.markCreatorJoined(user.id);
           // Ensure creator Profile row exists
-          await this.prisma.profile.upsert({
-            where: { userId: user.id },
-            create: {
-              userId: user.id,
-              avatarUrl: decodedToken.picture || null,
-            },
-            update: {},
-          });
+          rowWrites.push(ensureCreatorProfile());
         } else if (
           isInstructor &&
           user.role === Role.ADMIN &&
           !user.hasCreatorAccess
         ) {
           updates.hasCreatorAccess = true;
-          await this.prisma.profile.upsert({
-            where: { userId: user.id },
-            create: {
-              userId: user.id,
-              avatarUrl: decodedToken.picture || null,
-            },
-            update: {},
-          });
+          rowWrites.push(ensureCreatorProfile());
         }
         if (isStudent && !user.hasStudentAccess) {
           updates.hasStudentAccess = true;
-          await this.prisma.studentProfile.upsert({
-            where: { userId: user.id },
-            create: { userId: user.id },
-            update: {},
-          });
-        }
-        if (Object.keys(updates).length > 0) {
-          user = await this.prisma.user.update({
-            where: { id: user.id },
-            data: updates,
-          });
-        }
-      }
-
-      // Link onboarding draft if provided
-      if (draftId) {
-        try {
-          await this.prisma.creatorOnboardingDraft.update({
-            where: { id: draftId },
-            data: { userId: user.id },
-          });
-        } catch (err) {
-          console.warn(
-            `Could not link draft ${draftId} to user ${user.id}:`,
-            err,
+          rowWrites.push(
+            this.prisma.studentProfile.upsert({
+              where: { userId: existingId },
+              create: { userId: existingId },
+              update: {},
+            }),
           );
         }
-      }
-
-      // Google sign-ins from the student onboarding flow carry pre-signup
-      // proofs in their answers (WhatsApp verification, deferred challenge
-      // reward). Settle both now. Best-effort, non-fatal.
-      if (onboarding) {
-        try {
-          await this.userOnboarding.applyPreSignupAnswers(user.id, onboarding);
-        } catch (err) {
-          console.warn(
-            `Pre-signup answer reconciliation failed for user ${user.id}:`,
-            err,
-          );
+        if (Object.keys(updates).length > 0 || rowWrites.length > 0) {
+          const current = user;
+          const [updated] = await Promise.all([
+            Object.keys(updates).length > 0
+              ? this.prisma.user.update({
+                  where: { id: existingId },
+                  data: updates,
+                })
+              : Promise.resolve(current),
+            ...rowWrites,
+          ]);
+          user = updated;
+          timer.lap('linkAccess');
         }
       }
+      const signedIn = user;
+
+      // These three don't depend on each other, so they run together. All
+      // best-effort except the token.
+      const [, , tokens] = await Promise.all([
+        // Link onboarding draft if provided
+        draftId
+          ? bestEffort(
+              () =>
+                this.prisma.creatorOnboardingDraft.update({
+                  where: { id: draftId },
+                  data: { userId: signedIn.id },
+                }),
+              (err) =>
+                console.warn(
+                  `Could not link draft ${draftId} to user ${signedIn.id}:`,
+                  err,
+                ),
+            )
+          : undefined,
+        // Google sign-ins from the student onboarding flow carry pre-signup
+        // proofs in their answers (WhatsApp verification, deferred challenge
+        // reward, the lesson they played). Settled inside the request: the
+        // app reads them on its very next screen. Best-effort, non-fatal.
+        onboarding
+          ? bestEffort(
+              () => this.userOnboarding.applyPreSignupAnswers(signedIn.id, onboarding),
+              (err) =>
+                console.warn(
+                  `Pre-signup answer reconciliation failed for user ${signedIn.id}:`,
+                  err,
+                ),
+            )
+          : undefined,
+        // `signedIn` is the row as just written, so the token needs no re-read.
+        this.signToken(signedIn.id, signedIn.email, signedIn.fullName, signedIn.role, {
+          hasCreatorAccess: signedIn.hasCreatorAccess,
+          hasStudentAccess: signedIn.hasStudentAccess,
+        }),
+      ]);
+      timer.lap('preSignupAnswers+token');
 
       // Hydrate the creator profile from onboarding answers — mirrors the
-      // email signup path. Non-fatal: the profile can be completed later
-      // from the settings page.
+      // email signup path. After the response: the studio opens without it
+      // and the profile can be completed later from the settings page.
       if (onboarding && isInstructor && !hadCreatorAccess) {
-        try {
-          await this.profileService.hydrateFromOnboarding(user.id, onboarding);
-        } catch (err) {
-          console.warn(`Profile hydration failed for user ${user.id}:`, err);
-        }
+        void bestEffort(
+          () => this.profileService.hydrateFromOnboarding(signedIn.id, onboarding),
+          (err) => console.warn(`Profile hydration failed for user ${signedIn.id}:`, err),
+        );
       }
 
       // Same login tracking as the password path, so HQ's login count and
       // last-login aren't stuck at zero for everyone who signs in with Google.
       // And a provider-verified address makes the account verified, even if
       // an earlier email signup never finished.
-      const signedInId = user.id;
-      const verify = user.isVerified ? {} : { isVerified: true, emailVerifiedAt: new Date() };
+      const signedInId = signedIn.id;
+      const verify = signedIn.isVerified ? {} : { isVerified: true, emailVerifiedAt: new Date() };
       void Promise.resolve()
         .then(() =>
           this.prisma.user.update({
@@ -878,17 +955,13 @@ export class AuthService {
         )
         .catch(() => undefined);
 
-      const hasBothRoles = user.hasStudentAccess && user.hasCreatorAccess;
-      return {
-        ...(await this.signToken(
-          user.id,
-          user.email,
-          user.fullName,
-          user.role,
-        )),
-        hasBothRoles,
-      };
+      const hasBothRoles = signedIn.hasStudentAccess && signedIn.hasCreatorAccess;
+      this.logger.log(
+        `firebaseSignIn ${createdNow ? 'new' : 'existing'} user ${timer.summary()}`,
+      );
+      return { ...tokens, hasBothRoles };
     } catch (error: any) {
+      this.logger.warn(`firebaseSignIn failed after ${timer.summary()}`);
       // Business-rule rejections (unverified email, missing email claim) must
       // reach the client intact — only wrap genuine token-verification failures.
       if (error instanceof HttpException) {
@@ -946,11 +1019,15 @@ export class AuthService {
     email: string,
     fullName: string,
     role: string,
+    /** The caller's fresh copy of the access flags; skips a re-read. */
+    access?: { hasCreatorAccess: boolean; hasStudentAccess: boolean },
   ) {
-    const userRow = await this.prisma.user.findUnique({
-      where: { id: userId },
-      select: { hasCreatorAccess: true, hasStudentAccess: true },
-    });
+    const userRow =
+      access ??
+      (await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { hasCreatorAccess: true, hasStudentAccess: true },
+      }));
 
     const payload = {
       sub: userId,

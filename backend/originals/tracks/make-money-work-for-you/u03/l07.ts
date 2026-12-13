@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l07',
   title: `Your Wealth in Days`,
-  summary: `How do you know when you're wealthy? Not by net worth, Robert says. He borrowed a definition from an inventor that turns wealth into a number of days: if you stopped working today, how long could you survive?`,
+  summary: `How do you know when you're wealthy? Not by net worth, Leo says. He borrowed a definition from an inventor that turns wealth into a number of days: if you stopped working today, how long could you survive?`,
   minutes: 13,
   outcomes: [
     `State Buckminster Fuller's definition of wealth`,
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `A better measure`,
       html:
-        `<p>Robert borrowed his definition of wealth from R. Buckminster Fuller, the inventor of the geodesic dome:</p>` +
+        `<p>Leo borrowed his definition of wealth from R. Buckminster Fuller, the inventor of the geodesic dome:</p>` +
         `<p><strong>Wealth is a person's ability to survive so many days forward. If I stopped working today, how long could I survive?</strong></p>` +
         `<p>Net worth is often full of expensive junk and opinions about what things are worth. Wealth measures something you can actually count: <strong>how much the cash flow from your assets covers your expenses.</strong></p>` +
         `<p>His example: assets bring in $1,000 a month; expenses are $2,000. In a 30-day month, that covers half: about 15 days. When assets bring in $2,000, he's wealthy, even though he's not yet rich.</p>`,
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
     {
       kind: `statement`,
       title: `Counting the days`,
-      owner: `Robert's example`,
+      owner: `Leo's example`,
       period: `one month (30 days)`,
       start: [
         { section: `income`, label: `Cash flow from assets`, amount: 1000, passive: true },
@@ -32,21 +32,21 @@ const lesson: OriginalLesson = {
       ],
       moves: [
         {
-          prompt: `Assets pay $1,000. Expenses are $2,000. If Robert stopped working today, how many days of each month are covered?`,
+          prompt: `Assets pay $1,000. Expenses are $2,000. If Leo stopped working today, how many days of each month are covered?`,
           options: [
             { text: `About 15 days`, changes: [], note: `Right: $1,000 covers half of $2,000, so half a 30-day month. That's Fuller's measure of his wealth today.`, best: true },
             { text: `30 days`, changes: [], note: `Not yet: $1,000 only covers half the $2,000. About 15 days.` },
           ],
         },
         {
-          prompt: `He adds assets until they pay $2,000 a month. What is he now, by Robert's definition?`,
+          prompt: `He adds assets until they pay $2,000 a month. What is he now, by Leo's definition?`,
           options: [
             { text: `Rich`, changes: [{ section: `income`, label: `Cash flow from assets`, amount: 1000, passive: true }], note: `Not rich yet: wealthy. His assets cover every expense, so he no longer depends on his wages.` },
             { text: `Wealthy`, changes: [{ section: `income`, label: `Cash flow from assets`, amount: 1000, passive: true }], note: `Exactly. Every day is covered. If he quit his job today, his assets would pay his monthly bills.`, best: true },
           ],
         },
         {
-          prompt: `Next goal: get richer. What does Robert do with any extra cash flow from his assets?`,
+          prompt: `Next goal: get richer. What does Leo do with any extra cash flow from his assets?`,
           options: [
             { text: `Raise his expenses to match`, changes: [], note: `Then he'd be back at the edge. If he wants to spend more, he first has to increase cash flow to stay wealthy.` },
             { text: `Reinvest it into the asset column`, changes: [{ section: `assets`, label: `Reinvested cash flow`, amount: 500 }], note: `The more goes in, the more the column grows, and the more it pays. As long as expenses stay below asset income, he grows richer.`, best: true },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Why didn't Robert trust net worth as a measure?`,
+        prompt: `Why didn't Leo trust net worth as a measure?`,
         options: [
           { text: `It's full of expensive junk and opinions of what things are worth` },
           { text: `It's too hard to calculate`, why: `His objection was what it counts.` },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Assets pay $2,000 a month and expenses are $2,000. Robert calls this:`,
+        prompt: `Assets pay $2,000 a month and expenses are $2,000. Leo calls this:`,
         options: [
           { text: `Rich`, why: `He said wealthy, but not yet rich.` },
           { text: `Wealthy` },
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `Robert's path, in order.`,
+        prompt: `Leo's path, in order.`,
         lines: [`Assets cover part of expenses`, `Assets cover all expenses: wealthy`, `Reinvest the extra`, `Asset income keeps growing: rich`],
       },
       {
@@ -114,11 +114,11 @@ const lesson: OriginalLesson = {
         lines: [`Reinvest the extra cash flow.`, `Move to a pricier flat right away.`, `Only raise spending after asset income rises.`],
         bug: 1,
         fix: `First raise asset income, then spend more.`,
-        explanation: `Robert: if I want to increase my expenses, I first must increase my cash flow to stay wealthy.`,
+        explanation: `Leo: if I want to increase my expenses, I first must increase my cash flow to stay wealthy.`,
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's definition.`,
+        prompt: `Build Leo's definition.`,
         tiles: [`Wealth`, `is`, `cash`, `flow`, `from`, `assets`, `compared`, `with`, `expenses.`],
         distractors: [`salary`],
       },
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Who invented the geodesic dome and gave Robert his definition of wealth?`,
+        prompt: `Who invented the geodesic dome and gave Leo his definition of wealth?`,
         options: [
           { text: `Ray Kroc`, why: `He's the McDonald's founder in Chapter 4.` },
           { text: `Buckminster Fuller` },
@@ -146,9 +146,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Two kinds of growth`,
-    summary: `Robert's next goal after being wealthy was simple: reinvest the extra cash flow from his assets back into the asset column. The more money goes in, the more it grows, and the more it pays, as long as expenses stay below asset income. "Just remember this simple observation: the rich buy assets."`,
+    summary: `Leo's next goal after being wealthy was simple: reinvest the extra cash flow from his assets back into the asset column. The more money goes in, the more it grows, and the more it pays, as long as expenses stay below asset income. "Just remember this simple observation: the rich buy assets."`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 2: R. Buckminster Fuller and the geodesic dome, wealth as days you could survive if you stopped working, net worth full of expensive junk and opinions, wealth as cash flow from assets compared with expenses, the $1,000 vs $2,000 example (half a month), wealthy but not yet rich, increase cash flow before increasing expenses, reinvesting into the asset column. Freedom Days is our name for Fuller's measure. Retold in our own words.`,
+  notes: `Source: source book, Lesson 2: R. Buckminster Fuller and the geodesic dome, wealth as days you could survive if you stopped working, net worth full of expensive junk and opinions, wealth as cash flow from assets compared with expenses, the $1,000 vs $2,000 example (half a month), wealthy but not yet rich, increase cash flow before increasing expenses, reinvesting into the asset column. Freedom Days is our name for Fuller's measure. Retold in our own words.`,
 };
 
 export default lesson;

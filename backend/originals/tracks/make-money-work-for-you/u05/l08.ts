@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l08',
   title: `The Four Pillars`,
-  summary: `Robert calls it financial IQ, and says it isn't one talent but four skills working together. Have all four and he says it's like the difference between walking and flying.`,
+  summary: `Leo calls it financial IQ, and says it isn't one talent but four skills working together. Have all four and he says it's like the difference between walking and flying.`,
   minutes: 12,
   outcomes: [
     `Name the four skills of financial IQ`,
@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
         { phrase: `Accounting`, note: `Reading financial statements so you can spot the strengths and weaknesses of any business. "The more money you are responsible for, the more accuracy is required."` },
         { phrase: `Investing`, note: `Strategies and formulas for making money make money: the creative side.` },
         { phrase: `Understanding markets`, note: `Supply and demand, plus the emotional side of markets. Does this investment make sense in today's conditions?` },
-        { phrase: `The law`, note: `Tax advantages and protection from lawsuits. Robert compares someone who uses them to an employee as "the difference between someone walking and someone flying".` },
+        { phrase: `The law`, note: `Tax advantages and protection from lawsuits. Leo compares someone who uses them to an employee as "the difference between someone walking and someone flying".` },
       ],
     },
     {
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `orderLines`,
-        prompt: `Robert's four pillars, in the order he lists them.`,
+        prompt: `Leo's four pillars, in the order he lists them.`,
         lines: [`Accounting`, `Investing`, `Understanding markets`, `The law`],
       },
       {
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert say the law pillar is like, compared with being an employee?`,
+        prompt: `What does Leo say the law pillar is like, compared with being an employee?`,
         options: [
           { text: `Walking vs running`, why: `He said flying.` },
           { text: `Walking vs flying` },
@@ -70,14 +70,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Investing, in Robert's words.`,
+        prompt: `Investing, in Leo's words.`,
         template: `Investing is the science of money making [[1]].`,
         blanks: [[`money`]],
         distractors: [`friends`, `noise`],
       },
       {
         kind: `typeAnswer`,
-        prompt: `How many pillars of financial IQ does Robert name? (a number)`,
+        prompt: `How many pillars of financial IQ does Leo name? (a number)`,
         answers: [`4`, `four`],
         placeholder: `A number`,
       },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Which pillar did Robert call "financial literacy"?`,
+        prompt: `Which pillar did Leo call "financial literacy"?`,
         options: [
           { text: `Accounting` },
           { text: `Law`, why: `Accounting.` },
@@ -101,13 +101,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's line about accuracy.`,
+        prompt: `Build Leo's line about accuracy.`,
         tiles: [`The`, `more`, `money`, `you`, `manage,`, `the`, `more`, `accuracy`, `you`, `need.`],
         distractors: [`luck`],
       },
       {
         kind: `mcq`,
-        prompt: `What does Robert say great wealth needs?`,
+        prompt: `What does Leo say great wealth needs?`,
         options: [
           { text: `One pillar mastered completely`, why: `He said the combination.` },
           { text: `A lucky break`, why: `He said the combination of skills.` },
@@ -123,9 +123,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Synergy`,
-    summary: `Robert says financial IQ is the synergy of many skills. A corporation wrapped around the technical skills of accounting, investing and markets, he writes, "can contribute to explosive growth". The pillars come back in Chapter 6, where he uses them to invent money out of a depressed property market.`,
+    summary: `Leo says financial IQ is the synergy of many skills. A corporation wrapped around the technical skills of accounting, investing and markets, he writes, "can contribute to explosive growth". The pillars come back in Chapter 6, where he uses them to invent money out of a depressed property market.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lessons 4–5: financial IQ made of four areas — accounting (financial literacy, reading numbers, "the more money you are responsible for, the more accuracy is required"), investing ("money making money"), understanding markets (supply and demand, technical and fundamental), the law (tax advantages and protection from lawsuits; "the difference between someone walking and someone flying"); synergy; the combination amplifying financial intelligence. Retold in our own words.`,
+  notes: `Source: source book, Lessons 4–5: financial IQ made of four areas — accounting (financial literacy, reading numbers, "the more money you are responsible for, the more accuracy is required"), investing ("money making money"), understanding markets (supply and demand, technical and fundamental), the law (tax advantages and protection from lawsuits; "the difference between someone walking and someone flying"); synergy; the combination amplifying financial intelligence. Retold in our own words.`,
 };
 
 export default lesson;

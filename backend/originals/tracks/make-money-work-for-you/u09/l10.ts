@@ -9,7 +9,7 @@ const lesson: OriginalLesson = {
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
     `Recognise each of the five obstacles when it shows up`,
-    `Beat each one with its rich-dad answer`,
+    `Beat each one with its Mr. Grant answer`,
     `Update your Freedom Days`,
   ],
   learn: [
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `orderLines`,
-        prompt: `The five obstacles, in Robert's order.`,
+        prompt: `The five obstacles, in Leo's order.`,
         lines: [`Fear`, `Cynicism`, `Laziness`, `Bad habits`, `Arrogance`],
       },
       {
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Two rich dad lines.`,
+        prompt: `Two Mr. Grant lines.`,
         template: `Guilt is worse than [[1]]. Busy people are often the most [[2]].`,
         blanks: [[`greed`], [`lazy`]],
         distractors: [`fear`, `rich`],
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Robert's rule number one in paying yourself first?`,
+        prompt: `Leo's rule number one in paying yourself first?`,
         options: [
           { text: `Skip your bills`, why: `He pays his bills.` },
           { text: `Don't get into consumer debt in the first place` },
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `Robert's friend "Chicken Little" read oil stats and complained. What did Robert do?`,
+        prompt: `Leo's friend "Chicken Little" read oil stats and complained. What did Leo do?`,
         options: [
           { text: `Complained too`, why: `He analysed.` },
           { text: `Sold his car`, why: `He bought shares.` },
@@ -167,7 +167,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `The hard one. Which is the common thread Robert sees in all five obstacles?`,
+        prompt: `The hard one. Which is the common thread Leo sees in all five obstacles?`,
         options: [
           { text: `They're about lack of money`, why: `You can have money and still be stuck.` },
           { text: `They're inside you, not in the economy, and financially literate people still get stuck on them` },
@@ -183,9 +183,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Next: wake your financial genius`,
-    summary: `One chapter left. Robert says each of us has a financial genius, lying asleep because our culture taught us that money is the root of all evil. Chapter 10 is his ten steps to wake it up, and your plan for what comes after this course.`,
+    summary: `One chapter left. Leo says each of us has a financial genius, lying asleep because our culture taught us that money is the root of all evil. Chapter 10 is his ten steps to wake it up, and your plan for what comes after this course.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Overcoming Obstacles (whole chapter): fear and the Alamo, FOCUS, Chicken Little and Richard, criticise vs analyse, Colonel Sanders, laziness by staying busy, a little greed, pay yourself first and dipping into savings, arrogance. The month is our challenge scenario. Retold in our own words.`,
+  notes: `Source: source book, Overcoming Obstacles (whole chapter): fear and the Alamo, FOCUS, Chicken Little and Richard, criticise vs analyse, Colonel Sanders, laziness by staying busy, a little greed, pay yourself first and dipping into savings, arrogance. The month is our challenge scenario. Retold in our own words.`,
 };
 
 export default lesson;

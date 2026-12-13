@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l06',
   title: `Raise the Money`,
-  summary: `"The bank won't lend me money." "I don't have the money to buy it." Robert says that's the wall that stops most people. He once tied up a $1.2 million apartment building with no money in the bank, and walked away three days later with $50,000.`,
+  summary: `"The bank won't lend me money." "I don't have the money to buy it." Leo says that's the wall that stops most people. He once tied up a $1.2 million apartment building with no money in the bank, and walked away three days later with $50,000.`,
   minutes: 13,
   outcomes: [
     `Explain skill two: raising money without the bank`,
@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: `steps`,
       title: `Three days, $50,000`,
       steps: [
-        { title: `1. Spot the value`, body: `An apartment building is for sale at $1.2 million. Robert knows it's worth $2 million.` },
+        { title: `1. Spot the value`, body: `An apartment building is for sale at $1.2 million. Leo knows it's worth $2 million.` },
         { title: `2. Tie it up`, body: `He signs a written contract between seller and buyer: "tying it up". He has no money in the bank for it.` },
         { title: `3. Raise the deposit`, body: `He raises a $100,000 deposit from an investor. That buys him 90 days to raise the rest.` },
-        { title: `4. Hand it on`, body: `He never raises the rest. The person who put up the $100,000 pays Robert $50,000 for finding the deal, takes over his position, and Robert walks away.` },
+        { title: `4. Hand it on`, body: `He never raises the rest. The person who put up the $100,000 pays Leo $50,000 for finding the deal, takes over his position, and Leo walks away.` },
         { title: `5. The lesson`, body: `Total working time: three days. "Again, it's what you know more than what you buy." His money wasn't in it. His knowledge was.` },
       ],
     },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `The skill that stops most people`,
       html:
-        `<p>"The average person only goes to the bank," Robert writes. A type-2 investor needs to know how to raise capital, and there are many ways that don't need a bank.</p>` +
+        `<p>"The average person only goes to the bank," Leo writes. A type-2 investor needs to know how to raise capital, and there are many ways that don't need a bank.</p>` +
         `<p>To get started, he learned how to buy houses without a bank. <strong>"It was the learned skill of raising money, more than the houses themselves, that was priceless."</strong></p>` +
         `<p>Most people let a lack of money stop them from making a deal. "If you can avoid that obstacle, you will be millions ahead of those who don't learn those skills." He says he's bought houses, stocks and apartment buildings without a penny in the bank.</p>`,
     },
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `How much did Robert know the building was really worth?`,
+        prompt: `How much did Leo know the building was really worth?`,
         options: [
           { text: `$1.2 million`, why: `That was the price.` },
           { text: `$2 million` },
@@ -52,13 +52,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `How many days did the $100,000 deposit buy Robert to raise the rest? (a number)`,
+        prompt: `How many days did the $100,000 deposit buy Leo to raise the rest? (a number)`,
         answers: [`90`, `ninety`],
         placeholder: `A number`,
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert on the skill.`,
+        prompt: `Leo on the skill.`,
         template: `It was the learned skill of raising [[1]], more than the houses themselves, that was [[2]].`,
         blanks: [[`money`], [`priceless`]],
         distractors: [`houses`, `risky`],
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's lesson.`,
+        prompt: `Build Leo's lesson.`,
         tiles: [`It's`, `what`, `you`, `know`, `more`, `than`, `what`, `you`, `buy.`],
         distractors: [`own.`],
       },
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `How long did the $1.2 million deal take Robert?`,
+        prompt: `How long did the $1.2 million deal take Leo?`,
         options: [
           { text: `Three months`, why: `Three days.` },
           { text: `A year`, why: `Three days.` },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         pairs: [
           [`$1.2 million`, `The asking price`],
           [`$100,000`, `The deposit raised`],
-          [`$50,000`, `Robert's finder's payment`],
+          [`$50,000`, `Leo's finder's payment`],
           [`Three days`, `Total working time`],
         ],
       },
@@ -126,9 +126,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `It still takes knowing`,
-    summary: `Robert's deal only worked because he knew the building was worth $2 million. Without that, tying it up would have been a gamble. Skill one (seeing what others miss) and skill two (raising money) lean on each other. Skill three, organising smart people, is next.`,
+    summary: `Leo's deal only worked because he knew the building was worth $2 million. Without that, tying it up would have been a gamble. Skill one (seeing what others miss) and skill two (raising money) lean on each other. Skill three, organising smart people, is next.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5: skill two, raise money ("the average person only goes to the bank", learning to buy houses without a bank, "it was the learned skill of raising money, more than the houses themselves, that was priceless", "the bank won't lend me money", "I don't have the money to buy it", millions ahead), the $1.2 million apartment house tied up with a written contract, $100,000 deposit buying 90 days, knowing it was worth $2 million, never raising the money, $50,000 for finding the deal, three days, "it's what you know more than what you buy". Retold in our own words.`,
+  notes: `Source: source book, Lesson 5: skill two, raise money ("the average person only goes to the bank", learning to buy houses without a bank, "it was the learned skill of raising money, more than the houses themselves, that was priceless", "the bank won't lend me money", "I don't have the money to buy it", millions ahead), the $1.2 million apartment house tied up with a written contract, $100,000 deposit buying 90 days, knowing it was worth $2 million, never raising the money, $50,000 for finding the deal, three days, "it's what you know more than what you buy". Retold in our own words.`,
 };
 
 export default lesson;

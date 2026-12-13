@@ -15,17 +15,9 @@ import type { TrialCampaignGroup } from '../email/templates/pro/trial-campaign.t
  * never an address that bounced or complained.
  */
 
-/** v3 onboarding goals as a person would say them (frontend lib/onboarding/goals.ts). */
-export const GOAL_PHRASE: Record<string, string> = {
-  'tech-job': 'land a job in tech',
-  'grow-at-work': 'grow in your career',
-  'build-my-own': 'build your own thing',
-  money: 'take control of your money',
-  'lead-team': 'lead a team',
-  'speak-confidently': 'speak with confidence',
-  'keep-up-ai': 'keep up with AI',
-  'stay-sharp': 'keep your brain sharp',
-};
+/** v3 onboarding goals as a person would say them (per topic since 2026-12-13). */
+import { GOAL_PHRASE } from '../user-onboarding/onboarding-goals';
+export { GOAL_PHRASE };
 
 export type TrialCampaignSkip =
   | 'PRO_OFF'

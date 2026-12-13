@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { ProAccessService } from '../../pro/pro-access.service';
 import type { TeyContext } from '../contracts/tey-context.types';
 import { TeyDecisionService } from '../decision/tey-decision.service';
 import { LearnerStateService } from '../state/learner-state.service';
@@ -20,6 +21,16 @@ import {
 
 /** Actions claimed per tick. See the scaling note on `tick()`. */
 const BATCH_SIZE = 50;
+
+/** Pending rows of non-subscribers cancelled per reseed run (drains old queues). */
+const NON_SUBSCRIBER_CLEANUP_CAP = 5000;
+
+/**
+ * Queued rows that keep running for non-subscribers: Pro billing notices are
+ * about the subscription itself (trial ending, payment failed), so a lapsed
+ * learner still needs them.
+ */
+const SUBSCRIBER_EXEMPT_RULES = [PRO_BILLING];
 
 /**
  * Pseudo rule id for the morning planner wake-up. Deliberately NOT in
@@ -71,6 +82,7 @@ export class TeySchedulerService {
     private readonly unlockJourney: CourseUnlockJourney,
     private readonly firstLessonJourney: FirstLessonJourney,
     private readonly proBilling: ProBillingJourney,
+    private readonly proAccess: ProAccessService,
   ) {}
 
   /**
@@ -169,6 +181,17 @@ export class TeySchedulerService {
     if (action.expiresAt && action.expiresAt.getTime() < Date.now()) {
       await this.actions.markSkipped(action.id, 'EXPIRED');
       return { sent: false, skipReason: 'EXPIRED' };
+    }
+
+    // Subscribers only: anything queued for someone else (before the rule,
+    // or a trial that lapsed) is dropped here, before any projection work.
+    if (
+      !SUBSCRIBER_EXEMPT_RULES.includes(action.ruleId) &&
+      !(await this.proAccess.isSubscriber(action.userId))
+    ) {
+      await this.actions.markSkipped(action.id, 'NOT_SUBSCRIBER');
+      await this.cancelNonSubscriber(action.userId);
+      return { sent: false, skipReason: 'NOT_SUBSCRIBER' };
     }
 
     // Unlock-journey steps are about a course, not the learner's day, so they
@@ -280,6 +303,14 @@ export class TeySchedulerService {
     state?: Awaited<ReturnType<LearnerStateService['project']>>,
     now?: ReturnType<typeof resolveLocalNow>,
   ): Promise<number> {
+    // Subscribers only (trial or paid; founder, 2026-12-13): Tey's reminders
+    // cost server time per learner, so nobody else is planned for. Their
+    // queue is emptied instead, with no decision work at all.
+    if (!(await this.proAccess.isSubscriber(userId))) {
+      await this.cancelNonSubscriber(userId);
+      return 0;
+    }
+
     const snapshot = state ?? (await this.learnerState.get(userId));
     const localNow =
       now ??
@@ -358,9 +389,11 @@ export class TeySchedulerService {
   async reseedPlanners(): Promise<number> {
     if (!this.enabled) return 0;
     try {
+      await this.cancelNonSubscriberQueues();
       const rows = await this.prisma.$queryRaw<{ userId: string }[]>`
         SELECT ls."userId" FROM "learner_state" ls
         WHERE ls."lastActivityAt" >= now() - interval '31 days'
+          AND EXISTS (${LIVE_SUBSCRIPTION_SQL})
           AND NOT EXISTS (
             SELECT 1 FROM "tey_scheduled_actions" a
             WHERE a."userId" = ls."userId" AND a."status" = 'PENDING'
@@ -379,6 +412,41 @@ export class TeySchedulerService {
     }
   }
 
+  /** Empties one non-subscriber's queue (Pro billing notices excepted). */
+  private async cancelNonSubscriber(userId: string): Promise<number> {
+    const { count } = await this.prisma.teyScheduledAction.updateMany({
+      where: { userId, status: 'PENDING', ruleId: { notIn: SUBSCRIBER_EXEMPT_RULES } },
+      data: { status: 'CANCELLED', skipReason: 'NOT_SUBSCRIBER' },
+    });
+    return count;
+  }
+
+  /**
+   * Drains the queues of everyone without a live subscription, capped per
+   * run, so learners queued before the subscribers-only rule stop costing
+   * ticks without a migration. The SQL mirrors evaluateProAccess; the policy
+   * check at send time is the exact answer for anything at the edges.
+   */
+  async cancelNonSubscriberQueues(): Promise<number> {
+    try {
+      const count = await this.prisma.$executeRaw`
+        UPDATE "tey_scheduled_actions"
+           SET "status" = 'CANCELLED', "skipReason" = 'NOT_SUBSCRIBER', "updatedAt" = now()
+         WHERE "id" IN (
+           SELECT a."id" FROM "tey_scheduled_actions" a
+            WHERE a."status" = 'PENDING'
+              AND a."ruleId" NOT IN (${Prisma.join(SUBSCRIBER_EXEMPT_RULES)})
+              AND NOT EXISTS (${liveSubscriptionFor(Prisma.sql`a."userId"`)})
+            LIMIT ${NON_SUBSCRIBER_CLEANUP_CAP}
+         )`;
+      if (count) this.logger.log(`non-subscriber cleanup: cancelled ${count} pending actions`);
+      return count;
+    } catch (err) {
+      this.logger.error('Non-subscriber cleanup failed', err as Error);
+      return 0;
+    }
+  }
+
   /** Drops pending nudges a learner's own activity has made moot. */
   async cancelFor(userId: string): Promise<number> {
     return this.actions.cancelPending(
@@ -387,3 +455,23 @@ export class TeySchedulerService {
     );
   }
 }
+
+/**
+ * A live trial or paid subscription for the given user column, as SQL. Mirrors
+ * evaluateProAccess (trial slack 3h, card renewal slack 48h, none for
+ * prepaid Mobile Money, PAST_DUE inside grace). Ambassadors never count.
+ */
+function liveSubscriptionFor(userCol: Prisma.Sql): Prisma.Sql {
+  return Prisma.sql`
+    SELECT 1 FROM "pro_subscriptions" ps
+     WHERE ps."userId" = ${userCol}
+       AND (
+         (ps."status" = 'TRIALING' AND ps."trialEnd" > now() - interval '3 hours')
+         OR (ps."status" = 'ACTIVE' AND ps."currentPeriodEnd" > now() - CASE
+               WHEN ps."provider" = 'MESOMB' THEN interval '0 hours'
+               ELSE interval '48 hours' END)
+         OR (ps."status" = 'PAST_DUE' AND ps."graceUntil" > now())
+       )`;
+}
+
+const LIVE_SUBSCRIPTION_SQL = liveSubscriptionFor(Prisma.sql`ls."userId"`);

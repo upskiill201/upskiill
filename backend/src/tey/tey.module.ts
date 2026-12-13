@@ -39,6 +39,7 @@ import { ProBillingJourney } from './notify/pro-billing.journey';
 import { ReachService } from './notify/reach.service';
 import { ReachAdminController, ReachController } from './notify/reach.controller';
 import { EmailModule } from '../email/email.module';
+import { ProAccessModule } from '../pro/pro-access.module';
 
 /**
  * Tey's intelligence layer.
@@ -58,6 +59,7 @@ import { EmailModule } from '../email/email.module';
     NotificationModule,
     WhatsappModule,
     EmailModule,
+    ProAccessModule,
     ScheduleModule.forRoot(),
   ],
   controllers: [

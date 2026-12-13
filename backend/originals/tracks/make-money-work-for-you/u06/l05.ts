@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../src/originals/originals-authori
 const lesson: OriginalLesson = {
   key: 'l05',
   title: `Checkpoint: Old Ideas`,
-  summary: `Three hundred years ago, wealth was land. Then it was factories. Robert says now it's information, and it moves at the speed of light. That makes one thing in your head more dangerous than any debt: an idea that used to be true.`,
+  summary: `Three hundred years ago, wealth was land. Then it was factories. Leo says now it's information, and it moves at the speed of light. That makes one thing in your head more dangerous than any debt: an idea that used to be true.`,
   minutes: 14,
   milestone: 'CHECKPOINT',
   outcomes: [
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: `reading`,
       title: `Yesterday's asset`,
       html:
-        `<p>"Land was wealth 300 years ago," Robert writes. Whoever owned the land owned the wealth. Then wealth moved into factories and production, and the industrialists owned it. <strong>Today, wealth is in information,</strong> and whoever has the most timely information owns it.</p>` +
+        `<p>"Land was wealth 300 years ago," Leo writes. Whoever owned the land owned the wealth. Then wealth moved into factories and production, and the industrialists owned it. <strong>Today, wealth is in information,</strong> and whoever has the most timely information owns it.</p>` +
         `<p>The trouble is that information flies round the world at the speed of light. It can't be fenced in like land or factories. Changes will come faster, more people will become very rich, and more will be left behind.</p>` +
         `<p>He sees people struggling, working harder, simply because they cling to old ideas. They lose jobs or homes and blame technology, the economy or their boss. "Old ideas are their biggest liability. It is a liability simply because they fail to realise that while that idea was an asset yesterday, <strong>yesterday is gone.</strong>"</p>`,
     },
@@ -32,19 +32,19 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `orderLines`,
-        prompt: `Where wealth lived, in Robert's history.`,
+        prompt: `Where wealth lived, in Leo's history.`,
         lines: [`Land`, `Factories and production`, `Information`],
       },
       {
         kind: `fillBlank`,
-        prompt: `Robert on old ideas.`,
+        prompt: `Leo on old ideas.`,
         template: `Old ideas are their biggest [[1]].`,
         blanks: [[`liability`]],
         distractors: [`asset`, `strength`],
       },
       {
         kind: `mcq`,
-        prompt: `Who owns the wealth today, in Robert's view?`,
+        prompt: `Who owns the wealth today, in Leo's view?`,
         options: [
           { text: `Whoever owns the most land`, why: `That was 300 years ago.` },
           { text: `Whoever has the most timely information` },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `"Why take risks?" Robert's answer?`,
+        prompt: `"Why take risks?" Leo's answer?`,
         options: [
           { text: `"To have more options."` },
           { text: `"To show off."`, why: `Not his answer.` },
@@ -99,13 +99,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's line.`,
+        prompt: `Build Leo's line.`,
         tiles: [`Yesterday's`, `asset`, `can`, `be`, `today's`, `liability.`],
         distractors: [`never`],
       },
       {
         kind: `mcq`,
-        prompt: `What did the laid-off people Robert describes usually blame?`,
+        prompt: `What did the laid-off people Leo describes usually blame?`,
         options: [
           { text: `Themselves`, why: `That's what he says they fail to see.` },
           { text: `Technology, the economy or their boss` },
@@ -126,10 +126,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `The hard one. A skilled factory worker's job is automated. Which response treats it as Robert would?`,
+        prompt: `The hard one. A skilled factory worker's job is automated. Which response treats it as Leo would?`,
         options: [
           { text: `Wait for the old jobs to come back`, why: `That's clinging to yesterday.` },
-          { text: `Blame the machines`, why: `That's the blame Robert describes.` },
+          { text: `Blame the machines`, why: `That's the blame Leo describes.` },
           { text: `Ask which of his skills the new world needs, and learn the next one fast` },
         ],
         answer: 2,
@@ -142,9 +142,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `It's fun`,
-    summary: `Robert says he develops his financial IQ because it's "the fastest game and the biggest game in the world", the era where people work with their minds, not their bodies. "It's hip. It's scary. And it's fun." He'd rather be with people moving boldly forward than with those left behind.`,
+    summary: `Leo says he develops his financial IQ because it's "the fastest game and the biggest game in the world", the era where people work with their minds, not their bodies. "It's hip. It's scary. And it's fun." He'd rather be with people moving boldly forward than with those left behind.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5: land was wealth 300 years ago, then factories and production, today information, timely information owning the wealth, information at the speed of light, more multimillionaires and more left behind, people clinging to old ideas and blaming technology, the economy or the boss, "old ideas are their biggest liability… yesterday is gone", the fastest and biggest game; plus review of lessons 1–4. Retold in our own words.`,
+  notes: `Source: source book, Lesson 5: land was wealth 300 years ago, then factories and production, today information, timely information owning the wealth, information at the speed of light, more multimillionaires and more left behind, people clinging to old ideas and blaming technology, the economy or the boss, "old ideas are their biggest liability… yesterday is gone", the fastest and biggest game; plus review of lessons 1–4. Retold in our own words.`,
 };
 
 export default lesson;

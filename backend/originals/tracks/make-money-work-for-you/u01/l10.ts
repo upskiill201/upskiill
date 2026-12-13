@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
         {
           prompt: `Week 1. An email: "restructuring" at work. Fear wakes you at 3 a.m. What do you do?`,
           options: [
-            { text: `Panic-apply for any job that pays $100 more`, changes: [], note: `Fear thinking. A different job with the same wheel. Rich dad: a job is a short-term fix for a long-term problem.` },
+            { text: `Panic-apply for any job that pays $100 more`, changes: [], note: `Fear thinking. A different job with the same wheel. Mr. Grant: a job is a short-term fix for a long-term problem.` },
             { text: `Admit the fear, then ask: "Is there something I'm missing here?"`, changes: [], note: `Observer, not reactor. Now you can think.`, best: true },
           ],
         },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
           prompt: `Week 2. Doodad card! A new phone you don't need, $1,200, "only $50 a month". Your friends all have it.`,
           options: [
             { text: `Sign up: it's only $50 a month`, changes: [{ section: `expenses`, label: `Phone plan`, amount: 50 }, { section: `liabilities`, label: `Phone contract`, amount: 1200 }], note: `A carrot. Fifty dollars out every month for two years, and a new liability.` },
-            { text: `"How can I afford it?" Not yet: first something has to pay for it`, changes: [], note: `That's rich dad's question used properly. Not "I can't", but "not until an asset pays for it".`, best: true },
+            { text: `"How can I afford it?" Not yet: first something has to pay for it`, changes: [], note: `That's Mr. Grant's question used properly. Not "I can't", but "not until an asset pays for it".`, best: true },
           ],
         },
         {
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: `orderLines`,
-        prompt: `Robert's first months with rich dad, in order.`,
+        prompt: `Leo's first months with Mr. Grant, in order.`,
         lines: [`Lead nickels`, `Ten cents an hour`, `Waiting in line`, `Working for free`, `The picnic-table offers`, `The comic library`],
       },
       {
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
       {
         kind: `sortGroups`,
         prompt: `Which dad?`,
-        groups: [`Poor dad`, `Rich dad`],
+        groups: [`Leo's dad`, `Mr. Grant`],
         items: [
           { text: `"Use your head, son."`, group: 0 },
           { text: `"I am teaching you."`, group: 1 },
@@ -117,13 +117,13 @@ const lesson: OriginalLesson = {
         options: [
           { text: `It was the wrong brand`, why: `It's about the arrows, not the brand.` },
           { text: `It added a monthly expense and a liability before anything paid for it` },
-          { text: `Phones are always bad`, why: `Rich dad bought luxuries, just last.` },
+          { text: `Phones are always bad`, why: `Mr. Grant bought luxuries, just last.` },
         ],
         answer: 1,
       },
       {
         kind: `typeAnswer`,
-        prompt: `What did rich dad tap on Robert's head and say would solve the problem? (one word: "this stuff between your ______")`,
+        prompt: `What did Mr. Grant tap on Leo's head and say would solve the problem? (one word: "this stuff between your ______")`,
         answers: [`ears`],
         placeholder: `One word`,
       },
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
         lines: [`Notice when fear or desire is making a money decision.`, `The way out is a big enough raise.`, `Look for money that comes in without my hours.`],
         bug: 1,
         fix: `The way out is money working for me.`,
-        explanation: `Poor dad earned a lot and still struggled. A raise is still money for time.`,
+        explanation: `Leo's dad earned a lot and still struggled. A raise is still money for time.`,
       },
       {
         kind: `tapBuild`,
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What is the main cause of money struggle, according to rich dad?`,
+        prompt: `What is the main cause of money struggle, according to Mr. Grant?`,
         options: [
           { text: `The economy`, why: `He said not the economy.` },
           { text: `The government`, why: `He said not the government.` },
@@ -166,12 +166,12 @@ const lesson: OriginalLesson = {
         kind: `mcq`,
         prompt: `The hard one. A colleague says: "Rich people are just greedy, that's how they got rich." Which reply is closest to Chapter 1?`,
         options: [
-          { text: `"You're right, money is the root of all evil."`, why: `That's poor dad's line.` },
+          { text: `"You're right, money is the root of all evil."`, why: `That's Leo's dad's line.` },
           { text: `"Maybe. But what could we learn from how they made their money work?"` },
           { text: `"You're just jealous."`, why: `Arguing back is reacting, not thinking.` },
         ],
         answer: 1,
-        explanation: `Rich dad turned "you're a crook" into a lesson. Asking what you can learn keeps your head in charge.`,
+        explanation: `Mr. Grant turned "you're a crook" into a lesson. Asking what you can learn keeps your head in charge.`,
       },
     ],
   },
@@ -181,9 +181,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Next: read the numbers`,
-    summary: `Rich dad's empire is now run by Mike, and Robert retired at 47. Both say it was because rich dad poured a strong foundation when they were boys. Chapter 2 is that foundation: simple drawings, an income statement and a balance sheet, and the one rule he said is all you need to know.`,
+    summary: `Mr. Grant's empire is now run by Danny, and Leo retired at 47. Both say it was because Mr. Grant poured a strong foundation when they were boys. Chapter 2 is that foundation: simple drawings, an income statement and a balance sheet, and the one rule he said is all you need to know.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Introduction and Lesson 1 (whole chapter): lead nickels, ten cents, waiting in line, working for free, the picnic table, the comic library, fear and desire, the donkey, the briar patch, "this stuff between your ears", fear and ignorance as the cause. The month and its doodad card (the term is from the book's CASHFLOW game) are our challenge scenario. Retold in our own words.`,
+  notes: `Source: source book, Introduction and Lesson 1 (whole chapter): lead nickels, ten cents, waiting in line, working for free, the picnic table, the comic library, fear and desire, the donkey, the briar patch, "this stuff between your ears", fear and ignorance as the cause. The month and its doodad card (the term is from the book's CASHFLOW game) are our challenge scenario. Retold in our own words.`,
 };
 
 export default lesson;

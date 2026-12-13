@@ -23,7 +23,7 @@ import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FaInstagram, FaTiktok, FaYoutube } from 'react-icons/fa';
-import { Art, type ArtName } from '@/components/art/Art';
+import { Art } from '@/components/art/Art';
 import { Glyph } from '@/components/art/Glyph';
 import { TeyMark } from '@/components/brand/TeyMark';
 import { Split } from '@/components/homepage/v3/Sections';
@@ -32,7 +32,6 @@ import {
   HeroPhone,
   LeagueVisual,
   LessonVisual,
-  Reveal,
   StreakVisual,
   type FriendItem,
   type HeroUnitItem,
@@ -47,24 +46,6 @@ const CAMPAIGN = 'money';
 const STEP = 'lp_money';
 /** Straight into onboarding, no install screen in between (founder, 2026-12-06). */
 const ONBOARDING = gateHref('/onboarding/0') ?? '/onboarding/0';
-
-/**
- * Real, legal strategies wealthy people use, each a well-documented one:
- *  1. Buy assets, not liabilities: the core of Rich Dad Poor Dad.
- *  2. Buy, borrow, die: borrow against assets that keep growing instead of
- *     selling them; a loan is not income, so no tax is due on it.
- *  3. Business owners spend from pre-tax money: expenses that are ordinary
- *     and necessary for the business are deducted before tax.
- *  4. Pay yourself first: save and invest the moment money arrives, then live
- *     on what is left.
- * Kept short on purpose; the lessons carry the detail and the caveats.
- */
-const SECRETS: { art: ArtName; label: string }[] = [
-  { art: 'chart', label: 'Buy assets that pay you, not things that cost you' },
-  { art: 'coins', label: 'Borrow against your assets instead of selling them' },
-  { art: 'briefcase', label: 'Own a business and pay expenses before tax' },
-  { art: 'piggy', label: 'Pay yourself first, before any bill' },
-];
 
 /** The phone's unit banner: real chapters of Make Money Work for You. */
 const MONEY_UNITS: HeroUnitItem[] = [
@@ -146,11 +127,11 @@ export default function MoneyLanding() {
               Making wealth simple, one move at a time
             </motion.span>
             <motion.h1 id="money-title" className={`${home.display} ${home.h1}`} {...rise(1)}>
-              The money secrets <em>the rich</em> use, learned like a game.
+              The money lessons <em>you don&apos;t learn in school.</em>
             </motion.h1>
             <motion.p className={home.lead} {...rise(2)}>
-              Short daily lessons that turn what the rich know about money into moves you can make this week. Streaks,
-              leagues and friends keep you coming back, five minutes a day.
+              Budgeting, saving, investing and building wealth, in short daily lessons you play like a game. Ten
+              minutes a day, with streaks, leagues and friends to keep you going.
             </motion.p>
             <motion.p className={css.tax} {...rise(3)}>
               <Art name="shield" size={32} />
@@ -159,14 +140,14 @@ export default function MoneyLanding() {
               </span>
             </motion.p>
             <motion.div className={home.heroActions} {...rise(4)}>
-              {cta('Start my money roadmap')}
+              {cta('Get started for free')}
             </motion.div>
             <motion.div className={home.heroNote} {...rise(5)}>
               <span>
                 <Glyph name="check" size={16} strokeWidth={4} /> No finance background needed
               </span>
               <span>
-                <Glyph name="check" size={16} strokeWidth={4} /> 5 minutes a day
+                <Glyph name="check" size={16} strokeWidth={4} /> 10 minutes a day
               </span>
               <span>
                 <Glyph name="check" size={16} strokeWidth={4} /> On phone and computer
@@ -174,46 +155,6 @@ export default function MoneyLanding() {
             </motion.div>
           </div>
           <HeroPhone units={MONEY_UNITS} />
-        </div>
-      </section>
-
-      {/* ── What you'll learn: the four secrets as a roadmap ── */}
-      <section className={`${home.band} ${home.tint} ${css.learnBand}`} aria-labelledby="money-learn">
-        <div className={home.wrap}>
-          <Reveal className={css.learnHead}>
-            <span className={home.eyebrow}>What you&apos;ll learn</span>
-            <h2 id="money-learn" className={`${home.display} ${home.h2}`}>
-              Four moves <em>the rich make.</em>
-            </h2>
-            <p className={home.lead}>
-              From <strong>Make Money Work for You</strong>, the course built on the money lessons of a bestselling
-              classic. Ten chapters, one small move at a time.
-            </p>
-          </Reveal>
-          <ol className={css.road} aria-label="Secrets of the rich">
-            {SECRETS.map((m, i) => (
-              <motion.li
-                key={m.art}
-                className={css.stop}
-                {...(reduce
-                  ? {}
-                  : {
-                      initial: { opacity: 0, y: 16 },
-                      whileInView: { opacity: 1, y: 0 },
-                      viewport: { once: true, margin: '-40px' },
-                      transition: { duration: 0.35, delay: 0.08 * i },
-                    })}
-              >
-                <span className={css.stopArt}>
-                  <Art name={m.art} size={48} />
-                </span>
-                <span className={css.stopText}>
-                  <span className={css.stopNum}>Secret {i + 1}</span>
-                  <span className={css.stopLabel}>{m.label}</span>
-                </span>
-              </motion.li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -282,7 +223,7 @@ export default function MoneyLanding() {
             Start your money roadmap <em>today.</em>
           </h2>
           <p className={home.lead}>Your first lesson takes a few minutes. Your future self will thank you.</p>
-          {cta('Start my money roadmap')}
+          {cta('Get started for free')}
         </div>
         <div className={home.finalStage} aria-hidden="true">
           <Image src="/User onbarding Assets/tey/cheering.webp" alt="" width={220} height={256} />

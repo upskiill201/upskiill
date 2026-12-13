@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `mcq`,
-        prompt: `What is financial intelligence, in Robert's words?`,
+        prompt: `What is financial intelligence, in Leo's words?`,
         options: [
           { text: `A high salary`, why: `He said options.` },
           { text: `Simply having more options` },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `fillBlank`,
-        prompt: `Rich dad's four words.`,
+        prompt: `Mr. Grant's four words.`,
         template: `Money is what we [[1]] it is.`,
         blanks: [[`agree`]],
         distractors: [`earn`, `think`],
@@ -99,13 +99,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: `typeAnswer`,
-        prompt: `Since when has Robert taught with games? (a year)`,
+        prompt: `Since when has Leo taught with games? (a year)`,
         answers: [`1984`],
         placeholder: `Year`,
       },
       {
         kind: `mcq`,
-        prompt: `"You can't do that here." What does Robert say people usually mean?`,
+        prompt: `"You can't do that here." What does Leo say people usually mean?`,
         options: [
           { text: `"It's illegal."`, why: `Usually not.` },
           { text: `"It's too risky."`, why: `He said they don't know how.` },
@@ -124,11 +124,11 @@ const lesson: OriginalLesson = {
         lines: [`Luck is created, like money.`, `Avoiding failure is the safest way to succeed.`, `Old ideas can become liabilities.`],
         bug: 1,
         fix: `People who avoid failure also avoid success.`,
-        explanation: `Robert: failure is part of the process of success.`,
+        explanation: `Leo: failure is part of the process of success.`,
       },
       {
         kind: `tapBuild`,
-        prompt: `Build Robert's line.`,
+        prompt: `Build Leo's line.`,
         tiles: [`It's`, `not`, `the`, `smart`, `who`, `get`, `ahead,`, `but`, `the`, `bold.`],
       },
       {
@@ -170,9 +170,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: `Next: make deals`,
-    summary: `Robert said he'd show you money being invented. Chapter 7 does it: Phoenix in a slump, a $2,000 loan from a friend, a house bought on the courthouse steps, and $40,000 created in five hours.`,
+    summary: `Leo said he'd show you money being invented. Chapter 7 does it: Phoenix in a slump, a $2,000 loan from a friend, a house bought on the courthouse steps, and $40,000 created in five hours.`,
   },
-  notes: `Source: Kiyosaki, Rich Dad Poor Dad, Lesson 5 (first half) and Overcoming Laziness: Bell, bold vs smart, "how can I afford it?", the boat card, old ideas, more options, money as an agreement, "I don't know how to do that here—yet", learning by failing. The month is our challenge scenario. Retold in our own words.`,
+  notes: `Source: source book, Lesson 5 (first half) and Overcoming Laziness: Bell, bold vs smart, "how can I afford it?", the boat card, old ideas, more options, money as an agreement, "I don't know how to do that here—yet", learning by failing. The month is our challenge scenario. Retold in our own words.`,
 };
 
 export default lesson;
