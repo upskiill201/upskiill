@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { NotificationsService } from '../../notification/notification.service';
 import { PrismaService } from '../../prisma/prisma.service';
+import { ProAccessService } from '../../pro/pro-access.service';
 import { PushChannel } from '../delivery/channels/push.channel';
 import { TeyPolicyService } from '../delivery/tey-policy.service';
 import { localTimeToday } from '../decision/rules';
@@ -50,6 +51,24 @@ export type NotifyOutcome =
 const DAY_MS = 86_400_000;
 
 /**
+ * Push is for subscribers only (trial or paid; founder, 2026-12-13) — everyone
+ * else still gets the bell row. These keep pushing regardless:
+ *  - billing: Pro billing notices are about the subscription itself;
+ *  - creator: studio pushes go to creators, who are not learner subscribers;
+ *  - REACH: HQ's hand-picked sends, the founder's own call each time.
+ * (The trial campaign is email-only and never comes through here.)
+ */
+const SUBSCRIBER_EXEMPT_AUDIENCES = new Set(['billing', 'creator']);
+const SUBSCRIBER_EXEMPT_KINDS = new Set<string>(['REACH']);
+
+export function pushNeedsSubscription(kind: NotifyKind): boolean {
+  return (
+    !SUBSCRIBER_EXEMPT_KINDS.has(kind) &&
+    !SUBSCRIBER_EXEMPT_AUDIENCES.has(NOTIFY_KINDS[kind].audience)
+  );
+}
+
+/**
  * The hub for event notifications: one pipeline, one set of rules, for every
  * "something happened" moment — a league overtake, a used freeze, a course
  * offer, a creator's sale.
@@ -75,6 +94,7 @@ export class TeyNotifyService {
     private readonly notifications: NotificationsService,
     private readonly policy: TeyPolicyService,
     private readonly push: PushChannel,
+    private readonly proAccess: ProAccessService,
   ) {}
 
   async notify(input: NotifyInput): Promise<NotifyOutcome> {
@@ -169,6 +189,9 @@ export class TeyNotifyService {
   private async gate(input: NotifyInput): Promise<{ allow: true } | { allow: false; reason: string }> {
     if (input.push === false) return { allow: false, reason: 'INBOX_ONLY' };
     if (process.env.TEY_PUSH_ENABLED === 'false') return { allow: false, reason: 'GLOBALLY_DISABLED' };
+    if (pushNeedsSubscription(input.kind) && !(await this.proAccess.isSubscriber(input.userId))) {
+      return { allow: false, reason: 'NOT_SUBSCRIBER' };
+    }
 
     const spec = NOTIFY_KINDS[input.kind];
     const [prefs, user] = await Promise.all([

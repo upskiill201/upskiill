@@ -8,7 +8,7 @@ jest.mock('../../common/first-lesson.util', () => ({
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 
-function build() {
+function build(subscriber = true) {
   const used = new Set<string>();
   const prisma: any = {
     teyScheduledAction: {
@@ -23,7 +23,8 @@ function build() {
   };
   const actions: any = { upsertIntent: jest.fn((_u: string, i: any) => used.add(i.dedupeKey)) };
   const emailJobs: any = { enqueue: jest.fn((j: any) => used.add(j.dedupeKey)) };
-  const journey = new FirstLessonJourney(prisma, actions, {} as any, emailJobs);
+  const proAccess: any = { isSubscriber: jest.fn().mockResolvedValue(subscriber) };
+  const journey = new FirstLessonJourney(prisma, actions, {} as any, emailJobs, proAccess);
   return { journey, prisma, actions, emailJobs, used };
 }
 
@@ -50,6 +51,14 @@ describe('nag cadence', () => {
 });
 
 describe('FirstLessonJourney.topUp', () => {
+  it('queues nothing for a non-subscriber', async () => {
+    const { journey, actions, emailJobs } = build(false);
+    const now = new Date('2026-10-11T10:00:00Z');
+    expect(await journey.topUp('u1', 'c1', now, now)).toBe(0);
+    expect(actions.upsertIntent).not.toHaveBeenCalled();
+    expect(emailJobs.enqueue).not.toHaveBeenCalled();
+  });
+
   it('a fresh enrolment queues the first push (3h) and the welcome email (15 min)', async () => {
     const { journey, actions, emailJobs } = build();
     const now = new Date('2026-10-11T10:00:00Z');

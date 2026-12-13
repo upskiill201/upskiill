@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
+import { ProAccessService } from '../../pro/pro-access.service';
 import type { TeyContext, TeyReason } from '../contracts/tey-context.types';
 import { localTimeToday } from '../decision/rules';
 import { resolveLocalNow, type TeyLocalNow } from '../state/local-time.util';
@@ -67,7 +68,10 @@ const CRITICAL_QUIET_GRACE_MINUTES = 60;
 export class TeyPolicyService {
   private readonly logger = new Logger(TeyPolicyService.name);
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly proAccess: ProAccessService,
+  ) {}
 
   async check(
     userId: string,
@@ -77,6 +81,13 @@ export class TeyPolicyService {
     // 1. Global kill switch — one env var stops every outbound nudge.
     if (process.env.TEY_PUSH_ENABLED === 'false') {
       return { allow: false, reason: 'GLOBALLY_DISABLED' };
+    }
+
+    // 1b. Subscribers only (trial or paid; founder, 2026-12-13). The scheduler
+    //     already stops planning for everyone else; this is the send-time
+    //     safety net for anything queued before the rule, or a lapsed trial.
+    if (!(await this.proAccess.isSubscriber(userId))) {
+      return { allow: false, reason: 'NOT_SUBSCRIBER' };
     }
 
     const prefs = await this.prefsFor(userId);
@@ -188,6 +199,8 @@ export class TeyPolicyService {
     category: keyof PrefFlags,
   ): Promise<boolean> {
     if (process.env.TEY_PUSH_ENABLED === 'false') return false;
+    // Push is for subscribers only; the in-app row is the caller's.
+    if (!(await this.proAccess.isSubscriber(user.id))) return false;
     const prefs = await this.prefsFor(user.id);
     if (!prefs.pushEnabled || !prefs[category]) return false;
     if (this.inQuietHours(resolveLocalNow(user).minutesOfDay, prefs, false)) return false;

@@ -1,4 +1,20 @@
+import { ProAccessService } from '../../pro/pro-access.service';
 import { TeyNotifyService, type NotifyInput } from './tey-notify.service';
+
+const DAY = 86_400_000;
+const sub = (over: Record<string, unknown> = {}) => ({
+  id: 's1',
+  userId: 'u1',
+  status: 'TRIALING',
+  plan: 'YEARLY',
+  provider: 'STRIPE',
+  trialEnd: new Date(Date.now() + 5 * DAY),
+  currentPeriodEnd: null,
+  cancelAtPeriodEnd: false,
+  autoRenew: true,
+  graceUntil: null,
+  ...over,
+});
 
 const defaults = {
   pushEnabled: true,
@@ -48,6 +64,8 @@ describe('TeyNotifyService', () => {
       },
       pushSubscription: { count: jest.fn().mockResolvedValue(1) },
       notification: { findFirst: jest.fn().mockResolvedValue(null), update: jest.fn() },
+      // A live free trial by default: existing cases are subscribers.
+      proSubscription: { findMany: jest.fn().mockResolvedValue([sub()]) },
     };
     notifications = { createMany: jest.fn().mockResolvedValue(undefined) };
     policy = {
@@ -55,7 +73,13 @@ describe('TeyNotifyService', () => {
       isQuietNow: jest.fn().mockReturnValue(false),
     };
     push = { sendPlain: jest.fn().mockResolvedValue(true) };
-    hub = new TeyNotifyService(prisma, notifications as any, policy as any, push as any);
+    hub = new TeyNotifyService(
+      prisma,
+      notifications as any,
+      policy as any,
+      push as any,
+      new ProAccessService(prisma),
+    );
   });
 
   afterEach(() => {
@@ -146,5 +170,42 @@ describe('TeyNotifyService', () => {
   it('never throws, whatever breaks underneath', async () => {
     prisma.teyDelivery.findFirst.mockRejectedValue(new Error('db down'));
     await expect(hub.notify(input())).resolves.toEqual({ pushed: false, reason: 'ERROR' });
+  });
+
+  describe('subscribers only', () => {
+    it('a non-subscriber keeps the bell row but gets no push, social kinds included', async () => {
+      prisma.proSubscription.findMany.mockResolvedValue([]);
+      const out = await hub.notify(
+        input({ kind: 'BUDDY_REQUEST', dedupeKey: 'buddy:1', inbox: { type: 'BUDDY_REQUEST' } }),
+      );
+      expect(out).toEqual({ pushed: false, reason: 'NOT_SUBSCRIBER' });
+      expect(notifications.createMany).toHaveBeenCalledTimes(1);
+      expect(push.sendPlain).not.toHaveBeenCalled();
+      expect(prisma.teyDelivery.create).toHaveBeenCalledWith(
+        expect.objectContaining({ data: expect.objectContaining({ skipReason: 'NOT_SUBSCRIBER' }) }),
+      );
+    });
+
+    it('a learner whose trial ended is not a subscriber', async () => {
+      prisma.proSubscription.findMany.mockResolvedValue([sub({ trialEnd: new Date(Date.now() - 2 * DAY) })]);
+      await expect(hub.notify(input())).resolves.toEqual({ pushed: false, reason: 'NOT_SUBSCRIBER' });
+    });
+
+    it('a paying learner (card or Mobile Money) gets the push', async () => {
+      for (const provider of ['STRIPE', 'MESOMB']) {
+        prisma.proSubscription.findMany.mockResolvedValue([
+          sub({ id: provider, status: 'ACTIVE', provider, trialEnd: null, currentPeriodEnd: new Date(Date.now() + 20 * DAY) }),
+        ]);
+        const out = await hub.notify(input({ userId: `u-${provider}`, dedupeKey: provider }));
+        expect(out).toEqual({ pushed: true, deliveryId: 'd1' });
+      }
+    });
+
+    it('Pro billing notices still push to a non-subscriber', async () => {
+      prisma.proSubscription.findMany.mockResolvedValue([]);
+      const out = await hub.notify(input({ kind: 'PRO_BILLING', dedupeKey: 'billing:1' }));
+      expect(out).toEqual({ pushed: true, deliveryId: 'd1' });
+      expect(prisma.proSubscription.findMany).not.toHaveBeenCalled();
+    });
   });
 });

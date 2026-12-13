@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../prisma/prisma.service';
+import { ProAccessService } from '../../pro/pro-access.service';
 import { emailConfig } from '../email.config';
 import { EmailJobRepository } from './email-job.repository';
 import { INACTIVE_EMAIL_DAYS } from '../templates/reengagement/inactive.template';
@@ -9,6 +10,10 @@ import { ACCESS_ENDING_DAYS } from '../templates/payment/access-ending.template'
 const PAGE_SIZE = 500;
 
 /**
+ * Streak-at-risk, win-back and the weekly digest go to subscribers only
+ * (trial or paid; founder, 2026-12-13); creator digest and access-ending
+ * are for everyone they concern.
+ *
  * The two lifecycle flows that aren't triggered by a single event —
  * streak-at-risk and the weekly digest — need a scan, since nothing "fires"
  * when a streak merely sits unrenewed. Both scans only ENQUEUE jobs; sending
@@ -26,6 +31,7 @@ export class EmailLifecycleBatchService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly jobs: EmailJobRepository,
+    private readonly proAccess: ProAccessService,
   ) {}
 
   /**
@@ -69,7 +75,10 @@ export class EmailLifecycleBatchService {
       });
       if (page.length === 0) break;
 
+      // Lesson reminders are for subscribers only (trial or paid).
+      const subscribers = await this.proAccess.subscribersAmong(page.map((r) => r.userId));
       for (const row of page) {
+        if (!subscribers.has(row.userId)) continue;
         await this.jobs.enqueue({
           userId: row.userId,
           eventType: 'STREAK_AT_RISK',
@@ -123,7 +132,10 @@ export class EmailLifecycleBatchService {
         });
         if (page.length === 0) break;
         const lastActiveDay = utcDay(dayStart);
+        // Win-back emails are for subscribers only (trial or paid).
+        const subscribers = await this.proAccess.subscribersAmong(page.map((r) => r.userId));
         for (const { userId } of page) {
+          if (!subscribers.has(userId)) continue;
           await this.jobs.enqueue({
             userId,
             eventType: 'REENGAGEMENT_DUE',
@@ -336,7 +348,10 @@ export class EmailLifecycleBatchService {
       });
       if (page.length === 0) break;
 
-      const userIds = page.map((r) => r.userId);
+      // Digest is for subscribers only (trial or paid); filtered before the
+      // aggregate so non-subscribers cost nothing past this page read.
+      const subscribers = await this.proAccess.subscribersAmong(page.map((r) => r.userId));
+      const userIds = page.map((r) => r.userId).filter((id) => subscribers.has(id));
 
       // Batched aggregate read, not N+1 — one query for the whole page
       // rather than one per user (spec §5). CourseWeeklyXp already carries
