@@ -296,8 +296,12 @@ export interface CohortMember {
   lessonsThisWeek: number;
   rank: number;
   isMe: boolean;
+  /** Their focus course (else latest enrolment); null before they pick one. */
+  learning?: string | null;
 }
+/** Your class: everyone who joined Teyro in the last 7 days, on any topic. */
 export interface CohortPayload {
+  /** Always null now that the class is the signup week, not one course. */
   course: { id: string; title: string } | null;
   members: CohortMember[];
 }

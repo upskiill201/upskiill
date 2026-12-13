@@ -936,6 +936,16 @@
   font-variant-numeric: tabular-nums;
 }
 
+.cohortLessons {
+  flex: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 560px) {
   .cohortProgress {
     width: 88px;

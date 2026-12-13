@@ -59,3 +59,42 @@ describe('PeopleService.findMatch', () => {
     expect(buddies.request).not.toHaveBeenCalled();
   });
 });
+
+describe('PeopleService.cohort', () => {
+  const setup = (rows: unknown[]) => {
+    const prisma = { $queryRaw: jest.fn().mockResolvedValue(rows) };
+    return { service: new PeopleService(prisma as never, {} as never), prisma };
+  };
+  const sqlOf = (prisma: { $queryRaw: jest.Mock }) => {
+    const q = prisma.$queryRaw.mock.calls[0][0] as { strings: string[] };
+    return q.strings.join('?');
+  };
+
+  it('is everyone who signed up this week, on any topic, in one query', async () => {
+    const { service, prisma } = setup([
+      { id: 'a', fullName: 'Ada Obi', avatar: null, progress: 40, lessonsThisWeek: 6, learning: 'Python', rank: BigInt(1) },
+      { id: 'me', fullName: null, avatar: '/avatars/v1/x.svg', progress: null, lessonsThisWeek: 0, learning: null, rank: BigInt(2) },
+    ]);
+    const res = await service.cohort('me');
+    expect(prisma.$queryRaw).toHaveBeenCalledTimes(1);
+    const sql = sqlOf(prisma);
+    expect(sql).toContain('u."createdAt" >=');
+    expect(sql).toContain(`u.role = 'STUDENT'`);
+    expect(sql).toContain('u."deletedAt" IS NULL');
+    expect(sql).not.toMatch(/e\."courseId" = \?/); // no single-course filter
+    expect(res.course).toBeNull();
+    expect(res.members).toEqual([
+      { id: 'a', name: 'Ada Obi', avatar: null, progress: 40, lessonsThisWeek: 6, rank: 1, isMe: false, learning: 'Python' },
+      { id: 'me', name: 'Learner', avatar: '/avatars/v1/x.svg', progress: 0, lessonsThisWeek: 0, rank: 2, isMe: true, learning: null },
+    ]);
+  });
+
+  it('keeps the viewer in the class even past the limit', async () => {
+    const { service, prisma } = setup([]);
+    await service.cohort('me');
+    const call = prisma.$queryRaw.mock.calls[0][0] as { strings: string[]; values: unknown[] };
+    expect(call.strings.join('?')).toMatch(/OR u\.id = \?/);
+    expect(call.strings.join('?')).toMatch(/r\.rank <= \? OR r\.id = \?/);
+    expect(call.values).toContain(50);
+  });
+});

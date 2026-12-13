@@ -212,62 +212,80 @@ export class BuddyService {
    */
   async request(userId: string, targetId: string, courseId?: string) {
     if (userId === targetId) throw new BadRequestException("You can't buddy yourself.");
-    const target = await this.prisma.user.findUnique({ where: { id: targetId }, select: { id: true } });
-    if (!target) throw new NotFoundException('Learner not found.');
-
     const pairKey = pairKeyOf(userId, targetId);
-    const existing = await this.prisma.studyBuddy.findUnique({ where: { pairKey } });
+
+    // Speed: every independent read in ONE parallel batch (one round trip
+    // instead of six), then decide in memory. The course check only runs
+    // when a course was given.
+    const [target, existing, myCount, theirCount, outgoing, course] = await Promise.all([
+      this.prisma.user.findUnique({ where: { id: targetId }, select: { id: true } }),
+      this.prisma.studyBuddy.findUnique({ where: { pairKey } }),
+      this.acceptedCount(userId),
+      this.acceptedCount(targetId),
+      this.prisma.studyBuddy.count({ where: { requesterId: userId, status: 'PENDING' } }),
+      courseId
+        ? this.prisma.course.findUnique({ where: { id: courseId }, select: { id: true } })
+        : Promise.resolve(null),
+    ]);
+    if (!target) throw new NotFoundException('Learner not found.');
 
     if (existing?.status === 'ACCEPTED') return this.relation(userId, targetId);
     if (existing && existing.requesterId === userId) return this.relation(userId, targetId);
 
     if (existing && existing.addresseeId === userId) {
-      await this.assertRoom(userId, 'You already have');
-      await this.assertRoom(targetId, 'They already have');
+      this.assertRoomFor(myCount, 'You already have');
+      this.assertRoomFor(theirCount, 'They already have');
       await this.prisma.studyBuddy.update({
         where: { pairKey },
         data: { status: 'ACCEPTED', acceptedAt: new Date() },
       });
-      const actor = await this.nameOf(userId);
-      void this.hub.notify({
+      void this.notifyFrom(userId, (name) => ({
         userId: targetId,
         kind: 'BUDDY_ACCEPTED',
         actorId: userId,
-        title: `${firstName(actor)} is your study buddy now`,
+        title: `${firstName(name)} is your study buddy now`,
         body: 'Learn on the same day to start your buddy streak.',
         url: '/dashboard/network',
         dedupeKey: `buddy-accepted:${pairKey}`,
         inbox: { type: INBOX.BUDDY_ACCEPTED, entityType: 'USER', entityId: userId },
-      });
+      }));
       return this.relation(userId, targetId);
     }
 
-    await this.assertRoom(userId, 'You already have');
-    const outgoing = await this.prisma.studyBuddy.count({ where: { requesterId: userId, status: 'PENDING' } });
+    this.assertRoomFor(myCount, 'You already have');
     if (outgoing >= MAX_OUTGOING_REQUESTS) {
       throw new ConflictException('You have too many requests waiting. Give people a little time to answer.');
     }
 
-    let validCourse: string | null = null;
-    if (courseId) {
-      const c = await this.prisma.course.findUnique({ where: { id: courseId }, select: { id: true } });
-      validCourse = c?.id ?? null;
-    }
     await this.prisma.studyBuddy.create({
-      data: { pairKey, requesterId: userId, addresseeId: targetId, courseId: validCourse },
+      data: { pairKey, requesterId: userId, addresseeId: targetId, courseId: course?.id ?? null },
     });
-    const actor = await this.nameOf(userId);
-    void this.hub.notify({
+    void this.notifyFrom(userId, (name) => ({
       userId: targetId,
       kind: 'BUDDY_REQUEST',
       actorId: userId,
-      title: `${firstName(actor)} wants to be your study buddy`,
+      title: `${firstName(name)} wants to be your study buddy`,
       body: 'Buddies keep each other learning. Tap to answer.',
       url: '/dashboard/network',
       dedupeKey: `buddy-request:${pairKey}`,
       inbox: { type: INBOX.BUDDY_REQUEST, entityType: 'USER', entityId: userId },
-    });
+    }));
     return this.relation(userId, targetId);
+  }
+
+  /**
+   * Fire-and-forget: look up the actor's name, then notify. Off the
+   * request's critical path; a failure here never fails the request.
+   */
+  private async notifyFrom(
+    actorId: string,
+    build: (name: string | null) => Parameters<TeyNotifyService['notify']>[0],
+  ) {
+    try {
+      await this.hub.notify(build(await this.nameOf(actorId)));
+    } catch {
+      /* the request already succeeded; the bell is best-effort */
+    }
   }
 
   /** Decline, cancel, or stop being buddies — the row goes either way. */
@@ -402,10 +420,13 @@ export class BuddyService {
     };
   }
 
-  private async assertRoom(userId: string, who: string) {
-    const count = await this.prisma.studyBuddy.count({
+  private acceptedCount(userId: string) {
+    return this.prisma.studyBuddy.count({
       where: { status: 'ACCEPTED', OR: [{ requesterId: userId }, { addresseeId: userId }] },
     });
+  }
+
+  private assertRoomFor(count: number, who: string) {
     if (count >= MAX_BUDDIES) throw new ConflictException(`${who} ${MAX_BUDDIES} study buddies, the most there can be.`);
   }
 

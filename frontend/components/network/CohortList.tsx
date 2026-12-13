@@ -1,9 +1,10 @@
 'use client';
 
 /**
- * Your cohort: everyone who started your course within a week of you, by
- * progress. The people one or two places ahead are marked — the near-peer
- * pull ("Grace is just ahead") works; a wall of experts doesn't.
+ * Your class: everyone who joined Teyro in the last 7 days, on any topic
+ * (founder, 2026-12-13: by-course classes were empty), most active this week
+ * first. The people one or two places ahead are marked: the near-peer pull
+ * ("Grace is just ahead") works; a wall of experts doesn't.
  */
 
 import React from 'react';
@@ -35,8 +36,8 @@ export default function CohortList() {
       </div>
     );
   }
-  if (!data.course || data.members.length <= 1) {
-    return <p className={styles.mutedLine}>Nobody else started your course the same week yet. Invite a friend to start with you.</p>;
+  if (data.members.length <= 1) {
+    return <p className={styles.mutedLine}>Nobody else joined Teyro this week yet. Invite a friend to start with you.</p>;
   }
 
   const meIndex = data.members.findIndex((m) => m.isMe);
@@ -47,7 +48,7 @@ export default function CohortList() {
   return (
     <>
       <p className={styles.mutedLine}>
-        {data.members.length} people started <strong>{data.course.title}</strong> the same week as you.
+        <strong>{data.members.length} people</strong> joined Teyro this week. The most active this week are at the top.
       </p>
       <ol className={styles.cohortList}>
         {shown.map((m) => {
@@ -58,22 +59,26 @@ export default function CohortList() {
               {m.isMe ? (
                 <span className={styles.personMain}>
                   <Avatar size="sm" src={m.avatar ?? undefined} name={m.name} />
-                  <span className={styles.personName}>You</span>
+                  <span className={styles.personText}>
+                    <span className={styles.personName}>You</span>
+                    {m.learning && <span className={styles.personSub}>Learning {m.learning}</span>}
+                  </span>
                 </span>
               ) : (
                 <Link href={`/dashboard/u/${encodeURIComponent(m.id)}`} className={styles.personMain}>
                   <Avatar size="sm" src={m.avatar ?? undefined} name={m.name} />
                   <span className={styles.personText}>
                     <span className={styles.personName}>{m.name}</span>
-                    {justAhead && <span className={styles.aheadTag}>Just ahead of you</span>}
+                    {justAhead ? (
+                      <span className={styles.aheadTag}>Just ahead of you</span>
+                    ) : (
+                      m.learning && <span className={styles.personSub}>Learning {m.learning}</span>
+                    )}
                   </span>
                 </Link>
               )}
-              <span className={styles.cohortProgress} aria-label={`${m.progress}% through`}>
-                <span className={styles.cohortTrack}>
-                  <span className={styles.cohortFill} style={{ width: `${Math.min(100, Math.max(0, m.progress))}%` }} />
-                </span>
-                <span className={styles.cohortPct}>{m.progress}%</span>
+              <span className={styles.cohortLessons} title="Lessons this week">
+                {m.lessonsThisWeek} {m.lessonsThisWeek === 1 ? 'lesson' : 'lessons'}
               </span>
             </li>
           );

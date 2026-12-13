@@ -6,7 +6,10 @@
  * course per page load; a failed one is forgotten, so "Try again" refetches.
  */
 
+import type { ScopedMutator } from 'swr';
 import type { PlacementTest } from '@/lib/path/testOut';
+import { NETWORK_KEYS, type CohortPayload } from '@/lib/network';
+import { fetcher } from '@/lib/swr';
 import type { CatalogCourse } from './catalog';
 
 export type FirstLessonPayload = { lesson: Record<string, unknown> & { id: string } };
@@ -101,4 +104,20 @@ export function prefetchChest() {
   import('@rive-app/react-canvas')
     .then(({ RuntimeLoader }) => RuntimeLoader.awaitInstance())
     .catch(() => undefined);
+}
+
+/**
+ * "Meet your class", fetched while the learner picks a character (founder,
+ * 2026-12-13: the class screen sat loading). Takes the provider-bound
+ * `mutate` from useSWRConfig: the app's SWR cache is a custom persisted
+ * provider, which the global `mutate` and `preload` never reach. Once per
+ * page load; a failed fetch is forgotten so the screen's own fetch retries.
+ */
+let cohortWarm = false;
+export function prefetchCohort(mutate: ScopedMutator) {
+  if (cohortWarm || typeof window === 'undefined') return;
+  cohortWarm = true;
+  mutate(NETWORK_KEYS.cohort, fetcher<CohortPayload>(NETWORK_KEYS.cohort), { revalidate: false }).catch(() => {
+    cohortWarm = false;
+  });
 }

@@ -8,6 +8,9 @@ import { isPhoto } from '../avatar/avatar.constants';
 import { COHORT_WINDOW_DAYS, MAX_BUDDIES } from './network.constants';
 
 const DAY_MS = 86_400_000;
+/** The class is everyone who signed up in this many days. */
+const CLASS_WINDOW_DAYS = 7;
+const CLASS_LIMIT = 50;
 
 interface CandidateRow {
   id: string;
@@ -110,47 +113,65 @@ export class PeopleService {
   }
 
   /**
-   * Your cohort: people who started your focus course within a week of you,
-   * by progress — so you can see who's just ahead (the near-peer pull).
+   * Your class: everyone who joined Teyro in the last 7 days, on any topic.
+   * Pairing by course left classes empty (few people start the same course
+   * the same week), so the class is the signup week. Most active first, then
+   * newest. One query on User(createdAt, role); the viewer is always in it.
    */
   async cohort(userId: string) {
-    const focus = await this.prisma.$queryRaw<{ courseId: string; title: string; createdAt: Date }[]>(Prisma.sql`
-      SELECT e."courseId", c.title, e."createdAt"
-      FROM "Enrollment" e
-      JOIN "Course" c ON c.id = e."courseId"
-      LEFT JOIN student_profiles sp ON sp."userId" = e."userId"
-      WHERE e."userId" = ${userId}
-      ORDER BY (e."courseId" = sp."focusCourseId") DESC NULLS LAST, e."updatedAt" DESC
-      LIMIT 1`);
-    if (focus.length === 0) return { course: null, members: [] };
-    const f = focus[0];
-    const from = new Date(f.createdAt.getTime() - COHORT_WINDOW_DAYS * DAY_MS);
-    const to = new Date(f.createdAt.getTime() + COHORT_WINDOW_DAYS * DAY_MS);
-    const weekAgo = new Date(Date.now() - 7 * DAY_MS).toISOString().slice(0, 10);
+    const since = new Date(Date.now() - CLASS_WINDOW_DAYS * DAY_MS);
+    const weekAgo = since.toISOString().slice(0, 10);
 
     const members = await this.prisma.$queryRaw<
-      { id: string; fullName: string | null; avatar: string | null; progress: number; lessonsThisWeek: number }[]
+      {
+        id: string;
+        fullName: string | null;
+        avatar: string | null;
+        progress: number | null;
+        lessonsThisWeek: number;
+        learning: string | null;
+        rank: bigint | number;
+      }[]
     >(Prisma.sql`
-      SELECT u.id, u."fullName", COALESCE(p."avatarUrl", u."avatarUrl") AS avatar, e.progress,
-             COALESCE((SELECT SUM(d."lessonsCompleted") FROM user_daily_activity d
-                       WHERE d."userId" = u.id AND d.date >= ${weekAgo}), 0)::int AS "lessonsThisWeek"
-      FROM "Enrollment" e
-      JOIN "User" u ON u.id = e."userId"
-      LEFT JOIN "Profile" p ON p."userId" = u.id
-      WHERE e."courseId" = ${f.courseId} AND e."createdAt" BETWEEN ${from} AND ${to}
-      ORDER BY e.progress DESC, "lessonsThisWeek" DESC
-      LIMIT 50`);
+      WITH klass AS (
+        SELECT u.id, u."fullName", COALESCE(p."avatarUrl", u."avatarUrl") AS avatar, u."createdAt",
+               sp."focusCourseId",
+               COALESCE((SELECT SUM(d."lessonsCompleted") FROM user_daily_activity d
+                         WHERE d."userId" = u.id AND d.date >= ${weekAgo}), 0)::int AS "lessonsThisWeek"
+        FROM "User" u
+        LEFT JOIN "Profile" p ON p."userId" = u.id
+        LEFT JOIN student_profiles sp ON sp."userId" = u.id
+        WHERE u."deletedAt" IS NULL
+          AND ((u."createdAt" >= ${since} AND u.role = 'STUDENT') OR u.id = ${userId})
+      ),
+      ranked AS (
+        SELECT k.*, ROW_NUMBER() OVER (ORDER BY k."lessonsThisWeek" DESC, k."createdAt" DESC, k.id) AS rank
+        FROM klass k
+      )
+      SELECT r.id, r."fullName", r.avatar, r."lessonsThisWeek", r.rank,
+             f.progress, f.title AS learning
+      FROM ranked r
+      LEFT JOIN LATERAL (
+        SELECT e.progress, c.title
+        FROM "Enrollment" e JOIN "Course" c ON c.id = e."courseId"
+        WHERE e."userId" = r.id
+        ORDER BY (e."courseId" = r."focusCourseId") DESC NULLS LAST, e."updatedAt" DESC
+        LIMIT 1
+      ) f ON true
+      WHERE r.rank <= ${CLASS_LIMIT} OR r.id = ${userId}
+      ORDER BY r.rank`);
 
     return {
-      course: { id: f.courseId, title: f.title },
-      members: members.map((m, i) => ({
+      course: null,
+      members: members.map((m) => ({
         id: m.id,
         name: m.fullName ?? 'Learner',
         avatar: m.avatar,
         progress: m.progress ?? 0,
         lessonsThisWeek: m.lessonsThisWeek,
-        rank: i + 1,
+        rank: Number(m.rank),
         isMe: m.id === userId,
+        learning: m.learning ?? null,
       })),
     };
   }

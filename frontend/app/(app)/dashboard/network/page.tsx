@@ -215,7 +215,7 @@ function NetworkInner() {
           )}
 
           <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Your cohort</h2>
+            <h2 className={styles.sectionTitle}>Your class</h2>
             <CohortList />
           </section>
         </>
