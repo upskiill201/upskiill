@@ -69,6 +69,8 @@ function days(fromMs: number, toMs = Date.now()): string[] {
 }
 
 const NOT_ADMIN = Prisma.sql`"deletedAt" IS NULL AND role <> 'ADMIN'`;
+/** A live paid Teyro Pro plan (same rule as HQ Pro): what "paying subscribers" and MRR count. */
+const PRO_PAYING = Prisma.sql`s."hasPaid" = true AND (s.status = 'ACTIVE' OR (s.status = 'PAST_DUE' AND s."graceUntil" > now()))`;
 
 @Injectable()
 export class AdminInsightsService {
@@ -224,6 +226,16 @@ export class AdminInsightsService {
 
   /* ─── overview ──────────────────────────────────────────────────────── */
 
+  /**
+   * Overview: what matters to the business now. Teyro Pro (paying and trial
+   * subscribers, trials, revenue), growth (signups) and use (active, lessons).
+   * Creator figures live on their own pages (founder, 2026-12-13).
+   *
+   * Subscriber rules match HQ Pro (admin-growth.service): "paying" = live
+   * ACTIVE, or PAST_DUE inside its grace window, with a real payment; trials
+   * are TRIALING. MRR is each live paid plan's latest invoice spread over its
+   * period, so Mobile Money prepaid periods count fairly.
+   */
   async overview(range: InsightRange) {
     return this.cached(`overview:${range}`, async () => {
       const now = Date.now();
@@ -231,108 +243,155 @@ export class AdminInsightsService {
       const since = new Date(now - range * DAY);
       const prevSince = new Date(now - 2 * range * DAY);
       const tomorrow = new Date(now + DAY);
+      const in48h = new Date(now + 2 * DAY);
 
-      const [totals] = await this.q<{
-        learners: bigint;
-        creators: bigint;
-      }>(Prisma.sql`
-        SELECT COUNT(*) FILTER (WHERE "hasStudentAccess") AS learners, COUNT(*) FILTER (WHERE "hasCreatorAccess") AS creators
-        FROM "User" WHERE "deletedAt" IS NULL`);
+      const [totals] = await this.q<{ learners: bigint }>(Prisma.sql`
+        SELECT COUNT(*) FILTER (WHERE "hasStudentAccess") AS learners
+        FROM "User" WHERE ${NOT_ADMIN}`);
       // Batches of a few queries at a time: fast, without draining the small
       // connection pool the rest of the backend shares.
-      const [signups, signupsPrev, active, activePrev, dau] = await Promise.all(
-        [
-          this.signupsBetween(since, nowD),
-          this.signupsBetween(prevSince, since),
-          this.activeBetween(since, nowD),
-          this.activeBetween(prevSince, since),
-          this.activeBetween(new Date(now - DAY), nowD),
-        ],
-      );
-      const [wau, mau, lessons, lessonsPrev, subscribers] = await Promise.all([
+      const [signups, signupsPrev, active, activePrev, dau] = await Promise.all([
+        this.signupsBetween(since, nowD),
+        this.signupsBetween(prevSince, since),
+        this.activeBetween(since, nowD),
+        this.activeBetween(prevSince, since),
+        this.activeBetween(new Date(now - DAY), nowD),
+      ]);
+      const [wau, lessons, lessonsPrev, byDay, attention] = await Promise.all([
         this.activeBetween(new Date(now - 7 * DAY), nowD),
-        this.activeBetween(new Date(now - 30 * DAY), nowD),
         this.lessonsBetween(since, tomorrow),
         this.lessonsBetween(prevSince, since),
-        this.subscriberSnapshot(),
-      ]);
-      const [money, moneyPrev, byDay, attention] = await Promise.all([
-        this.moneyBetween(since, nowD),
-        this.moneyBetween(prevSince, since),
         this.activeByDay(since),
         this.badges(),
+      ]);
+
+      const [live] = await this.q<{
+        paying: bigint;
+        trialing: bigint;
+        past_due: bigint;
+        ending_soon: bigint;
+        paying_monthly: bigint;
+        paying_yearly: bigint;
+        cancelling: bigint;
+      }>(Prisma.sql`
+        SELECT
+          COUNT(*) FILTER (WHERE ${PRO_PAYING}) AS paying,
+          COUNT(*) FILTER (WHERE s.status = 'TRIALING') AS trialing,
+          COUNT(*) FILTER (WHERE s.status = 'PAST_DUE' AND (s."graceUntil" IS NULL OR s."graceUntil" > now())) AS past_due,
+          COUNT(*) FILTER (WHERE s.status = 'TRIALING' AND s."trialEnd" <= ${in48h}) AS ending_soon,
+          COUNT(*) FILTER (WHERE ${PRO_PAYING} AND s.plan = 'MONTHLY') AS paying_monthly,
+          COUNT(*) FILTER (WHERE ${PRO_PAYING} AND s.plan = 'YEARLY') AS paying_yearly,
+          COUNT(*) FILTER (WHERE (${PRO_PAYING} OR s.status = 'TRIALING') AND s."cancelAtPeriodEnd") AS cancelling
+        FROM pro_subscriptions s WHERE s.status IN ('TRIALING', 'ACTIVE', 'PAST_DUE')`);
+      const [mrrRow] = await this.q<{ mrr: number | null }>(Prisma.sql`
+        SELECT SUM(m) AS mrr FROM (
+          SELECT DISTINCT ON (s.id)
+            (i."amountPaidMinor" - i."taxMinor" - i."amountRefundedMinor")::float * 30.4375
+              / GREATEST(1, EXTRACT(EPOCH FROM (i."periodEnd" - i."periodStart")) / 86400) AS m
+          FROM pro_subscriptions s JOIN pro_invoices i ON i."proSubscriptionId" = s.id
+          WHERE ${PRO_PAYING} AND i."amountPaidMinor" > 0
+          ORDER BY s.id, i."paidAt" DESC
+        ) x`);
+
+      const proWindow = (from: Date, to: Date) => this.q<{ trials: bigint; first_paid: bigint; revenue: bigint | null }>(Prisma.sql`
+        SELECT
+          (SELECT COUNT(*) FROM pro_subscriptions WHERE "trialStart" >= ${from} AND "trialStart" < ${to}) AS trials,
+          (SELECT COUNT(*) FROM (
+            SELECT i."proSubscriptionId" FROM pro_invoices i WHERE i."amountPaidMinor" > 0
+            GROUP BY 1 HAVING MIN(i."paidAt") >= ${from} AND MIN(i."paidAt") < ${to}) f) AS first_paid,
+          (SELECT SUM("amountPaidMinor" - "amountRefundedMinor") FROM pro_invoices
+            WHERE "paidAt" >= ${from} AND "paidAt" < ${to} AND "amountPaidMinor" > 0) AS revenue`);
+      const [[cur], [prev], [trialEnds]] = await Promise.all([
+        proWindow(since, nowD),
+        proWindow(prevSince, since),
+        this.q<{ ended: bigint; converted: bigint }>(Prisma.sql`
+          SELECT COUNT(*) AS ended, COUNT(*) FILTER (WHERE "hasPaid") AS converted
+          FROM pro_subscriptions WHERE "trialEnd" >= ${since} AND "trialEnd" < now()`),
       ]);
 
       const signupRows = await this.q<{ d: string; c: bigint }>(Prisma.sql`
         SELECT to_char("createdAt" AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS d, COUNT(*) AS c
         FROM "User" WHERE "createdAt" >= ${since} AND ${NOT_ADMIN} GROUP BY 1`);
-      const lessonRows = await this.q<{ d: string; c: bigint }>(Prisma.sql`
-        SELECT "date" AS d, SUM("lessonsCompleted") AS c FROM user_daily_activity
-        WHERE "date" >= ${key(since)} GROUP BY "date"`);
+      const trialRows = await this.q<{ d: string; c: bigint }>(Prisma.sql`
+        SELECT to_char("trialStart" AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS d, COUNT(*) AS c
+        FROM pro_subscriptions WHERE "trialStart" >= ${since} GROUP BY 1`);
       const signupMap = new Map(signupRows.map((r) => [r.d, n(r.c)]));
-      const lessonMap = new Map(lessonRows.map((r) => [r.d, n(r.c)]));
+      const trialMap = new Map(trialRows.map((r) => [r.d, n(r.c)]));
 
-      const latestUsers = await this.q<
-        Face & {
-          createdAt: Date;
-          hasStudentAccess: boolean;
-          hasCreatorAccess: boolean;
-        }
-      >(Prisma.sql`
-        SELECT id, "fullName", "avatarUrl", "createdAt", "hasStudentAccess", "hasCreatorAccess"
-        FROM "User" WHERE ${NOT_ADMIN} ORDER BY "createdAt" DESC LIMIT 6`);
-      const latestSales = await this.q<{
+      const latestSubs = await this.q<{
         id: string;
-        amountMinor: number;
-        at: Date;
-        course: string | null;
-        buyerId: string | null;
-        buyerName: string | null;
-        buyerAvatar: string | null;
+        user_id: string;
+        name: string | null;
+        avatar_url: string | null;
+        plan: string;
+        provider: string;
+        status: string;
+        has_paid: boolean;
+        trial_end: Date | null;
+        created_at: Date;
       }>(Prisma.sql`
-        SELECT t.id, t."grossMinor" AS "amountMinor", t."occurredAt" AS at, c.title AS course,
-          u.id AS "buyerId", u."fullName" AS "buyerName", u."avatarUrl" AS "buyerAvatar"
-        FROM earnings_transactions t
-        LEFT JOIN "Course" c ON c.id = t."courseId"
-        LEFT JOIN "User" u ON u.id = t."studentId"
-        WHERE t.type = 'SALE' ORDER BY t."occurredAt" DESC LIMIT 6`);
+        SELECT s.id, s."userId" AS user_id, u."fullName" AS name, u."avatarUrl" AS avatar_url, s.plan::text AS plan,
+          s.provider::text AS provider, s.status::text AS status, s."hasPaid" AS has_paid, s."trialEnd" AS trial_end,
+          s."createdAt" AS created_at
+        FROM pro_subscriptions s LEFT JOIN "User" u ON u.id = s."userId"
+        WHERE s.status <> 'INCOMPLETE'
+        ORDER BY s."createdAt" DESC LIMIT 6`);
+      const latestUsers = await this.q<Face & { createdAt: Date; hasStudentAccess: boolean; pro: string | null }>(Prisma.sql`
+        SELECT u.id, u."fullName", u."avatarUrl", u."createdAt", u."hasStudentAccess",
+          (SELECT CASE WHEN s.status = 'TRIALING' THEN 'TRIAL' ELSE 'PAYING' END FROM pro_subscriptions s
+            WHERE s."userId" = u.id AND s.status IN ('TRIALING', 'ACTIVE', 'PAST_DUE') ORDER BY s."createdAt" DESC LIMIT 1) AS pro
+        FROM "User" u WHERE ${NOT_ADMIN} ORDER BY u."createdAt" DESC LIMIT 6`);
 
+      const paying = n(live?.paying);
+      const trialing = n(live?.trialing);
       return {
         range,
-        totals: {
-          learners: n(totals?.learners),
-          creators: n(totals?.creators),
+        totals: { learners: n(totals?.learners) },
+        pro: {
+          paying,
+          trialing,
+          pastDue: n(live?.past_due),
+          cancelling: n(live?.cancelling),
+          endingSoon: n(live?.ending_soon),
+          byPlan: { MONTHLY: n(live?.paying_monthly), YEARLY: n(live?.paying_yearly) },
+          mrrMinor: Math.round(n(mrrRow?.mrr)),
+          trialToPaidPct: pct(n(trialEnds?.converted), n(trialEnds?.ended)),
+          trialsEnded: n(trialEnds?.ended),
         },
         headline: {
           signups: stat(signups, signupsPrev),
+          trials: stat(n(cur?.trials), n(prev?.trials)),
+          newPaying: stat(n(cur?.first_paid), n(prev?.first_paid)),
+          revenueMinor: stat(n(cur?.revenue), n(prev?.revenue)),
           active: stat(active, activePrev),
           lessons: stat(lessons, lessonsPrev),
-          revenueMinor: stat(money.gross, moneyPrev.gross),
         },
-        pulse: { dau, wau, mau, stickinessPct: pct(dau, mau) },
-        subscribers,
-        money,
+        pulse: { dau, wau },
         series: days(since.getTime()).map((d) => ({
           day: d,
-          active: byDay.get(d) ?? 0,
           signups: signupMap.get(d) ?? 0,
-          lessons: lessonMap.get(d) ?? 0,
+          trials: trialMap.get(d) ?? 0,
+          active: byDay.get(d) ?? 0,
         })),
-        attention,
-        latestUsers,
-        latestSales: latestSales.map((s) => ({
+        attention: {
+          support: attention.support,
+          importsFailed: attention.importsFailed,
+          trialsEndingSoon: n(live?.ending_soon),
+          paymentsFailing: n(live?.past_due),
+        },
+        latestSubs: latestSubs.map((s) => ({
           id: s.id,
-          amountMinor: n(s.amountMinor),
-          at: s.at,
-          course: s.course ?? 'A course',
-          buyer: s.buyerId
-            ? {
-                id: s.buyerId,
-                fullName: s.buyerName ?? 'Learner',
-                avatarUrl: s.buyerAvatar,
-              }
-            : null,
+          userId: s.user_id,
+          fullName: s.name ?? 'A learner',
+          avatarUrl: s.avatar_url,
+          plan: s.plan,
+          provider: s.provider,
+          status: s.status,
+          hasPaid: s.has_paid,
+          trialEnd: s.trial_end,
+          createdAt: s.created_at,
         })),
+        latestUsers,
       };
     });
   }
