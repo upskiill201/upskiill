@@ -1,0 +1,105 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0 4px;
+  text-align: center;
+}
+
+.tey {
+  object-fit: contain;
+  animation: tey-bob 2.4s ease-in-out infinite;
+}
+@keyframes tey-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.title {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+.step[data-state='active'] {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+.step[data-state='done'] {
+  color: var(--text-secondary);
+}
+
+.mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  color: var(--bg-card);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.step[data-state='active'] .mark {
+  border-color: var(--color-brand);
+}
+.step[data-state='done'] .mark {
+  border-color: var(--success-green);
+  background: var(--success-green);
+}
+
+.spinner,
+.inlineSpinner {
+  display: inline-block;
+  border-radius: 999px;
+  animation: setup-spin 0.7s linear infinite;
+}
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid color-mix(in srgb, var(--color-brand) 25%, transparent);
+  border-top-color: var(--color-brand);
+}
+.inlineSpinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
+}
+@keyframes setup-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tey,
+  .spinner,
+  .inlineSpinner {
+    animation: none;
+  }
+  /* A still ring with one solid quarter still reads as "working". */
+}

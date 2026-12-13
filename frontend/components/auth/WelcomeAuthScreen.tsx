@@ -37,6 +37,7 @@ import { hydrateSoundPreferences } from '@/lib/audio/soundManager';
 import { clearClientSession } from '@/lib/user-cache';
 import { TeyMark } from '@/components/brand/TeyMark';
 import VerifyCodeForm from './VerifyCodeForm';
+import { LOGIN_STEPS, SettingUpPanel, isPopupDismissed } from './SettingUpPanel';
 import {
   Divider,
   Field,
@@ -119,6 +120,10 @@ export default function WelcomeAuthScreen({
   const [loading, setLoading] = useState(false);
   const [saved, setSaved] = useState<SavedAccount | null>(null);
   const [welcomeBack, setWelcomeBack] = useState<string | null>(null);
+  // Google's popup is open / the server is checking the account (a full-screen
+  // panel, so the seconds after the popup closes are never silent).
+  const [popup, setPopup] = useState(false);
+  const [checking, setChecking] = useState(false);
   const passwordRef = useRef<HTMLInputElement>(null);
 
   // /login sits outside the app providers, so the learner's saved mute/volume
@@ -136,6 +141,7 @@ export default function WelcomeAuthScreen({
   };
 
   const fail = (message: string) => {
+    setChecking(false);
     setError(message);
     playSound('wrong');
     playHaptic('error', false);
@@ -149,6 +155,7 @@ export default function WelcomeAuthScreen({
     playSound('correct');
     celebrationHaptic('soft');
     setWelcomeBack(name ? `Welcome back, ${name}!` : 'Welcome back!');
+    setChecking(false);
     window.setTimeout(() => {
       window.location.href = to;
     }, reduce ? 150 : 900);
@@ -188,6 +195,7 @@ export default function WelcomeAuthScreen({
     e.preventDefault();
     setError('');
     setLoading(true);
+    setChecking(true);
     try {
       const cleanEmail = email.toLowerCase().trim();
       const res = await fetch(`/api/auth/login`, {
@@ -206,6 +214,7 @@ export default function WelcomeAuthScreen({
           body: JSON.stringify({ email: cleanEmail }),
         }).catch(() => undefined);
         setLoading(false);
+        setChecking(false);
         go('code');
         return;
       }
@@ -249,8 +258,21 @@ export default function WelcomeAuthScreen({
   const handleGoogleLogin = async () => {
     setError('');
     setLoading(true);
+    setPopup(true);
+    let result: Awaited<ReturnType<typeof signInWithGoogle>>;
     try {
-      const result = await signInWithGoogle();
+      result = await signInWithGoogle();
+    } catch (err: unknown) {
+      setPopup(false);
+      setLoading(false);
+      // Closing the popup is a change of mind, not an error.
+      if (!isPopupDismissed(err)) fail("Google didn't cooperate. Mind trying again?");
+      return;
+    }
+    // An account was picked: show progress straight away.
+    setPopup(false);
+    setChecking(true);
+    try {
       const idToken = await result.user.getIdToken();
       const res = await fetch(`/api/auth/firebase`, {
         method: 'POST',
@@ -422,7 +444,7 @@ export default function WelcomeAuthScreen({
               </PrimaryButton>
             </form>
             <Divider />
-            <GoogleButton onClick={handleGoogleLogin} disabled={loading} />
+            <GoogleButton onClick={handleGoogleLogin} disabled={loading} busy={popup} />
             <p className={styles.legal}>
               By logging in to Teyro, you agree to our <Link href="/terms">Terms</Link> and <Link href="/privacy">Privacy Policy</Link>.
             </p>
@@ -483,6 +505,21 @@ export default function WelcomeAuthScreen({
               Back to log in
             </PrimaryButton>
           </motion.main>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {checking && !welcomeBack && (
+          <motion.div
+            key="checking"
+            className={styles.welcomeBack}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.15 }}
+          >
+            <SettingUpPanel title={role === 'INSTRUCTOR' ? 'Opening your studio' : 'Signing you in'} steps={LOGIN_STEPS} />
+          </motion.div>
         )}
       </AnimatePresence>
 
