@@ -8,7 +8,7 @@ import React from 'react';
 import Link from 'next/link';
 import { FaFacebook, FaInstagram, FaLinkedin, FaTiktok, FaXTwitter } from 'react-icons/fa6';
 import { TeyMark } from '@/components/brand/TeyMark';
-import { FOUNDING_OPEN, LEARNER_ENTRY, STUDIO_ENTRY } from '@/lib/launch';
+import { LEARNER_ENTRY } from '@/lib/launch';
 import styles from './WaitlistFooter.module.css';
 
 const COLUMNS: { title: string; links: [string, string][] }[] = [
@@ -22,18 +22,6 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
       ['How it works', '/#how-it-works'],
       ['Leagues', '/#leagues'],
       [LEARNER_ENTRY.gated ? 'Get notified' : 'Get the app', LEARNER_ENTRY.gated ? LEARNER_ENTRY.href : '/download'],
-    ],
-  },
-  {
-    title: 'Creators',
-    links: [
-      ['Teach on Teyro', '/teach'],
-      ['How teaching works', '/teach/how-it-works'],
-      ['Teach coding online', '/teach/coding'],
-      ['Teach AI online', '/teach/ai'],
-      [STUDIO_ENTRY.gated ? 'Apply as a Founding Creator' : FOUNDING_OPEN ? 'Join as a Founding Creator' : 'Become a creator', STUDIO_ENTRY.href],
-      // No Studio login to offer until Studio opens (lib/launch.ts).
-      ...(STUDIO_ENTRY.gated ? [] : ([['Creator log in', '/creator/login']] as [string, string][])),
     ],
   },
   {

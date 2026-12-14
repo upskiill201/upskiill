@@ -58,6 +58,13 @@ export class TrialCampaignController {
         SELECT (payload->>'step')::int AS step, COUNT(*) AS c FROM email_jobs
         WHERE "templateKey" = ${T} AND status IN ('PENDING', 'CLAIMED') GROUP BY 1`),
     ]);
+    // Why sends fail (2026-12-14: a broken sending domain failed every email silently).
+    const failures = await this.prisma.$queryRaw<{ error: string | null; c: bigint; last: Date | null }[]>(Prisma.sql`
+      SELECT error, COUNT(*) AS c, MAX("failedAt") AS last FROM email_logs
+      WHERE "templateKey" = ${T} AND status = 'FAILED' GROUP BY 1 ORDER BY 2 DESC LIMIT 3`);
+    const [mail] = await this.prisma.$queryRaw<{ last_sent: Date | null; last_failed: Date | null }[]>(Prisma.sql`
+      SELECT MAX("sentAt") AS last_sent, MAX("failedAt") AS last_failed FROM email_logs
+      WHERE "createdAt" >= now() - interval '30 days'`);
     const waiting = new Map(queued.map((q) => [q.step, n(q.c)]));
     const p = people[0];
     return {
@@ -66,6 +73,13 @@ export class TrialCampaignController {
         trials: n(p?.trials),
         paid: n(p?.paid),
         unsubscribed: n(p?.unsubscribed),
+      },
+      failures: failures.map((f) => ({ message: f.error ?? 'unknown', count: n(f.c), lastAt: f.last })),
+      mail: {
+        lastSentAt: mail?.last_sent ?? null,
+        lastFailedAt: mail?.last_failed ?? null,
+        // Every email the platform sends is failing right now.
+        broken: !!mail?.last_failed && (!mail?.last_sent || mail.last_failed > mail.last_sent),
       },
       steps: [1, 2, 3, 4, 5, 6].map((step) => {
         const r = steps.find((s) => s.step === step);
@@ -81,6 +95,21 @@ export class TrialCampaignController {
         };
       }),
     };
+  }
+
+  /** Learners whose trial emails failed, and how many a restart would reach. Changes nothing. */
+  @Post('restart-failed/preview')
+  @HttpCode(HttpStatus.OK)
+  restartPreview(@Body() body: { perDay?: unknown }) {
+    return this.journey.restartFailed({ dryRun: true, perDay: perDayOf(body?.perDay) });
+  }
+
+  /** Restart their campaign from email 1. Founder only, after email sending works again. */
+  @Post('restart-failed')
+  @HttpCode(HttpStatus.OK)
+  restartFailed(@Body() body: { confirm?: unknown; perDay?: unknown }) {
+    if (body?.confirm !== true) throw new BadRequestException('Send { confirm: true } to restart the failed emails.');
+    return this.journey.restartFailed({ dryRun: false, perDay: perDayOf(body?.perDay) });
   }
 
   /** Who the backfill would reach, and how many a day. Queues nothing. */

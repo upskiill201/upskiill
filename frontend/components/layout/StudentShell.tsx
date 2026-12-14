@@ -11,7 +11,7 @@ import PullToRefresh from '@/components/ui/PullToRefresh';
 import { StatsBar } from '@/components/ui/StatsBar';
 import { playHaptic } from '@/lib/haptics';
 import { playSound } from '@/lib/audio/lessonSounds';
-import { getCachedUser, setCachedUser, clearClientSession } from '@/lib/user-cache';
+import { setCachedUser, clearClientSession } from '@/lib/user-cache';
 import { useMe } from '@/hooks/useMe';
 import { AvatarFill } from '@/components/ui/Avatar';
 import { useHydrated } from '@/components/studio/useHydrated';
@@ -143,9 +143,6 @@ export default function StudentShell({
   // Role flags: live from /me, falling back to the local cache so the More
   // menu is right before the network answers. (Only read on a tap, so the
   // cache can never cause a hydration mismatch.)
-  const [cachedUser] = useState(() => getCachedUser());
-  const hasStudentAccess = me?.hasStudentAccess ?? cachedUser?.hasStudentAccess ?? false;
-  const hasCreatorAccess = me?.hasCreatorAccess ?? cachedUser?.hasCreatorAccess ?? false;
 
   // Only a 401 from a settled fetch means signed out. The cache can still
   // hold one from before sign-in (onboarding runs signed out until "save
@@ -223,29 +220,6 @@ export default function StudentShell({
     window.location.href = '/login';
   };
 
-  // Same endpoint the old role pill used; a hard navigation so the creator
-  // app boots with the new role cookie.
-  const [switching, setSwitching] = useState(false);
-  const switchToCreator = async () => {
-    setSwitching(true);
-    playSound('navTap', 5);
-    try {
-      const res = await fetch('/api/auth/switch-role', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ role: 'INSTRUCTOR' }),
-      });
-      if (res.ok) {
-        window.location.href = '/creator';
-        return;
-      }
-    } catch {
-      // fall through — the button re-enables
-    }
-    setSwitching(false);
-  };
-
   const openDrawer = () => {
     playHaptic('light', false);
     playSound('menuOpen');
@@ -308,24 +282,7 @@ export default function StudentShell({
         <NavTile art="map" tone="green" size="sm" />
         <span>Take the tour</span>
       </button>
-      {hasStudentAccess && hasCreatorAccess && (
-        <button type="button" className={styles.moreItem} onClick={() => void switchToCreator()} disabled={switching}>
-          {switching ? (
-            <NavTile art="clapper" tone="purple" size="sm" className="animate-pulse" />
-          ) : (
-            <NavTile art="clapper" tone="purple" size="sm" />
-          )}
-          <span>Switch to Creator</span>
-        </button>
-      )}
-      {/* A learner with no creator profile: start creator onboarding. Waits
-          for /me so a creator never sees it flash before their flags load. */}
-      {me && !me.hasCreatorAccess && (
-        <Link href="/creator/onboarding/1" className={styles.moreItem} onClick={() => playSound('navTap', 5)}>
-          <NavTile art="easel" tone="purple" size="sm" />
-          <span>Become a creator</span>
-        </Link>
-      )}
+      {/* Creator Studio is stopped (founder, 2026-12-14): no way in from the learner app. */}
       <button type="button" className={`${styles.moreItem} ${styles.moreDanger}`} onClick={() => void handleLogout()}>
         <NavTile art="door" tone="red" size="sm" />
         <span>Log out</span>

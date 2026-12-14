@@ -124,6 +124,24 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // Creator Studio is stopped (founder, 2026-12-14: "we don't need that
+      // again"). Every studio, teach and instructor-analytics URL goes home.
+      // Not permanent: the pages and data are kept in case it ever returns.
+      ...['/creator', '/creator/:path*', '/teach', '/teach/:path*', '/analytics/instructor', '/analytics/instructor/:path*'].map(
+        (source) => ({ source, destination: '/', permanent: false }),
+      ),
+      // …and HQ's creator-side pages go back to the Overview.
+      ...[
+        '/admin/creators',
+        '/admin/creators/:path*',
+        '/admin/payouts',
+        '/admin/payouts/:path*',
+        '/admin/payments',
+        '/admin/payments/:path*',
+        '/admin/subscribers',
+        '/admin/courses/import',
+        '/admin/courses/import/:path*',
+      ].map((source) => ({ source, destination: '/admin', permanent: false })),
       {
         source: '/join',
         // /start is retired (proxy.ts sends it on to onboarding): go direct.

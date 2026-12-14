@@ -1,3 +1,4 @@
+import { TEACH_SOURCES } from '@/lib/seo/teach';
 import { MetadataRoute } from 'next';
 import { getAllPosts } from '@/lib/blog/posts';
 import { CATEGORIES } from '@/lib/blog/categories';
@@ -6,8 +7,8 @@ import { getAllFeaturePages } from '@/lib/features/posts';
 import { getAllUseCasePages } from '@/lib/use-cases/posts';
 import { COMPETITORS, altSlug, vsSlug } from '@/lib/seo/competitors';
 import { PERSONAS } from '@/lib/seo/personas';
-import { TEACH_SKILLS, TEACH_SOURCES, teachParams } from '@/lib/seo/teach';
 import { LEARN_HUB, allLearnPaths } from '@/lib/seo/learn';
+import { LEARN_MONEY_HUB, MONEY_CHECKED, allMoneyPaths } from '@/lib/seo/learnMoney';
 import { fetchPublicCourses } from '@/lib/courses/public';
 
 // Auto-generated sitemap — adding an .mdx post to content/blog updates this
@@ -33,12 +34,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: 'https://teyro.app',
       changeFrequency: 'weekly',
       priority: 1.0,
-    },
-    {
-      // The creator landing page.
-      url: 'https://teyro.app/teach',
-      changeFrequency: 'monthly',
-      priority: 0.9,
     },
     {
       // Get the app: shows the install for the visitor's device.
@@ -85,24 +80,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
-    {
-      url: 'https://teyro.app/teach/how-it-works',
-      changeFrequency: 'monthly' as const,
-      priority: 0.9,
-    },
-    // Creator recruitment: /teach/<skill> hubs and one page per place with data.
-    ...TEACH_SKILLS.map((skill) => ({
-      url: `https://teyro.app/teach/${skill}`,
-      lastModified: new Date(TEACH_SOURCES.generatedAt),
-      changeFrequency: 'weekly' as const,
-      priority: 0.8,
-    })),
-    ...teachParams().map(({ skill, place }) => ({
-      url: `https://teyro.app/teach/${skill}/${place}`,
-      lastModified: new Date(TEACH_SOURCES.generatedAt),
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    })),
     // The course catalogue and one page per published course.
     {
       url: 'https://teyro.app/courses',
@@ -125,6 +102,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(TEACH_SOURCES.generatedAt),
       changeFrequency: 'monthly' as const,
       priority: kind === 'track' ? 0.8 : kind === 'topic' ? 0.7 : 0.6,
+    })),
+    // Money landing pages: /learn-money hub + one page per money topic.
+    ...allMoneyPaths().map((path) => ({
+      url: `https://teyro.app${path}`,
+      lastModified: new Date(MONEY_CHECKED),
+      changeFrequency: 'monthly' as const,
+      priority: path === LEARN_MONEY_HUB ? 0.8 : 0.7,
     })),
     // Comparison pages convert hardest — the reader is already switching.
     ...COMPETITORS.flatMap((c) =>

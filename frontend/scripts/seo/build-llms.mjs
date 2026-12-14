@@ -24,7 +24,7 @@ for (const c of courses) {
 out.push(END);
 let s = fs.readFileSync('public/llms.txt', 'utf8');
 const block = out.join('\n');
-if (s.includes(START)) s = s.replace(new RegExp(`${START}[\s\S]*?${END}`), () => block);
+if (s.includes(START)) s = s.replace(new RegExp(`${START}[\\s\\S]*?${END}`), () => block);
 else s = s.replace('## Notes', () => `${block}\n\n## Notes`);
 fs.writeFileSync('public/llms.txt', s);
 console.log([...groups.values()].reduce((n, l) => n + l.length, 0), 'guides listed in llms.txt');

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowRight } from 'lucide-react';
+import { Glyph } from '@/components/art/Glyph';
 import { LEARN_HUB, LEARN_SUBJECTS, learnPath, learnPlaces, learnTrack, topicCards } from '@/lib/seo/learn';
 import type { LearnTrack } from '@/lib/seo/learn';
 import { START_HREF, START_LABEL, TEYRO } from '@/lib/seo/facts';
@@ -9,6 +9,7 @@ import { breadcrumbSchema, collectionSchema, itemListSchema, schemas } from '@/l
 import JsonLd from '@/components/features/blog/JsonLd';
 import CtaBlock from '@/components/features/blog/CtaBlock';
 import { LinkCards, SectionHead } from '@/components/seo/Blocks';
+import { LEARN_MONEY_HUB, MONEY_TOPICS, moneyPath } from '@/lib/seo/learnMoney';
 import s from '@/components/seo/Seo.module.css';
 
 export const revalidate = 86400;
@@ -57,10 +58,13 @@ export default function LearnHub() {
                   Learn {learnTrack(t).label} · {learnPlaces(learnTrack(t)).length} locations
                 </Link>
               ))}
+              <Link href={LEARN_MONEY_HUB} className={s.pill}>
+                Learn money · {MONEY_TOPICS.length} topics
+              </Link>
             </div>
             <Link href={START_HREF} className={s.btn}>
               {START_LABEL}
-              <ArrowRight size={18} strokeWidth={3} aria-hidden="true" />
+              <Glyph name="arrow" size={18} />
             </Link>
           </div>
           <div className={s.hubArt}>
@@ -95,6 +99,28 @@ export default function LearnHub() {
             </section>
           );
         })}
+
+        <section className={s.section} aria-labelledby="track-money">
+          <SectionHead
+            id="track-money"
+            eyebrow="Money track"
+            title="Learn personal finance"
+            lead="Budgeting, saving, smarter spending, investing and spotting scams, in short daily lessons."
+          />
+          <LinkCards
+            items={[
+              {
+                href: LEARN_MONEY_HUB,
+                kicker: 'All money topics',
+                title: 'Learn personal finance',
+                text: `${MONEY_TOPICS.length} money topics, from your first budget to making money work for you.`,
+              },
+              ...MONEY_TOPICS.filter((t) => t.status === 'path')
+                .slice(0, 5)
+                .map((t) => ({ href: moneyPath(t), kicker: 'Course', title: t.label, text: t.dek })),
+            ]}
+          />
+        </section>
 
         <div className={s.narrow}>
           <CtaBlock

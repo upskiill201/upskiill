@@ -8,19 +8,20 @@ Teyro replaces long, passive video courses with short daily quests built on a 4-
 
 - [Teyro Home](https://teyro.app): What Teyro is, who it's for, and how the gamified learning model works.
 - [Course Catalog](https://teyro.app/courses): Every published Teyro course (coding and AI), each with its own page showing the full lesson path.
-- [Get the app](https://teyro.app/start): Add Teyro to your Home Screen (iPhone, Android or desktop) and start learning. Free to start.
+- [Get the app](https://teyro.app/start): Add Teyro to your Home Screen (iPhone, Android or desktop) and start learning, beginning with a 7-day free trial.
 
 ## Learn (for learners)
 
 - [Learn coding and AI online](https://teyro.app/learn-online): Pick a topic (web development, mobile apps, AI tools, AI agents and more) or find your city, state or country.
 - [Learn coding online, by location](https://teyro.app/learn-coding): Pages for US states, metro areas and countries with local software-developer pay data and prices in local currency.
 - [Learn AI online, by location](https://teyro.app/learn-ai): The same for AI, with local data-scientist pay data.
+- [Learn personal finance](https://teyro.app/learn-money): Budgeting, saving, smarter spending, investing, building wealth and spotting scams, one page per topic (see Money and personal finance below).
 
 ## Facts (for accurate answers about Teyro)
 
-- Subjects: coding (programming fundamentals, web and mobile development, software development) and AI (AI tools, agents, automations). No languages, maths or creative skills.
+- Subjects: coding (programming fundamentals, web and mobile development, software development), AI (AI tools, agents, automations), personal finance (budgeting, saving, spending, investing, wealth, scams), business, leadership, communication and careers. No languages, maths or creative skills.
 - Lessons: four short steps — Learn, Apply, Reflect, Deepen. Daily goal of about 5 to 20 minutes.
-- Price: free to start, no ads. Many courses are free end to end; paid creator courses let you try the first two lessons free.
+- Price: new accounts start with a 7-day free trial, no ads.
 - Motivation: streaks with freezes and a 48-hour repair, weekly leagues with real learners (Bronze to Diamond), three daily quests, chests, coins, 5 hearts (one refills every 4 hours).
 - Platforms: runs in the browser and installs to the Home Screen on iPhone and Android; works offline once installed. No app store listing.
 - Not offered yet: completion certificates.
@@ -57,6 +58,130 @@ Teyro is recruiting coding and AI experts, working engineers, teachers and creat
 - [Teyro Blog](https://teyro.app/blog): Evidence-based study techniques, memory science, productivity guides, and honest comparisons of learning platforms (Udemy, Coursera, DataCamp, Pluralsight, and more), all tied back to how Teyro applies the research in 15-minute daily lessons.
 
 - [Learn Python by playing games](https://teyro.app/blog/learn-python-by-playing-games): a four-step path from game-based practice to building your own Python games, with ranked project ideas in [easy Python games](https://teyro.app/blog/easy-python-games).
+
+<!-- money:start -->
+## Money and personal finance
+
+Teyro teaches personal finance in short, playable lessons: budgeting, saving, smarter spending, investing, building wealth and spotting scams. Guides below give a direct answer first, then examples, a step-by-step plan and an FAQ. General education, not financial advice.
+
+- [Learn personal finance](https://teyro.app/learn-money): every money topic on Teyro, with the course to start each one.
+- [Budgeting](https://teyro.app/learn-money/budgeting): Learn budgeting for beginners with short, game-like lessons: track spending, build a budget that works and stop living paycheck to paycheck.
+- [Saving Money](https://teyro.app/learn-money/saving-money): Learn how to save money with short daily lessons: build an emergency fund, cut costs without misery and save on a low income. Start with a free trial.
+- [How to Stop Impulse Buying](https://teyro.app/learn-money/stop-impulse-buying): Learn how to stop impulse buying for good: understand your triggers, see the tricks shops use and build a pause that works, in short daily lessons.
+- [Needs vs Wants](https://teyro.app/learn-money/needs-vs-wants): Learn the difference between needs and wants, and how to use it in your budget, with short daily lessons and real spending scenarios on Teyro.
+- [Investing](https://teyro.app/learn-money/investing): Learn investing for beginners the safe way: how risk works, index funds vs ETFs and investing with little money, in short daily lessons on Teyro.
+- [Building Wealth](https://teyro.app/learn-money/building-wealth): Learn how to build wealth with the money habits that compound: saving first, avoiding lifestyle creep and investing for decades. Short daily lessons on Teyro.
+- [Spotting Scams](https://teyro.app/learn-money/spotting-scams): Learn how to spot scams before they cost you: fake texts, calls, websites, investment and romance scams, in short daily lessons on Teyro.
+- [Money Psychology](https://teyro.app/learn-money/money-psychology): Learn money psychology: why you’re not rich yet, scarcity mindset, money anxiety and spending guilt, and the habits that change them.
+- [Making Money Work for You](https://teyro.app/learn-money/make-money-work-for-you): Learn how to make money work for you: assets vs liabilities, compound growth, passive income and investing, explained simply with short daily lessons.
+
+### Budgeting ([topic page](https://teyro.app/learn-money/budgeting))
+
+- [Debt Snowball vs Avalanche: Which Method Is Better?](https://teyro.app/blog/debt-snowball-vs-avalanche)
+- [Free Monthly Budget Template (Excel, Google Sheets or Paper)](https://teyro.app/blog/monthly-budget-template)
+- [How to Budget for Beginners: 7 Simple Steps That Work](https://teyro.app/blog/how-to-budget-for-beginners)
+- [How to Budget on a Low Income: A Realistic Step-by-Step Guide](https://teyro.app/blog/how-to-budget-on-a-low-income)
+- [How to Build Credit From Nothing: A Beginner's Guide](https://teyro.app/blog/how-to-build-credit-from-nothing)
+- [How to Get Out of Debt With No Money: A Step-by-Step Plan](https://teyro.app/blog/how-to-get-out-of-debt-with-no-money)
+- [How to Stop Living Paycheck to Paycheck: A 7-Step Plan](https://teyro.app/blog/how-to-stop-living-paycheck-to-paycheck)
+- [How to Stop Spending Money You Don't Have: 9 Steps That Work](https://teyro.app/blog/how-to-stop-spending-money-you-dont-have)
+- [How to Teach Kids About Money: An Age-by-Age Guide](https://teyro.app/blog/how-to-teach-kids-about-money)
+- [Kakeibo: The Japanese Budgeting Method, Step by Step](https://teyro.app/blog/kakeibo-budgeting-method)
+- [The 50/30/20 Budget Rule: How It Works (and When to Change It)](https://teyro.app/blog/50-30-20-rule-budget)
+- [Why Don't Schools Teach Financial Literacy? (And What to Learn)](https://teyro.app/blog/why-schools-dont-teach-financial-literacy)
+- [Zero-Based Budgeting for Beginners: How to Give Every Dollar a Job](https://teyro.app/blog/zero-based-budgeting-for-beginners)
+
+### Saving Money ([topic page](https://teyro.app/learn-money/saving-money))
+
+- [Emergency Fund for Beginners: How Much, Where and How to Start](https://teyro.app/blog/emergency-fund-for-beginners)
+- [How Much Should I Have Saved by 30? (By Age Table)](https://teyro.app/blog/how-much-should-i-have-saved-by-30)
+- [How Much Should I Save Before Moving Out? A Real Checklist](https://teyro.app/blog/how-much-to-save-before-moving-out)
+- [How Much Should I Save Before Quitting My Job?](https://teyro.app/blog/how-much-to-save-before-quitting-your-job)
+- [How Much Should I Save Each Month? A Simple Guide](https://teyro.app/blog/how-much-should-i-save-each-month)
+- [How Much Should I Save for a House? Down Payment + Real Costs](https://teyro.app/blog/how-much-to-save-for-a-house)
+- [How to Save Money as a Teenager: 12 Tips That Actually Work](https://teyro.app/blog/how-to-save-money-as-a-teenager)
+- [How to Save Money Fast: 21 Ways to Save in 30 Days](https://teyro.app/blog/how-to-save-money-fast)
+- [How to Save Money on a Low Income: 12 Realistic Ways](https://teyro.app/blog/how-to-save-money-on-a-low-income)
+- [What Is a Sinking Fund? How to Build One for Big Costs](https://teyro.app/blog/sinking-fund-what-it-is)
+
+### How to Stop Impulse Buying ([topic page](https://teyro.app/learn-money/stop-impulse-buying))
+
+- [Apps and Tools to Stop Impulse Buying: 7 Types That Help](https://teyro.app/blog/apps-to-stop-impulse-buying)
+- [How to Stop Impulse Buying Online: 12 Tactics That Work](https://teyro.app/blog/how-to-stop-impulse-buying-online)
+- [How to Stop Impulse Buying: 10 Tactics That Work (Online and In-Store)](https://teyro.app/blog/how-to-stop-impulse-buying)
+- [How to Stop Spending Money on Unnecessary Things](https://teyro.app/blog/how-to-stop-spending-money-on-unnecessary-things)
+- [Impulse Buying and ADHD: Why It Happens and What Helps](https://teyro.app/blog/impulse-buying-adhd)
+- [Shopping Addiction: Signs, Causes and Where to Get Help](https://teyro.app/blog/shopping-addiction)
+- [The 30-Day Rule for Spending (Plus the 24-Hour and 72-Hour Rules)](https://teyro.app/blog/30-day-rule-spending)
+- [Why Do I Impulse Buy? Causes, Triggers and What Helps](https://teyro.app/blog/why-do-i-impulse-buy)
+
+### Needs vs Wants ([topic page](https://teyro.app/learn-money/needs-vs-wants))
+
+- [Conscious Spending: What It Is and How to Practise It](https://teyro.app/blog/conscious-spending)
+- [Is a Car an Asset or a Liability? What It Really Costs You](https://teyro.app/blog/is-a-car-an-asset)
+- [Lifestyle Creep: What It Is, Examples and How to Avoid It](https://teyro.app/blog/lifestyle-creep)
+- [Needs vs Wants for Kids: Easy Examples and Activities](https://teyro.app/blog/needs-vs-wants-for-kids)
+- [Needs vs Wants: Examples, a Simple Test and a Worksheet](https://teyro.app/blog/needs-vs-wants-examples)
+- [Needs vs Wants: How to Tell the Difference (With Examples)](https://teyro.app/blog/needs-vs-wants)
+- [Value-Based Spending: Spend on What Matters Most](https://teyro.app/blog/value-based-spending)
+
+### Investing ([topic page](https://teyro.app/learn-money/investing))
+
+- [How to Invest With Little Money: A Beginner's Guide](https://teyro.app/blog/how-to-invest-with-little-money)
+- [Index Funds vs ETFs: What's the Difference for Beginners?](https://teyro.app/blog/index-funds-vs-etfs)
+- [Investment Risk Tolerance: What It Is and How to Work Out Yours](https://teyro.app/blog/investment-risk-tolerance)
+- [Is Investing Gambling? 7 Key Differences Explained](https://teyro.app/blog/is-investing-gambling)
+- [Pay Off Debt or Invest? How to Decide (With Examples)](https://teyro.app/blog/pay-off-debt-or-invest)
+- [Roth IRA vs 401(k): Which Should You Choose? (2026 Limits)](https://teyro.app/blog/roth-ira-vs-401k)
+- [Save or Invest? How Much to Save vs Invest (Simple Rules)](https://teyro.app/blog/save-or-invest)
+- [The FIRE Movement: What It Is, Types and Honest Trade-offs](https://teyro.app/blog/fire-movement-explained)
+- [What Is Investment Risk? Types of Risk and Risk vs Return Explained](https://teyro.app/blog/what-is-investment-risk)
+
+### Building Wealth ([topic page](https://teyro.app/learn-money/building-wealth))
+
+- [Compound Interest Explained: How Your Money Grows Over Time](https://teyro.app/blog/compound-interest-explained)
+- [Do Millionaires Have Debt? What the Rich Owe and Why](https://teyro.app/blog/do-millionaires-have-debt)
+- [How to Build Wealth From Nothing: A Realistic Plan (20s, 30s and 40s)](https://teyro.app/blog/how-to-build-wealth-from-nothing)
+- [How to Build Wealth in Your 20s: 10 Moves That Compound](https://teyro.app/blog/how-to-build-wealth-in-your-20s)
+- [Is Your House an Asset or a Liability? The Honest Answer](https://teyro.app/blog/is-your-house-an-asset)
+- [Money Habits That Build Wealth (and Habits That Keep You Stuck)](https://teyro.app/blog/money-habits-that-build-wealth)
+- [Net Worth by Age: How Do You Compare (and How to Grow It)](https://teyro.app/blog/net-worth-by-age)
+- [What Do Rich People Spend Their Money On? (vs Everyone Else)](https://teyro.app/blog/what-do-rich-people-spend-money-on)
+- [Why the Rich Get Richer (and How to Get on That Side)](https://teyro.app/blog/why-the-rich-get-richer)
+
+### Spotting Scams ([topic page](https://teyro.app/learn-money/spotting-scams))
+
+- [How to Spot a Scam: 10 Warning Signs (Emails, Texts, Social Media)](https://teyro.app/blog/how-to-spot-a-scam)
+- [Investment Scams: 8 Warning Signs Before You Invest](https://teyro.app/blog/investment-scams)
+- [Is This a Scam? How to Check a Website, Text, Email or Call](https://teyro.app/blog/is-this-a-scam)
+- [Romance Scams: Red Flags and What to Do If You're Targeted](https://teyro.app/blog/romance-scam)
+- [Smishing: What Text Message Scams Look Like and How to Respond](https://teyro.app/blog/smishing-scams)
+- [What to Do If You've Been Scammed: First 24 Hours](https://teyro.app/blog/what-to-do-if-scammed)
+
+### Money Psychology ([topic page](https://teyro.app/learn-money/money-psychology))
+
+- [Money Anxiety: Signs, Causes and 9 Ways to Feel Calmer](https://teyro.app/blog/money-anxiety)
+- [Money Mindset: What It Is and How to Shift Yours](https://teyro.app/blog/money-mindset)
+- [Rich Mindset vs Poor Mindset: 10 Differences That Matter](https://teyro.app/blog/rich-mindset-vs-poor-mindset)
+- [Scarcity Mindset With Money: Signs, Causes and How to Shift](https://teyro.app/blog/scarcity-mindset-money)
+- [The Middle-Class Trap: Why Good Incomes Stay Stuck](https://teyro.app/blog/middle-class-trap)
+- [What Rich Parents Teach Their Kids About Money: 9 Lessons](https://teyro.app/blog/what-rich-parents-teach-their-kids-about-money)
+- [Why Am I Not Rich Yet? 9 Honest Reasons (and Fixes)](https://teyro.app/blog/why-am-i-not-rich)
+- [Why Do I Feel Guilty Spending Money? How to Stop](https://teyro.app/blog/why-do-i-feel-guilty-spending-money)
+
+### Making Money Work for You ([topic page](https://teyro.app/learn-money/make-money-work-for-you))
+
+- [12 Income-Producing Assets for Beginners (Ranked by Effort)](https://teyro.app/blog/income-producing-assets)
+- [Asset vs Liability: What's the Difference and Why It Matters](https://teyro.app/blog/asset-vs-liability)
+- [Buy, Borrow, Die: How the Rich Avoid Taxes, Explained](https://teyro.app/blog/buy-borrow-die)
+- [Employee vs Business Owner vs Investor: 3 Ways to Earn](https://teyro.app/blog/employee-vs-business-owner-vs-investor)
+- [How Do Rich People Avoid Taxes? 7 Legal Ways, Explained](https://teyro.app/blog/how-do-rich-people-avoid-taxes)
+- [How the Rich Use Debt to Get Richer (and When You Shouldn't)](https://teyro.app/blog/how-the-rich-use-debt)
+- [How to Escape the Rat Race: A Realistic Step-by-Step Plan](https://teyro.app/blog/how-to-escape-the-rat-race)
+- [How to Make Money Work for You: 8 Practical Ways](https://teyro.app/blog/how-to-make-money-work-for-you)
+- [Passive Income Explained: Realistic Ideas for Beginners](https://teyro.app/blog/passive-income-explained)
+
+<!-- money:end -->
 
 <!-- guides:start -->
 ## Guides by course
@@ -158,6 +283,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [What Are AI Coding Agents? Examples and How They Work](https://teyro.app/blog/what-are-ai-coding-agents)
 - [What Is a Context Window? Why It Matters for AI Coding](https://teyro.app/blog/what-is-a-context-window)
 - [What Is an AGENTS.md File? Give Your AI Coding Agent Project Rules](https://teyro.app/blog/agents-md-file)
+- [Will AI Replace Software Engineers in 2027? What Jobs AI Will Change](https://teyro.app/blog/will-ai-replace-software-engineers-in-2027)
 
 ### Build and Launch a Website ([course](https://teyro.app/courses/build-and-launch-a-website))
 
@@ -241,7 +367,10 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 
 - [10 Python Projects for Beginners (With Steps to Build Each)](https://teyro.app/blog/python-projects-for-beginners)
 - [Best Apps to Learn Python on Your Phone (2026 Honest Picks)](https://teyro.app/blog/best-apps-to-learn-python)
+- [Best Programming Language to Learn in 2027 (for Your Goal)](https://teyro.app/blog/best-programming-language-to-learn-in-2027)
 - [Common Python Errors for Beginners and How to Fix Them](https://teyro.app/blog/common-python-errors)
+- [High-Income Skills to Learn in 2027 (Without a Degree)](https://teyro.app/blog/high-income-skills-to-learn-in-2027)
+- [How to Become a Software Engineer in 2027 (Without a CS Degree)](https://teyro.app/blog/how-to-become-a-software-engineer-in-2027)
 - [How to Install Python and Run Your First Program (Windows, Mac)](https://teyro.app/blog/how-to-install-python)
 - [Is Python Good for Beginners? An Honest Answer (2026)](https://teyro.app/blog/is-python-good-for-beginners)
 - [Learn Python for AI and Data Science: Where Beginners Should Start](https://teyro.app/blog/learn-python-for-ai)
@@ -266,6 +395,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [Supabase for Beginners: A Backend for Your AI-Built App](https://teyro.app/blog/supabase-for-beginners)
 - [v0 by Vercel: Generate UI Components With AI](https://teyro.app/blog/v0-by-vercel-overview)
 - [Vibe Coding for Beginners: A Safe Path From Zero to Your First App](https://teyro.app/blog/vibe-coding-for-beginners)
+- [Vibe Coding in 2027: What It Is, What Works and How to Learn It](https://teyro.app/blog/vibe-coding-2027)
 - [Vibe Coding Limitations: What AI App Builders Still Cannot Do Well](https://teyro.app/blog/vibe-coding-limitations)
 - [Vibe Coding Risks: 8 Things That Can Go Wrong (and Fixes)](https://teyro.app/blog/vibe-coding-risks)
 - [Vibe Coding Security: A Checklist Before You Share Your App](https://teyro.app/blog/vibe-coding-security)
@@ -287,6 +417,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 ### The AI Stack ([course](https://teyro.app/courses/the-ai-stack))
 
 - [AI Hallucination: Why Models Make Things Up and How to Spot It](https://teyro.app/blog/ai-hallucination-explained)
+- [AI Roadmap 2027: How to Learn AI From Zero, Step by Step](https://teyro.app/blog/ai-roadmap-2027)
 - [How Do Large Language Models Work? A Beginner's Explanation](https://teyro.app/blog/how-do-large-language-models-work)
 - [How Does AI Work? A Simple Explanation With Examples](https://teyro.app/blog/how-does-ai-work-in-simple-terms)
 - [How to Start Studying Artificial Intelligence (and Is It Hard?)](https://teyro.app/blog/how-to-start-studying-artificial-intelligence)
@@ -312,8 +443,11 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [AI at Work Roadmap for Beginners: What to Learn, in Order](https://teyro.app/blog/ai-at-work-roadmap-for-beginners)
 - [AI Bias Explained: Where It Comes From and Why It Matters at Work](https://teyro.app/blog/ai-bias-explained)
 - [AI Note Taker at Work: Setup, Etiquette and What to Check](https://teyro.app/blog/ai-note-taker-at-work)
+- [Best Learning Apps for 2027: Pick the Right One for Your Goal](https://teyro.app/blog/best-learning-apps-2027)
+- [Best Skills to Learn in 2027: 12 Worth Your Time (and Where to Start)](https://teyro.app/blog/best-skills-to-learn-in-2027)
 - [ChatGPT at Work: What to Use It For and What to Keep Out](https://teyro.app/blog/chatgpt-at-work)
 - [Data Privacy and AI at Work: What You Should Never Paste Into AI](https://teyro.app/blog/data-privacy-and-ai-at-work)
+- [Goals for 2027: How to Set Learning Goals You Will Actually Keep](https://teyro.app/blog/goals-for-2027)
 - [How Is AI Used in the Workplace? Real Examples by Job](https://teyro.app/blog/how-is-ai-used-in-the-workplace)
 - [How to Summarise Long Documents With AI Accurately](https://teyro.app/blog/ai-summarise-documents)
 - [How to Use AI Before, During and After Meetings](https://teyro.app/blog/ai-for-meetings-at-work)
@@ -323,6 +457,8 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 
 ### SQL and Databases for Beginners ([course](https://teyro.app/courses/sql-and-databases-for-beginners))
 
+- [Best Certifications for 2027: Tech, Data, Cloud and Business](https://teyro.app/blog/best-certifications-for-2027)
+- [Data Analyst Roadmap 2027: Skills, Tools and Projects in Order](https://teyro.app/blog/data-analyst-roadmap-2027)
 - [Database Indexes Explained: Make Your Queries Faster](https://teyro.app/blog/database-indexes-explained)
 - [Database Normalization Explained: 1NF, 2NF and 3NF Simply](https://teyro.app/blog/database-normalization-explained)
 - [Foreign Key in SQL: How Tables Relate to Each Other](https://teyro.app/blog/foreign-key-explained)
@@ -363,6 +499,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 
 ### Data Science for Beginners ([course](https://teyro.app/courses/data-science-for-beginners))
 
+- [Best Careers for 2027: High-Demand Jobs and the Skills to Get Them](https://teyro.app/blog/best-careers-2027)
 - [Correlation vs Causation: Why Related Does Not Mean Caused](https://teyro.app/blog/correlation-vs-causation)
 - [Data Analyst vs Data Scientist: Differences, Skills and Paths](https://teyro.app/blog/data-analyst-vs-data-scientist)
 - [Exploratory Data Analysis (EDA): A Step-by-Step Guide for Beginners](https://teyro.app/blog/exploratory-data-analysis)
@@ -373,6 +510,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [Learn Data Science From Scratch: Free, Step by Step](https://teyro.app/blog/learn-data-science-from-scratch)
 - [Matplotlib for Beginners: Line, Bar and Scatter Charts in Python](https://teyro.app/blog/matplotlib-for-beginners)
 - [Mean, Median and Mode: Differences, Examples and When to Use Each](https://teyro.app/blog/mean-median-mode)
+- [Most In-Demand Skills in 2027: Tech and Human Skills Employers Want](https://teyro.app/blog/most-in-demand-skills-2027)
 - [NumPy for Beginners: Arrays, Math and Slicing Explained](https://teyro.app/blog/numpy-for-beginners)
 - [Outliers: How to Detect Them and What to Do With Them](https://teyro.app/blog/detect-outliers)
 - [pandas DataFrame: A Beginner's Guide to Rows, Columns and Filters](https://teyro.app/blog/pandas-dataframe-guide)
@@ -504,6 +642,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [How to Budget on an Irregular Income](https://teyro.app/blog/irregular-income-budget)
 - [How to Budget to Pay Off Debt: A Step-by-Step Plan](https://teyro.app/blog/how-to-budget-to-pay-off-debt)
 - [How to Budget Your Salary: A Monthly Plan With a Worked Example](https://teyro.app/blog/how-to-budget-a-salary)
+- [How to Save Money in 2027: 15 Simple Habits That Actually Work](https://teyro.app/blog/how-to-save-money-in-2027)
 - [Net vs Gross Income: What's the Difference?](https://teyro.app/blog/net-vs-gross-income)
 - [Pay Yourself First: What It Means and How to Start](https://teyro.app/blog/pay-yourself-first-budgeting)
 - [The 50/30/20 Budget Rule: How It Works (and When to Change It)](https://teyro.app/blog/50-30-20-rule-budget)
@@ -741,6 +880,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [Minimum Viable Product: Meaning, Examples and How to Build One](https://teyro.app/blog/minimum-viable-product-explained)
 - [Pre-Sales: How to Test Demand by Selling Before You Build](https://teyro.app/blog/pre-sales-validation)
 - [Product-Market Fit: What It Means and How to Recognise It](https://teyro.app/blog/product-market-fit-explained)
+- [Side Hustle Ideas for 2027: How to Make Money With Skills and AI](https://teyro.app/blog/side-hustle-ideas-2027)
 - [Smoke Test: Validate an Idea With a Landing Page](https://teyro.app/blog/smoke-test-landing-page)
 - [Surveys for Idea Validation: How to Write Questions That Work](https://teyro.app/blog/validation-surveys)
 - [TAM, SAM and SOM: Market Sizing Terms Explained With Example](https://teyro.app/blog/tam-sam-som-explained)
@@ -781,6 +921,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 ### How to Get Hired ([course](https://teyro.app/courses/how-to-get-hired))
 
 - [How to Find a Job in 2026: Where to Look and How to Stand Out](https://teyro.app/blog/how-to-find-a-job)
+- [How to Get a Job in 2027: A Step-by-Step Plan for Career Changers](https://teyro.app/blog/how-to-get-a-job-in-2027)
 - [How to Get Hired: A Step-by-Step Guide for 2026](https://teyro.app/blog/how-to-get-hired-step-by-step)
 - [How to Network for a Job (Even If You Know Nobody)](https://teyro.app/blog/how-to-network-for-a-job)
 - [Informational Interviews: How to Ask for One and What to Say](https://teyro.app/blog/informational-interview)

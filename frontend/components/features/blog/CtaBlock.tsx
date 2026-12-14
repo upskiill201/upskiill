@@ -21,7 +21,7 @@ const DEFAULTS = {
   title: 'Turn reading into actually learning',
   text: 'Teyro turns what you just read into bite-sized, gamified lessons — with spaced review, streaks and rewards that make knowledge stick.',
   href: '/onboarding/0',
-  label: 'Try Teyro free',
+  label: 'Start your free trial',
 };
 
 // Conversion panel at the end of every post (and the blog index) — the
@@ -53,7 +53,7 @@ export default function CtaBlock({ cta, source }: CtaBlockProps) {
           </Link>
         )}
         <p className={styles.fineprint}>
-          {toWaitlist ? 'No spam · One email when it’s live' : 'Free to start · No credit card needed'}
+          {toWaitlist ? 'No spam · One email when it’s live' : '7-day free trial · No ads'}
         </p>
       </div>
       <div className={styles.art} aria-hidden="true">

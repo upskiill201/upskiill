@@ -95,6 +95,7 @@ const MOMENT: Record<string, string> = {
   OUT_OF_HEARTS: 'Out of hearts',
   AFTER_SUCCESS: 'After a win',
   RETURN_AFTER_BREAK: 'Back after a break',
+  PRO_REQUIRED: 'App locked (no Pro)',
   DEEP_LINK: 'Push or email link',
   SETTINGS: 'Settings',
   STREAK_REPAIR: 'Streak repair',

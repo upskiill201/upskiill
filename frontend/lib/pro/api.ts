@@ -14,7 +14,8 @@ export type PaywallMoment =
   | 'RETURN_AFTER_BREAK'
   | 'DEEP_LINK'
   | 'SETTINGS'
-  | 'STREAK_REPAIR';
+  | 'STREAK_REPAIR'
+  | 'PRO_REQUIRED';
 
 export interface PlanView {
   plan: ProPlan;

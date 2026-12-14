@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Check, ChevronRight, Info, X, Zap } from 'lucide-react';
+import { Glyph } from '@/components/art/Glyph';
 import FeatureVisual from './FeatureVisual';
 import { START_HREF, START_LABEL, TEYRO } from '@/lib/seo/facts';
 import type { VisualKey } from '@/lib/seo/facts';
@@ -42,7 +42,7 @@ export function SeoHeader({
           </Link>
           {crumbs.map((c) => (
             <span key={c.path} style={{ display: 'contents' }}>
-              <ChevronRight size={14} strokeWidth={3} className={s.crumbSep} aria-hidden="true" />
+              <Glyph name="chevron" size={14} className={s.crumbSep} />
               <Link href={c.path} className={s.crumbLink}>
                 {c.name}
               </Link>
@@ -89,14 +89,14 @@ export function AnswerCard({
     <section className={s.answer} aria-label={label}>
       <div className={s.answerCopy}>
         <span className={s.answerLabel}>
-          <Zap size={16} strokeWidth={3} aria-hidden="true" />
+          <Glyph name="bolt" size={16} />
           {label}
         </span>
         <p className={s.answerText}>{answer}</p>
         {why && <p className={s.answerWhy}>{why}</p>}
         <Link href={cta.href} className={s.btn}>
           {cta.label}
-          <ArrowRight size={18} strokeWidth={3} aria-hidden="true" />
+          <Glyph name="arrow" size={18} />
         </Link>
         <p className={s.fineprint}>{fineprint}</p>
       </div>
@@ -142,7 +142,7 @@ export function CheckList({ items, negative = false }: { items: string[]; negati
       {items.map((item) => (
         <li key={item}>
           <span className={negative ? s.cross : s.tick} aria-hidden="true">
-            {negative ? <X size={14} strokeWidth={4} /> : <Check size={14} strokeWidth={4} />}
+            {negative ? <Glyph name="close" size={14} strokeWidth={4} /> : <Glyph name="check" size={14} strokeWidth={4} />}
           </span>
           {item}
         </li>
@@ -173,7 +173,7 @@ export function ListCard({
 export function Callout({ children }: { children: React.ReactNode }) {
   return (
     <div className={s.callout}>
-      <Info size={22} strokeWidth={2.5} aria-hidden="true" />
+      <Glyph name="info" size={22} strokeWidth={2.5} />
       <p>{children}</p>
     </div>
   );
@@ -231,7 +231,7 @@ export function LinkCards({ items, columns = 3 }: { items: LinkCardItem[]; colum
           <span className={s.cardTitle}>{item.title}</span>
           <span className={s.cardText}>{item.text}</span>
           <span className={s.linkMore}>
-            Read more <ArrowRight size={14} strokeWidth={3} aria-hidden="true" />
+            Read more <Glyph name="arrow" size={14} />
           </span>
         </Link>
       ))}

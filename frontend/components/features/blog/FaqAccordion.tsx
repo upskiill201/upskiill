@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { Glyph } from '@/components/art/Glyph';
 import type { FaqItem } from '@/lib/blog/types';
 import styles from './FaqAccordion.module.css';
 
@@ -23,7 +23,7 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
             <summary className={styles.question}>
               {item.question}
               <span className={styles.chevron} aria-hidden="true">
-                <ChevronDown size={18} strokeWidth={2.5} />
+                <Glyph name="chevronDown" size={18} strokeWidth={2.5} />
               </span>
             </summary>
             <p className={styles.answer}>{item.answer}</p>

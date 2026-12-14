@@ -24,6 +24,7 @@ import { GetUser } from './decorator/get-user.decorator';
 import type { User } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { trialGateApplies } from '../user-onboarding/user-onboarding.service';
+import { proLockFor } from '../pro/pro-required';
 
 import { IsString, IsOptional, IsNotEmpty, IsIn, MinLength, IsObject } from 'class-validator';
 
@@ -274,8 +275,14 @@ export class AuthController {
       select: { onboardingComplete: true, currentStep: true, answers: true },
     });
     const isV3 = !!(session?.answers as { goal?: unknown } | null)?.goal;
+    // Teyro has no free plan for new accounts or lapsed trials/plans: the app
+    // sends these learners to a paywall they can't close unless Pro is on.
+    const lock = enrichedUser
+      ? await proLockFor(this.prisma, { id: enrichedUser.id, role: enrichedUser.role, createdAt: enrichedUser.createdAt })
+      : { required: false, trialEnded: false };
     return {
       ...enrichedUser,
+      access: { proRequired: lock.required, trialEnded: lock.trialEnded },
       onboarding: session
         ? {
             complete: session.onboardingComplete,

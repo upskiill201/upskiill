@@ -20,7 +20,6 @@ const LINKS: { href: string; label: string; glyph: GlyphName }[] = [
   { href: '/courses', label: 'All courses', glyph: 'book' },
   { href: '/learn-coding', label: 'Learn coding', glyph: 'code' },
   { href: '/learn-ai', label: 'Learn AI', glyph: 'sparkle' },
-  { href: '/teach', label: 'Teach on Teyro', glyph: 'cap' },
   { href: '/blog', label: 'Blog', glyph: 'doc' },
 ];
 

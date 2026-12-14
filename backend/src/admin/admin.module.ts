@@ -14,6 +14,7 @@ import { AdminPaymentsService } from './admin-payments.service';
 import { AdminPayoutsService } from './admin-payouts.service';
 import { AdminCouponsService } from './admin-coupons.service';
 import { AdminInsightsService } from './admin-insights.service';
+import { AdminRevenueService } from './admin-revenue.service';
 import { AdminGrowthService } from './admin-growth.service';
 import { ProPoolModule } from '../pro/pool/pro-pool.module';
 
@@ -40,6 +41,7 @@ import { ProPoolModule } from '../pro/pool/pro-pool.module';
     AdminPayoutsService,
     AdminCouponsService,
     AdminInsightsService,
+    AdminRevenueService,
     AdminGrowthService,
   ],
 })

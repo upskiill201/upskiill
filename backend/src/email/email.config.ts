@@ -83,8 +83,9 @@ export const emailConfig = {
   get leagueResultsEnabled(): boolean {
     return bool(process.env.EMAIL_LEAGUE_RESULTS_ENABLED, true);
   },
+  /** Off by default since Creator Studio stopped (2026-12-14). */
   get creatorDigestEnabled(): boolean {
-    return bool(process.env.EMAIL_CREATOR_DIGEST_ENABLED, true);
+    return bool(process.env.EMAIL_CREATOR_DIGEST_ENABLED, false);
   },
   /** "Your access ends in 3 days / tomorrow / ended" for plans that don't auto-renew. */
   get accessEndingEnabled(): boolean {

@@ -41,6 +41,7 @@ import {
 } from './admin-coupons.service';
 import { AdminInsightsService, toRange } from './admin-insights.service';
 import { AdminGrowthService, toGrowthRange, toTzOffset } from './admin-growth.service';
+import { AdminRevenueService } from './admin-revenue.service';
 import { PAYWALL_MOMENTS } from '../pro/pro.config';
 
 /** A known paywall moment, or null for all of them. */
@@ -84,6 +85,7 @@ export class AdminController {
     private readonly adminCoupons: AdminCouponsService,
     private readonly insights: AdminInsightsService,
     private readonly growth: AdminGrowthService,
+    private readonly revenue: AdminRevenueService,
     private readonly pool: ProPoolService,
     private readonly site: SiteSettingsService,
   ) {}
@@ -98,6 +100,12 @@ export class AdminController {
   @Get('insights/badges')
   insightBadges() {
     return this.insights.badges();
+  }
+
+  /** The paid-growth dashboard: signups, trials, ended trials, paid, leaks, email health. */
+  @Get('insights/growth')
+  insightGrowth(@Query('range') range?: string) {
+    return this.revenue.growth(toRange(range));
   }
 
   @Get('insights/overview')

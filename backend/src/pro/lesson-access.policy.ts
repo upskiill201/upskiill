@@ -29,6 +29,11 @@ export interface LessonAccessContext {
   isPro: boolean;
   /** An active per-course entitlement (old plans are honoured to the end). */
   legacyEntitled: boolean;
+  /**
+   * No free tier for this learner (pro-required.ts): every learner since 2026-12-14.
+   * Without Pro, every lesson is locked.
+   */
+  noFreeTier?: boolean;
   /** Pre-Pro rule: creator course priced $0. */
   freeCourse: boolean;
   /** Pre-Pro rule (isFreeLessonAt): used only while Pro is off. */
@@ -66,6 +71,7 @@ export function decideLessonAccess(c: LessonAccessContext): LessonAccessDecision
   }
 
   if (c.isPro || c.legacyEntitled) return ALLOW;
+  if (c.noFreeTier) return { allow: false, reason: 'LOCKED_LESSON' };
   if (c.completedBefore) return ALLOW;
   if (!c.inFreeScope) return { allow: false, reason: 'LOCKED_LESSON' };
 

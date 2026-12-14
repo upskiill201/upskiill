@@ -38,6 +38,8 @@ export interface PaywallContext {
    * streak (founder, 2026-12-10): the paywall picks up from there.
    */
   tasteStarted?: boolean;
+  /** Their free trial ended without a payment (the app's Pro lock). */
+  trialEnded?: boolean;
 }
 
 export interface PaywallValue {
@@ -98,6 +100,17 @@ export function headlineFor(moment: PaywallMoment, ctx: PaywallContext): { title
       return {
         title: name ? `Welcome back, ${name}` : 'Welcome back',
         sub: 'Pick up right where you left off, with nothing standing in your way.',
+      };
+    case 'PRO_REQUIRED':
+      return {
+        title: ctx.trialEnded
+          ? `${name ? `${name}, your` : 'Your'} free trial has ended`
+          : name
+            ? `${name}, keep learning with Pro`
+            : 'Keep learning with Teyro Pro',
+        sub: ctx.trialEnded
+          ? 'Pick a plan to get back to your lessons, your streak and every course.'
+          : 'Teyro is a Pro app: every course, no daily limit, unlimited hearts.',
       };
     case 'STREAK_REPAIR':
       return {
