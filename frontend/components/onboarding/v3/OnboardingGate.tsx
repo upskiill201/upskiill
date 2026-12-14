@@ -22,8 +22,8 @@
  * before and this gate opens.
  *
  * Pro lock (founder, 2026-12-14: "there is no free plan in Teyro"): once
- * onboarding is done, a learner the server marks `access.proRequired` (new
- * account, or a trial or plan that ended) and who isn't on Pro goes to /pro,
+ * onboarding is done, a learner the server marks `access.proRequired` (every
+ * learner since 2026-12-14; staff and creators excepted) and who isn't on Pro goes to /pro,
  * which shows the paywall with no way out. The lesson server refuses them
  * too (pro-required.ts), so this is the friendly half, not the only lock.
  */

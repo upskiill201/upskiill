@@ -30,8 +30,8 @@ export interface LessonAccessContext {
   /** An active per-course entitlement (old plans are honoured to the end). */
   legacyEntitled: boolean;
   /**
-   * No free tier for this learner (pro-required.ts): new accounts and anyone
-   * whose trial or plan ended. Without Pro, every lesson is locked.
+   * No free tier for this learner (pro-required.ts): every learner since 2026-12-14.
+   * Without Pro, every lesson is locked.
    */
   noFreeTier?: boolean;
   /** Pre-Pro rule: creator course priced $0. */
