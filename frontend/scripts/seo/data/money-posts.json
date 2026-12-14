@@ -1,0 +1,78 @@
+{
+  "_comment": "Money posts grouped by /learn-money topic, for the Money block in public/llms.txt (scripts/seo/build-llms-money.mjs). Each topic's guides in lib/seo/learnMoney.ts are added automatically; list every other money post here.",
+  "budgeting": [
+    "how-to-stop-living-paycheck-to-paycheck",
+    "how-to-get-out-of-debt-with-no-money",
+    "debt-snowball-vs-avalanche",
+    "how-to-build-credit-from-nothing",
+    "how-to-teach-kids-about-money",
+    "why-schools-dont-teach-financial-literacy",
+    "monthly-budget-template",
+    "how-to-budget-on-a-low-income"
+  ],
+  "saving-money": [
+    "how-much-should-i-have-saved-by-30",
+    "how-much-should-i-save-each-month",
+    "how-to-save-money-fast",
+    "sinking-fund-what-it-is",
+    "how-much-to-save-before-moving-out",
+    "how-much-to-save-before-quitting-your-job",
+    "how-to-save-money-as-a-teenager"
+  ],
+  "stop-impulse-buying": [
+    "how-to-stop-impulse-buying-online",
+    "impulse-buying-adhd",
+    "shopping-addiction",
+    "apps-to-stop-impulse-buying"
+  ],
+  "needs-vs-wants": [
+    "needs-vs-wants",
+    "how-to-stop-spending-money-on-unnecessary-things",
+    "is-a-car-an-asset",
+    "needs-vs-wants-for-kids",
+    "50-30-20-rule-budget",
+    "lifestyle-creep"
+  ],
+  "investing": [
+    "pay-off-debt-or-invest",
+    "is-investing-gambling",
+    "index-funds-vs-etfs",
+    "how-to-invest-with-little-money",
+    "fire-movement-explained",
+    "investment-risk-tolerance"
+  ],
+  "building-wealth": [
+    "net-worth-by-age",
+    "how-to-build-wealth-in-your-20s",
+    "do-millionaires-have-debt",
+    "is-your-house-an-asset",
+    "why-the-rich-get-richer",
+    "what-do-rich-people-spend-money-on",
+    "how-to-build-wealth-from-nothing",
+    "compound-interest-explained"
+  ],
+  "spotting-scams": [
+    "is-this-a-scam"
+  ],
+  "money-psychology": [
+    "why-am-i-not-rich",
+    "rich-mindset-vs-poor-mindset",
+    "scarcity-mindset-money",
+    "why-do-i-feel-guilty-spending-money",
+    "money-anxiety",
+    "money-mindset",
+    "middle-class-trap",
+    "what-rich-parents-teach-their-kids-about-money"
+  ],
+  "make-money-work-for-you": [
+    "how-to-make-money-work-for-you",
+    "how-the-rich-use-debt",
+    "buy-borrow-die",
+    "how-to-escape-the-rat-race",
+    "how-do-rich-people-avoid-taxes",
+    "income-producing-assets",
+    "employee-vs-business-owner-vs-investor",
+    "asset-vs-liability",
+    "passive-income-explained"
+  ]
+}

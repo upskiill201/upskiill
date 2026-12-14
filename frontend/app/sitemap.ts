@@ -8,6 +8,7 @@ import { getAllUseCasePages } from '@/lib/use-cases/posts';
 import { COMPETITORS, altSlug, vsSlug } from '@/lib/seo/competitors';
 import { PERSONAS } from '@/lib/seo/personas';
 import { LEARN_HUB, allLearnPaths } from '@/lib/seo/learn';
+import { LEARN_MONEY_HUB, MONEY_CHECKED, allMoneyPaths } from '@/lib/seo/learnMoney';
 import { fetchPublicCourses } from '@/lib/courses/public';
 
 // Auto-generated sitemap — adding an .mdx post to content/blog updates this
@@ -101,6 +102,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(TEACH_SOURCES.generatedAt),
       changeFrequency: 'monthly' as const,
       priority: kind === 'track' ? 0.8 : kind === 'topic' ? 0.7 : 0.6,
+    })),
+    // Money landing pages: /learn-money hub + one page per money topic.
+    ...allMoneyPaths().map((path) => ({
+      url: `https://teyro.app${path}`,
+      lastModified: new Date(MONEY_CHECKED),
+      changeFrequency: 'monthly' as const,
+      priority: path === LEARN_MONEY_HUB ? 0.8 : 0.7,
     })),
     // Comparison pages convert hardest — the reader is already switching.
     ...COMPETITORS.flatMap((c) =>
