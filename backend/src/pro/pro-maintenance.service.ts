@@ -5,6 +5,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { ProAccessService } from './pro-access.service';
 import { ProGrantService } from './pro-grant.service';
 import { ProSubscriptionSyncService } from './pro-subscription-sync.service';
+import { ProCheckoutService } from './pro-checkout.service';
 import { isProEnabled } from './pro.config';
 import { StripeProClient } from './stripe/stripe-pro.client';
 
@@ -27,6 +28,7 @@ export class ProMaintenanceService {
     private readonly access: ProAccessService,
     private readonly grants: ProGrantService,
     private readonly events: EventEmitter2,
+    private readonly checkout: ProCheckoutService,
   ) {}
 
   @Cron('0 */15 * * * *', { name: 'pro-maintenance' })
@@ -35,6 +37,9 @@ export class ProMaintenanceService {
     this.running = true;
     try {
       await this.expirePrepaid();
+      // Before stale attempts are written off: a card check that succeeded
+      // late still becomes the trial the learner asked for.
+      if (this.client.ready) await this.checkout.reconcilePendingTrials();
       await this.abandonStaleAttempts();
       await this.releaseStaleTrialClaims();
       if (this.client.ready) {

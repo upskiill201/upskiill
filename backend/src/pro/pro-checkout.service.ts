@@ -58,6 +58,8 @@ export interface CheckoutResult {
 }
 
 const HOUR_MS = 60 * 60 * 1000;
+/** Setup intent states that will not change on their own. */
+const SETUP_SETTLED = new Set<string>(['succeeded', 'requires_payment_method', 'canceled']);
 
 /** 402 with the decline code, a safe message and a hint for the paywall's failure screen. */
 function paymentFailed(code?: string | null, declineCode?: string | null): HttpException {
@@ -305,13 +307,28 @@ export class ProCheckoutService {
     const stripe = this.client.stripe;
 
     if (attempt.trial && attempt.stripeSetupIntentId) {
-      const si = await stripe.setupIntents.retrieve(attempt.stripeSetupIntentId);
+      // Right after a bank check (3-D Secure) Stripe can still report the
+      // card setup as processing for a moment. Before 2026-12-14 that fell
+      // through to "success" with no subscription made: a learner saw the
+      // trial start screen and HQ had no trial. Wait briefly for it to settle.
+      let si = await stripe.setupIntents.retrieve(attempt.stripeSetupIntentId);
+      for (let i = 0; i < 6 && !SETUP_SETTLED.has(si.status); i++) {
+        await new Promise((r) => setTimeout(r, 1000));
+        si = await stripe.setupIntents.retrieve(attempt.stripeSetupIntentId);
+      }
       if (si.status === 'succeeded') {
         await this.startTrialSubscription(attempt.id, si);
       } else if (si.status === 'requires_payment_method' || si.status === 'canceled') {
         const e = si.last_setup_error;
         await this.failAttempt(attempt.id, attempt.userId, null, e?.code, e?.decline_code);
         throw paymentFailed(e?.code, e?.decline_code);
+      } else {
+        // Never report success without a subscription. The setup_intent
+        // webhook (or the learner trying again) finishes it once it settles.
+        throw new ConflictException({
+          code: 'CARD_CHECK_PENDING',
+          message: "Your bank hasn't finished checking your card yet. Wait a moment, then try again.",
+        });
       }
     } else if (attempt.stripeSubscriptionId) {
       const sub = await stripe.subscriptions.retrieve(attempt.stripeSubscriptionId);
@@ -321,6 +338,42 @@ export class ProCheckoutService {
       }
     }
     return this.access.getAccess(attempt.userId);
+  }
+
+  /**
+   * Backstop for trials whose card check finished after the learner's screen
+   * gave up (closed tab, slow bank, a missed webhook). A succeeded card setup
+   * with no subscription is a learner who said yes to the trial and doesn't
+   * have it: start it. Only the last 48 hours, so nobody is surprised by an
+   * old attempt. Run by ProMaintenanceService every 15 minutes.
+   */
+  async reconcilePendingTrials(now: Date = new Date()): Promise<number> {
+    const pending = await this.prisma.proCheckoutAttempt.findMany({
+      where: {
+        trial: true,
+        provider: 'STRIPE',
+        stripeSetupIntentId: { not: null },
+        stripeSubscriptionId: null,
+        status: { in: ['CREATED', 'REQUIRES_ACTION', 'ABANDONED'] },
+        createdAt: { gte: new Date(now.getTime() - 48 * 60 * 60 * 1000), lt: new Date(now.getTime() - 60 * 1000) },
+      },
+      orderBy: { createdAt: 'asc' },
+      take: 25,
+    });
+    let started = 0;
+    for (const a of pending) {
+      try {
+        // Already on Pro some other way (a later attempt worked): leave it.
+        if ((await this.access.getAccess(a.userId)).isPro) continue;
+        const si = await this.client.stripe.setupIntents.retrieve(a.stripeSetupIntentId!);
+        if (si.status !== 'succeeded') continue;
+        await this.startTrialSubscription(a.id, si);
+        started++;
+      } catch (err) {
+        this.logger.warn(`Trial backstop ${a.id}: ${(err as Error).message}`);
+      }
+    }
+    return started;
   }
 
   /** Re-entering a known attempt (double tap, refresh): report where it stands. */

@@ -90,5 +90,7 @@ export const PAYWALL_MOMENTS = [
   'DEEP_LINK',
   'SETTINGS',
   'STREAK_REPAIR',
+  // The app's lock: no Pro (trial ended unpaid, plan over, never started).
+  'PRO_REQUIRED',
 ] as const;
 export type PaywallMoment = (typeof PAYWALL_MOMENTS)[number];

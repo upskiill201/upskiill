@@ -86,6 +86,14 @@ interface Props {
    * when no trial is possible.
    */
   trialRequired?: boolean;
+  /**
+   * The app's Pro lock (founder, 2026-12-14: "there is no free plan in
+   * Teyro"): the trial ended unpaid, the plan ran out, or a new account never
+   * started one. No close button and no free door: the trial if they can
+   * still have one, otherwise a plan. Only when card checkout is on, so a
+   * Stripe outage never traps anyone.
+   */
+  payRequired?: boolean;
 }
 
 type View =
@@ -128,6 +136,7 @@ export default function ProPaywall({
   closeDelaySeconds = 3,
   onAmbassador,
   trialRequired = false,
+  payRequired = false,
 }: Props) {
   const reduce = useReducedMotion();
   const router = useRouter();
@@ -367,7 +376,9 @@ export default function ProPaywall({
   const trialDays = plans?.trialDays ?? 7;
   // Locked only when the trial is really on offer: Pro open, card checkout on,
   // and this learner hasn't had one. Anything else would be a forced payment.
-  const locked = trialRequired && !!plans?.enabled && !!plans?.checkoutReady && trialEligible;
+  const locked =
+    (trialRequired && !!plans?.enabled && !!plans?.checkoutReady && trialEligible) ||
+    (payRequired && !!plans?.enabled && !!plans?.checkoutReady);
   lockedRef.current = locked;
   // Pro covers every course, so an old course plan stops renewing once Pro is paid for.
   const renewals = plans?.courseRenewals ?? [];
@@ -512,7 +523,7 @@ export default function ProPaywall({
   // ── Render ────────────────────────────────────────────────────────────────
   if (loadError) {
     return (
-      <Shell onClose={() => dismiss('closed')} showClose={!trialRequired}>
+      <Shell onClose={() => dismiss('closed')} showClose={!trialRequired && !payRequired}>
         <div className={styles.panel}>
           <h2 className={styles.panelTitle}>Plans didn&apos;t load</h2>
           <p className={styles.panelBody}>Check your connection and try again.</p>

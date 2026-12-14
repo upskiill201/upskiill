@@ -30,6 +30,18 @@ interface StepRow {
 interface Overview {
   people: { reached: number; trials: number; paid: number; unsubscribed: number };
   steps: StepRow[];
+  /** Why sends failed, and whether every email is failing right now (2026-12-14). */
+  failures?: { message: string; count: number; lastAt: string | null }[];
+  mail?: { lastSentAt: string | null; lastFailedAt: string | null; broken: boolean };
+}
+interface Restart {
+  dryRun: boolean;
+  failedLearners: number;
+  eligible: number;
+  skipped: Record<string, number>;
+  perDay: number;
+  days: number;
+  queued: number;
 }
 interface Backfill {
   dryRun: boolean;
@@ -70,6 +82,7 @@ export function TrialCampaignInsights() {
   const [confirming, setConfirming] = useState(false);
   const [result, setResult] = useState<Backfill | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
+  const [restart, setRestart] = useState<Restart | null>(null);
 
   if (error && !data) return <LoadError onRetry={() => void mutate()} />;
   if (!data) return <Skeleton />;
@@ -89,6 +102,23 @@ export function TrialCampaignInsights() {
       setBusy(false);
     }
   };
+  const restartRun = async (dryRun: boolean) => {
+    setBusy(true);
+    setProblem(null);
+    try {
+      const r = await adminMutate<Restart>(`/api/admin/trial-campaign/restart-failed${dryRun ? '/preview' : ''}`, {
+        body: dryRun ? {} : { confirm: true },
+      });
+      setRestart(r);
+      if (!dryRun) void mutate();
+    } catch (e) {
+      setProblem((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const failedTotal = (data.failures ?? []).reduce((n, f) => n + f.count, 0);
+
   const send = async () => {
     setBusy(true);
     setProblem(null);
@@ -112,6 +142,59 @@ export function TrialCampaignInsights() {
         title="Trial campaign"
         sub={`Tey's 6 emails over 7 days to learners who signed up and haven't started the free trial. ${compact(p.reached)} reached so far, ${compact(p.trials)} started the trial after.`}
       />
+
+      {failedTotal > 0 && (
+        <div className={g.alerts}>
+          <div className={g.alert} role="alert">
+            <span className={g.alertIcon} aria-hidden="true">
+              <Glyph name="alert" size={20} strokeWidth={2.6} />
+            </span>
+            <span className={g.alertText}>
+              <strong>
+                {compact(failedTotal)} trial emails failed to send
+                {data.mail?.broken ? ', and every email Teyro sends is failing right now' : ''}
+              </strong>
+              <span>
+                {(data.failures ?? []).map((f) => (
+                  <span key={f.message}>
+                    <code>{f.message}</code> ×{f.count}{' '}
+                  </span>
+                ))}
+                {data.mail?.broken
+                  ? ' Fix the sending domain first (Resend → Domains → teyro.app must say Verified), then restart the failed emails below.'
+                  : ' Sending works again, so the failed emails can be restarted below.'}
+              </span>
+            </span>
+          </div>
+          <Panel
+            title="Restart the failed emails"
+            note="Starts the campaign again, from email 1, for learners whose emails failed and who still haven't started a trial. Emails that did reach them never go twice. Spread at the daily cap."
+          >
+            <div className={g.facts}>
+              <Button variant="secondary" onClick={() => void restartRun(true)} disabled={busy}>
+                Check who it reaches
+              </Button>
+              {restart?.dryRun && restart.eligible > 0 && (
+                <Button onClick={() => void restartRun(false)} disabled={busy || !!data.mail?.broken}>
+                  Restart for {compact(restart.eligible)} learners
+                </Button>
+              )}
+            </div>
+            {restart && (
+              <p className={h.panelNote}>
+                {restart.dryRun
+                  ? `${compact(restart.failedLearners)} learners had failed emails; ${compact(restart.eligible)} can still get them (over ${restart.days} day${restart.days === 1 ? '' : 's'} at ${restart.perDay} a day).`
+                  : `Restarted for ${compact(restart.queued)} learners.`}
+                {Object.keys(restart.skipped).length > 0 &&
+                  ` Left out: ${Object.entries(restart.skipped)
+                    .map(([k, v]) => `${v} ${SKIP_LABEL[k] ?? k}`)
+                    .join(', ')}.`}
+                {restart.dryRun && data.mail?.broken ? ' The restart button waits until email sending works again.' : ''}
+              </p>
+            )}
+          </Panel>
+        </div>
+      )}
 
       <div className={h.tiles}>
         <Tile icon={<Glyph name="mail" size={19} />} tone="var(--color-brand)" label="Learners reached" value={compact(p.reached)} foot={<>{compact(waiting)} emails waiting to go</>} />

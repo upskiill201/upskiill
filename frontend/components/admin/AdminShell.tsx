@@ -44,57 +44,49 @@ interface NavGroup {
   items: NavLink[];
 }
 
+/**
+ * Grouped by what the founder is chasing (2026-12-14: paid users first).
+ * Creator Studio is stopped: Creators, Creators at a glance, Import a course,
+ * Payouts, course Payments and course Subscribers left the menu (their URLs
+ * redirect to the Overview, next.config.ts).
+ */
 const NAV: NavGroup[] = [
   { label: null, items: [{ href: '/admin', label: 'Overview', icon: 'gauge', tone: 'var(--color-brand)' }] },
   {
-    label: 'Learning side',
+    label: 'Getting paid',
     items: [
-      { href: '/admin/learning', label: 'Learning', icon: 'cap', tone: 'var(--success-green)' },
+      { href: '/admin/pro', label: 'Pro & paywall', icon: 'crown', tone: 'var(--warning)' },
       { href: '/admin/onboarding', label: 'Onboarding', icon: 'funnel', tone: 'var(--color-brand)' },
-      { href: '/admin/website', label: 'Website', icon: 'globe', tone: 'var(--success-green)' },
-      { href: '/admin/campaigns', label: 'Campaigns', icon: 'megaphone', tone: 'var(--warning)' },
       { href: '/admin/trial-campaign', label: 'Trial emails', icon: 'mail', tone: 'var(--brand-purple)' },
-      { href: '/admin/partners', label: 'Partners', icon: 'link', tone: 'var(--success-green)' },
-      { href: '/admin/users', label: 'Users', icon: 'users', tone: 'var(--brand-purple)' },
-      { href: '/admin/reach', label: 'Reach', icon: 'bellRing', tone: 'var(--error-red)' },
-      { href: '/admin/network', label: 'Network', icon: 'activity', tone: 'var(--success-green)' },
-      { href: '/admin/ambassadors', label: 'Ambassadors', icon: 'userPlus', tone: 'var(--warning)' },
-      { href: '/admin/photos', label: 'Photos', icon: 'camera', tone: 'var(--color-brand)' },
-      { href: '/admin/subscribers', label: 'Subscribers', icon: 'card', tone: 'var(--warning)' },
-    ],
-  },
-  {
-    label: 'Creator side',
-    items: [
-      { href: '/admin/creators/insights', label: 'Creators at a glance', icon: 'chart', tone: 'var(--color-brand)' },
-      { href: '/admin/creators', label: 'Creators', icon: 'userCheck', tone: 'var(--brand-purple)' },
-      { href: '/admin/courses', label: 'Courses & review', icon: 'book', tone: 'var(--success-green)', badge: (b) => b.review },
-      {
-        href: '/admin/courses/import',
-        label: 'Import a course',
-        icon: 'folderIn',
-        tone: 'var(--warning)',
-        badge: (b) => b.importsFailed,
-        info: (b) => b.importsRunning,
-      },
-    ],
-  },
-  {
-    label: 'Money',
-    items: [
-      { href: '/admin/pro', label: 'Pro & payments', icon: 'crown', tone: 'var(--warning)' },
-      { href: '/admin/payments', label: 'Payments', icon: 'card', tone: 'var(--success-green)' },
-      { href: '/admin/payouts', label: 'Payouts', icon: 'wallet', tone: 'var(--warning)', badge: (b) => b.payouts },
       { href: '/admin/coupons', label: 'Coupons', icon: 'tag', tone: 'var(--error-red)' },
     ],
   },
   {
-    label: 'Care',
-    items: [{ href: '/admin/support', label: 'Support', icon: 'lifebuoy', tone: 'var(--color-brand)', badge: (b) => b.support }],
+    label: 'Bringing people in',
+    items: [
+      { href: '/admin/website', label: 'Website', icon: 'globe', tone: 'var(--success-green)' },
+      { href: '/admin/campaigns', label: 'Campaigns', icon: 'megaphone', tone: 'var(--warning)' },
+      { href: '/admin/partners', label: 'Partner links', icon: 'link', tone: 'var(--success-green)' },
+      { href: '/admin/ambassadors', label: 'Ambassadors', icon: 'userPlus', tone: 'var(--warning)' },
+    ],
   },
   {
-    label: 'Website',
-    items: [{ href: '/admin/site', label: 'Homepage video', icon: 'video', tone: 'var(--brand-purple)' }],
+    label: 'Learners',
+    items: [
+      { href: '/admin/users', label: 'Users', icon: 'users', tone: 'var(--brand-purple)' },
+      { href: '/admin/learning', label: 'Learning', icon: 'cap', tone: 'var(--success-green)' },
+      { href: '/admin/reach', label: 'Reach', icon: 'bellRing', tone: 'var(--error-red)' },
+      { href: '/admin/network', label: 'Network', icon: 'activity', tone: 'var(--success-green)' },
+      { href: '/admin/photos', label: 'Photos', icon: 'camera', tone: 'var(--color-brand)' },
+      { href: '/admin/support', label: 'Support', icon: 'lifebuoy', tone: 'var(--color-brand)', badge: (b) => b.support },
+    ],
+  },
+  {
+    label: 'Content',
+    items: [
+      { href: '/admin/courses', label: 'Courses', icon: 'book', tone: 'var(--success-green)', badge: (b) => b.review },
+      { href: '/admin/site', label: 'Homepage video', icon: 'video', tone: 'var(--brand-purple)' },
+    ],
   },
   {
     label: 'Automation',
@@ -207,9 +199,6 @@ export function AdminShell({ children, userName }: { children: React.ReactNode; 
           <div className={styles.topRight}>
             <Link href="/dashboard" className={styles.topLink} target="_blank">
               <Glyph name="external" size={15} strokeWidth={2.6} /> Learner app
-            </Link>
-            <Link href="/creator" className={styles.topLink} target="_blank">
-              <Glyph name="external" size={15} strokeWidth={2.6} /> Creator studio
             </Link>
             <span className={styles.account}>
               <span className={styles.avatar} aria-hidden="true">

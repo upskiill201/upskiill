@@ -12,6 +12,7 @@ import {
   nextLocalMidnight,
 } from './lesson-access.policy';
 import { FREE_COURSE_SWITCH_DAYS, isProEnabled, proFreeDailyCap } from './pro.config';
+import { proRequiredFor } from './pro-required';
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -168,7 +169,14 @@ export class LessonAccessService {
       ? (enrollment!.completedLessons as unknown[]).includes(lessonId)
       : false;
 
-    const freeTierNeeded = proEnabled && !privileged && !access?.isPro && !legacy;
+    // No free plan for new accounts or lapsed trials/plans (pro-required.ts).
+    const noFreeTier =
+      proEnabled && !privileged && !access?.isPro && !legacy && !input.isAdmin
+        ? await this.prisma.user
+            .findUnique({ where: { id: userId }, select: { id: true, role: true, createdAt: true } })
+            .then((u) => (u ? proRequiredFor(this.prisma, u) : false))
+        : false;
+    const freeTierNeeded = proEnabled && !privileged && !access?.isPro && !legacy && !noFreeTier;
     const [claimedToday, claimsToday, recentClaim] = freeTierNeeded
       ? await Promise.all([
           this.prisma.freeLessonClaim
@@ -190,6 +198,7 @@ export class LessonAccessService {
       privileged,
       isPro: !!access?.isPro,
       legacyEntitled: !!legacy,
+      noFreeTier,
       freeCourse: isFreeCourse({ isOriginal: course.isOriginal, trackLevel: course.trackLevel, price: course.price }),
       legacyFreePreview: isFreeLessonAt(course, index, input.lessonIsFreePreview),
       completedBefore: completed,

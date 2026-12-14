@@ -163,3 +163,568 @@
   color: var(--color-brand);
   text-decoration: none;
 }
+
+
+/* Teyro HQ — paid-growth Overview and its charts (2026-12-14). Tokens only. */
+
+/* ── Money hero: the four numbers that matter, big ─────────────────── */
+
+.money {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.moneyCard {
+  --tone: var(--color-brand);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 2px solid color-mix(in srgb, var(--tone) 30%, var(--border));
+  border-bottom-width: 5px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--tone) 7%, var(--bg-card));
+  color: inherit;
+  text-decoration: none;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+a.moneyCard:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--tone) 55%, var(--border));
+}
+
+a.moneyCard:active {
+  transform: translateY(2px);
+  border-bottom-width: 3px;
+}
+
+.moneyLabel {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.moneyValue {
+  font-family: var(--font-display, inherit);
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.moneyHint {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.moneyHint strong {
+  color: var(--color-ink);
+}
+
+/* ── Alerts (only when something leaks) ────────────────────────────── */
+
+.alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alert {
+  --tone: var(--error-red);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 2px solid color-mix(in srgb, var(--tone) 40%, var(--border));
+  border-bottom-width: 4px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--tone) 8%, var(--bg-card));
+  color: inherit;
+  text-decoration: none;
+}
+
+.alertIcon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--bg-card);
+  background: var(--tone);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--tone) 70%, var(--color-ink));
+}
+
+.alertText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.alertText strong {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.alertText span {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.alertText code {
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--bg-section);
+  color: var(--color-ink);
+  word-break: break-word;
+}
+
+.alertGo {
+  align-self: center;
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tone);
+  white-space: nowrap;
+}
+
+/* ── Period tiles: 3 across ────────────────────────────────────────── */
+
+.tiles3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sectionTitle {
+  margin: 8px 0 -6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── Trend chart ───────────────────────────────────────────────────── */
+
+.trend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  --tone: var(--color-brand);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 2px solid color-mix(in srgb, var(--tone) 35%, var(--border));
+  border-bottom-width: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 8%, var(--bg-card));
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip strong {
+  font-weight: 800;
+  color: var(--tone);
+  font-variant-numeric: tabular-nums;
+}
+
+.chipOff {
+  opacity: 0.45;
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+
+.chipDot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--tone);
+}
+
+.trendFrame {
+  position: relative;
+}
+
+.trendSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--border);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 5;
+}
+
+.axisY,
+.axisX {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.axisY {
+  text-anchor: end;
+}
+
+.axisX {
+  text-anchor: middle;
+}
+
+.area {
+  opacity: 0.14;
+}
+
+.line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dot {
+  fill: var(--bg-card);
+  stroke-width: 3;
+}
+
+.cross {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.hoverDot {
+  stroke: var(--bg-card);
+  stroke-width: 3;
+}
+
+.tip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tipDay {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.tipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.tipRow strong {
+  margin-left: auto;
+  padding-left: 10px;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Donut + legend list ───────────────────────────────────────────── */
+
+.donutWrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.donut {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+.donutTrack {
+  fill: none;
+  stroke: var(--bg-section);
+  stroke-width: 18;
+}
+
+.donutPart {
+  fill: none;
+  stroke-width: 18;
+}
+
+.donutValue {
+  fill: var(--color-ink);
+  font-size: 26px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.donutLabel {
+  fill: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-anchor: middle;
+}
+
+.keyList {
+  flex: 1;
+  min-width: 200px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keyList li {
+  --tone: var(--color-brand);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.keyLabel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.keyLabel em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.keyList strong {
+  color: var(--color-ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.keyPct {
+  width: 44px;
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Stage bar ─────────────────────────────────────────────────────── */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.stageBar {
+  display: flex;
+  gap: 3px;
+  height: 26px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-section);
+}
+
+.stageSeg {
+  --tone: var(--color-brand);
+  flex-basis: 0;
+  min-width: 6px;
+  background: var(--tone);
+}
+
+.stageEmpty {
+  flex: 1;
+}
+
+/* ── Step funnel ───────────────────────────────────────────────────── */
+
+.funnel {
+  --tone: var(--color-brand);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fRow {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 110px;
+  align-items: center;
+  gap: 12px;
+}
+
+.fLabel {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.fTrack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--bg-section);
+}
+
+.fFill {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--tone);
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--tone) 70%, var(--color-ink));
+}
+
+.fCount {
+  position: absolute;
+  left: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-ink);
+  text-shadow: 0 0 6px var(--bg-card);
+  font-variant-numeric: tabular-nums;
+}
+
+.fKept {
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fKept em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--error-red);
+}
+
+.fWorst .fTrack {
+  outline: 2px dashed color-mix(in srgb, var(--error-red) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* ── Small facts under a panel ─────────────────────────────────────── */
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-section);
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.fact strong {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+.days {
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.daysSoon {
+  color: var(--error-red);
+}
+
+@media (max-width: 1100px) {
+  .money {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .tiles3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fRow {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+  .fKept {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .money,
+  .tiles3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moneyCard {
+    transition: none;
+  }
+}

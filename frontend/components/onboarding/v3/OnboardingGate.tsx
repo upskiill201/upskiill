@@ -20,6 +20,12 @@
  * The paywall itself falls back to closable when this learner can't start a
  * trial (checkout off, trial already used); onboarding then completes as
  * before and this gate opens.
+ *
+ * Pro lock (founder, 2026-12-14: "there is no free plan in Teyro"): once
+ * onboarding is done, a learner the server marks `access.proRequired` (new
+ * account, or a trial or plan that ended) and who isn't on Pro goes to /pro,
+ * which shows the paywall with no way out. The lesson server refuses them
+ * too (pro-required.ts), so this is the friendly half, not the only lock.
  */
 
 import { usePathname, useRouter } from 'next/navigation';
@@ -38,6 +44,7 @@ interface MeOnboarding {
     /** New accounts only (server cutoff): learners already in the app are never gated. */
     trialRequired?: boolean;
   } | null;
+  access?: { proRequired?: boolean; trialEnded?: boolean } | null;
 }
 
 export default function OnboardingGate() {
@@ -57,15 +64,17 @@ export default function OnboardingGate() {
   const onboarding = (me as MeOnboarding | undefined)?.onboarding;
   const unfinished =
     !!onboarding && onboarding.version === 3 && !onboarding.complete && onboarding.trialRequired === true;
+  const proRequired = (me as MeOnboarding | undefined)?.access?.proRequired === true;
+  const mustCheck = unfinished || proRequired;
   // Read at answer time, not captured: the user can revalidate mid-check.
-  const latest = useRef({ gated, unfinished });
+  const latest = useRef({ gated, unfinished, proRequired, pathname });
   useEffect(() => {
-    latest.current = { gated, unfinished };
-  }, [gated, unfinished]);
+    latest.current = { gated, unfinished, proRequired, pathname };
+  }, [gated, unfinished, proRequired, pathname]);
 
   useEffect(() => {
     // Only on fresh data: a cached user from before "enter" still says unfinished.
-    if (!gated || !unfinished || isValidating || checking.current) return;
+    if (!gated || !mustCheck || isValidating || checking.current) return;
     checking.current = true;
     // Not cancelled by a re-render (a user revalidation mid-check used to
     // cancel it and leave the gate open); it re-reads the latest state instead.
@@ -73,14 +82,18 @@ export default function OnboardingGate() {
       .status()
       .then((pro) => {
         const now = latest.current;
-        if (!mounted.current || !now.gated || !now.unfinished || !pro.enabled || pro.isPro) return;
-        router.replace('/onboarding?resume=1');
+        if (!mounted.current || !now.gated || !pro.enabled || pro.isPro) return;
+        if (now.unfinished) {
+          router.replace('/onboarding?resume=1');
+        } else if (now.proRequired) {
+          router.replace(`/pro?m=PRO_REQUIRED&returnTo=${encodeURIComponent(now.pathname)}`);
+        }
       })
       .catch(() => undefined)
       .finally(() => {
         checking.current = false;
       });
-  }, [gated, unfinished, isValidating, router]);
+  }, [gated, mustCheck, isValidating, router]);
 
   return null;
 }

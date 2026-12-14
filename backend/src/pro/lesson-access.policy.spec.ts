@@ -38,6 +38,15 @@ describe('decideLessonAccess', () => {
     expect(decideLessonAccess(ctx({ legacyEntitled: true, inFreeScope: false })).allow).toBe(true);
   });
 
+  it('no free plan for new accounts or lapsed trials: every lesson locks without Pro', () => {
+    expect(decideLessonAccess(ctx({ noFreeTier: true, inFreeScope: true, completedBefore: true }))).toEqual({
+      allow: false,
+      reason: 'LOCKED_LESSON',
+    });
+    expect(decideLessonAccess(ctx({ noFreeTier: true, isPro: true })).allow).toBe(true);
+    expect(decideLessonAccess(ctx({ noFreeTier: true, privileged: true })).allow).toBe(true);
+  });
+
   it('replaying a finished lesson is always free', () => {
     expect(decideLessonAccess(ctx({ completedBefore: true, inFreeScope: false, claimsToday: 2 }))).toEqual({
       allow: true,

@@ -167,6 +167,69 @@ export class TrialCampaignJourney {
     };
   }
 
+  /**
+   * Starts the campaign again, from email 1, for learners whose emails
+   * failed to send (2026-12-14: the teyro.app sending domain lost its DNS
+   * records, so Resend refused every email from Dec 5 and the campaign's
+   * first emails all failed). A failed send leaves an email_logs row whose
+   * idempotency key blocks any retry, so this clears that learner's failed
+   * logs and campaign jobs, then queues a fresh campaign from now, first
+   * emails spread by the daily cap. Bounced/complained addresses are never
+   * restarted (the audience check skips them). Dry run first.
+   */
+  async restartFailed(opts: { dryRun: boolean; perDay?: number; now?: Date }) {
+    const now = opts.now ?? new Date();
+    const perDay = Math.max(1, Math.floor(opts.perDay ?? emailConfig.trialCampaignBackfillPerDay));
+    const failedRows = await this.prisma.emailLog.findMany({
+      where: { templateKey: TRIAL_CAMPAIGN_TEMPLATE, status: 'FAILED', userId: { not: null } },
+      select: { userId: true },
+      distinct: ['userId'],
+    });
+    const ids = failedRows.map((r) => r.userId!).filter(Boolean);
+    const users = ids.length
+      ? await this.prisma.user.findMany({
+          where: { id: { in: ids } },
+          select: { id: true, email: true, createdAt: true, timezone: true, timezoneOffsetMinutes: true },
+          orderBy: { createdAt: 'desc' },
+        })
+      : [];
+    const picked: typeof users = [];
+    const skipped: Record<string, number> = {};
+    for (const u of users) {
+      const a = await trialCampaignAudience(this.prisma, u.id);
+      if (a.eligible) picked.push(u);
+      else skipped[a.reason] = (skipped[a.reason] ?? 0) + 1;
+    }
+
+    let queued = 0;
+    if (!opts.dryRun) {
+      const gap = DAY / perDay;
+      for (let i = 0; i < picked.length; i++) {
+        const u = picked[i];
+        await this.prisma.emailLog.deleteMany({
+          where: { userId: u.id, templateKey: TRIAL_CAMPAIGN_TEMPLATE, status: 'FAILED' },
+        });
+        await this.prisma.emailJob.deleteMany({
+          where: { userId: u.id, templateKey: TRIAL_CAMPAIGN_TEMPLATE, status: { in: ['PENDING', 'FAILED', 'SKIPPED'] } },
+        });
+        // Anything already SENT keeps its job row (and so its dedupe key):
+        // only steps that never reached the inbox go out again.
+        const start = new Date(now.getTime() + Math.floor(i / perDay) * DAY + (i % perDay) * gap - HOUR);
+        await this.queue(u, start, 'signup');
+        queued++;
+      }
+    }
+    return {
+      dryRun: opts.dryRun,
+      failedLearners: users.length,
+      eligible: picked.length,
+      skipped,
+      perDay,
+      days: Math.ceil(picked.length / perDay),
+      queued,
+    };
+  }
+
   /** Learners (not creators/admins) with no campaign queued yet. */
   private async candidates(where: { createdAt: { gte?: Date; lt?: Date } }) {
     const users = await this.prisma.user.findMany({

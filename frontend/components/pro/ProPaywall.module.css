@@ -22,7 +22,7 @@
   --pw-gold-deep: color-mix(in srgb, var(--warning) 70%, black);
   --pw-gold-wash: color-mix(in srgb, var(--warning) 14%, var(--bg-page));
   --pw-red: var(--error-red);
-  --pw-on: var(--bg-page);
+  --pw-on: var(--text-on-blue); /* on filled blue/green: white in both themes */
   --pw-shadow: color-mix(in srgb, var(--ink-fixed) 14%, transparent);
   position: fixed;
   inset: 0;
@@ -863,7 +863,7 @@
   --pw-green: var(--success-green);
   --pw-green-deep: color-mix(in srgb, var(--success-green) 72%, black);
   --pw-red: var(--error-red);
-  --pw-on: var(--bg-page);
+  --pw-on: var(--text-on-blue); /* on filled blue/green: white in both themes */
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -908,7 +908,100 @@
 }
 
 .sheetElement {
+  position: relative;
   min-height: 160px;
+}
+
+/* What happens, before the card fields: no surprises (2026-12-14). */
+.sheetPerks {
+  list-style: none;
+  margin: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--pw-green) 10%, var(--pw-bg));
+  border: 2px solid color-mix(in srgb, var(--pw-green) 30%, var(--pw-line));
+}
+
+.sheetPerks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--pw-ink);
+}
+
+.sheetPerks svg {
+  flex: none;
+  color: var(--pw-green);
+}
+
+.sheetLoading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pw-soft);
+}
+
+.sheetLoadingBar {
+  height: 48px;
+  border-radius: 12px;
+  border: 2px solid var(--pw-line);
+  background: linear-gradient(90deg, var(--pw-bg), color-mix(in srgb, var(--pw-line) 50%, var(--pw-bg)), var(--pw-bg));
+  background-size: 200% 100%;
+  animation: sheetShimmer 1.2s linear infinite;
+}
+
+@keyframes sheetShimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheetLoadingBar { animation: none; }
+}
+
+.sheetLoadFail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid color-mix(in srgb, var(--pw-red) 40%, var(--pw-line));
+  color: var(--pw-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sheetLoadFail p {
+  margin: 0;
+}
+
+.sheetRetry {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 2px solid var(--pw-blue);
+  background: var(--pw-bg);
+  color: var(--pw-blue);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sheetWait {
+  margin: -6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--pw-soft);
+  text-align: center;
 }
 
 .sheetError {
@@ -1081,4 +1174,31 @@
 
 .ctaWhite:active:not(:disabled) {
   box-shadow: 0 2px 0 var(--pw-line);
+}
+
+/* Apple Pay / Google Pay above the card form (ProPaymentSheet). */
+.sheetWallets {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.sheetOr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.sheetOr::before,
+.sheetOr::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--border);
 }
