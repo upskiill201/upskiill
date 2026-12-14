@@ -297,6 +297,7 @@ export class AdminRevenueService {
         ORDER BY u."createdAt" DESC LIMIT 10`);
 
       const email = await this.emailHealth();
+      const payments = await this.paymentHealth();
 
       const face = (id: string, name: string | null, avatar: string | null) => ({ id, fullName: name ?? 'A learner', avatarUrl: avatar });
       return {
@@ -350,8 +351,134 @@ export class AdminRevenueService {
           freeRiderSample: freeRiders.map((u) => ({ ...face(u.id, u.name, u.avatar), createdAt: u.created_at, lessons: n(u.lessons) })),
         },
         email,
+        payments,
       };
     });
+  }
+
+  /**
+   * Every checkout that went wrong in the last 14 days, from the server's own
+   * record of each card submitted (pro_checkout_attempts), not from what the
+   * app managed to report: a learner who closes the app during the bank check
+   * sends nothing, but their attempt is still here. Plus renewals that
+   * failed, card forms that never loaded, and whether Stripe's webhook is
+   * reaching the server at all (founder, 2026-12-14: "I should know in the
+   * admin when an issue in the payment arises").
+   */
+  async paymentHealth() {
+    const attempts = await this.q<{
+      id: string;
+      user_id: string;
+      name: string | null;
+      avatar: string | null;
+      at: Date;
+      plan: string;
+      trial: boolean;
+      status: string;
+      error_code: string | null;
+      decline_code: string | null;
+      reached_stripe: boolean;
+      has_sub: boolean;
+      has_pro: boolean;
+    }>(Prisma.sql`
+      SELECT a.id, a."userId" AS user_id, u."fullName" AS name, u."avatarUrl" AS avatar, a."createdAt" AS at,
+        a.plan::text AS plan, a.trial, a.status::text AS status, a."lastErrorCode" AS error_code,
+        a."lastDeclineCode" AS decline_code,
+        (a."stripeSetupIntentId" IS NOT NULL OR a."stripeSubscriptionId" IS NOT NULL) AS reached_stripe,
+        EXISTS (SELECT 1 FROM pro_subscriptions s WHERE s."userId" = a."userId" AND s.status <> 'INCOMPLETE') AS has_sub,
+        EXISTS (SELECT 1 FROM pro_subscriptions s WHERE s."userId" = a."userId"
+          AND s.status IN ('TRIALING', 'ACTIVE', 'PAST_DUE') AND s."createdAt" >= a."createdAt") AS has_pro
+      FROM pro_checkout_attempts a JOIN "User" u ON u.id = a."userId"
+      WHERE ${learner()} AND a.provider = 'STRIPE' AND a."createdAt" >= now() - interval '14 days'
+      ORDER BY a."createdAt" DESC LIMIT 200`);
+
+    const formFails = await this.q<{ user_id: string | null; name: string | null; avatar: string | null; at: Date; plan: string | null; code: string | null }>(Prisma.sql`
+      SELECT p."userId" AS user_id, u."fullName" AS name, u."avatarUrl" AS avatar, p."createdAt" AS at, p.plan::text AS plan,
+        p."errorCode" AS code
+      FROM paywall_events p LEFT JOIN "User" u ON u.id = p."userId"
+      WHERE p.type = 'CARD_ERROR' AND p."errorCode" = 'element_load_failed' AND p."createdAt" >= now() - interval '14 days'
+      ORDER BY p."createdAt" DESC LIMIT 20`);
+
+    const renewals = await this.q<{ user_id: string; name: string | null; avatar: string | null; at: Date; plan: string; grace_until: Date | null; has_paid: boolean }>(Prisma.sql`
+      SELECT s."userId" AS user_id, u."fullName" AS name, u."avatarUrl" AS avatar, s."updatedAt" AS at, s.plan::text AS plan,
+        s."graceUntil" AS grace_until, s."hasPaid" AS has_paid
+      FROM pro_subscriptions s JOIN "User" u ON u.id = s."userId"
+      WHERE ${learner()} AND s.status = 'PAST_DUE' AND s."updatedAt" >= now() - interval '14 days'
+      ORDER BY s."updatedAt" DESC LIMIT 50`);
+
+    const [hook] = await this.q<{ last_at: Date | null; week: bigint }>(Prisma.sql`
+      SELECT MAX("receivedAt") AS last_at, COUNT(*) FILTER (WHERE "receivedAt" >= now() - interval '7 days') AS week
+      FROM processed_webhook_events WHERE provider = 'STRIPE_PRO'`);
+
+    type Kind = 'LOST_TRIAL' | 'BANK_CHECK_UNFINISHED' | 'DECLINED' | 'CHECKOUT_ERROR' | 'RENEWAL_FAILED' | 'FORM_DID_NOT_LOAD';
+    const face = (id: string | null, name: string | null, avatar: string | null) => ({
+      id,
+      fullName: name ?? 'A learner',
+      avatarUrl: avatar,
+    });
+    const DECLINES = new Set(['card_declined', 'insufficient_funds', 'expired_card', 'incorrect_cvc', 'authentication_required', 'setup_intent_authentication_failure', 'payment_intent_authentication_failure']);
+    const issues: { kind: Kind; at: Date; user: ReturnType<typeof face>; plan: string | null; trial: boolean | null; detail: string | null }[] = [];
+
+    for (const a of attempts) {
+      // Fixed since (they started a trial or paid afterwards): not an open problem.
+      if (a.has_pro) continue;
+      let kind: Kind | null = null;
+      if (a.status === 'SUCCEEDED') kind = a.has_sub ? null : 'LOST_TRIAL';
+      else if (a.status === 'FAILED') {
+        kind = a.decline_code || DECLINES.has(a.error_code ?? '') ? 'DECLINED' : 'CHECKOUT_ERROR';
+      } else if (a.reached_stripe) kind = 'BANK_CHECK_UNFINISHED';
+      else kind = 'CHECKOUT_ERROR';
+      if (!kind) continue;
+      issues.push({
+        kind,
+        at: a.at,
+        user: face(a.user_id, a.name, a.avatar),
+        plan: a.plan,
+        trial: a.trial,
+        detail: a.decline_code ?? (a.status === 'FAILED' ? a.error_code : null),
+      });
+    }
+    for (const f of formFails) {
+      issues.push({ kind: 'FORM_DID_NOT_LOAD', at: f.at, user: face(f.user_id, f.name, f.avatar), plan: f.plan, trial: null, detail: null });
+    }
+    for (const r of renewals) {
+      issues.push({
+        kind: 'RENEWAL_FAILED',
+        at: r.at,
+        user: face(r.user_id, r.name, r.avatar),
+        plan: r.plan,
+        trial: !r.has_paid,
+        detail: r.grace_until ? `access until ${r.grace_until.toISOString()}` : null,
+      });
+    }
+    issues.sort((x, y) => y.at.getTime() - x.at.getTime());
+
+    // One person retrying is one problem: count people, newest attempt shown.
+    const seen = new Set<string>();
+    const unique = issues.filter((i) => {
+      const key = `${i.kind}:${i.user.id ?? i.at.toISOString()}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
+    const reachedStripe7d = attempts.filter((a) => a.reached_stripe && a.at.getTime() >= Date.now() - 7 * DAY).length;
+    const lastHook = hook?.last_at ?? null;
+    const configured = !!process.env.STRIPE_PRO_WEBHOOK_SECRET;
+    // Stripe always sends events for a submitted card: none for a week after
+    // submits means the webhook isn't reaching the server.
+    const webhookOk = configured && (reachedStripe7d === 0 || (!!lastHook && lastHook.getTime() >= Date.now() - 7 * DAY));
+
+    const counts = unique.reduce<Record<string, number>>((acc, i) => {
+      acc[i.kind] = (acc[i.kind] ?? 0) + 1;
+      return acc;
+    }, {});
+    return {
+      ok: webhookOk && !counts.LOST_TRIAL && !counts.CHECKOUT_ERROR,
+      webhook: { configured, ok: webhookOk, lastAt: lastHook, received7d: n(hook?.week) },
+      counts,
+      issues: unique.slice(0, 40),
+    };
   }
 
   /** Is outgoing email working? The last week of every email Teyro tried to send. */

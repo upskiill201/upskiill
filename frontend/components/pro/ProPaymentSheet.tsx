@@ -126,6 +126,24 @@ function stripeAppearance(dark: boolean) {
   };
 }
 
+/**
+ * Finishes the checkout, giving a slow bank check time to land (founder,
+ * 2026-12-14: a learner must never be told a trial started when it didn't,
+ * and never be told it failed when the bank is still deciding). Asks again
+ * every 3 seconds for about 20 seconds while the server answers
+ * CARD_CHECK_PENDING; anything else is final.
+ */
+async function finalizeWithPatience(attemptId: string): Promise<ProStatus> {
+  for (let i = 0; ; i++) {
+    try {
+      return await proApi.finalize(attemptId);
+    } catch (err) {
+      if (!(err instanceof ProApiError) || err.code !== 'CARD_CHECK_PENDING' || i >= 3) throw err;
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
+}
+
 export default function ProPaymentSheet(props: Props) {
   const { open, sheet } = props;
   const reduce = useReducedMotion();
@@ -288,7 +306,7 @@ function SheetBody({ sheet, moment, paywallSessionId, onClose, onSuccess, onFail
         if (error) throw error;
       }
 
-      const status = await proApi.finalize(attemptId);
+      const status = await finalizeWithPatience(attemptId);
       // Never celebrate a trial the server doesn't have (2026-12-13: one
       // learner saw "trial started" with no subscription behind it).
       if (!status.isPro) {

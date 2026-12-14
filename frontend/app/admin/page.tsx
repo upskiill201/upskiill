@@ -89,7 +89,52 @@ interface Growth {
     lastFailedAt: string | null;
     errors: { message: string; count: number }[];
   };
+  /** Older backends don't send it yet. */
+  payments?: Payments;
 }
+
+type IssueKind = 'LOST_TRIAL' | 'BANK_CHECK_UNFINISHED' | 'DECLINED' | 'CHECKOUT_ERROR' | 'RENEWAL_FAILED' | 'FORM_DID_NOT_LOAD';
+
+interface Payments {
+  ok: boolean;
+  webhook: { configured: boolean; ok: boolean; lastAt: string | null; received7d: number };
+  counts: Partial<Record<IssueKind, number>>;
+  issues: { kind: IssueKind; at: string; user: { id: string | null; fullName: string; avatarUrl: string | null }; plan: string | null; trial: boolean | null; detail: string | null }[];
+}
+
+/** What each payment problem means, and what to do about it, in plain words. */
+const ISSUE: Record<IssueKind, { label: string; tone: string; help: string }> = {
+  LOST_TRIAL: {
+    label: 'Told yes, got nothing',
+    tone: 'var(--error-red)',
+    help: 'The paywall said the trial started but no subscription exists. Check them in Stripe.',
+  },
+  BANK_CHECK_UNFINISHED: {
+    label: 'Bank check unfinished',
+    tone: 'var(--warning)',
+    help: 'Card sent to Stripe, but the bank confirmation was never completed. Ask them to try again.',
+  },
+  DECLINED: {
+    label: 'Card declined',
+    tone: 'var(--warning)',
+    help: 'Their bank refused the card. Another card or Apple Pay / Google Pay usually works.',
+  },
+  CHECKOUT_ERROR: {
+    label: 'Checkout error',
+    tone: 'var(--error-red)',
+    help: 'Something failed on our side or at Stripe. Look at the code shown.',
+  },
+  RENEWAL_FAILED: {
+    label: 'Renewal failed',
+    tone: 'var(--error-red)',
+    help: 'Their card was declined when the trial ended or the plan renewed.',
+  },
+  FORM_DID_NOT_LOAD: {
+    label: 'Card form didn’t load',
+    tone: 'var(--error-red)',
+    help: 'Stripe’s card form failed to load for them (connection or a blocker).',
+  },
+};
 
 interface Paywall {
   funnel: { key: string; label: string; count: number; pct: number }[];
@@ -161,6 +206,9 @@ export default function AdminOverviewPage() {
   if (!data || !data.now) return <Skeleton />;
 
   const { now, period, leaks, email } = data;
+  const payments = data.payments;
+  const paymentIssues = payments?.issues ?? [];
+  const openIssues = paymentIssues.filter((i) => i.kind !== 'LOST_TRIAL' && i.kind !== 'RENEWAL_FAILED').length;
   const periodText = `last ${range} days`;
   const lost = leaks.lostCheckouts.length;
   const trialOutcomes = {
@@ -183,8 +231,29 @@ export default function AdminOverviewPage() {
       />
 
       {/* What is leaking money right now. Silent when nothing is. */}
-      {(!email.ok || lost > 0 || leaks.freeRiders > 0 || now.pastDue > 0 || now.endingSoon > 0) && (
+      {(!email.ok || lost > 0 || leaks.freeRiders > 0 || now.pastDue > 0 || now.endingSoon > 0 || (payments && !payments.webhook.ok) || openIssues > 0) && (
         <div className={g.alerts}>
+          {payments && !payments.webhook.ok && (
+            <Alert tone="var(--error-red)" icon="card" title="Stripe isn’t reaching Teyro" href="#payment-problems" go="Payment problems">
+              {!payments.webhook.configured
+                ? 'The Stripe webhook secret isn’t set on the server, so Stripe’s updates are refused.'
+                : payments.webhook.lastAt
+                  ? `The last Stripe update arrived ${ago(payments.webhook.lastAt)}, though people submitted cards since.`
+                  : 'No Stripe update has ever arrived, though people submitted cards.'}{' '}
+              Without it, trials that finish their bank check late, renewals and failed payments aren’t recorded. Add the live
+              webhook in Stripe → Developers → Webhooks.
+            </Alert>
+          )}
+          {openIssues > 0 && (
+            <Alert tone="var(--warning)" icon="card" title={`${plural(openIssues, 'person', 'people')} couldn’t finish paying in the last 14 days`} href="#payment-problems" go="See who">
+              {paymentIssues
+                .filter((i) => i.kind !== 'LOST_TRIAL' && i.kind !== 'RENEWAL_FAILED')
+                .slice(0, 3)
+                .map((i) => `${i.user.fullName} (${ISSUE[i.kind].label.toLowerCase()})`)
+                .join(', ')}
+              . Each one is someone who wanted Pro: worth a message.
+            </Alert>
+          )}
           {!email.ok && (
             <Alert tone="var(--error-red)" icon="mail" title="Email is broken: no email is reaching learners" href="/admin/trial-campaign" go="Trial emails">
               {email.lastSentAt ? `the last email went out ${ago(email.lastSentAt)}; ` : 'no email has gone out; '}
@@ -204,8 +273,8 @@ export default function AdminOverviewPage() {
                 .slice(0, 3)
                 .map((p) => `${p.fullName} (${ago(p.at)})`)
                 .join(', ')}
-              . Their card check finished after the paywall said yes, so no subscription was made. Check them in Stripe and
-              start their trial by hand.
+              . The paywall said yes before the bank check finished. If Stripe shows a saved card for them, the server starts
+              the trial within 15 minutes; with no saved card, ask them to try again.
             </Alert>
           )}
           {leaks.freeRiders > 0 && (
@@ -364,6 +433,48 @@ export default function AdminOverviewPage() {
                   </div>
                 )}
               </>
+            )}
+          </Panel>
+        </div>
+      )}
+
+      {payments && (
+        <div id="payment-problems">
+          <Panel
+            title="Payment problems, last 14 days"
+            flush
+            action={
+              <span className={h.rowMeta} style={{ paddingRight: 20 }}>
+                Stripe updates: {payments.webhook.lastAt ? `last ${ago(payments.webhook.lastAt)}` : 'none yet'} · {payments.webhook.received7d} this week
+              </span>
+            }
+          >
+            {paymentIssues.length === 0 ? (
+              <p className={h.empty}>No payment problems. Every card submitted in the last 14 days went through.</p>
+            ) : (
+              <ul className={h.list}>
+                {paymentIssues.map((i, idx) => (
+                  <li key={`${i.kind}-${i.user.id ?? idx}-${i.at}`}>
+                    <Link href={i.user.id ? `/admin/pro/${i.user.id}` : '/admin/pro'} className={h.row}>
+                      <Face person={i.user} />
+                      <span className={h.rowMain}>
+                        <span className={h.rowTitle}>{i.user.fullName}</span>
+                        <span className={h.rowMeta}>
+                          {ago(i.at)}
+                          {i.plan ? ` · ${i.plan === 'YEARLY' ? 'Yearly' : 'Monthly'}` : ''}
+                          {i.trial ? ' · free trial' : ''}
+                          {i.detail ? ` · ${i.detail}` : ''} · {ISSUE[i.kind].help}
+                        </span>
+                      </span>
+                      <span className={h.rowSide}>
+                        <span className={h.tag} style={{ '--tone': ISSUE[i.kind].tone } as CSSProperties}>
+                          {ISSUE[i.kind].label}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
           </Panel>
         </div>
