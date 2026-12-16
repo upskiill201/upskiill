@@ -35,13 +35,13 @@ export default function BlogIndexPage() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Teyro Blog — Learning Science, Study Tips & Skill Building',
-    url: 'https://teyro.app/blog',
+    url: 'https://www.teyro.app/blog',
     description:
       'Evidence-based study techniques, memory science and productivity guides — plus how Teyro turns them into bite-sized, gamified lessons that make learning stick.',
     isPartOf: {
       '@type': 'WebSite',
       name: 'Teyro',
-      url: 'https://teyro.app',
+      url: 'https://www.teyro.app',
     },
   };
 

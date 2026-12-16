@@ -1,8 +1,8 @@
 // Central site constants for the blog SEO layer.
 // metadataBase in app/layout.tsx already resolves relative URLs against
-// https://teyro.app — these helpers keep canonicals consistent.
+// https://www.teyro.app — these helpers keep canonicals consistent.
 
-export const SITE_URL = 'https://teyro.app';
+export const SITE_URL = 'https://www.teyro.app';
 
 export const SITE_NAME = 'Teyro';
 

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     robots: { index: false, follow: true },
-    openGraph: { type: 'website', siteName: 'Teyro', url: `https://teyro.app/s/${slug}`, title, description, images: [image] },
+    openGraph: { type: 'website', siteName: 'Teyro', url: `https://www.teyro.app/s/${slug}`, title, description, images: [image] },
     twitter: { card: 'summary_large_image', title, description, images: [image.url] },
   };
 }

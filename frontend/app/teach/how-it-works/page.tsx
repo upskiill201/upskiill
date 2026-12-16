@@ -47,7 +47,7 @@ const HOW_TO = {
     '@type': 'HowToStep',
     position: i + 1,
     name: j.title,
-    url: `https://teyro.app/teach/how-it-works#${j.id}`,
+    url: `https://www.teyro.app/teach/how-it-works#${j.id}`,
   })),
 };
 

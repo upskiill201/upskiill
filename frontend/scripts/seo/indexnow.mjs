@@ -9,12 +9,12 @@
  *   node scripts/seo/indexnow.mjs /blog/a /blog/b   # only these paths
  *
  * Run it AFTER a production deploy — the key file must already be live at
- * https://teyro.app/<key>.txt (it is public/<key>.txt in this repo).
+ * https://www.teyro.app/<key>.txt (it is public/<key>.txt in this repo).
  * Google ignores IndexNow; it relies on the sitemap and Search Console.
  */
 
 const KEY = '53f6101082caaf5648566f2f9035a4dd';
-const HOST = 'teyro.app';
+const HOST = 'www.teyro.app';
 const ORIGIN = `https://${HOST}`;
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');

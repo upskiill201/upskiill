@@ -1,0 +1,173 @@
+---
+title: "Data Science Interview Questions for Beginners (With Answers)"
+description: "Beginner data science interview questions with clear answers: statistics, p-values, overfitting, train/test splits, metrics, pandas, SQL and a case question."
+publishedDate: "2026-12-16"
+category: skill-building
+tags: [data science interview questions, data science interview questions for beginners, data science beginners interview questions, data scientist interview questions, entry level data science interview]
+authorSlug: teyro-team
+draft: false
+cta:
+  title: "Explain data science clearly"
+  text: "Data Science for Beginners turns statistics, pandas and models into short, playable lessons. Free to start."
+  href: /courses/data-science-for-beginners
+  label: "See the Data Science course"
+faq:
+  - question: "What questions are asked in a data science interview for freshers?"
+    answer: "Expect basic statistics (mean vs median, p-values, correlation vs causation), machine learning concepts (overfitting, train/test split, precision vs recall), a SQL or pandas task, and one case question about how you would approach a business problem with data."
+  - question: "Is data science interview hard for beginners?"
+    answer: "Entry-level interviews focus on fundamentals and how you think, not advanced maths. Candidates who explain simple ideas clearly and walk through one real project in detail usually do better than those who list many tools."
+  - question: "What is overfitting in simple words?"
+    answer: "Overfitting is when a model memorises the training data, including its noise, so it scores well on data it has seen and badly on new data. You spot it when training accuracy is much higher than validation accuracy."
+  - question: "How do I explain a data science project in an interview?"
+    answer: "Use four parts: the question you were answering, the data you had and how you cleaned it, the method you chose and why, and the result in plain numbers, including what you would do differently. Keep it under two minutes, then let them dig in."
+---
+
+Entry-level data science interviews test a small, predictable set of ideas: basic statistics, a handful of machine learning concepts, a data-wrangling task in SQL or pandas, and one open "how would you approach this?" question. Here are the questions that come up most, with answers short enough to say out loud.
+
+## Direct answer
+
+Beginner data science interview questions cover four areas: **statistics** (distributions, p-values, correlation vs causation), **machine learning** (overfitting, train/test split, evaluation metrics), **data handling** (missing values, SQL, pandas) and **thinking** (a case question and your own project). Prepare a one-to-three sentence answer for each concept and one project you can explain in detail.
+
+| Area | Typical questions | What they want to see |
+| :--- | :--- | :--- |
+| Statistics | Mean vs median, p-value, correlation vs causation | You won't draw wrong conclusions |
+| Machine learning | Overfitting, bias-variance, precision vs recall | You can judge a model, not just fit one |
+| Data handling | Missing values, joins, groupby | You can get data into shape |
+| Case / project | "How would you measure X?" | Structured thinking, clear communication |
+
+## Statistics questions
+
+**1. Mean vs median: when do you use which?**
+The mean is the average; the median is the middle value. Use the median when data is skewed or has outliers. Salaries of 30k, 35k, 40k and 400k have a mean of 126k but a median of 37.5k, which better describes a typical person.
+
+**2. What is standard deviation?**
+How spread out values are around the mean. Small standard deviation: values cluster tightly. Large: they vary a lot.
+
+**3. What is a p-value?**
+Assuming there is no real effect (the null hypothesis), the p-value is the probability of seeing a result at least as extreme as yours. A small p-value (commonly below 0.05) means your result would be surprising if there were no effect. It is **not** the probability the null hypothesis is true.
+
+**4. Correlation vs causation?**
+Correlation means two things move together; causation means one changes the other. Ice-cream sales and sunburn are correlated because both rise in hot weather, not because one causes the other. Randomised experiments (A/B tests) are the usual way to show causation.
+
+**5. What is an A/B test?**
+Randomly split users into two groups, show each a different version, and compare a pre-chosen metric. Randomisation makes the groups similar, so a significant difference can be credited to the change.
+
+**6. Type I vs Type II error?**
+Type I: a false positive (you conclude there is an effect when there isn't). Type II: a false negative (you miss a real effect).
+
+## Machine learning questions
+
+**7. Supervised vs unsupervised learning?**
+Supervised learning trains on labelled examples to predict a known target (house price, spam or not). Unsupervised learning finds structure in unlabelled data (customer segments).
+
+**8. Classification vs regression?**
+Classification predicts a category; regression predicts a number.
+
+**9. What is overfitting and how do you prevent it?**
+The model learns noise in the training data and fails on new data. Prevent it with more data, simpler models, regularisation, cross-validation and early stopping. See [overfitting explained](/blog/overfitting-explained).
+
+**10. Why split data into train and test sets?**
+To measure performance on data the model has never seen. Testing on training data rewards memorisation. A common split is 80/20; a validation set or cross-validation is used for tuning.
+
+**11. What is the bias-variance trade-off?**
+High bias: the model is too simple and misses patterns (underfits). High variance: the model is too sensitive to the training data (overfits). You aim for the balance that gives the lowest error on new data.
+
+**12. Precision vs recall?**
+Precision: of the items you flagged, how many were right. Recall: of the items that were truly positive, how many you caught. Worked example: a fraud model flags 50 transactions; 40 are fraud. There were 80 frauds in total.
+
+```
+precision = 40 / 50 = 0.80
+recall    = 40 / 80 = 0.50
+F1        = 2 × (0.80 × 0.50) / (0.80 + 0.50) ≈ 0.62
+```
+
+Say which matters more for the problem: missing fraud (recall) is usually costlier than a few false alarms.
+
+**13. Why is accuracy misleading on imbalanced data?**
+If 99% of transactions are legitimate, a model that always says "legitimate" is 99% accurate and catches zero fraud. Use precision, recall, F1 or ROC-AUC instead.
+
+**14. What is cross-validation?**
+Split the training data into *k* folds, train on *k − 1* and validate on the remaining one, rotating *k* times. It gives a more reliable performance estimate than one split.
+
+## Data handling questions
+
+**15. How do you handle missing values?**
+First ask *why* they are missing. Then drop rows (if few and random), fill them (median, mode, or a model-based estimate), or add a "was missing" flag. Never fill blindly: a missing income might mean "unemployed", not "average".
+
+**16. How do you detect outliers?**
+Plot the data, then use rules such as values beyond 1.5 × IQR from the quartiles, or a z-score above 3. Decide whether they are errors (fix or remove) or real extremes (keep, maybe model separately).
+
+**17. A pandas task: average salary by department, highest first.**
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    "department": ["Eng", "Eng", "Sales", "Sales", "Ops"],
+    "salary": [9000, 7000, 6000, 6000, 5000],
+})
+
+(df.groupby("department")["salary"]
+   .mean()
+   .sort_values(ascending=False))
+# Eng 8000.0, Sales 6000.0, Ops 5000.0
+```
+
+More in [pandas for beginners](/blog/pandas-for-beginners).
+
+**18. The same in SQL.**
+
+```sql
+SELECT department, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department
+ORDER BY avg_salary DESC;
+```
+
+For more SQL rounds, see [SQL interview questions for beginners](/blog/sql-interview-questions-for-beginners).
+
+## The case question
+
+**19. "Sign-ups dropped 20% last week. How would you investigate?"**
+A good structure:
+
+1. **Check the data first:** did tracking break, did a definition change?
+2. **Segment:** by platform, country, traffic source, new vs returning. Where is the drop concentrated?
+3. **Look for events:** a release, a pricing change, a holiday, a competitor launch, an outage.
+4. **Form and test hypotheses:** compare affected and unaffected segments.
+5. **Recommend:** what to fix, what to monitor, and how you would confirm the cause.
+
+There is no single right answer. They are scoring the structure and whether you check the data before blaming the world.
+
+**20. "Tell me about a project."**
+Two minutes, four parts: the question, the data and cleaning, the method and why, the result in numbers and what you would change. Pick a project where you made real decisions, not one where you followed a tutorial step by step.
+
+## A two-week prep plan, 15 minutes a day
+
+```
+[Week 1, days 1-3: Statistics]  ──> mean/median, spread, p-values, A/B tests
+        │
+        ▼
+[Week 1, days 4-7: ML concepts] ──> overfitting, splits, precision/recall
+        │
+        ▼
+[Week 2: Hands on]              ──> pandas + SQL tasks, one case, one project story
+```
+
+[Teyro](/onboarding/0) breaks data science into short daily lessons with streaks, so the concepts stick instead of being crammed the night before.
+
+## Where Teyro fits
+
+Teyro's [Data Science for Beginners](/courses/data-science-for-beginners) course covers statistics, pandas and your first models in short lessons you can play in a few minutes a day, and you can start free.
+
+## The bottom line
+
+Beginner interviews reward clear fundamentals over long tool lists. Know the 20 answers above in your own words, practise one pandas and one SQL task without notes, and have one project you can explain end to end.
+
+## More guides
+
+- [How to become a data scientist](/blog/how-to-become-a-data-scientist)
+- [Data analyst vs data scientist](/blog/data-analyst-vs-data-scientist)
+- [Overfitting explained](/blog/overfitting-explained)
+- [STAR method explained](/blog/star-method-explained)
+- [Data Science for Beginners course](/courses/data-science-for-beginners)

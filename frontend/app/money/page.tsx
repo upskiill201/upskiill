@@ -30,11 +30,11 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: 'https://teyro.app/money' },
+  alternates: { canonical: 'https://www.teyro.app/money' },
   robots: { index: false, follow: true },
   openGraph: {
     type: 'website',
-    url: 'https://teyro.app/money',
+    url: 'https://www.teyro.app/money',
     siteName: 'Teyro',
     title: TITLE,
     description: DESCRIPTION,
