@@ -1,0 +1,237 @@
+---
+title: "SQL Interview Questions for Beginners (With Answers)"
+description: "25 beginner SQL interview questions with short answers and example queries: JOINs, WHERE vs HAVING, GROUP BY, keys, NULLs and the classic second-highest salary."
+publishedDate: "2026-12-16"
+category: skill-building
+tags: [sql interview questions, sql interview questions for beginners, sql query interview questions, sql interview questions and answers, basic sql interview questions]
+authorSlug: teyro-team
+draft: false
+cta:
+  title: "Answer SQL questions without freezing"
+  text: "SQL and Databases for Beginners turns queries, joins and keys into short, playable lessons. Free to start."
+  href: /courses/sql-and-databases-for-beginners
+  label: "See the SQL course"
+faq:
+  - question: "What SQL questions are asked in a beginner interview?"
+    answer: "Expect definitions (primary key, foreign key, NULL), the difference between WHERE and HAVING, INNER vs LEFT JOIN, GROUP BY with COUNT or SUM, ORDER BY with LIMIT, and one or two written queries such as finding duplicates or the second-highest salary."
+  - question: "How do I prepare for a SQL interview in a week?"
+    answer: "Spend each day on one topic: SELECT and WHERE, aggregates and GROUP BY, JOINs, subqueries, NULLs and keys, then two days writing queries against a small sample database without notes. Say your reasoning out loud as you write each query."
+  - question: "What is the difference between WHERE and HAVING?"
+    answer: "WHERE filters rows before they are grouped. HAVING filters groups after GROUP BY, so it can use aggregates like COUNT(*) > 5. Use WHERE whenever the condition does not need an aggregate, because it removes rows earlier."
+  - question: "Do I need to memorise SQL syntax for an interview?"
+    answer: "You need the core syntax cold: SELECT, WHERE, GROUP BY, HAVING, ORDER BY, JOIN and basic subqueries. Interviewers rarely care about vendor-specific functions; they care whether you can reason from a question to a correct query."
+---
+
+Most beginner SQL interviews test the same 25 or so ideas: what keys are, how JOINs differ, when to use WHERE versus HAVING, how NULL behaves and whether you can write a simple query under mild pressure. Below are those questions with short answers you can say out loud, plus the queries interviewers ask you to write.
+
+## Direct answer
+
+Beginner SQL interview questions fall into three groups: **concepts** (keys, NULL, normalisation), **query clauses** (WHERE vs HAVING, GROUP BY, JOIN types, ORDER BY with LIMIT) and **write-a-query tasks** (duplicates, top-N, second-highest value). Learn a one-sentence answer for each concept and practise writing the five classic queries without notes.
+
+| Topic | How often it comes up | What they are checking |
+| :--- | :--- | :--- |
+| JOIN types | Almost always | You understand how tables relate |
+| WHERE vs HAVING | Very often | You know the order a query runs in |
+| GROUP BY + aggregates | Very often | You can summarise data |
+| Keys and NULL | Often | You understand data integrity |
+| Write a query live | Most interviews | You can turn a question into SQL |
+
+All examples use this small table:
+
+```sql
+-- employees
+-- id | name   | department | salary | manager_id
+-- 1  | Ada    | Eng        | 9000   | NULL
+-- 2  | Linus  | Eng        | 7000   | 1
+-- 3  | Grace  | Sales      | 6000   | 1
+-- 4  | Alan   | Sales      | 6000   | 3
+-- 5  | Joan   | NULL       | 5000   | 3
+```
+
+## Concept questions
+
+**1. What is SQL?**
+SQL (Structured Query Language) is the standard language for reading and changing data in relational databases such as PostgreSQL, MySQL and SQL Server.
+
+**2. What is a primary key?**
+A column (or set of columns) that uniquely identifies each row. It cannot be NULL and cannot repeat. Here, `id` is the primary key. More in [primary keys explained](/blog/primary-key-explained).
+
+**3. What is a foreign key?**
+A column that points to a primary key in another (or the same) table, so the database can enforce that the link is valid. `manager_id` refers to `employees.id`.
+
+**4. What does NULL mean?**
+"Unknown or missing", not zero and not an empty string. Joan's department is NULL.
+
+**5. Why does `WHERE department = NULL` return nothing?**
+Any comparison with NULL gives *unknown*, which is not true. Use `IS NULL` / `IS NOT NULL`.
+
+```sql
+SELECT name FROM employees WHERE department IS NULL;  -- Joan
+```
+
+**6. What is the difference between DELETE, TRUNCATE and DROP?**
+`DELETE` removes chosen rows (can use WHERE). `TRUNCATE` removes all rows quickly but keeps the table. `DROP` removes the table itself.
+
+**7. What is normalisation?**
+Organising tables so each fact is stored once, to avoid contradictions. For example, store department details in a `departments` table instead of repeating them on every employee row.
+
+**8. What is an index?**
+A structure that makes lookups on a column faster, like a book's index, at the cost of extra storage and slightly slower writes.
+
+**9. What is the difference between UNION and UNION ALL?**
+`UNION` combines results and removes duplicates. `UNION ALL` keeps duplicates and is faster.
+
+**10. What is a view?**
+A saved query you can select from like a table. It stores the query, not a copy of the data.
+
+## Clause and query-order questions
+
+**11. In what order does SQL run a query?**
+Logically: `FROM` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT` → `ORDER BY` → `LIMIT`. This explains most "why doesn't this work" questions, such as why you can't use a `SELECT` alias in `WHERE`.
+
+**12. WHERE vs HAVING?**
+`WHERE` filters rows before grouping; `HAVING` filters groups after.
+
+```sql
+SELECT department, COUNT(*) AS staff
+FROM employees
+WHERE salary > 5000          -- row filter
+GROUP BY department
+HAVING COUNT(*) >= 2;        -- group filter
+-- Eng 2, Sales 2
+```
+
+**13. What does GROUP BY do?**
+It collapses rows that share a value into one row per group, so you can apply aggregates like `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`. See [SQL aggregate functions](/blog/sql-aggregate-functions).
+
+**14. COUNT(*) vs COUNT(column)?**
+`COUNT(*)` counts rows. `COUNT(department)` counts non-NULL values in that column: 5 vs 4 here.
+
+**15. INNER JOIN vs LEFT JOIN?**
+`INNER JOIN` keeps only rows with a match in both tables. `LEFT JOIN` keeps every row from the left table and fills NULLs where there is no match. Full walkthrough: [inner join vs left join](/blog/inner-join-vs-left-join).
+
+**16. What is a self join?**
+Joining a table to itself. Classic use: list each employee with their manager.
+
+```sql
+SELECT e.name, m.name AS manager
+FROM employees e
+LEFT JOIN employees m ON e.manager_id = m.id;
+-- Ada has no manager, so LEFT JOIN keeps her with NULL
+```
+
+**17. What is a subquery?**
+A query inside another query, used as a value, a list or a table. See [SQL subqueries](/blog/sql-subqueries).
+
+**18. DISTINCT vs GROUP BY?**
+Both can return unique values. Use `DISTINCT` to remove duplicates; use `GROUP BY` when you also need an aggregate per group.
+
+## Write-a-query questions
+
+These are the ones interviewers ask you to write live. Talk through your reasoning as you type.
+
+**19. Find the highest salary in each department.**
+
+```sql
+SELECT department, MAX(salary) AS top_salary
+FROM employees
+GROUP BY department;
+```
+
+**20. Find the second-highest salary.**
+
+```sql
+SELECT MAX(salary)
+FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+-- 7000
+```
+
+Mention the edge case: if several people tie for the top, this still returns the second *distinct* value, which is usually what the interviewer wants. Ask.
+
+**21. Find duplicate values.**
+
+```sql
+SELECT salary, COUNT(*)
+FROM employees
+GROUP BY salary
+HAVING COUNT(*) > 1;
+-- 6000 appears twice
+```
+
+**22. Top 3 earners.**
+
+```sql
+SELECT name, salary
+FROM employees
+ORDER BY salary DESC
+LIMIT 3;          -- SQL Server: SELECT TOP 3 ...
+```
+
+**23. Employees who earn more than their manager.**
+
+```sql
+SELECT e.name
+FROM employees e
+JOIN employees m ON e.manager_id = m.id
+WHERE e.salary > m.salary;
+-- none in this data; say so, and explain how you checked
+```
+
+**24. Departments with no employees.** (Needs a `departments` table.)
+
+```sql
+SELECT d.name
+FROM departments d
+LEFT JOIN employees e ON e.department = d.name
+WHERE e.id IS NULL;
+```
+
+**25. Rank salaries within each department.**
+
+```sql
+SELECT name, department, salary,
+       RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rnk
+FROM employees;
+```
+
+Window functions are a "bonus" topic at beginner level, but knowing one example shows you have gone past the basics.
+
+## How to answer when you get stuck
+
+1. **Restate the question** in plain words and confirm the expected output.
+2. **Name the tables and columns** you need before writing anything.
+3. **Build in steps:** `FROM` and `JOIN` first, then `WHERE`, then grouping.
+4. **Check edge cases out loud:** NULLs, ties, empty results.
+
+Interviewers forgive a typo. They rarely forgive silence.
+
+## A 7-day plan, 15 minutes a day
+
+```
+[Day 1-2: Basics]   ──> SELECT, WHERE, ORDER BY, LIMIT, NULL handling
+        │
+        ▼
+[Day 3-4: Summaries] ──> GROUP BY, HAVING, COUNT/SUM/MAX, duplicates
+        │
+        ▼
+[Day 5-7: Joins]    ──> INNER/LEFT/self joins, subqueries, the 7 live queries
+```
+
+Then drill with [SQL practice questions](/blog/sql-practice-questions). [Teyro](/onboarding/0) turns SQL into short daily lessons with streaks, so the syntax becomes automatic before interview day.
+
+## Where Teyro fits
+
+Teyro's [SQL and Databases for Beginners](/courses/sql-and-databases-for-beginners) course teaches queries, joins and keys in short lessons you can play in a few minutes a day, and you can start free.
+
+## The bottom line
+
+Learn a one-sentence answer for each concept, know the order SQL runs in, and write the classic queries until you can do them without notes. That covers the large majority of beginner SQL interviews.
+
+## More guides
+
+- [SQL practice questions for beginners](/blog/sql-practice-questions)
+- [Inner join vs left join](/blog/inner-join-vs-left-join)
+- [SQL aggregate functions](/blog/sql-aggregate-functions)
+- [Common interview questions and answers](/blog/common-interview-questions-and-answers)
+- [SQL and Databases for Beginners course](/courses/sql-and-databases-for-beginners)

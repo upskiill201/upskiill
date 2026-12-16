@@ -1,0 +1,64 @@
+# Daily SEO run
+
+The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:teyro.app`. Each run follows the steps below, writes `docs/seo/daily/<date>.md` and opens one pull request into `main`. The founder approves the pull request and runs the production deploy.
+
+## Steps (in this order)
+
+1. **Pull data.** Use Markifact `gsc_get_report` on `sc-domain:teyro.app` for the last 28 days, ending 2 days ago (the newest two days are incomplete). Pull four reports:
+   - site totals compared with the previous period;
+   - clicks by date;
+   - pages compared with the previous period;
+   - query plus page.
+
+   When adding up pages, treat `www.` and the apex domain as one page, and drop `#fragments`.
+2. **Rewrite titles and descriptions on 5–10 pages.** Pick pages with the most impressions at position 12 or better and a click rate under 1%. The title must echo the query people actually type. Never claim anything the page doesn't deliver. Use `frontend/scripts/seo/set-meta.mjs`. Skip pages already rewritten in the last 28 days (see the log below) so each change has time to show an effect.
+3. **Strengthen 2–3 pages.** Choose thin pages with a lot of demand, or pages at positions 8–20:
+   - answer the query in the first 100 words;
+   - add the missing subtopics;
+   - add worked examples (check any code actually runs);
+   - add internal links.
+
+   Set `updatedDate` only when the content changes substantially.
+4. **Write 3–5 new posts and 1 landing page every few days.** Each new page needs evidence of demand: a Search Console query with no matching page, or the keyword maps and research in `docs/seo/`.
+   - First check `content/blog` by topic, not only by slug. If an existing post covers the intent, expand it instead.
+   - Follow `docs/SEO_BLOG_POST_GUIDE.md`.
+   - Link each new post from 1–2 related posts.
+5. **Check.**
+   - `node scripts/seo/check-posts.mjs`
+   - `node scripts/seo/build-llms.mjs`
+   - start `next dev`, then run `node scripts/seo/check-render.mjs`
+   - `npx tsc --noEmit`
+6. **Report and pull request.** Write the day's report, add a row to the log below, push to the session branch, and open a pull request into `main`.
+7. **After the founder deploys:**
+   - run `node frontend/scripts/seo/indexnow.mjs` with the new and changed paths;
+   - ask Google to reprocess the sitemap with Markifact `gsc_submit_sitemap` (`https://www.teyro.app/sitemap.xml`; this needs a connection with the full Search Console scope).
+
+## Rules
+
+- No pages per query variation. Google's scaled-content-abuse policy applies, and the site already has more than 1,300 posts.
+- Never push to `main` directly. One pull request per day.
+- Blog and landing pages are frontend-only. No backend deploy is needed unless a course page changes.
+
+## Clicks log
+
+| Date of run | 28-day window | Clicks (28d) | Avg clicks/day | Last 7 days avg | Impressions (28d) | CTR | Avg position |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026-12-16 | 2026-11-17 to 2026-12-14 | 614 | 21.9 | 28.3 | 142,376 | 0.43% | 12.0 |
+
+## Pages changed (do not re-touch within 28 days)
+
+| Date | Page | Change |
+| --- | --- | --- |
+| 2026-12-16 | /blog/typescript-generics | Rewritten (373 → ~1,500 words), new title |
+| 2026-12-16 | /blog/python-pip-explained | Rewritten as a pip tutorial, new title |
+| 2026-12-16 | /blog/how-to-learn-python-for-beginners | Title + description |
+| 2026-12-16 | /blog/bandwidth-meaning-at-work | Title + description |
+| 2026-12-16 | /blog/ballpark-figure-meaning | Title + description |
+| 2026-12-16 | /blog/dummies-guide-to-starting-a-business | Title + description |
+| 2026-12-16 | /blog/best-marketing-courses-online | Title + description |
+| 2026-12-16 | /blog/niche-skills-meaning-and-examples | Title + description |
+| 2026-12-16 | /blog/typescript-tutorial-for-beginners | Title + description |
+| 2026-12-16 | /blog/deep-dive-meaning | Title + description |
+| 2026-12-16 | /blog/sql-interview-questions-for-beginners | New |
+| 2026-12-16 | /blog/data-science-interview-questions-for-beginners | New |
+| 2026-12-16 | /blog/how-to-prepare-for-a-job-interview-with-ai | New |

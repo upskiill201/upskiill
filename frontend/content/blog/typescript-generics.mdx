@@ -1,9 +1,10 @@
 ---
-title: "TypeScript Generics Explained With Simple Examples"
-description: "Generics let you write reusable code that works with many types. Learn generic functions, interfaces, constraints and when generics are worth using."
+title: "TypeScript Generics: <T>, Constraints and Real Examples"
+description: "TypeScript generics explained with code you can copy: generic functions, interfaces, classes, extends constraints, keyof, defaults and the mistakes to avoid."
 publishedDate: "2026-10-26"
+updatedDate: "2026-12-16"
 category: skill-building
-tags: [generics, typescript generics, typescript generic function, generic constraints, reusable types]
+tags: [generics, typescript generics, typescript generic function, generic constraints, keyof, reusable types]
 authorSlug: teyro-team
 draft: false
 cta:
@@ -13,31 +14,87 @@ cta:
   label: "See the TypeScript for Beginners course"
 faq:
   - question: "What are generics in TypeScript?"
-    answer: "A way to write functions and types that work with different types while keeping type safety."
-  - question: "What does the T mean?"
-    answer: "T is a type parameter, a placeholder for a type that is decided when the function or type is used."
-  - question: "When should I use generics?"
-    answer: "When the same logic should work for different types and you want the output type to depend on the input."
+    answer: "Generics are type parameters. They let one function, interface or class work with many types while keeping the link between input and output types, so TypeScript still catches mistakes. You write them in angle brackets, like function first<T>(items: T[]): T."
+  - question: "What does the T mean in TypeScript?"
+    answer: "T is just a name for a type parameter, short for Type. It is a placeholder that TypeScript fills in when the function or type is used. You can name it anything; TItem or TData are clearer when there is more than one."
+  - question: "What is a generic constraint?"
+    answer: "A constraint limits which types a type parameter accepts, using extends. For example <T extends { length: number }> accepts strings and arrays but rejects numbers, and lets you safely read .length inside the function."
+  - question: "When should I not use generics?"
+    answer: "Skip generics when a type parameter appears only once. If T is not used to connect two places, such as an argument and the return type, a plain type like unknown or a union is simpler and just as safe."
+  - question: "What is the difference between generics and any?"
+    answer: "any switches type checking off, so the result is unchecked. A generic keeps the real type: first<string>(['a']) returns a string, and TypeScript will flag a mistake later. Generics give flexibility without losing safety."
 ---
 
-Generics are type placeholders.
+TypeScript generics let you write one function, interface or class that works with many types without giving up type safety. You add a type parameter in angle brackets, usually `<T>`, and TypeScript fills it in from how the code is used. This guide shows the six patterns you will actually meet, each with code you can paste into the [TypeScript playground](https://www.typescriptlang.org/play).
 
 ## Direct answer
 
-Generics let you write one function or type that works for many types without losing type safety. You declare a type parameter, often `T`, and TypeScript fills it in when you use it.
+A generic is a type with a blank in it. `function first<T>(items: T[]): T` says "give me an array of some type, and I will return one item of that same type". Call it with numbers and you get a `number`; call it with strings and you get a `string`. The point is the **link**: the output type depends on the input type.
 
-## A generic function
+| Pattern | Syntax | Use it when |
+| :--- | :--- | :--- |
+| Generic function | `function f<T>(x: T): T` | Output type depends on input type |
+| Generic interface / type | `interface Box<T> { value: T }` | A shape wraps some other data |
+| Generic class | `class Stack<T> { ... }` | A container stores one kind of item |
+| Constraint | `<T extends { id: string }>` | You need a property from `T` |
+| `keyof` constraint | `<T, K extends keyof T>` | You read a property by name |
+| Default type | `<T = string>` | Most callers use the same type |
+
+## Why not just use `any`?
+
+Here is the problem generics solve. Without them you either write one function per type or reach for `any`:
 
 ```typescript
-function first<T>(items: T[]): T {
+function firstAny(items: any[]): any {
   return items[0];
 }
 
-const n = first([1, 2, 3]);       // number
-const s = first(["a", "b"]);      // string
+const name = firstAny(["Ada", "Linus"]);
+name.toFixed(2); // no error, crashes at runtime: toFixed is not a function
 ```
 
-## Generic interface
+With a generic, TypeScript keeps the real type and catches the bug before you run anything:
+
+```typescript
+function first<T>(items: T[]): T | undefined {
+  return items[0];
+}
+
+const name = first(["Ada", "Linus"]); // string | undefined
+name?.toFixed(2); // error: Property 'toFixed' does not exist on type 'string'
+```
+
+Notice the return type is `T | undefined`: an empty array has no first item, and saying so honestly is part of good typing.
+
+## 1. Generic functions
+
+You rarely need to write the type argument yourself. TypeScript **infers** it from the arguments:
+
+```typescript
+function wrap<T>(value: T): { value: T } {
+  return { value };
+}
+
+wrap(42);          // { value: number }
+wrap("hi");        // { value: string }
+wrap<string>("hi"); // explicit, same result
+```
+
+Two type parameters let you connect more than one input:
+
+```typescript
+function pair<A, B>(a: A, b: B): [A, B] {
+  return [a, b];
+}
+
+const p = pair("age", 30); // [string, number]
+```
+
+Arrow functions use the same syntax: `const wrap = <T,>(value: T) => ({ value });`. The trailing comma in `<T,>` stops `.tsx` files from reading it as a JSX tag.
+
+## 2. Generic interfaces and type aliases
+
+The most common real-world use is typing API responses. One shape, many payloads:
 
 ```typescript
 interface ApiResponse<T> {
@@ -45,37 +102,151 @@ interface ApiResponse<T> {
   error: string | null;
 }
 
-const res: ApiResponse<{ name: string }> = {
-  data: { name: "Ada" },
-  error: null,
-};
+type User = { id: string; name: string };
+
+async function getUser(id: string): Promise<ApiResponse<User>> {
+  const res = await fetch(`/api/users/${id}`);
+  return res.json();
+}
+
+const { data } = await getUser("42");
+data.name; // string, autocompleted
 ```
 
-## Constraints
+You already use generics every day: `Promise<User>`, `Array<string>` (same as `string[]`) and `Record<string, number>` are all generic types from the standard library.
+
+## 3. Generic classes
+
+A class that stores items of one type is the textbook case:
 
 ```typescript
-function getLength<T extends { length: number }>(x: T) {
-  return x.length;
+class Stack<T> {
+  private items: T[] = [];
+
+  push(item: T): void {
+    this.items.push(item);
+  }
+
+  pop(): T | undefined {
+    return this.items.pop();
+  }
 }
+
+const numbers = new Stack<number>();
+numbers.push(1);
+numbers.push("two"); // error: string is not assignable to number
 ```
 
-## Tips
+## 4. Constraints with `extends`
 
-- Start with plain types. Add generics when you see repetition.
-- Use clear names like `TItem` when `T` is not enough.
+Inside a plain generic, TypeScript knows nothing about `T`, so it won't let you read properties from it. A **constraint** says what `T` must at least have:
+
+```typescript
+function longest<T extends { length: number }>(a: T, b: T): T {
+  return a.length >= b.length ? a : b;
+}
+
+longest("apple", "fig");    // "apple" (string)
+longest([1, 2], [1, 2, 3]); // [1, 2, 3] (number[])
+longest(10, 20);            // error: number has no length
+```
+
+`extends` here means "is assignable to", not class inheritance. Any type with a numeric `length` passes.
+
+## 5. `keyof`: read a property safely by name
+
+Pair two type parameters so the key must belong to the object:
+
+```typescript
+function getProp<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+const user = { id: "u1", age: 31 };
+
+getProp(user, "age");   // number
+getProp(user, "email"); // error: "email" is not a key of user
+```
+
+`T[K]` is an **indexed access type**: "the type of property `K` on `T`". This one pattern powers most typed form libraries and ORMs.
+
+## 6. Default type parameters
+
+Give a type parameter a fallback for the common case:
+
+```typescript
+interface Paginated<T = string> {
+  items: T[];
+  nextCursor: string | null;
+}
+
+const tags: Paginated = { items: ["ts", "js"], nextCursor: null }; // T = string
+const users: Paginated<User> = { items: [], nextCursor: null };
+```
+
+## Worked example: a typed `groupBy`
+
+This is the kind of helper you would write in a real codebase. It uses a function generic, a `keyof`-style link and `Record`:
+
+```typescript
+function groupBy<T, K extends string>(items: T[], getKey: (item: T) => K): Record<K, T[]> {
+  const out = {} as Record<K, T[]>;
+  for (const item of items) {
+    const key = getKey(item);
+    (out[key] ??= []).push(item);
+  }
+  return out;
+}
+
+type Lesson = { title: string; level: "easy" | "hard" };
+
+const lessons: Lesson[] = [
+  { title: "Variables", level: "easy" },
+  { title: "Generics", level: "hard" },
+  { title: "Functions", level: "easy" },
+];
+
+const byLevel = groupBy(lessons, (l) => l.level);
+byLevel.easy;   // Lesson[] (2 items)
+byLevel.medium; // error: "medium" is not "easy" | "hard"
+```
+
+TypeScript inferred `K` as `"easy" | "hard"` from the callback, so a typo in the key is caught at compile time.
+
+## Common mistakes
+
+- **A type parameter used once.** `function log<T>(x: T): void` gains nothing over `function log(x: unknown): void`. If `T` doesn't connect two places, drop it.
+- **Reading properties without a constraint.** `x.id` on a bare `T` is an error. Add `T extends { id: string }`.
+- **Casting instead of constraining.** `return x as T` silences the compiler without proving anything. Prefer a constraint or a narrower return type.
+- **Too many parameters.** `<T, U, V, W>` is usually a sign the function does too much. Split it.
+- **Cryptic names.** `T` is fine alone. With several, use `TItem`, `TKey`, `TResult`.
+
+## How to learn generics in 15 minutes a day
+
+```
+[Level 1: Reader]   ──> Read Promise<T>, Array<T>, Record<K, V> in code you already use
+        │
+        ▼
+[Level 2: Writer]   ──> Write first<T>, wrap<T>, Stack<T> from memory
+        │
+        ▼
+[Level 3: Designer] ──> Add constraints and keyof; build groupBy without looking
+```
+
+Generics click through repetition, not reading. [Teyro](/onboarding/0) breaks TypeScript into short, playable lessons with streaks, so you write a little typed code every day instead of rereading docs.
 
 ## Where Teyro fits
 
-Teyro's [TypeScript for Beginners](/courses/typescript-for-beginners) course turns this into short lessons you can play in a few minutes a day. It has 20 lessons, and you can start free.
+Teyro's [TypeScript for Beginners](/courses/typescript-for-beginners) course covers types, functions, interfaces and generics in short lessons you can play in a few minutes a day. It has 20 lessons, and you can start free.
 
 ## The bottom line
 
-Generics keep code flexible and safe. They look scary but are simple placeholders.
+A generic is a placeholder that keeps the link between types. Start with plain types, add `<T>` when you see the same logic repeated for different types, and add `extends` the moment you need a property from `T`. The official reference is the [TypeScript Handbook chapter on generics](https://www.typescriptlang.org/docs/handbook/2/generics.html).
 
 ## More guides
 
 - [TypeScript Union Types](/blog/typescript-union-types)
 - [TypeScript Type Inference](/blog/typescript-type-inference)
 - [tsconfig.json Explained](/blog/tsconfig-explained)
-- [Typescript tutorial for beginners](/blog/typescript-tutorial-for-beginners)
+- [TypeScript tutorial for beginners](/blog/typescript-tutorial-for-beginners)
 - [TypeScript for Beginners course](/courses/typescript-for-beginners)

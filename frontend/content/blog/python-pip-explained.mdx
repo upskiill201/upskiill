@@ -1,9 +1,10 @@
 ---
-title: "What Is pip in Python? How to Install and Manage Packages"
-description: "pip is Python's package installer. Learn how to install, upgrade and remove packages, use requirements files and fix common pip errors."
+title: "pip Tutorial: How to Use pip to Install Python Packages"
+description: "A pip tutorial for beginners: install, upgrade and remove Python packages, use virtual environments and requirements.txt, and fix common pip errors."
 publishedDate: "2026-10-26"
+updatedDate: "2026-12-16"
 category: skill-building
-tags: [pip, python pip, what is pip, pip install, python package manager]
+tags: [pip, pip tutorial, how to use pip, python pip, pip install, python package manager]
 authorSlug: teyro-team
 draft: false
 cta:
@@ -12,56 +13,163 @@ cta:
   href: /courses/python-for-beginners
   label: "See the Python for Beginners course"
 faq:
-  - question: "What is pip?"
-    answer: "pip is the standard tool for installing Python packages from the Python Package Index."
-  - question: "How do I install a package with pip?"
-    answer: "Run pip install package-name in your terminal, ideally inside a virtual environment."
-  - question: "Why does pip say command not found?"
-    answer: "pip may not be on your PATH. Try python -m pip install package-name instead."
+  - question: "What is pip in Python?"
+    answer: "pip is Python's standard package installer. It downloads libraries from the Python Package Index (PyPI) and installs them so your code can import them. It ships with Python 3.4 and later, so you usually already have it."
+  - question: "How do I use pip to install a package?"
+    answer: "Open a terminal, activate your project's virtual environment, then run python -m pip install followed by the package name, for example python -m pip install requests. Add ==version to pin an exact version."
+  - question: "Why does my terminal say pip is not recognized?"
+    answer: "pip is not on your PATH, or the installed Python did not add it. Run python -m pip (or py -m pip on Windows) instead. That calls the pip that belongs to the Python you are running, which also avoids installing into the wrong Python."
+  - question: "Should I use pip or conda?"
+    answer: "Use pip with a virtual environment for most Python projects. conda is useful in data science when you need non-Python dependencies such as compiled C or CUDA libraries managed together. Avoid mixing them in one environment."
 ---
 
-Python's strength is its packages, and pip is how you get them.
+pip is Python's package installer: the tool you use to download and install libraries like `requests`, `pandas` or `flask` from the [Python Package Index (PyPI)](https://pypi.org). This pip tutorial covers the ten commands you will actually use, how to keep projects separate with virtual environments, and how to fix the errors beginners hit most.
 
 ## Direct answer
 
-pip is Python's package installer. Run `pip install name` to add a library, `pip uninstall name` to remove one and `pip list` to see what is installed. Use it inside a virtual environment to keep projects separate.
+To use pip, open a terminal and run `python -m pip install package-name`. Use `python -m pip uninstall package-name` to remove it, `python -m pip list` to see what is installed and `python -m pip install -r requirements.txt` to install everything a project needs. Always do it inside a virtual environment.
 
-## Everyday commands
+| Task | Command |
+| :--- | :--- |
+| Install a package | `python -m pip install requests` |
+| Install an exact version | `python -m pip install requests==2.32.3` |
+| Upgrade a package | `python -m pip install --upgrade requests` |
+| Remove a package | `python -m pip uninstall requests` |
+| List installed packages | `python -m pip list` |
+| Show one package's details | `python -m pip show requests` |
+| Find outdated packages | `python -m pip list --outdated` |
+| Save your project's packages | `python -m pip freeze > requirements.txt` |
+| Install from a requirements file | `python -m pip install -r requirements.txt` |
+| Check for broken dependencies | `python -m pip check` |
+
+On macOS and Linux, use `python3` in place of `python` if `python` points to nothing or to Python 2. On Windows, `py -m pip` works even when `python` is not on your PATH.
+
+## Step 1: Check pip is installed
+
+pip comes with every modern Python install. Confirm it:
 
 ```bash
-pip install requests
-pip install requests==2.31.0
-pip install --upgrade requests
-pip uninstall requests
-pip list
-pip show requests
+python -m pip --version
+# pip 24.x from .../site-packages/pip (python 3.12)
 ```
 
-## Requirements files
+The end of that line tells you **which Python** this pip belongs to. That matters more than anything else in this tutorial: most "I installed it but Python can't find it" problems are pip installing into a different Python from the one running your code.
+
+If you get "No module named pip", run `python -m ensurepip --upgrade`.
+
+## Why `python -m pip` instead of plain `pip`?
+
+`pip install requests` runs whatever `pip` is first on your PATH, which may belong to another Python version. `python -m pip install requests` runs the pip of the exact Python you will use to run your code. The [official Python packaging guide](https://packaging.python.org/en/latest/tutorials/installing-packages/) recommends this form for the same reason. Typing a few more characters saves an hour of confusion.
+
+## Step 2: Create a virtual environment first
+
+A virtual environment is a private folder of packages for one project. Without one, every project shares a single global set of packages, and upgrading a library for project A can break project B.
 
 ```bash
-pip freeze > requirements.txt
-pip install -r requirements.txt
+# create it once per project
+python -m venv .venv
+
+# activate it (every new terminal)
+source .venv/bin/activate      # macOS / Linux
+.venv\Scripts\activate         # Windows
+
+# your prompt now starts with (.venv)
+python -m pip install requests
 ```
 
-## Common problems
+Run `deactivate` to leave. Add `.venv/` to your `.gitignore`; you share the list of packages, not the folder. More detail in our guide to [Python virtual environments](/blog/python-virtual-environments).
 
-- **"pip is not recognised":** use `python -m pip install ...`.
-- **Permission errors:** use a virtual environment instead of installing system-wide.
-- **Wrong Python version:** check with `python --version` and `pip --version`.
+## Step 3: Install, upgrade and remove packages
+
+```bash
+python -m pip install requests              # latest version
+python -m pip install "requests>=2.31,<3"   # any 2.x from 2.31 up
+python -m pip install requests==2.32.3      # exactly this version
+python -m pip install --upgrade requests    # move to the newest
+python -m pip uninstall requests            # remove (asks to confirm)
+```
+
+Quote version ranges like `"requests>=2.31,<3"`: without quotes, your shell reads `>` as "write output to a file".
+
+Then use it in code:
+
+```python
+import requests
+
+r = requests.get("https://api.github.com")
+print(r.status_code)  # 200
+```
+
+Note the install name and import name are not always the same: you `pip install beautifulsoup4` but `import bs4`, and `pip install pillow` but `import PIL`. Check the package's PyPI page when an import fails.
+
+## Step 4: Share your setup with requirements.txt
+
+When someone else (or you on a new laptop) needs to run your project, they need the same packages at the same versions.
+
+```bash
+# save what is installed in the active environment
+python -m pip freeze > requirements.txt
+
+# on the other machine, inside a fresh virtual environment
+python -m pip install -r requirements.txt
+```
+
+A small `requirements.txt` looks like this:
+
+```text
+requests==2.32.3
+flask==3.0.3
+```
+
+`pip freeze` lists **everything**, including packages your packages pulled in. That's fine for small projects. Larger projects often list only direct dependencies and use a lock tool, but the idea is the same.
+
+## Common pip errors and how to fix them
+
+| Error | Cause | Fix |
+| :--- | :--- | :--- |
+| `pip: command not found` / `'pip' is not recognized` | pip isn't on your PATH | Use `python -m pip` (or `py -m pip` on Windows) |
+| `ModuleNotFoundError` after a successful install | Installed into a different Python | Activate your venv, then `python -m pip install` again |
+| `error: externally-managed-environment` | Your OS protects its system Python (common on recent Linux and Homebrew Python) | Create a virtual environment and install there |
+| `Permission denied` | Installing into a system folder | Use a virtual environment; avoid `sudo pip` |
+| `No matching distribution found` | Typo, or no build for your Python version | Check the name on PyPI and which Python versions it supports |
+| `Could not build wheels` | Package needs a compiler | Upgrade pip first (`python -m pip install --upgrade pip`); newer pip finds prebuilt wheels more often |
+
+## pip vs conda vs uv
+
+| Tool | What it is | Choose it when |
+| :--- | :--- | :--- |
+| **pip** | Python's built-in installer | Default for almost every project; learn this first |
+| **conda** | Package and environment manager from the Anaconda ecosystem | Data science stacks that need non-Python libraries (C, CUDA) managed together |
+| **uv** | Fast pip-compatible installer and project manager | You already know pip and want faster installs; commands mirror pip (`uv pip install`) |
+
+Whatever you pick later, pip's concepts (packages, versions, environments, requirements files) carry straight over.
+
+## How to practise pip in 15 minutes a day
+
+```
+[Level 1: Installer]  ──> Check your pip version, install requests, import it
+        │
+        ▼
+[Level 2: Organiser]  ──> New venv per project, freeze to requirements.txt
+        │
+        ▼
+[Level 3: Fixer]      ──> Reproduce and fix "ModuleNotFoundError" on purpose
+```
+
+You learn tools like pip by using them in small projects, not by memorising flags. [Teyro](/onboarding/0) teaches Python in short lessons with streaks, so you write and run a little code every day.
 
 ## Where Teyro fits
 
-Teyro's [Python for Beginners](/courses/python-for-beginners) course turns this into short lessons you can play in a few minutes a day. It has 120 lessons, and you can start free.
+Teyro's [Python for Beginners](/courses/python-for-beginners) course turns Python basics into short lessons you can play in a few minutes a day. It has 120 lessons, and you can start free.
 
 ## The bottom line
 
-pip plus a virtual environment is the standard way to manage Python libraries. See [virtual environments](/blog/python-virtual-environments).
+Use `python -m pip` inside a virtual environment, pin versions in `requirements.txt`, and most pip problems never happen. When one does, check which Python your pip belongs to first.
 
 ## More guides
 
-- [Common Python Errors for Beginners and How to Fix Them](/blog/common-python-errors)
-- [Python File Handling](/blog/python-file-handling)
-- [Python If Statements](/blog/if-statements-in-python)
 - [Python virtual environments](/blog/python-virtual-environments)
+- [Common Python Errors for Beginners and How to Fix Them](/blog/common-python-errors)
+- [What is Python used for?](/blog/what-is-python-used-for)
+- [How to learn Python for beginners](/blog/how-to-learn-python-for-beginners)
 - [Python for Beginners course](/courses/python-for-beginners)
