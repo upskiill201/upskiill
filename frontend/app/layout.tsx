@@ -29,7 +29,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   // ── Base URL (required for Next.js to resolve relative OG/canonical URLs) ──
-  metadataBase: new URL('https://teyro.app'),
+  metadataBase: new URL('https://www.teyro.app'),
 
   // ── Primary SEO ──
   // Describes what actually ships. The previous copy called Teyro an
@@ -89,7 +89,7 @@ export const metadata: Metadata = {
   // ── Open Graph (social sharing) ──
   openGraph: {
     type: 'website',
-    url: 'https://teyro.app',
+    url: 'https://www.teyro.app',
     siteName: 'Teyro',
     title: 'Teyro — The fun and effective way to learn skills',
     description:
@@ -115,10 +115,10 @@ export const metadata: Metadata = {
     images: ['/teyro-og.png'],
   },
 
-  // ── Canonical + Robots ──
-  alternates: {
-    canonical: 'https://teyro.app',
-  },
+  // ── Robots ──
+  // No site-wide canonical here: a canonical set in the root layout is
+  // inherited by every page that forgets its own, which tells Google the page
+  // is a copy of the homepage. The homepage sets its canonical in app/page.tsx.
   robots: {
     index: true,
     follow: true,

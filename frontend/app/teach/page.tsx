@@ -54,10 +54,10 @@ export const metadata: Metadata = {
     'gamified course platform',
     'Duolingo for course creators',
   ],
-  alternates: { canonical: 'https://teyro.app/teach' },
+  alternates: { canonical: 'https://www.teyro.app/teach' },
   openGraph: {
     type: 'website',
-    url: 'https://teyro.app/teach',
+    url: 'https://www.teyro.app/teach',
     siteName: 'Teyro',
     title: TITLE,
     description: DESCRIPTION,

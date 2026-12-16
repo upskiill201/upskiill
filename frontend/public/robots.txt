@@ -1,5 +1,5 @@
 # =============================================================
-# robots.txt — Teyro (https://teyro.app)
+# robots.txt — Teyro (https://www.teyro.app)
 #
 # Policy: everything is public and crawlable by default — the homepage,
 # /courses, /start, the blog, features, use cases, comparisons, /teach and
@@ -97,4 +97,4 @@ Disallow: /offline
 Disallow: /webhook
 
 # ── Sitemap ────────────────────────────────────────────────
-Sitemap: https://teyro.app/sitemap.xml
+Sitemap: https://www.teyro.app/sitemap.xml

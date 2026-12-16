@@ -31,81 +31,81 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     {
-      url: 'https://teyro.app',
+      url: 'https://www.teyro.app',
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
       // Get the app: shows the install for the visitor's device.
-      url: 'https://teyro.app/download',
+      url: 'https://www.teyro.app/download',
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: 'https://teyro.app/blog',
+      url: 'https://www.teyro.app/blog',
       changeFrequency: 'daily',
       priority: 0.9,
     },
     ...getAllPosts().map((post) => ({
-      url: `https://teyro.app/blog/${post.slug}`,
+      url: `https://www.teyro.app/blog/${post.slug}`,
       lastModified: new Date(post.frontmatter.updatedDate ?? post.frontmatter.publishedDate),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
     ...CATEGORIES.map((category) => ({
-      url: `https://teyro.app/blog/category/${category.slug}`,
+      url: `https://www.teyro.app/blog/category/${category.slug}`,
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     })),
     ...AUTHORS.map((author) => ({
-      url: `https://teyro.app/blog/author/${author.slug}`,
+      url: `https://www.teyro.app/blog/author/${author.slug}`,
       changeFrequency: 'weekly' as const,
       priority: 0.6,
     })),
     ...getAllFeaturePages().map((page) => ({
-      url: `https://teyro.app/features/${page.slug}`,
+      url: `https://www.teyro.app/features/${page.slug}`,
       lastModified: new Date(page.frontmatter.updated),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
     ...getAllUseCasePages().map((page) => ({
-      url: `https://teyro.app/for/${page.slug}`,
+      url: `https://www.teyro.app/for/${page.slug}`,
       lastModified: new Date(page.frontmatter.updated),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
     ...PERSONAS.map((persona) => ({
-      url: `https://teyro.app/for/${persona.slug}`,
+      url: `https://www.teyro.app/for/${persona.slug}`,
       lastModified: new Date('2026-09-28'),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
     // The course catalogue and one page per published course.
     {
-      url: 'https://teyro.app/courses',
+      url: 'https://www.teyro.app/courses',
       changeFrequency: 'daily' as const,
       priority: 0.9,
     },
     ...courses.map((c) => ({
-      url: `https://teyro.app/courses/${c.slug}`,
+      url: `https://www.teyro.app/courses/${c.slug}`,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
     // Learner pages: /learn-online, track hubs, topic guides and track × place.
     {
-      url: `https://teyro.app${LEARN_HUB}`,
+      url: `https://www.teyro.app${LEARN_HUB}`,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
     ...allLearnPaths().map(({ path, kind }) => ({
-      url: `https://teyro.app${path}`,
+      url: `https://www.teyro.app${path}`,
       lastModified: new Date(TEACH_SOURCES.generatedAt),
       changeFrequency: 'monthly' as const,
       priority: kind === 'track' ? 0.8 : kind === 'topic' ? 0.7 : 0.6,
     })),
     // Money landing pages: /learn-money hub + one page per money topic.
     ...allMoneyPaths().map((path) => ({
-      url: `https://teyro.app${path}`,
+      url: `https://www.teyro.app${path}`,
       lastModified: new Date(MONEY_CHECKED),
       changeFrequency: 'monthly' as const,
       priority: path === LEARN_MONEY_HUB ? 0.8 : 0.7,
@@ -113,24 +113,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Comparison pages convert hardest — the reader is already switching.
     ...COMPETITORS.flatMap((c) =>
       [vsSlug(c), altSlug(c)].map((slug) => ({
-        url: `https://teyro.app/alternatives/${slug}`,
+        url: `https://www.teyro.app/alternatives/${slug}`,
         lastModified: new Date(c.checked),
         changeFrequency: 'monthly' as const,
         priority: 0.8,
       })),
     ),
     {
-      url: 'https://teyro.app/features',
+      url: 'https://www.teyro.app/features',
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     },
     {
-      url: 'https://teyro.app/for',
+      url: 'https://www.teyro.app/for',
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     },
     {
-      url: 'https://teyro.app/alternatives',
+      url: 'https://www.teyro.app/alternatives',
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     },

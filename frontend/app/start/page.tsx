@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: 'Start learning — Teyro',
   description:
     'Put Teyro on your Home Screen and start your learning streak. One tap to begin.',
-  alternates: { canonical: 'https://teyro.app/start' },
+  alternates: { canonical: 'https://www.teyro.app/start' },
   // The install gateway is an app screen with no page content of its own, so
   // it stays out of the index (crawlable, so this tag is read; not in the
   // sitemap). The homepage and /courses are the pages that should rank for
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
   openGraph: {
     type: 'website',
-    url: 'https://teyro.app/start',
+    url: 'https://www.teyro.app/start',
     siteName: 'Teyro',
     title: 'Start learning — Teyro',
     description: 'Put Teyro on your Home Screen and start your learning streak.',

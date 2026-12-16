@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import yaml from 'js-yaml';
 
-const SITE = 'https://teyro.app';
+const SITE = 'https://www.teyro.app';
 const reg = fs.readFileSync('lib/seo/learnMoney.ts', 'utf8').replace(/\r\n/g, '\n');
 const extra = JSON.parse(fs.readFileSync('scripts/seo/data/money-posts.json', 'utf8'));
 

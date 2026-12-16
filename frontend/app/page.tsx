@@ -56,8 +56,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: 'https://teyro.app/' },
-  openGraph: { type: 'website', url: 'https://teyro.app/', siteName: 'Teyro', title: TITLE, description: DESCRIPTION },
+  alternates: { canonical: 'https://www.teyro.app/' },
+  openGraph: { type: 'website', url: 'https://www.teyro.app/', siteName: 'Teyro', title: TITLE, description: DESCRIPTION },
   twitter: { card: 'summary_large_image', site: '@teyroapp', title: TITLE, description: DESCRIPTION },
 };
 

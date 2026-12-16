@@ -18,8 +18,8 @@ let out = [START, '## Guides by course', '',
 for (const c of courses) {
   const list = (groups.get(c.slug) ?? []).sort((a, b) => a.title.localeCompare(b.title));
   if (!list.length) continue;
-  out.push(`### ${c.title} ([course](https://teyro.app/courses/${c.slug}))`, '',
-    ...list.map((p) => `- [${p.title}](https://teyro.app/blog/${p.slug})`), '');
+  out.push(`### ${c.title} ([course](https://www.teyro.app/courses/${c.slug}))`, '',
+    ...list.map((p) => `- [${p.title}](https://www.teyro.app/blog/${p.slug})`), '');
 }
 out.push(END);
 let s = fs.readFileSync('public/llms.txt', 'utf8');
