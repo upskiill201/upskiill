@@ -35,8 +35,13 @@ export interface LearnSubject {
   label: string;
   /** Mid-sentence: "web development" */
   noun: string;
-  /** path = a learning path you pick in onboarding; coming = no dedicated course yet */
-  status: 'path' | 'coming';
+  /**
+   * path = a learning path you pick in onboarding; course = a dedicated Teyro
+   * course exists (see `course`); coming = no dedicated course yet
+   */
+  status: 'path' | 'course' | 'coming';
+  /** For `course` topics: the published course the page sends learners to */
+  course?: { slug: string; title: string };
   /** Onboarding interest this topic is, so labels stay in sync */
   catalogInterest?: LearningInterest;
   /** For `coming` topics: the subject to start with instead */
@@ -218,6 +223,46 @@ const SUBJECTS: LearnSubject[] = [
       'Frameworks such as React',
     ],
     uses: ['Front-end developer', 'Full-stack developer', 'Node.js back ends', 'Browser extensions and tools'],
+  },
+
+  /* ── Coding: topics with a dedicated Teyro course ───────────────────── */
+  {
+    // Course live in production: /courses/sql-and-databases-for-beginners
+    // has Search Console impressions (checked 2026-12-17).
+    slug: 'sql',
+    kind: 'topic',
+    track: 'coding',
+    label: 'SQL',
+    noun: 'SQL',
+    status: 'course',
+    course: { slug: 'sql-and-databases-for-beginners', title: 'SQL and Databases for Beginners' },
+    intro:
+      'SQL is the language for asking a database questions and getting back exactly the rows you need. You write a short query and the database does the searching. Analysts, developers and marketers use it every day, and the basics take weeks, not years.',
+    covers: [
+      'How tables, rows and columns store data',
+      'SELECT, WHERE and ORDER BY to find rows',
+      'COUNT, SUM and GROUP BY to summarise data',
+      'JOINs to combine tables',
+      'Creating tables and changing data safely',
+    ],
+    uses: ['Data analyst', 'Back-end developer', 'Business intelligence', 'Answering your own questions with company data'],
+    faq: [
+      {
+        question: 'How long does it take to learn SQL?',
+        answer:
+          'Most beginners can write useful queries (filtering, sorting, counting and simple joins) after two to four weeks of short daily practice. Window functions, query tuning and database design take longer and come with real projects.',
+      },
+      {
+        question: 'Is SQL hard to learn?',
+        answer:
+          'No. SQL reads close to English (SELECT name FROM customers WHERE city = \'Lagos\'), and a small set of commands covers most everyday work. The harder part is thinking in tables, which comes with practice on real questions.',
+      },
+      {
+        question: 'Do I need to know Python before SQL?',
+        answer:
+          'No. SQL is often the easier first step into data work, because one short query already answers a real question. Many analysts learn SQL first and add Python later.',
+      },
+    ],
   },
 
   /* ── AI paths (onboarding interests) ────────────────────────────────── */
@@ -445,7 +490,7 @@ export const firstSentence = (text: string) => `${text.split('. ')[0].replace(/\
 export function topicCards(track: LearnTrack) {
   return learnTopics(track).map((sub) => ({
     href: learnPath(sub),
-    kicker: sub.status === 'path' ? 'Learning path' : 'Topic guide',
+    kicker: sub.status === 'path' ? 'Learning path' : sub.status === 'course' ? 'Teyro course' : 'Topic guide',
     title: `Learn ${sub.label}`,
     text: firstSentence(sub.intro),
   }));

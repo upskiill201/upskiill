@@ -10,7 +10,7 @@ const courses = new Set(JSON.parse(fs.readFileSync('scripts/seo/data/courses.jso
 const files = execSync('git status --porcelain -- content/blog', { encoding: 'utf8' }).split('\n')
   .filter((l) => l.trim().endsWith('.mdx')).map((l) => l.slice(3).trim().replace(/^frontend\//, '').replace(/^content\/blog\//, ''));
 let bad = 0;
-for (const f of files) {
+for (const f of files.filter((f) => fs.existsSync(dir + f))) { // skip deleted posts
   const t = fs.readFileSync(dir + f, 'utf8');
   const title = t.match(/^title: "(.*)"/m)?.[1] ?? '';
   const d = t.match(/^description: "(.*)"/m)?.[1] ?? '';

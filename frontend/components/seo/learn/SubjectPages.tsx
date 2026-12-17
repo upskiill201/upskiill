@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { ArrowRight } from 'lucide-react';
+import { Glyph } from '@/components/art/Glyph';
 import { LEARN_HUB, firstSentence, getLearnSubject, learnPath, learnPlaces, learnTopics, learnTrack, topicCards } from '@/lib/seo/learn';
 import type { LearnSubject } from '@/lib/seo/learn';
 import type { TeachPlace } from '@/lib/seo/teach';
@@ -30,7 +30,7 @@ export const accentStyle =(sub: LearnSubject) =>
 
 function titleFor(sub: LearnSubject) {
   if (sub.kind === 'track') return `Learn ${sub.label} Online — by City, State or Country | Teyro`;
-  return sub.status === 'path'
+  return sub.status !== 'coming'
     ? `Learn ${sub.label} Online in Minutes a Day | Teyro`
     : `How to Learn ${sub.label}: Where to Start | Teyro`;
 }
@@ -38,6 +38,7 @@ function titleFor(sub: LearnSubject) {
 function descriptionFor(sub: LearnSubject) {
   if (sub.kind === 'track')
     return `Learn ${sub.noun} online wherever you live: local pay data for ${learnPlaces(sub).length} US states, metros and countries, with prices in your currency. ${TEYRO.priceShort}.`;
+  if (sub.course) return `${firstSentence(sub.intro)} Start free with Teyro's ${sub.course.title} course.`;
   return `${firstSentence(sub.intro)} What learning ${sub.noun} covers, where it leads, and how to start with short daily lessons on Teyro.`;
 }
 
@@ -109,7 +110,7 @@ export function TrackHub({ track }: { track: LearnSubject }) {
             </div>
             <Link href={START_HREF} className={s.btn}>
               {START_LABEL}
-              <ArrowRight size={18} strokeWidth={3} aria-hidden="true" />
+              <Glyph name="arrow" size={18} strokeWidth={3} />
             </Link>
           </div>
           <div className={s.hubArt}>
@@ -193,8 +194,10 @@ export function TopicPage({ topic }: { topic: LearnSubject }) {
   const description = descriptionFor(topic);
   const launchNote = LEARNER_GATE ? ` The Teyro app launches in ${APP_LAUNCHES}.` : '';
 
-  const answer =
-    topic.status === 'path'
+  const course = topic.course ?? null;
+  const answer = course
+    ? `${topic.intro} Teyro has a dedicated beginner course, ${course.title}: it starts from zero and lessons take ${TEYRO.dailyTime.split(' —')[0]}. ${TEYRO.lessonFormat}.${launchNote}`
+    : topic.status === 'path'
       ? `${topic.intro} On Teyro, ${topic.noun} is one of the ${track.noun} paths you pick when you start: lessons take ${TEYRO.dailyTime.split(' —')[0]}, and each one is ${TEYRO.lessonFormat.charAt(0).toLowerCase()}${TEYRO.lessonFormat.slice(1)}.${launchNote}`
       : `${topic.intro} Teyro has no dedicated ${topic.noun} course yet. The closest place to start is the ${start!.label} path in the ${track.noun} track — short daily lessons that build the same foundations.${launchNote}`;
 
@@ -205,8 +208,9 @@ export function TopicPage({ topic }: { topic: LearnSubject }) {
     },
     {
       question: `Is there a ${topic.label} course on Teyro?`,
-      answer:
-        topic.status === 'path'
+      answer: course
+        ? `Yes. ${course.title} teaches ${topic.noun} from the first query, with practice in every lesson. ${TEYRO.priceShort}.`
+        : topic.status === 'path'
           ? `${topic.label} is one of the paths you choose when you start Teyro. ${TEYRO_LIMITS[2]}, so the number of courses on each path is still growing.`
           : `Not a dedicated one yet (checked ${CHECKED}). Start with ${start!.label} — it covers the foundations ${topic.noun} builds on.`,
     },
@@ -235,13 +239,22 @@ export function TopicPage({ topic }: { topic: LearnSubject }) {
 
       <SeoHeader
         crumbs={crumbs}
-        chip={`${track.label} · ${topic.status === 'path' ? 'Learning path' : 'Topic guide'}`}
+        chip={`${track.label} · ${course ? 'Teyro course' : topic.status === 'path' ? 'Learning path' : 'Topic guide'}`}
         title={`Learn ${topic.label}`}
         dek={`Where it leads: ${topic.uses.map(lowerFirst).join(', ')}.`}
       />
 
       <div className={s.container}>
         <AnswerCard answer={answer} visual="lesson" caption="A Teyro lesson: learn, apply, reflect, deepen" />
+
+        {course && (
+          <div className={s.narrow}>
+            <Callout>
+              {course.title} starts from zero. <Link href={`/courses/${course.slug}`}>See the course</Link> or{' '}
+              <Link href={START_HREF}>{START_LABEL}</Link>.
+            </Callout>
+          </div>
+        )}
 
         {start && (
           <div className={s.narrow}>
@@ -287,7 +300,7 @@ export function TopicPage({ topic }: { topic: LearnSubject }) {
           <FaqAccordion items={faq} />
           <CtaBlock
             cta={{
-              title: start ? `Start with ${start.label}` : `Learn ${topic.noun} on Teyro`,
+              title: course ? `Start ${course.title}` : start ? `Start with ${start.label}` : `Learn ${topic.noun} on Teyro`,
               text: `${TEYRO.priceShort}. ${TEYRO.dailyTime}.`,
               href: START_HREF,
               label: START_LABEL,

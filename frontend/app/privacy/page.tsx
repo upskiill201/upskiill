@@ -3,6 +3,7 @@ import React from 'react';
 export const metadata = {
   title: 'Privacy Policy | Teyro',
   description: 'Privacy Policy for the Teyro AI-powered learning platform.',
+  alternates: { canonical: '/privacy' },
 };
 
 export default function PrivacyPolicy() {

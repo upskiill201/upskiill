@@ -288,7 +288,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 ### Build and Launch a Website ([course](https://www.teyro.app/courses/build-and-launch-a-website))
 
 - [Deploy a Website on Netlify: A Beginner's Walkthrough](https://www.teyro.app/blog/netlify-deploy-tutorial)
-- [GitHub Pages Tutorial: Host a Website for Free](https://www.teyro.app/blog/github-pages-tutorial)
+- [GitHub Pages Tutorial: Host a Free Website in 5 Steps](https://www.teyro.app/blog/github-pages-tutorial)
 - [How to Add a Contact Form to Your Website (With and Without Code)](https://www.teyro.app/blog/contact-form-for-website)
 - [How to Add a Favicon to Your Website](https://www.teyro.app/blog/favicon-guide)
 - [How to Connect a Custom Domain to Your Website](https://www.teyro.app/blog/custom-domain-setup)
@@ -794,7 +794,6 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 ### Corporate Jargon: Beginner ([course](https://www.teyro.app/courses/corporate-jargon-beginner))
 
 - ["Going Forward" Meaning: Use It Sparingly and Say It Plainly](https://www.teyro.app/blog/going-forward-meaning)
-- ["Move the Needle": Meaning, Examples and Clear Alternatives](https://www.teyro.app/blog/moving-the-needle-meaning)
 - ["Scalable" Meaning: What It Means in Business and Tech](https://www.teyro.app/blog/scalable-meaning)
 - ["Touch Base" Meaning: How to Use It and What to Say Instead](https://www.teyro.app/blog/touch-base-meaning)
 - [Action Items: What They Are and How to Write Good Ones](https://www.teyro.app/blog/action-items-meaning)
@@ -805,6 +804,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [Deep Dive Meaning at Work (With Examples)](https://www.teyro.app/blog/deep-dive-meaning)
 - [KPI Meaning for Beginners: What It Stands For and Why It Is Used](https://www.teyro.app/blog/kpi-meaning-for-beginners)
 - [Low-Hanging Fruit: Meaning, Examples and When to Use It](https://www.teyro.app/blog/low-hanging-fruit-meaning)
+- [Move the Needle Meaning: What It Means at Work, With Examples](https://www.teyro.app/blog/moving-the-needle-meaning)
 - [ROI Meaning: Return on Investment Explained With Examples](https://www.teyro.app/blog/roi-meaning)
 - [Synergy Meaning at Work: What It Really Refers To](https://www.teyro.app/blog/synergy-meaning)
 
