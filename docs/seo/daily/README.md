@@ -44,6 +44,7 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | Date of run | 28-day window | Clicks (28d) | Avg clicks/day | Last 7 days avg | Impressions (28d) | CTR | Avg position |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2026-12-16 | 2026-11-17 to 2026-12-14 | 614 | 21.9 | 28.3 | 142,376 | 0.43% | 12.0 |
+| 2026-12-17 | 2026-11-18 to 2026-12-15 | 634 | 22.6 | 30.7 | 145,511 | 0.44% | 12.0 |
 
 ## Pages changed (do not re-touch within 28 days)
 
@@ -62,3 +63,19 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-16 | /blog/sql-interview-questions-for-beginners | New |
 | 2026-12-16 | /blog/data-science-interview-questions-for-beginners | New |
 | 2026-12-16 | /blog/how-to-prepare-for-a-job-interview-with-ai | New |
+| 2026-12-17 | /blog/sites-like-coursera | Rewritten (real Coursera alternatives), new title |
+| 2026-12-17 | /blog/websites-like-coursera | Deleted, 308 to /blog/sites-like-coursera |
+| 2026-12-17 | /blog/atl-skills-guide | Title + description |
+| 2026-12-17 | /blog/freelance-skills-to-learn | Title + description |
+| 2026-12-17 | /blog/hardest-skills-to-learn | Title + description |
+| 2026-12-17 | /blog/moving-the-needle-meaning | Title + description |
+| 2026-12-17 | /blog/babbel-vs-duolingo | Title + description |
+| 2026-12-17 | /blog/github-pages-tutorial | Title + description |
+| 2026-12-17 | /blog/pluralsight-vs-udemy | Title + description |
+| 2026-12-17 | /blog/python-game-code | New |
+| 2026-12-17 | /blog/mimo-vs-sololearn | New |
+| 2026-12-17 | /blog/brilliant-vs-khan-academy | New |
+| 2026-12-17 | /learn-coding/sql | New |
+| 2026-12-17 | /privacy, /terms, /creator-profile/* | Canonical added |
+| 2026-12-17 | /launch, /components, /deck-shots, /loading-test | noindex |
+| 2026-12-17 | /blog/easy-python-games, best-coding-apps-for-beginners, brilliant-app-alternatives, teyro-vs-brilliant, how-to-learn-sql-for-beginners, sql-course-free-for-beginners | One internal link added |

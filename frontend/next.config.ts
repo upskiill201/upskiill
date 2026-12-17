@@ -148,6 +148,14 @@ const nextConfig: NextConfig = {
         destination: '/onboarding',
         permanent: true,
       },
+      // Blog posts merged into a stronger post on the same search
+      // (SEO daily 2026-12-17: two near-identical Coursera pages split the
+      // "coursera alternative" query between them).
+      ...[['websites-like-coursera', 'sites-like-coursera']].map(([from, to]) => ({
+        source: `/blog/${from}`,
+        destination: `/blog/${to}`,
+        permanent: true,
+      })),
       // The first /alternatives pages (retired 2026-09-28, sources kept in
       // content/landing/_retired) → the registry pages that replaced them.
       ...[

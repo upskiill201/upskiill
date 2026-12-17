@@ -1,0 +1,264 @@
+---
+title: "Python Game Code: 5 Simple Games to Copy, Run and Change"
+description: "Simple Python game code to copy and run: number guessing, rock paper scissors, hangman, tic-tac-toe and dice. Tested, no installs, plus ideas to extend each."
+publishedDate: "2026-12-17"
+updatedDate: "2026-12-17"
+category: skill-building
+tags:
+  - python game code
+  - simple python game code
+  - python games code copy and paste
+  - python code for games
+  - beginner python projects
+authorSlug: teyro-team
+draft: false
+cta:
+  title: "Understand the code, not just copy it"
+  text: "Teyro's Python for Beginners course teaches loops, conditions and functions in short daily lessons, so you can write games like these yourself. Free to start."
+  href: /onboarding
+  label: "Start free"
+faq:
+  - question: "How do I run Python game code?"
+    answer: "Install Python 3 from python.org, paste the code into a file such as guess.py, open a terminal in that folder and run python3 guess.py (on Windows, py guess.py). You can also paste it into an online Python editor and press Run."
+  - question: "Do these Python games need Pygame?"
+    answer: "No. All five games use only Python's built-in features and the random module, so they run anywhere Python runs. Pygame is the next step once you want graphics, sound and keyboard controls."
+  - question: "What is the easiest game to code in Python?"
+    answer: "A number guessing game. It is about 20 lines and uses only a loop, an if statement and the random module, which is why it is the classic first project."
+  - question: "Can I change these games and share them?"
+    answer: "Yes. The code here is written to be copied, changed and learned from. Changing a game, for example adding a score or a difficulty level, is the fastest way to understand how it works."
+---
+
+Below is **simple Python game code you can copy and run right now**: a number guessing game, rock paper scissors, hangman, two-player tic-tac-toe and a dice roller. Each one is under 40 lines, needs nothing but Python 3, and was run before publishing. Under each game you'll find what the code teaches and one change to try next.
+
+If you want to understand every line instead of pasting it, [Teyro](/onboarding) teaches Python in short daily lessons, one idea at a time.
+
+---
+
+## How to Run This Code
+
+1. Install Python 3 from python.org (Mac and Linux usually have it already).
+2. Paste a game into a new file, for example `guess.py`.
+3. Open a terminal in that folder and run `python3 guess.py`. On Windows, use `py guess.py`.
+
+No terminal? Paste the code into any online Python editor and press **Run**.
+
+| Game | Lines | What it teaches |
+| :--- | :--- | :--- |
+| Number guessing | ~20 | Loops, `if`/`elif`, `random`, checking input |
+| Rock paper scissors | ~25 | Lists, dictionaries, keeping score |
+| Hangman | ~25 | Sets, strings, the `while ... else` pattern |
+| Tic-tac-toe | ~35 | Functions, a list as a board, checking win lines |
+| Dice roller | ~15 | Tuples, running totals |
+
+---
+
+## 1. Number Guessing Game
+
+The computer picks a number from 1 to 100 and tells you if each guess is too high or too low.
+
+```python
+import random
+
+secret = random.randint(1, 100)
+tries = 0
+
+print("I'm thinking of a number from 1 to 100.")
+while True:
+    guess = input("Your guess: ")
+    if not guess.isdigit():
+        print("Please type a whole number.")
+        continue
+    guess = int(guess)
+    tries += 1
+    if guess < secret:
+        print("Too low.")
+    elif guess > secret:
+        print("Too high.")
+    else:
+        print(f"Got it in {tries} tries!")
+        break
+```
+
+**What it teaches:** `while True` with `break` to end the game, `random.randint`, and checking input with `isdigit()` so a typo doesn't crash the program.
+
+**Change it:** give the player only 7 tries, then reveal the number.
+
+---
+
+## 2. Rock Paper Scissors
+
+Play against the computer and keep a running score. Type `q` to stop.
+
+```python
+import random
+
+choices = ["rock", "paper", "scissors"]
+beats = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
+you, cpu = 0, 0
+
+while True:
+    move = input("rock, paper or scissors? (q to quit): ").lower().strip()
+    if move == "q":
+        break
+    if move not in choices:
+        print("Type rock, paper or scissors.")
+        continue
+    computer = random.choice(choices)
+    print(f"Computer picked {computer}.")
+    if move == computer:
+        print("Draw.")
+    elif beats[move] == computer:
+        you += 1
+        print("You win this round!")
+    else:
+        cpu += 1
+        print("Computer wins this round.")
+    print(f"Score: you {you}, computer {cpu}")
+
+print(f"Final score: you {you}, computer {cpu}")
+```
+
+**What it teaches:** the `beats` dictionary replaces a long chain of `if` statements with one lookup. That trick, storing rules as data, shows up in much bigger programs.
+
+**Change it:** add "lizard" and "spock". You only need to change the list and the dictionary (each move then beats two others, so store a list of what it beats).
+
+---
+
+## 3. Hangman
+
+Guess the word one letter at a time before you run out of 6 lives.
+
+```python
+import random
+
+words = ["python", "variable", "function", "keyboard", "loop", "string"]
+word = random.choice(words)
+guessed = set()
+lives = 6
+
+while lives > 0:
+    shown = " ".join(c if c in guessed else "_" for c in word)
+    print(f"\n{shown}   lives: {lives}")
+    if "_" not in shown:
+        print("You win!")
+        break
+    letter = input("Guess a letter: ").lower().strip()
+    if len(letter) != 1 or not letter.isalpha():
+        print("One letter, please.")
+        continue
+    if letter in guessed:
+        print("You already tried that one.")
+        continue
+    guessed.add(letter)
+    if letter not in word:
+        lives -= 1
+        print("Not in the word.")
+else:
+    print(f"Out of lives. The word was {word}.")
+```
+
+**What it teaches:** a `set` to remember guesses, building the `_ _ _` display with a generator, and `while ... else`: the `else` runs only when the loop ends without `break`, which here means you ran out of lives.
+
+**Change it:** read the word list from a text file, one word per line.
+
+---
+
+## 4. Tic-Tac-Toe (Two Players)
+
+Two people share the keyboard. Squares are numbered 1 to 9, left to right, top to bottom.
+
+```python
+board = [" "] * 9
+lines = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6),
+         (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
+
+def show():
+    for r in range(3):
+        print(" | ".join(board[r * 3:r * 3 + 3]))
+        if r < 2:
+            print("--+---+--")
+
+def winner():
+    for a, b, c in lines:
+        if board[a] != " " and board[a] == board[b] == board[c]:
+            return board[a]
+    return None
+
+player = "X"
+for turn in range(9):
+    show()
+    while True:
+        spot = input(f"{player}, pick a square 1-9: ")
+        if spot.isdigit() and 1 <= int(spot) <= 9 and board[int(spot) - 1] == " ":
+            board[int(spot) - 1] = player
+            break
+        print("That square isn't free.")
+    if winner():
+        show()
+        print(f"{player} wins!")
+        break
+    player = "O" if player == "X" else "X"
+else:
+    show()
+    print("It's a draw.")
+```
+
+**What it teaches:** a list of 9 items as the board, the 8 winning lines stored as tuples, and small functions (`show`, `winner`) that keep the main loop short.
+
+**Change it:** make O a computer player that picks a random free square. Then make it take a winning square when it has one.
+
+---
+
+## 5. Dice Roller
+
+Roll two dice as many times as you like and keep a running total.
+
+```python
+import random
+
+total = 0
+while True:
+    again = input("Roll the dice? (y/n): ").lower().strip()
+    if again != "y":
+        break
+    a, b = random.randint(1, 6), random.randint(1, 6)
+    total += a + b
+    print(f"You rolled {a} and {b}. Running total: {total}")
+    if a == b:
+        print("Doubles!")
+print("Thanks for playing.")
+```
+
+**What it teaches:** unpacking two values in one line (`a, b = ...`) and a loop that runs until the player says stop.
+
+**Change it:** turn it into the game "Pig": a roll of 1 wipes out the points from that turn.
+
+---
+
+## What to Build Next
+
+```text
+Number guessing → Rock paper scissors → Hangman → Tic-tac-toe
+        ↓
+Add a computer player to tic-tac-toe
+        ↓
+Install Pygame → Pong → Snake → a platformer
+```
+
+For the full ladder of beginner game projects, ranked from easiest to hardest, see [10 easy Python games to code](/blog/easy-python-games). If you are still learning the language itself, start with [how to learn Python as a beginner](/blog/how-to-learn-python-for-beginners).
+
+---
+
+## Common Errors and Fixes
+
+- **`IndentationError`:** Python uses indentation to group code. Make sure you copied the spaces at the start of each line, and don't mix tabs and spaces.
+- **`ValueError: invalid literal for int()`:** you turned text into a number before checking it. The guessing game checks with `isdigit()` first for this reason.
+- **`python3: command not found`:** on Windows, use `py` instead, or tick "Add Python to PATH" when you install.
+
+---
+
+## Learn to Write Games Like These Yourself
+
+Copying working code is a good start. Changing it is where you learn. Teyro's [Python for Beginners course](/courses/python-for-beginners) covers the loops, conditions, lists and functions these games use, in lessons that take a few minutes a day.
+
+[Start Teyro free](/onboarding) and write your first game from scratch this week.

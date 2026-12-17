@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import styles from "./terms.module.css";
+
+export const metadata: Metadata = {
+  title: "Terms of Service | Teyro",
+  description: "The terms for using Teyro, the gamified app for learning coding, AI and money skills.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsOfService(){
   return (
