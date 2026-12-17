@@ -1,7 +1,7 @@
 import type { ProPlan, ProSubscription } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { evaluateProAccess, LIVE_PRO_STATUSES } from '../../pro/pro-access.service';
-import { PRO_PRICES_MINOR } from '../../pro/pro.config';
+import { isFoundingOfferKind, PRO_PRICES_MINOR } from '../../pro/pro.config';
 import { emailConfig } from '../email.config';
 import { EmailDispatchService } from '../email-dispatch.service';
 import { EmailUnsubscribeService } from '../email-unsubscribe.service';
@@ -59,9 +59,14 @@ export function formatDay(at: Date | string | null | undefined, timeZone?: strin
 }
 
 /** What the card will be charged after a trial: the plan price, less a redeemed offer. */
-export function chargeAfterTrialMinor(plan: ProPlan, offer: { plan: ProPlan; percentOff: number } | null): number {
+export function chargeAfterTrialMinor(
+  plan: ProPlan,
+  offer: { plan: ProPlan; percentOff: number; kind?: string } | null,
+): number {
   const base = PRO_PRICES_MINOR[plan];
-  return offer && offer.plan === plan ? Math.round(base * (1 - offer.percentOff / 100)) : base;
+  // The founding price covers either plan; an exit offer only its own.
+  const covers = offer && (offer.plan === plan || (offer.kind !== undefined && isFoundingOfferKind(offer.kind)));
+  return covers ? Math.round(base * (1 - offer.percentOff / 100)) : base;
 }
 
 /**
@@ -121,7 +126,7 @@ export async function processProBillingEmail(
       // Cancelled during the trial: there is no charge to warn about.
       if (p.kind === 'trial-reminder' && sub.cancelAtPeriodEnd) return skip('WONT_CHARGE');
       const offer = sub.offerId
-        ? await prisma.proOffer.findUnique({ where: { id: sub.offerId }, select: { plan: true, percentOff: true } })
+        ? await prisma.proOffer.findUnique({ where: { id: sub.offerId }, select: { plan: true, percentOff: true, kind: true } })
         : null;
       data.amount = formatUsd(chargeAfterTrialMinor(sub.plan, offer));
       data.date = day(sub.trialEnd);
@@ -204,11 +209,17 @@ export async function processProBillingEmail(
       const [offer, trial] = await Promise.all([
         prisma.proOffer.findFirst({
           where: { userId: user.id, status: 'OFFERED', expiresAt: { gt: now } },
-          select: { percentOff: true, expiresAt: true },
+          select: { percentOff: true, expiresAt: true, kind: true },
         }),
         prisma.proTrialClaim.findUnique({ where: { userId: user.id }, select: { status: true } }),
       ]);
-      if (offer) data.offer = { percentOff: offer.percentOff, endsAt: formatDay(offer.expiresAt, tz, true) };
+      if (offer) {
+        data.offer = {
+          percentOff: offer.percentOff,
+          endsAt: formatDay(offer.expiresAt, tz, true),
+          forever: isFoundingOfferKind(offer.kind),
+        };
+      }
       data.trialAvailable = trial?.status !== 'CLAIMED';
       data.unsubscribeUrl = unsubscribe.buildUnsubscribeUrl(user.id, 'MARKETING');
       data.preferencesUrl = unsubscribe.buildPreferencesUrl(user.id);

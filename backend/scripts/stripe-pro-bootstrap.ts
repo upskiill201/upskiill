@@ -9,6 +9,8 @@
  *   - product  teyro_pro
  *   - prices   teyro_pro_monthly_usd_v1 ($12.99/mo), teyro_pro_yearly_usd_v1 ($59.99/yr)
  *   - coupon   teyro_pro_exit_y1_30_v1 (30% off for 12 months: the first year)
+ *   - coupon   teyro_pro_founding_forever_30_v1 (30% off forever: the Christmas
+ *              founding price; no new redemptions 3 days after the offer closes)
  *   - Billing Portal configuration (update card, cancel at period end, switch plan)
  *
  * A price that exists with a different amount is a hard failure: prices are
@@ -19,11 +21,14 @@ import StripeConstructor from 'stripe';
 import {
   PRO_EXIT_COUPON_ID,
   PRO_EXIT_OFFER,
+  PRO_FOUNDING_COUPON_ID,
+  PRO_FOUNDING_OFFER,
   PRO_PORTAL_CONFIG_KEY,
   PRO_PRICE_LOOKUP_KEYS,
   PRO_PRICES_MINOR,
   PRO_PRODUCT_ID,
   PRO_STRIPE_API_VERSION,
+  proFoundingEndsAt,
 } from '../src/pro/pro.config';
 
 async function main() {
@@ -93,6 +98,28 @@ async function main() {
     throw new Error(`Coupon ${PRO_EXIT_COUPON_ID} is ${coupon.percent_off}% off, above the 30% cap.`);
   } else {
     console.log(`= coupon ${PRO_EXIT_COUPON_ID}`);
+  }
+
+  // Founding coupon: forever, so the price holds on every renewal and after a
+  // plan switch. redeem_by is 3 days past the close only so a trial whose bank
+  // check finished late (the 48-hour backstop) still gets the price it was shown;
+  // the server stops offering it at the close itself.
+  const foundingEnd = proFoundingEndsAt();
+  const founding = await stripe.coupons.retrieve(PRO_FOUNDING_COUPON_ID).catch(() => null);
+  if (!founding && foundingEnd) {
+    await stripe.coupons.create({
+      id: PRO_FOUNDING_COUPON_ID,
+      percent_off: PRO_FOUNDING_OFFER.percentOff,
+      duration: 'forever',
+      redeem_by: Math.floor(foundingEnd.getTime() / 1000) + 3 * 24 * 60 * 60,
+      applies_to: { products: [PRO_PRODUCT_ID] },
+      name: 'Founding member price',
+    });
+    console.log(`+ coupon ${PRO_FOUNDING_COUPON_ID}`);
+  } else if (founding && (founding.percent_off > PRO_FOUNDING_OFFER.percentOff || founding.duration !== 'forever')) {
+    throw new Error(`Coupon ${PRO_FOUNDING_COUPON_ID} must be at most 30% off, forever.`);
+  } else if (founding) {
+    console.log(`= coupon ${PRO_FOUNDING_COUPON_ID}`);
   }
 
   // Billing Portal

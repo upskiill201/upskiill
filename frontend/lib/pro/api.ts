@@ -27,10 +27,17 @@ export interface PlanView {
 
 export interface OfferView {
   id: string;
+  /** FOUNDING: any plan, for as long as they stay. EXIT: yearly, first year only. */
+  kind: 'FOUNDING' | 'EXIT';
   plan: ProPlan;
+  /** Plans the discount applies to. */
+  plans: ProPlan[];
   percentOff: number;
+  /** The discount stays on every renewal. */
+  forever: boolean;
   firstYearMinor: number;
   renewalMinor: number;
+  prices: Partial<Record<ProPlan, { fullMinor: number; offerMinor: number }>>;
   expiresAt: string;
 }
 
@@ -45,6 +52,8 @@ export interface ProPlans {
   /** Old per-course plans that stop renewing once Pro is paid for (you keep each to its end). */
   courseRenewals?: { title: string; renewsAt: string }[];
   mobileMoney: { enabled: boolean; trial: boolean; autoRenew: boolean };
+  /** Paid at the founding price: Mobile Money keeps charging it. */
+  foundingMember?: boolean;
 }
 
 export interface FreeTier {
@@ -127,7 +136,8 @@ const post = <T>(path: string, body: unknown) =>
   call<T>(path, { method: 'POST', body: JSON.stringify(body) });
 
 export const proApi = {
-  plans: () => call<ProPlans>('/pro/plans'),
+  /** `show` only when the paywall is opening: it starts the founding countdown. */
+  plans: (opts: { show?: boolean } = {}) => call<ProPlans>(opts.show ? '/pro/plans?show=1' : '/pro/plans'),
   status: () => call<ProStatus>('/pro/status'),
   subscribe: (body: {
     plan: ProPlan;

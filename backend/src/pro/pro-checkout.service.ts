@@ -26,6 +26,10 @@ import {
   PRO_PRICES_MINOR,
   PRO_TRIAL_DAYS,
   PRO_EXIT_OFFER,
+  PRO_FOUNDING_OFFER,
+  discountedMinor,
+  isFoundingOfferKind,
+  offerCoversPlan,
 } from './pro.config';
 import { StripeProClient } from './stripe/stripe-pro.client';
 import { idOf } from './stripe/stripe-readers';
@@ -139,7 +143,7 @@ export class ProCheckoutService {
     }
 
     const offer = input.offerId ? await this.validOffer(userId, input.offerId, input.plan) : null;
-    const couponId = offer ? await this.catalog.exitCouponId() : null;
+    const couponId = offer ? await this.catalog.couponIdFor(offer.kind) : null;
     const priceId = await this.catalog.priceId(input.plan);
     const customerId = await this.ensureCustomer(user);
 
@@ -420,8 +424,12 @@ export class ProCheckoutService {
     }
 
     const priceId = await this.catalog.priceId(attempt.plan);
-    const offer = attempt.offerId ? await this.validOffer(attempt.userId, attempt.offerId, attempt.plan) : null;
-    const couponId = offer ? await this.catalog.exitCouponId() : null;
+    // Judged at the moment they pressed pay: a bank check that finishes after
+    // the countdown hit zero must not lose the price they were shown.
+    const offer = attempt.offerId
+      ? await this.validOffer(attempt.userId, attempt.offerId, attempt.plan, attempt.createdAt)
+      : null;
+    const couponId = offer ? await this.catalog.couponIdFor(offer.kind) : null;
 
     await stripe.customers.update(customerId, { invoice_settings: { default_payment_method: pmId } });
     const sub = await stripe.subscriptions.create(
@@ -455,9 +463,7 @@ export class ProCheckoutService {
     });
     await this.markSucceeded(attemptId, sub.id, attempt.offerId);
 
-    const dueAfterTrial = offer
-      ? Math.round(PRO_PRICES_MINOR[attempt.plan] * (1 - offer.percentOff / 100))
-      : PRO_PRICES_MINOR[attempt.plan];
+    const dueAfterTrial = offer ? discountedMinor(attempt.plan, offer.percentOff) : PRO_PRICES_MINOR[attempt.plan];
     this.events.emit('pro.trial_started', {
       userId: attempt.userId,
       plan: attempt.plan,
@@ -479,15 +485,20 @@ export class ProCheckoutService {
     }
   }
 
-  private async validOffer(userId: string, offerId: string, plan: ProPlan) {
+  /**
+   * An offer still good for this plan. `at` is when the learner pressed pay
+   * (the attempt's creation) for steps that finish later, like a bank check.
+   */
+  private async validOffer(userId: string, offerId: string, plan: ProPlan, at: Date = new Date()) {
     const offer = await this.prisma.proOffer.findUnique({ where: { id: offerId } });
+    const cap = offer && isFoundingOfferKind(offer.kind) ? PRO_FOUNDING_OFFER.percentOff : PRO_EXIT_OFFER.percentOff;
     if (
       !offer ||
       offer.userId !== userId ||
       offer.status !== 'OFFERED' ||
-      offer.expiresAt <= new Date() ||
-      offer.plan !== plan ||
-      offer.percentOff > PRO_EXIT_OFFER.percentOff
+      offer.expiresAt <= at ||
+      !offerCoversPlan(offer, plan) ||
+      offer.percentOff > cap
     ) {
       throw new GoneException({ code: 'OFFER_EXPIRED', message: 'This offer has ended.' });
     }

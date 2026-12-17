@@ -37,6 +37,59 @@ export const PRO_EXIT_OFFER = {
   hours: 24,
 } as const;
 
+/**
+ * Christmas founding-member offer (founder, 2026-12-17): 30% off for as long
+ * as the learner stays, once ever, with a 24-hour window per learner that
+ * starts the first time they see it. The whole offer closes for everyone at
+ * PRO_FOUNDING_ENDS_AT (default the start of 2027-01-01 UTC), and the price
+ * really goes up then: the deadline is real, never a fake timer. Any plan.
+ */
+export const PRO_FOUNDING_COUPON_ID = 'teyro_pro_founding_forever_30_v1';
+export const PRO_FOUNDING_OFFER = {
+  kind: 'FOUNDING_XMAS_2026',
+  // Stored on the row only because ProOffer.plan is required; the founding
+  // price applies to both plans (validOffer checks the kind, not the plan).
+  plan: 'YEARLY' as ProPlan,
+  percentOff: 30,
+  hours: 24,
+} as const;
+
+const FOUNDING_DEFAULT_END = '2027-01-01T00:00:00Z';
+/** The exit offer rests while the founding price runs, then for January. */
+const EXIT_PAUSE_DEFAULT_END = '2027-02-01T00:00:00Z';
+
+function envDate(name: string, fallback: string): Date | null {
+  const raw = process.env[name]?.trim() || fallback;
+  if (raw === 'off') return null;
+  const d = new Date(raw);
+  return Number.isNaN(d.getTime()) ? new Date(fallback) : d;
+}
+
+/** When the founding offer closes for everyone; null when switched off. */
+export function proFoundingEndsAt(): Date | null {
+  return envDate('PRO_FOUNDING_ENDS_AT', FOUNDING_DEFAULT_END);
+}
+
+/** No new exit offers before this (existing live ones are still honoured). */
+export function proExitOfferPaused(now: Date = new Date()): boolean {
+  const until = envDate('PRO_EXIT_PAUSED_UNTIL', EXIT_PAUSE_DEFAULT_END);
+  return !!until && now < until;
+}
+
+export function isFoundingOfferKind(kind: string): boolean {
+  return kind === PRO_FOUNDING_OFFER.kind;
+}
+
+/** Price after a percent-off coupon, rounded the way Stripe rounds it. */
+export function discountedMinor(plan: ProPlan, percentOff: number): number {
+  return Math.round(PRO_PRICES_MINOR[plan] * (1 - percentOff / 100));
+}
+
+/** Whether an offer row's discount applies to this plan. */
+export function offerCoversPlan(offer: { kind: string; plan: ProPlan }, plan: ProPlan): boolean {
+  return isFoundingOfferKind(offer.kind) || offer.plan === plan;
+}
+
 /** Grace after a failed renewal. A failed first charge after a trial gets none. */
 export function proGraceDays(): number {
   const n = Number(process.env.PRO_GRACE_DAYS ?? 7);

@@ -1,6 +1,6 @@
 import type { ProOffer } from '@prisma/client';
 import type { PrismaService } from '../prisma/prisma.service';
-import { PRO_EXIT_COUPON_ID, PRO_EXIT_OFFER } from './pro.config';
+import { PRO_EXIT_COUPON_ID, PRO_EXIT_OFFER, proExitOfferPaused } from './pro.config';
 
 const HOUR_MS = 3_600_000;
 
@@ -19,6 +19,8 @@ export async function activeExitOffer(prisma: PrismaService, userId: string): Pr
  * Shared by the paywall (ProPaywallService) and Tey's trial campaign (day 7),
  * so there is only ever one offer per person, whichever door it came through.
  * `created` says whether this call made it (the paywall announces new ones).
+ * While the founding offer runs (and through January) no new exit offer is
+ * made, so nobody is pushed a second discount right after the first.
  */
 export async function getOrCreateExitOffer(
   prisma: PrismaService,
@@ -30,6 +32,7 @@ export async function getOrCreateExitOffer(
   if (existing) {
     return { offer: existing.status === 'OFFERED' && existing.expiresAt > new Date() ? existing : null, created: false };
   }
+  if (proExitOfferPaused()) return { offer: null, created: false };
   try {
     const offer = await prisma.proOffer.create({
       data: {

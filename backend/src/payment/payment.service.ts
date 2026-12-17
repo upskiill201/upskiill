@@ -1342,6 +1342,10 @@ export class PaymentService {
             nativeCurrency,
             nativeAmountMinor,
           });
+          // Paid at the founding price: they're a founding member now.
+          if (typeof parsed.couponId === 'string') {
+            await this.proGrants.redeemFoundingOffer(parsed.userId, parsed.couponId);
+          }
         } else if (parsed.userId && parsed.courseId && parsed.plan) {
           // ÷600 = the legacy approximate XAF→USD rate used before rate
           // snapshots were embedded in the reference. The raw native amount

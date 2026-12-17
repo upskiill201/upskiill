@@ -236,7 +236,7 @@ export default function ProPaywall({
   useEffect(() => {
     let cancelled = false;
     proApi
-      .plans()
+      .plans({ show: true })
       .then((p) => {
         if (cancelled) return;
         setPlans(p);
@@ -372,6 +372,21 @@ export default function ProPaywall({
   const planOf = (p: ProPlan) => plans?.plans.find((x) => x.plan === p) ?? null;
   const yearly = planOf('YEARLY');
   const monthly = planOf('MONTHLY');
+  // The Christmas founding price (founder, 2026-12-17): both plans, 30% off
+  // for as long as they stay, inside a real 24-hour window. When the server's
+  // countdown reaches zero the full prices come back in place.
+  const founding = offer?.kind === 'FOUNDING' ? offer : null;
+  const foundingLeft = useCountdown(founding?.expiresAt ?? null);
+  const foundingEnded = useRef(false);
+  useEffect(() => {
+    if (founding && foundingLeft !== null && foundingLeft <= 0) {
+      foundingEnded.current = true;
+      setOffer(null);
+    }
+  }, [founding, foundingLeft]);
+  /** What this plan costs this learner now: the founding price while it runs. */
+  const priceOf = (p: ProPlan): number =>
+    founding?.prices[p]?.offerMinor ?? planOf(p)?.priceMinor ?? 0;
   const trialEligible = !!plans?.trialEligible;
   const trialDays = plans?.trialDays ?? 7;
   // Locked only when the trial is really on offer: Pro open, card checkout on,
@@ -396,19 +411,22 @@ export default function ProPaywall({
     (plan: ProPlan, opts: { offer?: OfferView | null; trial?: boolean } = {}) => {
       const p = plans?.plans.find((x) => x.plan === plan);
       if (!p) return;
-      const useOffer = opts.offer && opts.offer.plan === plan ? opts.offer : null;
+      // A live founding price applies to every checkout without being asked for.
+      const candidate = opts.offer === undefined ? founding : opts.offer;
+      const useOffer = candidate && candidate.plans.includes(plan) ? candidate : null;
+      const offerMinor = useOffer?.prices[plan]?.offerMinor;
       setSheet({
         plan,
         trial: opts.trial ?? trialEligible,
         trialDays,
-        amountMinor: useOffer ? useOffer.firstYearMinor : p.priceMinor,
-        renewalMinor: p.priceMinor,
+        amountMinor: offerMinor ?? p.priceMinor,
+        renewalMinor: useOffer?.forever && offerMinor ? offerMinor : p.priceMinor,
         offerId: useOffer?.id,
       });
       playHaptic('light');
       void track('SHEET_OPEN', { plan, offerId: useOffer?.id });
     },
-    [plans, trialEligible, trialDays, track],
+    [plans, trialEligible, trialDays, track, founding],
   );
 
   const close = useCallback(async () => {
@@ -564,6 +582,12 @@ export default function ProPaywall({
   }
 
   const chosen = selected === 'YEARLY' ? yearly : monthly;
+  // Mobile Money charges the founding price inside the window and, for a
+  // founding member, on every later payment (the server decides the amount).
+  const momoPct = founding?.percentOff ?? (plans.foundingMember ? 30 : null);
+  const momoPlans = momoPct
+    ? plans.plans.map((p) => ({ ...p, priceMinor: Math.round(p.priceMinor * (1 - momoPct / 100)) }))
+    : plans.plans;
   const trialEnd = new Date(Date.now() + trialDays * 86_400_000);
   const reminder = new Date(trialEnd.getTime() - 2 * 86_400_000);
 
@@ -588,14 +612,18 @@ export default function ProPaywall({
             aria-disabled={!plans.checkoutReady}
             data-disabled={!plans.checkoutReady || undefined}
           >
-            {ctaFor({ trial: trialEligible, trialDays, plan: selected, dueTodayMinor: chosen.priceMinor })}
+            {ctaFor({ trial: trialEligible, trialDays, plan: selected, dueTodayMinor: priceOf(selected) })}
           </button>
           <p className={styles.reassure}>
             {!plans.checkoutReady
               ? 'Card payments are switched off in this environment.'
-              : trialEligible
-                ? `You pay us nothing today. Only pay ${formatPrice(chosen.priceMinor)} on ${formatDay(trialEnd)}. Cancel anytime in 2 taps.`
-                : 'Cancel anytime in 2 taps.'}
+              : founding
+                ? trialEligible
+                  ? `You pay nothing today. Then ${formatPrice(priceOf(selected))} a ${selected === 'YEARLY' ? 'year' : 'month'}, your founding price for as long as you stay. Cancel anytime in 2 taps.`
+                  : 'Your founding price stays for as long as you stay. Cancel anytime in 2 taps.'
+                : trialEligible
+                  ? `You pay us nothing today. Only pay ${formatPrice(chosen.priceMinor)} on ${formatDay(trialEnd)}. Cancel anytime in 2 taps.`
+                  : 'Cancel anytime in 2 taps.'}
           </p>
           {plans.mobileMoney.enabled && (
             <button
@@ -643,6 +671,16 @@ export default function ProPaywall({
 
               <h1 className={styles.title}>{headline.title}</h1>
               <p className={styles.subtitle}>{headline.sub}</p>
+
+              {founding && foundingLeft !== null && foundingLeft > 0 ? (
+                <FoundingPanel percentOff={founding.percentOff} leftMs={foundingLeft} />
+              ) : (
+                foundingEnded.current && (
+                  <p className={styles.foundingEnded} role="status">
+                    Your founding price has ended.
+                  </p>
+                )
+              )}
 
               {value && (value.outcome || (value.builds?.length ?? 0) > 0) && (
                 <motion.section
@@ -711,9 +749,10 @@ export default function ProPaywall({
                   }}
                   label="Yearly"
                   badge={yearly.savingsPct > 0 ? `Best value · Save ${yearly.savingsPct}%` : 'Best value'}
-                  price={`${formatPrice(yearly.perMonthMinor)}/mo`}
-                  detail={`${formatPrice(yearly.priceMinor)} a year${trialEligible ? ` after your ${trialDays}-day free trial` : ''}`}
-                  strike={formatPrice(monthly.priceMinor * 12)}
+                  price={`${formatPrice(Math.ceil(priceOf('YEARLY') / 12))}/mo`}
+                  detail={`${formatPrice(priceOf('YEARLY'))} a year${trialEligible ? ` after your ${trialDays}-day free trial` : ''}`}
+                  strike={founding ? formatPrice(yearly.priceMinor) : formatPrice(monthly.priceMinor * 12)}
+                  strikeNote={founding ? ' a year' : ' on Monthly'}
                 />
                 <PlanCard
                   active={selected === 'MONTHLY'}
@@ -722,8 +761,10 @@ export default function ProPaywall({
                     setSelected('MONTHLY');
                   }}
                   label="Monthly"
-                  price={`${formatPrice(monthly.priceMinor)}/mo`}
+                  price={`${formatPrice(priceOf('MONTHLY'))}/mo`}
                   detail={trialEligible ? `After your ${trialDays}-day free trial` : 'Billed every month'}
+                  strike={founding ? formatPrice(monthly.priceMinor) : undefined}
+                  strikeNote=" a month"
                 />
               </div>
 
@@ -733,7 +774,7 @@ export default function ProPaywall({
                     trialDays={trialDays}
                     reminder={reminder}
                     charge={trialEnd}
-                    amount={formatPrice(chosen.priceMinor)}
+                    amount={formatPrice(priceOf(selected))}
                     interval={selected === 'YEARLY' ? 'year' : 'month'}
                   />
                 </div>
@@ -796,9 +837,10 @@ export default function ProPaywall({
               trialEligible={trialEligible}
               trialDays={trialDays}
               onAccept={() => {
-                void track('OFFER_ACCEPTED', { offerId: offer.id, plan: offer.plan });
-                setSelected('YEARLY');
-                openSheet('YEARLY', { offer });
+                const plan = offer.plans.includes(selected) ? selected : offer.plan;
+                void track('OFFER_ACCEPTED', { offerId: offer.id, plan });
+                setSelected(plan);
+                openSheet(plan, { offer });
               }}
               onDecline={() => {
                 void track('OFFER_DISMISSED', { offerId: offer.id });
@@ -812,7 +854,7 @@ export default function ProPaywall({
               <Image src={`${TEY}/pointing.webp`} alt="" width={96} height={96} className={styles.panelTey} />
               <h2 className={styles.panelTitle}>Start smaller: month by month</h2>
               <p className={styles.panelBody}>
-                {formatPrice(monthly.priceMinor)} a month, cancel whenever you like.
+                {formatPrice(priceOf('MONTHLY'))} a month, cancel whenever you like.
                 {trialEligible ? ` Your first ${trialDays} days are free.` : ''}
               </p>
               <button
@@ -823,7 +865,7 @@ export default function ProPaywall({
                   openSheet('MONTHLY');
                 }}
               >
-                {ctaFor({ trial: trialEligible, trialDays, plan: 'MONTHLY', dueTodayMinor: monthly.priceMinor })}
+                {ctaFor({ trial: trialEligible, trialDays, plan: 'MONTHLY', dueTodayMinor: priceOf('MONTHLY') })}
               </button>
               <button type="button" className={styles.ghostLink} onClick={() => onDismiss('closed')}>
                 Not now
@@ -862,7 +904,7 @@ export default function ProPaywall({
                 ))}
               </ul>
               <button type="button" className={`${styles.cta} ${styles.ctaGreen}`} onClick={() => openSheet(selected)}>
-                {ctaFor({ trial: trialEligible, trialDays, plan: selected, dueTodayMinor: chosen.priceMinor })}
+                {ctaFor({ trial: trialEligible, trialDays, plan: selected, dueTodayMinor: priceOf(selected) })}
               </button>
               <button type="button" className={styles.ghostLink} onClick={() => onDismiss('closed')}>
                 Not now
@@ -902,7 +944,7 @@ export default function ProPaywall({
               >
                 Continue with {planLabel(selected)}
               </button>
-              {selected === 'YEARLY' && offer && (
+              {selected === 'YEARLY' && offer?.kind === 'EXIT' && (
                 <button
                   type="button"
                   className={styles.offerChip}
@@ -924,7 +966,7 @@ export default function ProPaywall({
                     openSheet('MONTHLY');
                   }}
                 >
-                  Try Monthly instead · {formatPrice(monthly.priceMinor)}/mo
+                  Try Monthly instead · {formatPrice(priceOf('MONTHLY'))}/mo
                 </button>
               )}
               {!locked && (
@@ -983,7 +1025,7 @@ export default function ProPaywall({
                 className={`${styles.cta} ${styles.ctaGreen}`}
                 onClick={() => openSheet(selected, { trial: false, offer })}
               >
-                Subscribe for {formatPrice(offer && selected === 'YEARLY' ? offer.firstYearMinor : chosen.priceMinor)}
+                Subscribe for {formatPrice(offer?.prices[selected]?.offerMinor ?? chosen.priceMinor)}
               </button>
               {locked ? (
                 // The trial is one per person and per card: another card may still start it.
@@ -1000,7 +1042,8 @@ export default function ProPaywall({
 
           {view === 'momo' && (
             <ProMobileMoney
-              plans={plans.plans}
+              plans={momoPlans}
+              foundingPrice={!!founding || !!plans.foundingMember}
               initialPlan={selected}
               onBack={() => setView('plans')}
               onPro={(status) => onSucceeded(status, false)}
@@ -1145,6 +1188,8 @@ function PlanCard(props: {
   detail: string;
   badge?: string;
   strike?: string;
+  /** What the struck price is: " on Monthly", " a year". */
+  strikeNote?: string;
 }) {
   return (
     <button
@@ -1166,7 +1211,8 @@ function PlanCard(props: {
         <span className={styles.planPrice}>{props.price}</span>
         {props.strike && (
           <span className={styles.planStrike}>
-            <s>{props.strike}</s> on Monthly
+            <s>{props.strike}</s>
+            {props.strikeNote ?? ' on Monthly'}
           </span>
         )}
       </span>
@@ -1220,17 +1266,35 @@ function OfferPanel(props: {
   return (
     <div className={styles.panel}>
       <Image src={`${TEY}/badge.webp`} alt="" width={96} height={96} className={styles.panelTey} />
-      <span className={styles.offerBadge}>One-time offer</span>
-      <h2 className={styles.panelTitle}>{props.offer.percentOff}% off your first year</h2>
-      <p className={styles.offerPrice}>
-        <span className={styles.offerOld}>{formatPrice(props.offer.renewalMinor)}</span>
-        <strong>{formatPrice(props.offer.firstYearMinor)}</strong>
-        <span className={styles.offerPer}>for your first year</span>
-      </p>
-      <p className={styles.panelBody}>
-        Then {formatPrice(props.offer.renewalMinor)} a year.
-        {props.trialEligible ? ` Still starts with ${props.trialDays} days free.` : ''} Shown once, just for you.
-      </p>
+      {props.offer.forever ? (
+        <>
+          <span className={styles.offerBadge}>Founding member price</span>
+          <h2 className={styles.panelTitle}>{props.offer.percentOff}% off for as long as you stay</h2>
+          <p className={styles.offerPrice}>
+            <span className={styles.offerOld}>{formatPrice(props.offer.prices.YEARLY?.fullMinor ?? 0)}</span>
+            <strong>{formatPrice(props.offer.prices.YEARLY?.offerMinor ?? 0)}</strong>
+            <span className={styles.offerPer}>a year</span>
+          </p>
+          <p className={styles.panelBody}>
+            Or {formatPrice(props.offer.prices.MONTHLY?.offerMinor ?? 0)} a month. Every renewal stays at this price.
+            {props.trialEligible ? ` Still starts with ${props.trialDays} days free.` : ''}
+          </p>
+        </>
+      ) : (
+        <>
+          <span className={styles.offerBadge}>One-time offer</span>
+          <h2 className={styles.panelTitle}>{props.offer.percentOff}% off your first year</h2>
+          <p className={styles.offerPrice}>
+            <span className={styles.offerOld}>{formatPrice(props.offer.renewalMinor)}</span>
+            <strong>{formatPrice(props.offer.firstYearMinor)}</strong>
+            <span className={styles.offerPer}>for your first year</span>
+          </p>
+          <p className={styles.panelBody}>
+            Then {formatPrice(props.offer.renewalMinor)} a year.
+            {props.trialEligible ? ` Still starts with ${props.trialDays} days free.` : ''} Shown once, just for you.
+          </p>
+        </>
+      )}
       {!expired ? (
         <p className={styles.countdown} aria-live="polite">
           Ends in {pad(h)}:{pad(m)}:{pad(s)}
@@ -1239,11 +1303,49 @@ function OfferPanel(props: {
         <p className={styles.countdown}>This offer has ended.</p>
       )}
       <button type="button" className={`${styles.cta} ${styles.ctaGold}`} disabled={expired} onClick={props.onAccept}>
-        Claim {props.offer.percentOff}% off
+        {props.offer.forever ? 'Keep my founding price' : `Claim ${props.offer.percentOff}% off`}
       </button>
       <button type="button" className={styles.ghostLink} onClick={props.onDecline}>
         No thanks
       </button>
     </div>
+  );
+}
+
+/** Milliseconds left until `expiresAt`, ticking every second; null with no deadline. */
+function useCountdown(expiresAt: string | null): number | null {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!expiresAt) return;
+    const id = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [expiresAt]);
+  return expiresAt ? new Date(expiresAt).getTime() - now : null;
+}
+
+/**
+ * The founding price, on the plans themselves. The deadline is the server's
+ * and real: at zero the price goes back up, and a revisit never restarts it.
+ */
+function FoundingPanel({ percentOff, leftMs }: { percentOff: number; leftMs: number }) {
+  const h = Math.floor(leftMs / 3_600_000);
+  const m = Math.floor((leftMs % 3_600_000) / 60_000);
+  const sec = Math.floor((leftMs % 60_000) / 1000);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return (
+    <section className={styles.founding} aria-label="Founding member price">
+      <span className={styles.foundingArt} aria-hidden>
+        <Art name="gift" size={40} />
+      </span>
+      <span className={styles.foundingText}>
+        <span className={styles.foundingKicker}>Founding member price</span>
+        <strong className={styles.foundingLine}>
+          Join before the timer ends and keep {percentOff}% off for as long as you stay.
+        </strong>
+        <span className={styles.foundingTimer} aria-live="off">
+          Ends in {pad(h)}:{pad(m)}:{pad(sec)}
+        </span>
+      </span>
+    </section>
   );
 }

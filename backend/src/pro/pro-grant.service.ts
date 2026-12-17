@@ -3,6 +3,7 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { Prisma, ProPlan } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { ProAccessService } from './pro-access.service';
+import { PRO_FOUNDING_OFFER } from './pro.config';
 
 /** Marks a MeSomb collect reference as a Pro purchase instead of a course. */
 export const PRO_MESOMB_SENTINEL = 'TEYRO_PRO';
@@ -33,6 +34,18 @@ export class ProGrantService {
     private readonly access: ProAccessService,
     private readonly events: EventEmitter2,
   ) {}
+
+  /**
+   * A Mobile Money payment made at the founding price makes the learner a
+   * founding member. Not time-checked: the price was quoted inside their 24
+   * hours, even if the wallet confirmed after the countdown ended.
+   */
+  async redeemFoundingOffer(userId: string, offerId: string): Promise<void> {
+    await this.prisma.proOffer.updateMany({
+      where: { id: offerId, userId, kind: PRO_FOUNDING_OFFER.kind, status: 'OFFERED' },
+      data: { status: 'REDEEMED', redeemedAt: new Date() },
+    });
+  }
 
   /**
    * Idempotent on providerReference: the ProInvoice unique key means a
