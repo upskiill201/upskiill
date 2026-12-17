@@ -25,12 +25,14 @@ interface Props {
   onPro: (status: ProStatus) => void;
   /** Each step of the Mobile Money flow, for HQ (submitted, waiting, error, timeout). */
   onStep?: (step: string, meta?: Record<string, unknown>) => void;
+  /** The prices above are the founding price (the server charges the same). */
+  foundingPrice?: boolean;
 }
 
 const POLL_MS = 3000;
 const POLL_LIMIT = 60; // three minutes to approve on the phone
 
-export default function ProMobileMoney({ plans, initialPlan, onBack, onPro, onStep }: Props) {
+export default function ProMobileMoney({ plans, initialPlan, onBack, onPro, onStep, foundingPrice = false }: Props) {
   const countries = useMemo(() => MOMO_COUNTRIES.filter((c) => c.enabled), []);
   const [plan, setPlan] = useState<ProPlan>(initialPlan);
   const [countryCode, setCountryCode] = useState(DEFAULT_MOMO_COUNTRY_CODE);
@@ -128,6 +130,9 @@ export default function ProMobileMoney({ plans, initialPlan, onBack, onPro, onSt
         Pay for a month or a year up front. There&apos;s no free trial with Mobile Money and it never renews by itself:
         we&apos;ll remind you before it ends.
       </p>
+      {foundingPrice && (
+        <p className={styles.foundingLine}>Your founding price: it stays on every payment for as long as you stay.</p>
+      )}
 
       <div className={styles.momoPlans} role="radiogroup" aria-label="Plan">
         {plans.map((p) => (

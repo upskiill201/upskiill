@@ -41,7 +41,7 @@ function makeCheckout(over: { prisma?: any; stripe?: any; hasPro?: boolean } = {
     ...over.stripe,
   };
   const client: any = { stripe, ready: true };
-  const catalog: any = { priceId: jest.fn().mockResolvedValue('price_y'), exitCouponId: jest.fn().mockResolvedValue('cp') };
+  const catalog: any = { priceId: jest.fn().mockResolvedValue('price_y'), exitCouponId: jest.fn().mockResolvedValue('cp'), couponIdFor: jest.fn().mockResolvedValue('cp') };
   const access: any = { hasPro: jest.fn().mockResolvedValue(!!over.hasPro), getAccess: jest.fn() };
   const sync: any = { applySubscription: jest.fn() };
   const events: any = { emit: jest.fn() };
@@ -126,6 +126,77 @@ describe('ProCheckoutService.subscribe', () => {
     await expect(
       svc.subscribe('u1', input({ offerId: '7c1a7f6e-2f4b-4c8e-9a0b-1c2d3e4f5a6b' })),
     ).rejects.toBeInstanceOf(GoneException);
+  });
+
+  it('takes the founding price on the monthly plan, with the founding coupon', async () => {
+    const { svc, prisma, stripe } = makeCheckout();
+    const catalog = (svc as any).catalog;
+    prisma.proOffer.findUnique.mockResolvedValue({
+      id: 'o1',
+      userId: 'u1',
+      kind: 'FOUNDING_XMAS_2026',
+      status: 'OFFERED',
+      plan: 'YEARLY',
+      percentOff: 30,
+      expiresAt: new Date(Date.now() + 3600_000),
+    });
+    stripe.setupIntents.create.mockResolvedValue({ id: 'seti_1', status: 'requires_action', client_secret: 'sec' });
+    await svc.subscribe('u1', input({ plan: 'MONTHLY', offerId: '7c1a7f6e-2f4b-4c8e-9a0b-1c2d3e4f5a6b' }));
+    expect(catalog.couponIdFor).toHaveBeenCalledWith('FOUNDING_XMAS_2026');
+  });
+
+  it('keeps an exit offer to its own plan', async () => {
+    const { svc, prisma } = makeCheckout();
+    prisma.proOffer.findUnique.mockResolvedValue({
+      id: 'o1',
+      userId: 'u1',
+      kind: 'EXIT_YEARLY_FIRST_YEAR',
+      status: 'OFFERED',
+      plan: 'YEARLY',
+      percentOff: 30,
+      expiresAt: new Date(Date.now() + 3600_000),
+    });
+    await expect(
+      svc.subscribe('u1', input({ plan: 'MONTHLY', offerId: '7c1a7f6e-2f4b-4c8e-9a0b-1c2d3e4f5a6b' })),
+    ).rejects.toBeInstanceOf(GoneException);
+  });
+
+  it('keeps the price when the bank check finishes after the countdown ended', async () => {
+    const pressedPay = new Date(Date.now() - 10 * 60_000);
+    const { svc, prisma, stripe } = makeCheckout({
+      stripe: {
+        paymentMethods: { retrieve: jest.fn().mockResolvedValue({ card: { fingerprint: 'fp_1' } }) },
+        customers: { update: jest.fn() },
+        subscriptions: { create: jest.fn().mockResolvedValue({ id: 'sub_1', trial_end: null }), cancel: jest.fn() },
+      },
+    });
+    prisma.proCheckoutAttempt.findUniqueOrThrow = jest.fn().mockResolvedValue({
+      id: ATTEMPT,
+      userId: 'u1',
+      plan: 'YEARLY',
+      offerId: 'o1',
+      status: 'REQUIRES_ACTION',
+      createdAt: pressedPay,
+    });
+    prisma.proTrialClaim.update = jest.fn();
+    prisma.proOffer.findUnique.mockResolvedValue({
+      id: 'o1',
+      userId: 'u1',
+      kind: 'FOUNDING_XMAS_2026',
+      status: 'OFFERED',
+      plan: 'YEARLY',
+      percentOff: 30,
+      // Ended five minutes ago, after they pressed pay.
+      expiresAt: new Date(Date.now() - 5 * 60_000),
+    });
+    await (svc as any).startTrialSubscription(ATTEMPT, { customer: 'cus_1', payment_method: 'pm_1' });
+    expect(stripe.subscriptions.create).toHaveBeenCalledWith(
+      expect.objectContaining({ discounts: [{ coupon: 'cp' }] }),
+      expect.anything(),
+    );
+    expect(prisma.proOffer.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ status: 'REDEEMED' }) }),
+    );
   });
 });
 

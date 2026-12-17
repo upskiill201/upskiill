@@ -7,6 +7,7 @@ import {
   HttpCode,
   HttpStatus,
   Post,
+  Query,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -29,6 +30,7 @@ import { ProCatalogService } from './pro-catalog.service';
 import { ProCheckoutService } from './pro-checkout.service';
 import { ProMesombService } from './pro-mesomb.service';
 import { offerView, ProPaywallService } from './pro-paywall.service';
+import { isFoundingMember } from './founding-offer';
 import { bannerFor } from './pro-status';
 import { ProWebhookService } from './pro-webhook.service';
 import { isProEnabled, PRO_PRICES_MINOR, PRO_TRIAL_DAYS } from './pro.config';
@@ -72,13 +74,18 @@ export class ProController {
     private readonly client: StripeProClient,
   ) {}
 
-  /** Plans and what this viewer is eligible for. Anonymous viewers get prices only. */
+  /**
+   * Plans and what this viewer is eligible for. Anonymous viewers get prices
+   * only. `show=1` comes only from the paywall as it opens: that is the
+   * moment a learner sees the founding price, so it starts their 24 hours.
+   */
   @Throttle({ default: { limit: 60, ttl: 60000 } })
   @UseGuards(OptionalJwtAuthGuard)
   @Get('plans')
-  async plans(@Req() req: Request & { user?: { id: string } | null }) {
+  async plans(@Req() req: Request & { user?: { id: string } | null }, @Query('show') show?: string) {
     const userId = req.user?.id ?? null;
-    const [trialEligible, offer, renewals] = userId
+    if (userId && show === '1' && isProEnabled()) await this.paywall.startFoundingOffer(userId);
+    const [trialEligible, offer, renewals, foundingMember] = userId
       ? await Promise.all([
           this.checkout.trialEligibleForUser(userId),
           this.paywall.activeOffer(userId),
@@ -90,8 +97,9 @@ export class ProController {
             orderBy: { currentPeriodEnd: 'asc' },
             take: 10,
           }),
+          isFoundingMember(this.prisma, userId),
         ])
-      : [true, null, []];
+      : [true, null, [], false];
     return {
       enabled: isProEnabled(),
       checkoutReady: this.client.ready,
@@ -102,6 +110,8 @@ export class ProController {
       offer: offer ? offerView(offer) : null,
       courseRenewals: renewals.map((r) => ({ title: r.course.title, renewsAt: r.currentPeriodEnd })),
       mobileMoney: { enabled: true, trial: false, autoRenew: false },
+      // Founding members keep their price on every Mobile Money payment.
+      foundingMember,
     };
   }
 

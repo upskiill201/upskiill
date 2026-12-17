@@ -3,7 +3,8 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { ExitSurveyReason, Prisma, ProOffer, ProPlan } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { activeExitOffer, getOrCreateExitOffer } from './exit-offer';
-import { PRO_PRICES_MINOR } from './pro.config';
+import { activeFoundingOffer, getOrCreateFoundingOffer } from './founding-offer';
+import { discountedMinor, isFoundingOfferKind, PRO_PRICES_MINOR } from './pro.config';
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -25,21 +26,39 @@ export type ExitRoute = 'DISCOUNT_OFFER' | 'MONTHLY_PLAN' | 'PROOF' | 'LET_IN' |
 
 export interface OfferView {
   id: string;
+  /** FOUNDING: any plan, for as long as they stay. EXIT: yearly, first year only. */
+  kind: 'FOUNDING' | 'EXIT';
   plan: ProPlan;
+  /** Plans the discount applies to. */
+  plans: ProPlan[];
   percentOff: number;
+  /** True when the discount stays on every renewal. */
+  forever: boolean;
   firstYearMinor: number;
   renewalMinor: number;
+  /** Full and discounted price for each plan the offer covers. */
+  prices: Partial<Record<ProPlan, { fullMinor: number; offerMinor: number }>>;
   expiresAt: Date;
 }
 
 export function offerView(offer: ProOffer): OfferView {
-  const full = PRO_PRICES_MINOR[offer.plan];
+  const founding = isFoundingOfferKind(offer.kind);
+  const plans: ProPlan[] = founding ? ['YEARLY', 'MONTHLY'] : [offer.plan];
+  const prices: OfferView['prices'] = {};
+  for (const p of plans) {
+    prices[p] = { fullMinor: PRO_PRICES_MINOR[p], offerMinor: discountedMinor(p, offer.percentOff) };
+  }
+  const discounted = discountedMinor(offer.plan, offer.percentOff);
   return {
     id: offer.id,
+    kind: founding ? 'FOUNDING' : 'EXIT',
     plan: offer.plan,
+    plans,
     percentOff: offer.percentOff,
-    firstYearMinor: Math.round(full * (1 - offer.percentOff / 100)),
-    renewalMinor: full,
+    forever: founding,
+    firstYearMinor: discounted,
+    renewalMinor: founding ? discounted : PRO_PRICES_MINOR[offer.plan],
+    prices,
     expiresAt: offer.expiresAt,
   };
 }
@@ -71,9 +90,19 @@ export class ProPaywallService {
     private readonly events: EventEmitter2,
   ) {}
 
-  /** The learner's live exit offer, if they have one. */
-  activeOffer(userId: string): Promise<ProOffer | null> {
-    return activeExitOffer(this.prisma, userId);
+  /** The learner's live offer: the founding price first, else an exit offer. */
+  async activeOffer(userId: string): Promise<ProOffer | null> {
+    return (await activeFoundingOffer(this.prisma, userId)) ?? activeExitOffer(this.prisma, userId);
+  }
+
+  /**
+   * Starts the learner's 24-hour founding window, called only when the
+   * paywall is about to show them the founding price. Once ever.
+   */
+  async startFoundingOffer(userId: string): Promise<ProOffer | null> {
+    const { offer, created } = await getOrCreateFoundingOffer(this.prisma, userId);
+    if (offer && created) this.events.emit('pro.founding_offer_shown', { userId, offerId: offer.id });
+    return offer;
   }
 
   /**
@@ -141,7 +170,10 @@ export class ProPaywallService {
       this.events.emit('pro.checkout_abandoned', { userId, attemptId, plan: attempt.plan });
     }
     const chosen = (attempt?.plan ?? (plan === 'MONTHLY' ? 'MONTHLY' : 'YEARLY')) as ProPlan;
-    const offer = chosen === 'YEARLY' ? await this.getOrCreateExitOffer(userId) : null;
+    // A live founding price covers both plans; otherwise the exit offer (yearly only).
+    const offer =
+      (await activeFoundingOffer(this.prisma, userId)) ??
+      (chosen === 'YEARLY' ? await this.getOrCreateExitOffer(userId) : null);
     return {
       type: 'RECOVERY',
       plan: chosen,
@@ -160,7 +192,12 @@ export class ProPaywallService {
       return { route: existing.route as ExitRoute, offer: offer ? offerView(offer) : null, remindAt: existing.remindAt };
     }
 
-    const offer = input.reason === 'TOO_EXPENSIVE' ? await this.getOrCreateExitOffer(userId) : null;
+    // "Too expensive" while the founding window runs: show that price again
+    // rather than stacking a second discount on top of it.
+    const offer =
+      input.reason === 'TOO_EXPENSIVE'
+        ? ((await activeFoundingOffer(this.prisma, userId)) ?? (await this.getOrCreateExitOffer(userId)))
+        : null;
     const route = routeExitReason(input.reason, !!offer);
     const remindAt = route === 'REMINDER' ? new Date(Date.now() + 24 * HOUR_MS) : null;
 

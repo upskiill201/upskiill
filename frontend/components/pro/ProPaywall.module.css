@@ -1202,3 +1202,57 @@
   border-radius: 999px;
   background: var(--border);
 }
+
+/* ─── Founding member price (founder, 2026-12-17) ─────────────────────── */
+
+.founding {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 2px solid var(--pw-gold);
+  background: var(--pw-gold-wash);
+  box-shadow: 0 4px 0 var(--pw-gold);
+}
+
+.foundingArt {
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.foundingText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.foundingKicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pw-gold-deep);
+}
+
+.foundingLine {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--pw-ink);
+}
+
+.foundingTimer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--pw-ink);
+}
+
+.foundingEnded {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--pw-soft);
+}

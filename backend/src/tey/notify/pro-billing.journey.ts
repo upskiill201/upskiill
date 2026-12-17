@@ -380,7 +380,7 @@ export class ProBillingJourney {
         if (!sub || sub.status !== 'TRIALING' || !sub.trialEnd || sub.trialEnd <= now) return skip('NOT_TRIALING');
         if (sub.cancelAtPeriodEnd) return skip('WONT_CHARGE');
         const offer = sub.offerId
-          ? await this.prisma.proOffer.findUnique({ where: { id: sub.offerId }, select: { plan: true, percentOff: true } })
+          ? await this.prisma.proOffer.findUnique({ where: { id: sub.offerId }, select: { plan: true, percentOff: true, kind: true } })
           : null;
         copy = proBillingPush('trial-reminder', {
           amount: formatUsd(chargeAfterTrialMinor(sub.plan, offer)),

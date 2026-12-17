@@ -1,9 +1,11 @@
 import { ConflictException, Injectable, ServiceUnavailableException } from '@nestjs/common';
 import type { ProPlan } from '@prisma/client';
 import { MesombProvider } from '../payment/providers/mesomb.provider';
+import { PrismaService } from '../prisma/prisma.service';
+import { isLive } from './founding-offer';
 import { ProAccessService } from './pro-access.service';
 import { PRO_MESOMB_SENTINEL, ProGrantService } from './pro-grant.service';
-import { isProEnabled, PRO_PRICES_MINOR } from './pro.config';
+import { discountedMinor, isProEnabled, PRO_FOUNDING_OFFER, PRO_PRICES_MINOR } from './pro.config';
 
 /**
  * Prepaid Pro over Mobile Money: a month or a year up front, no trial (a
@@ -14,6 +16,7 @@ import { isProEnabled, PRO_PRICES_MINOR } from './pro.config';
 @Injectable()
 export class ProMesombService {
   constructor(
+    private readonly prisma: PrismaService,
     private readonly mesomb: MesombProvider,
     private readonly access: ProAccessService,
     private readonly grants: ProGrantService,
@@ -33,24 +36,38 @@ export class ProMesombService {
       throw new ConflictException({ code: 'ALREADY_PRO', message: "You're already on Teyro Pro." });
     }
 
-    const priceUsd = PRO_PRICES_MINOR[input.plan] / 100;
+    // The founding price: inside their 24 hours, or a founding member paying
+    // again (Mobile Money never renews by itself, so every payment is a renewal).
+    const founding = await this.prisma.proOffer.findUnique({
+      where: { userId_kind: { userId, kind: PRO_FOUNDING_OFFER.kind } },
+    });
+    const foundingPrice = !!founding && (founding.status === 'REDEEMED' || isLive(founding));
+    const amountUsdMinor = foundingPrice
+      ? discountedMinor(input.plan, founding.percentOff)
+      : PRO_PRICES_MINOR[input.plan];
+
     const result = await this.mesomb.createSubscription({
       userId,
       courseId: PRO_MESOMB_SENTINEL,
       plan: input.plan,
-      price: priceUsd,
+      price: amountUsdMinor / 100,
       phone: input.phone,
       service: input.service,
       country: input.country,
+      // Rides in the collect reference so the webhook can mark the offer used.
+      ...(foundingPrice
+        ? { couponId: founding.id, couponDiscountUsd: (PRO_PRICES_MINOR[input.plan] - amountUsdMinor) / 100 }
+        : {}),
     });
 
     if (result.status === 'ACTIVE' && result.subscriptionId) {
       await this.grants.grantMesombPro({
         userId,
         plan: input.plan,
-        amountUsdMinor: PRO_PRICES_MINOR[input.plan],
+        amountUsdMinor,
         providerReference: result.subscriptionId,
       });
+      if (foundingPrice) await this.grants.redeemFoundingOffer(userId, founding.id);
       return { status: 'ACTIVE' as const, message: 'Payment confirmed. Welcome to Teyro Pro!' };
     }
     return { status: 'PENDING' as const, message: result.message };

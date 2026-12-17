@@ -65,8 +65,8 @@ export interface ProBillingEmailData {
   actionUrl?: string;
   /** Prepaid days left: 3 or 1. */
   daysLeft?: number;
-  /** A real, unexpired exit offer the learner still holds. */
-  offer?: { percentOff: number; endsAt: string };
+  /** A real, unexpired offer the learner still holds (forever = founding price). */
+  offer?: { percentOff: number; endsAt: string; forever?: boolean };
   /** Never had a trial, so the 7-day free trial is still theirs. */
   trialAvailable?: boolean;
   /** The cancellation was made during the trial. */
@@ -82,6 +82,13 @@ export const PRO_BENEFITS = [
   'Unlimited hearts, so mistakes never stop you',
   'A free streak repair every month',
 ];
+
+/** The line about an offer the learner still holds, true to its kind. */
+export function offerLine(offer: { percentOff: number; endsAt: string; forever?: boolean }): string {
+  return offer.forever
+    ? `Your <strong>founding price, ${offer.percentOff}% off for as long as you stay,</strong> is still yours until ${escapeHtml(offer.endsAt)}.`
+    : `Your <strong>${offer.percentOff}% off the first year</strong> is still yours until ${escapeHtml(offer.endsAt)}.`;
+}
 
 export function renderProBillingEmail(
   kind: ProBillingEmailKind,
@@ -250,7 +257,7 @@ export function renderProBillingEmail(
         ${teySays(`You were one step away, ${name}.`)}
         ${paragraph(`Your ${escapeHtml(plan)}plan is saved. Here's what's waiting:`)}
         ${bulletList(PRO_BENEFITS.map(escapeHtml))}
-        ${d.offer ? paragraph(`Your <strong>${d.offer.percentOff}% off the first year</strong> is still yours until ${escapeHtml(d.offer.endsAt)}.`) : ''}
+        ${d.offer ? paragraph(offerLine(d.offer)) : ''}
         ${d.trialAvailable ? paragraph('And it starts with a 7-day free trial. Cancel before it ends and you pay nothing.') : ''}
         ${ctaButton('Pick up where I left off', pro)}
         ${teySignOff()}

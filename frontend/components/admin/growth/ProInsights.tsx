@@ -90,6 +90,8 @@ interface ProInsights {
     freeText: { reason: string; text: string; at: string; name: string | null; userId: string }[];
   };
   offers: { shown: number; redeemed: number; expired: number; open: number; redeemPct: number };
+  /** The Christmas founding price, counted apart from the exit offer. */
+  foundingOffers?: { shown: number; redeemed: number; expired: number; open: number; redeemPct: number };
   checkout: { attempts: number; succeeded: number; failed: number; abandoned: number; recovered: number; declines: { code: string; count: number }[] };
   subscriberList: {
     id: string;
@@ -173,7 +175,7 @@ export function ProInsights() {
   if (error && !data) return <LoadError onRetry={() => void mutate()} />;
   if (!data) return <Skeleton />;
 
-  const { now: live, money: m, trials, checkout, offers } = data;
+  const { now: live, money: m, trials, checkout, offers, foundingOffers: founding } = data;
   const period = periodOf(range);
   const within = range === 'today' ? 'today' : `in the ${period}`;
   const plan = (p: string) => live.byPlan.find((x) => x.plan === p)?.count ?? 0;
@@ -364,6 +366,28 @@ export function ProInsights() {
       </div>
 
       <div className={h.grid2}>
+        {founding && (
+          <Panel title="Founding member price" note="30% off for as long as they stay, 24 hours per learner, until Dec 31">
+            <div className={h.bigNums}>
+              <span className={h.bigNum}>
+                <strong style={{ color: 'var(--color-brand)' }}>{compact(founding.shown)}</strong>
+                <span>Shown</span>
+                <em>this period</em>
+              </span>
+              <span className={h.bigNum}>
+                <strong style={{ color: 'var(--success-green)' }}>{founding.redeemPct}%</strong>
+                <span>Took it</span>
+                <em>{founding.redeemed} people</em>
+              </span>
+              <span className={h.bigNum}>
+                <strong style={{ color: 'var(--text-secondary)' }}>{compact(founding.open)}</strong>
+                <span>Timer running</span>
+                <em>{founding.expired} ran out</em>
+              </span>
+            </div>
+          </Panel>
+        )}
+
         <Panel title="The one-time offer" note="30% off the first year, once per person ever, for 24 hours">
           <div className={h.bigNums}>
             <span className={h.bigNum}>

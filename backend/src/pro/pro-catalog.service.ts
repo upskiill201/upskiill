@@ -1,8 +1,11 @@
 import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import type { ProPlan } from '@prisma/client';
 import {
+  isFoundingOfferKind,
   PRO_EXIT_COUPON_ID,
   PRO_EXIT_OFFER,
+  PRO_FOUNDING_COUPON_ID,
+  PRO_FOUNDING_OFFER,
   PRO_PORTAL_CONFIG_KEY,
   PRO_PRICE_LOOKUP_KEYS,
   PRO_PRICES_MINOR,
@@ -75,6 +78,26 @@ export class ProCatalogService {
       });
     }
     return coupon.id;
+  }
+
+  /**
+   * The founding coupon, checked to be the promised one: valid, never above
+   * 30%, and "forever" so the price really holds for as long as they stay.
+   */
+  async foundingCouponId(): Promise<string> {
+    const coupon = await this.client.stripe.coupons.retrieve(PRO_FOUNDING_COUPON_ID);
+    if (!coupon.valid || (coupon.percent_off ?? 0) > PRO_FOUNDING_OFFER.percentOff || coupon.duration !== 'forever') {
+      throw new ServiceUnavailableException({
+        code: 'PRO_OFFER_UNAVAILABLE',
+        message: 'This offer is not available right now.',
+      });
+    }
+    return coupon.id;
+  }
+
+  /** The Stripe coupon for an offer row, by its kind. */
+  couponIdFor(kind: string): Promise<string> {
+    return isFoundingOfferKind(kind) ? this.foundingCouponId() : this.exitCouponId();
   }
 
   async portalConfigurationId(): Promise<string | null> {

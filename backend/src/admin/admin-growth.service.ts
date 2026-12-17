@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { PRO_FOUNDING_OFFER } from '../pro/pro.config';
 import { toRange, type InsightRange, type Stat } from './admin-insights.service';
 
 /**
@@ -736,12 +737,12 @@ export class AdminGrowthService {
           SELECT r.reason::text AS reason, r."freeText" AS text, r."createdAt" AS at, u."fullName" AS name, r."userId" AS user_id
           FROM exit_survey_responses r LEFT JOIN "User" u ON u.id = r."userId"
           WHERE r."freeText" IS NOT NULL AND r."freeText" <> '' ORDER BY r."createdAt" DESC LIMIT 12`),
-        this.q<{ shown: bigint; redeemed: bigint; expired: bigint; open: bigint }>(Prisma.sql`
-          SELECT COUNT(*) AS shown,
+        this.q<{ founding: boolean; shown: bigint; redeemed: bigint; expired: bigint; open: bigint }>(Prisma.sql`
+          SELECT (kind = ${PRO_FOUNDING_OFFER.kind}) AS founding, COUNT(*) AS shown,
             COUNT(*) FILTER (WHERE status = 'REDEEMED') AS redeemed,
             COUNT(*) FILTER (WHERE status = 'EXPIRED' OR (status = 'OFFERED' AND "expiresAt" < now())) AS expired,
             COUNT(*) FILTER (WHERE status = 'OFFERED' AND "expiresAt" >= now()) AS open
-          FROM pro_offers WHERE "offeredAt" >= ${since}`),
+          FROM pro_offers WHERE "offeredAt" >= ${since} GROUP BY 1`),
         this.q<{ status: string; c: bigint; recovered: bigint }>(Prisma.sql`
           SELECT status::text AS status, COUNT(*) AS c, COUNT(*) FILTER (WHERE "recoveredAt" IS NOT NULL) AS recovered
           FROM pro_checkout_attempts WHERE "createdAt" >= ${since} GROUP BY 1`),
@@ -822,7 +823,9 @@ export class AdminGrowthService {
 
       const checkoutTotal = checkouts.reduce((s, r) => s + n(r.c), 0);
       const by = (st: string) => n(checkouts.find((r) => r.status === st)?.c);
-      const o = offers[0];
+      // Exit offers and the founding price are counted apart (founder, 2026-12-17).
+      const o = offers.find((r) => !r.founding);
+      const f = offers.find((r) => r.founding);
 
       return {
         range,
@@ -865,6 +868,13 @@ export class AdminGrowthService {
           expired: n(o?.expired),
           open: n(o?.open),
           redeemPct: pct(n(o?.redeemed), n(o?.shown)),
+        },
+        foundingOffers: {
+          shown: n(f?.shown),
+          redeemed: n(f?.redeemed),
+          expired: n(f?.expired),
+          open: n(f?.open),
+          redeemPct: pct(n(f?.redeemed), n(f?.shown)),
         },
         checkout: {
           attempts: checkoutTotal,
