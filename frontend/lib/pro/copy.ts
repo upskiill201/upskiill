@@ -40,6 +40,11 @@ export interface PaywallContext {
   tasteStarted?: boolean;
   /** Their free trial ended without a payment (the app's Pro lock). */
   trialEnded?: boolean;
+  /**
+   * When they chose to learn in onboarding, as a phrase: "every evening".
+   * Absent when they picked "any time".
+   */
+  when?: string | null;
 }
 
 export interface PaywallValue {
@@ -69,7 +74,7 @@ export function headlineFor(moment: PaywallMoment, ctx: PaywallContext): { title
       return {
         title: ctx.goal ? `${name ? `${name}, your` : 'Your'} plan to ${ctx.goal} is ready` : `${name ? `${name}, your` : 'Your'} plan is ready`,
         sub: ctx.tasteStarted
-          ? `Your streak has started. Start your free trial to keep it going, finish lesson 1 and get all of ${course ?? 'every course'}.`
+          ? `Your streak has started. Unlock your plan to keep it going and get all of ${course ?? 'every course'}.`
           : course
           ? ctx.value?.story
             ? `All of ${course}, written like a story you'll want to finish, with practice you do yourself.`
@@ -125,51 +130,81 @@ export function headlineFor(moment: PaywallMoment, ctx: PaywallContext): { title
   }
 }
 
-/** Benefits as results, in the order that matters for this moment. */
+/**
+ * Benefits as outcomes, in the order that matters for this moment
+ * (founder, 2026-12-18): there is no free plan, so nothing here compares
+ * with one. Each title is what the learner gets; each body is how Teyro gets
+ * them there. In onboarding the list is their plan: their goal, their course,
+ * their minutes and reminder time.
+ */
 export function benefitsFor(moment: PaywallMoment, ctx: PaywallContext = {}): { key: string; title: string; body: string }[] {
   const course = ctx.courseTitle?.trim();
+  const goal = ctx.goal?.trim();
+  const minutes = ctx.value?.minutesPerDay;
+  const when = ctx.when?.trim();
+  const pace = minutes ? `${minutes} minutes ${when || 'a day'}` : 'A few minutes a day';
   const all = {
+    plan: {
+      key: 'plan',
+      title: goal ? `A clear plan to ${goal}` : course ? `All of ${course}` : 'A course built around you',
+      body: course
+        ? `Every lesson of ${course}, starting at your level and built from your answers.`
+        : 'Every lesson starts at your level and is built from your answers.',
+    },
     courses: {
       key: 'courses',
-      title: 'Learn anything on Teyro',
-      body: 'Every course, including ones from creators. New ones as they launch.',
+      title: 'Every course on Teyro',
+      body: 'Coding, AI, money, leadership and more, including courses from creators.',
     },
-    limit: {
-      key: 'limit',
-      title: 'Learn as much as you want',
-      body: 'No daily lesson limit. Binge a chapter when you have the time.',
+    habit: {
+      key: 'habit',
+      title: 'Learning becomes a daily habit',
+      body: `${pace}, a reminder from Tey at your time and a streak you won't want to break.`,
     },
-    hearts: {
-      key: 'hearts',
-      title: 'Mistakes never stop you',
-      body: 'Unlimited hearts, so you can try, fail and try again.',
+    practice: ctx.value?.story
+      ? {
+          key: 'practice',
+          title: 'Lessons you want to finish',
+          body: 'Each one reads like a story, then has you use the idea straight away, so it stays with you.',
+        }
+      : {
+          key: 'practice',
+          title: 'You can actually do it',
+          body: 'Every lesson has you use the idea straight away and explain it back, so it stays with you after the lesson.',
+        },
+    certificate: {
+      key: 'certificate',
+      title: 'Proof you can show',
+      body: `Finish ${course ? 'the course' : 'a course'} and get a certificate with your name, ready to add to LinkedIn.`,
     },
-    streak: {
-      key: 'streak',
-      title: 'Your streak is protected',
-      body: 'A free streak repair every month if life gets in the way.',
+    people: {
+      key: 'people',
+      title: 'You keep showing up',
+      body: 'Weekly leagues, friends to race and a course community make skipping feel like missing out.',
+    },
+    limits: {
+      key: 'limits',
+      title: goal || course ? 'Nothing stops your plan' : 'Nothing stops you',
+      body: 'No daily limit, unlimited hearts and a free streak repair every month, so one bad day never undoes your progress.',
     },
   };
   switch (moment) {
     case 'ONBOARDING':
-      // Their course first: what Pro means for the goal they just set.
-      return course
-        ? [
-            { key: 'course', title: `All of ${course}`, body: 'Every chapter, start to finish. Free covers one chapter.' },
-            { ...all.limit, body: 'Free is two lessons a day. With Pro, keep going as long as you like.' },
-            all.hearts,
-            all.streak,
-            { ...all.courses, title: 'Every other course too' },
-          ]
-        : [all.courses, all.limit, all.hearts, all.streak];
+      // Their plan first: the paywall unlocks the plan they just built.
+      return [all.plan, all.habit, all.practice, all.certificate, all.people, all.limits];
     case 'DAILY_LIMIT':
-      return [all.limit, all.courses, all.hearts, all.streak];
     case 'OUT_OF_HEARTS':
-      return [all.hearts, all.limit, all.courses, all.streak];
     case 'STREAK_REPAIR':
-      return [all.streak, all.limit, all.hearts, all.courses];
+      return [all.limits, course ? all.plan : all.courses, all.habit, all.practice, all.people];
+    case 'LOCKED_LESSON':
+    case 'AFTER_SUCCESS':
+      return course
+        ? [all.plan, all.practice, all.certificate, all.courses, all.limits]
+        : [all.courses, all.practice, all.certificate, all.habit, all.limits];
     default:
-      return [all.courses, all.limit, all.hearts, all.streak];
+      return course
+        ? [all.plan, all.habit, all.practice, all.certificate, all.people, all.limits]
+        : [all.courses, all.habit, all.practice, all.certificate, all.people, all.limits];
   }
 }
 
@@ -179,6 +214,7 @@ export function planLabel(plan: ProPlan): string {
 
 /** What the main button says: exactly what happens next. */
 export function ctaFor(opts: { trial: boolean; trialDays: number; plan: ProPlan; dueTodayMinor: number }): string {
-  if (opts.trial) return 'Start my free trial';
+  // Founder, 2026-12-18: say the price of today, not "free trial".
+  if (opts.trial) return `Try for ${formatPrice(0)}`;
   return `Subscribe for ${formatPrice(opts.dueTodayMinor)}`;
 }

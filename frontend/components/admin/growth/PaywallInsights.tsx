@@ -111,7 +111,7 @@ function describe(e: SessionEvent): string {
     case 'PLAN_SELECT':
       return `Switched to ${plan ?? 'a plan'}`;
     case 'CTA_TAP':
-      return m.enabled === false ? `Tapped Start (${plan}) while card payments were off` : `Tapped Start my free trial (${plan})`;
+      return m.enabled === false ? `Tapped Start (${plan}) while card payments were off` : `Tapped Try for $0.00 (${plan})`;
     case 'SHEET_OPEN':
       return `Card form opened (${plan})`;
     case 'SHEET_CLOSE':

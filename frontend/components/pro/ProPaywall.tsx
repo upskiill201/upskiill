@@ -113,11 +113,13 @@ type View =
 const TEY = '/User onbarding Assets/tey';
 /** Teyro's own illustrations (components/art), never a stock icon. */
 const BENEFIT_ART: Record<string, ArtName> = {
-  course: 'trophy',
+  plan: 'target',
   courses: 'books',
-  limit: 'infinity',
-  hearts: 'heart',
-  streak: 'shield',
+  habit: 'calendar',
+  practice: 'bulb',
+  certificate: 'certificate',
+  people: 'friends',
+  limits: 'infinity',
 };
 
 const REASONS: { reason: ExitReason; label: string; art: ArtName }[] = [
@@ -714,8 +716,8 @@ export default function ProPaywall({
                 </motion.section>
               )}
 
-              <section aria-label="What Pro gives you">
-                {value && <p className={styles.kicker}>What Pro gives you</p>}
+              <section aria-label="What you unlock today">
+                {value && <p className={styles.kicker}>What you unlock today</p>}
                 <ul className={styles.benefits}>
                   {benefits.map((b, i) => {
                     const art = BENEFIT_ART[b.key] ?? 'spark';

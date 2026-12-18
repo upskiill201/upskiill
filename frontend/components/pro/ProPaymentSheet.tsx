@@ -461,7 +461,7 @@ function SheetBody({ sheet, moment, paywallSessionId, onClose, onSuccess, onFail
         disabled={!stripe || !ready || busy}
         onClick={() => void pay()}
       >
-        {busy ? 'Checking your card…' : sheet.trial ? 'Start my free trial' : `Pay ${formatPrice(sheet.amountMinor)}`}
+        {busy ? 'Checking your card…' : sheet.trial ? `Try for ${formatPrice(0)}` : `Pay ${formatPrice(sheet.amountMinor)}`}
       </button>
       {slow && (
         <p className={styles.sheetWait} role="status">
