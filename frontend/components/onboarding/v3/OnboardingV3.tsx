@@ -629,12 +629,15 @@ export default function OnboardingV3() {
   }
 
   if (step === 'paywall') {
+    const time = TIME_OPTIONS.find((t) => t.id === answers.preferredTime)?.label.toLowerCase();
     return (
       <ProPaywall
         moment="ONBOARDING"
         context={{
           name,
           goal: goal?.phrase,
+          // Same phrase as the plan screen: "every evening", none for "any time".
+          when: time && answers.preferredTime !== 'no-preference' ? `every ${time}` : null,
           courseTitle: course?.title,
           tasteStarted: !!answers.lesson?.taste,
           // The value story built across onboarding, repeated where it closes.
