@@ -366,7 +366,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 ### Python for Beginners ([course](https://www.teyro.app/courses/python-for-beginners))
 
 - [10 Python Projects for Beginners (With Steps to Build Each)](https://www.teyro.app/blog/python-projects-for-beginners)
-- [Best Apps to Learn Python on Your Phone (2026 Honest Picks)](https://www.teyro.app/blog/best-apps-to-learn-python)
+- [6 Best Apps to Learn Python in 2026 (Free Options First)](https://www.teyro.app/blog/best-apps-to-learn-python)
 - [Best Programming Language to Learn in 2027 (for Your Goal)](https://www.teyro.app/blog/best-programming-language-to-learn-in-2027)
 - [Common Python Errors for Beginners and How to Fix Them](https://www.teyro.app/blog/common-python-errors)
 - [High-Income Skills to Learn in 2027 (Without a Degree)](https://www.teyro.app/blog/high-income-skills-to-learn-in-2027)
@@ -389,7 +389,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [Bolt.new: Build Full-Stack Apps in the Browser With AI](https://www.teyro.app/blog/bolt-new-ai-builder)
 - [How to Build an App Without Coding (Using AI, Step by Step)](https://www.teyro.app/blog/how-to-build-an-app-without-coding)
 - [How to Deploy an App You Built With AI: A Step-by-Step Guide](https://www.teyro.app/blog/deploy-ai-built-app)
-- [Lovable AI App Builder: What It Is and What It's Good For](https://www.teyro.app/blog/lovable-ai-app-builder)
+- [Lovable AI Explained: How the App Builder Works, Tips and Limits](https://www.teyro.app/blog/lovable-ai-app-builder)
 - [No-Code vs Vibe Coding: Which Is Right for Your App Idea?](https://www.teyro.app/blog/no-code-vs-vibe-coding)
 - [Replit Agent: Build and Deploy Apps From a Prompt](https://www.teyro.app/blog/replit-agent-overview)
 - [Supabase for Beginners: A Backend for Your AI-Built App](https://www.teyro.app/blog/supabase-for-beginners)
