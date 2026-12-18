@@ -45,6 +45,7 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2026-12-16 | 2026-11-17 to 2026-12-14 | 614 | 21.9 | 28.3 | 142,376 | 0.43% | 12.0 |
 | 2026-12-17 | 2026-11-18 to 2026-12-15 | 634 | 22.6 | 30.7 | 145,511 | 0.44% | 12.0 |
+| 2026-12-18 | 2026-11-19 to 2026-12-16 | 651 | 23.3 | 30.6 | 152,019 | 0.43% | 12.05 |
 
 ## Pages changed (do not re-touch within 28 days)
 
@@ -79,3 +80,13 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-17 | /privacy, /terms, /creator-profile/* | Canonical added |
 | 2026-12-17 | /launch, /components, /deck-shots, /loading-test | noindex |
 | 2026-12-17 | /blog/easy-python-games, best-coding-apps-for-beginners, brilliant-app-alternatives, teyro-vs-brilliant, how-to-learn-sql-for-beginners, sql-course-free-for-beginners | One internal link added |
+| 2026-12-18 | /blog/how-to-improve-kickboxing-skills | Title + description |
+| 2026-12-18 | /blog/skill-meaning-in-hindi-and-types | Title + description |
+| 2026-12-18 | /blog/lovable-ai-app-builder | Title + description |
+| 2026-12-18 | /alternatives/coursera-alternatives, /alternatives/codecademy-alternatives | Title + description (altMeta) |
+| 2026-12-18 | /blog/best-apps-to-learn-python | Strengthened, new title |
+| 2026-12-18 | /blog/duolingo-for-coding | New |
+| 2026-12-18 | /blog/is-codecademy-worth-it | New |
+| 2026-12-18 | /blog/codecademy-vs-freecodecamp | New |
+| 2026-12-18 | /blog/apps-like-imprint | New |
+| 2026-12-18 | /blog/duolingo-for-python, teyro-vs-codecademy, apps-like-duolingo-for-professional-skills | One internal link added |

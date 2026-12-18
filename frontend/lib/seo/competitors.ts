@@ -60,6 +60,11 @@ export interface Competitor {
   /** The Teyro feature that answers the main reason people leave */
   visual: VisualKey;
   faq: { question: string; answer: string }[];
+  /**
+   * Search-led title and description for the "X alternatives" page, when the
+   * default template doesn't echo what people type. `{year}` becomes the year.
+   */
+  altMeta?: { title: string; description: string };
 }
 
 export const TEYRO_FACTS: CompetitorFacts = {
@@ -347,6 +352,11 @@ export const COMPETITORS: Competitor[] = [
       { id: 'mimo', name: 'Mimo', bestFor: 'Mobile coding paths', why: 'Phone-first coding with an in-app editor.' },
       { id: 'coursera', name: 'Coursera', bestFor: 'Recognised certificates', why: 'Professional certificates from companies and universities.' },
     ],
+    altMeta: {
+      title: 'Codecademy Alternatives in {year}: 4 Picks, Free Ones First',
+      description:
+        'Codecademy alternatives ranked by why you are leaving: freeCodeCamp (free), Teyro (free to start, short daily lessons), Mimo and Coursera.',
+    },
     visual: 'phone',
     faq: [
       {
@@ -473,6 +483,11 @@ export const COMPETITORS: Competitor[] = [
       { id: 'udemy', name: 'Udemy', bestFor: 'Cheap one-off courses', why: 'Buy a single course on sale and keep it forever.' },
       { id: 'linkedin-learning', name: 'LinkedIn Learning', bestFor: 'Business skills', why: 'Short video courses with profile-ready certificates.' },
     ],
+    altMeta: {
+      title: 'Cheaper Coursera Alternatives in {year}: 4 Honest Picks',
+      description:
+        'Cheaper Coursera alternatives compared: edX, Teyro (free to start for coding and AI), Udemy and LinkedIn Learning, with when Coursera is still worth it.',
+    },
     visual: 'streak',
     faq: [
       {
@@ -735,12 +750,14 @@ export function resolveCompetitorSlug(
 
 export function competitorPageTitle(kind: CompetitorPageKind, c: Competitor): string {
   const year = new Date().getFullYear();
+  if (kind !== 'vs' && c.altMeta) return c.altMeta.title.replace('{year}', String(year));
   return kind === 'vs'
     ? `Teyro vs ${c.name}: Which Should You Use in ${year}?`
     : `Best ${c.name} Alternatives in ${year} (Honest Picks)`;
 }
 
 export function competitorPageDescription(kind: CompetitorPageKind, c: Competitor): string {
+  if (kind !== 'vs' && c.altMeta) return c.altMeta.description.replace('{year}', String(new Date().getFullYear()));
   return kind === 'vs'
     ? `Teyro vs ${c.name} compared on subjects, price, motivation and where each wins. Includes when you should stay with ${c.name}.`
     : `The best ${c.name} alternatives, ranked by what you are leaving for — with honest notes on where each one falls short.`;
