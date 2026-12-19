@@ -17,7 +17,10 @@ import { AnswerCard, LinkCards, SectionHead, SeoHeader } from '@/components/seo/
 import proseStyles from '@/app/blog/prose.module.css';
 import s from '@/components/seo/Seo.module.css';
 
-export const revalidate = 3600;
+// Content lives in the repo, so it only changes on deploy: build once, never
+// regenerate (hourly/daily ISR made every crawler visit rebuild the page and
+// pushed Teyro over Vercel Hobby's Active CPU and ISR write limits, Dec 2026).
+export const revalidate = false;
 export const dynamicParams = false;
 
 interface Props {

@@ -12,7 +12,10 @@ import { LinkCards, SectionHead } from '@/components/seo/Blocks';
 import { LEARN_MONEY_HUB, MONEY_TOPICS, moneyPath } from '@/lib/seo/learnMoney';
 import s from '@/components/seo/Seo.module.css';
 
-export const revalidate = 86400;
+// Content lives in the repo, so it only changes on deploy: build once, never
+// regenerate (hourly/daily ISR made every crawler visit rebuild the page and
+// pushed Teyro over Vercel Hobby's Active CPU and ISR write limits, Dec 2026).
+export const revalidate = false;
 
 const TITLE = 'Learn coding and AI online — by topic or by location | Teyro';
 const DESCRIPTION = `Learn coding and AI in ${TEYRO.dailyTime.split(' —')[0]}: web development, mobile apps, AI tools, AI agents and more. Pick a topic or find your city, state or country.`;

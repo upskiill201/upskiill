@@ -9,7 +9,10 @@ import { buildCanonical } from '@/lib/blog/site';
 import PostGrid from '@/components/features/blog/PostGrid';
 import styles from '../../BlogIndex.module.css';
 
-export const revalidate = 3600;
+// Content lives in the repo, so it only changes on deploy: build once, never
+// regenerate (hourly/daily ISR made every crawler visit rebuild the page and
+// pushed Teyro over Vercel Hobby's Active CPU and ISR write limits, Dec 2026).
+export const revalidate = false;
 // Registry-driven: only registered categories render; unknown slugs 404.
 export const dynamicParams = false;
 

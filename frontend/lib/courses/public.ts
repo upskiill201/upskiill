@@ -10,7 +10,9 @@ import { normalizeCourseCategory, type CreatorTrack } from '@/lib/creator/catego
  */
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
-const REVALIDATE = 300;
+// Hourly: the course pages and homepage rebuild at this pace (5 min used too
+// much of Vercel Hobby's Active CPU and ISR writes, Dec 2026).
+const REVALIDATE = 3600;
 
 export interface PublicCourseCard {
   id: string;

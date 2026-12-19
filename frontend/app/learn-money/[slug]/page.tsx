@@ -4,7 +4,10 @@ import { MoneyTopicPage, moneyTopicMetadata } from '@/components/seo/learn/Money
 import { MONEY_TOPICS, getMoneyTopic } from '@/lib/seo/learnMoney';
 
 // /learn-money/<topic>: one landing page per money course or topic guide.
-export const revalidate = 86400;
+// Content lives in the repo, so it only changes on deploy: build once, never
+// regenerate (hourly/daily ISR made every crawler visit rebuild the page and
+// pushed Teyro over Vercel Hobby's Active CPU and ISR write limits, Dec 2026).
+export const revalidate = false;
 export const dynamicParams = false;
 
 type Props = { params: Promise<{ slug: string }> };

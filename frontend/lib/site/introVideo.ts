@@ -9,7 +9,8 @@ export async function getIntroVideoId(): Promise<string | null> {
   if (!api) return null;
   try {
     const res = await fetch(`${api}/site/intro-video`, {
-      next: { revalidate: 60 },
+      // Hourly: this sets the homepage's rebuild pace.
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) return null;
