@@ -16,7 +16,8 @@ import { COURSE_SEO } from '@/lib/seo/courseSeo';
  * an account. An id or an old slug 301s to the current slug.
  */
 
-export const revalidate = 300;
+// Hourly (was 5 min; see lib/courses/public.ts).
+export const revalidate = 3600;
 
 interface Props {
   params: Promise<{ slug: string }>;

@@ -11,9 +11,10 @@ import BlogIndexClient from '@/components/features/blog/BlogIndexClient';
 import CtaBlock from '@/components/features/blog/CtaBlock';
 import styles from './BlogIndex.module.css';
 
-// Fully static with hourly ISR — new commits trigger a rebuild that
-// regenerates every page, so this mostly guards against stale CDN caches.
-export const revalidate = 3600;
+// Fully static: the posts live in the repo, so a deploy is the only thing that
+// changes this page. No ISR (hourly regeneration on every crawler visit pushed
+// Teyro over Vercel Hobby's Active CPU and ISR write limits, Dec 2026).
+export const revalidate = false;
 
 export const metadata: Metadata = {
   title: 'Teyro Blog — Learning Science, Study Tips & Skill Building',

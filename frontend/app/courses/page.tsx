@@ -21,7 +21,8 @@ import s from '@/components/seo/Seo.module.css';
  * each subject.
  */
 
-export const revalidate = 300;
+// Hourly (was 5 min; see lib/courses/public.ts).
+export const revalidate = 3600;
 
 const TITLE = 'Online Courses in Coding, AI, Money and More | Teyro';
 const DESCRIPTION = `Browse Teyro courses in coding, AI, data, personal finance, leadership, communication and more: short daily lessons, streaks and leagues. ${TEYRO.priceShort}.`;

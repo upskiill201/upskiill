@@ -23,8 +23,12 @@ import { GateLink } from '@/components/launch/GateLink';
 import proseStyles from '../prose.module.css';
 import styles from './PostPage.module.css';
 
-export const revalidate = 3600;
-export const dynamicParams = true;
+// Content lives in the repo, so it only changes on deploy: build once, never
+// regenerate (hourly/daily ISR made every crawler visit rebuild the page and
+// pushed Teyro over Vercel Hobby's Active CPU and ISR write limits, Dec 2026).
+export const revalidate = false;
+// Every post is known at build time; an unknown slug is a plain static 404.
+export const dynamicParams = false;
 
 interface PostPageProps {
   params: Promise<{ slug: string }>;

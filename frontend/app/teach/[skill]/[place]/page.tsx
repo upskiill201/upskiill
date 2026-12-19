@@ -36,7 +36,10 @@ import { AnswerCard, Callout, LinkCards, ListCard, SectionHead, SeoHeader } from
 import { APP_LAUNCHES, STUDIO_OPENS } from '@/lib/launch';
 import s from '@/components/seo/Seo.module.css';
 
-export const revalidate = 86400;
+// Content lives in the repo, so it only changes on deploy: build once, never
+// regenerate (hourly/daily ISR made every crawler visit rebuild the page and
+// pushed Teyro over Vercel Hobby's Active CPU and ISR write limits, Dec 2026).
+export const revalidate = false;
 export const dynamicParams = false;
 
 interface Props {

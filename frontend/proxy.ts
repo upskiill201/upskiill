@@ -185,8 +185,19 @@ function route(request: NextRequest): NextResponse {
   return NextResponse.next();
 }
 
+/**
+ * Where the proxy runs. On Vercel every matched request is a function call
+ * (Active CPU + invocations), so it is skipped wherever it has nothing to do:
+ * static files, PostHog's /ingest relay (every analytics event used to run it),
+ * the public content pages (blog, SEO and legal pages: no gate, no login wall),
+ * and social-card images. The teyro_country cookie it sets is only read by the
+ * browser, and is set on the next app page (onboarding, pricing, the app).
+ * `(?:/|$)` keeps `for` from matching `/forgot-password` and `blog` from
+ * matching anything but /blog and /blog/…; `/learn` itself (the lesson player)
+ * still runs the proxy. Dec 2026: Vercel Hobby Active CPU limit.
+ */
 export const config = {
   matcher: [
-    '/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)',
+    '/((?!api|ingest|_next/static|_next/image|favicon.ico|(?:blog|alternatives|features|for|learn-ai|learn-coding|learn-money|learn-online|privacy|terms)(?:/|$)|(?:s|c|i)/[^/]+/image|(?:.*/)?(?:opengraph|twitter)-image|.*\\..*).*)',
   ],
 };

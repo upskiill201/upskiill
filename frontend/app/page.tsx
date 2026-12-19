@@ -46,8 +46,11 @@ const baloo2 = Baloo_2({
   display: 'swap',
 });
 
-// The intro video link comes from HQ; refresh it every five minutes.
-export const revalidate = 300;
+// The intro video link and the course list come from HQ; rebuild at most
+// hourly. Five minutes (and the video fetch's 60 s, which set the real pace)
+// rebuilt the homepage up to every minute for crawlers, over Vercel Hobby's
+// Active CPU and ISR write limits (Dec 2026).
+export const revalidate = 3600;
 
 const TITLE = 'Teyro — The fun and effective way to learn skills';
 const DESCRIPTION =
