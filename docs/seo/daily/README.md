@@ -90,3 +90,8 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-18 | /blog/codecademy-vs-freecodecamp | New |
 | 2026-12-18 | /blog/apps-like-imprint | New |
 | 2026-12-18 | /blog/duolingo-for-python, teyro-vs-codecademy, apps-like-duolingo-for-professional-skills | One internal link added |
+| 2026-12-19 | /blog/udemy-for-students | Refreshed, new title + description |
+| 2026-12-19 | /blog/udemy-vs-coursera-which-is-better | Refreshed, new title + description, Python section |
+| 2026-12-19 | /alternatives/udemy-alternatives, /alternatives/pluralsight-alternatives | Title + description (altMeta) |
+| 2026-12-19 | /blog/is-coursera-plus-worth-it | New |
+| 2026-12-19 | /blog/sites-like-coursera, teyro-vs-coursera | One internal link added |

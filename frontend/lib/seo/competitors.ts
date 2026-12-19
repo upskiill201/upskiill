@@ -441,6 +441,13 @@ export const COMPETITORS: Competitor[] = [
       { id: 'skillshare', name: 'Skillshare', bestFor: 'Creative skills', why: 'Project-based classes in design, illustration and video.' },
       { id: 'linkedin-learning', name: 'LinkedIn Learning', bestFor: 'Business and soft skills', why: 'Certificates that sit on your LinkedIn profile.' },
     ],
+    // SEO daily 2026-12-19: "udemy competitors", "sites like udemy" landed on
+    // the retired 6-udemy-... URL (now a 308 here) at pos 9-18, this page at 21-70.
+    altMeta: {
+      title: 'Udemy Alternatives and Competitors in {year}: 4 Sites Like Udemy',
+      description:
+        'Sites like Udemy compared: Coursera for recognised certificates, Teyro for coding and AI you finish (free to start), Skillshare and LinkedIn Learning.',
+    },
     visual: 'method',
     faq: [
       {
@@ -714,6 +721,13 @@ export const COMPETITORS: Competitor[] = [
       { id: 'codecademy', name: 'Codecademy', bestFor: 'Interactive coding', why: 'Write code in the browser from the first lesson.' },
       teyroEntry('Daily coding and AI practice', 'Short lessons with a real habit loop. Free to start, no ads.'),
     ],
+    // SEO daily 2026-12-19: "pluralsight alternatives/alternative/competitor"
+    // ~280 impressions in 28 days at positions 14-28, 0 clicks.
+    altMeta: {
+      title: 'Pluralsight Alternatives and Competitors in {year}: 4 Honest Picks',
+      description:
+        'Pluralsight alternatives by what you need: Udemy for cheap one-off tech courses, Coursera for certificates, Codecademy, and Teyro (free to start).',
+    },
     visual: 'lesson',
     faq: [
       {
