@@ -658,37 +658,57 @@ export const COMPETITORS: Competitor[] = [
     id: 'grasshopper',
     name: 'Grasshopper',
     kind: 'coding app',
-    checked: '2026-09-28',
-    summary: 'Google’s free beginner coding app, which shut down in 2023.',
+    // SEO daily 2026-12-20: shutdown date checked on Android Police (Google's
+    // banner: "Grasshopper is shutting down on June 15, 2023") and Wikipedia.
+    // Many impressions on this page are for Grasshopper the business phone
+    // service, so the title and dek say "coding app" up front.
+    checked: '2026-12-20',
+    summary:
+      'Grasshopper was Google’s free learn-to-code app for beginners. Google shut it down on 15 June 2023. (This page is about the coding app, not the Grasshopper business phone service.)',
     facts: {
       subjects: 'JavaScript fundamentals',
       format: 'Puzzle-style mobile coding lessons',
       pricing: 'Was free',
-      platforms: 'Shut down in 2023',
+      platforms: 'Shut down on 15 June 2023',
       gamification: 'Achievements',
       certificates: 'None',
       community: 'None',
     },
     strengths: ['Friendly, free introduction to JavaScript', 'Great on a phone'],
-    weaknesses: ['No longer available'],
+    weaknesses: ['No longer available: the app and website closed in June 2023'],
     switchIf: ['You liked learning to code on your phone in short, game-like lessons'],
     stayIf: [],
     vsAnswer:
-      'Grasshopper, Google’s free coding app, shut down in 2023. Teyro is the closest replacement for what made it work: short, game-like coding lessons on your phone, free to start, with streaks, leagues and daily quests on top.',
+      'Grasshopper, Google’s free coding app, shut down on 15 June 2023. Teyro is the closest replacement for what made it work: short, game-like coding lessons on your phone, free to start, with streaks, leagues and daily quests on top.',
     altAnswer:
-      'Since Grasshopper shut down in 2023, the best replacements are Teyro for free, game-like coding lessons on your phone; Mimo for polished mobile coding paths; Sololearn for many languages and a community; and freeCodeCamp for a free, deeper curriculum on a laptop.',
+      'Grasshopper, Google’s learn-to-code app, shut down on 15 June 2023, so you need a new app to keep going. The best replacements are Teyro for short, game-like coding lessons on your phone (free to start); Mimo for polished mobile coding paths; Sololearn for many languages and a community; and freeCodeCamp for a free, deeper curriculum on a laptop.',
     alternatives: [
       teyroEntry('The closest replacement', 'Short, game-like coding lessons on your phone. Free to start, no ads.'),
       { id: 'mimo', name: 'Mimo', bestFor: 'Polished mobile paths', why: 'Phone-first coding with an in-app editor, mostly paid.' },
       { id: 'sololearn', name: 'Sololearn', bestFor: 'Many languages', why: 'A big community and code playground.' },
       { id: 'freecodecamp', name: 'freeCodeCamp', bestFor: 'Going deeper for free', why: 'A complete free curriculum on a laptop.' },
     ],
+    altMeta: {
+      title: 'Grasshopper Coding App Shut Down: Best Alternatives in {year}',
+      description:
+        'Google’s Grasshopper learn-to-code app closed on 15 June 2023. The best replacements for short coding lessons on your phone: Teyro, Mimo, Sololearn.',
+    },
     visual: 'lesson',
     faq: [
       {
         question: 'What happened to the Grasshopper coding app?',
         answer:
-          'Google shut Grasshopper down in 2023. Learners looking for the same short, free, phone-first coding lessons can use Teyro, Mimo or Sololearn.',
+          'Google shut Grasshopper down on 15 June 2023, after announcing it in March 2023. The app and its website no longer work. Learners who want the same short, phone-first coding lessons can use Teyro, Mimo or Sololearn.',
+      },
+      {
+        question: 'What is the best app like Grasshopper to learn coding?',
+        answer:
+          'For the same feel, pick an app with short, game-like lessons on your phone. Teyro is free to start and adds streaks, weekly leagues and daily quests. Mimo is polished and mostly paid. Sololearn covers many languages. For a free, deeper path on a laptop, use freeCodeCamp.',
+      },
+      {
+        question: 'Is this the Grasshopper phone system?',
+        answer:
+          'No. This page is about Grasshopper, Google’s former learn-to-code app. Grasshopper the virtual phone system for small businesses is a different product from a different company.',
       },
     ],
   },

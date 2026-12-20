@@ -95,3 +95,8 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-19 | /alternatives/udemy-alternatives, /alternatives/pluralsight-alternatives | Title + description (altMeta) |
 | 2026-12-19 | /blog/is-coursera-plus-worth-it | New |
 | 2026-12-19 | /blog/sites-like-coursera, teyro-vs-coursera | One internal link added |
+| 2026-12-20 | /blog/best-app-to-learn-personal-finance | Strengthened, new title + description |
+| 2026-12-20 | /alternatives/grasshopper-alternatives | Title + description (altMeta), answer leads with shutdown |
+| 2026-12-20 | /blog/duolingo-for-money | New |
+| 2026-12-20 | /blog/free-personal-finance-course-for-adults | New |
+| 2026-12-20 | /blog/duolingo-for-coding, why-schools-dont-teach-financial-literacy | One internal link added |
