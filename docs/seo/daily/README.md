@@ -100,3 +100,8 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-20 | /blog/duolingo-for-money | New |
 | 2026-12-20 | /blog/free-personal-finance-course-for-adults | New |
 | 2026-12-20 | /blog/duolingo-for-coding, why-schools-dont-teach-financial-literacy | One internal link added |
+| 2026-12-21 | /blog/best-coding-apps-for-beginners | Rewritten (accurate app list), new title + description |
+| 2026-12-21 | /blog/is-brilliant-worth-it | New |
+| 2026-12-21 | /blog/brilliant-vs-duolingo | New |
+| 2026-12-21 | /blog/is-sololearn-worth-it | New |
+| 2026-12-21 | /blog/brilliant-app-alternatives, mimo-vs-sololearn, teyro-vs-duolingo | One internal link added |
