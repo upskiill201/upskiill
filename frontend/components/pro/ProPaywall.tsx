@@ -61,6 +61,7 @@ import {
   type PaywallContext,
 } from '@/lib/pro/copy';
 import { useLocalPricing } from '@/lib/localPrice';
+import { MOMO_COUNTRIES } from '@/lib/mesomb-countries.client';
 import ProMobileMoney from './ProMobileMoney';
 import ProPaymentSheet, { type SheetFailure, type SheetPlan } from './ProPaymentSheet';
 import styles from './ProPaywall.module.css';
@@ -610,8 +611,54 @@ export default function ProPaywall({
   // The plans view's button lives outside the scroll (founder, 2026-12-04:
   // "the cta button is stable"): pinned to the bottom on every screen size,
   // never scrolled past, never jumping when the content above changes.
+  // Founder, 2026-12-21: in Mobile Money countries (Cameroon and the rest),
+  // Mobile Money is the main button and the card comes second.
+  const momoFirst =
+    plans.mobileMoney.enabled && !!plans.country && MOMO_COUNTRIES.some((c) => c.code === plans.country);
+  const momoChosen = momoPlans.find((p) => p.plan === selected) ?? chosen;
+  const openMomo = () => {
+    setView('momo');
+    void track('MOBILE_MONEY_OPEN', { plan: selected });
+  };
+
   const dock =
-    view === 'plans' ? (
+    view === 'plans' && momoFirst ? (
+      <div className={styles.dock}>
+        <div className={styles.dockInner}>
+          <button
+            type="button"
+            className={`${styles.cta} ${styles.ctaGreen}`}
+            onClick={() => {
+              void track('CTA_TAP', {
+                plan: selected,
+                meta: { momoFirst: true, ms: Date.now() - shownAt.current, maxDepth: maxDepth.current },
+              });
+              openMomo();
+            }}
+          >
+            <Art name="wallet" size={22} /> Start with Mobile Money
+          </button>
+          <p className={styles.reassure}>
+            {`${showPrice(momoChosen.priceMinor)} a ${selected === 'YEARLY' ? 'year' : 'month'}, paid from your phone in your currency.`}
+          </p>
+          {plans.checkoutReady && (
+            <button
+              type="button"
+              className={styles.secondaryBtn}
+              onClick={() => {
+                void track('CTA_TAP', {
+                  plan: selected,
+                  meta: { momoFirst: true, card: true, ms: Date.now() - shownAt.current, maxDepth: maxDepth.current },
+                });
+                openSheet(selected);
+              }}
+            >
+              {trialEligible ? 'Start my free trial with a card' : 'Pay with a card'}
+            </button>
+          )}
+        </div>
+      </div>
+    ) : view === 'plans' ? (
       <div className={styles.dock}>
         <div className={styles.dockInner}>
           <button
@@ -645,10 +692,7 @@ export default function ProPaywall({
             <button
               type="button"
               className={styles.ghostLink}
-              onClick={() => {
-                setView('momo');
-                void track('MOBILE_MONEY_OPEN', { plan: selected });
-              }}
+              onClick={openMomo}
             >
               <Art name="wallet" size={22} /> Pay with Mobile Money instead
             </button>
