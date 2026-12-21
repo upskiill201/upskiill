@@ -1,0 +1,132 @@
+.hero {
+  --sky-top: color-mix(in srgb, var(--color-brand) 46%, var(--text-on-blue));
+  --sky-low: color-mix(in srgb, var(--color-brand) 16%, var(--text-on-blue));
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-low) 78%);
+  padding: 34px 20px 0;
+  text-align: center;
+}
+
+/* Clouds drift slowly across the sky, the way Airlearn's do. */
+.sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.cloud { position: absolute; left: 0; fill: var(--text-on-blue); animation: drift linear infinite; will-change: transform; }
+.c1 { top: 70px; width: 300px; opacity: 0.55; animation-duration: 95s; animation-delay: -20s; }
+.c2 { top: 200px; width: 200px; opacity: 0.4; animation-duration: 120s; animation-delay: -70s; }
+.c3 { top: 30px; width: 160px; opacity: 0.5; animation-duration: 80s; animation-delay: -55s; }
+.c4 { top: 330px; width: 380px; opacity: 0.35; animation-duration: 140s; animation-delay: -10s; }
+.c5 { top: 130px; width: 240px; opacity: 0.45; animation-duration: 105s; animation-delay: -88s; }
+.c6 { top: 420px; width: 180px; opacity: 0.4; animation-duration: 90s; animation-delay: -35s; }
+@keyframes drift {
+  from { transform: translateX(-420px); }
+  to { transform: translateX(calc(100vw + 40px)); }
+}
+
+.land { position: absolute; left: 0; right: 0; bottom: 30px; width: 100%; height: clamp(460px, 56vw, 840px); z-index: -1; }
+/* Pale like Airlearn's buildings: lighter than the sky, so they read clearly behind the phones. */
+.back { fill: color-mix(in srgb, var(--color-brand) 14%, var(--text-on-blue)); opacity: 0.8; }
+.backShade { fill: color-mix(in srgb, var(--color-brand) 26%, var(--text-on-blue)); opacity: 0.55; }
+.far { fill: color-mix(in srgb, var(--color-brand) 8%, var(--text-on-blue)); opacity: 0.85; }
+.snow { fill: var(--text-on-blue); opacity: 0.95; }
+.near { fill: color-mix(in srgb, var(--success-green) 30%, var(--text-on-blue)); opacity: 0.8; }
+.pine { fill: color-mix(in srgb, var(--success-green) 50%, var(--text-on-blue)); opacity: 0.8; }
+
+.top { position: relative; max-width: 860px; margin: 0 auto; }
+.mark {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-celebration), system-ui, sans-serif; font-weight: 800; font-size: 30px;
+  color: var(--color-ink); text-decoration: none;
+}
+.title {
+  margin: 34px 0 0;
+  font-family: var(--font-celebration), system-ui, sans-serif; font-weight: 800;
+  font-size: clamp(38px, 5.4vw, 70px); line-height: 1.06; letter-spacing: -0.005em;
+  color: var(--color-ink);
+}
+.lede {
+  margin: 24px auto 0; max-width: 760px;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: clamp(17px, 1.9vw, 23px); font-weight: 700; line-height: 1.45; letter-spacing: 0.005em;
+  color: var(--color-brand-deep);
+}
+.cta {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 16px 32px 16px 18px;
+  border-radius: 18px; background: var(--color-brand); color: var(--text-on-blue);
+  font-family: var(--font-celebration), system-ui, sans-serif; font-weight: 800; font-size: 21px; letter-spacing: 0.01em;
+  text-decoration: none; box-shadow: 0 6px 0 var(--color-brand-deep);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+.ctaIcon {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+  background: color-mix(in srgb, var(--text-on-blue) 22%, transparent); color: var(--text-on-blue);
+  transition: transform 200ms ease;
+}
+.cta:hover .ctaIcon { transform: translateY(-2px) rotate(-8deg); }
+.cta:hover { filter: brightness(1.06); }
+.cta:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--color-brand-deep); }
+.cta:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 4px; }
+
+/* The fan: the middle pair biggest and highest, each step outward smaller and lower. */
+.fan {
+  position: relative; display: flex; justify-content: center; align-items: flex-start;
+  margin: 46px auto 0; height: clamp(300px, 42vw, 640px);
+}
+.phone {
+  flex: none; position: relative;
+  animation: rise 900ms cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  animation-delay: calc(150ms + var(--i) * 140ms);
+  filter: drop-shadow(0 24px 30px color-mix(in srgb, var(--color-ink) 22%, transparent));
+}
+.phone img { display: block; width: 100%; height: auto; }
+.t1 { width: clamp(190px, 26vw, 390px); margin: 0 -16px; z-index: 3; }
+.t2 { width: clamp(166px, 22.5vw, 338px); margin: 6% -34px 0; z-index: 2; }
+.t3 { width: clamp(146px, 19.5vw, 292px); margin: 11.5% -34px 0; z-index: 1; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(90px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The var(--text-on-blue) curve that cuts across the phones, as on Airlearn. */
+.wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(70px, 9vw, 140px); z-index: 4; overflow: visible; }
+.waveFill { fill: var(--text-on-blue); }
+/* Teyro's own edge on the curve: a brand-blue line that fades to sky at the sides. */
+.waveEdge { fill: none; stroke-width: 5; vector-effect: non-scaling-stroke; stroke: color-mix(in srgb, var(--color-brand) 45%, var(--text-on-blue)); }
+
+@media (max-width: 700px) {
+  .hero { padding-top: 26px; }
+  .mark { font-size: 24px; }
+  .title { margin-top: 22px; }
+  .fan { margin-top: 36px; height: 92vw; }
+  .t1 { width: 54vw; margin: 0 -12px; }
+  .t2 { width: 46vw; margin: 10% -22px 0; }
+  .t3 { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .phone { animation: none; }
+  .cloud { transform: translateX(calc(var(--x, 20) * 1vw)); }
+  .c1 { --x: 6; } .c2 { --x: 70; } .c3 { --x: 40; } .c4 { --x: 55; } .c5 { --x: 82; } .c6 { --x: 18; }
+}
+
+.about { background: var(--text-on-blue); padding: 24px 24px 32px; }
+.aboutIn {
+  max-width: 1080px; margin: 0 auto; padding-bottom: 48px;
+  display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap;
+  border-bottom: 2px solid var(--border);
+}
+.aboutBrand { max-width: 520px; }
+.aboutMark {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-celebration), system-ui, sans-serif; font-weight: 800; font-size: 32px; color: var(--color-ink);
+}
+.aboutBrand p { margin: 16px 0 0; font-size: 17px; line-height: 1.6; font-weight: 600; color: var(--text-secondary); }
+.aboutLinks h2 { margin: 8px 0 16px; font-size: 20px; font-weight: 800; color: var(--color-ink); }
+.aboutLinks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.aboutLinks a {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 17px; font-weight: 700; color: var(--text-secondary); text-decoration: none;
+  transition: color 150ms ease;
+}
+.aboutLinks a:hover { color: var(--color-brand); }
+.copy { margin: 24px 0 0; text-align: center; font-size: 15px; font-weight: 600; color: var(--text-muted); }

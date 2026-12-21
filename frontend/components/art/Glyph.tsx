@@ -932,12 +932,12 @@ export function Glyph({
         <>
           <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
             <rect width="24" height="24" fill="white" stroke="none" />
-            {cuts}
+            {Children.toArray(cuts)}
           </mask>
-          <g mask={`url(#${maskId})`}>{shapes}</g>
+          <g mask={`url(#${maskId})`}>{Children.toArray(shapes)}</g>
         </>
       ) : (
-        shapes
+        Children.toArray(shapes)
       )}
     </svg>
   );
@@ -953,7 +953,7 @@ type ShapeProps = { stroke?: string; fill?: string };
 function splitCuts(node: ReactNode): { shapes: ReactNode[]; cuts: ReactNode[] } {
   const parts = isValidElement<{ children?: ReactNode }>(node) && typeof node.type !== 'string'
     ? Children.toArray(node.props.children)
-    : Children.toArray(node);
+    : [node];
   const shapes: ReactNode[] = [];
   const cuts: ReactNode[] = [];
   for (const part of parts) {

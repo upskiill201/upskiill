@@ -20,6 +20,8 @@ export default function HeaderWrapper() {
     // "I'm entering Teyro" handoff and, on /start, push the CTA off a short
     // phone's viewport.
     pathname === '/start' ||
+    // The homepage is one hero, Airlearn style: every link sits in the footer (founder, 2026-12-21).
+    pathname === '/' ||
     // Social campaign landing pages: one hero, one button, no exits.
     pathname === '/money' ||
     // Creator partner links and their private dashboards (lib/acquisition/creators).
