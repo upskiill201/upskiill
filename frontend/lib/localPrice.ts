@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { fxRateForCurrency } from '@/lib/fx-rates';
+import { fxRateForCurrency, hasFxRate } from '@/lib/fx-rates';
 
 /**
  * Course prices in the visitor's own currency.
@@ -17,6 +17,19 @@ import { fxRateForCurrency } from '@/lib/fx-rates';
  */
 export const LOCAL_PRICE_COUNTRIES: Record<string, { currency: string; label: string }> = {
   CM: { currency: 'XAF', label: 'FCFA' }, // Cameroon
+  GA: { currency: 'XAF', label: 'FCFA' }, // Gabon
+  CG: { currency: 'XAF', label: 'FCFA' }, // Congo
+  SN: { currency: 'XOF', label: 'FCFA' }, // Senegal
+  CI: { currency: 'XOF', label: 'FCFA' }, // Côte d'Ivoire
+  BJ: { currency: 'XOF', label: 'FCFA' }, // Benin
+  BF: { currency: 'XOF', label: 'FCFA' }, // Burkina Faso
+  KE: { currency: 'KES', label: 'KES' }, // Kenya
+  UG: { currency: 'UGX', label: 'UGX' }, // Uganda
+  RW: { currency: 'RWF', label: 'RWF' }, // Rwanda
+  // Shown only once NEXT_PUBLIC_FX_USD_TO_<currency> is set (no built-in rate).
+  NG: { currency: 'NGN', label: 'NGN' }, // Nigeria
+  GH: { currency: 'GHS', label: 'GHS' }, // Ghana
+  IN: { currency: 'INR', label: 'INR' }, // India
 };
 
 export const COUNTRY_COOKIE = 'teyro_country';
@@ -54,7 +67,7 @@ export function useLocalPricing(): LocalPricing {
   useEffect(() => {
     const c = readCountryCookie();
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (c && LOCAL_PRICE_COUNTRIES[c]) setCountry(c);
+    if (c && LOCAL_PRICE_COUNTRIES[c] && hasFxRate(LOCAL_PRICE_COUNTRIES[c].currency)) setCountry(c);
   }, []);
   const local = country ? LOCAL_PRICE_COUNTRIES[country] : null;
   return {

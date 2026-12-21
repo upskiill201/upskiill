@@ -421,6 +421,8 @@ export class OnboardingFlowService {
       source?: string;
       clientTs?: string;
     }[],
+    /** The visitor's country (teyro_country cookie), for Teyro HQ by country. */
+    country: string | null = null,
   ): Promise<void> {
     await this.prisma.onboardingEvent.createMany({
       data: events.map((e) => ({
@@ -437,8 +439,20 @@ export class OnboardingFlowService {
         device: e.device ?? null,
         source: e.source ?? null,
         clientTs: e.clientTs ? new Date(e.clientTs) : null,
+        country,
       })),
     });
+    if (userId && country) await this.noteSignupCountry(userId, country);
+  }
+
+  /**
+   * The country an account was made from, kept once: the first country seen
+   * for it (signup, or the first visit after this shipped). For Teyro HQ.
+   */
+  async noteSignupCountry(userId: string, country: string): Promise<void> {
+    await this.prisma.user
+      .updateMany({ where: { id: userId, signupCountry: null }, data: { signupCountry: country } })
+      .catch(() => undefined);
   }
 
   /** At signup: everything this device did anonymously now belongs to the account. */
@@ -447,6 +461,15 @@ export class OnboardingFlowService {
     await this.prisma.onboardingEvent
       .updateMany({ where: { anonymousId, userId: null }, data: { userId } })
       .catch(() => undefined);
+    // The country this device onboarded from is the account's signup country.
+    const seen = await this.prisma.onboardingEvent
+      .findFirst({
+        where: { anonymousId, country: { not: null } },
+        orderBy: { createdAt: 'asc' },
+        select: { country: true },
+      })
+      .catch(() => null);
+    if (seen?.country) await this.noteSignupCountry(userId, seen.country);
   }
 }
 

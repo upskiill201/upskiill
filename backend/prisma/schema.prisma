@@ -25,6 +25,10 @@ model User {
   /// payment can't attach to another account that shares an address.
   stripeCustomerId String? @unique
 
+  /// Two-letter country the account was made from (connection, not the
+  /// address), for Teyro HQ by country. Set once at signup.
+  signupCountry String?
+
   // WhatsApp verification (set on onboarding Step 6)
   whatsappPhone    String? // E.164 format, e.g. +2347012345678
   whatsappVerified Boolean @default(false)
@@ -3516,6 +3520,9 @@ model ProSubscription {
   autoRenew            Boolean     @default(true)
   offerId              String?
   checkoutAttemptId    String?
+  /// Price tier this learner is on (T1/T2/T3); null = T1 (before tiers).
+  pricingTier          String?
+  pricingCountry       String?
   cancellationReason   String?
   lastSyncedAt         DateTime?
   createdAt            DateTime    @default(now())
@@ -3593,6 +3600,9 @@ model ProCheckoutAttempt {
   lastDeclineCode      String?
   paywallSessionId     String?
   moment               String?
+  /// Price tier charged (T1/T2/T3) and the country it came from (card issuer or wallet).
+  pricingTier          String?
+  pricingCountry       String?
   recoveryStage        Int               @default(0)
   recoveredAt          DateTime?
   createdAt            DateTime          @default(now())
@@ -3620,6 +3630,8 @@ model PaywallEvent {
   declineCode String?
   meta        Json?
   clientTs    DateTime?
+  /// Two-letter country of the visitor's connection (teyro_country cookie), for HQ by country.
+  country     String?
   createdAt   DateTime  @default(now())
 
   @@index([type, createdAt])
@@ -3779,6 +3791,8 @@ model OnboardingEvent {
   device      String?
   source      String?
   clientTs    DateTime?
+  /// Two-letter country of the visitor's connection (teyro_country cookie), for HQ by country.
+  country     String?
   createdAt   DateTime  @default(now())
 
   @@index([type, createdAt])

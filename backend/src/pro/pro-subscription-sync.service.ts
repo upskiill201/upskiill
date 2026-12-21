@@ -4,6 +4,7 @@ import type { ProPlan, ProStatus } from '@prisma/client';
 import type Stripe from 'stripe' with { 'resolution-mode': 'import' };
 import { PrismaService } from '../prisma/prisma.service';
 import { ProAccessService } from './pro-access.service';
+import { asTier } from './pricing-tiers';
 import { ProCatalogService } from './pro-catalog.service';
 import { ProGrantService } from './pro-grant.service';
 import { proGraceDays } from './pro.config';
@@ -102,9 +103,11 @@ export class ProSubscriptionSyncService {
 
     const priceId = priceIdOf(sub);
     const interval = sub.items?.data?.[0]?.price?.recurring?.interval;
-    const plan: ProPlan =
-      (await this.catalog.planForPrice(priceId)) ??
-      (interval === 'year' ? 'YEARLY' : 'MONTHLY');
+    const known = await this.catalog.lookupPrice(priceId);
+    const plan: ProPlan = known?.plan ?? (interval === 'year' ? 'YEARLY' : 'MONTHLY');
+    // The tier is the price's own (a plan switch in the billing portal keeps
+    // the tier's prices); metadata is the fallback for a price we can't read.
+    const pricingTier = known?.tier ?? (meta.pricingTier ? asTier(meta.pricingTier) : null);
     const period = periodOf(sub);
 
     const result = await this.prisma.$transaction(async (tx) => {
@@ -138,6 +141,8 @@ export class ProSubscriptionSyncService {
         autoRenew: !sub.cancel_at_period_end && mapped.status !== 'CANCELED',
         offerId: meta.offerId || existing?.offerId || null,
         checkoutAttemptId: meta.attemptId || existing?.checkoutAttemptId || null,
+        pricingTier: pricingTier ?? existing?.pricingTier ?? null,
+        pricingCountry: meta.pricingCountry || existing?.pricingCountry || null,
         cancellationReason: sub.cancellation_details?.reason ?? existing?.cancellationReason ?? null,
         lastSyncedAt: new Date(),
       };

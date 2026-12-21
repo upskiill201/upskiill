@@ -60,6 +60,7 @@ import {
   planLabel,
   type PaywallContext,
 } from '@/lib/pro/copy';
+import { useLocalPricing } from '@/lib/localPrice';
 import ProMobileMoney from './ProMobileMoney';
 import ProPaymentSheet, { type SheetFailure, type SheetPlan } from './ProPaymentSheet';
 import styles from './ProPaywall.module.css';
@@ -371,6 +372,8 @@ export default function ProPaywall({
     return () => window.clearTimeout(t);
   }, [closeDelaySeconds, showClose]);
 
+  // The price in the visitor's currency, for countries with a display rate.
+  const localPricing = useLocalPricing();
   const planOf = (p: ProPlan) => plans?.plans.find((x) => x.plan === p) ?? null;
   const yearly = planOf('YEARLY');
   const monthly = planOf('MONTHLY');
@@ -424,6 +427,8 @@ export default function ProPaywall({
         amountMinor: offerMinor ?? p.priceMinor,
         renewalMinor: useOffer?.forever && offerMinor ? offerMinor : p.priceMinor,
         offerId: useOffer?.id,
+        offerPercentOff: useOffer?.percentOff,
+        tier: plans?.tier ?? 'T1',
       });
       playHaptic('light');
       void track('SHEET_OPEN', { plan, offerId: useOffer?.id });
@@ -586,10 +591,16 @@ export default function ProPaywall({
   const chosen = selected === 'YEARLY' ? yearly : monthly;
   // Mobile Money charges the founding price inside the window and, for a
   // founding member, on every later payment (the server decides the amount).
+  // The server says what Mobile Money charges (its country's price tier, with
+  // the founding price where that tier has it); older servers didn't, so the
+  // card prices less the founding discount are the fallback.
   const momoPct = founding?.percentOff ?? (plans.foundingMember ? 30 : null);
-  const momoPlans = momoPct
-    ? plans.plans.map((p) => ({ ...p, priceMinor: Math.round(p.priceMinor * (1 - momoPct / 100)) }))
-    : plans.plans;
+  const momoPlans =
+    plans.mobileMoney.plans ??
+    (momoPct
+      ? plans.plans.map((p) => ({ ...p, priceMinor: Math.round(p.priceMinor * (1 - momoPct / 100)) }))
+      : plans.plans);
+  const momoFounding = plans.mobileMoney.foundingPrice ?? (!!founding || !!plans.foundingMember);
   const trialEnd = new Date(Date.now() + trialDays * 86_400_000);
   const reminder = new Date(trialEnd.getTime() - 2 * 86_400_000);
 
@@ -782,6 +793,15 @@ export default function ProPaywall({
                 </div>
               )}
 
+              {plans.tier && plans.tier !== 'T1' && (
+                <p className={styles.fine}>
+                  Prices set for your country
+                  {localPricing.country
+                    ? ` (about ${localPricing.format(priceOf(selected) / 100)} ${selected === 'YEARLY' ? 'a year' : 'a month'})`
+                    : ''}
+                  , charged in US dollars.
+                </p>
+              )}
               {renewalNote && <p className={styles.fine}>{renewalNote}</p>}
               <p className={styles.fine}>
                 Teyro Pro renews automatically until you cancel. Manage or cancel anytime in Settings.{' '}
@@ -1045,7 +1065,7 @@ export default function ProPaywall({
           {view === 'momo' && (
             <ProMobileMoney
               plans={momoPlans}
-              foundingPrice={!!founding || !!plans.foundingMember}
+              foundingPrice={momoFounding}
               initialPlan={selected}
               onBack={() => setView('plans')}
               onPro={(status) => onSucceeded(status, false)}

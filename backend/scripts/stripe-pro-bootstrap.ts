@@ -7,11 +7,14 @@
  *
  * Creates:
  *   - product  teyro_pro
- *   - prices   teyro_pro_monthly_usd_v1 ($12.99/mo), teyro_pro_yearly_usd_v1 ($59.99/yr)
+ *   - prices   teyro_pro_monthly_usd_v1 ($12.99/mo), teyro_pro_yearly_usd_v1 ($59.99/yr),
+ *              and the same plans for the cheaper country tiers (T2, T3) from
+ *              src/pro/pricing-tiers.ts: teyro_pro_*_usd_t2_v1, teyro_pro_*_usd_t3_v1
  *   - coupon   teyro_pro_exit_y1_30_v1 (30% off for 12 months: the first year)
  *   - coupon   teyro_pro_founding_forever_30_v1 (30% off forever: the Christmas
  *              founding price; no new redemptions 3 days after the offer closes)
- *   - Billing Portal configuration (update card, cancel at period end, switch plan)
+ *   - Billing Portal configurations, one per tier (update card, cancel at period
+ *     end, switch plan within the learner's own tier)
  *
  * A price that exists with a different amount is a hard failure: prices are
  * immutable, so a new price means a new _vN key in src/pro/pro.config.ts.
@@ -24,12 +27,14 @@ import {
   PRO_FOUNDING_COUPON_ID,
   PRO_FOUNDING_OFFER,
   PRO_PORTAL_CONFIG_KEY,
-  PRO_PRICE_LOOKUP_KEYS,
-  PRO_PRICES_MINOR,
   PRO_PRODUCT_ID,
   PRO_STRIPE_API_VERSION,
   proFoundingEndsAt,
 } from '../src/pro/pro.config';
+import { PRICING_TIERS, TIER_PRICE_LOOKUP_KEYS, TIER_PRICES_MINOR, type PricingTier } from '../src/pro/pricing-tiers';
+
+/** Portal configuration key per tier; T1 keeps the original key. */
+const portalKey = (tier: PricingTier) => (tier === 'T1' ? PRO_PORTAL_CONFIG_KEY : `${PRO_PORTAL_CONFIG_KEY}_${tier.toLowerCase()}`);
 
 async function main() {
   const live = process.argv.includes('--live');
@@ -57,29 +62,32 @@ async function main() {
     console.log(`= product ${product.id}`);
   }
 
-  // Prices
-  for (const plan of ['MONTHLY', 'YEARLY'] as const) {
-    const lookupKey = PRO_PRICE_LOOKUP_KEYS[plan];
-    const found = await stripe.prices.list({ lookup_keys: [lookupKey], limit: 1 });
-    const existing = found.data[0];
-    if (existing) {
-      if (existing.unit_amount !== PRO_PRICES_MINOR[plan] || existing.currency !== 'usd') {
-        throw new Error(
-          `${lookupKey} exists at ${existing.unit_amount} ${existing.currency}, expected ${PRO_PRICES_MINOR[plan]} usd. Bump the _vN key.`,
-        );
+  // Prices, for every tier
+  for (const tier of PRICING_TIERS) {
+    for (const plan of ['MONTHLY', 'YEARLY'] as const) {
+      const lookupKey = TIER_PRICE_LOOKUP_KEYS[tier][plan];
+      const amount = TIER_PRICES_MINOR[tier][plan];
+      const found = await stripe.prices.list({ lookup_keys: [lookupKey], limit: 1 });
+      const existing = found.data[0];
+      if (existing) {
+        if (existing.unit_amount !== amount || existing.currency !== 'usd') {
+          throw new Error(
+            `${lookupKey} exists at ${existing.unit_amount} ${existing.currency}, expected ${amount} usd. Bump the _vN key.`,
+          );
+        }
+        console.log(`= price ${lookupKey} ${existing.id}`);
+        continue;
       }
-      console.log(`= price ${lookupKey} ${existing.id}`);
-      continue;
+      const price = await stripe.prices.create({
+        product: PRO_PRODUCT_ID,
+        currency: 'usd',
+        unit_amount: amount,
+        recurring: { interval: plan === 'YEARLY' ? 'year' : 'month' },
+        lookup_key: lookupKey,
+        nickname: `Teyro Pro ${plan.toLowerCase()}${tier === 'T1' ? '' : ` (${tier})`}`,
+      });
+      console.log(`+ price ${lookupKey} ${price.id}`);
     }
-    const price = await stripe.prices.create({
-      product: PRO_PRODUCT_ID,
-      currency: 'usd',
-      unit_amount: PRO_PRICES_MINOR[plan],
-      recurring: { interval: plan === 'YEARLY' ? 'year' : 'month' },
-      lookup_key: lookupKey,
-      nickname: `Teyro Pro ${plan.toLowerCase()}`,
-    });
-    console.log(`+ price ${lookupKey} ${price.id}`);
   }
 
   // Exit coupon: repeating for 12 months, so the $0 trial invoice can't use it up
@@ -122,39 +130,43 @@ async function main() {
     console.log(`= coupon ${PRO_FOUNDING_COUPON_ID}`);
   }
 
-  // Billing Portal
-  const prices = await stripe.prices.list({ lookup_keys: Object.values(PRO_PRICE_LOOKUP_KEYS), limit: 10 });
-  const portalSettings = {
-    business_profile: { headline: 'Manage your Teyro Pro plan' },
-    features: {
-      payment_method_update: { enabled: true },
-      invoice_history: { enabled: true },
-      customer_update: { enabled: false },
-      subscription_cancel: {
-        enabled: true,
-        mode: 'at_period_end',
-        cancellation_reason: {
+  // Billing Portal: one configuration per tier, so a plan switch stays on
+  // the learner's own tier's prices (a T1 learner can't switch to T3).
+  const configs = await stripe.billingPortal.configurations.list({ limit: 100 });
+  for (const tier of PRICING_TIERS) {
+    const prices = await stripe.prices.list({ lookup_keys: Object.values(TIER_PRICE_LOOKUP_KEYS[tier]), limit: 10 });
+    const key = portalKey(tier);
+    const portalSettings = {
+      business_profile: { headline: 'Manage your Teyro Pro plan' },
+      features: {
+        payment_method_update: { enabled: true },
+        invoice_history: { enabled: true },
+        customer_update: { enabled: false },
+        subscription_cancel: {
           enabled: true,
-          options: ['too_expensive', 'missing_features', 'unused', 'other'],
+          mode: 'at_period_end',
+          cancellation_reason: {
+            enabled: true,
+            options: ['too_expensive', 'missing_features', 'unused', 'other'],
+          },
+        },
+        subscription_update: {
+          enabled: true,
+          default_allowed_updates: ['price'],
+          proration_behavior: 'create_prorations',
+          products: [{ product: PRO_PRODUCT_ID, prices: prices.data.map((p: any) => p.id) }],
         },
       },
-      subscription_update: {
-        enabled: true,
-        default_allowed_updates: ['price'],
-        proration_behavior: 'create_prorations',
-        products: [{ product: PRO_PRODUCT_ID, prices: prices.data.map((p: any) => p.id) }],
-      },
-    },
-    metadata: { teyro_key: PRO_PORTAL_CONFIG_KEY },
-  };
-  const configs = await stripe.billingPortal.configurations.list({ limit: 100 });
-  const portal = configs.data.find((c: any) => c.metadata?.teyro_key === PRO_PORTAL_CONFIG_KEY);
-  if (portal) {
-    await stripe.billingPortal.configurations.update(portal.id, portalSettings);
-    console.log(`= portal ${portal.id} (updated)`);
-  } else {
-    const created = await stripe.billingPortal.configurations.create(portalSettings);
-    console.log(`+ portal ${created.id}`);
+      metadata: { teyro_key: key },
+    };
+    const portal = configs.data.find((c: any) => c.metadata?.teyro_key === key);
+    if (portal) {
+      await stripe.billingPortal.configurations.update(portal.id, portalSettings);
+      console.log(`= portal ${key} ${portal.id} (updated)`);
+    } else {
+      const created = await stripe.billingPortal.configurations.create(portalSettings);
+      console.log(`+ portal ${key} ${created.id}`);
+    }
   }
 
   console.log('\nNext: create a webhook endpoint for /pro/stripe/webhook on API version');

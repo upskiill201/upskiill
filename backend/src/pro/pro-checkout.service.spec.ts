@@ -41,7 +41,7 @@ function makeCheckout(over: { prisma?: any; stripe?: any; hasPro?: boolean } = {
     ...over.stripe,
   };
   const client: any = { stripe, ready: true };
-  const catalog: any = { priceId: jest.fn().mockResolvedValue('price_y'), exitCouponId: jest.fn().mockResolvedValue('cp'), couponIdFor: jest.fn().mockResolvedValue('cp') };
+  const catalog: any = { priceId: jest.fn().mockResolvedValue('price_y'), tierReady: jest.fn().mockResolvedValue(true), exitCouponId: jest.fn().mockResolvedValue('cp'), couponIdFor: jest.fn().mockResolvedValue('cp') };
   const access: any = { hasPro: jest.fn().mockResolvedValue(!!over.hasPro), getAccess: jest.fn() };
   const sync: any = { applySubscription: jest.fn() };
   const events: any = { emit: jest.fn() };
@@ -221,5 +221,59 @@ describe('ProWebhookService.verify', () => {
     process.env.STRIPE_PRO_WEBHOOK_SECRET = 'whsec_x';
     const construct = jest.fn().mockReturnValue({ id: 'evt', livemode: true });
     expect(() => svc(false, construct).verify(Buffer.from('{}'), 'sig')).toThrow(/mode does not match/);
+  });
+});
+
+describe('ProCheckoutService price tiers', () => {
+  const OLD = process.env.PRO_ENABLED;
+  const OLD_TIERS = process.env.PRO_TIERED_PRICING;
+  beforeAll(() => {
+    process.env.PRO_ENABLED = 'true';
+    delete process.env.PRO_TIERED_PRICING;
+  });
+  afterAll(() => {
+    process.env.PRO_ENABLED = OLD;
+    process.env.PRO_TIERED_PRICING = OLD_TIERS;
+  });
+
+  const nigerianCard = {
+    confirmationTokens: {
+      retrieve: jest.fn().mockResolvedValue({ payment_method_preview: { card: { fingerprint: 'fp_1', country: 'NG' } } }),
+    },
+  };
+
+  it('stops before anything is created when the card\'s country has another price', async () => {
+    const { svc, prisma, stripe } = makeCheckout({ stripe: nigerianCard });
+    await expect(svc.subscribe('u1', input({ tier: 'T1' }))).rejects.toMatchObject({
+      response: expect.objectContaining({ code: 'PRICE_CHANGED', tier: 'T3', prices: { MONTHLY: 399, YEARLY: 1799 } }),
+    });
+    expect(prisma.proCheckoutAttempt.create).not.toHaveBeenCalled();
+    expect(stripe.setupIntents.create).not.toHaveBeenCalled();
+  });
+
+  it('charges the card country\'s tier price and remembers it on the attempt', async () => {
+    const { svc, prisma, stripe } = makeCheckout({ stripe: nigerianCard });
+    stripe.setupIntents.create.mockResolvedValue({ id: 'seti_1', status: 'requires_action', client_secret: 's' });
+    const r = await svc.subscribe('u1', input({ tier: 'T3' }));
+    expect((svc as any).catalog.priceId).toHaveBeenCalledWith('YEARLY', 'T3');
+    expect(prisma.proCheckoutAttempt.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ pricingTier: 'T3', pricingCountry: 'NG' }),
+    });
+    expect(r.trial).toBe(true);
+  });
+
+  it('a card without a country pays T1', async () => {
+    const { svc } = makeCheckout();
+    await expect(svc.subscribe('u1', input({ tier: 'T3' }))).rejects.toMatchObject({
+      response: expect.objectContaining({ code: 'PRICE_CHANGED', tier: 'T1' }),
+    });
+  });
+
+  it('falls back to T1 while a tier\'s Stripe prices aren\'t set up', async () => {
+    const { svc } = makeCheckout({ stripe: nigerianCard });
+    (svc as any).catalog.tierReady.mockResolvedValue(false);
+    await expect(svc.subscribe('u1', input({ tier: 'T3' }))).rejects.toMatchObject({
+      response: expect.objectContaining({ code: 'PRICE_CHANGED', tier: 'T1' }),
+    });
   });
 });

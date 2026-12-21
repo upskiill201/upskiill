@@ -15,6 +15,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { PAYWALL_MOMENTS } from '../pro.config';
+import { type PricingTier, PRICING_TIERS } from '../pricing-tiers';
 
 const PLANS = ['MONTHLY', 'YEARLY'] as const;
 
@@ -49,6 +50,11 @@ export class SubscribeDto {
   @Matches(/^\/(?!\/)[A-Za-z0-9\-._~/?=&%]*$/)
   @MaxLength(200)
   returnPath?: string;
+
+  /** The price tier the paywall showed (see pricing-tiers.ts). */
+  @IsOptional()
+  @IsIn(PRICING_TIERS)
+  tier?: PricingTier;
 }
 
 export class FinalizeDto {

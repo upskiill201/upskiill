@@ -18,6 +18,9 @@ export interface MesombProGrant {
   providerReference: string;
   nativeCurrency?: string;
   nativeAmountMinor?: number;
+  /** Price tier and wallet country, when the payment started on the paywall. */
+  pricingTier?: string;
+  pricingCountry?: string;
 }
 
 /**
@@ -92,6 +95,7 @@ export class ProGrantService {
             hasPaid: true,
             autoRenew: false,
             lastSyncedAt: now,
+            ...(grant.pricingTier ? { pricingTier: grant.pricingTier, pricingCountry: grant.pricingCountry ?? null } : {}),
           },
         });
       } else if (!live) {
@@ -106,6 +110,8 @@ export class ProGrantService {
             hasPaid: true,
             autoRenew: false,
             lastSyncedAt: now,
+            pricingTier: grant.pricingTier ?? null,
+            pricingCountry: grant.pricingCountry ?? null,
           },
         });
         subId = created.id;

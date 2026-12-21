@@ -2,7 +2,8 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { createHmac, timingSafeEqual } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
-import { PARTNERS, partnerByCode, type Partner } from './partners';
+import { asTier } from '../pro/pricing-tiers';
+import { bountyCents, PARTNERS, partnerByCode, type Partner } from './partners';
 
 const DAY = 86_400_000;
 const CACHE_MS = 60_000;
@@ -16,6 +17,7 @@ interface Row {
   trial_at: Date | null;
   paid_at: Date | null;
   paid_plan: 'MONTHLY' | 'YEARLY' | null;
+  paid_tier: string | null;
 }
 
 /**
@@ -85,11 +87,12 @@ export class PartnerService {
         SELECT u."createdAt" AS signed_up, att.src,
           (SELECT MIN(s."trialStart") FROM pro_subscriptions s
             WHERE s."userId" = att.uid AND s."trialStart" IS NOT NULL) AS trial_at,
-          fp."paidAt" AS paid_at, fp.plan::text AS paid_plan
+          fp."paidAt" AS paid_at, fp.plan::text AS paid_plan, fp."pricingTier" AS paid_tier
         FROM att
         JOIN "User" u ON u.id = att.uid
         LEFT JOIN LATERAL (
-          SELECT i."paidAt", i.plan FROM pro_invoices i
+          SELECT i."paidAt", i.plan, ps."pricingTier" FROM pro_invoices i
+          LEFT JOIN pro_subscriptions ps ON ps.id = i."proSubscriptionId"
           WHERE i."userId" = att.uid AND i."amountPaidMinor" > 0
             AND i."amountRefundedMinor" + i."amountDisputedMinor" < i."amountPaidMinor"
           ORDER BY i."paidAt" ASC LIMIT 1
@@ -115,6 +118,7 @@ export class PartnerService {
     };
 
     const totals = { visits: clicks.length, signups: 0, trials: 0, paidMonthly: 0, paidYearly: 0 };
+    let earnedCents = 0;
     const platforms = new Map<string, number>();
     for (const c of clicks) bump(c.at, 'visits');
     for (const r of rows) {
@@ -129,6 +133,7 @@ export class PartnerService {
       if (r.paid_plan) {
         if (r.paid_plan === 'YEARLY') totals.paidYearly += 1;
         else totals.paidMonthly += 1;
+        earnedCents += bountyCents(partner, r.paid_plan, asTier(r.paid_tier));
         bump(r.paid_at, 'paid');
       }
     }
@@ -140,7 +145,7 @@ export class PartnerService {
       totals: {
         ...totals,
         paid: totals.paidMonthly + totals.paidYearly,
-        earnedCents: totals.paidMonthly * partner.bountyMonthlyCents + totals.paidYearly * partner.bountyYearlyCents,
+        earnedCents,
       },
       signupsByPlatform: [...platforms.entries()].map(([platform, signups]) => ({ platform, signups })).sort((a, b) => b.signups - a.signups),
       days: [...days.values()],

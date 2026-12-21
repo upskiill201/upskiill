@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { asTier } from '../../pro/pricing-tiers';
 import { OnEvent } from '@nestjs/event-emitter';
 import { Cron } from '@nestjs/schedule';
 import type { ProPlan, ProSubscription } from '@prisma/client';
@@ -383,7 +384,7 @@ export class ProBillingJourney {
           ? await this.prisma.proOffer.findUnique({ where: { id: sub.offerId }, select: { plan: true, percentOff: true, kind: true } })
           : null;
         copy = proBillingPush('trial-reminder', {
-          amount: formatUsd(chargeAfterTrialMinor(sub.plan, offer)),
+          amount: formatUsd(chargeAfterTrialMinor(sub.plan, offer, asTier(sub.pricingTier))),
           date: formatDay(sub.trialEnd, tz),
         });
         url = '/dashboard/settings';

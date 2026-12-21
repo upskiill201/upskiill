@@ -34,7 +34,16 @@ const ENV_RATES: Record<string, number | undefined> = {
   SLE: Number(process.env.NEXT_PUBLIC_FX_USD_TO_SLE) || undefined,
   UGX: Number(process.env.NEXT_PUBLIC_FX_USD_TO_UGX) || undefined,
   ZMW: Number(process.env.NEXT_PUBLIC_FX_USD_TO_ZMW) || undefined,
+  // Display only (cards are charged in USD): shown once a rate is set.
+  NGN: Number(process.env.NEXT_PUBLIC_FX_USD_TO_NGN) || undefined,
+  GHS: Number(process.env.NEXT_PUBLIC_FX_USD_TO_GHS) || undefined,
+  INR: Number(process.env.NEXT_PUBLIC_FX_USD_TO_INR) || undefined,
 };
+
+/** Whether a currency has a display rate (built in, or set by env var). */
+export function hasFxRate(currency: string): boolean {
+  return ENV_RATES[currency] !== undefined || FALLBACK_RATES[currency] !== undefined;
+}
 
 export function fxRateForCurrency(currency: string): number {
   return ENV_RATES[currency] ?? FALLBACK_RATES[currency] ?? 600;

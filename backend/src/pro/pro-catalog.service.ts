@@ -7,9 +7,8 @@ import {
   PRO_FOUNDING_COUPON_ID,
   PRO_FOUNDING_OFFER,
   PRO_PORTAL_CONFIG_KEY,
-  PRO_PRICE_LOOKUP_KEYS,
-  PRO_PRICES_MINOR,
 } from './pro.config';
+import { type PricingTier, PRICING_TIERS, TIER_PRICE_LOOKUP_KEYS, TIER_PRICES_MINOR } from './pricing-tiers';
 import { StripeProClient } from './stripe/stripe-pro.client';
 
 const CACHE_MS = 10 * 60 * 1000;
@@ -23,49 +22,74 @@ const CACHE_MS = 10 * 60 * 1000;
 @Injectable()
 export class ProCatalogService {
   private readonly logger = new Logger(ProCatalogService.name);
-  private prices: { at: number; byPlan: Record<ProPlan, string> } | null = null;
-  private portal: { at: number; id: string | null } | null = null;
+  private prices: { at: number; byKey: Map<string, { id: string; amount: number | null; currency: string }> } | null =
+    null;
+  private portal: { at: number; byKey: Map<string, string> } | null = null;
 
   constructor(private readonly client: StripeProClient) {}
 
-  async priceId(plan: ProPlan): Promise<string> {
-    if (this.prices && Date.now() - this.prices.at < CACHE_MS) {
-      return this.prices.byPlan[plan];
-    }
-    const stripe = this.client.stripe;
-    const list = await stripe.prices.list({
-      lookup_keys: Object.values(PRO_PRICE_LOOKUP_KEYS),
-      active: true,
-      limit: 10,
-    });
-    const byPlan = {} as Record<ProPlan, string>;
-    for (const p of ['MONTHLY', 'YEARLY'] as ProPlan[]) {
-      const price = list.data.find((x) => x.lookup_key === PRO_PRICE_LOOKUP_KEYS[p]);
-      if (!price || price.unit_amount !== PRO_PRICES_MINOR[p] || price.currency !== 'usd') {
-        this.logger.error(
-          `Pro price ${PRO_PRICE_LOOKUP_KEYS[p]} missing or not ${PRO_PRICES_MINOR[p]} USD — run scripts/stripe-pro-bootstrap.ts`,
-        );
-        throw new ServiceUnavailableException({
-          code: 'PRO_CATALOG_UNAVAILABLE',
-          message: 'Payments are not available right now. Please try again later.',
-        });
-      }
-      byPlan[p] = price.id;
-    }
-    this.prices = { at: Date.now(), byPlan };
-    return byPlan[plan];
+  /** Every Pro price Stripe has, by lookup key (cached ten minutes). */
+  private async livePrices() {
+    if (this.prices && Date.now() - this.prices.at < CACHE_MS) return this.prices.byKey;
+    const keys = PRICING_TIERS.flatMap((t) => Object.values(TIER_PRICE_LOOKUP_KEYS[t]));
+    const list = await this.client.stripe.prices.list({ lookup_keys: keys, active: true, limit: 100 });
+    const byKey = new Map(
+      list.data
+        .filter((p) => p.lookup_key)
+        .map((p) => [p.lookup_key!, { id: p.id, amount: p.unit_amount, currency: p.currency }] as const),
+    );
+    this.prices = { at: Date.now(), byKey };
+    return byKey;
   }
 
-  /** Plan for a Stripe price id, or null when it isn't a Pro price. */
-  async planForPrice(priceId: string | null): Promise<ProPlan | null> {
+  /**
+   * The Stripe price for a plan in a tier. Fails closed: a price that is
+   * missing or doesn't match pro.config / pricing-tiers is never charged.
+   */
+  async priceId(plan: ProPlan, tier: PricingTier = 'T1'): Promise<string> {
+    const key = TIER_PRICE_LOOKUP_KEYS[tier][plan];
+    const want = TIER_PRICES_MINOR[tier][plan];
+    const price = (await this.livePrices()).get(key);
+    if (!price || price.amount !== want || price.currency !== 'usd') {
+      this.logger.error(`Pro price ${key} missing or not ${want} USD — run scripts/stripe-pro-bootstrap.ts`);
+      throw new ServiceUnavailableException({
+        code: 'PRO_CATALOG_UNAVAILABLE',
+        message: 'Payments are not available right now. Please try again later.',
+      });
+    }
+    return price.id;
+  }
+
+  /** Whether card checkout can charge this tier's prices right now. */
+  async tierReady(tier: PricingTier): Promise<boolean> {
+    if (tier === 'T1') return true;
+    try {
+      await Promise.all([this.priceId('MONTHLY', tier), this.priceId('YEARLY', tier)]);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** Plan and tier for a Stripe price id, or null when it isn't a Pro price. */
+  async lookupPrice(priceId: string | null): Promise<{ plan: ProPlan; tier: PricingTier } | null> {
     if (!priceId) return null;
     try {
-      if (priceId === (await this.priceId('MONTHLY'))) return 'MONTHLY';
-      if (priceId === (await this.priceId('YEARLY'))) return 'YEARLY';
+      for (const tier of PRICING_TIERS) {
+        for (const plan of ['MONTHLY', 'YEARLY'] as ProPlan[]) {
+          const p = (await this.livePrices()).get(TIER_PRICE_LOOKUP_KEYS[tier][plan]);
+          if (p?.id === priceId) return { plan, tier };
+        }
+      }
     } catch {
       return null;
     }
     return null;
+  }
+
+  /** Plan for a Stripe price id, or null when it isn't a Pro price. */
+  async planForPrice(priceId: string | null): Promise<ProPlan | null> {
+    return (await this.lookupPrice(priceId))?.plan ?? null;
   }
 
   /** The exit-offer coupon, checked to never exceed the founder's 30% cap. */
@@ -100,11 +124,16 @@ export class ProCatalogService {
     return isFoundingOfferKind(kind) ? this.foundingCouponId() : this.exitCouponId();
   }
 
-  async portalConfigurationId(): Promise<string | null> {
-    if (this.portal && Date.now() - this.portal.at < CACHE_MS) return this.portal.id;
-    const configs = await this.client.stripe.billingPortal.configurations.list({ limit: 100 });
-    const found = configs.data.find((c) => c.metadata?.teyro_key === PRO_PORTAL_CONFIG_KEY);
-    this.portal = { at: Date.now(), id: found?.id ?? null };
-    return this.portal.id;
+  /** The Billing Portal configuration for a tier (falls back to T1's). */
+  async portalConfigurationId(tier: PricingTier = 'T1'): Promise<string | null> {
+    if (!this.portal || Date.now() - this.portal.at >= CACHE_MS) {
+      const configs = await this.client.stripe.billingPortal.configurations.list({ limit: 100 });
+      const byKey = new Map<string, string>();
+      for (const c of configs.data) if (c.metadata?.teyro_key) byKey.set(c.metadata.teyro_key, c.id);
+      this.portal = { at: Date.now(), byKey };
+    }
+    const key = tier === 'T1' ? PRO_PORTAL_CONFIG_KEY : `${PRO_PORTAL_CONFIG_KEY}_${tier.toLowerCase()}`;
+    return this.portal.byKey.get(key) ?? this.portal.byKey.get(PRO_PORTAL_CONFIG_KEY) ?? null;
   }
+
 }

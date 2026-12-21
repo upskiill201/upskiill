@@ -20,6 +20,7 @@ function prismaWith(existing: any = null, counts: { paid?: number; live?: number
     proSubscription: {
       count: jest.fn(({ where }: any) => Promise.resolve(where.hasPaid ? counts.paid ?? 0 : counts.live ?? 0)),
     },
+    user: { findUnique: jest.fn().mockResolvedValue({ signupCountry: null }) },
   };
   return { prisma, created };
 }
@@ -117,5 +118,14 @@ describe('exit offer pause', () => {
     process.env.PRO_EXIT_PAUSED_UNTIL = '2000-01-01T00:00:00Z';
     const { prisma } = prismaWith();
     expect((await getOrCreateExitOffer(prisma, 'u1')).created).toBe(true);
+  });
+
+  it('makes none in T3, whose price is already the floor', async () => {
+    process.env.PRO_EXIT_PAUSED_UNTIL = '2000-01-01T00:00:00Z';
+    const { prisma } = prismaWith();
+    prisma.user.findUnique.mockResolvedValue({ signupCountry: 'NG' });
+    expect(await getOrCreateExitOffer(prisma, 'u1')).toEqual({ offer: null, created: false });
+    expect(await getOrCreateExitOffer(prisma, 'u1', 'T3')).toEqual({ offer: null, created: false });
+    expect(prisma.proOffer.create).not.toHaveBeenCalled();
   });
 });

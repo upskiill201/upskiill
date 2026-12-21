@@ -1,6 +1,7 @@
 import type { ProOffer } from '@prisma/client';
 import type { PrismaService } from '../prisma/prisma.service';
 import { PRO_EXIT_COUPON_ID, PRO_EXIT_OFFER, proExitOfferPaused } from './pro.config';
+import { type PricingTier, tierAllowsOffers, tierForCountry } from './pricing-tiers';
 
 const HOUR_MS = 3_600_000;
 
@@ -25,7 +26,16 @@ export async function activeExitOffer(prisma: PrismaService, userId: string): Pr
 export async function getOrCreateExitOffer(
   prisma: PrismaService,
   userId: string,
+  tier?: PricingTier,
 ): Promise<{ offer: ProOffer | null; created: boolean }> {
+  // No exit discount in T3 (founder, 2026-12-21). Callers that don't know the
+  // learner's tier (Tey's trial campaign) go by the country they signed up from.
+  const effectiveTier =
+    tier ??
+    tierForCountry(
+      (await prisma.user.findUnique({ where: { id: userId }, select: { signupCountry: true } }))?.signupCountry,
+    );
+  if (!tierAllowsOffers(effectiveTier)) return { offer: null, created: false };
   const existing = await prisma.proOffer.findUnique({
     where: { userId_kind: { userId, kind: PRO_EXIT_OFFER.kind } },
   });

@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { trialGateFrom } from '../user-onboarding/trial-gate';
 import type { InsightRange, Stat } from './admin-insights.service';
+import { tierForCountry } from '../pro/pricing-tiers';
 
 /**
  * Teyro HQ — the paid-growth dashboard (founder, 2026-12-14: "for the next
@@ -38,6 +39,50 @@ function dayKeys(fromMs: number, toMs: number): string[] {
   const f = new Date(fromMs);
   for (let t = Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), f.getUTCDate()); t <= toMs; t += DAY) out.push(dayKey(new Date(t)));
   return out;
+}
+
+/** One row per country for Teyro HQ: onboarding, paywall, trials and paying, with the price tier. */
+export function countryRows(
+  onboarding: { country: string; started: unknown; completed: unknown }[],
+  cohort: { country: string; signed: unknown; saw: unknown; trial: unknown; paid: unknown; revenue: unknown }[],
+) {
+  const rows = new Map<string, ReturnType<typeof emptyCountry>>();
+  const emptyCountry = (country: string) => ({
+    country,
+    tier: tierForCountry(country),
+    onboardingStarted: 0,
+    onboardingCompleted: 0,
+    signups: 0,
+    sawPaywall: 0,
+    trials: 0,
+    paid: 0,
+    revenueMinor: 0,
+    onboardingCompletePct: 0,
+    paywallToTrialPct: 0,
+    trialToPaidPct: 0,
+  });
+  const get = (c: string) => rows.get(c) ?? rows.set(c, emptyCountry(c)).get(c)!;
+  for (const r of onboarding) {
+    const row = get(r.country);
+    row.onboardingStarted = n(r.started);
+    row.onboardingCompleted = n(r.completed);
+  }
+  for (const r of cohort) {
+    const row = get(r.country);
+    row.signups = n(r.signed);
+    row.sawPaywall = n(r.saw);
+    row.trials = n(r.trial);
+    row.paid = n(r.paid);
+    row.revenueMinor = Math.round(n(r.revenue));
+  }
+  for (const row of rows.values()) {
+    row.onboardingCompletePct = pct(row.onboardingCompleted, row.onboardingStarted);
+    row.paywallToTrialPct = pct(row.trials, row.sawPaywall);
+    row.trialToPaidPct = pct(row.paid, row.trials);
+  }
+  return [...rows.values()]
+    .sort((a, b) => b.signups - a.signups || b.onboardingStarted - a.onboardingStarted || a.country.localeCompare(b.country))
+    .slice(0, 30);
 }
 
 /** Addresses that are the team's own (lower-cased), from HQ_INTERNAL_EMAILS. */
@@ -196,6 +241,38 @@ export class AdminRevenueService {
         step('paid', 'Paid', n(f?.paid)),
       ];
 
+      // ── by country (founder, 2026-12-21) ──
+      // Onboarding by the country each visitor's events came from; signups,
+      // paywall, trials and paying by the country the account was made from.
+      const onbRows = await this.q<{ country: string; started: bigint; completed: bigint }>(Prisma.sql`
+        SELECT e.country,
+          COUNT(DISTINCT e."anonymousId") AS started,
+          COUNT(DISTINCT e."anonymousId") FILTER (WHERE e.type = 'COMPLETE') AS completed
+        FROM onboarding_events e
+        WHERE e.country IS NOT NULL AND e."createdAt" >= ${since} AND e."createdAt" < ${nowD}
+        GROUP BY 1`);
+      const cohortRows = await this.q<{
+        country: string;
+        signed: bigint;
+        saw: bigint;
+        trial: bigint;
+        paid: bigint;
+        revenue: number | null;
+      }>(Prisma.sql`
+        WITH c AS (
+          SELECT u.id, u."signupCountry" AS country FROM "User" u
+          WHERE ${learner()} AND u."signupCountry" IS NOT NULL AND u."createdAt" >= ${since} AND u."createdAt" < ${nowD}
+        )
+        SELECT c.country,
+          COUNT(*) AS signed,
+          COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM paywall_events p WHERE p."userId" = c.id AND p.type = 'VIEW')) AS saw,
+          COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM pro_subscriptions s WHERE s."userId" = c.id AND s.status <> 'INCOMPLETE')) AS trial,
+          COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM pro_subscriptions s WHERE s."userId" = c.id AND s."hasPaid")) AS paid,
+          (SELECT SUM(i."amountPaidMinor" - i."taxMinor" - i."amountRefundedMinor")::float
+            FROM pro_invoices i JOIN c c2 ON c2.id = i."userId" WHERE c2.country = c.country) AS revenue
+        FROM c GROUP BY c.country`);
+      const byCountry = countryRows(onbRows, cohortRows);
+
       const series = await this.q<{ d: string; signups: bigint; trials: bigint; ended: bigint; paid: bigint }>(Prisma.sql`
         WITH s AS (
           SELECT to_char(u."createdAt" AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS d, 1 AS signups, 0 AS trials, 0 AS ended, 0 AS paid
@@ -325,6 +402,7 @@ export class AdminRevenueService {
           trialToPaidPct: pct(cur.converted, cur.ended),
         },
         funnel,
+        byCountry,
         stages,
         series: dayKeys(since.getTime(), now).map((d) => {
           const r = byDay.get(d);

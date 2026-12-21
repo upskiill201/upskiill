@@ -46,6 +46,32 @@ interface Person {
 
 type Stage = 'PAYING' | 'TRIAL' | 'TRIAL_ENDED' | 'IN_APP_FREE' | 'AT_PAYWALL' | 'ONBOARDING';
 
+interface CountryRow {
+  country: string;
+  tier: 'T1' | 'T2' | 'T3';
+  onboardingStarted: number;
+  onboardingCompleted: number;
+  signups: number;
+  sawPaywall: number;
+  trials: number;
+  paid: number;
+  revenueMinor: number;
+  onboardingCompletePct: number;
+  paywallToTrialPct: number;
+  trialToPaidPct: number;
+}
+
+const TIER_LABEL: Record<CountryRow['tier'], string> = { T1: 'Tier 1', T2: 'Tier 2', T3: 'Tier 3' };
+
+/** "Nigeria" for NG; the code itself where the browser has no name. */
+function countryName(code: string): string {
+  try {
+    return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
 interface Growth {
   range: Range;
   trialGateFrom: string;
@@ -71,6 +97,8 @@ interface Growth {
     trialToPaidPct: number;
   };
   funnel: { key: string; label: string; count: number; pctOfSignups: number }[];
+  /** By country (founder, 2026-12-21). Older servers don't send it. */
+  byCountry?: CountryRow[];
   stages: { stage: Stage; count: number }[];
   series: { day: string; signups: number; trials: number; ended: number; paid: number }[];
   trials: (Person & { plan: string; provider: string; trialEnd: string | null; startedAt: string | null; cancelling: boolean })[];
@@ -436,6 +464,60 @@ export default function AdminOverviewPage() {
             )}
           </Panel>
         </div>
+      )}
+
+      {data.byCountry && (
+        <Panel
+          title="By country"
+          note={`Onboarding by where visitors were in the ${periodText}; signups to paid by the country each account was made from. Tier is the price that country sees.`}
+          flush
+        >
+          {data.byCountry.length === 0 ? (
+            <p className={h.empty}>No countries recorded yet. They start with visits after this update.</p>
+          ) : (
+            <div className={g.scroll}>
+              <table className={g.table}>
+                <thead>
+                  <tr>
+                    <th>Country</th>
+                    <th>Price</th>
+                    <th className={g.num}>Onboarding</th>
+                    <th className={g.num}>Finished</th>
+                    <th className={g.num}>Signups</th>
+                    <th className={g.num}>Saw paywall</th>
+                    <th className={g.num}>Trials</th>
+                    <th className={g.num}>Paid</th>
+                    <th className={g.num}>Revenue</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.byCountry.map((r) => (
+                    <tr key={r.country}>
+                      <td>{countryName(r.country)}</td>
+                      <td className={g.muted}>{TIER_LABEL[r.tier]}</td>
+                      <td className={g.num}>{compact(r.onboardingStarted)}</td>
+                      <td className={g.num}>
+                        {compact(r.onboardingCompleted)}
+                        {r.onboardingStarted > 0 && <span className={g.muted}> · {r.onboardingCompletePct}%</span>}
+                      </td>
+                      <td className={g.num}>{compact(r.signups)}</td>
+                      <td className={g.num}>{compact(r.sawPaywall)}</td>
+                      <td className={g.num}>
+                        {compact(r.trials)}
+                        {r.sawPaywall > 0 && <span className={g.muted}> · {r.paywallToTrialPct}%</span>}
+                      </td>
+                      <td className={g.num}>
+                        {compact(r.paid)}
+                        {r.trials > 0 && <span className={g.muted}> · {r.trialToPaidPct}%</span>}
+                      </td>
+                      <td className={g.num}>{money(r.revenueMinor)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </Panel>
       )}
 
       {payments && (
