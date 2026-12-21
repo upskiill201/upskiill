@@ -10,6 +10,8 @@ export default function FooterWrapper() {
   if (
     // Full-bleed app surfaces — see the matching note in HeaderWrapper.
     pathname === '/start' ||
+    // The homepage carries its own small footer (components/homepage/air/AirAbout).
+    pathname === '/' ||
     // Social campaign landing pages: one hero, one button, no exits.
     pathname === '/money' ||
     // Creator partner links and their private dashboards (lib/acquisition/creators).

@@ -1,39 +1,18 @@
 /**
- * Teyro homepage — the page that turns new traffic into learners.
+ * Teyro homepage: one hero in the shape of airlearn.com, in Teyro's colours
+ * (founder, 2026-12-21). Sky with drifting clouds and mountains, the headline,
+ * one "Start learning for free" button, and a fan of six real app screens that
+ * the white curve cuts across. Under the curve, a short line about Teyro and
+ * only the essential links. No header and no big footer on this page
+ * (HeaderWrapper / FooterWrapper skip "/").
  *
- * Order follows one job: understand what Teyro is, then start learning. Hero
- * (with the button), how it works in three steps, skills and live courses to
- * start from, then the features, the app download, who it's for, FAQ. Creators
- * are reached from the footer (Teach on Teyro), not a homepage section. Every
- * visual is drawn from the rebuilt app and shows someone succeeding with it:
- * a 128-day streak, #1 in the league, a correct answer, today's quests done.
- *
- * Positioning: Teyro helps people finish the real-world skills they start
- * (coding, AI, money, leadership, communication and more) by turning courses
- * into short daily lessons with streaks, leagues and friends that keep them
- * coming back.
- *
- * Section ids are the header's scroll targets (components/layout/
- * WaitlistHeader.tsx NAV_LINKS). Renaming one means renaming both.
+ * The previous sections (components/homepage/v3) are kept in the repo, unused.
  */
 
 import type { Metadata } from 'next';
 import { Baloo_2 } from 'next/font/google';
-import {
-  Audience,
-  Certificates,
-  Faq,
-  Features,
-  FinalCta,
-  GetTheApp,
-  Hero,
-  HowItWorks,
-  LaunchBadges,
-  Tracks,
-} from '@/components/homepage/v3/Sections';
-import { LaunchSection } from '@/components/launch/LaunchSections';
-import IntroVideo from '@/components/homepage/v3/IntroVideo';
-import s from '@/components/homepage/v3/Home.module.css';
+import { AirHome } from '@/components/homepage/air/AirHome';
+import { AirAbout } from '@/components/homepage/air/AirAbout';
 
 /**
  * Self-hosted for this route only; the same display face as the in-app
@@ -66,26 +45,9 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className={`${baloo2.variable} ${s.page}`}>
-      {/* Reveal animations start at opacity 0 until JS runs; without JS, show everything. */}
-      <noscript>
-        <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-      </noscript>
-      <Hero />
-      <LaunchBadges />
-      <LaunchSection />
-      <HowItWorks />
-      <IntroVideo />
-      <Tracks />
-      {/* StayRelevant ("Learn for the job market") and WhyItWorks ("Why Teyro works")
-          are hidden for now (founder, 2026-10-18). The components stay in
-          Sections.tsx; add them back here to bring them back. */}
-      <Features />
-      <Certificates />
-      <GetTheApp />
-      <Audience />
-      <Faq />
-      <FinalCta />
+    <main className={baloo2.variable}>
+      <AirHome />
+      <AirAbout />
     </main>
   );
 }
