@@ -11,7 +11,7 @@ const plan: PaywallContext = {
 
 describe('paywall copy (no free plan)', () => {
   test('the trial button says what it costs today', () => {
-    expect(ctaFor({ trial: true, trialDays: 7, plan: 'MONTHLY', dueTodayMinor: 909 })).toBe('Try for $0.00');
+    expect(ctaFor({ trial: true, trialDays: 7, plan: 'MONTHLY', dueTodayMinor: 909 })).toBe('Start my free trial');
     expect(ctaFor({ trial: false, trialDays: 7, plan: 'MONTHLY', dueTodayMinor: 909 })).toBe('Subscribe for $9.09');
   });
 
