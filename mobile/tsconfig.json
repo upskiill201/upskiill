@@ -1,0 +1,37 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "types": ["jest"],
+    "paths": {
+      "~/*": ["./src/*"],
+      "~assets/*": ["./assets/*"],
+      "@/hooks/useCourse": ["./src/shared/course-types.ts"],
+      "@/lib/originals": ["./src/shared/course-types.ts"],
+      "@/components/art/Art": ["./src/components/Art.tsx"],
+      "@/lib/onboarding/*": ["../frontend/lib/onboarding/*"],
+      "@/lib/courses/*": ["../frontend/lib/courses/*"],
+      "@/lib/lesson/*": ["../frontend/lib/lesson/*"],
+      "@/lib/path/*": ["../frontend/lib/path/*"],
+      "@/lib/pro/*": ["../frontend/lib/pro/*"],
+      "@/lib/code/*": ["../frontend/lib/code/*"],
+      "@/lib/certificates/*": ["../frontend/lib/certificates/*"],
+      "@/lib/share/types": ["../frontend/lib/share/types.ts"],
+      "@/lib/quests/*": ["../frontend/lib/quests/*"],
+      "@/lib/leagues": ["../frontend/lib/leagues.ts"],
+      "@/lib/leaderboard/leagueClimb": ["../frontend/lib/leaderboard/leagueClimb.ts"],
+      "@/lib/leaderboard/teyMessages": ["../frontend/lib/leaderboard/teyMessages.ts"],
+      "@/lib/tey/*": ["../frontend/lib/tey/*"],
+      "@/lib/streak/week": ["../frontend/lib/streak/week.ts"],
+      "@/lib/avatar/avatar": ["../frontend/lib/avatar/avatar.ts"],
+      "@/lib/avatar/personas": ["../frontend/lib/avatar/personas.ts"],
+      "@/lib/level": ["../frontend/lib/level.ts"],
+      "@/lib/avatar/draw": ["../frontend/lib/avatar/draw.ts"],
+      "@/lib/shop/cosmetics": ["../frontend/lib/shop/cosmetics.ts"],
+      "@/lib/shop/types": ["../frontend/lib/shop/types.ts"],
+      "@/hooks/useStreak": ["./src/shared/streak-types.ts"],
+      "@/context/StreakContext": ["./src/shared/streak-types.ts"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}
