@@ -8,6 +8,7 @@
  * per-subscriber pool.
  */
 import type { ProPlan } from '@prisma/client';
+import { type PricingTier, tierPriceMinor } from './pricing-tiers';
 
 export const PRO_PRICES_MINOR: Record<ProPlan, number> = {
   MONTHLY: 1299,
@@ -81,8 +82,8 @@ export function isFoundingOfferKind(kind: string): boolean {
 }
 
 /** Price after a percent-off coupon, rounded the way Stripe rounds it. */
-export function discountedMinor(plan: ProPlan, percentOff: number): number {
-  return Math.round(PRO_PRICES_MINOR[plan] * (1 - percentOff / 100));
+export function discountedMinor(plan: ProPlan, percentOff: number, tier: PricingTier = 'T1'): number {
+  return Math.round(tierPriceMinor(tier, plan) * (1 - percentOff / 100));
 }
 
 /** Whether an offer row's discount applies to this plan. */

@@ -18,6 +18,7 @@ import {
 } from 'class-validator';
 import type { Request } from 'express';
 import { OptionalJwtAuthGuard } from '../auth/guard/optional-jwt-auth.guard';
+import { countryFromCookies } from '../pro/pricing-tiers';
 import { OnboardingFlowService } from './onboarding-flow.service';
 
 class LessonStatsDto {
@@ -165,7 +166,7 @@ export class OnboardingFlowController {
   @HttpCode(HttpStatus.OK)
   @Post('events')
   async events(@Req() req: Request & { user?: { id: string } | null }, @Body() dto: OnboardingEventsDto) {
-    await this.flow.recordEvents(req.user?.id ?? null, dto.events);
+    await this.flow.recordEvents(req.user?.id ?? null, dto.events, countryFromCookies(req.cookies));
     return { ok: true };
   }
 }

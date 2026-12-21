@@ -13,6 +13,8 @@
  *     requires_confirmation  → stripe.confirmPayment (pay-now plans) → finalize
  *   402 PAYMENT_FAILED       → onFailed (decline screen)
  *   409 TRIAL_ALREADY_USED   → ask before charging (never charge a "free trial" tap)
+ *   409 PRICE_CHANGED        → the card's country has another price: show it,
+ *                              nothing charged; their next press pays that price
  */
 
 import { Elements, ExpressCheckoutElement, PaymentElement, useElements, useStripe } from '@stripe/react-stripe-js';
@@ -25,7 +27,15 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Glyph } from '@/components/art/Glyph';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { newId, proApi, ProApiError, type PaywallMoment, type ProPlan, type ProStatus } from '@/lib/pro/api';
+import {
+  newId,
+  proApi,
+  ProApiError,
+  type PaywallMoment,
+  type PricingTier,
+  type ProPlan,
+  type ProStatus,
+} from '@/lib/pro/api';
 import { formatDay, formatPrice } from '@/lib/pro/copy';
 import { playHaptic } from '@/lib/haptics';
 import styles from './ProPaywall.module.css';
@@ -51,6 +61,10 @@ export interface SheetPlan {
   /** Full price the plan renews at. */
   renewalMinor: number;
   offerId?: string;
+  /** Percent off from the offer, so a price change can re-apply it. */
+  offerPercentOff?: number;
+  /** The price tier shown; the server checks it against the card's country. */
+  tier?: PricingTier;
 }
 
 export interface SheetFailure {
@@ -190,7 +204,21 @@ export default function ProPaymentSheet(props: Props) {
   );
 }
 
-function SheetBody({ sheet, moment, paywallSessionId, onClose, onSuccess, onFailed, onTrialUsed, onSubmit, onCardError }: Props) {
+function SheetBody({
+  sheet: shown,
+  moment,
+  paywallSessionId,
+  onClose,
+  onSuccess,
+  onFailed,
+  onTrialUsed,
+  onSubmit,
+  onCardError,
+}: Props) {
+  // The price in the sheet. It changes only when the card's country has
+  // another price (PRICE_CHANGED): the learner sees it before paying.
+  const [sheet, setSheet] = useState<SheetPlan>(shown);
+  useEffect(() => setSheet(shown), [shown]);
   const stripe = useStripe();
   const elements = useElements();
   const [busy, setBusy] = useState(false);
@@ -289,6 +317,7 @@ function SheetBody({ sheet, moment, paywallSessionId, onClose, onSuccess, onFail
         paywallSessionId,
         moment,
         returnPath: '/pro/welcome',
+        tier: sheet.tier,
       });
 
       if (result.status === 'requires_action' && result.clientSecret) {
@@ -326,6 +355,28 @@ function SheetBody({ sheet, moment, paywallSessionId, onClose, onSuccess, onFail
         if (err.code === 'TRIAL_ALREADY_USED') {
           onTrialUsed();
           return;
+        }
+        if (err.code === 'PRICE_CHANGED') {
+          const tier = err.body.tier as PricingTier | undefined;
+          const full = (err.body.prices as Partial<Record<ProPlan, number>> | undefined)?.[sheet.plan];
+          if (tier && typeof full === 'number') {
+            // Offers don't apply in T3 (its price is already the floor).
+            const pct = tier !== 'T3' ? sheet.offerPercentOff : undefined;
+            const amount = pct ? Math.round(full * (1 - pct / 100)) : full;
+            const keepsDiscount = sheet.renewalMinor === sheet.amountMinor;
+            setSheet({
+              ...sheet,
+              tier,
+              amountMinor: amount,
+              renewalMinor: pct && keepsDiscount ? amount : full,
+              offerId: pct ? sheet.offerId : undefined,
+              offerPercentOff: pct,
+            });
+            setInlineError(
+              `Your card is from another country, so your price is ${formatPrice(amount)} a ${intervalWord}. Nothing was charged. Press the button again to continue at this price.`,
+            );
+            return;
+          }
         }
         onFailed(
           { message: err.message, code: err.code, declineCode: (err.body.declineCode as string) ?? null },

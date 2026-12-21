@@ -4,7 +4,8 @@ import type { ExitSurveyReason, Prisma, ProOffer, ProPlan } from '@prisma/client
 import { PrismaService } from '../prisma/prisma.service';
 import { activeExitOffer, getOrCreateExitOffer } from './exit-offer';
 import { activeFoundingOffer, getOrCreateFoundingOffer } from './founding-offer';
-import { discountedMinor, isFoundingOfferKind, PRO_PRICES_MINOR } from './pro.config';
+import { discountedMinor, isFoundingOfferKind } from './pro.config';
+import { type PricingTier, tierAllowsOffers, tierPriceMinor } from './pricing-tiers';
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -41,14 +42,15 @@ export interface OfferView {
   expiresAt: Date;
 }
 
-export function offerView(offer: ProOffer): OfferView {
+/** The offer as the paywall shows it, priced in the learner's tier. */
+export function offerView(offer: ProOffer, tier: PricingTier = 'T1'): OfferView {
   const founding = isFoundingOfferKind(offer.kind);
   const plans: ProPlan[] = founding ? ['YEARLY', 'MONTHLY'] : [offer.plan];
   const prices: OfferView['prices'] = {};
   for (const p of plans) {
-    prices[p] = { fullMinor: PRO_PRICES_MINOR[p], offerMinor: discountedMinor(p, offer.percentOff) };
+    prices[p] = { fullMinor: tierPriceMinor(tier, p), offerMinor: discountedMinor(p, offer.percentOff, tier) };
   }
-  const discounted = discountedMinor(offer.plan, offer.percentOff);
+  const discounted = discountedMinor(offer.plan, offer.percentOff, tier);
   return {
     id: offer.id,
     kind: founding ? 'FOUNDING' : 'EXIT',
@@ -57,7 +59,7 @@ export function offerView(offer: ProOffer): OfferView {
     percentOff: offer.percentOff,
     forever: founding,
     firstYearMinor: discounted,
-    renewalMinor: founding ? discounted : PRO_PRICES_MINOR[offer.plan],
+    renewalMinor: founding ? discounted : tierPriceMinor(tier, offer.plan),
     prices,
     expiresAt: offer.expiresAt,
   };
@@ -90,8 +92,12 @@ export class ProPaywallService {
     private readonly events: EventEmitter2,
   ) {}
 
-  /** The learner's live offer: the founding price first, else an exit offer. */
-  async activeOffer(userId: string): Promise<ProOffer | null> {
+  /**
+   * The learner's live offer: the founding price first, else an exit offer.
+   * None in T3, whose price is already the floor.
+   */
+  async activeOffer(userId: string, tier: PricingTier = 'T1'): Promise<ProOffer | null> {
+    if (!tierAllowsOffers(tier)) return null;
     return (await activeFoundingOffer(this.prisma, userId)) ?? activeExitOffer(this.prisma, userId);
   }
 
@@ -99,7 +105,8 @@ export class ProPaywallService {
    * Starts the learner's 24-hour founding window, called only when the
    * paywall is about to show them the founding price. Once ever.
    */
-  async startFoundingOffer(userId: string): Promise<ProOffer | null> {
+  async startFoundingOffer(userId: string, tier: PricingTier = 'T1'): Promise<ProOffer | null> {
+    if (!tierAllowsOffers(tier)) return null;
     const { offer, created } = await getOrCreateFoundingOffer(this.prisma, userId);
     if (offer && created) this.events.emit('pro.founding_offer_shown', { userId, offerId: offer.id });
     return offer;
@@ -109,8 +116,8 @@ export class ProPaywallService {
    * Creates the once-ever first-year offer. Returns the existing one if it's
    * still live, and null if it was ever used or allowed to expire.
    */
-  async getOrCreateExitOffer(userId: string): Promise<ProOffer | null> {
-    const { offer, created } = await getOrCreateExitOffer(this.prisma, userId);
+  async getOrCreateExitOffer(userId: string, tier: PricingTier = 'T1'): Promise<ProOffer | null> {
+    const { offer, created } = await getOrCreateExitOffer(this.prisma, userId, tier);
     if (offer && created) this.events.emit('pro.offer_shown', { userId, offerId: offer.id });
     return offer;
   }
@@ -118,7 +125,9 @@ export class ProPaywallService {
   async recordEvents(
     who: { userId: string | null; anonymousId: string | null },
     events: PaywallEventInput[],
+    context: { country?: string | null; tier?: PricingTier } = {},
   ): Promise<{ ok: true; next?: Record<string, unknown> }> {
+    const tier = context.tier ?? 'T1';
     await this.prisma.paywallEvent.createMany({
       data: events.map((e) => ({
         userId: who.userId,
@@ -134,6 +143,7 @@ export class ProPaywallService {
         declineCode: e.declineCode ?? null,
         meta: (e.meta ?? undefined) as Prisma.InputJsonValue | undefined,
         clientTs: e.clientTs ? new Date(e.clientTs) : null,
+        country: context.country ?? null,
       })),
     });
 
@@ -148,7 +158,7 @@ export class ProPaywallService {
 
     // Backing out of the sheet, with or without having pressed pay.
     if (e.type === 'SHEET_CLOSE') {
-      return { ok: true, next: await this.checkoutRecovery(who.userId, e.attemptId, e.plan) };
+      return { ok: true, next: await this.checkoutRecovery(who.userId, e.attemptId, e.plan, tier) };
     }
     return { ok: true };
   }
@@ -158,7 +168,7 @@ export class ProPaywallService {
    * a smaller plan as the alternative, and (once ever, yearly only) the real
    * first-year discount.
    */
-  private async checkoutRecovery(userId: string, attemptId: string | undefined, plan?: string) {
+  private async checkoutRecovery(userId: string, attemptId: string | undefined, plan: string | undefined, tier: PricingTier) {
     const attempt = attemptId
       ? await this.prisma.proCheckoutAttempt.findUnique({ where: { id: attemptId } })
       : null;
@@ -171,32 +181,39 @@ export class ProPaywallService {
     }
     const chosen = (attempt?.plan ?? (plan === 'MONTHLY' ? 'MONTHLY' : 'YEARLY')) as ProPlan;
     // A live founding price covers both plans; otherwise the exit offer (yearly only).
-    const offer =
-      (await activeFoundingOffer(this.prisma, userId)) ??
-      (chosen === 'YEARLY' ? await this.getOrCreateExitOffer(userId) : null);
+    const offer = !tierAllowsOffers(tier)
+      ? null
+      : ((await activeFoundingOffer(this.prisma, userId)) ??
+        (chosen === 'YEARLY' ? await this.getOrCreateExitOffer(userId, tier) : null));
     return {
       type: 'RECOVERY',
       plan: chosen,
       smallerPlan: chosen === 'YEARLY' ? 'MONTHLY' : null,
-      offer: offer ? offerView(offer) : null,
+      offer: offer ? offerView(offer, tier) : null,
     };
   }
 
   async exitSurvey(
     userId: string,
     input: { sessionId: string; reason: ExitSurveyReason; freeText?: string; plan?: string; moment?: string },
+    tier: PricingTier = 'T1',
   ) {
     const existing = await this.prisma.exitSurveyResponse.findUnique({ where: { sessionId: input.sessionId } });
     if (existing && existing.userId === userId) {
-      const offer = existing.offerId ? await this.activeOffer(userId) : null;
-      return { route: existing.route as ExitRoute, offer: offer ? offerView(offer) : null, remindAt: existing.remindAt };
+      const offer = existing.offerId ? await this.activeOffer(userId, tier) : null;
+      return {
+        route: existing.route as ExitRoute,
+        offer: offer ? offerView(offer, tier) : null,
+        remindAt: existing.remindAt,
+      };
     }
 
     // "Too expensive" while the founding window runs: show that price again
     // rather than stacking a second discount on top of it.
+    // No discount in T3: its price is already the floor.
     const offer =
-      input.reason === 'TOO_EXPENSIVE'
-        ? ((await activeFoundingOffer(this.prisma, userId)) ?? (await this.getOrCreateExitOffer(userId)))
+      input.reason === 'TOO_EXPENSIVE' && tierAllowsOffers(tier)
+        ? ((await activeFoundingOffer(this.prisma, userId)) ?? (await this.getOrCreateExitOffer(userId, tier)))
         : null;
     const route = routeExitReason(input.reason, !!offer);
     const remindAt = route === 'REMINDER' ? new Date(Date.now() + 24 * HOUR_MS) : null;
@@ -219,7 +236,7 @@ export class ProPaywallService {
 
     return {
       route,
-      offer: route === 'DISCOUNT_OFFER' && offer ? offerView(offer) : null,
+      offer: route === 'DISCOUNT_OFFER' && offer ? offerView(offer, tier) : null,
       remindAt,
       proof: route === 'PROOF' ? await this.proof() : null,
     };

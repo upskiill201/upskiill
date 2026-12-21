@@ -33,15 +33,18 @@ import { offerView, ProPaywallService } from './pro-paywall.service';
 import { isFoundingMember } from './founding-offer';
 import { bannerFor } from './pro-status';
 import { ProWebhookService } from './pro-webhook.service';
-import { isProEnabled, PRO_PRICES_MINOR, PRO_TRIAL_DAYS } from './pro.config';
+import { isProEnabled, PRO_TRIAL_DAYS } from './pro.config';
+import { asTier, countryFromCookies, type PricingTier, tierForCountry, tierPriceMinor } from './pricing-tiers';
 import { StripeProClient } from './stripe/stripe-pro.client';
 
 type AuthedRequest = Request & { user: { id: string; role?: string } };
 
 /** Yearly per month, rounded UP so the paywall never undersells the price. */
-export function plansView() {
-  const monthly = PRO_PRICES_MINOR.MONTHLY;
-  const yearly = PRO_PRICES_MINOR.YEARLY;
+export function plansView(tier: PricingTier = 'T1') {
+  return planRows(tierPriceMinor(tier, 'MONTHLY'), tierPriceMinor(tier, 'YEARLY'));
+}
+
+export function planRows(monthly: number, yearly: number) {
   return [
     {
       plan: 'YEARLY' as const,
@@ -75,6 +78,17 @@ export class ProController {
   ) {}
 
   /**
+   * The tier this visitor sees, from the website's country cookie. Falls back
+   * to T1 while a tier's Stripe prices aren't set up, so the paywall never
+   * shows a price card checkout can't charge.
+   */
+  private async displayTier(req: Request): Promise<{ country: string | null; tier: PricingTier }> {
+    const country = countryFromCookies(req.cookies);
+    const tier = tierForCountry(country);
+    return { country, tier: (await this.catalog.tierReady(tier)) ? tier : 'T1' };
+  }
+
+  /**
    * Plans and what this viewer is eligible for. Anonymous viewers get prices
    * only. `show=1` comes only from the paywall as it opens: that is the
    * moment a learner sees the founding price, so it starts their 24 hours.
@@ -84,11 +98,18 @@ export class ProController {
   @Get('plans')
   async plans(@Req() req: Request & { user?: { id: string } | null }, @Query('show') show?: string) {
     const userId = req.user?.id ?? null;
-    if (userId && show === '1' && isProEnabled()) await this.paywall.startFoundingOffer(userId);
+    const { country, tier } = await this.displayTier(req);
+    // Accounts made before country tracking get theirs on their next visit.
+    if (userId && country) {
+      await this.prisma.user
+        .updateMany({ where: { id: userId, signupCountry: null }, data: { signupCountry: country } })
+        .catch(() => undefined);
+    }
+    if (userId && show === '1' && isProEnabled()) await this.paywall.startFoundingOffer(userId, tier);
     const [trialEligible, offer, renewals, foundingMember] = userId
       ? await Promise.all([
           this.checkout.trialEligibleForUser(userId),
-          this.paywall.activeOffer(userId),
+          this.paywall.activeOffer(userId, tier),
           // Old per-course plans that stop renewing once Pro is paid for
           // (ProLegacyRenewalsListener): the paywall says so up front.
           this.prisma.courseSubscription.findMany({
@@ -100,16 +121,33 @@ export class ProController {
           isFoundingMember(this.prisma, userId),
         ])
       : [true, null, [], false];
+    const momo = {
+      monthly: await this.mesomb.quote(userId, 'MONTHLY'),
+      yearly: await this.mesomb.quote(userId, 'YEARLY'),
+    };
     return {
       enabled: isProEnabled(),
       checkoutReady: this.client.ready,
       currency: 'USD',
       trialDays: PRO_TRIAL_DAYS,
       trialEligible,
-      plans: plansView(),
-      offer: offer ? offerView(offer) : null,
+      // T1/T2/T3 and the country it came from. The card's country decides
+      // the price actually charged (PRICE_CHANGED when it differs).
+      tier,
+      country,
+      plans: plansView(tier),
+      offer: offer ? offerView(offer, tier) : null,
       courseRenewals: renewals.map((r) => ({ title: r.course.title, renewsAt: r.currentPeriodEnd })),
-      mobileMoney: { enabled: true, trial: false, autoRenew: false },
+      mobileMoney: {
+        enabled: true,
+        trial: false,
+        autoRenew: false,
+        // What Mobile Money charges: the wallet country's tier (T3 in every
+        // Mobile Money country), and the founding price where that tier has it.
+        tier: momo.monthly.tier,
+        plans: planRows(momo.monthly.amountUsdMinor, momo.yearly.amountUsdMinor),
+        foundingPrice: momo.monthly.foundingPrice,
+      },
       // Founding members keep their price on every Mobile Money payment.
       foundingMember,
     };
@@ -120,6 +158,7 @@ export class ProController {
   @Get('status')
   async status(@Req() req: AuthedRequest) {
     const userId = req.user.id;
+    const { tier } = await this.displayTier(req);
     const access = await this.access.getAccess(userId);
     const [lapsed, abandoned, offer] = await Promise.all([
       access.isPro
@@ -140,14 +179,14 @@ export class ProController {
             orderBy: { createdAt: 'desc' },
             select: { id: true, plan: true, createdAt: true },
           }),
-      access.isPro ? Promise.resolve(null) : this.paywall.activeOffer(userId),
+      access.isPro ? Promise.resolve(null) : this.paywall.activeOffer(userId, tier),
     ]);
     return {
       enabled: isProEnabled(),
       ...access,
       banner: bannerFor(access, lapsed),
       recovery: abandoned ? { attemptId: abandoned.id, plan: abandoned.plan } : null,
-      offer: offer ? offerView(offer) : null,
+      offer: offer ? offerView(offer, tier) : null,
     };
   }
 
@@ -179,16 +218,18 @@ export class ProController {
   @UseGuards(AuthGuard('jwt'))
   @HttpCode(HttpStatus.OK)
   @Post('paywall-events')
-  paywallEvents(@Req() req: AuthedRequest, @Body() dto: PaywallEventsDto) {
-    return this.paywall.recordEvents({ userId: req.user.id, anonymousId: null }, dto.events);
+  async paywallEvents(@Req() req: AuthedRequest, @Body() dto: PaywallEventsDto) {
+    const { country, tier } = await this.displayTier(req);
+    return this.paywall.recordEvents({ userId: req.user.id, anonymousId: null }, dto.events, { country, tier });
   }
 
   @Throttle({ default: { limit: 10, ttl: 60000 } })
   @UseGuards(AuthGuard('jwt'))
   @HttpCode(HttpStatus.OK)
   @Post('exit-survey')
-  exitSurvey(@Req() req: AuthedRequest, @Body() dto: ExitSurveyDto) {
-    return this.paywall.exitSurvey(req.user.id, dto);
+  async exitSurvey(@Req() req: AuthedRequest, @Body() dto: ExitSurveyDto) {
+    const { tier } = await this.displayTier(req);
+    return this.paywall.exitSurvey(req.user.id, dto, tier);
   }
 
   /** Stripe's hosted page to update the card, switch plan or cancel. */
@@ -205,7 +246,13 @@ export class ProController {
       throw new ForbiddenException({ code: 'NO_BILLING_ACCOUNT', message: 'There is no card subscription to manage.' });
     }
     const stripe = this.client.stripe;
-    const configuration = await this.catalog.portalConfigurationId();
+    // Plan switches stay inside the learner's own price tier.
+    const sub = await this.prisma.proSubscription.findFirst({
+      where: { userId: req.user.id, provider: 'STRIPE' },
+      orderBy: { createdAt: 'desc' },
+      select: { pricingTier: true },
+    });
+    const configuration = await this.catalog.portalConfigurationId(asTier(sub?.pricingTier));
     const returnUrl = resolveReturnUrl(dto.returnPath ?? '/dashboard/settings') ?? resolveReturnUrl('/dashboard/settings');
     const session = await stripe.billingPortal.sessions.create({
       customer: user.stripeCustomerId,

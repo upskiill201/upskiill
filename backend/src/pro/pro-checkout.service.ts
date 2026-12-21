@@ -23,7 +23,6 @@ import {
   isProEnabled,
   PRO_ATTEMPTS_PER_DAY,
   PRO_ATTEMPTS_PER_HOUR,
-  PRO_PRICES_MINOR,
   PRO_TRIAL_DAYS,
   PRO_EXIT_OFFER,
   PRO_FOUNDING_OFFER,
@@ -31,6 +30,7 @@ import {
   isFoundingOfferKind,
   offerCoversPlan,
 } from './pro.config';
+import { asTier, normalizeCountry, type PricingTier, tierAllowsOffers, tierForCountry, tierPriceMinor } from './pricing-tiers';
 import { StripeProClient } from './stripe/stripe-pro.client';
 import { idOf } from './stripe/stripe-readers';
 
@@ -48,6 +48,12 @@ export interface SubscribeInput {
   paywallSessionId?: string;
   moment?: string;
   returnPath?: string;
+  /**
+   * The price tier the paywall showed (T1 when the client is older than
+   * tiers). The card's country decides the tier charged; when the two
+   * differ, nothing is charged and the learner is shown the new price.
+   */
+  tier?: PricingTier;
 }
 
 export interface CheckoutResult {
@@ -142,13 +148,29 @@ export class ProCheckoutService {
       );
     }
 
-    const offer = input.offerId ? await this.validOffer(userId, input.offerId, input.plan) : null;
-    const couponId = offer ? await this.catalog.couponIdFor(offer.kind) : null;
-    const priceId = await this.catalog.priceId(input.plan);
-    const customerId = await this.ensureCustomer(user);
-
     const ctoken = await stripe.confirmationTokens.retrieve(input.confirmationTokenId);
     const fingerprint = ctoken.payment_method_preview?.card?.fingerprint ?? null;
+
+    // The price follows the country of the bank that issued the card, never
+    // the connection (a VPN can't buy a cheaper tier). A different tier from
+    // the one shown stops here, before anything is created or charged.
+    const cardCountry = normalizeCountry(ctoken.payment_method_preview?.card?.country);
+    const tier = await this.chargeTier(cardCountry);
+    const shownTier = input.tier ?? 'T1';
+    if (tier !== shownTier) {
+      throw new ConflictException({
+        code: 'PRICE_CHANGED',
+        message: 'Your card is from another country, so your price is different. Check the new price before you continue.',
+        tier,
+        prices: { MONTHLY: tierPriceMinor(tier, 'MONTHLY'), YEARLY: tierPriceMinor(tier, 'YEARLY') },
+        next: 'CONFIRM_PRICE',
+      });
+    }
+
+    const offer = input.offerId ? await this.validOffer(userId, input.offerId, input.plan, new Date(), tier) : null;
+    const couponId = offer ? await this.catalog.couponIdFor(offer.kind) : null;
+    const priceId = await this.catalog.priceId(input.plan, tier);
+    const customerId = await this.ensureCustomer(user);
 
     let trial = input.expectTrial && (await this.trialEligibleForUser(userId));
     if (trial && fingerprint) {
@@ -177,6 +199,8 @@ export class ProCheckoutService {
         intentType: trial ? 'SETUP' : 'PAYMENT',
         paywallSessionId: input.paywallSessionId ?? null,
         moment: input.moment ?? null,
+        pricingTier: tier,
+        pricingCountry: cardCountry,
       },
     });
 
@@ -210,6 +234,8 @@ export class ProCheckoutService {
       attemptId: input.attemptId,
       plan: input.plan,
       offerId: offer?.id ?? '',
+      pricingTier: tier,
+      pricingCountry: cardCountry ?? '',
     };
 
     if (trial) {
@@ -238,7 +264,7 @@ export class ProCheckoutService {
 
       if (si.status === 'succeeded') {
         await this.startTrialSubscription(input.attemptId, si);
-        return this.result(input.attemptId, 'setup', 'succeeded', true, input.plan, offer?.percentOff);
+        return this.result(input.attemptId, 'setup', 'succeeded', true, input.plan, offer?.percentOff, tier);
       }
       if (si.status === 'requires_action') {
         await this.prisma.proCheckoutAttempt.update({
@@ -246,7 +272,7 @@ export class ProCheckoutService {
           data: { status: 'REQUIRES_ACTION' },
         });
         return {
-          ...(await this.result(input.attemptId, 'setup', 'requires_action', true, input.plan, offer?.percentOff)),
+          ...(await this.result(input.attemptId, 'setup', 'requires_action', true, input.plan, offer?.percentOff, tier)),
           clientSecret: si.client_secret ?? undefined,
         };
       }
@@ -295,9 +321,9 @@ export class ProCheckoutService {
       throw new ServiceUnavailableException('Could not start the payment. Please try again.');
     }
     return {
-      ...(await this.result(input.attemptId, 'payment', 'requires_confirmation', false, input.plan, offer?.percentOff)),
+      ...(await this.result(input.attemptId, 'payment', 'requires_confirmation', false, input.plan, offer?.percentOff, tier)),
       clientSecret: secret,
-      amountDueTodayMinor: invoice?.amount_due ?? PRO_PRICES_MINOR[input.plan],
+      amountDueTodayMinor: invoice?.amount_due ?? tierPriceMinor(tier, input.plan),
     };
   }
 
@@ -384,16 +410,24 @@ export class ProCheckoutService {
   private async resume(userId: string, attemptId: string): Promise<CheckoutResult> {
     const attempt = await this.prisma.proCheckoutAttempt.findUniqueOrThrow({ where: { id: attemptId } });
     if (attempt.status === 'SUCCEEDED') {
-      return this.result(attemptId, attempt.trial ? 'setup' : 'payment', 'succeeded', attempt.trial, attempt.plan);
+      return this.result(
+        attemptId,
+        attempt.trial ? 'setup' : 'payment',
+        'succeeded',
+        attempt.trial,
+        attempt.plan,
+        undefined,
+        asTier(attempt.pricingTier),
+      );
     }
     if (attempt.trial && attempt.stripeSetupIntentId) {
       const si = await this.client.stripe.setupIntents.retrieve(attempt.stripeSetupIntentId);
       if (si.status === 'succeeded') {
         await this.startTrialSubscription(attemptId, si);
-        return this.result(attemptId, 'setup', 'succeeded', true, attempt.plan);
+        return this.result(attemptId, 'setup', 'succeeded', true, attempt.plan, undefined, asTier(attempt.pricingTier));
       }
       return {
-        ...(await this.result(attemptId, 'setup', 'requires_action', true, attempt.plan)),
+        ...(await this.result(attemptId, 'setup', 'requires_action', true, attempt.plan, undefined, asTier(attempt.pricingTier))),
         clientSecret: si.client_secret ?? undefined,
       };
     }
@@ -423,11 +457,13 @@ export class ProCheckoutService {
       }
     }
 
-    const priceId = await this.catalog.priceId(attempt.plan);
+    // The tier decided (and shown) when they pressed pay.
+    const tier = asTier(attempt.pricingTier);
+    const priceId = await this.catalog.priceId(attempt.plan, tier);
     // Judged at the moment they pressed pay: a bank check that finishes after
     // the countdown hit zero must not lose the price they were shown.
     const offer = attempt.offerId
-      ? await this.validOffer(attempt.userId, attempt.offerId, attempt.plan, attempt.createdAt)
+      ? await this.validOffer(attempt.userId, attempt.offerId, attempt.plan, attempt.createdAt, tier)
       : null;
     const couponId = offer ? await this.catalog.couponIdFor(offer.kind) : null;
 
@@ -446,6 +482,8 @@ export class ProCheckoutService {
           attemptId,
           plan: attempt.plan,
           offerId: attempt.offerId ?? '',
+          pricingTier: tier,
+          pricingCountry: attempt.pricingCountry ?? '',
         },
       },
       { idempotencyKey: `pro-sub:${attemptId}` },
@@ -463,7 +501,9 @@ export class ProCheckoutService {
     });
     await this.markSucceeded(attemptId, sub.id, attempt.offerId);
 
-    const dueAfterTrial = offer ? discountedMinor(attempt.plan, offer.percentOff) : PRO_PRICES_MINOR[attempt.plan];
+    const dueAfterTrial = offer
+      ? discountedMinor(attempt.plan, offer.percentOff, tier)
+      : tierPriceMinor(tier, attempt.plan);
     this.events.emit('pro.trial_started', {
       userId: attempt.userId,
       plan: attempt.plan,
@@ -489,7 +529,13 @@ export class ProCheckoutService {
    * An offer still good for this plan. `at` is when the learner pressed pay
    * (the attempt's creation) for steps that finish later, like a bank check.
    */
-  private async validOffer(userId: string, offerId: string, plan: ProPlan, at: Date = new Date()) {
+  private async validOffer(
+    userId: string,
+    offerId: string,
+    plan: ProPlan,
+    at: Date = new Date(),
+    tier: PricingTier = 'T1',
+  ) {
     const offer = await this.prisma.proOffer.findUnique({ where: { id: offerId } });
     const cap = offer && isFoundingOfferKind(offer.kind) ? PRO_FOUNDING_OFFER.percentOff : PRO_EXIT_OFFER.percentOff;
     if (
@@ -498,11 +544,23 @@ export class ProCheckoutService {
       offer.status !== 'OFFERED' ||
       offer.expiresAt <= at ||
       !offerCoversPlan(offer, plan) ||
-      offer.percentOff > cap
+      offer.percentOff > cap ||
+      // No offers in T3: its price is already the floor.
+      !tierAllowsOffers(tier)
     ) {
       throw new GoneException({ code: 'OFFER_EXPIRED', message: 'This offer has ended.' });
     }
     return offer;
+  }
+
+  /**
+   * The tier a card pays: its issuing country's tier, or T1 when the card has
+   * no country or that tier's Stripe prices aren't set up yet (the paywall
+   * shows T1 then too, so the two always agree).
+   */
+  private async chargeTier(cardCountry: string | null): Promise<PricingTier> {
+    const tier = tierForCountry(cardCountry);
+    return (await this.catalog.tierReady(tier)) ? tier : 'T1';
   }
 
   /** The user's Stripe customer, created once and stored. Never searched by email. */
@@ -569,8 +627,9 @@ export class ProCheckoutService {
     trial: boolean,
     plan: ProPlan,
     percentOff?: number,
+    tier: PricingTier = 'T1',
   ): Promise<CheckoutResult> {
-    const full = PRO_PRICES_MINOR[plan];
+    const full = tierPriceMinor(tier, plan);
     const discounted = percentOff ? Math.round(full * (1 - percentOff / 100)) : full;
     return {
       attemptId,

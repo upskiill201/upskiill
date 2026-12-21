@@ -15,6 +15,7 @@
  * frontend/app/<code>/page.tsx. Their private dashboard link is listed in
  * Teyro HQ → Campaigns.
  */
+import type { PricingTier } from '../pro/pricing-tiers';
 
 export interface Partner {
   code: string;
@@ -24,6 +25,30 @@ export interface Partner {
   /** One-off bounty per paying learner, in US cents, by the plan of their first payment. */
   bountyMonthlyCents: number;
   bountyYearlyCents: number;
+  /**
+   * Bounty by the learner's price tier (src/pro/pricing-tiers.ts). A tier not
+   * listed pays the flat amounts above. Partners signed on the flat $5 / $18
+   * keep it until they've had their 14 days' notice; then add
+   * `tierBounty: SCALED_TIER_BOUNTY` here.
+   */
+  tierBounty?: Partial<Record<PricingTier, { monthlyCents: number; yearlyCents: number }>>;
+}
+
+/**
+ * The bounty scaled to each tier's price, keeping today's share of it
+ * (founder, 2026-12-21): T2 $3 / $11, T3 $1.50 / $5.50. For new partners, and
+ * for signed partners once their notice period has run.
+ */
+export const SCALED_TIER_BOUNTY: Partner['tierBounty'] = {
+  T2: { monthlyCents: 300, yearlyCents: 1100 },
+  T3: { monthlyCents: 150, yearlyCents: 550 },
+};
+
+/** One-off bounty for a paying learner, by the plan and tier of their first payment. */
+export function bountyCents(partner: Partner, plan: 'MONTHLY' | 'YEARLY', tier: PricingTier = 'T1'): number {
+  const scaled = partner.tierBounty?.[tier];
+  if (scaled) return plan === 'YEARLY' ? scaled.yearlyCents : scaled.monthlyCents;
+  return plan === 'YEARLY' ? partner.bountyYearlyCents : partner.bountyMonthlyCents;
 }
 
 export const PARTNERS: Partner[] = [

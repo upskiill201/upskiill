@@ -1,7 +1,8 @@
 import type { ProPlan, ProSubscription } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
 import { evaluateProAccess, LIVE_PRO_STATUSES } from '../../pro/pro-access.service';
-import { isFoundingOfferKind, PRO_PRICES_MINOR } from '../../pro/pro.config';
+import { isFoundingOfferKind } from '../../pro/pro.config';
+import { asTier, type PricingTier, tierPriceMinor } from '../../pro/pricing-tiers';
 import { emailConfig } from '../email.config';
 import { EmailDispatchService } from '../email-dispatch.service';
 import { EmailUnsubscribeService } from '../email-unsubscribe.service';
@@ -62,8 +63,9 @@ export function formatDay(at: Date | string | null | undefined, timeZone?: strin
 export function chargeAfterTrialMinor(
   plan: ProPlan,
   offer: { plan: ProPlan; percentOff: number; kind?: string } | null,
+  tier: PricingTier = 'T1',
 ): number {
-  const base = PRO_PRICES_MINOR[plan];
+  const base = tierPriceMinor(tier, plan);
   // The founding price covers either plan; an exit offer only its own.
   const covers = offer && (offer.plan === plan || (offer.kind !== undefined && isFoundingOfferKind(offer.kind)));
   return covers ? Math.round(base * (1 - offer.percentOff / 100)) : base;
@@ -128,7 +130,7 @@ export async function processProBillingEmail(
       const offer = sub.offerId
         ? await prisma.proOffer.findUnique({ where: { id: sub.offerId }, select: { plan: true, percentOff: true, kind: true } })
         : null;
-      data.amount = formatUsd(chargeAfterTrialMinor(sub.plan, offer));
+      data.amount = formatUsd(chargeAfterTrialMinor(sub.plan, offer, asTier(sub.pricingTier)));
       data.date = day(sub.trialEnd);
       data.reminderDate = day(new Date(sub.trialEnd.getTime() - 2 * DAY_MS));
       if (p.kind === 'trial-reminder' && sub.trialStart) {

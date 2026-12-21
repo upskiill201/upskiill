@@ -41,17 +41,31 @@ export interface OfferView {
   expiresAt: string;
 }
 
+/** Price tier by country (backend pricing-tiers.ts): T1 full price, T2 ~60%, T3 ~30%. */
+export type PricingTier = 'T1' | 'T2' | 'T3';
+
 export interface ProPlans {
   enabled: boolean;
   checkoutReady: boolean;
   currency: 'USD';
+  /** The tier these prices are for, from the visitor's country. A card from another country can change it at checkout. */
+  tier?: PricingTier;
+  country?: string | null;
   trialDays: number;
   trialEligible: boolean;
   plans: PlanView[];
   offer: OfferView | null;
   /** Old per-course plans that stop renewing once Pro is paid for (you keep each to its end). */
   courseRenewals?: { title: string; renewsAt: string }[];
-  mobileMoney: { enabled: boolean; trial: boolean; autoRenew: boolean };
+  mobileMoney: {
+    enabled: boolean;
+    trial: boolean;
+    autoRenew: boolean;
+    /** What Mobile Money charges (its country's tier, founding price included). */
+    tier?: PricingTier;
+    plans?: PlanView[];
+    foundingPrice?: boolean;
+  };
   /** Paid at the founding price: Mobile Money keeps charging it. */
   foundingMember?: boolean;
 }
@@ -148,6 +162,7 @@ export const proApi = {
     paywallSessionId?: string;
     moment?: PaywallMoment;
     returnPath?: string;
+    tier?: PricingTier;
   }) => post<CheckoutResult>('/pro/subscribe', body),
   finalize: (attemptId: string) => post<ProStatus>('/pro/subscribe/finalize', { attemptId }),
   mobileMoney: (body: { plan: ProPlan; phone: string; service: string; country?: string }) =>

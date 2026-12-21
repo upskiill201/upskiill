@@ -5,7 +5,9 @@ import { PrismaService } from '../prisma/prisma.service';
 import { isLive } from './founding-offer';
 import { ProAccessService } from './pro-access.service';
 import { PRO_MESOMB_SENTINEL, ProGrantService } from './pro-grant.service';
-import { discountedMinor, isProEnabled, PRO_FOUNDING_OFFER, PRO_PRICES_MINOR } from './pro.config';
+import { getDefaultMesombCountry } from '../payment/mesomb-countries';
+import { discountedMinor, isProEnabled, PRO_FOUNDING_OFFER } from './pro.config';
+import { normalizeCountry, type PricingTier, tierAllowsOffers, tierForCountry, tierPriceMinor } from './pricing-tiers';
 
 /**
  * Prepaid Pro over Mobile Money: a month or a year up front, no trial (a
@@ -36,15 +38,8 @@ export class ProMesombService {
       throw new ConflictException({ code: 'ALREADY_PRO', message: "You're already on Teyro Pro." });
     }
 
-    // The founding price: inside their 24 hours, or a founding member paying
-    // again (Mobile Money never renews by itself, so every payment is a renewal).
-    const founding = await this.prisma.proOffer.findUnique({
-      where: { userId_kind: { userId, kind: PRO_FOUNDING_OFFER.kind } },
-    });
-    const foundingPrice = !!founding && (founding.status === 'REDEEMED' || isLive(founding));
-    const amountUsdMinor = foundingPrice
-      ? discountedMinor(input.plan, founding.percentOff)
-      : PRO_PRICES_MINOR[input.plan];
+    const quote = await this.quote(userId, input.plan, input.country);
+    const { amountUsdMinor, fullMinor, foundingPrice, founding } = quote;
 
     const result = await this.mesomb.createSubscription({
       userId,
@@ -56,7 +51,7 @@ export class ProMesombService {
       country: input.country,
       // Rides in the collect reference so the webhook can mark the offer used.
       ...(foundingPrice
-        ? { couponId: founding.id, couponDiscountUsd: (PRO_PRICES_MINOR[input.plan] - amountUsdMinor) / 100 }
+        ? { couponId: founding!.id, couponDiscountUsd: (fullMinor - amountUsdMinor) / 100 }
         : {}),
     });
 
@@ -66,10 +61,32 @@ export class ProMesombService {
         plan: input.plan,
         amountUsdMinor,
         providerReference: result.subscriptionId,
+        pricingTier: quote.tier,
+        pricingCountry: quote.country,
       });
-      if (foundingPrice) await this.grants.redeemFoundingOffer(userId, founding.id);
+      if (foundingPrice) await this.grants.redeemFoundingOffer(userId, founding!.id);
       return { status: 'ACTIVE' as const, message: 'Payment confirmed. Welcome to Teyro Pro!' };
     }
     return { status: 'PENDING' as const, message: result.message };
+  }
+
+  /**
+   * What a Mobile Money payment costs, in US cents: the wallet country's tier
+   * price (all Mobile Money countries are T3), less the founding price where
+   * the tier has offers. The paywall shows this same number.
+   */
+  async quote(userId: string | null, plan: ProPlan, walletCountry?: string | null) {
+    const country = normalizeCountry(walletCountry) ?? getDefaultMesombCountry().code;
+    const tier: PricingTier = tierForCountry(country);
+    const fullMinor = tierPriceMinor(tier, plan);
+    // The founding price: inside their 24 hours, or a founding member paying
+    // again (Mobile Money never renews by itself, so every payment is a renewal).
+    const founding =
+      userId && tierAllowsOffers(tier)
+        ? await this.prisma.proOffer.findUnique({ where: { userId_kind: { userId, kind: PRO_FOUNDING_OFFER.kind } } })
+        : null;
+    const foundingPrice = !!founding && (founding.status === 'REDEEMED' || isLive(founding));
+    const amountUsdMinor = foundingPrice ? discountedMinor(plan, founding.percentOff, tier) : fullMinor;
+    return { tier, country, fullMinor, amountUsdMinor, foundingPrice, founding };
   }
 }
