@@ -374,6 +374,9 @@ export default function ProPaywall({
 
   // The price in the visitor's currency, for countries with a display rate.
   const localPricing = useLocalPricing();
+  // Prices in the visitor's own currency where we have a rate (founder,
+  // 2026-12-21); cards are still charged in US dollars, and the page says so.
+  const showPrice = (minor: number) => (localPricing.country ? localPricing.format(minor / 100) : formatPrice(minor));
   const planOf = (p: ProPlan) => plans?.plans.find((x) => x.plan === p) ?? null;
   const yearly = planOf('YEARLY');
   const monthly = planOf('MONTHLY');
@@ -632,10 +635,10 @@ export default function ProPaywall({
               ? 'Card payments are switched off in this environment.'
               : founding
                 ? trialEligible
-                  ? `You pay nothing today. Then ${formatPrice(priceOf(selected))} a ${selected === 'YEARLY' ? 'year' : 'month'}, your founding price for as long as you stay. Cancel anytime in 2 taps.`
+                  ? `You pay nothing today. Then ${showPrice(priceOf(selected))} a ${selected === 'YEARLY' ? 'year' : 'month'}, your founding price for as long as you stay. Cancel anytime in 2 taps.`
                   : 'Your founding price stays for as long as you stay. Cancel anytime in 2 taps.'
                 : trialEligible
-                  ? `You pay us nothing today. Only pay ${formatPrice(chosen.priceMinor)} on ${formatDay(trialEnd)}. Cancel anytime in 2 taps.`
+                  ? `You pay us nothing today. Only pay ${showPrice(chosen.priceMinor)} on ${formatDay(trialEnd)}. Cancel anytime in 2 taps.`
                   : 'Cancel anytime in 2 taps.'}
           </p>
           {plans.mobileMoney.enabled && (
@@ -762,9 +765,9 @@ export default function ProPaywall({
                   }}
                   label="Yearly"
                   badge={yearly.savingsPct > 0 ? `Best value · Save ${yearly.savingsPct}%` : 'Best value'}
-                  price={`${formatPrice(Math.ceil(priceOf('YEARLY') / 12))}/mo`}
-                  detail={`${formatPrice(priceOf('YEARLY'))} a year${trialEligible ? ` after your ${trialDays}-day free trial` : ''}`}
-                  strike={founding ? formatPrice(yearly.priceMinor) : formatPrice(monthly.priceMinor * 12)}
+                  price={`${showPrice(Math.ceil(priceOf('YEARLY') / 12))}/mo`}
+                  detail={`${showPrice(priceOf('YEARLY'))} a year${trialEligible ? ` after your ${trialDays}-day free trial` : ''}`}
+                  strike={founding ? showPrice(yearly.priceMinor) : showPrice(monthly.priceMinor * 12)}
                   strikeNote={founding ? ' a year' : ' on Monthly'}
                 />
                 <PlanCard
@@ -774,9 +777,9 @@ export default function ProPaywall({
                     setSelected('MONTHLY');
                   }}
                   label="Monthly"
-                  price={`${formatPrice(priceOf('MONTHLY'))}/mo`}
+                  price={`${showPrice(priceOf('MONTHLY'))}/mo`}
                   detail={trialEligible ? `After your ${trialDays}-day free trial` : 'Billed every month'}
-                  strike={founding ? formatPrice(monthly.priceMinor) : undefined}
+                  strike={founding ? showPrice(monthly.priceMinor) : undefined}
                   strikeNote=" a month"
                 />
               </div>
@@ -787,20 +790,21 @@ export default function ProPaywall({
                     trialDays={trialDays}
                     reminder={reminder}
                     charge={trialEnd}
-                    amount={formatPrice(priceOf(selected))}
+                    amount={showPrice(priceOf(selected))}
                     interval={selected === 'YEARLY' ? 'year' : 'month'}
                   />
                 </div>
               )}
 
-              {plans.tier && plans.tier !== 'T1' && (
+              {localPricing.country ? (
                 <p className={styles.fine}>
-                  Prices set for your country
-                  {localPricing.country
-                    ? ` (about ${localPricing.format(priceOf(selected) / 100)} ${selected === 'YEARLY' ? 'a year' : 'a month'})`
-                    : ''}
-                  , charged in US dollars.
+                  Prices in {localPricing.currency === 'XAF' || localPricing.currency === 'XOF' ? 'FCFA' : localPricing.currency} are
+                  at today&apos;s rate. A card is charged {formatPrice(priceOf(selected))} {selected === 'YEARLY' ? 'a year' : 'a month'} in US
+                  dollars; Mobile Money is charged in your currency.
                 </p>
+              ) : (
+                plans.tier &&
+                plans.tier !== 'T1' && <p className={styles.fine}>Prices set for your country, charged in US dollars.</p>
               )}
               {renewalNote && <p className={styles.fine}>{renewalNote}</p>}
               <p className={styles.fine}>
@@ -876,7 +880,7 @@ export default function ProPaywall({
               <Image src={`${TEY}/pointing.webp`} alt="" width={96} height={96} className={styles.panelTey} />
               <h2 className={styles.panelTitle}>Start smaller: month by month</h2>
               <p className={styles.panelBody}>
-                {formatPrice(priceOf('MONTHLY'))} a month, cancel whenever you like.
+                {showPrice(priceOf('MONTHLY'))} a month, cancel whenever you like.
                 {trialEligible ? ` Your first ${trialDays} days are free.` : ''}
               </p>
               <button
@@ -975,7 +979,7 @@ export default function ProPaywall({
                     openSheet('YEARLY', { offer });
                   }}
                 >
-                  Or take {offer.percentOff}% off your first year: {formatPrice(offer.firstYearMinor)}
+                  Or take {offer.percentOff}% off your first year: {showPrice(offer.firstYearMinor)}
                 </button>
               )}
               {selected === 'YEARLY' && (
@@ -988,7 +992,7 @@ export default function ProPaywall({
                     openSheet('MONTHLY');
                   }}
                 >
-                  Try Monthly instead · {formatPrice(priceOf('MONTHLY'))}/mo
+                  Try Monthly instead · {showPrice(priceOf('MONTHLY'))}/mo
                 </button>
               )}
               {!locked && (
@@ -1047,7 +1051,7 @@ export default function ProPaywall({
                 className={`${styles.cta} ${styles.ctaGreen}`}
                 onClick={() => openSheet(selected, { trial: false, offer })}
               >
-                Subscribe for {formatPrice(offer?.prices[selected]?.offerMinor ?? chosen.priceMinor)}
+                Subscribe for {showPrice(offer?.prices[selected]?.offerMinor ?? chosen.priceMinor)}
               </button>
               {locked ? (
                 // The trial is one per person and per card: another card may still start it.
