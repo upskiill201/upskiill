@@ -44,11 +44,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada is weighing a Ghana launch.',
+    scenario: 'Ada is weighing a Jamaica launch.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Seven pros, two cons. Is Ghana a good choice?',
+        prompt: 'Seven pros, two cons. Is Jamaica a good choice?',
         options: [
           { text: 'Yes, more pros', why: 'One con could outweigh them all.' },
           { text: 'You can\'t tell until you weigh them' },
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
         prompt: 'Specific, or generic?',
         groups: ['Specific', 'Generic'],
         items: [
-          { text: '"Our partner bank already operates in Accra"', group: 0 },
+          { text: '"Our partner bank already operates in Kingston"', group: 0 },
           { text: '"Large market"', group: 1 },
           { text: '"Licence takes 6-12 months; our runway is 9"', group: 0 },
           { text: '"Competition exists"', group: 1 },
@@ -72,9 +72,9 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which request gets the most honest analysis?',
         options: [
-          { text: 'List the pros and cons of Ghana.', why: 'Tends to be generic and evenly balanced.' },
-          { text: 'Given our situation (below), give the strongest case for and against launching in Ghana next, and say which single factor matters most.' },
-          { text: 'Tell me why Ghana is great.', why: 'One-sided.' },
+          { text: 'List the pros and cons of Jamaica.', why: 'Tends to be generic and evenly balanced.' },
+          { text: 'Given our situation (below), give the strongest case for and against launching in Jamaica next, and say which single factor matters most.' },
+          { text: 'Tell me why Jamaica is great.', why: 'One-sided.' },
         ],
         answer: 1,
       },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the generic point to a specific version.',
         pairs: [
-          ['"Large market"', '"About X small shops in Accra use mobile money (source)"'],
+          ['"Large market"', '"About X small shops in Kingston use mobile money (source)"'],
           ['"Regulation"', '"Licence 6-12 months vs our 9-month runway"'],
           ['"Competition"', '"Two free apps already lead with small shops"'],
         ],
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which "con" is the one that could decide everything?',
         lines: [
-          'Need to translate some screens into Twi',
+          'Need to translate some screens into Patois',
           'Office space costs a bit more',
           'Licence could take longer than our funding lasts',
           'New marketing photos needed',
@@ -164,7 +164,7 @@ const lesson: OriginalLesson = {
     starters: ['The decision was...', 'The deciding factor was...'],
   },
   deepen: { title: 'Try it today', summary: 'Ask AI for "the strongest case for and against" a choice you\'re making, then ask which factor matters most.' },
-  notes: 'Illustrative; figures and facts about Ghana are placeholders, not market data.',
+  notes: 'Illustrative; figures and facts about Jamaica are placeholders, not market data.',
 };
 
 export default lesson;

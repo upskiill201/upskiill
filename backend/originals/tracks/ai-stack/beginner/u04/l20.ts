@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
           ['20 of 30', 'Every model\'s score on our questions'],
           ['$6.37', 'The routed monthly bill'],
           ['300 tokens', 'practice-tiny\'s context window'],
-          ['6,686 tokens', 'The full product list'],
+          ['6,497 tokens', 'The full product list'],
         ],
       },
       {
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in the shoe-shop plan will cause a surprise bill?',
         lines: [
           'Default model-c, backup model-b.',
-          'Send the full 6,686-token shoe list with every message.',
+          'Send the full 6,497-token shoe list with every message.',
           'Spending limit and an 80% alert.',
           'Re-test on every new model version.',
         ],

@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Ada\'s worried. If she tells Tobi AI helped with the market summary, will he think she didn\'t do the work?', replies: ['Will he?'] },
+        { tey: 'Ada\'s worried. If she tells Toby AI helped with the market summary, will he think she didn\'t do the work?', replies: ['Will he?'] },
         { tey: 'Usually not. Most managers care about whether the work is right and useful. Saying how you made it builds trust, especially after the invoice mix-up.', replies: ['When must I say it?'] },
         { tey: 'When your company or client has a rule about it. When someone will rely on it for a big decision. And whenever you\'re asked. Never pretend you didn\'t use it.', replies: ['How do I say it?'] },
         { tey: 'One plain sentence: "I used AI to draft the summary, then checked every number against the sources." What you checked matters more than the tool.' },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada is handing Tobi the Ghana market summary.',
+    scenario: 'Ada is handing Toby the Jamaica market summary.',
     items: [
       {
         kind: 'mcq',
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
         groups: ['Must say it', 'Optional'],
         items: [
           { text: 'The client\'s contract requires disclosing AI use', group: 0 },
-          { text: 'Tobi asks "Did you use AI for this?"', group: 0 },
+          { text: 'Toby asks "Did you use AI for this?"', group: 0 },
           { text: 'AI fixed a typo in a team message', group: 1 },
           { text: 'The board will make a big decision from it', group: 0 },
         ],
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Ada\'s note to Tobi is the problem?',
+        prompt: 'Which line in Ada\'s note to Toby is the problem?',
         lines: [
           'Summary attached.',
           'I used AI for the first draft.',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why does saying it help after the invoice mistake?',
         options: [
-          { text: 'It shows Tobi exactly how Ada now checks her work' },
+          { text: 'It shows Toby exactly how Ada now checks her work' },
           { text: 'It shifts blame to the tool', why: 'It builds trust, not blame.' },
           { text: 'It doesn\'t help', why: 'It shows her new habit.' },
         ],

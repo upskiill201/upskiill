@@ -120,8 +120,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Remi\'s own salary range starts at how many KES?',
-        answers: ['30000', '30,000'],
+        prompt: 'Remi\'s own salary range starts at how many dollars?',
+        answers: ['3000', '3,000'],
         placeholder: 'A number',
       },
       {

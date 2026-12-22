@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'When not to use AI for a message',
-  summary: 'Tolu\'s grandmother died, and Ada wants to send him a message. She opens the AI tool, then stops. Some messages should only come from you.',
+  summary: 'Toni\'s grandmother died, and Ada wants to send him a message. She opens the AI tool, then stops. Some messages should only come from you.',
   minutes: 12,
   outcomes: [
     'Know which messages should be fully your own',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
         groups: ['AI draft is fine', 'Write it yourself'],
         items: [
           { text: 'A meeting follow-up', group: 0 },
-          { text: 'Condolences to Tolu', group: 1 },
+          { text: 'Condolences to Toni', group: 1 },
           { text: 'A project status update', group: 0 },
           { text: 'A personal thank-you to a mentor', group: 1 },
         ],
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What\'s the best way for Ada to write to Tolu?',
+        prompt: 'What\'s the best way for Ada to write to Toni?',
         options: [
           { text: 'A short message in her own words, even if it\'s imperfect' },
           { text: 'Ask AI for a perfect condolence message', why: 'It should be hers.' },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Status update: AI draft, Ada checks',
           'Meeting notes: AI summary',
-          'Condolences to Tolu: copy an AI template',
+          'Condolences to Toni: copy an AI template',
           'Client follow-up: AI draft, Ada checks promises',
         ],
         bug: 2,
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Ada\'s message to Tolu.',
+        prompt: 'Build Ada\'s message to Toni.',
         tiles: ['I\'m', 'so', 'sorry', 'about', 'your', 'grandmother'],
         distractors: ['inconvenience'],
       },

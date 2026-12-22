@@ -28,9 +28,9 @@ import l20 from './l20';
  */
 const unit: OriginalUnit = {
   key: 'u06',
-  title: 'Tolu\'s first project',
+  title: 'Toni\'s first project',
   marker: 'Month 4',
-  story: 'Ada\'s new colleague Tolu has the Accra pilot to plan and no idea where to start.',
+  story: 'Ada\'s new colleague Toni has the Kingston pilot to plan and no idea where to start.',
   goal: 'Turn messy work into plans, checklists and schedules.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

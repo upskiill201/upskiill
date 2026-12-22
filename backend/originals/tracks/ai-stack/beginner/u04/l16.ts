@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Pasting the whole product list into every prompt is harmless if the model is cheap.',
           isFact: false,
-          explain: 'Myth. The list is 6,686 tokens. Sent with every chat, it makes model-b\'s month about $105.69 instead of $5.40, nearly 20 times more.',
+          explain: 'Myth. The list is 6,497 tokens. Sent with every chat, it makes model-b\'s month about $102.86 instead of $5.40, about 19 times more.',
         },
         {
           text: 'Long chats cost more per message than short ones.',
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         starter: 'from teyro_ai import count_tokens\n\nproducts = open("rao_products.csv").read()\n',
         solution: 'from teyro_ai import count_tokens\n\nproducts = open("rao_products.csv").read()\nprint(count_tokens(products))\n',
         hint: 'count_tokens(products)',
-        checks: [{ message: 'Print 6686', outputEquals: '6686' }],
+        checks: [{ message: 'Print 6497', outputEquals: '6497' }],
       },
       {
         kind: 'mcq',
@@ -81,9 +81,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the model to its monthly bill with the product list pasted in.',
         pairs: [
-          ['model-a', '$1,056.90'],
-          ['model-b', '$105.69'],
-          ['model-c', '$21.14'],
+          ['model-a', '$1,028.55'],
+          ['model-b', '$102.86'],
+          ['model-c', '$20.57'],
         ],
       },
       {
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         message: 'But with the full list it can answer anything about products!',
         prompt: "Joel's best reply?",
         options: [
-          { text: 'True, paste it in.', why: 'Nearly 20 times the bill for lines it mostly ignores.' },
+          { text: 'True, paste it in.', why: 'About 19 times the bill for lines it mostly ignores.' },
           { text: 'Products don\'t matter to customers.', why: 'They do; just send the relevant ones.' },
           { text: 'It only needs the 3 products the customer asked about. Retrieve those, and keep the bill at a few dollars.' },
         ],
@@ -113,11 +113,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print model-b\'s monthly bill (30,000 chats) with the 6,686-token product list added to the 321-token prompt, rounded to 2 places',
+        prompt: 'Print model-b\'s monthly bill (30,000 chats) with the 6,497-token product list added to the 321-token prompt, rounded to 2 places',
         starter: 'from teyro_ai import cost\n',
-        solution: 'from teyro_ai import cost\nprint(round(cost("model-b", 321 + 6686, 13) * 30000, 2))\n',
-        hint: 'cost("model-b", 321 + 6686, 13) * 30000',
-        checks: [{ message: 'Print 105.69', outputEquals: '105.69' }],
+        solution: 'from teyro_ai import cost\nprint(round(cost("model-b", 321 + 6497, 13) * 30000, 2))\n',
+        hint: 'cost("model-b", 321 + 6497, 13) * 30000',
+        checks: [{ message: 'Print 102.86', outputEquals: '102.86' }],
       },
       {
         kind: 'fillBlank',
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
         ],
         bug: 2,
         fix: 'Retrieve only the products the customer asks about.',
-        explanation: '6,686 extra tokens on every chat multiplies the bill.',
+        explanation: '6,497 extra tokens on every chat multiplies the bill.',
       },
       {
         kind: 'typeAnswer',
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
     title: 'Watching costs',
     summary: 'Chapter 10 adds a cost log: every chat records its tokens and dollars, so a sudden jump shows up the same day, not on the monthly bill.',
   },
-  notes: 'Measured with teyro_ai: count_tokens(rao_products.csv) = 6686. Monthly at 30,000 chats with the list added (321 + 6686 in, 13 out): model-a 1056.9, model-b 105.69, model-c 21.14; without: 54.0 / 5.4 / 1.08. Providers generally offer usage limits and budget alerts on API accounts; check the specific dashboard.',
+  notes: 'Measured with teyro_ai: count_tokens(rao_products.csv) = 6497. Monthly at 30,000 chats with the list added (321 + 6497 in, 13 out): model-a 1028.55, model-b 102.86, model-c 20.57; without: 54.0 / 5.4 / 1.08. Providers generally offer usage limits and budget alerts on API accounts; check the specific dashboard.',
 };
 
 export default lesson;

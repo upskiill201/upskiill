@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Active voice, short sentences',
-  summary: '"It has been decided that Saturday shifts will be allocated by the depot management team." Who decided? Who allocates? Mrs Achieng shows Zanele two habits that fix sentences like this.',
+  summary: '"It has been decided that Saturday shifts will be allocated by the depot management team." Who decided? Who allocates? Mrs Petrova shows Yuna two habits that fix sentences like this.',
   minutes: 12,
   outcomes: [
     'Write in the active voice',
@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Five steps to clear sentences',
       steps: [
-        { title: '1. Find who does what', body: '"It has been decided that shifts will be allocated..." Who decided? Mr Kamau. Who allocates? Mrs Mwangi, the depot manager.' },
-        { title: '2. Put the doer first', body: '"Mrs Mwangi will give out Saturday shifts." Active voice: doer, action, thing.' },
+        { title: '1. Find who does what', body: '"It has been decided that shifts will be allocated..." Who decided? Mr Berg. Who allocates? Mrs Martin, the depot manager.' },
+        { title: '2. Put the doer first', body: '"Mrs Martin will give out Saturday shifts." Active voice: doer, action, thing.' },
         { title: '3. One idea per sentence', body: 'Split sentences that do two or three jobs. "...and drivers will be paid time and a half, which will be reflected in May payslips" becomes two sentences.' },
         { title: '4. Aim for 15 to 20 words on average', body: 'Plain-language guides often suggest this average. Mix short and medium; avoid 40-word monsters.' },
         { title: '5. Use the passive on purpose', body: 'It\'s fine when the doer doesn\'t matter or is unknown: "The depot was built in 1998."' },
@@ -42,9 +42,9 @@ const lesson: OriginalLesson = {
         prompt: 'Active or passive?',
         groups: ['Active', 'Passive'],
         items: [
-          { text: '"Mrs Mwangi will give out shifts."', group: 0 },
+          { text: '"Mrs Martin will give out shifts."', group: 0 },
           { text: '"Shifts will be allocated."', group: 1 },
-          { text: '"Mr Kamau approved the pilot."', group: 0 },
+          { text: '"Mr Berg approved the pilot."', group: 0 },
           { text: '"It has been decided."', group: 1 },
         ],
       },
@@ -62,16 +62,16 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the passive to its active version.',
         pairs: [
-          ['"Shifts will be allocated by Mrs Mwangi."', '"Mrs Mwangi will give out shifts."'],
-          ['"The pilot was approved by Mr Kamau."', '"Mr Kamau approved the pilot."'],
-          ['"Data will be sent by Emeka."', '"Emeka will send the data."'],
+          ['"Shifts will be allocated by Mrs Martin."', '"Mrs Martin will give out shifts."'],
+          ['"The pilot was approved by Mr Berg."', '"Mr Berg approved the pilot."'],
+          ['"Data will be sent by Enzo."', '"Enzo will send the data."'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'zanele',
         message: 'Is the passive voice always wrong?',
-        prompt: "Mrs Achieng's best reply?",
+        prompt: "Mrs Petrova's best reply?",
         options: [
           { text: 'Always wrong.', why: 'It has uses.' },
           { text: 'Always better.', why: 'It often hides the doer.' },
@@ -107,9 +107,9 @@ const lesson: OriginalLesson = {
         prompt: 'Which sentence in the notice does too many jobs?',
         lines: [
           'The depot opens on Saturdays from 6 May.',
-          'Mrs Mwangi will send rotas by Wednesday.',
+          'Mrs Martin will send rotas by Wednesday.',
           'Saturday work, which will be voluntary in May and paid at time and a half, which will show on May payslips, starts at 7 a.m.',
-          'Questions? Call Mrs Mwangi.',
+          'Questions? Call Mrs Martin.',
         ],
         bug: 2,
         fix: 'Saturday work starts at 7 a.m. It\'s voluntary in May. It pays time and a half, on May payslips.',
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Felix fixed the export."', group: 0 },
           { text: '"The export was fixed."', group: 1 },
-          { text: '"Zanele will run April\'s numbers."', group: 0 },
+          { text: '"Yuna will run April\'s numbers."', group: 0 },
           { text: '"Numbers will be run."', group: 1 },
         ],
       },

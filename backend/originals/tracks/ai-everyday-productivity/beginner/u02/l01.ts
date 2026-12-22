@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday, 7:15 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'Twelve listings overnight. Lucía\'s limit is MX$15,000 a month, within 30 minutes of the office in Colonia Juárez.' },
-        { speaker: 'narrator', text: 'She asks an AI tool: "How much is a one-bedroom in Roma Norte?" It replies instantly: "A one-bedroom in Roma Norte typically costs around MX$11,000 per month."' },
+        { speaker: 'narrator', text: 'Twelve listings overnight. Lucía\'s limit is $1,500 a month, within 30 minutes of the office in Colonia Juárez.' },
+        { speaker: 'narrator', text: 'She asks an AI tool: "How much is a one-bedroom in Roma Norte?" It replies instantly: "A one-bedroom in Roma Norte typically costs around $1,100 per month."' },
         { speaker: 'lucia', text: 'Eleven thousand? Then why does every listing say eighteen?' },
         { speaker: 'tomas', text: '(at the next desk) The AI says eleven. The landlords are robbing you. Tell them.' },
         { speaker: 'tey', text: 'One confident sentence, no source, no date. Twelve real listings from this week. What should Lucía do?' },
@@ -25,9 +25,9 @@ const lesson: OriginalLesson = {
       choice: {
         prompt: 'What should Lucía do?',
         options: [
-          { text: 'Trust the AI and offer landlords MX$11,000.', outcome: 'Three landlords don\'t reply. One laughs. The figure might be years old, or simply invented. Fluent isn\'t current.' },
+          { text: 'Trust the AI and offer landlords $1,100.', outcome: 'Three landlords don\'t reply. One laughs. The figure might be years old, or simply invented. Fluent isn\'t current.' },
           { text: 'Ignore AI for the flat hunt completely.', outcome: 'She loses a useful assistant. AI can still help her compare, summarise and prepare questions. It just isn\'t her source for prices.' },
-          { text: 'Treat it as a rough starting point and check real listings from this month.', outcome: 'Yes. She checks current listings: one-bedrooms in Roma Norte are mostly MX$16,000 and up. So she asks AI a better question: "Which neighbourhoods near Colonia Juárez might be cheaper, and what should I check?"', best: true },
+          { text: 'Treat it as a rough starting point and check real listings from this month.', outcome: 'Yes. She checks current listings: one-bedrooms in Roma Norte are mostly $1,600 and up. So she asks AI a better question: "Which neighbourhoods near Colonia Juárez might be cheaper, and what should I check?"', best: true },
         ],
       },
     },
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why might the AI\'s MX$11,000 be wrong?',
+        prompt: 'Why might the AI\'s $1,100 be wrong?',
         options: [
           { text: 'It might be based on old information, or made up, and it gave no source or date' },
           { text: 'AI can\'t do maths', why: 'The problem is the source, not the arithmetic.' },
@@ -103,16 +103,16 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What\'s Lucía\'s monthly rent limit, in pesos? (A number.)',
-        answers: ['15000', '15,000', 'MX$15,000', 'MX$15000', '15 000'],
+        prompt: 'What\'s Lucía\'s monthly rent limit, in dollars? (A number.)',
+        answers: ['1500', '1,500', '$1,500', '$1500', '15 000'],
         placeholder: 'A number',
       },
       {
         kind: 'findBug',
         prompt: 'Which of Lucía\'s research notes is the risky one?',
         lines: [
-          'Rent in Roma Norte: MX$11,000 (AI, no source).',
-          'Rent in Roma Norte: mostly MX$16,000+ (12 listings, this week).',
+          'Rent in Roma Norte: $1,100 (AI, no source).',
+          'Rent in Roma Norte: mostly $1,600+ (12 listings, this week).',
           'Ask AI: cheaper areas near Colonia Juárez?',
         ],
         bug: 0,

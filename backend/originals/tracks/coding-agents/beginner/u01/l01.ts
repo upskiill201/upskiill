@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Build it with this',
       beats: [
-        { speaker: 'narrator', text: 'Synergix, Nairobi. Mr Kamau wants a Delivery Board: every morning, a list of deliveries likely to arrive late. IT is Felix, alone, with six months of requests.' },
+        { speaker: 'narrator', text: 'Synergix, Toronto. Mr Berg wants a Delivery Board: every morning, a list of deliveries likely to arrive late. IT is Felix, alone, with six months of requests.' },
         { speaker: 'felix', text: 'I don\'t have time. Here\'s a licence for an AI coding agent. Build it with this. I\'ll review.' },
-        { speaker: 'remi', text: 'How hard can it be? Zanele already found why deliveries are late.' },
-        { speaker: 'narrator', text: 'Remi opens the agent and types one line: "make the delivery thing". Forty seconds later: "Done! I built a delivery dashboard for Nairobi with the weather, so you can plan around the rain."' },
+        { speaker: 'remi', text: 'How hard can it be? Yuna already found why deliveries are late.' },
+        { speaker: 'narrator', text: 'Remi opens the agent and types one line: "make the delivery thing". Forty seconds later: "Done! I built a delivery dashboard for Toronto with the weather, so you can plan around the rain."' },
         { speaker: 'remi', text: 'The weather? I never said anything about the weather.' },
         { speaker: 'tey', text: 'You never said anything about anything. The agent filled every gap with a guess. That\'s what this course is about: getting real work from an agent without being fooled by it.' },
       ],
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Remi', 'Builds the board with the agent'],
           ['Felix', 'Reviews every change'],
-          ['Zanele', 'Knows why deliveries are late'],
+          ['Yuna', 'Knows why deliveries are late'],
         ],
       },
       {
@@ -148,7 +148,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'Which city is Synergix\'s office in?',
-        answers: ['Nairobi'],
+        answers: ['Toronto'],
         placeholder: 'A city',
       },
     ],
@@ -161,7 +161,7 @@ const lesson: OriginalLesson = {
     title: 'The practice agent',
     summary: 'This course uses a built-in practice agent: no real AI, no cost, the same result every time. It reacts to what your brief contains and makes the classic mistakes real agents make, so you can learn to catch them safely.',
   },
-  notes: 'teyro_agent (practice, rule-based): PracticeAgent().run("make the delivery thing", Project()) creates only board/dashboard.py and replies "Done! I built a delivery dashboard for Nairobi with the weather, so you can plan around the rain." The start project has 9 files; 10 after. Story set at Synergix after Data Science for Beginners.',
+  notes: 'teyro_agent (practice, rule-based): PracticeAgent().run("make the delivery thing", Project()) creates only board/dashboard.py and replies "Done! I built a delivery dashboard for Toronto with the weather, so you can plan around the rain." The start project has 9 files; 10 after. Story set at Synergix after Data Science for Beginners.',
 };
 
 export default lesson;

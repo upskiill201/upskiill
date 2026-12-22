@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Your 30-second introduction',
-  summary: 'Mrs Achieng drops by: "The board is visiting this floor at 4. Mr Kamau will introduce you. You have thirty seconds. Prepare." Remi has never introduced himself to a board member. Or a board.',
+  summary: 'Mrs Petrova drops by: "The board is visiting this floor at 4. Mr Berg will introduce you. You have thirty seconds. Prepare." Remi has never introduced himself to a board member. Or a board.',
   minutes: 12,
   outcomes: [
     'Introduce yourself in under 30 seconds',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         },
         {
           title: 'What you\'re working on',
-          body: '"I\'ve been building a tracker that shows where every Mombasa delivery is, so we can see why they\'re late." One thing, in plain words, with why it matters.',
+          body: '"I\'ve been building a tracker that shows where every Sudbury delivery is, so we can see why they\'re late." One thing, in plain words, with why it matters.',
         },
         {
           title: 'A link to them',
@@ -43,11 +43,11 @@ const lesson: OriginalLesson = {
       title: 'Remi\'s first try vs final',
       before: {
         label: 'First try',
-        text: 'Um, hi, I\'m Remi, I study, well, studied, Computer Science, at the University of Nairobi, and I\'m an intern, I\'ve been here four weeks, and I\'ve done some acronyms, and a tracker, it\'s kind of a spreadsheet thing...',
+        text: 'Um, hi, I\'m Remi, I study, well, studied, Computer Science, at the University of Toronto, and I\'m an intern, I\'ve been here four weeks, and I\'ve done some acronyms, and a tracker, it\'s kind of a spreadsheet thing...',
       },
       after: {
         label: 'Final',
-        text: 'Good afternoon, I\'m Remi, an intern in Strategy and Operations. I\'m building a tracker that shows why our Mombasa deliveries are late. I know delivery times have been on the board\'s agenda.',
+        text: 'Good afternoon, I\'m Remi, an intern in Strategy and Operations. I\'m building a tracker that shows why our Sudbury deliveries are late. I know delivery times have been on the board\'s agenda.',
       },
       notes: [
         'Name and role in one sentence.',
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put the introduction in order.',
-        lines: ['Good afternoon, I\'m Remi,', 'an intern in Strategy and Operations.', 'I\'m building a tracker that shows why Mombasa deliveries are late.', 'I know delivery times have been on the board\'s agenda.'],
+        lines: ['Good afternoon, I\'m Remi,', 'an intern in Strategy and Operations.', 'I\'m building a tracker that shows why Sudbury deliveries are late.', 'I know delivery times have been on the board\'s agenda.'],
       },
       {
         kind: 'mcq',
@@ -77,11 +77,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s introduction. Which line should go?',
+        prompt: 'Yuna\'s introduction. Which line should go?',
         lines: [
-          'Good afternoon, I\'m Zanele, an intern in Finance and Strategy.',
+          'Good afternoon, I\'m Yuna, an intern in Finance and Strategy.',
           'I\'m modelling courier costs for the next quarter.',
-          'Also I grew up in Soweto, love jollof, think drones are the future, and once met a famous DJ.',
+          'Also I grew up in Busan, love fried rice, think drones are the future, and once met a famous DJ.',
         ],
         bug: 2,
         fix: 'Have you seen how courier costs have changed this year?',
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Hi, I\'m Remi, I\'ve done some acronyms and a spreadsheet thing.', why: 'Vague and undersold.' },
           { text: 'Let me tell you about my four years at university first...', why: 'That\'s three minutes.' },
-          { text: 'Good afternoon, I\'m Remi, an intern in Strategy and Operations. I\'m building a tracker that shows why our Mombasa deliveries are late.' },
+          { text: 'Good afternoon, I\'m Remi, an intern in Strategy and Operations. I\'m building a tracker that shows why our Sudbury deliveries are late.' },
         ],
         answer: 2,
       },
@@ -159,7 +159,7 @@ const lesson: OriginalLesson = {
     title: 'Three versions',
     summary: 'Write your introduction three ways: for a senior leader, for a new colleague, for someone at a party. Same four parts, different words.',
   },
-  notes: 'Name/role/work/link structure is a common networking and elevator-pitch framework. Soweto (Johannesburg) for Zanele; jollof as a pan-West-African dish she likes.',
+  notes: 'Name/role/work/link structure is a common networking and elevator-pitch framework. Soweto (Johannesburg) for Yuna; jollof as a pan-West-African dish she likes.',
 };
 
 export default lesson;

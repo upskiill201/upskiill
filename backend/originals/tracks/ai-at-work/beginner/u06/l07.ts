@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Prioritising when everything is urgent',
-  summary: 'Tolu has eleven "urgent" things. They can\'t all come first. Tey shows him how to sort them, and how AI can help without deciding for him.',
+  summary: 'Toni has eleven "urgent" things. They can\'t all come first. Tey shows him how to sort them, and how AI can help without deciding for him.',
   minutes: 12,
   outcomes: [
     'Sort tasks by urgent and important',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         { tey: 'Eleven urgent things means none of them really is. Let\'s sort them on two questions: is it important, and is it urgent?', replies: ['What\'s the difference?'] },
         { tey: 'Important moves the pilot forward. Urgent has a deadline soon. Budget sign-off by Thursday: both. A colleague\'s "quick question": urgent, rarely important.', replies: ['And the rest?'] },
         { tey: 'Important but not urgent: plan time for it, or it never happens. Neither: drop it or say no. This is often called the Eisenhower matrix.', replies: ['Can AI sort my list?'] },
-        { tey: 'It can make a first sort if you tell it the goal and the deadlines. But your manager decides what\'s most important. Check the top three with Tobi.' },
+        { tey: 'It can make a first sort if you tell it the goal and the deadlines. But your manager decides what\'s most important. Check the top three with Toby.' },
       ],
     },
     {
@@ -28,14 +28,14 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu sorts his eleven urgent things.',
+    scenario: 'Toni sorts his eleven urgent things.',
     items: [
       {
         kind: 'sortGroups',
-        prompt: 'Sort Tolu\'s tasks.',
+        prompt: 'Sort Toni\'s tasks.',
         groups: ['Do now', 'Schedule', 'Keep short or drop'],
         items: [
-          { text: 'Budget to Tobi by Thursday', group: 0 },
+          { text: 'Budget to Toby by Thursday', group: 0 },
           { text: 'Write the pilot review template', group: 1 },
           { text: 'Reply to a "quick question" about the office printer', group: 2 },
           { text: 'Fix the shop sign-up form error before visits start', group: 0 },
@@ -76,8 +76,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Can Tolu redo the flyer colours today? It\'s urgent for me.',
-        prompt: 'Tolu is finishing the budget for Thursday. Best reply from Ada?',
+        message: 'Can Toni redo the flyer colours today? It\'s urgent for me.',
+        prompt: 'Toni is finishing the budget for Thursday. Best reply from Ada?',
         options: [
           { text: 'Sure, he\'ll drop the budget.', why: 'The budget is important and urgent.' },
           { text: 'No.', why: 'Explain and offer a time.' },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tolu\'s question to Tobi.',
+        prompt: 'Build Toni\'s question to Toby.',
         tiles: ['Are', 'these', 'the', 'right', 'top', 'three?'],
         distractors: ['eleven'],
       },
@@ -113,19 +113,19 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many "urgent" things did Tolu start with?',
+        prompt: 'How many "urgent" things did Toni start with?',
         answers: ['11', 'eleven'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Tolu\'s prioritising.',
-        lines: ['List everything', 'Give AI the goal and deadlines', 'Get a first sort', 'Agree the top three with Tobi'],
+        prompt: 'Order Toni\'s prioritising.',
+        lines: ['List everything', 'Give AI the goal and deadlines', 'Get a first sort', 'Agree the top three with Toby'],
       },
       {
         kind: 'sortGroups',
         prompt: 'Who decides?',
-        groups: ['AI can suggest', 'Tobi decides'],
+        groups: ['AI can suggest', 'Toby decides'],
         items: [
           { text: 'A first sort of the list', group: 0 },
           { text: 'Which of two big tasks wins', group: 1 },

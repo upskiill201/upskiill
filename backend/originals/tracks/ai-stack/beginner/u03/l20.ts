@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         solution: 'from teyro_ai import PracticeModel\n\nm = PracticeModel("model-b")\npolicies = open("rao_policies.md").read()\nsystem = "You are Ask Rao. Answer only from the shop information. If it isn\'t there, say you don\'t know."\nprint(m.reply("Is delivery free?", system=system, context=policies, temperature=0))\n',
         hint: 'm.reply("...", system=system, context=policies, temperature=0)',
         checks: [
-          { message: 'Print the delivery answer', outputEquals: 'Delivery is free on orders over ₹999.' },
+          { message: 'Print the delivery answer', outputEquals: 'Delivery is free on orders over $100.' },
           { message: 'Set temperature 0', codeIncludes: 'temperature=0' },
         ],
       },
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
     prompt: 'You can now explain what a model really does. Which idea from this chapter would you most like to explain to someone else, and to whom?',
     starters: ['I\'d explain...', 'To...'],
   },
-  notes: 'Chapter 3 challenge. v0.3 call with system + rao_policies.md + temperature 0 -> "Delivery is free on orders over ₹999."; men\'s shoes with page -> "I don\'t know..."; full prompt fits model-c (32,000); Hindi 19 - English 5 = 14 tokens.',
+  notes: 'Chapter 3 challenge. v0.3 call with system + rao_policies.md + temperature 0 -> "Delivery is free on orders over $100."; men\'s shoes with page -> "I don\'t know..."; full prompt fits model-c (32,000); Hindi 19 - English 5 = 14 tokens.',
 };
 
 export default lesson;

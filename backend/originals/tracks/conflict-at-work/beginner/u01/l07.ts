@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Conflict myths',
-  summary: 'Femi thinks good teams never argue. Grace thinks time heals everything. Priya has managed teams for ten years and has seen both ideas go badly wrong. Fact or myth?',
+  summary: 'Finn thinks good teams never argue. Grace thinks time heals everything. Priya has managed teams for ten years and has seen both ideas go badly wrong. Fact or myth?',
   minutes: 11,
   outcomes: [
     'Drop common myths about workplace conflict',
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
         {
           text: 'You can disagree with someone and still respect them.',
           isFact: true,
-          explain: 'Fact. Grace can think Femi\'s design is wrong and still value him as a colleague. Keep it about the task.',
+          explain: 'Fact. Grace can think Finn\'s design is wrong and still value him as a colleague. Keep it about the task.',
         },
       ],
     },
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Grace\'s new beliefs is a myth?',
         lines: [
           'Disagreeing about work can help.',
-          'I can disagree and still respect Femi.',
+          'I can disagree and still respect Finn.',
           'If I wait long enough, it\'ll fix itself.',
           'Raising problems early helps the team.',
         ],

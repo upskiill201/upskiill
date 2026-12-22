@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'What happens to what you type',
-  summary: 'Month 8. Tolu\'s cursor is over "paste": 50 shop owners\' names and phone numbers, into a free AI tool. Ada stops him. Where does typed text actually go?',
+  summary: 'Month 8. Toni\'s cursor is over "paste": 50 shop owners\' names and phone numbers, into a free AI tool. Ada stops him. Where does typed text actually go?',
   minutes: 12,
   outcomes: [
     'Know what can happen to text you put into an AI tool',
@@ -16,14 +16,14 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The paste that almost happened',
       beats: [
-        { speaker: 'narrator', text: 'Month 8. The agency wants a tidy contact list by tomorrow. Tolu has the raw sheet open and a free AI chat in the next tab.' },
+        { speaker: 'narrator', text: 'Month 8. The agency wants a tidy contact list by tomorrow. Toni has the raw sheet open and a free AI chat in the next tab.' },
         { speaker: 'ada', text: 'Wait. Before you paste: whose data is that, and where does it go once it\'s in there?' },
         { speaker: 'tey', text: 'Good question. What you type leaves your computer. Depending on the tool and your settings, it may be stored, reviewed by people, or used to train future models.' },
         { speaker: 'narrator', text: 'In 2023, Samsung engineers pasted confidential code into a public AI chat. The company then restricted staff use of these tools.' },
         { speaker: 'ada', text: 'So it\'s not like typing in a notebook. It\'s more like emailing it to a company we haven\'t checked.' },
       ],
       choice: {
-        prompt: 'What should Tolu do?',
+        prompt: 'What should Toni do?',
         options: [
           { text: 'Stop, check company rules and the tool\'s settings, and remove personal data first', outcome: 'Yes. A two-minute pause can save a data breach.', best: true },
           { text: 'Paste it; it\'s just a tidy-up', outcome: 'The purpose doesn\'t change where the data goes.' },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu is about to paste the contact list.',
+    scenario: 'Toni is about to paste the contact list.',
     items: [
       {
         kind: 'mcq',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'The agency needs the list tomorrow. Can\'t Tolu just paste it into the AI to tidy it?',
+        message: 'The agency needs the list tomorrow. Can\'t Toni just paste it into the AI to tidy it?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Sure, it\'s fast.', why: 'Personal data needs checks first.' },

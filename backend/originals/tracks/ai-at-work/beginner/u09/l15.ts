@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Checkpoint 3. The bank call, the apology, and Tolu.', replies: ['Ready'] },
+        { tey: 'Checkpoint 3. The bank call, the apology, and Toni.', replies: ['Ready'] },
         { tey: 'Warm-up: what are the four things to prepare for a hard conversation?', replies: ['Ask, facts, pushback, fallback'] },
         { tey: 'Exactly. Go.' },
       ],

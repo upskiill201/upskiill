@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14 with some earlier. Story beat: Zanele's group-chat message, three phrases used wrong. */
+/** Chapter 1 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14 with some earlier. Story beat: Yuna's group-chat message, three phrases used wrong. */
 const lesson: OriginalLesson = {
   key: 'l15',
-  title: 'Checkpoint: Zanele\'s group chat',
-  summary: 'Zanele starts an interns\' group chat to sound like a pro. Her first message has eleven pieces of jargon, and three of them mean the opposite of what she thinks.',
+  title: 'Checkpoint: Yuna\'s group chat',
+  summary: 'Yuna starts an interns\' group chat to sound like a pro. Her first message has eleven pieces of jargon, and three of them mean the opposite of what she thinks.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Decode the busy, tell-people, meeting and agree words', 'Spot jargon used the wrong way'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 3:30 p.m.',
       beats: [
-        { speaker: 'narrator', text: 'A new WhatsApp group appears on Remi\'s phone: "Synergix Interns". Members: Zanele, Remi. Zanele is typing...' },
+        { speaker: 'narrator', text: 'A new WhatsApp group appears on Remi\'s phone: "Synergix Interns". Members: Yuna, Remi. Yuna is typing...' },
         { speaker: 'zanele', text: 'Hi team! Quick heads-up: I put the courier project on the back burner, so it\'s top of my list today. I\'m swamped, so I have loads of bandwidth for new work. FYI, please action this: send me your notes by EOD. Let\'s take it offline!' },
         { speaker: 'remi', text: '(There are two of us. And this IS offline.)' },
         { speaker: 'tey', text: "Bless her. She's using the words with real confidence. Some of them are just pointing the wrong way. Let's see if you can find which ones." },
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'findBug',
-        prompt: 'Which part of Zanele\'s message contradicts itself?',
+        prompt: 'Which part of Yuna\'s message contradicts itself?',
         lines: [
           'Quick heads-up:',
           'I put the courier project on the back burner, so it\'s top of my list today.',
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         prompt: 'A meeting ends. Which action item will actually happen?',
         options: [
           { text: 'The team to look at couriers sometime', why: 'No single owner, no date.' },
-          { text: 'Zanele to send the courier list to Brian by Tuesday' },
+          { text: 'Yuna to send the courier list to Brian by Tuesday' },
           { text: 'Couriers: important!', why: 'A feeling, not a task.' },
         ],
         answer: 1,
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Fix Zanele\'s message.',
+        prompt: 'Fix Yuna\'s message.',
         template: 'Quick [[1]]: the courier project is on the back burner, so it\'s [[2]] for now. I\'m swamped, so I have [[3]] bandwidth this week.',
         blanks: [['heads-up'], ['paused'], ['no', 'little']],
         distractors: ['top', 'loads'],
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'Okay, be honest. How was my message?',
-        prompt: 'Zanele is a friend. What does Remi say?',
+        prompt: 'Yuna is a friend. What does Remi say?',
         options: [
           { text: 'Perfect, total pro!', why: 'Kind for ten seconds. Less kind when she sends it to Brian.' },
           { text: 'It was a disaster.', why: 'True-ish, but it helps nobody. Offer to help, and be human about it.' },

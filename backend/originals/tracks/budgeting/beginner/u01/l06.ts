@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Fixed or flexible?',
-  summary: 'Kofi\'s categories are done, but they\'re one long list. Efua shows him the split that changes everything: costs he can\'t change this month, and costs he decides every day.',
+  summary: 'Niko\'s categories are done, but they\'re one long list. Emma shows him the split that changes everything: costs he can\'t change this month, and costs he decides every day.',
   minutes: 11,
   outcomes: [
     'Tell fixed costs from flexible costs',
@@ -16,18 +16,18 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'One list vs two',
       before: {
-        label: 'Kofi\'s list',
-        text: 'Food GH₵660\nLent to Yaw GH₵200\nCourse pack and printing GH₵180\nWelcome party GH₵150\nData GH₵120\nSmall things GH₵100\nTransport GH₵80\nFees GH₵27',
+        label: 'Niko\'s list',
+        text: 'Food $660\nLent to Max $200\nCourse pack and printing $180\nWelcome party $150\nData $120\nSmall things $100\nTransport $80\nFees $27',
       },
       after: {
-        label: 'Efua\'s split',
+        label: 'Emma\'s split',
         text: 'FIXED (set amount, hard to change this month)\nData plan, toiletries, church dues\n\nFLEXIBLE (you decide, day by day)\nFood bought out, transport, small things, fun\n\nONE-OFF (not every month)\nCourse pack, welcome party, lending',
       },
       notes: [
         'Fixed costs are the same, or nearly, every month. You change them by changing the plan, not day by day.',
         'Flexible costs are decided every time you pay. Most leaks live here.',
         'One-off costs aren\'t a habit, but they still need planning. Next month there\'ll be different ones.',
-        'Kofi\'s data is flexible right now, because he buys daily bundles. Moving it to a monthly plan would make it fixed and cheaper.',
+        'Niko\'s data is flexible right now, because he buys daily bundles. Moving it to a monthly plan would make it fixed and cheaper.',
       ],
     },
     {
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Splitting Kofi\'s list.',
+    scenario: 'Splitting Niko\'s list.',
     items: [
       {
         kind: 'sortGroups',
@@ -47,13 +47,13 @@ const lesson: OriginalLesson = {
           { text: 'Monthly church dues', group: 0 },
           { text: 'Lunch from the canteen', group: 1 },
           { text: 'Course pack for the semester', group: 2 },
-          { text: 'Taxi to Adum on a Saturday', group: 1 },
+          { text: 'Taxi to Downtown on a Saturday', group: 1 },
           { text: 'Welcome party ticket', group: 2 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Which kind of cost does Kofi decide every single day?',
+        prompt: 'Which kind of cost does Niko decide every single day?',
         options: [
           { text: 'Fixed', why: 'Fixed costs are set: same amount, same time.' },
           { text: 'Flexible' },
@@ -63,8 +63,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Food GH₵660 + transport GH₵80 + small things GH₵100. Total flexible so far?',
-        answers: ['840', 'GH₵840', '840 cedis'],
+        prompt: 'Food $660 + transport $80 + small things $100. Total flexible so far?',
+        answers: ['840', '$840'],
         placeholder: 'A number',
       },
       {
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'efua',
         message: 'So where do you think you can change things fastest?',
-        prompt: 'Kofi\'s best answer?',
+        prompt: 'Niko\'s best answer?',
         options: [
           { text: 'The church dues.', why: 'Small and fixed: hard to change and not where the money went.' },
           { text: 'The course pack.', why: 'It\'s already paid, and he needs it. One-offs are planned for, not cut.' },
@@ -90,10 +90,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Kofi\'s split is in the wrong place?',
+        prompt: 'Which line in Niko\'s split is in the wrong place?',
         lines: [
           'Fixed: church dues.',
-          'Flexible: kelewele after class.',
+          'Flexible: loaded fries after class.',
           'Fixed: welcome party.',
           'One-off: course pack.',
         ],
@@ -103,14 +103,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi buys a GH₵10 data bundle every day. A monthly plan with the same data costs about GH₵70. What does switching do?',
+        prompt: 'Niko buys a $10 data bundle every day. A monthly plan with the same data costs about $70. What does switching do?',
         options: [
           { text: 'Nothing; data is data', why: 'The same data for less money is a real saving.' },
           { text: 'Turns a flexible cost into a fixed one, and makes it cheaper' },
           { text: 'Makes it a one-off', why: 'It still comes every month, so it\'s fixed.' },
         ],
         answer: 1,
-        explanation: 'About GH₵300 a month on daily bundles vs about GH₵70 on a plan. Prices vary: always compare what you actually get.',
+        explanation: 'About $300 a month on daily bundles vs about $70 on a plan. Prices vary: always compare what you actually get.',
       },
       {
         kind: 'fillBlank',
@@ -148,9 +148,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Per day vs per month',
-    summary: 'Small daily purchases are easy to underestimate. Multiply by 30 to see a daily habit as a monthly bill: GH₵10 a day is GH₵300 a month. The same trick works on any recurring cost.',
+    summary: 'Small daily purchases are easy to underestimate. Multiply by 30 to see a daily habit as a monthly bill: $10 a day is $300 a month. The same trick works on any recurring cost.',
   },
-  notes: 'Kofi\'s case breakdown (fictional, adds to GH₵1,517): food bought out 660, lent Yaw 200, course pack & printing 180, welcome party 150, data 120 (12 days of GH₵10 daily bundles), small things 100, transport 80, fees 27. Monthly data plan ~GH₵70 is illustrative; prices vary by provider and change often, stated as "about".',
+  notes: 'Niko\'s case breakdown (fictional, adds to $1,517): food bought out 660, lent Max 200, course pack & printing 180, welcome party 150, data 120 (12 days of $10 daily bundles), small things 100, transport 80, fees 27. Monthly data plan ~$70 is illustrative; prices vary by provider and change often, stated as "about".',
 };
 
 export default lesson;

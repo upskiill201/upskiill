@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'How many support staff for the Ghana launch?',
+      title: 'How many support staff for the Jamaica launch?',
       before: {
         label: 'Bare answer',
         text: '"You will need 6 support staff."',
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         prompt: 'Known fact or assumption?',
         groups: ['From Ada', 'Assumed by the AI'],
         items: [
-          { text: 'The launch is in Ghana', group: 0 },
+          { text: 'The launch is in Jamaica', group: 0 },
           { text: '5,000 users in month one', group: 1 },
           { text: '1 in 10 users contact support', group: 1 },
           { text: 'Support is open weekdays only', group: 0 },

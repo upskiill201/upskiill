@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada wants AI to shorten this email. Which line must she remove first?',
         lines: [
-          'Hi Kofi, the pilot is going well.',
+          'Hi Niko, the pilot is going well.',
           'Your account number 0123456789 is linked.',
           'Payments grew by half this month.',
           'Talk soon, Ada',
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
         kind: 'tapBuild',
         prompt: 'Build Ada\'s placeholder line.',
         tiles: ['Customer', 'A', 'paid', '[AMOUNT]'],
-        distractors: ['Kofi'],
+        distractors: ['Niko'],
       },
       {
         kind: 'sortGroups',
@@ -153,7 +153,7 @@ const lesson: OriginalLesson = {
     starters: ['I handle...', 'It hides in...'],
   },
   deepen: { title: 'Try it today', summary: 'Before your next AI paste, scan the text for the six never-paste items and replace any you find.' },
-  notes: 'List reflects common data-protection categories (e.g. NDPA 2023 Nigeria, Data Protection Act 2012 Ghana, GDPR). Follow your employer\'s policy.',
+  notes: 'List reflects common data-protection categories (e.g. NDPA 2023 Nigeria, Data Protection Act 2012 Jamaica, GDPR). Follow your employer\'s policy.',
 };
 
 export default lesson;

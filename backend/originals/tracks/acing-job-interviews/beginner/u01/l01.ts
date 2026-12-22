@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Four minutes',
-  summary: 'Remi\'s first ever interview: a phone screen with Savanna Bank. The first question is easy: "Tell me about yourself." Four minutes later, he\'s still talking about his first computer.',
+  summary: 'Remi\'s first ever interview: a phone screen with Harbour Bank. The first question is easy: "Tell me about yourself." Four minutes later, he\'s still talking about his first computer.',
   minutes: 11,
   outcomes: [
     'See why "tell me about yourself" matters so much',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The phone screen',
       beats: [
-        { speaker: 'narrator', text: 'Remi, 21, final-year computer science in Nairobi. Three internship interviews in the next five weeks. First: Savanna Bank.' },
+        { speaker: 'narrator', text: 'Remi, 21, final-year computer science in Toronto. Three internship interviews in the next five weeks. First: Harbour Bank.' },
         { speaker: 'narrator', text: '"So, Remi, tell me about yourself." He starts with his first computer, aged nine. Then his uncle\'s cyber café.' },
         { speaker: 'narrator', text: 'Four minutes later he reaches his degree. The interviewer says, "Thanks, we\'re a bit short on time," and skips two questions.' },
         { speaker: 'remi', text: '(voice note to Ada, after) I think I talked for too long. Is that bad?' },
@@ -84,8 +84,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the interview to what happens in it.',
         pairs: [
-          ['Savanna Bank', 'A phone screen'],
-          ['Mtaa Labs', 'A technical interview'],
+          ['Harbour Bank', 'A phone screen'],
+          ['Block Labs', 'A technical interview'],
           ['Synergix', 'The final round'],
         ],
       },

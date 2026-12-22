@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Remi\'s notes: Finance meeting, Friday 12:00',
-      text: 'Attendees: Wanjiku (Finance), Felix (IT), Remi. Key takeaway: Swift Freight was paid twice for 4 August deliveries (KSh 186,000). Decision: claim it back. Action items: 1) Wanjiku to email Swift Freight with the 4 invoice numbers. Owner: Wanjiku. Due: Wednesday. 2) Felix to check why the system allowed a double payment. Owner: Felix. Due: EOW. 3) Remi to write a one-page summary for Brian. Deliverable: summary. Due: Monday. Next steps: catch up next Friday. Parked: changing courier.',
+      text: 'Attendees: Ingrid (Finance), Felix (IT), Remi. Key takeaway: Swift Freight was paid twice for 4 August deliveries ($1,860). Decision: claim it back. Action items: 1) Ingrid to email Swift Freight with the 4 invoice numbers. Owner: Ingrid. Due: Wednesday. 2) Felix to check why the system allowed a double payment. Owner: Felix. Due: EOW. 3) Remi to write a one-page summary for Brian. Deliverable: summary. Due: Monday. Next steps: catch up next Friday. Parked: changing courier.',
       hotspots: [
         { phrase: 'Key takeaway', note: 'The single most important thing to remember from the meeting. If someone missed it, this is what they need to know.' },
         { phrase: 'Decision', note: 'What the group agreed. Writing decisions down stops the "I thought we said..." argument next week.' },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which part of the action item is this?',
         groups: ['Owner', 'Task', 'Due'],
         items: [
-          { text: 'Wanjiku', group: 0 },
+          { text: 'Ingrid', group: 0 },
           { text: 'Email Swift Freight with the invoice numbers', group: 1 },
           { text: 'Wednesday', group: 2 },
           { text: 'Felix', group: 0 },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         prompt: 'What does Brian want?',
         options: [
           { text: 'It went well, lots of good discussion!', why: 'He asked for the takeaway: the one thing to know.' },
-          { text: 'We paid Swift Freight twice for 4 deliveries. Finance is claiming KSh 186,000 back by Wednesday.' },
+          { text: 'We paid Swift Freight twice for 4 deliveries. Finance is claiming $1,860 back by Wednesday.' },
           { text: 'I\'ll send you my four pages of notes.', why: 'Brian wants the headline, not a transcript.' },
         ],
         answer: 1,
@@ -97,9 +97,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s action items. Which one won\'t get done?',
+        prompt: 'Yuna\'s action items. Which one won\'t get done?',
         lines: [
-          'Zanele to update the courier spreadsheet by Tuesday.',
+          'Yuna to update the courier spreadsheet by Tuesday.',
           'Everyone to think about better suppliers.',
           'Remi to send the summary to Brian by Monday.',
         ],
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'The 3-line meeting note',
     summary: 'After your next meeting, send a note with just three lines: the takeaway, the decisions, and the action items with owners and dates. Watch how often people reply "thanks, this is really useful".',
   },
-  notes: '"Action item" (Merriam-Webster), "deliverable" (Cambridge Business English), "takeaway" (Merriam-Webster: a key point to remember), "parking lot" (meeting technique for deferred topics). Wanjiku is a Synergix Finance colleague (named extra, not a cast member).',
+  notes: '"Action item" (Merriam-Webster), "deliverable" (Cambridge Business English), "takeaway" (Merriam-Webster: a key point to remember), "parking lot" (meeting technique for deferred topics). Ingrid is a Synergix Finance colleague (named extra, not a cast member).',
 };
 
 export default lesson;

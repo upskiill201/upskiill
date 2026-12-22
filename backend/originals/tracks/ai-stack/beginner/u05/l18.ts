@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 18 — Reading search results: scores, ties and duplicates. */
 
 const BUILD =
-  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]))\n';
+  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]))\n';
 
 const lesson: OriginalLesson = {
   key: 'l18',
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Five things to look at',
-      html: '<p>Results for "simple cotton kurta for office":</p><pre><code>P101  Maroon linen kurta    0.907  ₹799\nP137  Maroon linen kurta    0.907  ₹1,099\nP146  Mustard linen kurta   0.907  ₹1,599\nP200  Red linen kurta       0.907  ₹999\nP218  Maroon cotton kurta   0.907  ₹2,499</code></pre><ol><li><strong>The top score</strong>: 0.907 is well above the 0.5 minimum, so the match is real.</li><li><strong>The gaps</strong>: all five are tied. The order among them means nothing; it\'s just the order they were added.</li><li><strong>Duplicates</strong>: P101 and P137 have the same text. To search they\'re one product, and showing both wastes a slot. Only 107 of the 120 product texts are different.</li><li><strong>What meaning missed</strong>: the customer said "cotton", and only the last one is cotton. That\'s a job for keywords (lesson 12).</li><li><strong>What a tie-break should be</strong>: when scores tie, pick by something useful, such as the lowest price or in stock first.</li></ol>',
+      html: '<p>Results for "simple cotton kurta for office":</p><pre><code>P101  Maroon linen kurta    0.907  $23\nP137  Maroon linen kurta    0.907  $32\nP146  Mustard linen kurta   0.907  $47\nP200  Red linen kurta       0.907  $29\nP218  Maroon cotton kurta   0.907  $74</code></pre><ol><li><strong>The top score</strong>: 0.907 is well above the 0.5 minimum, so the match is real.</li><li><strong>The gaps</strong>: all five are tied. The order among them means nothing; it\'s just the order they were added.</li><li><strong>Duplicates</strong>: P101 and P137 have the same text. To search they\'re one product, and showing both wastes a slot. Only 107 of the 120 product texts are different.</li><li><strong>What meaning missed</strong>: the customer said "cotton", and only the last one is cotton. That\'s a job for keywords (lesson 12).</li><li><strong>What a tie-break should be</strong>: when scores tie, pick by something useful, such as the lowest price or in stock first.</li></ol>',
     },
     {
       kind: 'tryIt',
@@ -74,12 +74,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kavya',
-        message: 'P101 and P137 are the same kurta at ₹799 and ₹1,099. Which should Ask Rao show?',
+        message: 'P101 and P137 are the same kurta at $23 and $32. Which should Ask Rao show?',
         prompt: "Joel's best reply?",
         options: [
           { text: 'Both, side by side.', why: 'It wastes a slot and looks like an error.' },
           { text: 'Neither.', why: 'It\'s a good match; just show it once.' },
-          { text: 'One of them, probably ₹799, and flag the duplicate to Mr Rao. The same item at two prices confuses customers.' },
+          { text: 'One of them, probably $23, and flag the duplicate to Mr Rao. The same item at two prices confuses customers.' },
         ],
         answer: 2,
       },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Logging searches',
     summary: 'Save every search with its top scores. Low scores show what customers want that the shop doesn\'t describe, which is great feedback for Mr Rao\'s product list.',
   },
-  notes: 'Measured: "simple cotton kurta for office" top-5 all 0.907: P101 Maroon linen kurta 799, P137 Maroon linen kurta 1099, P146 Mustard linen kurta 1599, P200 Red linen kurta 999, P218 Maroon cotton kurta 2499. After removing duplicate texts: P101, P146, P200. 107 distinct texts (name + description) and 95 distinct names among 120 products. Ties keep insertion order (stable sort).',
+  notes: 'Measured: "simple cotton kurta for office" top-5 all 0.907: P101 Maroon linen kurta 23, P137 Maroon linen kurta 32, P146 Mustard linen kurta 47, P200 Red linen kurta 29, P218 Maroon cotton kurta 74. After removing duplicate texts: P101, P146, P200. 107 distinct texts (name + description) and 95 distinct names among 120 products. Ties keep insertion order (stable sort).',
 };
 
 export default lesson;

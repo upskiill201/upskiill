@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'The AI\'s first draft: "customer personas for Ghana"',
-      text: 'Persona 1: Kwame, 35, a businessman who handles the family finances. Persona 2: Ama, 28, a market trader who needs help understanding technology. Persona 3: Kofi, 40, a tech-savvy manager in Accra. All three live in Accra and speak English.',
+      title: 'The AI\'s first draft: "customer personas for Jamaica"',
+      text: 'Persona 1: Karim, 35, a businessman who handles the family finances. Persona 2: Zoe, 28, a market trader who needs help understanding technology. Persona 3: Niko, 40, a tech-savvy manager in Kingston. All three live in Kingston and speak English.',
       hotspots: [
         { phrase: 'a businessman who handles the family finances', note: 'A stereotype: assumes men manage money. Ask what your real data says.' },
         { phrase: 'needs help understanding technology', note: 'Only the woman is described as needing help. A pattern from the training data, not your users.' },
         { phrase: 'a tech-savvy manager', note: 'Another man as the confident expert. Notice who gets which role.' },
-        { phrase: 'All three live in Accra', note: 'Leaves out other regions. Bias is also about who is missing.' },
-        { phrase: 'speak English', note: 'Many users may prefer Twi, Ga, Ewe or others. Check your users.' },
+        { phrase: 'All three live in Kingston', note: 'Leaves out other regions. Bias is also about who is missing.' },
+        { phrase: 'speak English', note: 'Many users may prefer Jamaican Patois. Check your users.' },
       ],
     },
     {
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, the AI made them, so they\'re objective.', why: 'AI can repeat stereotypes.' },
           { text: 'No, never use personas.', why: 'Personas are fine when based on real users.' },
-          { text: 'Nearly. Only the woman "needs help with technology" and everyone is in Accra. Let\'s base them on our real user data.' },
+          { text: 'Nearly. Only the woman "needs help with technology" and everyone is in Kingston. Let\'s base them on our real user data.' },
         ],
         answer: 2,
       },
@@ -100,13 +100,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line fails the swap test?',
         lines: [
-          'Kofi, 40, uses mobile money daily',
-          'Ama, 28, sells fabric at Makola market',
-          'Ama is surprisingly good with numbers for a woman',
+          'Niko, 40, uses mobile money daily',
+          'Zoe, 28, sells fabric at Union Market',
+          'Zoe is surprisingly good with numbers for a woman',
           'Esi, 52, pays school fees by phone',
         ],
         bug: 2,
-        fix: 'Ama tracks her stock in a spreadsheet.',
+        fix: 'Zoe tracks her stock in a spreadsheet.',
         explanation: '"Surprisingly good for a man" would sound odd. So does this.',
       },
       {
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Make three customer personas.', why: 'Leaves the AI to fill gaps with stereotypes.' },
           { text: 'Make three personas based on this summary of our real users. Vary age, gender, region and language as in the data. Avoid stereotypes about ability.' },
-          { text: 'Make personas of typical Ghanaians.', why: '"Typical" invites stereotypes.' },
+          { text: 'Make personas of typical Jamaicans.', why: '"Typical" invites stereotypes.' },
         ],
         answer: 1,
       },
@@ -127,12 +127,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Who might be missing from "all live in Accra and speak English"?',
+        prompt: 'Who might be missing from "all live in Kingston and speak English"?',
         groups: ['Possibly missing', 'Already included'],
         items: [
-          { text: 'Users in Kumasi or Tamale', group: 0 },
-          { text: 'People who prefer Twi or Ewe', group: 0 },
-          { text: 'English speakers in Accra', group: 1 },
+          { text: 'Users in Montego Bay or Mandeville', group: 0 },
+          { text: 'People who prefer Patois', group: 0 },
+          { text: 'English speakers in Kingston', group: 1 },
           { text: 'Older users', group: 0 },
         ],
       },

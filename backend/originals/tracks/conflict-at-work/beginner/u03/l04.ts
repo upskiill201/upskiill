@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Intent vs impact',
-  summary: 'Grace meant her update as helpful. Femi read "Can we look again?" as "your fix failed, again". Both were right about their own side. That\'s the gap between intent and impact.',
+  summary: 'Grace meant her update as helpful. Finn read "Can we look again?" as "your fix failed, again". Both were right about their own side. That\'s the gap between intent and impact.',
   minutes: 12,
   outcomes: [
     'Separate what you meant from how it landed',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Arguing intent vs separating intent and impact',
       before: {
         label: 'Arguing intent',
-        text: 'Femi: "Your message made it sound like I failed."\nGrace: "That\'s not what I meant! I was just giving an update!"\nFemi: "Well, that\'s how it came across."\nThey argue about who\'s right. Both are, about different things.',
+        text: 'Finn: "Your message made it sound like I failed."\nGrace: "That\'s not what I meant! I was just giving an update!"\nFinn: "Well, that\'s how it came across."\nThey argue about who\'s right. Both are, about different things.',
       },
       after: {
         label: 'Separating them',
-        text: 'Grace: "I meant it as a quick update, but I can see "again" might have landed as "you failed again". I\'m sorry it came across that way."\nFemi: "Thanks. And my "Fine." wasn\'t meant to be cold. I was at the hospital."\nGrace: "Oh no. I read it as anger. I\'m glad I asked."',
+        text: 'Grace: "I meant it as a quick update, but I can see "again" might have landed as "you failed again". I\'m sorry it came across that way."\nFinn: "Thanks. And my "Fine." wasn\'t meant to be cold. I was at the hospital."\nGrace: "Oh no. I read it as anger. I\'m glad I asked."',
       },
       notes: [
         'In Difficult Conversations, Stone, Patton and Heen point out that we judge ourselves by our intentions and others by their impact.',
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
         groups: ['Intent', 'Impact'],
         items: [
           { text: 'Grace meant it as an update', group: 0 },
-          { text: 'Femi felt he\'d failed again', group: 1 },
-          { text: 'Femi meant "OK, will do"', group: 0 },
+          { text: 'Finn felt he\'d failed again', group: 1 },
+          { text: 'Finn meant "OK, will do"', group: 0 },
           { text: 'Grace felt he was furious', group: 1 },
         ],
       },

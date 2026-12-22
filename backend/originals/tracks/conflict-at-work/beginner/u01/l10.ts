@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Five conflicts before lunch',
-      html: '<ol><li><strong>9:05.</strong> A test shows the app can book patients at the wrong surgery. Femi wants to "look at it next sprint".</li><li><strong>9:40.</strong> Femi and Grace disagree: one screen or two for step 3.</li><li><strong>10:30.</strong> The team can\'t agree on Thai or pizza for Friday lunch.</li><li><strong>11:15.</strong> Priya needs a launch date by noon. Half want 14 November, half want 21 November.</li><li><strong>11:50.</strong> Jayden texts: "Took the car, back by 8."</li></ol><p>Grace runs her triage on each one.</p>',
+      html: '<ol><li><strong>9:05.</strong> A test shows the app can book patients at the wrong surgery. Finn wants to "look at it next sprint".</li><li><strong>9:40.</strong> Finn and Grace disagree: one screen or two for step 3.</li><li><strong>10:30.</strong> The team can\'t agree on Thai or pizza for Friday lunch.</li><li><strong>11:15.</strong> Priya needs a launch date by noon. Half want 14 November, half want 21 November.</li><li><strong>11:50.</strong> Jayden texts: "Took the car, back by 8."</li></ol><p>Grace runs her triage on each one.</p>',
     },
     {
       kind: 'story',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why compete on the wrong-surgery bug?',
         options: [
           { text: 'Grace wants to win', why: 'It\'s about patient safety.' },
-          { text: 'Femi was rude', why: 'It\'s about risk.' },
+          { text: 'Finn was rude', why: 'It\'s about risk.' },
           { text: 'Patients could be harmed, so it must be fixed now' },
         ],
         answer: 2,

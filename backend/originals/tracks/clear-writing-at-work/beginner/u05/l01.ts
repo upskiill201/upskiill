@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Week 9',
-  summary: 'Same afternoon as the board approval: late deliveries in Nairobi jumped to 28% and two Saturday drivers quit. Zanele wants to wait a week. Mrs Achieng says write it today.',
+  summary: 'Same afternoon as the board approval: late deliveries in Toronto jumped to 28% and two Saturday drivers quit. Yuna wants to wait a week. Mrs Petrova says write it today.',
   minutes: 11,
   outcomes: [
     'See why bad news should travel early',
@@ -16,14 +16,14 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Tuesday afternoon',
       beats: [
-        { speaker: 'zanele', text: 'The board approved the rollout two hours ago. If I tell Mr Kamau about week 9 now, it looks like I hid it.' },
+        { speaker: 'zanele', text: 'The board approved the rollout two hours ago. If I tell Mr Berg about week 9 now, it looks like I hid it.' },
         { speaker: 'achieng', text: 'If he hears it from Felix on Friday, it looks like you hid it. Today, it looks like you\'re on top of it.' },
         { speaker: 'felix', text: 'Two drivers left for a courier firm. Saturday was short-staffed, so 28% late.' },
         { speaker: 'achieng', text: 'Then that\'s your email: what happened, why, what you\'re doing, and when he\'ll hear next.' },
         { speaker: 'tey', text: 'This chapter: bad news, saying no, feedback, editing with AI, and the final check before you send.' },
       ],
       choice: {
-        prompt: 'When should Zanele tell Mr Kamau?',
+        prompt: 'When should Yuna tell Mr Berg?',
         options: [
           { text: 'Today, with the cause and a plan', outcome: 'Yes. Early news with a plan keeps trust. Late news costs it.', best: true },
           { text: 'Next week, once the numbers recover', outcome: 'If they don\'t recover, she\'s hidden it for a week.' },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'Can I at least start with all the good results first?',
-        prompt: "Mrs Achieng\'s best reply?",
+        prompt: "Mrs Petrova\'s best reply?",
         options: [
           { text: 'Yes, three paragraphs of good news first.', why: 'That buries the news.' },
           { text: 'He knows the good results; he approved them today. Lead with the news, then the plan. One line of context is enough.' },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Who would Mr Kamau have heard it from on Friday?',
+        prompt: 'Who would Mr Berg have heard it from on Friday?',
         options: [
           { text: 'Brian', why: 'Felix sends the weekly numbers.' },
           { text: 'The board', why: 'Felix.' },
@@ -107,9 +107,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Zanele\'s plan is the mistake?',
+        prompt: 'Which line of Yuna\'s plan is the mistake?',
         lines: [
-          'Email Mr Kamau today.',
+          'Email Mr Berg today.',
           'Say what happened and why.',
           'Wait until it recovers before mentioning it.',
           'Say what we\'re doing and when he\'ll hear next.',

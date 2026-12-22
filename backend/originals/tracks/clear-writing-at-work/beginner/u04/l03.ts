@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Headings that say something',
-  summary: 'Zanele\'s headings are "Introduction", "Method", "Results", "Discussion". A reader of headings only learns that it\'s a report. Mrs Achieng shows her message headings.',
+  summary: 'Yuna\'s headings are "Introduction", "Method", "Results", "Discussion". A reader of headings only learns that it\'s a report. Mrs Petrova shows her message headings.',
   minutes: 12,
   outcomes: [
     'Write headings that carry the message',
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         { title: '1. Spot label headings', body: '"Results", "Discussion", "Costs". They name a topic but say nothing about it.' },
         { title: '2. Ask "so what?" for each section', body: '"Results" so what? Late deliveries fell from 34% to 21%.' },
         { title: '3. Turn the answer into the heading', body: '"Late deliveries fell from 34% to 21% in two months."' },
-        { title: '4. Keep headings short and specific', body: '"Saturday crews cost KES 120,000 a month per depot." Numbers make headings useful.' },
+        { title: '4. Keep headings short and specific', body: '"Saturday crews cost $12,000 a month per depot." Numbers make headings useful.' },
         { title: '5. Read only the headings', body: 'Do they tell the whole story in order? If yes, the layer-cake reader gets it all.' },
       ],
     },
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
           { text: '"Results"', group: 0 },
           { text: '"Late deliveries fell from 34% to 21%"', group: 1 },
           { text: '"Costs"', group: 0 },
-          { text: '"Saturday crews cost KES 120,000 a month"', group: 1 },
+          { text: '"Saturday crews cost $12,000 a month"', group: 1 },
         ],
       },
       {
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the label heading to a message heading.',
         pairs: [
           ['"Results"', '"Late deliveries fell to 21%"'],
-          ['"Costs"', '"KES 120,000 a month per depot"'],
+          ['"Costs"', '"$12,000 a month per depot"'],
           ['"Risks"', '"Main risk: Saturday driver supply"'],
           ['"Recommendation"', '"Roll out to all three depots"'],
         ],
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'Isn\'t "Introduction, Method, Results" the professional format?',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'Yes, always use it.', why: 'It suits some readers, not busy boards.' },
           { text: 'It\'s fine for academic papers. For a board deciding in 90 seconds, headings that state the findings work better.' },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Refunds fell by a third"', group: 0 },
           { text: '"Some findings"', group: 1 },
-          { text: '"Lagos could save 140 late orders a month"', group: 0 },
+          { text: '"Denver could save 140 late orders a month"', group: 0 },
           { text: '"Other things"', group: 1 },
         ],
       },

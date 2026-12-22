@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: hard messages',
-  summary: 'Bad news, a clear no, and feedback about the work. A quick check before Zanele tries AI for her edits.',
+  summary: 'Bad news, a clear no, and feedback about the work. A quick check before Yuna tries AI for her edits.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Write bad news and a clear no', 'Write specific feedback'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Wednesday',
       beats: [
-        { speaker: 'zanele', text: 'Mr Kamau replied in one line: "Thanks for telling me early. Keep me posted."' },
+        { speaker: 'zanele', text: 'Mr Berg replied in one line: "Thanks for telling me early. Keep me posted."' },
         { speaker: 'achieng', text: 'That\'s what early news buys you. Now, Brian\'s reply?' },
         { speaker: 'zanele', text: '"14 July works." And Felix sent a fixed export with no blanks.' },
       ],
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Mr Kamau reply?',
+        prompt: 'What did Mr Berg reply?',
         options: [
           { text: '"Why didn\'t you tell me sooner?"', why: 'She told him the same day.' },
           { text: '"Cancel the rollout."', why: 'He thanked her.' },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'My manager wants me on a second project. I said "I\'ll try".',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: '"I\'ll try" is perfect.', why: 'It sounds like yes.' },
           { text: 'If you can\'t, say so: the no, one reason, what you can do instead, and a question. "I\'ll try" sounds like yes.' },

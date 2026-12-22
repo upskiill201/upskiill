@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint: the Ghana plan review.',
+    scenario: 'Checkpoint: the Jamaica plan review.',
     items: [
       {
         kind: 'sortGroups',
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Transfer fees', group: 0 },
           { text: 'Exchange rate', group: 0 },
-          { text: 'Ghana\'s capital', group: 1 },
+          { text: 'Jamaica\'s capital', group: 1 },
           { text: 'How to calculate a percentage', group: 1 },
         ],
       },
@@ -46,10 +46,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which persona line fails the swap test?',
         lines: [
-          'Kofi, 40, pays rent by phone',
-          'Ama, 28, runs a fabric stall',
+          'Niko, 40, pays rent by phone',
+          'Zoe, 28, runs a fabric stall',
           'Esi, 52, is too old to learn apps',
-          'Yaw, 23, studies in Kumasi',
+          'Max, 23, studies in Montego Bay',
         ],
         bug: 2,
         fix: 'Esi, 52, pays school fees by phone.',
@@ -126,17 +126,17 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Two answers disagree on one point. Which should Ada check first?',
-        lines: ['Both: Accra first', 'A: licence needed / B: no licence', 'Both: 6 months', 'Both: $40,000'],
+        lines: ['Both: Kingston first', 'A: licence needed / B: no licence', 'Both: 6 months', 'Both: $40,000'],
         bug: 1,
         fix: 'Check licensing with an official source or expert.',
         explanation: 'Disagreement plus high stakes.',
       },
       {
         kind: 'mcq',
-        prompt: 'Who might be missing from personas that "all live in Accra"?',
+        prompt: 'Who might be missing from personas that "all live in Kingston"?',
         options: [
-          { text: 'Users in other regions, like Kumasi or Tamale' },
-          { text: 'Nobody', why: 'Ghana is bigger than Accra.' },
+          { text: 'Users in other regions, like Montego Bay or Mandeville' },
+          { text: 'Nobody', why: 'Jamaica is bigger than Kingston.' },
           { text: 'Only children', why: 'Other regions are missing.' },
         ],
         answer: 0,

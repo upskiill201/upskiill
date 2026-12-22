@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Three messages',
-      html: '<p><strong>10:02, Priya:</strong> "Can we talk at 4?" (No reason.)</p><p><strong>10:20, Arjun:</strong> "Interesting choice on the step 3 buttons." (Is that a compliment or a dig?)</p><p><strong>10:45, Femi:</strong> "Saw your notes. OK." (Again, short.)</p><p>Grace\'s replies, after a pause:</p><ul><li>To Priya: <em>"Sure! Anything I should bring?"</em> Priya: <em>"Just your launch-week workload. I want to make sure you\'re not overloaded."</em></li><li>To Arjun: <em>"Ha, interesting good or interesting worrying?"</em> Arjun: <em>"Good! Much clearer than before."</em></li><li>To Femi: nothing. She remembers their habit: short means busy, and they both ask if something really feels off. She lets it be.</li></ul>',
+      html: '<p><strong>10:02, Priya:</strong> "Can we talk at 4?" (No reason.)</p><p><strong>10:20, Arjun:</strong> "Interesting choice on the step 3 buttons." (Is that a compliment or a dig?)</p><p><strong>10:45, Finn:</strong> "Saw your notes. OK." (Again, short.)</p><p>Grace\'s replies, after a pause:</p><ul><li>To Priya: <em>"Sure! Anything I should bring?"</em> Priya: <em>"Just your launch-week workload. I want to make sure you\'re not overloaded."</em></li><li>To Arjun: <em>"Ha, interesting good or interesting worrying?"</em> Arjun: <em>"Good! Much clearer than before."</em></li><li>To Finn: nothing. She remembers their habit: short means busy, and they both ask if something really feels off. She lets it be.</li></ul>',
     },
     {
       kind: 'story',
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'grace',
-        message: 'Should I check Femi\'s "OK." too?',
+        message: 'Should I check Finn\'s "OK." too?',
         prompt: "Tey's best reply?",
         options: [
           { text: 'Yes, check every message.', why: 'Checking everything gets tiring; use the agreed habit.' },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Pause before replying.',
           'Ask Arjun what he meant.',
-          'Reply to Femi: "OK? That\'s it?"',
+          'Reply to Finn: "OK? That\'s it?"',
           'Ask Priya what to bring.',
         ],
         bug: 2,

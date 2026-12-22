@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thursday, 10:00 a.m., the weekly team meeting',
       beats: [
-        { speaker: 'narrator', text: 'Eight people around the table, three more on the screen from the Lagos office. Brian is running through the agenda.' },
+        { speaker: 'narrator', text: 'Eight people around the table, three more on the screen from the Denver office. Brian is running through the agenda.' },
         { speaker: 'brian', text: 'Last item: suppliers. Remi, anything from your deep dive?' },
         { speaker: 'remi', text: 'Yes! Swift Freight was late on 9 of 12 deliveries, and I think it\'s because their contract doesn\'t have any late penalties, and the way the invoices are coded, it actually looks like we paid them twice in...' },
         { speaker: 'brian', text: 'Great stuff. Let\'s take this offline. Okay everyone, that\'s time!' },

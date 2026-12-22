@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: skimmable documents',
-  summary: 'Page one, scanning, message headings and formatting. A quick check before Zanele rebuilds the board report.',
+  summary: 'Page one, scanning, message headings and formatting. A quick check before Yuna rebuilds the board report.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Write message headings', 'Format for scanning'],
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
           { text: '"Background"', group: 0 },
           { text: '"Saturday dispatch cut refunds by a third"', group: 1 },
           { text: '"Findings"', group: 0 },
-          { text: '"Lagos could gain the most"', group: 1 },
+          { text: '"Denver could gain the most"', group: 1 },
         ],
       },
       {
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'My report headings are "Part 1", "Part 2", "Part 3".',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'Perfect, keep them.', why: 'They say nothing.' },
           { text: 'Ask "so what?" for each part, and make the answer the heading. Then people can read just the headings.' },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many seconds does Mrs Achieng say a board paper gets?',
+        prompt: 'How many seconds does Mrs Petrova say a board paper gets?',
         answers: ['90', 'ninety'],
         placeholder: 'A number',
       },

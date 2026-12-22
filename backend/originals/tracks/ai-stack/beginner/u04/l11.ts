@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Models on your phone',
     summary: 'Phone makers now ship small models that run on the device itself, so some features work offline and the text never leaves the phone. Small models are a growing part of the stack.',
   },
-  notes: 'Measured with teyro_ai: practice-tiny context 300, speed 200, $0. Full prompt (policies 316 + "Is delivery free?") = 321 tokens -> ValueError. VectorStore over the 15 policy bullets: k=2 -> 17/30 (max 54 tokens in), k=3 -> 20/30 (max 79 tokens in). "Is delivery free?" with k=3: "Delivery is free on orders over ₹999.", 56 tokens in.',
+  notes: 'Measured with teyro_ai: practice-tiny context 300, speed 200, $0. Full prompt (policies 316 + "Is delivery free?") = 321 tokens -> ValueError. VectorStore over the 15 policy bullets: k=2 -> 17/30 (max 54 tokens in), k=3 -> 20/30 (max 79 tokens in). "Is delivery free?" with k=3: "Delivery is free on orders over $100.", 56 tokens in.',
 };
 
 export default lesson;

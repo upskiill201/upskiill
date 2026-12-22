@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Not quite words', body: 'Models work with tokens: common short words are one token, longer or rarer words are split into pieces.', code: 'from teyro_ai import tokenize\nprint(tokenize("Is delivery free?"))\n# [\'Is\', \'deli\', \'very\', \'free\', \'?\']', language: 'python' },
         { title: '2. Pieces of words', body: '"delivery" became "deli" + "very". In the practice tokenizer, English words split into pieces of up to 4 letters.' },
-        { title: '3. Punctuation and digits count', body: 'Each "?" or "," is a token, and so is each digit: ₹999 is 4 tokens.', code: 'print(tokenize("₹999"))   # [\'₹\', \'9\', \'9\', \'9\']', language: 'python' },
+        { title: '3. Punctuation and digits count', body: 'Each "?" or "," is a token, and so is each digit: $100 is 4 tokens.', code: 'print(tokenize("$100"))   # [\'$\', \'1\', \'0\', \'0\']', language: 'python' },
         { title: '4. Why pieces?', body: 'With pieces, a model can handle any word, even ones it never saw whole, from a fixed list of a few tens of thousands of tokens.' },
         { title: '5. Real tokenizers differ', body: 'Each real model has its own tokenizer, learned from data. Common words like "delivery" are often one token there. The practice one is simpler, so you can predict it by hand.' },
       ],
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Cut it up',
       caption: 'Try your own sentences.',
-      code: 'from teyro_ai import tokenize\n\nfor text in ["Is delivery free?", "unbelievable", "WhatsApp", "₹999"]:\n    print(text, "->", tokenize(text))\n',
+      code: 'from teyro_ai import tokenize\n\nfor text in ["Is delivery free?", "unbelievable", "WhatsApp", "$100"]:\n    print(text, "->", tokenize(text))\n',
       challenge: 'Tokenize "Kurtas and kurtis come in S, M, L, XL and XXL."',
     },
   ],
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the text to its practice tokens.',
         pairs: [
           ['"Is delivery free?"', 'Is | deli | very | free | ?'],
-          ['"₹999"', '₹ | 9 | 9 | 9'],
+          ['"$100"', '$ | 1 | 0 | 0'],
           ['"WhatsApp"', 'What | sApp'],
         ],
       },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
           { text: '"free"', group: 0 },
           { text: '"delivery"', group: 1 },
           { text: '"?"', group: 0 },
-          { text: '"₹999"', group: 1 },
+          { text: '"$100"', group: 1 },
         ],
       },
       {
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many practice tokens is "₹999"?',
+        prompt: 'How many practice tokens is "$100"?',
         answers: ['4', 'four'],
         placeholder: 'A number',
       },
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
     title: 'Byte-pair encoding',
     summary: 'Many real tokenizers are built with a method called byte-pair encoding: start from letters and keep merging the most common pairs, until common words become single tokens.',
   },
-  notes: 'teyro_ai.tokenize (practice): ASCII words split into 4-letter pieces; each digit, symbol and non-Latin character is a token. tokenize("unbelievable") = [unbe, liev, able]; "Is delivery free?" = [Is, deli, very, free, ?]; "₹999" = 4 tokens; "WhatsApp" = [What, sApp]. Real tokenizers (often BPE-based) differ per model.',
+  notes: 'teyro_ai.tokenize (practice): ASCII words split into 4-letter pieces; each digit, symbol and non-Latin character is a token. tokenize("unbelievable") = [unbe, liev, able]; "Is delivery free?" = [Is, deli, very, free, ?]; "$100" = 4 tokens; "WhatsApp" = [What, sApp]. Real tokenizers (often BPE-based) differ per model.',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Asking good research questions',
-  summary: '"Should we launch in Ghana?" is too big to research. Break it into questions you can actually answer.',
+  summary: '"Should we launch in Jamaica?" is too big to research. Break it into questions you can actually answer.',
   minutes: 12,
   outcomes: [
     'Break a big question into smaller research questions',
@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'From one big question to six good ones',
       steps: [
-        { title: '1. Write the decision', body: '"Launch in Ghana next, or not?" Research serves a decision.' },
+        { title: '1. Write the decision', body: '"Launch in Jamaica next, or not?" Research serves a decision.' },
         { title: '2. List what would change the decision', body: 'Customers, competitors, rules, costs, partners, risks.' },
-        { title: '3. Turn each into a specific question', body: '"How many small businesses in Accra already use mobile money?" not "What about customers?"' },
+        { title: '3. Turn each into a specific question', body: '"How many small businesses in Kingston already use mobile money?" not "What about customers?"' },
         { title: '4. Add how you\'d know', body: '"Source: central bank or telecom regulator data." If you can\'t name a kind of source, the question is too vague.' },
         { title: '5. Ask AI what\'s missing', body: '"Here are my questions for this decision. What important questions am I missing?"' },
       ],
@@ -42,10 +42,10 @@ const lesson: OriginalLesson = {
         prompt: 'Specific research question, or too vague?',
         groups: ['Specific', 'Too vague'],
         items: [
-          { text: 'What licence does a payments company need in Ghana?', group: 0 },
+          { text: 'What licence does a payments company need in Jamaica?', group: 0 },
           { text: 'What about the rules?', group: 1 },
-          { text: 'Which three apps lead mobile payments in Accra?', group: 0 },
-          { text: 'Is Ghana good?', group: 1 },
+          { text: 'Which three apps lead mobile payments in Kingston?', group: 0 },
+          { text: 'Is Jamaica good?', group: 1 },
         ],
       },
       {
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the area to a specific question.',
         pairs: [
-          ['Customers', 'How many small businesses in Accra use mobile money?'],
+          ['Customers', 'How many small businesses in Kingston use mobile money?'],
           ['Competitors', 'Which apps do they use now, and why?'],
           ['Rules', 'What licence would we need?'],
           ['Costs', 'What would a 6-month pilot cost?'],
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which request best finds Ada\'s blind spots?',
         options: [
           { text: 'Are my questions good?', why: 'Invites "yes".' },
-          { text: 'Here are my six research questions for deciding whether to launch in Ghana next. What important questions am I missing? Rank them by how much they could change the decision.' },
+          { text: 'Here are my six research questions for deciding whether to launch in Jamaica next. What important questions am I missing? Rank them by how much they could change the decision.' },
           { text: 'Write 50 questions.', why: 'Quantity without priority.' },
         ],
         answer: 1,
@@ -102,13 +102,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which question is too vague to research?',
         lines: [
-          'How many small businesses in Accra use mobile money?',
+          'How many small businesses in Kingston use mobile money?',
           'What licence do we need?',
-          'What is the vibe in Ghana?',
+          'What is the vibe in Jamaica?',
           'What would a 6-month pilot cost?',
         ],
         bug: 2,
-        fix: 'What do small business owners in Accra say they dislike about current payment apps?',
+        fix: 'What do small business owners in Kingston say they dislike about current payment apps?',
         explanation: '"Vibe" has no clear answer or source.',
       },
       {
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
           { text: 'Whether a licence takes 2 months or 2 years', group: 0 },
           { text: 'The colour of competitors\' logos', group: 1 },
           { text: 'Whether small shops already use a free app', group: 0 },
-          { text: 'The weather in Accra in June', group: 1 },
+          { text: 'The weather in Kingston in June', group: 1 },
         ],
       },
       {

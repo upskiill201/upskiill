@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 10. Unit Challenge: the email from Savanna Bank. */
+/** Chapter 1 · Lesson 10. Unit Challenge: the email from Harbour Bank. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the rejection email',
-  summary: 'Savanna Bank writes back: "We won\'t be moving forward." Remi is gutted. Then he does something smart: he asks for feedback, and rebuilds his answer for Mtaa Labs. Everything from Chapter 1.',
+  summary: 'Harbour Bank writes back: "We won\'t be moving forward." Remi is gutted. Then he does something smart: he asks for feedback, and rebuilds his answer for Block Labs. Everything from Chapter 1.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Learn from a rejection', 'Use everything from Chapter 1 together'],
@@ -12,14 +12,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The email, and the reply',
-      html: '<p><strong>Savanna Bank:</strong> <em>"Thank you for your time. We won\'t be moving forward with your application on this occasion."</em></p><p><strong>Remi\'s reply</strong> (after Ada\'s advice): <em>"Thank you for letting me know, and for the call. If you have a moment, I\'d be grateful for one thing I could improve in future interviews."</em></p><p><strong>Two days later:</strong> <em>"Your experience was relevant, but your opening answer was long and we didn\'t get to your examples. Shorter answers would help."</em></p><p>Remi rebuilds his card for Mtaa Labs: a 60-second answer that ends on their product, a delivery-tracking app for small shops.</p>',
+      html: '<p><strong>Harbour Bank:</strong> <em>"Thank you for your time. We won\'t be moving forward with your application on this occasion."</em></p><p><strong>Remi\'s reply</strong> (after Ada\'s advice): <em>"Thank you for letting me know, and for the call. If you have a moment, I\'d be grateful for one thing I could improve in future interviews."</em></p><p><strong>Two days later:</strong> <em>"Your experience was relevant, but your opening answer was long and we didn\'t get to your examples. Shorter answers would help."</em></p><p>Remi rebuilds his card for Block Labs: a 60-second answer that ends on their product, a delivery-tracking app for small shops.</p>',
     },
     {
       kind: 'story',
       title: 'Friday',
       beats: [
         { speaker: 'remi', text: 'They said my experience was relevant! I just buried it.' },
-        { speaker: 'ada', text: 'That\'s the best rejection you could get. Fixable. Mtaa Labs is Tuesday.' },
+        { speaker: 'ada', text: 'That\'s the best rejection you could get. Fixable. Block Labs is Tuesday.' },
         { speaker: 'tey', text: 'That\'s Chapter 1: stages, what they check, present-past-future, relevance. Next: research.' },
       ],
     },
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What did Savanna Bank\'s feedback say?',
+        prompt: 'What did Harbour Bank\'s feedback say?',
         options: [
           { text: 'He wasn\'t qualified', why: 'They said his experience was relevant.' },
           { text: 'Nothing useful', why: 'It was very useful.' },
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         prompt: "Ada's best reply?",
         options: [
           { text: 'No, never ask.', why: 'One polite ask can be very useful.' },
-          { text: 'Ask politely for one thing. Many won\'t answer, but when they do, it\'s gold. Savanna Bank\'s answer just fixed your next interview.' },
+          { text: 'Ask politely for one thing. Many won\'t answer, but when they do, it\'s gold. Harbour Bank\'s answer just fixed your next interview.' },
           { text: 'Demand a full report.', why: 'One thing, politely.' },
         ],
         answer: 1,
@@ -80,27 +80,27 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many days later did Savanna Bank reply with feedback?',
+        prompt: 'How many days later did Harbour Bank reply with feedback?',
         answers: ['2', 'two'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'For Mtaa Labs, what should Remi\'s answer end on?',
+        prompt: 'For Block Labs, what should Remi\'s answer end on?',
         options: [
           { text: 'Why their delivery-tracking app interests him' },
-          { text: 'Why he wanted the bank job', why: 'Tailor it to Mtaa Labs.' },
+          { text: 'Why he wanted the bank job', why: 'Tailor it to Block Labs.' },
           { text: 'His childhood', why: 'End on this employer.' },
         ],
         answer: 0,
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Remi\'s new answer for Mtaa Labs is wrong?',
+        prompt: 'Which line of Remi\'s new answer for Block Labs is wrong?',
         lines: [
           'I\'m a final-year computer science student.',
           'I built a booking app 120 people use weekly.',
-          'I really wanted Savanna Bank, but this is fine too.',
+          'I really wanted Harbour Bank, but this is fine too.',
           'Your delivery-tracking app for small shops is exactly what I want to build.',
         ],
         bug: 2,
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Final-year student', group: 0 },
           { text: 'Booking app', group: 1 },
-          { text: 'Mtaa Labs\' delivery app', group: 2 },
+          { text: 'Block Labs\' delivery app', group: 2 },
         ],
       },
       {

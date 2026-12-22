@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Ada asked the AI: "Will shop owners in Makola market use our app?" It answered confidently. Should she trust that?', replies: ['Probably not?'] },
+        { tey: 'Ada asked the AI: "Will shop owners in Union Market use our app?" It answered confidently. Should she trust that?', replies: ['Probably not?'] },
         { tey: 'Right. It has never met those shop owners. It can only guess from general patterns. Same for anything private, local, or in the future.', replies: ['So who can answer it?'] },
         { tey: 'The shop owners. Ten short conversations at the market will tell her more than any AI. Or a small pilot.', replies: ['Can AI help with that?'] },
         { tey: 'Yes: "Help me write 6 interview questions for shop owners that don\'t lead them to the answer I want." It designs the test; people give the answer.' },
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         groups: ['AI can help explain', 'AI can\'t know'],
         items: [
           { text: 'What mobile money is', group: 0 },
-          { text: 'What Makola market shop owners think of our app', group: 1 },
+          { text: 'What Union Market shop owners think of our app', group: 1 },
           { text: 'Common reasons people switch apps', group: 0 },
           { text: 'Next month\'s exchange rate', group: 1 },
           { text: 'What\'s in our private sales database', group: 1 },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why can\'t the AI know what Makola shop owners will do?',
+        prompt: 'Why can\'t the AI know what Union Market shop owners will do?',
         options: [
           { text: 'It\'s banned from talking about markets', why: 'It just has no data on them.' },
           { text: 'It has never met them; it can only guess from general patterns' },
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which request uses AI well here?',
         options: [
-          { text: 'Will Makola shop owners use our app?', why: 'It can only guess.' },
-          { text: 'Help me write 6 interview questions for Makola shop owners about how they take payments, without leading them toward our app.' },
+          { text: 'Will Union Market shop owners use our app?', why: 'It can only guess.' },
+          { text: 'Help me write 6 interview questions for Union Market shop owners about how they take payments, without leading them toward our app.' },
           { text: 'Pretend to be 10 shop owners and answer for them.', why: 'Invented answers aren\'t research.' },
         ],
         answer: 1,
@@ -149,7 +149,7 @@ const lesson: OriginalLesson = {
     starters: ['The question:', 'Who can really answer it:'],
   },
   deepen: { title: 'Try it today', summary: 'Ask AI to help write five neutral interview questions for a real customer or colleague. Then ask them.' },
-  notes: 'Makola is a real market in Accra; the interviews and figures are fictional.',
+  notes: 'Union Market is a real market in Kingston; the interviews and figures are fictional.',
 };
 
 export default lesson;

@@ -15,10 +15,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Remi\'s interview card v4: hard questions',
-      text: 'Weakness: too relaxed about deadlines; weekly goals now; last two projects early. Salary: market 25,000 to 40,000; mine 30,000 to 35,000, flexible for the right role. Stuck: clarify, simple first, small example, improve out loud, ask. Personal questions: "I\'d rather keep the focus on the role." Why hire me: real users, small shops, fast learner. Five years: growing as a developer for small businesses.',
+      text: 'Weakness: too relaxed about deadlines; weekly goals now; last two projects early. Salary: market 2,500 to 4,000; mine 3,000 to 3,500, flexible for the right role. Stuck: clarify, simple first, small example, improve out loud, ask. Personal questions: "I\'d rather keep the focus on the role." Why hire me: real users, small shops, fast learner. Five years: growing as a developer for small businesses.',
       hotspots: [
         { phrase: 'Weakness: too relaxed about deadlines', note: 'Lesson 3: real, safe and improving.' },
-        { phrase: 'mine 30,000 to 35,000', note: 'Lesson 4: a researched range starting at a fair target.' },
+        { phrase: 'mine 3,000 to 3,500', note: 'Lesson 4: a researched range starting at a fair target.' },
         { phrase: 'Stuck:', note: 'Lesson 2: think out loud; asking is fine, silence isn\'t.' },
         { phrase: '"I\'d rather keep the focus on the role."', note: 'Lesson 6: a calm redirect.' },
         { phrase: 'Why hire me:', note: 'Lesson 8: strengths matched to the ad, with proof.' },
@@ -45,8 +45,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What\'s the top of Remi\'s own salary range, in KES?',
-        answers: ['35000', '35,000'],
+        prompt: 'What\'s the top of Remi\'s own salary range, in dollars?',
+        answers: ['3500', '3,500'],
         placeholder: 'A number',
       },
       {
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
           'Five years: growing as a developer.',
         ],
         bug: 1,
-        fix: 'Salary: 30,000 to 35,000, flexible for the right role.',
+        fix: 'Salary: 3,000 to 3,500, flexible for the right role.',
         explanation: 'That\'s the round-two mistake.',
       },
       {

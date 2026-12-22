@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: "<p>Every office names its meetings, and the names don't always make sense. Brian's Lagos colleagues sit down for the \"stand-up\" because they join on video. The all-hands has never involved anybody's hands.</p><p>The names are about what kind of meeting it is. Here are the ones Remi has this week.</p>",
+      html: "<p>Every office names its meetings, and the names don't always make sense. Brian's Denver colleagues sit down for the \"stand-up\" because they join on video. The all-hands has never involved anybody's hands.</p><p>The names are about what kind of meeting it is. Here are the ones Remi has this week.</p>",
     },
     {
       kind: 'text',
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why is it called a "stand-up"?',
         options: [
-          { text: 'Because it\'s for comedians', why: 'No jokes required. Though Zanele tries.' },
+          { text: 'Because it\'s for comedians', why: 'No jokes required. Though Yuna tries.' },
           { text: 'Because you have to stand up for yourself', why: 'Nice idea, but no.' },
           { text: 'Standing keeps it short, even if people now join sitting down' },
         ],

@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u04',
   title: 'The hard questions',
   marker: 'Interview card v4',
-  story: 'Round two with the Mtaa Labs founder: "Biggest weakness? Salary expectations? Solve this." Remi has stories, but not for these.',
+  story: 'Round two with the Block Labs founder: "Biggest weakness? Salary expectations? Solve this." Remi has stories, but not for these.',
   goal: 'Think out loud on problems you can\'t solve, give a real weakness, answer salary questions with a range, and handle questions that cross a line.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

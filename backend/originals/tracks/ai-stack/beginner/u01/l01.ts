@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
         prompt: "Joel's best reply?",
         options: [
           { text: 'It\'s free.', why: 'Nothing that runs on a computer is free. Give a real estimate later.' },
-          { text: 'A million rupees.', why: 'Guessing before you\'ve worked it out helps nobody.' },
+          { text: 'A million dollars.', why: 'Guessing before you\'ve worked it out helps nobody.' },
           { text: 'That we\'ll come back this week with a cost per chat, once we know what it has to do.' },
         ],
         answer: 2,

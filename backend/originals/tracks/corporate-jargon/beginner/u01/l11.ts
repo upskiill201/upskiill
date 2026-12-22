@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Bandwidth, capacity, full plate',
-  summary: 'Friday morning. Remi is deep in invoices when Zanele asks for help with her spreadsheet. He wants to help, but he has no time. How do professionals say that?',
+  summary: 'Friday morning. Remi is deep in invoices when Yuna asks for help with her spreadsheet. He wants to help, but he has no time. How do professionals say that?',
   minutes: 12,
   outcomes: [
     'Decode the "busy" family: bandwidth, capacity, full plate, stretched thin',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: "Friday, 10:15. Remi is deep in three months of Swift Freight invoices. Zanele appears: \"Remi! Do you have the bandwidth to help me fix my spreadsheet? Twenty minutes, tops.\" What does she mean by bandwidth?",
+          tey: "Friday, 10:15. Remi is deep in three months of Swift Freight invoices. Yuna appears: \"Remi! Do you have the bandwidth to help me fix my spreadsheet? Twenty minutes, tops.\" What does she mean by bandwidth?",
           replies: ['Is my internet fast enough?', 'Do I have time and energy for it?'],
         },
         {
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         'It starts warm: "I\'d love to help".',
         'It names what\'s on Remi\'s plate, so it\'s clearly not an excuse.',
         'It offers a real time: 4:30.',
-        'It asks if it\'s urgent, so Zanele can push back if she needs to.',
+        'It asks if it\'s urgent, so Yuna can push back if she needs to.',
       ],
     },
   ],
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: '"Do you have the bandwidth for this?" What is Zanele asking?',
+        prompt: '"Do you have the bandwidth for this?" What is Yuna asking?',
         options: [
           { text: 'Is your internet connection fast?', why: 'The word came from computing, but at work it means a person\'s capacity.' },
           { text: 'Are you good at spreadsheets?', why: 'It\'s about time, not skill.' },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         message: 'Do you have the bandwidth to help with my spreadsheet? Twenty minutes, tops.',
         prompt: 'Remi is busy with the top priority. Best reply?',
         options: [
-          { text: 'No.', why: 'Clear, but cold. And it gives Zanele nowhere to go.' },
+          { text: 'No.', why: 'Clear, but cold. And it gives Yuna nowhere to go.' },
           { text: 'I\'d love to, but I\'m on Brian\'s invoices until 4. Could I help at 4:30, or is it urgent?' },
           { text: 'Sure! (and miss Brian\'s deadline)', why: 'Saying yes to everything means letting down the person whose work is top priority.' },
         ],

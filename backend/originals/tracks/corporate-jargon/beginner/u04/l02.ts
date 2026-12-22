@@ -55,10 +55,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Remi messages Wanjiku, a colleague he works with every day, for some numbers. Which register?',
+        prompt: 'Remi messages Ingrid, a colleague he works with every day, for some numbers. Which register?',
         options: [
-          { text: 'Neutral: "Hi Wanjiku, could you send me the October numbers? Thanks!"' },
-          { text: 'Formal: "Good afternoon, Wanjiku. Would you be able to..."', why: 'Fine, but a bit stiff for someone he works with daily.' },
+          { text: 'Neutral: "Hi Ingrid, could you send me the October numbers? Thanks!"' },
+          { text: 'Formal: "Good afternoon, Ingrid. Would you be able to..."', why: 'Fine, but a bit stiff for someone he works with daily.' },
           { text: 'Casual: "yo wanjiku numbers pls"', why: 'Too casual for a colleague he doesn\'t know very well yet.' },
         ],
         answer: 0,
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s formal email. Which part slipped back to casual?',
         lines: [
-          'Good afternoon, Mrs Achieng,',
+          'Good afternoon, Mrs Petrova,',
           'Would you be able to share the board calendar when you have a moment?',
           'thx!!',
         ],

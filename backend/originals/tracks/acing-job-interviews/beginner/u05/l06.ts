@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Thank-you note (same day)',
-        text: 'Subject: Thank you, internship assessment day\n"Dear Mr Otieno, thank you for today. I especially enjoyed the delivery exercise; checking the late routes first is exactly the kind of problem I\'d love to work on. I\'m very keen on the internship. Best wishes, Remi"\nThen: if he hears nothing by the date they gave, one polite follow-up.',
+        text: 'Subject: Thank you, internship assessment day\n"Dear Mr Walsh, thank you for today. I especially enjoyed the delivery exercise; checking the late routes first is exactly the kind of problem I\'d love to work on. I\'m very keen on the internship. Best wishes, Remi"\nThen: if he hears nothing by the date they gave, one polite follow-up.',
       },
       notes: [
         'Short, specific and sent the same day.',
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Remi\'s thank-you note should go?',
         lines: [
-          'Dear Mr Otieno, thank you for today.',
+          'Dear Mr Walsh, thank you for today.',
           'I enjoyed the delivery exercise.',
           'Please tell me tomorrow if I got it!',
           'Best wishes, Remi',

@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         groups: ['Possible AI sign', 'Real knowledge'],
         items: [
           { text: '"In today\'s fast-paced digital world..."', group: 0 },
-          { text: 'A quote from a named customer in Kumasi', group: 1 },
+          { text: 'A quote from a named customer in Montego Bay', group: 1 },
           { text: 'Vague praise with no examples', group: 0 },
           { text: 'A specific number from your own pilot', group: 1 },
         ],
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in the draft is the weakest?',
         lines: [
           'In today\'s fast-paced world, payments are evolving rapidly.',
-          'In our Accra pilot, 840 of 1,200 users paid weekly.',
-          'Ama, a fabric trader, said fees were her main worry.',
+          'In our Kingston pilot, 840 of 1,200 users paid weekly.',
+          'Zoe, a fabric trader, said fees were her main worry.',
           'The next update cuts fees for small payments.',
         ],
         bug: 0,

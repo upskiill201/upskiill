@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Unit Challenge: the agency deadline',
-  summary: 'The agency wants data tomorrow, Tolu\'s earlier paste comes to light, and a fake "Carmen" voice note arrives. Every Unit 10 skill, under pressure.',
+  summary: 'The agency wants data tomorrow, Toni\'s earlier paste comes to light, and a fake "Carmen" voice note arrives. Every Unit 10 skill, under pressure.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   xp: 30,
@@ -81,8 +81,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Tuesday 10:00. Tolu admits an earlier paste. Order Ada\'s response.',
-        lines: ['Thank Tolu', 'Tell Tobi', 'Tell the data protection contact', 'Gather the facts', 'Follow their advice'],
+        prompt: 'Tuesday 10:00. Toni admits an earlier paste. Order Ada\'s response.',
+        lines: ['Thank Toni', 'Tell Toby', 'Tell the data protection contact', 'Gather the facts', 'Follow their advice'],
       },
       {
         kind: 'typeAnswer',

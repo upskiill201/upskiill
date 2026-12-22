@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday, 10:15 p.m.',
       beats: [
-        { speaker: 'remi', text: 'One hour done. Three facts, one "why us?", three questions. And I found a missing Swahili option.' },
+        { speaker: 'remi', text: 'One hour done. Three facts, one "why us?", three questions. And I found a missing French option.' },
         { speaker: 'ada', text: 'Now you\'re interesting. Last thing: your video set-up.' },
       ],
     },
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What language option was missing from the Mtaa Labs app?',
-        answers: ['Swahili', 'swahili', 'Kiswahili'],
+        prompt: 'What language option was missing from the Block Labs app?',
+        answers: ['French', 'french', 'français'],
         placeholder: 'A language',
       },
     ],

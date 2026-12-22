@@ -30,7 +30,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: 'Lucía\'s big question',
   marker: 'Month 3',
-  story: '"Should we launch in Ghana next?" Ada has two days to find out.',
+  story: '"Should we launch in Jamaica next?" Ada has two days to find out.',
   goal: 'Find, compare and check information quickly and honestly.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

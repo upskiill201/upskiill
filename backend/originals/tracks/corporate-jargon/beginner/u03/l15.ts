@@ -86,15 +86,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Mrs Achieng asked Remi to tell her when his access was fixed. Which line is wrong for her?',
+        prompt: 'Mrs Petrova asked Remi to tell her when his access was fixed. Which line is wrong for her?',
         lines: [
-          'Hi Mrs Achieng, my access to the invoice system is now working.',
+          'Hi Mrs Petrova, my access to the invoice system is now working.',
           'Felix fixed it, tbh PEBKAC, LGTM, np.',
           'The KPI deck will be with Brian by 5 p.m. today.',
         ],
         bug: 1,
         fix: 'Felix sorted it this morning.',
-        explanation: 'Mrs Achieng does not do shorthand. Neither, wisely, should Remi with her.',
+        explanation: 'Mrs Petrova does not do shorthand. Neither, wisely, should Remi with her.',
       },
       {
         kind: 'mcq',

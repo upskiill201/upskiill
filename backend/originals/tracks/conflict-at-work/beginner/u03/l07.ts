@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Most workplace misunderstandings involve nobody behaving badly.',
           isFact: true,
-          explain: 'Fact. Femi wasn\'t rude and Grace wasn\'t paranoid. A short message, a stressful week and no tone did the rest.',
+          explain: 'Fact. Finn wasn\'t rude and Grace wasn\'t paranoid. A short message, a stressful week and no tone did the rest.',
         },
         {
           text: 'Saying what you heard back to someone helps you both understand.',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'jayden',
-        message: 'Mum, if Femi was upset he\'d just say so.',
+        message: 'Mum, if Finn was upset he\'d just say so.',
         prompt: "Grace's best reply?",
         options: [
           { text: 'You\'re right.', why: 'Many people go quiet.' },
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Tone gets lost in writing.',
           'Paraphrasing helps.',
-          'If Femi\'s upset, he\'ll tell me himself.',
+          'If Finn\'s upset, he\'ll tell me himself.',
           'Most misunderstandings are no one\'s fault.',
         ],
         bug: 2,
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many days did Grace and Femi\'s cold war last?',
+        prompt: 'How many days did Grace and Finn\'s cold war last?',
         answers: ['2', 'two'],
         placeholder: 'A number',
       },

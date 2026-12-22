@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'remi',
-        message: 'They asked me to estimate how many shops are in Nairobi. I have no idea!',
+        message: 'They asked me to estimate how many shops are in Toronto. I have no idea!',
         prompt: "Ada's best reply?",
         options: [
           { text: 'Say "I don\'t know" and stop.', why: 'They want your reasoning.' },
@@ -71,8 +71,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Remi\'s market research range runs from 25,000 to what, in KES?',
-        answers: ['40000', '40,000'],
+        prompt: 'Remi\'s market research range runs from 2,500 to what, in dollars?',
+        answers: ['4000', '4,000'],
         placeholder: 'A number',
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Length myths',
-  summary: 'Brian Otieno thinks long emails look thorough. Remi thinks short ones look rude. Zanele checks both against the research. Fact or myth?',
+  summary: 'Brian Walsh thinks long emails look thorough. Remi thinks short ones look rude. Yuna checks both against the research. Fact or myth?',
   minutes: 11,
   outcomes: [
     'Drop myths about long and short messages',
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'A long email shows you\'ve really deep-dived it.',
-        prompt: "Zanele's best reply?",
+        prompt: "Yuna's best reply?",
         options: [
           { text: 'Research says the opposite: needless complexity makes writers seem less capable. The deep dive can go in the attachment.' },
           { text: 'You\'re right, I\'ll write more.', why: 'Long hides the point.' },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
         prompt: 'Short and polite, or short and rude?',
         groups: ['Polite', 'Rude'],
         items: [
-          { text: '"Thanks, Emeka. Could you send it by Thursday?"', group: 0 },
+          { text: '"Thanks, Enzo. Could you send it by Thursday?"', group: 0 },
           { text: '"Send it. Now."', group: 1 },
           { text: '"Got it, thank you!"', group: 0 },
           { text: '"Whatever."', group: 1 },

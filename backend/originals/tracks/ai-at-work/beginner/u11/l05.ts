@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which line must leave the custom instructions?',
-        lines: ['I\'m a product designer in Lagos.', 'Plain British English.', 'Client budget: 40,000 USD.', 'Never invent figures.'],
+        lines: ['I\'m a product designer in Boston.', 'Plain British English.', 'Client budget: 40,000 USD.', 'Never invent figures.'],
         bug: 2,
         fix: 'Delete it.',
         explanation: 'Confidential details shouldn\'t be stored.',
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         kind: 'tapBuild',
         prompt: 'Build the template start.',
         tiles: ['Summarise', '[DOCUMENT]', 'for', '[READER]'],
-        distractors: ['Tobi'],
+        distractors: ['Toby'],
       },
       {
         kind: 'typeAnswer',

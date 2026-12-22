@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Rambling vs shaped',
-  summary: 'Side by side: what Remi said to Savanna Bank, and what he\'ll say next time. Same person, same facts. One wastes four minutes; one opens a conversation.',
+  summary: 'Side by side: what Remi said to Harbour Bank, and what he\'ll say next time. Same person, same facts. One wastes four minutes; one opens a conversation.',
   minutes: 11,
   outcomes: [
     'Spot the signs of a rambling answer',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Shaped (about 60 seconds)',
-        text: '"I\'m a final-year computer science student at the University of Nairobi. Last year I built a booking app for my church youth group that 120 people now use weekly, and I lead the coding club\'s data project. I\'m applying to Savanna Bank because I want to work on systems that millions of people rely on every day, and your mobile-banking team does exactly that."',
+        text: '"I\'m a final-year computer science student at the University of Toronto. Last year I built a booking app for my church youth group that 120 people now use weekly, and I lead the coding club\'s data project. I\'m applying to Harbour Bank because I want to work on systems that millions of people rely on every day, and your mobile-banking team does exactly that."',
       },
       notes: [
         'Rambling answers follow time order. Shaped answers follow relevance.',

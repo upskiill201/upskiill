@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Avoiding confirmation bias',
-  summary: 'Ada wants Ghana to win. Lucía does too. That\'s exactly when research goes wrong. Learn how the way you ask AI can tilt the answer.',
+  summary: 'Ada wants Jamaica to win. Lucía does too. That\'s exactly when research goes wrong. Learn how the way you ask AI can tilt the answer.',
   minutes: 12,
   outcomes: [
     'Explain confirmation bias',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'The way you word a question to an AI doesn\'t change its answer much.',
           isFact: false,
-          explain: '"Why is Ghana the best market?" and "Which market fits best?" can get very different answers. Leading questions get agreeing answers.',
+          explain: '"Why is Jamaica the best market?" and "Which market fits best?" can get very different answers. Leading questions get agreeing answers.',
         },
         {
           text: 'AI assistants tend to go along with the view in your question.',
@@ -52,9 +52,9 @@ const lesson: OriginalLesson = {
         groups: ['Neutral', 'Leading'],
         items: [
           { text: 'Which of these three markets fits our criteria best?', group: 0 },
-          { text: 'Why is Ghana the obvious choice?', group: 1 },
+          { text: 'Why is Jamaica the obvious choice?', group: 1 },
           { text: 'What are the main risks in each market?', group: 0 },
-          { text: 'Confirm that Ghana is better than Kenya.', group: 1 },
+          { text: 'Confirm that Jamaica is better than the Philippines.', group: 1 },
         ],
       },
       {
@@ -81,22 +81,22 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which of Ada\'s prompts is leading?',
         lines: [
-          'Compare Ghana, Kenya and Côte d\'Ivoire on these criteria.',
+          'Compare Jamaica, the Philippines and Peru on these criteria.',
           'What could make each option fail?',
-          'Give me reasons Ghana is the best choice.',
+          'Give me reasons Jamaica is the best choice.',
           'Which criterion matters most for a small pilot?',
         ],
         bug: 2,
-        fix: 'What are the strongest arguments for and against Ghana?',
+        fix: 'What are the strongest arguments for and against Jamaica?',
         explanation: 'It asks only for support for her favourite.',
       },
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'I asked the AI why Ghana is our best option and it agreed with me completely!',
+        message: 'I asked the AI why Jamaica is our best option and it agreed with me completely!',
         prompt: 'Best reply?',
         options: [
-          { text: 'It tends to agree with how we ask. Try "Which market fits best, and what would make Ghana the wrong choice?"' },
+          { text: 'It tends to agree with how we ask. Try "Which market fits best, and what would make Jamaica the wrong choice?"' },
           { text: 'Great, that settles it.', why: 'The question led the answer.' },
           { text: 'AI is always neutral.', why: 'It often mirrors the question.' },
         ],
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the leading question to a neutral one.',
         pairs: [
-          ['"Why is Ghana best?"', '"Which market fits best?"'],
+          ['"Why is Jamaica best?"', '"Which market fits best?"'],
           ['"Confirm this will work."', '"What could make this fail?"'],
           ['"List the benefits."', '"List benefits and drawbacks, by importance."'],
         ],
@@ -135,9 +135,9 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which request best tests Ada\'s favourite option?',
         options: [
-          { text: 'Tell me more about Ghana\'s strengths.', why: 'More of the same.' },
-          { text: 'What is the strongest evidence that Ghana would be the wrong next market? Be specific.' },
-          { text: 'Is Ghana good?', why: 'Invites "yes".' },
+          { text: 'Tell me more about Jamaica\'s strengths.', why: 'More of the same.' },
+          { text: 'What is the strongest evidence that Jamaica would be the wrong next market? Be specific.' },
+          { text: 'Is Jamaica good?', why: 'Invites "yes".' },
         ],
         answer: 1,
       },

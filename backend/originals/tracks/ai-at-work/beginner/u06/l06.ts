@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Estimating how long things take',
-  summary: 'Tolu says the shop sign-ups will take "a week". Research says almost everyone underestimates. Here\'s how to estimate more honestly, with AI\'s help.',
+  summary: 'Toni says the shop sign-ups will take "a week". Research says almost everyone underestimates. Here\'s how to estimate more honestly, with AI\'s help.',
   minutes: 12,
   outcomes: [
     'Explain the planning fallacy',
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu is estimating the shop sign-ups.',
+    scenario: 'Toni is estimating the shop sign-ups.',
     items: [
       {
         kind: 'mcq',
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         prompt: 'Hidden step or wait that often gets forgotten?',
         groups: ['Often forgotten', 'Usually remembered'],
         items: [
-          { text: 'Waiting for Tobi\'s sign-off', group: 0 },
+          { text: 'Waiting for Toby\'s sign-off', group: 0 },
           { text: 'Visiting the shops', group: 1 },
           { text: 'Shops asking to "come back next week"', group: 0 },
           { text: 'Printing flyers', group: 1 },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Tolu says sign-ups take one week. Can I tell Carmen that?',
+        message: 'Toni says sign-ups take one week. Can I tell Carmen that?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Yes, one week.', why: 'Likely optimistic.' },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
           'Bank call: 30 min (done many times)',
           'Flyer: 2 days including Lucía\'s review',
           'Sign 50 shops: 2 days, assuming everyone says yes first time',
-          'Budget sign-off: up to a week (Tobi travels)',
+          'Budget sign-off: up to a week (Toby travels)',
         ],
         bug: 2,
         fix: 'Sign 50 shops: 2 weeks likely, 3 at worst.',
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tolu\'s honest estimate.',
+        prompt: 'Build Toni\'s honest estimate.',
         tiles: ['Two', 'weeks', 'likely,', 'three', 'at', 'worst'],
         distractors: ['definitely'],
       },

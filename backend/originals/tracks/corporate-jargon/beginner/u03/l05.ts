@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
           'Deadline: ASAP.',
         ],
         bug: 2,
-        fix: 'Deadline: by Thursday 5 p.m. Nairobi time.',
+        fix: 'Deadline: by Thursday 5 p.m. Toronto time.',
         explanation: 'ASAP means different things to different people. A real time gets the ticket prioritised properly.',
       },
       {
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build the subject line for Remi\'s reply to Wanjiku\'s chain.',
+        prompt: 'Build the subject line for Remi\'s reply to Ingrid\'s chain.',
         tiles: ['RE:', 'Courier', 'test', 'update'],
         distractors: ['FWD:', 'BCC:'],
       },

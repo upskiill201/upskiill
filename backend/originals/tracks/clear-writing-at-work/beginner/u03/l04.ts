@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Subject lines that work',
-  summary: 'Zanele\'s inbox is full of subject lines like "Update", "Quick question" and "FW: FW: RE: Hi". Mrs Achieng\'s rule: the subject should be useful even if nobody opens the email.',
+  summary: 'Yuna\'s inbox is full of subject lines like "Update", "Quick question" and "FW: FW: RE: Hi". Mrs Petrova\'s rule: the subject should be useful even if nobody opens the email.',
   minutes: 12,
   outcomes: [
     'Write subject lines that say what\'s needed',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>A good subject line works even if nobody opens the email. Mrs Achieng\'s examples:</p><table><tr><th>Weak</th><th>Strong</th></tr><tr><td>Update</td><td>Saturday pilot, week 3: late deliveries at 21%</td></tr><tr><td>Quick question</td><td>Question: can Lagos share weekend order counts by Thursday?</td></tr><tr><td>Pilot</td><td>Decision needed by Friday: keep the Saturday pilot in June?</td></tr><tr><td>FW: FW: RE: Hi</td><td>FYI: new driver rota template (no action needed)</td></tr><tr><td>Important!!!</td><td>Action by 3 p.m.: confirm Saturday crew numbers</td></tr></table><p>Patterns that help:</p><ul><li><strong>Start with the type:</strong> Decision needed, Action, Question, FYI.</li><li><strong>Add the deadline</strong> if there is one.</li><li><strong>Say the topic specifically.</strong></li><li><strong>Change the subject</strong> when a thread moves to a new topic.</li></ul>',
+      html: '<p>A good subject line works even if nobody opens the email. Mrs Petrova\'s examples:</p><table><tr><th>Weak</th><th>Strong</th></tr><tr><td>Update</td><td>Saturday pilot, week 3: late deliveries at 21%</td></tr><tr><td>Quick question</td><td>Question: can Denver share weekend order counts by Thursday?</td></tr><tr><td>Pilot</td><td>Decision needed by Friday: keep the Saturday pilot in June?</td></tr><tr><td>FW: FW: RE: Hi</td><td>FYI: new driver rota template (no action needed)</td></tr><tr><td>Important!!!</td><td>Action by 3 p.m.: confirm Saturday crew numbers</td></tr></table><p>Patterns that help:</p><ul><li><strong>Start with the type:</strong> Decision needed, Action, Question, FYI.</li><li><strong>Add the deadline</strong> if there is one.</li><li><strong>Say the topic specifically.</strong></li><li><strong>Change the subject</strong> when a thread moves to a new topic.</li></ul>',
     },
     {
       kind: 'callout',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the weak subject to a strong one.',
         pairs: [
           ['"Update"', '"Saturday pilot, week 3: late at 21%"'],
-          ['"Quick question"', '"Question: Lagos counts by Thursday?"'],
+          ['"Quick question"', '"Question: Denver counts by Thursday?"'],
           ['"Important!!!"', '"Action by 3 p.m.: confirm crew numbers"'],
           ['"FW: FW: RE: Hi"', '"FYI: new rota template"'],
         ],
@@ -59,10 +59,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'zanele',
-        message: 'The thread is called "Hi" but now we\'re discussing Lagos. Should I change it?',
-        prompt: "Mrs Achieng\'s best reply?",
+        message: 'The thread is called "Hi" but now we\'re discussing Denver. Should I change it?',
+        prompt: "Mrs Petrova\'s best reply?",
         options: [
-          { text: 'Yes. "Lagos pilot: weekend order counts" makes it findable later and tells everyone what it\'s about.' },
+          { text: 'Yes. "Denver pilot: weekend order counts" makes it findable later and tells everyone what it\'s about.' },
           { text: 'No, never change subjects.', why: 'Changing it helps.' },
           { text: 'Start a thread called "Hi 2".', why: 'Name the topic.' },
         ],
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
           'FYI: new rota template',
         ],
         bug: 2,
-        fix: 'Question: should Lagos run a June pilot?',
+        fix: 'Question: should Denver run a June pilot?',
         explanation: 'It says nothing about what or when.',
       },
       {

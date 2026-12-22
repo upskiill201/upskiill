@@ -8,8 +8,8 @@ import u04 from './corporate-jargon/beginner/u04';
  * Corporate Jargon: Speak the Language of Business — storyline "Remi's Internship".
  * Outline and story: docs/originals/corporate-jargon-beginner-outline.md (approved 2026-10-15).
  *
- * Cast: Remi leads (a 12-week internship at Synergix, Nairobi); Ada is his
- * WhatsApp lifeline in Lagos. Brian, Zanele, Mrs Achieng, Mr Kamau, Felix and
+ * Cast: Remi leads (a 12-week internship at Synergix, Toronto); Ada is his
+ * WhatsApp lifeline in Denver. Brian, Yuna, Mrs Petrova, Mr Berg, Felix and
  * Pauline are course-only (CAST.md).
  */
 const track: OriginalTrackDef = {
@@ -27,7 +27,7 @@ const track: OriginalTrackDef = {
       shortDescription:
         'Decode the language of offices and meetings: jargon, acronyms, euphemisms and unwritten rules, and learn to answer in plain, professional English.',
       description:
-        "\"Let's circle back, take this offline and grab the low-hanging fruit.\" If you've ever nodded along to a sentence like that without being sure what it meant, this course is for you. Follow Remi through his 12-week internship at Synergix in Nairobi, from a first meeting where he understands nothing to the day he's offered a job. Along the way Tey decodes the phrases, acronyms and polite code that offices run on, and shows you how to reply in clear, confident English, in meetings, in emails and in the lift with the CEO. One 10 to 15 minute lesson at a time, with plenty of laughs.",
+        "\"Let's circle back, take this offline and grab the low-hanging fruit.\" If you've ever nodded along to a sentence like that without being sure what it meant, this course is for you. Follow Remi through his 12-week internship at Synergix in Toronto, from a first meeting where he understands nothing to the day he's offered a job. Along the way Tey decodes the phrases, acronyms and polite code that offices run on, and shows you how to reply in clear, confident English, in meetings, in emails and in the lift with the CEO. One 10 to 15 minute lesson at a time, with plenty of laughs.",
       startingPoint:
         'You are a student, intern, graduate or career-changer, or you work in English as an additional language. No office experience needed.',
       endOutcome: 'Understand what people really mean at work, and answer in clear, confident, professional English.',

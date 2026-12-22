@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Deepfakes and fake messages',
-  summary: 'A message arrives from "Tobi" on WhatsApp. Tap it to see the warning signs Ada spots before she does anything.',
+  summary: 'A message arrives from "Toby" on WhatsApp. Tap it to see the warning signs Ada spots before she does anything.',
   minutes: 12,
   outcomes: [
     'Spot warning signs in a fake message',
@@ -14,10 +14,10 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'The message from "Tobi"',
-      text: 'Hi Ada, it\'s Tobi, new number. In a meeting with investors, can\'t talk. Urgent: buy 5 gift cards for a client and send me the codes in 20 minutes. Don\'t tell anyone yet, it\'s a surprise. Thanks!',
+      title: 'The message from "Toby"',
+      text: 'Hi Ada, it\'s Toby, new number. In a meeting with investors, can\'t talk. Urgent: buy 5 gift cards for a client and send me the codes in 20 minutes. Don\'t tell anyone yet, it\'s a surprise. Thanks!',
       hotspots: [
-        { phrase: 'new number', note: 'A classic sign. Check with Tobi on his known number before believing it.' },
+        { phrase: 'new number', note: 'A classic sign. Check with Toby on his known number before believing it.' },
         { phrase: 'can\'t talk', note: 'Stops you verifying by voice. That\'s the point.' },
         { phrase: 'gift cards', note: 'Real managers almost never ask for gift card codes. Scammers love them: hard to trace.' },
         { phrase: 'in 20 minutes', note: 'Time pressure stops you thinking.' },
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The "Tobi" message.',
+    scenario: 'The "Toby" message.',
     items: [
       {
         kind: 'sortGroups',
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         groups: ['Warning sign', 'Normal'],
         items: [
           { text: '"New number, can\'t talk"', group: 0 },
-          { text: 'Tobi\'s usual Monday reminder', group: 1 },
+          { text: 'Toby\'s usual Monday reminder', group: 1 },
           { text: '"Buy gift cards and send codes"', group: 0 },
           { text: '"Don\'t tell anyone"', group: 0 },
         ],
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Ada do first?',
         options: [
           { text: 'Reply to the new number', why: 'That\'s the scammer.' },
-          { text: 'Call Tobi on his known number, or ask him in person' },
+          { text: 'Call Toby on his known number, or ask him in person' },
           { text: 'Buy the cards quickly', why: 'Classic scam.' },
         ],
         answer: 1,
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which response is a mistake?',
         lines: [
           'Pause and don\'t reply',
-          'Call Tobi on his known number',
+          'Call Toby on his known number',
           'Send one gift card code to test if it\'s real',
           'Report the message to IT',
         ],
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many gift cards did "Tobi" ask for?',
+        prompt: 'How many gift cards did "Toby" ask for?',
         answers: ['5', 'five'],
         placeholder: 'A number',
       },

@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         { title: '1. Clarify the task', body: '"So we need a plan in 30 minutes. Shall we spend 5 on ideas, 15 on choosing, and 10 on the plan?" Structure helps everyone.' },
         { title: '2. Add one good idea', body: '"We could check which routes are late most often before changing partners." One clear idea beats five half ones.' },
         { title: '3. Build on others by name', body: '"Building on Brian K\'s point about drivers..." It shows you listen and gives credit.' },
-        { title: '4. Bring quiet people in', body: '"Zanele, you mentioned data earlier. What would you check first?" Assessors notice.' },
+        { title: '4. Bring quiet people in', body: '"Yuna, you mentioned data earlier. What would you check first?" Assessors notice.' },
         { title: '5. Keep time and summarise', body: '"Five minutes left. So our plan is: find the late routes, test a fix on one, then decide." Someone has to land it.' },
       ],
     },
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Clarify', '"5 on ideas, 15 on choosing, 10 on the plan?"'],
           ['Build on others', '"Building on Brian K\'s point..."'],
-          ['Bring people in', '"Zanele, what would you check first?"'],
+          ['Bring people in', '"Yuna, what would you check first?"'],
           ['Summarise', '"So our plan is..."'],
         ],
       },

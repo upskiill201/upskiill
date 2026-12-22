@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'I wrote "Great, another delay." It was a joke. Why is Felix upset?',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'Jokes rarely survive email. He only had the words, and the words sound annoyed. Maybe send a quick line to clear it up.' },
           { text: 'Felix has no sense of humour.', why: 'Tone gets lost in email.' },

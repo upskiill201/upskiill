@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
           'Cover: AI illustration, within the tool\'s terms',
           'Slide 4: launch photo, owners agreed',
           'Slide 5: a rival app\'s logo, edited to look worse',
-          'Slide 6: licensed stock photo of Accra',
+          'Slide 6: licensed stock photo of Kingston',
         ],
         bug: 2,
         fix: 'Remove it.',

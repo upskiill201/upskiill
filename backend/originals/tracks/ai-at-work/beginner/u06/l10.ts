@@ -12,8 +12,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Checkpoint 2. Three weeks to the Makola launch.', replies: ['Ready'] },
-        { tey: 'Warm-up: Tolu says "one week, easy". What do you ask?', replies: ['What happened last time?'] },
+        { tey: 'Checkpoint 2. Three weeks to the Union Market launch.', replies: ['Ready'] },
+        { tey: 'Warm-up: Toni says "one week, easy". What do you ask?', replies: ['What happened last time?'] },
         { tey: 'Past cases beat hope. Go.' },
       ],
     },
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which task is in the wrong box?',
-        lines: ['Do now: fix the sign-up form', 'Do now: budget to Tobi', 'Do now: rename old files', 'Schedule: review template'],
+        lines: ['Do now: fix the sign-up form', 'Do now: budget to Toby', 'Do now: rename old files', 'Schedule: review template'],
         bug: 2,
         fix: 'Drop it, or do it in a spare moment.',
         explanation: 'Neither urgent nor important.',
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Can Tolu do my flyer colours today? He\'s on the budget, I know.',
+        message: 'Can Toni do my flyer colours today? He\'s on the budget, I know.',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'The budget is due Thursday and comes first. Friday for the colours? If it can\'t wait, I\'ll do a quick version.' },

@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Five parts of an image prompt',
       steps: [
-        { title: '1. Subject', body: '"A small fabric stall in an Accra market, a shop owner holding a phone."' },
+        { title: '1. Subject', body: '"A small fabric stall in an Kingston market, a shop owner holding a phone."' },
         { title: '2. Style', body: '"Flat illustration, simple shapes" or "warm documentary photo style". Match your deck.' },
         { title: '3. Mood and light', body: '"Bright morning light, busy but calm."' },
         { title: '4. Composition', body: '"Wide shot, lots of empty space on the left for a title."' },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which prompt gets the best cover image?',
         options: [
           { text: 'A market.', why: 'Generic result.' },
-          { text: 'A small fabric stall in an Accra market, owner holding a phone. Flat illustration. Bright morning light. Wide shot with space on the left for a title. No text or logos.' },
+          { text: 'A small fabric stall in an Kingston market, owner holding a phone. Flat illustration. Bright morning light. Wide shot with space on the left for a title. No text or logos.' },
           { text: 'The best picture ever.', why: 'No detail.' },
         ],
         answer: 1,
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which part of Ada\'s prompt will likely cause problems?',
         lines: [
-          'A fabric stall in an Accra market',
+          'A fabric stall in an Kingston market',
           'Flat illustration, bright morning',
           'With our company logo on the stall sign',
           'Space on the left for a title',

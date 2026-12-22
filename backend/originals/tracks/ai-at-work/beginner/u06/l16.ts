@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Planning with other people',
-  summary: 'The pilot involves Tolu, Ada, Tobi, the bank and Lucía\'s team. A plan only works if everyone knows who does what. Tap the plan to see how.',
+  summary: 'The pilot involves Toni, Ada, Toby, the bank and Lucía\'s team. A plan only works if everyone knows who does what. Tap the plan to see how.',
   minutes: 12,
   outcomes: [
     'Give every task one clear owner',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'One row of the shared plan',
-      text: 'Task: agree settlement times with the bank. Owner: Ada. Decides: Tobi. Helps: Tolu (shop feedback). Keep informed: Lucía. Due: 20 August. Status: amber.',
+      text: 'Task: agree settlement times with the bank. Owner: Ada. Decides: Toby. Helps: Toni (shop feedback). Keep informed: Lucía. Due: 20 August. Status: amber.',
       hotspots: [
-        { phrase: 'Owner: Ada', note: 'One owner per task. "Ada and Tolu" means nobody feels fully responsible.' },
-        { phrase: 'Decides: Tobi', note: 'Who has the final say. Saves arguments later.' },
-        { phrase: 'Helps: Tolu', note: 'People who contribute, but don\'t own it.' },
+        { phrase: 'Owner: Ada', note: 'One owner per task. "Ada and Toni" means nobody feels fully responsible.' },
+        { phrase: 'Decides: Toby', note: 'Who has the final say. Saves arguments later.' },
+        { phrase: 'Helps: Toni', note: 'People who contribute, but don\'t own it.' },
         { phrase: 'Keep informed: Lucía', note: 'People who need updates but don\'t need to act.' },
         { phrase: 'Due: 20 August', note: 'A date, not "soon". Agreed with the owner.' },
       ],
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu shares the pilot plan with everyone.',
+    scenario: 'Toni shares the pilot plan with everyone.',
     items: [
       {
         kind: 'mcq',
@@ -68,13 +68,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which row has an ownership problem?',
         lines: [
-          'Print flyers: owner Tolu, due 25 Aug',
+          'Print flyers: owner Toni, due 25 Aug',
           'Bank settlement: owner Ada, due 20 Aug',
-          'Support rota: owners Ada and Tolu',
-          'Launch banner: owner Tolu, due 22 Aug',
+          'Support rota: owners Ada and Toni',
+          'Launch banner: owner Toni, due 22 Aug',
         ],
         bug: 2,
-        fix: 'Support rota: owner Tolu; helps Ada.',
+        fix: 'Support rota: owner Toni; helps Ada.',
         explanation: 'Two owners means unclear responsibility.',
       },
       {
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, everyone approves everything.', why: 'That slows everything down.' },
           { text: 'I don\'t know.', why: 'The plan says who decides.' },
-          { text: 'No need: Tobi decides. We\'ll update you when it\'s agreed, by 20 August.' },
+          { text: 'No need: Toby decides. We\'ll update you when it\'s agreed, by 20 August.' },
         ],
         answer: 2,
       },
@@ -101,26 +101,26 @@ const lesson: OriginalLesson = {
         prompt: 'Owner or keep informed, for "print flyers"?',
         groups: ['Owner', 'Keep informed'],
         items: [
-          { text: 'Tolu, who orders the printing', group: 0 },
+          { text: 'Toni, who orders the printing', group: 0 },
           { text: 'Lucía, who wants to know they\'re done', group: 1 },
-          { text: 'Tobi, who just tracks progress', group: 1 },
+          { text: 'Toby, who just tracks progress', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
         prompt: 'Who decides on the settlement agreement?',
-        answers: ['Tobi', 'tobi'],
+        answers: ['Toby', 'tobi'],
         placeholder: 'A name',
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tolu\'s plan-check request.',
+        prompt: 'Build Toni\'s plan-check request.',
         tiles: ['Find', 'tasks', 'with', 'no', 'owner'],
         distractors: ['nice'],
       },
       {
         kind: 'orderLines',
-        prompt: 'Order how Tolu shares the plan.',
+        prompt: 'Order how Toni shares the plan.',
         lines: ['List every task', 'Agree one owner each', 'Add who decides and who\'s informed', 'Ask AI to find gaps', 'Share with everyone'],
       },
       {
@@ -128,10 +128,10 @@ const lesson: OriginalLesson = {
         prompt: 'Good plan row or problem?',
         groups: ['Good', 'Problem'],
         items: [
-          { text: 'Owner Ada, due 20 Aug, Tobi decides', group: 0 },
+          { text: 'Owner Ada, due 20 Aug, Toby decides', group: 0 },
           { text: 'Owner: the team', group: 1 },
           { text: 'Due: soon', group: 1 },
-          { text: 'Owner Tolu, due 25 Aug, Lucía informed', group: 0 },
+          { text: 'Owner Toni, due 25 Aug, Lucía informed', group: 0 },
         ],
       },
       {

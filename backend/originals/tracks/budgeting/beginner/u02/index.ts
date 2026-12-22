@@ -19,8 +19,8 @@ import l10 from './l10';
 const unit: OriginalUnit = {
   key: 'u02',
   title: 'Needs first',
-  marker: '18 days, GH₵63',
-  story: 'GH₵63 has to last 18 days. At 1 a.m. an ad offers GH₵500 in five minutes.',
+  marker: '18 days, $63',
+  story: '$63 has to last 18 days. At 1 a.m. an ad offers $500 in five minutes.',
   goal: 'Tell needs from wants and decide what comes first when money is short.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Plain checklist v2',
-  summary: 'Zanele\'s checklist grows. Five new checks about words and sentences. Tap each one.',
+  summary: 'Yuna\'s checklist grows. Five new checks about words and sentences. Tap each one.',
   minutes: 11,
   outcomes: [
     'Add word and sentence checks to your checklist',
@@ -14,10 +14,10 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Zanele\'s plain checklist v2',
+      title: 'Yuna\'s plain checklist v2',
       text: 'Checks 1 to 5 from v1, plus: 6. Who reads it, on what, in what language? 7. Have I swapped long words and jargon for plain ones? 8. Is the doer first in each sentence? 9. Do my sentences average 15 to 20 words, one idea each? 10. No idioms, no "sorry for my English".',
       hotspots: [
-        { phrase: 'Who reads it, on what, in what language?', note: 'Lesson 1: Baraka, on his phone, on Friday night.' },
+        { phrase: 'Who reads it, on what, in what language?', note: 'Lesson 1: Benito, on his phone, on Friday night.' },
         { phrase: 'swapped long words and jargon', note: 'Lesson 3: the swap list.' },
         { phrase: 'Is the doer first', note: 'Lesson 4: active voice.' },
         { phrase: 'average 15 to 20 words, one idea each', note: 'Lesson 4: short sentences.' },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'Ten checks? I\'ll never remember all that.',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'Then don\'t bother.', why: 'It works.' },
           { text: 'You don\'t have to remember. It\'s taped to my screen. Thirty seconds before I hit send.' },

@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'High stakes',
-        text: 'Ada asks the AI what the rules are for storing Ghanaian customers\' ID numbers. If it\'s wrong, the company could break data protection law.\nCheck: use it only to find the questions, then confirm with the official regulator\'s guidance and the company\'s legal adviser.',
+        text: 'Ada asks the AI what the rules are for storing Jamaican customers\' ID numbers. If it\'s wrong, the company could break data protection law.\nCheck: use it only to find the questions, then confirm with the official regulator\'s guidance and the company\'s legal adviser.',
       },
       notes: [
         'Ask: "What happens if this is wrong, and who gets hurt?"',
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Can we just use the AI\'s answer on Ghana\'s data protection law for the launch plan?',
+        message: 'Can we just use the AI\'s answer on Jamaica\'s data protection law for the launch plan?',
         prompt: 'Best reply?',
         options: [
           { text: 'Yes, it sounded very sure.', why: 'High stakes need a qualified human.' },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which request is right for a high-stakes legal question?',
         options: [
           { text: 'Tell me the law so I can put it in the plan.', why: 'Treats AI as the final authority.' },
-          { text: 'List the questions I should ask a lawyer about storing customer ID numbers in Ghana, and the official bodies whose guidance I should read.' },
+          { text: 'List the questions I should ask a lawyer about storing customer ID numbers in Jamaica, and the official bodies whose guidance I should read.' },
           { text: 'Give me a short legal answer.', why: 'Short doesn\'t make it reliable.' },
         ],
         answer: 1,

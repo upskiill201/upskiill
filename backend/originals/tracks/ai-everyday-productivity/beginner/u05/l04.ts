@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Prompt: her criteria with weights, both quotes pasted, then "argue against my favourite"',
-        text: 'Prompt: "Compare these two quotes [pasted]. What matters most: Mamá loves traditional mole (very important), delivery to the hacienda (must have), total under MX$19,500 (important), vegetarian options for 6 guests (nice to have). Score each, show your reasoning. I\'m leaning towards Sabores: argue against it."\n\nReply: Both deliver. Inés: mole negro is her speciality; MX$18,200; 3 vegetarian dishes. Sabores: wider menu, mole is one of many; MX$19,400; 1 vegetarian dish. Against Sabores: it\'s MX$1,200 more, and its strengths (variety, polish) aren\'t on your list. Your top criterion is the mole. Check: ask Inés for references from an event of 60.',
+        text: 'Prompt: "Compare these two quotes [pasted]. What matters most: Mamá loves traditional mole (very important), delivery to the hacienda (must have), total under $1,950 (important), vegetarian options for 6 guests (nice to have). Score each, show your reasoning. I\'m leaning towards Sabores: argue against it."\n\nReply: Both deliver. Inés: mole negro is her speciality; $1,820; 3 vegetarian dishes. Sabores: wider menu, mole is one of many; $1,940; 1 vegetarian dish. Against Sabores: it\'s $120 more, and its strengths (variety, polish) aren\'t on your list. Your top criterion is the mole. Check: ask Inés for references from an event of 60.',
       },
       notes: [
         '"Better" with no criteria gets a confident verdict based on nothing she cares about.',
@@ -91,8 +91,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much cheaper is La Cocina de Inés, in pesos? (A number.)',
-        answers: ['1200', '1,200', 'MX$1,200', 'MX$1200'],
+        prompt: 'How much cheaper is La Cocina de Inés, in dollars? (A number.)',
+        answers: ['120', '$120'],
         placeholder: 'A number',
       },
       {
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Which internship is better?', why: 'Better by what?' },
           { text: 'Tell me to take the first one.', why: 'That\'s asking for agreement.' },
-          { text: 'Compare these two offers. Must have: in Nairobi. Very important: real projects. Nice to have: higher pay. Show your reasoning. I\'m leaning to the first: argue against it.' },
+          { text: 'Compare these two offers. Must have: in Toronto. Very important: real projects. Nice to have: higher pay. Show your reasoning. I\'m leaning to the first: argue against it.' },
         ],
         answer: 2,
       },

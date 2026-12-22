@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the case so far',
-  summary: 'Midnight in Room 214. Yaw wakes up to find Kofi surrounded by numbers. Before the case goes further, check what you know: the missing money, the myths, in-out-left, and reading the evidence.',
+  summary: 'Midnight in Room 214. Max wakes up to find Niko surrounded by numbers. Before the case goes further, check what you know: the missing money, the myths, in-out-left, and reading the evidence.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use in − out = left on real numbers', 'Read and sort a money history'],
@@ -34,8 +34,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Income GH₵1,580, spending GH₵1,517. What\'s left?',
-        answers: ['63', 'GH₵63', '63 cedis'],
+        prompt: 'Income $1,580, spending $1,517. What\'s left?',
+        answers: ['63', '$63'],
         placeholder: 'A number',
       },
       {
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which myth is Kofi believing when he says "I\'ll budget once I earn more"?',
+        prompt: 'Which myth is Niko believing when he says "I\'ll budget once I earn more"?',
         options: [
           { text: 'You need an app to budget', why: 'He didn\'t mention tools.' },
           { text: 'Budgets mean no fun', why: 'He didn\'t mention fun.' },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'Why do you need the history? Just remember what you bought.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'My memory said I spent "not much". The history says 94 payments.' },
           { text: 'Because the bank told me to.', why: 'Nobody told him. He\'s doing it for himself.' },
@@ -95,14 +95,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Kofi\'s notes is a mistake?',
+        prompt: 'Which line in Niko\'s notes is a mistake?',
         lines: [
-          'Income: GH₵1,500 allowance + GH₵80 beat.',
-          'Lent Yaw GH₵200: not spending, so I\'ll leave it out.',
-          'Cash out GH₵100: GH₵60 food, GH₵40 unknown.',
+          'Income: $1,500 allowance + $80 beat.',
+          'Lent Max $200: not spending, so I\'ll leave it out.',
+          'Cash out $100: $60 food, $40 unknown.',
         ],
         bug: 1,
-        fix: 'Lent Yaw GH₵200: counts as money out until he pays it back.',
+        fix: 'Lent Max $200: counts as money out until he pays it back.',
         explanation: 'Money you\'ve lent isn\'t in your pocket. Leaving it out makes the case impossible to solve.',
       },
       {
@@ -127,8 +127,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi has GH₵63 for 18 days. About how much is that per day, in cedis?',
-        answers: ['3.5', '3.50', 'GH₵3.50', '3,50', '3 and a half'],
+        prompt: 'Niko has $63 for 18 days. About how much is that per day, in dollars?',
+        answers: ['3.5', '3.50', '$3.50', '3,50', '3 and a half'],
         placeholder: 'A number',
       },
     ],

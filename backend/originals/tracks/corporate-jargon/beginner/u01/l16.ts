@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 3:45 p.m.',
       beats: [
-        { speaker: 'brian', text: 'Remi, before the wrap-up, get your ducks in a row, okay? The supplier thing is definitely on Mr Kamau\'s radar now.' },
-        { speaker: 'narrator', text: 'Remi nods. Inside his head, a small row of yellow ducks is walking across his desk. Above them, a radar screen beeps. On the screen: Mr Kamau.' },
+        { speaker: 'brian', text: 'Remi, before the wrap-up, get your ducks in a row, okay? The supplier thing is definitely on Mr Berg\'s radar now.' },
+        { speaker: 'narrator', text: 'Remi nods. Inside his head, a small row of yellow ducks is walking across his desk. Above them, a radar screen beeps. On the screen: Mr Berg.' },
         { speaker: 'zanele', text: 'You okay? You look like you\'re watching ducks.' },
         { speaker: 'remi', text: 'I am. Several.' },
         { speaker: 'tey', text: "This is Remi's superpower and his weakness: he sees every phrase as a picture. Good news: that's exactly how to decode idioms. Let's look at his pictures." },
@@ -29,12 +29,12 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<p>A few more office idioms, with their pictures:</p><ul><li><strong>The elephant in the room:</strong> a huge, obvious problem that nobody is mentioning. Picture an elephant in the meeting room that everyone pretends not to see.</li><li><strong>It's not rocket science:</strong> it's not complicated.</li><li><strong>Bring to the table:</strong> the skills or ideas you can offer. \"What does Zanele bring to the table? Spreadsheets.\"</li><li><strong>Back to the drawing board:</strong> it didn't work, start again from the beginning.</li></ul>",
+      html: "<p>A few more office idioms, with their pictures:</p><ul><li><strong>The elephant in the room:</strong> a huge, obvious problem that nobody is mentioning. Picture an elephant in the meeting room that everyone pretends not to see.</li><li><strong>It's not rocket science:</strong> it's not complicated.</li><li><strong>Bring to the table:</strong> the skills or ideas you can offer. \"What does Yuna bring to the table? Spreadsheets.\"</li><li><strong>Back to the drawing board:</strong> it didn't work, start again from the beginning.</li></ul>",
     },
     {
       kind: 'callout',
       tone: 'warning',
-      text: 'Idioms often don\'t travel. A phrase everyone knows in Nairobi may confuse a colleague in Lagos, London or Bengaluru. With people from other countries, plain words are kinder.',
+      text: 'Idioms often don\'t travel. A phrase everyone knows in Toronto may confuse a colleague in Denver, London or Bengaluru. With people from other countries, plain words are kinder.',
     },
   ],
   apply: {
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'Can we talk about the elephant in the room? I cancelled Swift Freight\'s contract by email and nobody has said anything.',
-        prompt: 'What is Zanele doing?',
+        prompt: 'What is Yuna doing?',
         options: [
           { text: 'Talking about an actual animal', why: 'No elephants at Synergix. Yet.' },
           { text: 'Raising the big obvious problem that nobody is mentioning' },

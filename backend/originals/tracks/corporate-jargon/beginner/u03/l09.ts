@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'B2B, B2C and SaaS',
-  summary: 'At lunch, Zanele asks Remi the question nobody can answer: "So what does Synergix actually DO?" Remi says "B2B logistics solutions." Zanele says "Which means?" Silence.',
+  summary: 'At lunch, Yuna asks Remi the question nobody can answer: "So what does Synergix actually DO?" Remi says "B2B logistics solutions." Yuna says "Which means?" Silence.',
   minutes: 11,
   outcomes: [
     'Decode B2B, B2C, D2C and SaaS',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s notes. Which one is wrong?',
+        prompt: 'Yuna\'s notes. Which one is wrong?',
         lines: [
           'B2B: business to business.',
           'B2C: business to consumer.',

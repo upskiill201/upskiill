@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Plain checklist v4',
-  summary: 'Zanele adds the document checks to her list. Five new lines about page one, headings and formatting. Tap each one.',
+  summary: 'Yuna adds the document checks to her list. Five new lines about page one, headings and formatting. Tap each one.',
   minutes: 11,
   outcomes: [
     'Add document checks to your checklist',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Zanele\'s plain checklist v4',
+      title: 'Yuna\'s plain checklist v4',
       text: 'Checks 1 to 15, plus: 16. Would page one alone let them decide? 17. Do the headings tell the story on their own? 18. Does each section put its point in the first line? 19. Does the squint test show the two or three key things? 20. Is every other fact in the appendix, or cut?',
       hotspots: [
         { phrase: 'page one alone', note: 'Lessons 1 and 6: the board pack and the new page one.' },
@@ -79,9 +79,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'Can I use your checklist on my monthly ops report?',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
-          { text: 'Yes. Start with 16: read only page one and ask if Mr Kamau could decide from it.' },
+          { text: 'Yes. Start with 16: read only page one and ask if Mr Berg could decide from it.' },
           { text: 'No, it\'s only for the board report.', why: 'It works for any document.' },
           { text: 'Only checks 1 to 5.', why: 'Use all of it.' },
         ],

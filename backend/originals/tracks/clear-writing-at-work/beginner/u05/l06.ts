@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Editing with AI',
-  summary: 'Felix edits everything with an AI chatbot now. Zanele wants to know: does it help, and what can go wrong? She reads the research.',
+  summary: 'Felix edits everything with an AI chatbot now. Yuna wants to know: does it help, and what can go wrong? She reads the research.',
   minutes: 12,
   outcomes: [
     'Know what research says about AI and writing',
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'The AI rewrote my ops report. It sounds great, so I sent it.',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'Perfect, AI is always right.', why: 'It can state wrong facts.' },
           { text: 'Never use AI.', why: 'It helps, with checks.' },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'The AI edited Zanele\'s week 9 email. Which line did it get wrong?',
+        prompt: 'The AI edited Yuna\'s week 9 email. Which line did it get wrong?',
         lines: [
           'Subject: Saturday pilot, week 9: late deliveries rose to 28%',
           'Two Saturday drivers left for a courier firm.',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What should Zanele do after AI edits her draft?',
+        prompt: 'What should Yuna do after AI edits her draft?',
         options: [
           { text: 'Send it straight away', why: 'Check it first.' },
           { text: 'Run her plain checklist on the result' },

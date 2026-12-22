@@ -17,18 +17,18 @@ const lesson: OriginalLesson = {
       title: 'Tuesday, 9:30 a.m.',
       beats: [
         { speaker: 'narrator', text: 'Kinwell\'s booking app for GP surgeries launches on 14 November. Grace\'s research found a problem with step 3.' },
-        { speaker: 'narrator', text: 'In her tests, 5 of 6 patients over 65 couldn\'t finish booking. Femi has to rebuild it.' },
+        { speaker: 'narrator', text: 'In her tests, 5 of 6 patients over 65 couldn\'t finish booking. Finn has to rebuild it.' },
         { speaker: 'femi', text: '(at stand-up, loudly) Honestly, Grace, your research is the reason we\'re late. Again.' },
-        { speaker: 'narrator', text: 'Grace says nothing. Her face goes hot. For three days she messages Femi only when she has to.' },
-        { speaker: 'priya', text: '(to Grace, Friday) Is everything OK between you and Femi? The team has noticed.' },
+        { speaker: 'narrator', text: 'Grace says nothing. Her face goes hot. For three days she messages Finn only when she has to.' },
+        { speaker: 'priya', text: '(to Grace, Friday) Is everything OK between you and Finn? The team has noticed.' },
         { speaker: 'tey', text: 'This course: what conflict is, how to cool it down, clear up misunderstandings, answer unfair criticism, and set boundaries.' },
       ],
       choice: {
         prompt: 'What should Grace say to Priya?',
         options: [
-          { text: '"Not really. Femi\'s comment stung, and I\'ve been avoiding him. I\'d like to talk to him myself first."', outcome: 'Good. Honest with her manager, and she keeps ownership of fixing it.', best: true },
+          { text: '"Not really. Finn\'s comment stung, and I\'ve been avoiding him. I\'d like to talk to him myself first."', outcome: 'Good. Honest with her manager, and she keeps ownership of fixing it.', best: true },
           { text: '"Everything\'s fine!"', outcome: 'The team has already noticed. "Fine" keeps the quiet war going.' },
-          { text: '"Femi is impossible. Can you move him?"', outcome: 'It hands the problem up before she\'s tried, and makes it bigger.' },
+          { text: '"Finn is impossible. Can you move him?"', outcome: 'It hands the problem up before she\'s tried, and makes it bigger.' },
         ],
       },
     },
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Grace do after Femi\'s comment?',
+        prompt: 'What did Grace do after Finn\'s comment?',
         options: [
           { text: 'Talked to him straight away', why: 'She froze and avoided him.' },
           { text: 'Avoided him for three days' },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Femi\'s comment sting so much?',
+        prompt: 'Why did Finn\'s comment sting so much?',
         options: [
           { text: 'It was public and blamed her work for the delay' },
           { text: 'It was a compliment', why: 'It was blame.' },
@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Grace\'s plan keeps the quiet war going?',
         lines: [
           'Tell Priya honestly that it stung.',
-          'Ask Femi for ten minutes to talk.',
-          'Keep avoiding Femi until he apologises.',
+          'Ask Finn for ten minutes to talk.',
+          'Keep avoiding Finn until he apologises.',
           'Focus on fixing step 3 together.',
         ],
         bug: 2,
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'For how many days did Grace avoid Femi?',
+        prompt: 'For how many days did Grace avoid Finn?',
         answers: ['3', 'three'],
         placeholder: 'A number',
       },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'The cost of conflict',
     summary: 'Surveys of workplaces regularly find that employees spend hours each week dealing with conflict, and that avoided conflicts tend to grow, spreading tension to the rest of the team.',
   },
-  notes: 'Fictional storyline: Kinwell booking app for GP surgeries, launch 14 November; Grace\'s usability tests: 5 of 6 patients over 65 failed step 3; Femi snaps at stand-up. Workplace conflict time: e.g. CPP Global Human Capital Report (2008), ~2.8 hours/week (US).',
+  notes: 'Fictional storyline: Kinwell booking app for GP surgeries, launch 14 November; Grace\'s usability tests: 5 of 6 patients over 65 failed step 3; Finn snaps at stand-up. Workplace conflict time: e.g. CPP Global Human Capital Report (2008), ~2.8 hours/week (US).',
 };
 
 export default lesson;

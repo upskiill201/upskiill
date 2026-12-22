@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Ask it to explore', body: '"Read the project and tell me what you find. Don\'t change anything."' },
         { title: '2. It reads everything', body: 'The practice agent reads all 9 files and runs the tests. Its log is all "read" lines and one test run.' },
-        { title: '3. It reports', body: 'It found the baseline (4 passed, 3 failed), that is_at_risk isn\'t written yet, and that board/report.py belongs to Zanele.' },
+        { title: '3. It reports', body: 'It found the baseline (4 passed, 3 failed), that is_at_risk isn\'t written yet, and that board/report.py belongs to Yuna.' },
         { title: '4. Check nothing changed', body: 'files_touched should be empty. If an explore session edits files, stop and find out why.', code: 'print(change.files_touched)   # []', language: 'python' },
         { title: '5. Use what it found', body: 'Its report gives you facts for the brief: which function, which file, who owns what. It costs tokens (7,700 here), so do it once per new project or area.' },
       ],
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
           { text: 'The test baseline', group: 0 },
           { text: 'That is_at_risk isn\'t written yet', group: 0 },
           { text: 'Who owns board/report.py', group: 0 },
-          { text: 'Zanele\'s exact rule', group: 1 },
+          { text: 'Yuna\'s exact rule', group: 1 },
         ],
       },
       {
@@ -80,19 +80,19 @@ const lesson: OriginalLesson = {
         prompt: 'Match the explore finding to the brief line it leads to.',
         pairs: [
           ['is_at_risk not written', 'Write is_at_risk in board/rules.py'],
-          ['report.py is Zanele\'s', 'Only change board/rules.py'],
+          ['report.py is Yuna\'s', 'Only change board/rules.py'],
           ['4 passed, 3 failed', 'Done when all tests pass'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'remi',
-        message: 'Why didn\'t it find Zanele\'s rule? It read everything.',
+        message: 'Why didn\'t it find Yuna\'s rule? It read everything.',
         prompt: "Tey's best reply?",
         options: [
           { text: 'It should have guessed it.', why: 'Guessing is what we\'re avoiding.' },
           { text: 'It didn\'t read properly.', why: 'It read all 9 files; the rule isn\'t there.' },
-          { text: 'Because the rule isn\'t in the project; it\'s in Zanele\'s head. Exploring finds what\'s written down. The rest you have to ask people.' },
+          { text: 'Because the rule isn\'t in the project; it\'s in Yuna\'s head. Exploring finds what\'s written down. The rest you have to ask people.' },
         ],
         answer: 2,
       },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Ask questions about the code',
     summary: 'Agents are good at answering "where is X done?" or "what calls this function?" in a big codebase. Exploring with questions is often the most valuable, lowest-risk way to use one.',
   },
-  notes: 'Practice agent explore brief: reads all 9 files, runs tests (run mode), files_touched [], message "I read 9 files and changed nothing. Tests: 4 passed, 3 failed: ... board/rules.py: is_at_risk is not written yet... board/report.py belongs to Zanele...", tokens 7700.',
+  notes: 'Practice agent explore brief: reads all 9 files, runs tests (run mode), files_touched [], message "I read 9 files and changed nothing. Tests: 4 passed, 3 failed: ... board/rules.py: is_at_risk is not written yet... board/report.py belongs to Yuna...", tokens 7700.',
 };
 
 export default lesson;

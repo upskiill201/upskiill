@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Make responding easy',
-  summary: 'The sixth principle of Writing for Busy Readers is the one most writers forget: make it easy for the reader to do what you asked. Zanele redesigns her asks so they take seconds to answer.',
+  summary: 'The sixth principle of Writing for Busy Readers is the one most writers forget: make it easy for the reader to do what you asked. Yuna redesigns her asks so they take seconds to answer.',
   minutes: 12,
   outcomes: [
     'Design asks that are quick to answer',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Lower the effort',
-      html: '<p>Rogers and Lasky-Fink\'s sixth principle: <strong>make responding easy</strong>. Every bit of effort you leave for the reader (working out what you want, finding a file, choosing between vague options) lowers the chance they\'ll reply.</p><p>Ways to lower the effort:</p><ul><li><strong>Ask a closed question</strong> when you can: "Yes or no?" beats "What do you think?"</li><li><strong>Give options:</strong> "Shall we start Lagos in (a) June or (b) July?" The reader just picks.</li><li><strong>Give a deadline and a reason:</strong> "By Friday, so rotas go out on Monday."</li><li><strong>Include what they need</strong> to answer: the number, the link, the attachment.</li><li><strong>Say what happens if they don\'t reply</strong>, when that\'s fair: "If I don\'t hear by Friday, I\'ll keep the current rota."</li></ul><p>For Emeka, that meant: a template spreadsheet with the exact columns, instead of "could you send some data?"</p>',
+      html: '<p>Rogers and Lasky-Fink\'s sixth principle: <strong>make responding easy</strong>. Every bit of effort you leave for the reader (working out what you want, finding a file, choosing between vague options) lowers the chance they\'ll reply.</p><p>Ways to lower the effort:</p><ul><li><strong>Ask a closed question</strong> when you can: "Yes or no?" beats "What do you think?"</li><li><strong>Give options:</strong> "Shall we start Denver in (a) June or (b) July?" The reader just picks.</li><li><strong>Give a deadline and a reason:</strong> "By Friday, so rotas go out on Monday."</li><li><strong>Include what they need</strong> to answer: the number, the link, the attachment.</li><li><strong>Say what happens if they don\'t reply</strong>, when that\'s fair: "If I don\'t hear by Friday, I\'ll keep the current rota."</li></ul><p>For Enzo, that meant: a template spreadsheet with the exact columns, instead of "could you send some data?"</p>',
     },
     {
       kind: 'callout',
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Zanele send Emeka to make responding easy?',
+        prompt: 'What did Yuna send Enzo to make responding easy?',
         options: [
           { text: 'A template spreadsheet with the exact columns' },
           { text: 'A 900-word explanation', why: 'That adds effort.' },
@@ -61,11 +61,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emeka',
         message: 'Thanks for the template! Took me five minutes. Usually these requests take an hour of back and forth.',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: '"Took you long enough."', why: 'He was fast.' },
           { text: 'No reply.', why: 'Thank him and close the loop.' },
-          { text: '"Thank you, that\'s exactly what I needed. I\'ll share what Lagos could gain by Monday."' },
+          { text: '"Thank you, that\'s exactly what I needed. I\'ll share what Denver could gain by Monday."' },
         ],
         answer: 2,
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many minutes did the template take Emeka?',
+        prompt: 'How many minutes did the template take Enzo?',
         answers: ['5', 'five'],
         placeholder: 'A number',
       },

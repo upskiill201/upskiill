@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 16 — The wedding question: meaning alone puts juttis first. */
 
 const BUILD =
-  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]),\n              occasion=r["occasion"], category=r["category"])\n';
+  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]),\n              occasion=r["occasion"], category=r["category"])\n';
 
 const lesson: OriginalLesson = {
   key: 'l16',
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'No filter at all', group: 0 },
           { text: 'In stock, occasion wedding', group: 1 },
-          { text: 'In stock, wedding, kurta, under ₹500', group: 2 },
+          { text: 'In stock, wedding, kurta, under $15', group: 2 },
         ],
       },
       {

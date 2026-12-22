@@ -21,7 +21,7 @@ const unit: OriginalUnit = {
   key: 'u03',
   title: 'Words that work',
   marker: 'Days 9–15',
-  story: 'An unfair MX$1,850 fee, 60 invitations, and Mamá\'s request: "You\'ll give the speech."',
+  story: 'An unfair $185 fee, 60 invitations, and Mamá\'s request: "You\'ll give the speech."',
   goal: 'Write and edit messages, emails and speeches with AI, in your own voice.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

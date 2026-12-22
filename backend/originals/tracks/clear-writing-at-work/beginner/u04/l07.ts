@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'What goes on a one-pager',
-  summary: 'Zanele has more than fits on one page. She asks Tey how to choose what stays, what goes to the appendix, and what goes nowhere.',
+  summary: 'Yuna has more than fits on one page. She asks Tey how to choose what stays, what goes to the appendix, and what goes nowhere.',
   minutes: 11,
   outcomes: [
     'Decide what earns a place on page one',
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many risks did Zanele list?',
+        prompt: 'How many risks did Yuna list?',
         answers: ['6', 'six'],
         placeholder: 'A number',
       },

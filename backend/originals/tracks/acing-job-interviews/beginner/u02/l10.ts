@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 10. Unit Challenge: the first 20 minutes at Mtaa Labs. */
+/** Chapter 2 · Lesson 10. Unit Challenge: the first 20 minutes at Block Labs. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the first 20 minutes',
-  summary: 'Tuesday, 10 a.m. Wanjiru opens: "Tell me about yourself. Then, what do you know about us?" This time Remi is ready. Everything from Chapter 2.',
+  summary: 'Tuesday, 10 a.m. Whitney opens: "Tell me about yourself. Then, what do you know about us?" This time Remi is ready. Everything from Chapter 2.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use research in a real interview', 'Use everything from Chapter 2 together'],
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The first 20 minutes',
-      html: '<p>Remi\'s 60-second answer ends on their app. Then: <em>"What do you know about us?"</em></p><p>Remi: <em>"You help 3,000 shop owners track deliveries, you raised your first round this year, and you\'re expanding to Mombasa. I used the app last night. It\'s really light on a slow phone, which I think comes from your post about building for slow phones."</em></p><p>Wanjiru smiles: <em>"You read that? Nobody reads that."</em> She asks about his booking app for five minutes.</p><p>Then: <em>"Have you used React Native?"</em> Remi: <em>"Not yet. I\'ve used JavaScript a lot, and I\'m keen to learn it."</em> She nods: <em>"That\'s fine for an intern."</em></p><p>Then she says: <em>"OK. Next, a coding problem, and a few tell-me-about-a-time questions."</em> Remi\'s stomach drops. He has no stories ready.</p>',
+      html: '<p>Remi\'s 60-second answer ends on their app. Then: <em>"What do you know about us?"</em></p><p>Remi: <em>"You help 3,000 shop owners track deliveries, you raised your first round this year, and you\'re expanding to Sudbury. I used the app last night. It\'s really light on a slow phone, which I think comes from your post about building for slow phones."</em></p><p>Whitney smiles: <em>"You read that? Nobody reads that."</em> She asks about his booking app for five minutes.</p><p>Then: <em>"Have you used React Native?"</em> Remi: <em>"Not yet. I\'ve used JavaScript a lot, and I\'m keen to learn it."</em> She nods: <em>"That\'s fine for an intern."</em></p><p>Then she says: <em>"OK. Next, a coding problem, and a few tell-me-about-a-time questions."</em> Remi\'s stomach drops. He has no stories ready.</p>',
     },
     {
       kind: 'story',
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What made Wanjiru smile?',
+        prompt: 'What made Whitney smile?',
         options: [
           { text: 'His long life story', why: 'He kept it to a minute.' },
           { text: 'He said it\'s a great culture', why: 'He was specific.' },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the moment to the Chapter 2 lesson.',
         pairs: [
-          ['"You\'re expanding to Mombasa"', 'Research in an hour'],
+          ['"You\'re expanding to Sudbury"', 'Research in an hour'],
           ['"Light on a slow phone"', '"Why us?"'],
           ['"Not yet, keen to learn"', 'Decoding the ad'],
           ['Good camera and sound', 'The video set-up'],
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'For how many minutes did Wanjiru ask about the booking app?',
+        prompt: 'For how many minutes did Whitney ask about the booking app?',
         answers: ['5', 'five'],
         placeholder: 'A number',
       },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What was Wanjiru\'s reaction to the honest React Native answer?',
+        prompt: 'What was Whitney\'s reaction to the honest React Native answer?',
         options: [
           { text: 'She ended the interview', why: 'Honesty was fine.' },
           { text: 'She laughed', why: 'She accepted it.' },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in Remi\'s answer would have hurt him?',
         lines: [
           'You help 3,000 shop owners track deliveries.',
-          'You\'re expanding to Mombasa.',
+          'You\'re expanding to Sudbury.',
           'And yes, I\'ve used React Native loads.',
           'I used the app last night.',
         ],
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'What\'s the interviewer\'s name?',
-        answers: ['Wanjiru', 'wanjiru'],
+        answers: ['Whitney', 'wanjiru'],
         placeholder: 'A name',
       },
     ],

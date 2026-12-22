@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Sharing prompts with your team',
-  summary: 'Ada shares her library with the team. Two weeks later, Tolu has improved one prompt and Arjun has broken another. Sharing needs a little structure.',
+  summary: 'Ada shares her library with the team. Two weeks later, Toni has improved one prompt and Arjun has broken another. Sharing needs a little structure.',
   minutes: 12,
   outcomes: [
     'Share a prompt library with a team',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Two weeks later',
       beats: [
-        { speaker: 'narrator', text: 'Ada shares her six prompts. Tolu adds "flag anything unclear" to the summary prompt. Results improve for everyone.' },
+        { speaker: 'narrator', text: 'Ada shares her six prompts. Toni adds "flag anything unclear" to the summary prompt. Results improve for everyone.' },
         { speaker: 'arjun', text: 'I edited the follow-up prompt to be shorter. I removed "only include what we agreed". Cleaner!' },
         { speaker: 'narrator', text: 'Next day, a follow-up goes to Lucía promising a free month nobody agreed.' },
         { speaker: 'ada', text: 'That line was there for a reason. Let\'s add a "why" note next to important lines, and one owner who approves changes.' },
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should the team change?',
         options: [
           { text: 'One owner approves edits, important lines get a "why", and every change gets a date', outcome: 'Yes. Improvements welcome; accidental breakage caught.', best: true },
-          { text: 'Lock the library so nobody can improve it', outcome: 'Then Tolu\'s good change would never have happened.' },
+          { text: 'Lock the library so nobody can improve it', outcome: 'Then Toni\'s good change would never have happened.' },
           { text: 'Let everyone edit freely, no notes', outcome: 'That\'s how the follow-up broke.' },
         ],
       },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why welcome suggestions instead of locking the library?',
         options: [
-          { text: 'Others find improvements, like Tolu\'s "flag anything unclear"' },
+          { text: 'Others find improvements, like Toni\'s "flag anything unclear"' },
           { text: 'To avoid responsibility', why: 'Improvements help everyone.' },
           { text: 'Locking is always better', why: 'It stops improvements.' },
         ],
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Tolu add that improved results?',
+        prompt: 'What did Toni add that improved results?',
         options: [
           { text: 'More emojis', why: 'The flag instruction.' },
           { text: 'A password', why: 'Never.' },

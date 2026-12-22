@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 20 — Chapter challenge: search by meaning, properly. */
 
 const BUILD =
-  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]),\n              occasion=r["occasion"], category=r["category"])\n';
+  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]),\n              occasion=r["occasion"], category=r["category"])\n';
 
 const lesson: OriginalLesson = {
   key: 'l20',
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
         groups: ['Meaning', 'Filter', 'Lookup'],
         items: [
           { text: 'shoes for a festival', group: 0 },
-          { text: 'under ₹2,000', group: 1 },
+          { text: 'under $60', group: 1 },
           { text: 'P108', group: 2 },
           { text: 'only in stock', group: 1 },
         ],

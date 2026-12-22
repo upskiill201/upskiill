@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Organisational researcher Chris Argyris described a "ladder of inference", later popularised by Peter Senge. It shows how we climb from what happened to what we do, often in seconds:</p><table><tr><th>Rung</th><th>Grace\'s climb</th></tr><tr><td>1. What happened</td><td>Femi wrote "Fine."</td></tr><tr><td>2. What I noticed</td><td>One word. A full stop. No emoji.</td></tr><tr><td>3. What I think it means</td><td>He\'s annoyed.</td></tr><tr><td>4. My assumption</td><td>He\'s annoyed with me, about the research.</td></tr><tr><td>5. My conclusion</td><td>He thinks I\'m ruining the launch.</td></tr><tr><td>6. What I do</td><td>Stop replying. Avoid him.</td></tr></table><p>Only rung 1 was a fact. Everything above it was Grace\'s story. Then her avoiding confirmed the story for both of them.</p><p><strong>Climb down</strong> by asking: "What did I actually see or hear? What else could it mean? How could I check?"</p>',
+      html: '<p>Organisational researcher Chris Argyris described a "ladder of inference", later popularised by Peter Senge. It shows how we climb from what happened to what we do, often in seconds:</p><table><tr><th>Rung</th><th>Grace\'s climb</th></tr><tr><td>1. What happened</td><td>Finn wrote "Fine."</td></tr><tr><td>2. What I noticed</td><td>One word. A full stop. No emoji.</td></tr><tr><td>3. What I think it means</td><td>He\'s annoyed.</td></tr><tr><td>4. My assumption</td><td>He\'s annoyed with me, about the research.</td></tr><tr><td>5. My conclusion</td><td>He thinks I\'m ruining the launch.</td></tr><tr><td>6. What I do</td><td>Stop replying. Avoid him.</td></tr></table><p>Only rung 1 was a fact. Everything above it was Grace\'s story. Then her avoiding confirmed the story for both of them.</p><p><strong>Climb down</strong> by asking: "What did I actually see or hear? What else could it mean? How could I check?"</p>',
     },
     {
       kind: 'callout',
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'He\'s annoyed', why: 'That\'s an interpretation.' },
           { text: 'He thinks I\'m ruining the launch', why: 'That\'s a conclusion.' },
-          { text: 'Femi wrote "Fine."' },
+          { text: 'Finn wrote "Fine."' },
         ],
         answer: 2,
       },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         prompt: 'How did Grace\'s action (avoiding) make things worse?',
         options: [
           { text: 'It confirmed the story for both of them' },
-          { text: 'It didn\'t', why: 'Femi noticed her silence.' },
+          { text: 'It didn\'t', why: 'Finn noticed her silence.' },
           { text: 'It fixed it', why: 'It deepened the misunderstanding.' },
         ],
         answer: 0,
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'The reflexive loop',
-    summary: 'Argyris noted that our conclusions change which facts we notice next. Once Grace believed Femi was angry, every skipped lunch "proved" it. Checking breaks the loop.',
+    summary: 'Argyris noted that our conclusions change which facts we notice next. Once Grace believed Finn was angry, every skipped lunch "proved" it. Checking breaks the loop.',
   },
   notes: 'Ladder of inference: Chris Argyris (Overcoming Organizational Defenses, 1990), popularised in Senge et al., The Fifth Discipline Fieldbook (1994).',
 };

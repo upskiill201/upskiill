@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'The salary question',
-  summary: '"Anything is fine" told Mr Njoroge that Remi hadn\'t thought about it. Ada shows him how to answer "what are your salary expectations?" with research, a range and flexibility.',
+  summary: '"Anything is fine" told Mr Novotny that Remi hadn\'t thought about it. Ada shows him how to answer "what are your salary expectations?" with research, a range and flexibility.',
   minutes: 12,
   outcomes: [
     'Research a fair pay range before interviews',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Prepared',
-        text: '"From what I\'ve seen, internships like this in Nairobi pay about KES 25,000 to 40,000 a month. I\'d be looking for 30,000 to 35,000, but I\'m flexible for the right role and learning."\nResearch first.\nA range that starts at a fair target.\nA friendly note of flexibility.',
+        text: '"From what I\'ve seen, internships like this in Toronto pay about $2,500 to $4,000 a month. I\'d be looking for 3,000 to 3,500, but I\'m flexible for the right role and learning."\nResearch first.\nA range that starts at a fair target.\nA friendly note of flexibility.',
       },
       notes: [
         'Research ranges from careers offices, friends in similar roles and job ads that show pay.',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         prompt: 'Prepared or unprepared?',
         groups: ['Prepared', 'Unprepared'],
         items: [
-          { text: '"I\'d be looking for 30,000 to 35,000."', group: 0 },
+          { text: '"I\'d be looking for 3,000 to 3,500."', group: 0 },
           { text: '"Anything is fine."', group: 1 },
           { text: '"What range do you have in mind?"', group: 0 },
           { text: '"Whatever you think."', group: 1 },
@@ -53,16 +53,16 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What range does Remi\'s research show for similar internships?',
         options: [
-          { text: 'KES 5,000 to 10,000', why: 'His research shows 25,000 to 40,000.' },
-          { text: 'KES 100,000 plus', why: 'Far above the range.' },
-          { text: 'KES 25,000 to 40,000 a month' },
+          { text: '$500 to $1,000', why: 'His research shows 2,500 to 4,000.' },
+          { text: '$10,000 plus', why: 'Far above the range.' },
+          { text: '$2,500 to $4,000 a month' },
         ],
         answer: 2,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What\'s the bottom of Remi\'s own range, in KES?',
-        answers: ['30000', '30,000'],
+        prompt: 'What\'s the bottom of Remi\'s own range, in dollars?',
+        answers: ['3000', '3,000'],
         placeholder: 'A number',
       },
       {
@@ -107,9 +107,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line weakens Remi\'s salary answer?',
         lines: [
-          'Internships like this pay about 25,000 to 40,000.',
-          'I\'d be looking for 30,000 to 35,000.',
-          'But I could do 15,000 if that helps.',
+          'Internships like this pay about 2,500 to 4,000.',
+          'I\'d be looking for 3,000 to 3,500.',
+          'But I could do 1,500 if that helps.',
           'I\'m flexible for the right role.',
         ],
         bug: 2,
@@ -118,8 +118,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What\'s the top of the market range Remi found, in KES?',
-        answers: ['40000', '40,000'],
+        prompt: 'What\'s the top of the market range Remi found, in dollars?',
+        answers: ['4000', '4,000'],
         placeholder: 'A number',
       },
       {

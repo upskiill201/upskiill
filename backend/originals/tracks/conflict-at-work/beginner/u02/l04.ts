@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Harsh start vs soft start',
-  summary: 'Grace needs to raise Femi\'s outburst with him, privately. How she starts will decide how it ends. Gottman\'s research says the first few minutes predict a lot.',
+  summary: 'Grace needs to raise Finn\'s outburst with him, privately. How she starts will decide how it ends. Gottman\'s research says the first few minutes predict a lot.',
   minutes: 12,
   outcomes: [
     'Start a difficult conversation softly',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Harsh start vs soft start',
       before: {
         label: 'Harsh start',
-        text: '"Femi, you always shout when you don\'t get your way. It was embarrassing in the review. You need to sort your temper out."\nBlame, "always", a verdict on his character.\nHe defends himself, and the conversation is lost in 30 seconds.',
+        text: '"Finn, you always shout when you don\'t get your way. It was embarrassing in the review. You need to sort your temper out."\nBlame, "always", a verdict on his character.\nHe defends himself, and the conversation is lost in 30 seconds.',
       },
       after: {
         label: 'Soft start',
-        text: '"Femi, can I talk to you about Thursday? When the volume went up in the review, I found it hard to think, and I think the team did too. I know the 14th is stressful. Could we agree a way to flag big problems that doesn\'t feel like an ambush?"\nOne moment, her feeling, his pressure, a shared request.',
+        text: '"Finn, can I talk to you about Thursday? When the volume went up in the review, I found it hard to think, and I think the team did too. I know the 14th is stressful. Could we agree a way to flag big problems that doesn\'t feel like an ambush?"\nOne moment, her feeling, his pressure, a shared request.',
       },
       notes: [
         'Gottman found that how a conflict conversation starts strongly predicts how it ends.',

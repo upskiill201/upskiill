@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Slide 3, before and after',
       before: {
         label: 'AI\'s first draft',
-        text: 'Title: "Pilot Results"\n- 50 shops recruited across 2 markets\n- 3,000 payments in 4 weeks\n- Payments grew from 400 to 600/week\n- Failure rate 4%\n- 6 shops at risk\n- Settlement delay resolved\n- Costs 300 GHS per shop',
+        text: 'Title: "Pilot Results"\n- 50 shops recruited across 2 markets\n- 3,000 payments in 4 weeks\n- Payments grew from 400 to 600/week\n- Failure rate 4%\n- 6 shops at risk\n- Settlement delay resolved\n- Costs $300 per shop',
       },
       after: {
         label: 'One idea',
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Shops are using it more every week"', group: 0 },
           { text: '"Pilot Results"', group: 1 },
-          { text: '"It costs 300 GHS per shop"', group: 0 },
+          { text: '"It costs $300 per shop"', group: 0 },
           { text: '"Costs"', group: 1 },
         ],
       },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
           'Slide 2: "The pilot is ahead of plan"',
           'Slide 3: "Shops are using it more every week"',
           'Slide 4: "Costs, risks, team, timeline and next steps"',
-          'Slide 5: "It costs 300 GHS per shop"',
+          'Slide 5: "It costs $300 per shop"',
         ],
         bug: 2,
         fix: 'Split it into separate slides, or keep only the most important one.',

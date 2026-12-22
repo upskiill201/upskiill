@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: '900 words vs 120',
-  summary: 'The same week-one update, twice. Zanele reads both on her phone, as Mr Kamau would, and finally sees it from his side.',
+  summary: 'The same week-one update, twice. Yuna reads both on her phone, as Mr Berg would, and finally sees it from his side.',
   minutes: 11,
   outcomes: [
     'Compare a padded and a clear update',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'The week-one update',
       before: {
         label: '900 words (opening)',
-        text: '"Dear Mr Kamau, I hope this email finds you well. It has been a very busy week at the Nairobi depot, and the weather has been quite rainy, which may be relevant. As you may recall, the Saturday dispatch pilot was approved following the analysis that I presented, in which I found that..." (five more paragraphs; the result is in paragraph five)',
+        text: '"Dear Mr Berg, I hope this email finds you well. It has been a very busy week at the Toronto depot, and the weather has been quite rainy, which may be relevant. As you may recall, the Saturday dispatch pilot was approved following the analysis that I presented, in which I found that..." (five more paragraphs; the result is in paragraph five)',
       },
       after: {
         label: 'About 120 words',
-        text: 'Subject: Saturday pilot, week 1: late deliveries down to 23%\n"Dear Mr Kamau,\nWeek 1 of the Saturday pilot at Nairobi: late deliveries fell from 34% to 23%.\nNo decision needed yet. One risk: two Saturday drivers are on short contracts ending in May.\nI\'ll send week 2 next Friday. Full numbers attached.\nZanele"',
+        text: 'Subject: Saturday pilot, week 1: late deliveries down to 23%\n"Dear Mr Berg,\nWeek 1 of the Saturday pilot at Toronto: late deliveries fell from 34% to 23%.\nNo decision needed yet. One risk: two Saturday drivers are on short contracts ending in May.\nI\'ll send week 2 next Friday. Full numbers attached.\nYuna"',
       },
       notes: [
         'The subject line alone tells him the news.',
@@ -78,11 +78,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'Is it rude to start without "I hope this finds you well"?',
-        prompt: "Mrs Achieng's best reply?",
+        prompt: "Mrs Petrova's best reply?",
         options: [
           { text: 'Yes, always add three pleasantries.', why: 'They push the point down.' },
           { text: 'Skip "Dear" too.', why: 'A greeting is fine.' },
-          { text: '"Dear Mr Kamau" is polite. The kindest thing after that is the point.' },
+          { text: '"Dear Mr Berg" is polite. The kindest thing after that is the point.' },
         ],
         answer: 2,
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the first pot of stew',
-  summary: 'Day 15. The first shared pot of rice and stew in the hall kitchen, and Yaw admits it\'s good. Check what you know: the loan trap, needs vs wants, scarcity and swaps.',
+  summary: 'Day 15. The first shared pot of rice and stew in the hall kitchen, and Max admits it\'s good. Check what you know: the loan trap, needs vs wants, scarcity and swaps.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Tell needs from wants under pressure', 'Spot tunnel thinking and cheap swaps'],
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'Hall kitchen, 7 p.m.',
       beats: [
         { speaker: 'yaw', text: 'Chale. This stew is... actually better than the canteen.' },
-        { speaker: 'efua', text: 'And it cost each of us GH₵6. Pass the pepper.' },
+        { speaker: 'efua', text: 'And it cost each of us $6. Pass the pepper.' },
       ],
     },
   ],
@@ -38,15 +38,15 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'What happens if I go without it for a month?' },
           { text: 'Can I afford it today?', why: 'Being able to afford it doesn\'t make it a need.' },
-          { text: 'Does Yaw have one?', why: 'That\'s about wanting, not needing.' },
+          { text: 'Does Max have one?', why: 'That\'s about wanting, not needing.' },
         ],
         answer: 0,
       },
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'There\'s an ad: GH₵500 in 5 minutes. Should I?',
-        prompt: 'Efua\'s best reply?',
+        message: 'There\'s an ad: $500 in 5 minutes. Should I?',
+        prompt: 'Emma\'s best reply?',
         options: [
           { text: 'Go for it, you\'ll pay it back.', why: 'From an allowance that already doesn\'t last, with more owed.' },
           { text: 'Never, loans are evil.', why: 'Not all borrowing is bad. This kind, at 1 a.m., in a panic, usually is.' },
@@ -66,15 +66,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Canteen lunch GH₵25, cooked lunch GH₵6. How much is saved per day?',
-        answers: ['19', 'GH₵19', '19 cedis'],
+        prompt: 'Canteen lunch $25, cooked lunch $6. How much is saved per day?',
+        answers: ['19', '$19'],
         placeholder: 'A number',
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Kofi\'s survival plan breaks the swap rule?',
+        prompt: 'Which line in Niko\'s survival plan breaks the swap rule?',
         lines: [
-          'Cook dinner with Efua and Yaw.',
+          'Cook dinner with Emma and Max.',
           'Skip all meals on Wednesdays to save.',
           'Use campus Wi-Fi for downloads.',
         ],
@@ -84,10 +84,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Review, Chapter 1: Kofi\'s biggest leak was...',
+        prompt: 'Review, Chapter 1: Niko\'s biggest leak was...',
         options: [
-          { text: 'The welcome party', why: 'GH₵150, once.' },
-          { text: 'Fees', why: 'GH₵27. Small.' },
+          { text: 'The welcome party', why: '$150, once.' },
+          { text: 'Fees', why: '$27. Small.' },
           { text: 'Food bought out, about four times a day' },
         ],
         answer: 2,

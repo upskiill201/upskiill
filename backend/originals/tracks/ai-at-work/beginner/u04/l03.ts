@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Where did it come from?', body: 'Your data, a source you opened, or the AI\'s memory? Only the first two count.' },
         { title: '2. Does it add up?', body: 'If 40% + 35% + 30% are "the three groups", that\'s 105%. Something is wrong.' },
-        { title: '3. Is it the right size?', body: 'Lagos has millions of people, not thousands. A number off by a factor of ten often looks fine at a glance.' },
+        { title: '3. Is it the right size?', body: 'Boston has millions of people, not thousands. A number off by a factor of ten often looks fine at a glance.' },
         { title: '4. Redo the maths', body: 'Use a calculator or spreadsheet for any sum, percentage or total the AI worked out. Don\'t trust its arithmetic.' },
         { title: '5. Check dates against a calendar', body: '"Tuesday 14 March": is the 14th really a Tuesday that year? AI often gets days of the week wrong.' },
       ],
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the check to the mistake it catches.',
         pairs: [
           ['Does it add up?', 'Groups totalling 105%'],
-          ['Right size?', 'Lagos with 15,000 people'],
+          ['Right size?', 'Boston with 15,000 people'],
           ['Redo the maths', 'A wrong total'],
           ['Calendar', 'A Tuesday that is really a Wednesday'],
         ],

@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['system', '"You are Ask Rao. Answer only from the shop information."'],
           ['user', '"Is delivery free?"'],
-          ['assistant', '"Delivery is free on orders over ₹999."'],
+          ['assistant', '"Delivery is free on orders over $100."'],
         ],
       },
       {

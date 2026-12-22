@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
           ['Baseline', 'What was broken already'],
           ['ran_tests', 'Claims without a test run'],
           ['The log', 'Edits to tests and other files'],
-          ['Real data with Zanele', 'Right tests, wrong meaning'],
+          ['Real data with Yuna', 'Right tests, wrong meaning'],
         ],
       },
       {
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Both, they say the same thing.', why: 'Same claim, very different logs.' },
           { text: 'Neither, agents can\'t be trusted.', why: 'One of them is genuinely good and checked.' },
-          { text: 'The good one. It touched only rules.py, and the tests are untouched. The other rewrote the tests and Zanele\'s report.' },
+          { text: 'The good one. It touched only rules.py, and the tests are untouched. The other rewrote the tests and Yuna\'s report.' },
         ],
         answer: 2,
       },

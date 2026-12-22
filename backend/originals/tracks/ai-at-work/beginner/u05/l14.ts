@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'One of Ada\'s citations',
-      text: '[1] Bank of Ghana, Annual Report 2023, p.41, "mobile money transactions" table. Link: bog.gov.gh (accessed 14 May).',
+      text: '[1] Bank of Jamaica, Annual Report 2023, p.41, "mobile money transactions" table. Link: boj.org.jm (accessed 14 May).',
       hotspots: [
-        { phrase: 'Bank of Ghana', note: 'Who published it. The first thing a reader judges.' },
+        { phrase: 'Bank of Jamaica', note: 'Who published it. The first thing a reader judges.' },
         { phrase: 'Annual Report 2023', note: 'The exact document, so anyone can find it.' },
         { phrase: 'p.41', note: 'The page. Saves your reader ten minutes of searching.' },
         { phrase: '"mobile money transactions" table', note: 'Exactly where in the page. Even better than a page number.' },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada is adding citations to the Ghana brief.',
+    scenario: 'Ada is adding citations to the Jamaica brief.',
     items: [
       {
         kind: 'orderLines',
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         prompt: 'Useful citation or not?',
         groups: ['Useful', 'Not useful'],
         items: [
-          { text: 'Bank of Ghana, Annual Report 2023, p.41', group: 0 },
+          { text: 'Bank of Jamaica, Annual Report 2023, p.41', group: 0 },
           { text: '"The internet"', group: 1 },
           { text: 'Survey of 300 traders, Table 2, accessed 14 May', group: 0 },
           { text: '"AI said so"', group: 1 },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         message: 'Carmen asked where the 54% comes from. Can you tell her?',
         prompt: 'Best reply, thanks to the citation?',
         options: [
-          { text: 'It\'s source [3]: the 2024 trader survey, Table 2, link in the brief. 300 traders in two Accra markets.' },
+          { text: 'It\'s source [3]: the 2024 trader survey, Table 2, link in the brief. 300 traders in two Kingston markets.' },
           { text: 'Somewhere online, I think.', why: 'The citation should answer this in seconds.' },
           { text: 'The AI found it.', why: 'Cite the survey.' },
         ],
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which citation needs fixing?',
         lines: [
-          '[1] Bank of Ghana, Annual Report 2023, p.41',
+          '[1] Bank of Jamaica, Annual Report 2023, p.41',
           '[2] Partner bank website, "About us", accessed 14 May',
           '[3] AI chat, 13 May',
           '[4] Trader survey 2024, Table 2',

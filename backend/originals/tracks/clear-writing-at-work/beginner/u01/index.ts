@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u01',
   title: 'Nobody reads it',
   marker: 'Plain checklist v1',
-  story: 'Zanele sends Mr Kamau a careful 900-word pilot update. His reply is one character: "?"',
+  story: 'Yuna sends Mr Berg a careful 900-word pilot update. His reply is one character: "?"',
   goal: 'Write for busy readers: put the point in two lines, cut what doesn\'t help, use two drafts and give each message one purpose.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

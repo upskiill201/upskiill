@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
         { phrase: 'A range that misses rows', note: 'In 2013, a student found that an influential economics paper (Reinhart and Rogoff) had left five countries out of an averaging range, which changed its results.' },
         { phrase: 'A total typed in by hand', note: 'It doesn\'t update when the data changes. Always use a formula.' },
         { phrase: 'A file format that cuts off data', note: 'In 2020, Public Health England missed nearly 16,000 COVID cases because an old Excel format holds only about 65,000 rows.' },
-        { phrase: 'Text that looks like numbers', note: '"120 " with a space, or "GHS 80", is ignored by SUM. Totals come out low.' },
+        { phrase: 'Text that looks like numbers', note: '"120 " with a space, or "USD 80", is ignored by SUM. Totals come out low.' },
         { phrase: 'Copied formulas pointing at the wrong cells', note: 'Copying shifts cell references. Check a formula at the bottom of the column, not just the top.' },
       ],
     },
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada reviews Tolu\'s pilot sheet for mistakes.',
+    scenario: 'Ada reviews Toni\'s pilot sheet for mistakes.',
     items: [
       {
         kind: 'matchPairs',
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Typing the total as 58,000', group: 0 },
           { text: 'Using =SUM for the total', group: 1 },
-          { text: '"GHS 80" in the Amount column', group: 0 },
+          { text: '"USD 80" in the Amount column', group: 0 },
           { text: 'Checking the last formula in a column', group: 1 },
         ],
       },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Spreadsheets are broken.', why: 'It\'s the data format.' },
           { text: 'No idea.', why: 'Text-numbers are a common cause.' },
-          { text: 'Some cells are text, like "GHS 80" or "120 " with a space. SUM skips text. I\'ve converted them to numbers.' },
+          { text: 'Some cells are text, like "USD 80" or "120 " with a space. SUM skips text. I\'ve converted them to numbers.' },
         ],
         answer: 2,
       },
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
         groups: ['Counts', 'Ignored'],
         items: [
           { text: '120', group: 0 },
-          { text: '"GHS 80"', group: 1 },
+          { text: '"USD 80"', group: 1 },
           { text: '95', group: 0 },
           { text: '"120 " stored as text', group: 1 },
         ],

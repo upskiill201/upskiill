@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Measuring time saved',
-  summary: 'Tobi asks: "Is all this AI actually saving us time?" Ada realises she doesn\'t know. Here\'s what research says, and how to measure your own.',
+  summary: 'Toby asks: "Is all this AI actually saving us time?" Ada realises she doesn\'t know. Here\'s what research says, and how to measure your own.',
   minutes: 12,
   outcomes: [
     'Know what research says about AI and productivity',
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada measures her time saved for Tobi.',
+    scenario: 'Ada measures her time saved for Toby.',
     items: [
       {
         kind: 'mcq',
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Ada\'s report to Tobi is misleading?',
+        prompt: 'Which line in Ada\'s report to Toby is misleading?',
         lines: [
           'Follow-ups: 25 min to 8 min, including checks',
           'Status update: 40 min to 10 min',

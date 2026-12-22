@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Enough formatting, but no more',
-  summary: 'After the headings lesson, Zanele goes too far: everything is bold, every sentence is a bullet. Mrs Achieng hands back the fourth principle: enough formatting, but no more.',
+  summary: 'After the headings lesson, Yuna goes too far: everything is bold, every sentence is a bullet. Mrs Petrova hands back the fourth principle: enough formatting, but no more.',
   minutes: 12,
   outcomes: [
     'Choose bullets, tables and bold on purpose',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Formatting helps readers find things, until there\'s so much that nothing stands out. Mrs Achieng\'s guide:</p><table><tr><th>Tool</th><th>Use it for</th><th>Don\'t</th></tr><tr><td><strong>Bullets</strong></td><td>3 to 6 separate, parallel items</td><td>Turn every sentence into a bullet</td></tr><tr><td><strong>Numbered lists</strong></td><td>Steps in order, or asks</td><td>Number things with no order</td></tr><tr><td><strong>Tables</strong></td><td>Comparing items across the same measures (depots by late rate, cost, orders)</td><td>One-column "tables"</td></tr><tr><td><strong>Bold</strong></td><td>One or two key facts per page</td><td>Bold whole paragraphs</td></tr><tr><td><strong>Boxes</strong></td><td>The single most important thing: the recommendation</td><td>Five boxes per page</td></tr></table><p>Test: if you squint at the page, do the two or three most important things jump out? If everything jumps out, nothing does.</p>',
+      html: '<p>Formatting helps readers find things, until there\'s so much that nothing stands out. Mrs Petrova\'s guide:</p><table><tr><th>Tool</th><th>Use it for</th><th>Don\'t</th></tr><tr><td><strong>Bullets</strong></td><td>3 to 6 separate, parallel items</td><td>Turn every sentence into a bullet</td></tr><tr><td><strong>Numbered lists</strong></td><td>Steps in order, or asks</td><td>Number things with no order</td></tr><tr><td><strong>Tables</strong></td><td>Comparing items across the same measures (depots by late rate, cost, orders)</td><td>One-column "tables"</td></tr><tr><td><strong>Bold</strong></td><td>One or two key facts per page</td><td>Bold whole paragraphs</td></tr><tr><td><strong>Boxes</strong></td><td>The single most important thing: the recommendation</td><td>Five boxes per page</td></tr></table><p>Test: if you squint at the page, do the two or three most important things jump out? If everything jumps out, nothing does.</p>',
     },
     {
       kind: 'callout',
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'I made everything bold so they won\'t miss anything.',
-        prompt: "Mrs Achieng\'s best reply?",
+        prompt: "Mrs Petrova\'s best reply?",
         options: [
           { text: 'Good idea.', why: 'Nothing stands out.' },
           { text: 'Use capitals too.', why: 'Even worse.' },

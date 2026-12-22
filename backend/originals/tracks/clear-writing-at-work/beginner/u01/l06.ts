@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Why we over-write',
-  summary: 'Zanele knows short is better. So why does every draft come out at 900 words? Tey helps her name the three reasons most people over-write, and what to do about each.',
+  summary: 'Yuna knows short is better. So why does every draft come out at 900 words? Tey helps her name the three reasons most people over-write, and what to do about each.',
   minutes: 12,
   outcomes: [
     'Recognise why you over-write',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         { tey: 'Three common reasons people over-write. One: to show effort. Long feels like "I worked hard".', replies: ['That\'s me.'] },
         { tey: 'Two: fear. Every extra sentence is a shield against "you didn\'t mention X". Three: we write to think. The first draft is you working out what you mean.', replies: ['So what do I do?'] },
         { tey: 'Use two drafts. Draft one is for you: write everything. Draft two is for them: pull out the point and cut the rest. Most people send draft one.', replies: ['And writing in my third language?'] },
-        { tey: 'That\'s an advantage here. Short, common words and short sentences are easier to write well in any language, and easier for everyone to read, including Emeka in Lagos.' },
+        { tey: 'That\'s an advantage here. Short, common words and short sentences are easier to write well in any language, and easier for everyone to read, including Enzo in Denver.' },
       ],
     },
     {
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Then use longer words.', why: 'That makes it harder to read.' },
           { text: 'Ask someone else to write it.', why: 'She can write it clearly.' },
-          { text: 'Simple isn\'t childish. Mr Kamau writes in short sentences. Clear is what senior people sound like.' },
+          { text: 'Simple isn\'t childish. Mr Berg writes in short sentences. Clear is what senior people sound like.' },
         ],
         answer: 2,
       },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is short, plain writing helpful for Emeka in Lagos?',
+        prompt: 'Why is short, plain writing helpful for Enzo in Denver?',
         options: [
           { text: 'He can\'t read long words', why: 'It\'s easier for everyone.' },
           { text: 'Plain words are easier for everyone to read, in any language or accent' },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Zanele\'s writing plan is the old habit?',
+        prompt: 'Which line of Yuna\'s writing plan is the old habit?',
         lines: [
           'Write draft one with everything.',
           'Find the point.',
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     title: 'Writing to think',
     summary: 'Many writers say they don\'t know what they think until they\'ve written it. That\'s fine for draft one. The skill is to rewrite it for someone else.',
   },
-  notes: 'Over-writing causes and two-draft method: common writing-instruction synthesis. Zanele\'s third language (isiZulu, then Afrikaans, then English) from CAST.md.',
+  notes: 'Over-writing causes and two-draft method: common writing-instruction synthesis. Yuna\'s third language (isiZulu, then Afrikaans, then English) from CAST.md.',
 };
 
 export default lesson;

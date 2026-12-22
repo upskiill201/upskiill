@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u01',
   title: 'The quiet war',
   marker: 'Ward rules v1',
-  story: 'Femi snaps at Grace in stand-up: "Your research is why we\'re late." She freezes, and avoids him for three days.',
+  story: 'Finn snaps at Grace in stand-up: "Your research is why we\'re late." She freezes, and avoids him for three days.',
   goal: 'Understand workplace conflict: the five modes, the cost of avoiding, task vs relationship conflict, and choosing the right mode.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Remi\'s interview card v1',
-      text: 'Interviews: Savanna Bank (screen, done), Mtaa Labs (technical), Synergix (final round). Tell me about yourself, about 60 seconds. Present: final-year computer science. Past: booking app, 120 weekly users; coding club data project. Future: why this employer. They\'re checking: can I do it, how I work, working with others, do I want it, will I grow. Rules: relevance, not time order; pause and clarify if needed.',
+      text: 'Interviews: Harbour Bank (screen, done), Block Labs (technical), Synergix (final round). Tell me about yourself, about 60 seconds. Present: final-year computer science. Past: booking app, 120 weekly users; coding club data project. Future: why this employer. They\'re checking: can I do it, how I work, working with others, do I want it, will I grow. Rules: relevance, not time order; pause and clarify if needed.',
       hotspots: [
-        { phrase: 'Savanna Bank (screen, done)', note: 'Lesson 1: four minutes, two skipped questions.' },
+        { phrase: 'Harbour Bank (screen, done)', note: 'Lesson 1: four minutes, two skipped questions.' },
         { phrase: 'about 60 seconds', note: 'Lesson 4: present, past, future.' },
         { phrase: 'booking app, 120 weekly users', note: 'Lesson 6: one number makes it concrete.' },
         { phrase: 'They\'re checking', note: 'Lesson 3: most questions are one of five in disguise.' },
@@ -94,8 +94,8 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What\'s the next interview on the card?',
         options: [
-          { text: 'Mtaa Labs, a technical interview' },
-          { text: 'Savanna Bank again', why: 'That one is done.' },
+          { text: 'Block Labs, a technical interview' },
+          { text: 'Harbour Bank again', why: 'That one is done.' },
           { text: 'Synergix', why: 'That\'s the final one.' },
         ],
         answer: 0,

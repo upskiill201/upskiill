@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Avoiding vs addressing',
-  summary: 'Three days of avoiding Femi felt safe. Grace adds up what it actually cost: messages, delays and a team walking on eggshells. Then she imagines a five-minute conversation.',
+  summary: 'Three days of avoiding Finn felt safe. Grace adds up what it actually cost: messages, delays and a team walking on eggshells. Then she imagines a five-minute conversation.',
   minutes: 12,
   outcomes: [
     'See the hidden costs of avoiding a conflict',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Three days of avoiding vs five minutes of addressing',
       before: {
         label: 'Avoiding',
-        text: 'Grace writes to Femi only in the team channel, formally.\nShe skips the step 3 design review "because she\'s busy".\nFemi rebuilds step 3 without her research notes, and gets part of it wrong.\nPriya notices. The team tiptoes.\nNothing about the original comment has been said.',
+        text: 'Grace writes to Finn only in the team channel, formally.\nShe skips the step 3 design review "because she\'s busy".\nFinn rebuilds step 3 without her research notes, and gets part of it wrong.\nPriya notices. The team tiptoes.\nNothing about the original comment has been said.',
       },
       after: {
         label: 'Addressing',
-        text: 'Grace: "Femi, have you got five minutes? What you said in stand-up stung. I know the delay is stressful. Can we work out step 3 together so it doesn\'t happen again?"\nFemi: "Yeah... I shouldn\'t have said that in front of everyone. I\'m stressed about the 14th."\nThey book an hour on step 3 that afternoon.',
+        text: 'Grace: "Finn, have you got five minutes? What you said in stand-up stung. I know the delay is stressful. Can we work out step 3 together so it doesn\'t happen again?"\nFinn: "Yeah... I shouldn\'t have said that in front of everyone. I\'m stressed about the 14th."\nThey book an hour on step 3 that afternoon.',
       },
       notes: [
         'Avoiding feels safe today and costs more every day after.',
@@ -46,12 +46,12 @@ const lesson: OriginalLesson = {
           { text: 'Step 3 rebuilt without her notes', group: 0 },
           { text: 'An hour booked together on step 3', group: 1 },
           { text: 'The team tiptoeing', group: 0 },
-          { text: 'Femi explaining his stress', group: 1 },
+          { text: 'Finn explaining his stress', group: 1 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'What went wrong while Grace was avoiding Femi?',
+        prompt: 'What went wrong while Grace was avoiding Finn?',
         options: [
           { text: 'Nothing', why: 'The work suffered.' },
           { text: 'He rebuilt step 3 without her notes and got part of it wrong' },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Grace\'s opener would start a fight?',
         lines: [
-          'Femi, have you got five minutes?',
+          'Finn, have you got five minutes?',
           'What you said in stand-up stung.',
           'You always blame everyone else.',
           'Can we work out step 3 together?',
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many minutes did Grace ask Femi for?',
+        prompt: 'How many minutes did Grace ask Finn for?',
         answers: ['5', 'five'],
         placeholder: 'A number',
       },

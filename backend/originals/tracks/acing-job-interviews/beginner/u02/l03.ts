@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: '"Why us?"',
-  summary: 'Remi\'s old answer to "why do you want to work here?" could fit any company in Nairobi. His new one could only fit Mtaa Labs.',
+  summary: 'Remi\'s old answer to "why do you want to work here?" could fit any company in Toronto. His new one could only fit Block Labs.',
   minutes: 11,
   outcomes: [
     'Write a specific answer to "why us?"',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Researched',
-        text: '"I used your app last night and liked how light it is on a slow phone. I read Wanjiru\'s post on that. I grew up helping in my uncle\'s shop, so building for 3,000 shop owners is exactly the kind of problem I want to work on, especially as you grow into Mombasa."',
+        text: '"I used your app last night and liked how light it is on a slow phone. I read Whitney\'s post on that. I grew up helping in my uncle\'s shop, so building for 3,000 shop owners is exactly the kind of problem I want to work on, especially as you grow into Sudbury."',
       },
       notes: [
         'A strong "why us?" is specific: only true of this company.',
@@ -36,16 +36,16 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Why Mtaa Labs?',
+    scenario: 'Why Block Labs?',
     items: [
       {
         kind: 'sortGroups',
-        prompt: 'Specific to Mtaa Labs, or generic?',
+        prompt: 'Specific to Block Labs, or generic?',
         groups: ['Specific', 'Generic'],
         items: [
           { text: '"Light on a slow phone"', group: 0 },
           { text: '"A great culture"', group: 1 },
-          { text: '"Growing into Mombasa"', group: 0 },
+          { text: '"Growing into Sudbury"', group: 0 },
           { text: '"A good opportunity for my career"', group: 1 },
         ],
       },
@@ -112,8 +112,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Which city is Mtaa Labs expanding into?',
-        answers: ['Mombasa', 'mombasa'],
+        prompt: 'Which city is Block Labs expanding into?',
+        answers: ['Sudbury', 'mombasa'],
         placeholder: 'A city',
       },
       {

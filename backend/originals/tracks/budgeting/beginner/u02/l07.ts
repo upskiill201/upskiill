@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'What gets paid first',
-  summary: 'Day 17. The hall dues reminder arrives the same morning his data runs out and the football team asks for GH₵30 for new bibs. GH₵100 can\'t cover everything. What comes first?',
+  summary: 'Day 17. The hall dues reminder arrives the same morning his data runs out and the football team asks for $30 for new bibs. $100 can\'t cover everything. What comes first?',
   minutes: 11,
   outcomes: [
     'Rank costs when money can\'t cover everything',
@@ -15,10 +15,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Day 17. Yaw paid back GH₵100 of the GH₵200, so Kofi has about GH₵140. Then three requests in one morning: hall dues GH₵20, data GH₵20, football bibs GH₵30. Plus food.', replies: ['Can\'t he just pay all of it?'] },
-        { tey: 'He could, and then have GH₵70 for food for 13 days. That\'s the trap: paying whoever asks first, or loudest.', replies: ['So how do you choose?'] },
+        { tey: 'Day 17. Max paid back $100 of the $200, so Niko has about $140. Then three requests in one morning: hall dues $20, data $20, football bibs $30. Plus food.', replies: ['Can\'t he just pay all of it?'] },
+        { tey: 'He could, and then have $70 for food for 13 days. That\'s the trap: paying whoever asks first, or loudest.', replies: ['So how do you choose?'] },
         { tey: 'Use an order. First: the things that keep you alive and safe. Food, water, medicine, a safe place to sleep.', replies: ['Then?'] },
-        { tey: 'Second: the things that keep your income or studies going. For Kofi: data for the class portal, printing his lab report, getting to class. Third: costs with a real penalty if late, like dues with a fine, or a debt.', replies: ['And the bibs?'] },
+        { tey: 'Second: the things that keep your income or studies going. For Niko: data for the class portal, printing his lab report, getting to class. Third: costs with a real penalty if late, like dues with a fine, or a debt.', replies: ['And the bibs?'] },
         { tey: 'Fourth: everything else. Wants, extras, nice-to-haves. The bibs can wait. A kind "not this month, next month I\'m in" usually lands fine.', replies: ['What if someone gets annoyed?'] },
         { tey: 'Some will. But people respect "I\'m sorting my money out" far more than you\'d think. And no friendship is worth not eating for.' },
       ],
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Which level is each of Kofi\'s costs?',
+        prompt: 'Which level is each of Niko\'s costs?',
         groups: ['1: Alive and safe', '2: Studies going', '4: Everything else'],
         items: [
           { text: 'Food for the next 13 days', group: 0 },
@@ -61,8 +61,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'Bro, the team needs GH₵30 for bibs today. You\'re in, right?',
-        prompt: 'Kofi\'s best reply?',
+        message: 'Bro, the team needs $30 for bibs today. You\'re in, right?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Sure, here.', why: 'It comes straight out of his food money.' },
           { text: 'Not this month, I\'m sorting my money out. Next month I\'m in, promise.' },
@@ -72,8 +72,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵140 − dues GH₵20 − data GH₵20. How much is left for food and everything else?',
-        answers: ['100', 'GH₵100', '100 cedis'],
+        prompt: '$140 − dues $20 − data $20. How much is left for food and everything else?',
+        answers: ['100', '$100'],
         placeholder: 'A number',
       },
       {
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Buy food staples for the week.',
           'Pay for data for the class portal.',
-          'Chip in GH₵50 for a friend\'s birthday cake before buying food.',
+          'Chip in $50 for a friend\'s birthday cake before buying food.',
         ],
         bug: 2,
         fix: 'Buy food first; offer to help with the cake next month, or contribute time instead.',
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi feels guilty saying no to the team. What\'s the healthiest thought?',
+        prompt: 'Niko feels guilty saying no to the team. What\'s the healthiest thought?',
         options: [
           { text: '"I\'m a bad friend."', why: 'Saying "not this month" while sorting out money isn\'t bad friendship.' },
           { text: '"I\'ll pay and skip meals."', why: 'That swaps a want for a need. The wrong way round.' },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'When level 1 can\'t be covered',
     summary: 'If you can\'t cover food, medicine or a safe place to stay, that\'s not a budgeting problem; it\'s a reason to ask for help now. Talk to family, your school\'s student support or welfare office, or a trusted community group. Asking early is a strength.',
   },
-  notes: 'Story numbers (fictional): day 17, Yaw repays GH₵100 of 200; Kofi ~GH₵140 (63 + 100 − spending to day 17 ≈ 23). Hall dues 20 (fine if late), data 20, bibs 30.',
+  notes: 'Story numbers (fictional): day 17, Max repays $100 of 200; Niko ~$140 (63 + 100 − spending to day 17 ≈ 23). Hall dues 20 (fine if late), data 20, bibs 30.',
 };
 
 export default lesson;

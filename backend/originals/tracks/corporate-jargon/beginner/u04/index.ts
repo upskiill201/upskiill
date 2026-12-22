@@ -21,13 +21,13 @@ import l19 from './l19';
 import l20 from './l20';
 
 /**
- * Chapter 4 — "Yo, Mr Kamau". Remi's fourth week: the lift, the "hey bro"
- * message, Mrs Achieng's lesson in register, and Remi's first proper message
+ * Chapter 4 — "Yo, Mr Berg". Remi's fourth week: the lift, the "hey bro"
+ * message, Mrs Petrova's lesson in register, and Remi's first proper message
  * to the CEO. Outline: docs/originals/corporate-jargon-beginner-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u04',
-  title: '"Yo, Mr Kamau"',
+  title: '"Yo, Mr Berg"',
   marker: 'Week 4',
   story: 'Remi greets the CEO in the lift with one word. The wrong one.',
   goal: 'Switch from casual to professional English when it matters.',

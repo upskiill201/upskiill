@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 9. Tap to explore: interview card v2, Mtaa Labs. */
+/** Chapter 2 · Lesson 9. Tap to explore: interview card v2, Block Labs. */
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Interview card v2',
-  summary: 'Monday, 10:45 p.m. Remi\'s interview card for Mtaa Labs. One hour of research, on one page. Tap each line.',
+  summary: 'Monday, 10:45 p.m. Remi\'s interview card for Block Labs. One hour of research, on one page. Tap each line.',
   minutes: 11,
   outcomes: [
     'Turn research into an interview card',
@@ -14,10 +14,10 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Remi\'s interview card v2: Mtaa Labs',
-      text: 'Facts: delivery tracking for 3,000 shop owners; first funding round; expanding to Mombasa. Interviewer: Wanjiru, CTO, wrote about slow phones. Why us: light app on slow phones, my uncle\'s shop, building for small businesses. Must-haves: JavaScript (booking app), Git (club repo), communication (club talks). Honest gap: React Native, keen to learn. Questions: a great first month? biggest challenge? Swahili for shop owners? Set-up: books, window, earphones, hotspot.',
+      title: 'Remi\'s interview card v2: Block Labs',
+      text: 'Facts: delivery tracking for 3,000 shop owners; first funding round; expanding to Sudbury. Interviewer: Whitney, CTO, wrote about slow phones. Why us: light app on slow phones, my uncle\'s shop, building for small businesses. Must-haves: JavaScript (booking app), Git (club repo), communication (club talks). Honest gap: React Native, keen to learn. Questions: a great first month? biggest challenge? French for shop owners? Set-up: books, window, earphones, hotspot.',
       hotspots: [
-        { phrase: 'expanding to Mombasa', note: 'Lesson 2: ten minutes of company research.' },
+        { phrase: 'expanding to Sudbury', note: 'Lesson 2: ten minutes of company research.' },
         { phrase: 'wrote about slow phones', note: 'Lesson 2: public, relevant work is fine to mention.' },
         { phrase: 'Why us:', note: 'Lesson 3: only true of this company, linked to Remi\'s life.' },
         { phrase: 'Honest gap: React Native', note: 'Lesson 4: be honest about nice-to-haves.' },
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'A new life story', why: 'The one-minute answer stays.' },
           { text: 'Company-specific research, evidence for must-haves, questions and set-up' },
-          { text: 'Nothing', why: 'v2 adds research for Mtaa Labs.' },
+          { text: 'Nothing', why: 'v2 adds research for Block Labs.' },
         ],
         answer: 1,
       },
@@ -65,9 +65,9 @@ const lesson: OriginalLesson = {
         prompt: 'From the research, or from Remi\'s own life?',
         groups: ['Research', 'His own life'],
         items: [
-          { text: 'Expanding to Mombasa', group: 0 },
+          { text: 'Expanding to Sudbury', group: 0 },
           { text: 'Uncle\'s shop', group: 1 },
-          { text: 'Wanjiru\'s post', group: 0 },
+          { text: 'Whitney\'s post', group: 0 },
           { text: 'Booking app', group: 1 },
         ],
       },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is "Swahili for shop owners?" a strong question?',
+        prompt: 'Why is "French for shop owners?" a strong question?',
         options: [
           { text: 'It criticises them', why: 'It\'s framed as curiosity.' },
           { text: 'It comes from using the app and shows he thinks about users' },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many shop owners use Mtaa Labs, according to the card?',
+        prompt: 'How many shop owners use Block Labs, according to the card?',
         answers: ['3000', '3,000'],
         placeholder: 'A number',
       },

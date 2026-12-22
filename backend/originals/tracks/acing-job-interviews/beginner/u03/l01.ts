@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"Tell me about a time..."',
-  summary: 'Wanjiru asks: "Tell me about a time you disagreed with a teammate." Remi has a perfect story, the database argument in his group project, and it comes out as a tangle.',
+  summary: 'Whitney asks: "Tell me about a time you disagreed with a teammate." Remi has a perfect story, the database argument in his group project, and it comes out as a tangle.',
   minutes: 11,
   outcomes: [
     'Recognise behavioural questions',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: '"Tell me about a time you disagreed with a teammate." Remi remembers Kevin, who wanted to rewrite their project from scratch.' },
         { speaker: 'remi', text: '"So, Kevin... well, it was third year... the database was, um... we kind of sorted it out? It was fine in the end."' },
-        { speaker: 'narrator', text: 'Wanjiru waits. "What did you do, specifically?" Remi can\'t remember the details under pressure.' },
+        { speaker: 'narrator', text: 'Whitney waits. "What did you do, specifically?" Remi can\'t remember the details under pressure.' },
         { speaker: 'ada', text: '(that evening) That\'s a great story told badly. You need it ready: what happened, what you did, how it ended.' },
         { speaker: 'tey', text: 'This chapter: STAR, a bank of six stories, numbers, honesty, and why interviewers ask about the past.' },
       ],
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Wanjiru ask when Remi\'s answer was vague?',
+        prompt: 'What did Whitney ask when Remi\'s answer was vague?',
         options: [
           { text: '"Who is Kevin?"', why: 'She wanted his actions.' },
           { text: '"What did you do, specifically?"' },

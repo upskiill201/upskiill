@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       title: 'Five common stages',
       steps: [
         { title: '1. Application', body: 'Your CV and form. Checking: do you meet the basic requirements?' },
-        { title: '2. Screen', body: 'A short call, often with a recruiter. Checking: can you explain yourself clearly, and are you genuinely interested? Savanna Bank\'s call was this.' },
-        { title: '3. Skills test or technical interview', body: 'A task, test or problem. Checking: can you actually do the work? Mtaa Labs will ask Remi to solve a coding problem.' },
+        { title: '2. Screen', body: 'A short call, often with a recruiter. Checking: can you explain yourself clearly, and are you genuinely interested? Harbour Bank\'s call was this.' },
+        { title: '3. Skills test or technical interview', body: 'A task, test or problem. Checking: can you actually do the work? Block Labs will ask Remi to solve a coding problem.' },
         { title: '4. Final round', body: 'Panels, group exercises, senior people. Checking: how you think, work with others and fit the team. Synergix runs an assessment day.' },
         { title: '5. Offer and references', body: 'They check references and make an offer. You can ask questions and, sometimes, negotiate.' },
       ],
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What was Savanna Bank\'s phone call?',
+        prompt: 'What was Harbour Bank\'s phone call?',
         options: [
           { text: 'A final round', why: 'It was the first call.' },
           { text: 'An offer', why: 'It was an early check.' },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         prompt: "Ada's best reply?",
         options: [
           { text: 'Yes, same answers everywhere.', why: 'Each stage checks something different.' },
-          { text: 'No. Screens test clarity and interest. Mtaa Labs tests skills. Synergix tests how you think with others. Prepare for each.' },
+          { text: 'No. Screens test clarity and interest. Block Labs tests skills. Synergix tests how you think with others. Prepare for each.' },
           { text: 'Don\'t prepare, just be yourself.', why: 'Be yourself, prepared.' },
         ],
         answer: 1,

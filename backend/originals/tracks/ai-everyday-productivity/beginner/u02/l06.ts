@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Remove the private details', body: 'Before pasting, Lucía deletes her name, the landlord\'s name, ID numbers and the bank account. The AI doesn\'t need them to read the rules.' },
         { title: '2. Ask for a plain summary', body: '"Summarise this lease for a tenant in 10 bullet points, in plain Spanish." Now she knows the shape of it.' },
-        { title: '3. Ask for the money and the dates', body: '"List every fee, deadline and penalty, with the clause number for each." Out come: a two-month deposit (clause 6), a MX$3,000 "maintenance fee" (clause 14), and a guarantor requirement (clause 9).' },
+        { title: '3. Ask for the money and the dates', body: '"List every fee, deadline and penalty, with the clause number for each." Out come: a two-month deposit (clause 6), a $300 "maintenance fee" (clause 14), and a guarantor requirement (clause 9).' },
         { title: '4. Read those clauses herself', body: 'She opens clause 14. The fee is charged every year, not once. The summary had missed that. This is why she reads the parts that cost money.' },
         { title: '5. Turn it into questions', body: '"What should I ask the landlord about clauses 6, 9 and 14?" She gets a list to send before Friday.' },
         { title: '6. Know the limits', body: 'AI helps her understand. It isn\'t a lawyer. For a big or unusual contract, a lawyer or a tenants\' advice service is worth it.' },
@@ -53,11 +53,11 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of the AI\'s summary turned out to be misleading?',
         lines: [
           'Deposit: two months\' rent (clause 6).',
-          'Maintenance fee: MX$3,000, one time (clause 14).',
+          'Maintenance fee: $300, one time (clause 14).',
           'A guarantor is required (clause 9).',
         ],
         bug: 1,
-        fix: 'MX$3,000 every year.',
+        fix: '$300 every year.',
         explanation: 'Reading clause 14 herself showed the fee repeats yearly. The summary missed it.',
       },
       {
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         message: 'I never read contracts. I ask AI "is this OK?" and sign.',
         prompt: 'Lucía\'s reply?',
         options: [
-          { text: 'Same, it\'s faster.', why: 'Clause 14 would have cost her MX$3,000 a year.' },
+          { text: 'Same, it\'s faster.', why: 'Clause 14 would have cost her $300 a year.' },
           { text: 'AI can\'t read contracts.', why: 'It can help a lot; it just can\'t be the final check.' },
           { text: 'The summary missed a yearly fee in mine. Use AI to find the money parts, then read them yourself.' },
         ],
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Clause 6', 'Two-month deposit'],
           ['Clause 9', 'A guarantor is required'],
-          ['Clause 14', 'MX$3,000 fee, every year'],
+          ['Clause 14', '$300 fee, every year'],
           ['Step 6', 'AI isn\'t a lawyer'],
         ],
       },
@@ -112,8 +112,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much is the yearly maintenance fee, in pesos? (A number.)',
-        answers: ['3000', '3,000', 'MX$3,000', 'MX$3000'],
+        prompt: 'How much is the yearly maintenance fee, in dollars? (A number.)',
+        answers: ['300', '$300'],
         placeholder: 'A number',
       },
       {

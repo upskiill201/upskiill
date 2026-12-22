@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Which is better?', why: 'No criteria.' },
           { text: 'The 8:45 option is great, right?', why: 'Leading.' },
-          { text: 'Compare these 3 options. Must have: Abuela hears live music. Important: under MX$1,500 extra. I like the 8:45 idea: argue against it.' },
+          { text: 'Compare these 3 options. Must have: Abuela hears live music. Important: under $150 extra. I like the 8:45 idea: argue against it.' },
         ],
         answer: 2,
       },

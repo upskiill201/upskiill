@@ -8,7 +8,7 @@ const R = 'Write is_at_risk in board/rules.py. At risk: placed on Friday from 2 
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Limits: what not to touch',
-  summary: 'With the date fixed, the rule tests pass. But the agent still "tidies up" Zanele\'s report and breaks her test. One sentence of limits stops it.',
+  summary: 'With the date fixed, the rule tests pass. But the agent still "tidies up" Yuna\'s report and breaks her test. One sentence of limits stops it.',
   minutes: 12,
   outcomes: [
     'Know why agents change files you didn\'t mention',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Agents like to be helpful. Asked to write one function, they often "improve" nearby code too: renaming things, reformatting files, tidying imports. Without limits, the practice agent renames Zanele\'s <code>deliveries_by_city</code> to <code>count_by_city</code>, and her report test breaks.</p><p>Limits say what the agent may and may not touch. Two styles:</p><ul><li><strong>Allow list</strong>: "Only change board/rules.py." Everything else is off limits. Safest.</li><li><strong>Deny list</strong>: "Don\'t change board/report.py." Protects one file; everything else is still open.</li></ul><p>Other limits worth writing:</p><ul><li>"Don\'t change the tests."</li><li>"Don\'t add new packages."</li><li>"Don\'t rename anything."</li></ul><p>Then <strong>check</strong>: <code>change.files_touched</code> must match what you allowed. A limit you don\'t check is just a hope.</p>',
+      html: '<p>Agents like to be helpful. Asked to write one function, they often "improve" nearby code too: renaming things, reformatting files, tidying imports. Without limits, the practice agent renames Yuna\'s <code>deliveries_by_city</code> to <code>count_by_city</code>, and her report test breaks.</p><p>Limits say what the agent may and may not touch. Two styles:</p><ul><li><strong>Allow list</strong>: "Only change board/rules.py." Everything else is off limits. Safest.</li><li><strong>Deny list</strong>: "Don\'t change board/report.py." Protects one file; everything else is still open.</li></ul><p>Other limits worth writing:</p><ul><li>"Don\'t change the tests."</li><li>"Don\'t add new packages."</li><li>"Don\'t rename anything."</li></ul><p>Then <strong>check</strong>: <code>change.files_touched</code> must match what you allowed. A limit you don\'t check is just a hope.</p>',
     },
     {
       kind: 'tryIt',
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the limit to what it protects.',
         pairs: [
           ['Only change board/rules.py', 'Every other file'],
-          ['Don\'t change board/report.py', 'Zanele\'s report'],
+          ['Don\'t change board/report.py', 'Yuna\'s report'],
           ['Don\'t change the tests', 'The test files'],
         ],
       },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'It improved the report function name. Isn\'t that helpful?',
-        prompt: "Zanele's best reply?",
+        prompt: "Yuna's best reply?",
         options: [
           { text: 'Yes, rename everything.', why: 'Other code depends on the old name.' },
           { text: 'Names don\'t matter.', why: 'Code that uses the old name breaks.' },

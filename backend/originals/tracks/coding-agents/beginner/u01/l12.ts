@@ -8,7 +8,7 @@ const START = `from teyro_agent import Project, PracticeAgent\n\nproject = Proje
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Run it yourself',
-  summary: 'The tests pass with Felix\'s brief. Zanele isn\'t convinced: "Show me which of my deliveries it flags." Remi runs the rule on the real sample, and checks the list with her.',
+  summary: 'The tests pass with Felix\'s brief. Yuna isn\'t convinced: "Show me which of my deliveries it flags." Remi runs the rule on the real sample, and checks the list with her.',
   minutes: 12,
   outcomes: [
     'Load and call the project\'s own code',
@@ -24,21 +24,21 @@ const lesson: OriginalLesson = {
         { speaker: 'zanele', text: 'Tests are your examples. Show me MY deliveries. Which ones does it flag?' },
         { speaker: 'narrator', text: 'Remi loads the sample data and runs is_at_risk on every delivery. Six of twelve come back flagged.' },
         { speaker: 'zanele', text: 'D-1008: Friday at exactly 2 p.m. Yes, that one waits all weekend. D-1007, Friday morning, 140 km: no, that goes out the same day. Good.' },
-        { speaker: 'felix', text: 'That\'s the step most people skip. Tests passing means it does what the tests say. Running it on real data with Zanele means it does what she means.' },
+        { speaker: 'felix', text: 'That\'s the step most people skip. Tests passing means it does what the tests say. Running it on real data with Yuna means it does what she means.' },
       ],
       choice: {
         prompt: 'The tests pass. What should Remi do next?',
         options: [
-          { text: 'Run the rule on the real sample and check the list with Zanele.', outcome: 'Right. She spots in seconds whether the flags make sense.', best: true },
+          { text: 'Run the rule on the real sample and check the list with Yuna.', outcome: 'Right. She spots in seconds whether the flags make sense.', best: true },
           { text: 'Ship it: the tests pass.', outcome: 'The tests only cover six examples. Real data has cases nobody wrote a test for.' },
-          { text: 'Ask the agent whether the list looks right.', outcome: 'The agent doesn\'t know Synergix\'s deliveries. Zanele does.' },
+          { text: 'Ask the agent whether the list looks right.', outcome: 'The agent doesn\'t know Synergix\'s deliveries. Yuna does.' },
         ],
       },
     },
     {
       kind: 'tryIt',
       title: 'Flag the sample deliveries',
-      caption: 'The agent\'s rule, on Zanele\'s data.',
+      caption: 'The agent\'s rule, on Yuna\'s data.',
       code: START + '\nrows = data.load_deliveries()\nfor row in rows:\n    if rules.is_at_risk(row):\n        print(row["order_id"], row["placed_at"], row["city"], row["distance_km"], "km")\n',
       challenge: 'Print the deliveries that are NOT at risk instead.',
     },
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why run the rule on real data when the tests already pass?',
         options: [
           { text: 'Tests are usually wrong', why: 'They\'re useful, just limited to the cases written.' },
-          { text: 'Tests check a few examples; real data shows whether it does what Zanele means' },
+          { text: 'Tests check a few examples; real data shows whether it does what Yuna means' },
           { text: 'To make it faster', why: 'It\'s about correctness, not speed.' },
         ],
         answer: 1,
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Zanele checked the list in seconds because she knows the data. Who is "Zanele" for your own work?',
+    prompt: 'Yuna checked the list in seconds because she knows the data. Who is "Yuna" for your own work?',
     starters: ['For my work, it\'s...', 'They\'d spot...'],
   },
   deepen: {

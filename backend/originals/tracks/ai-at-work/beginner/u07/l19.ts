@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which point catches this?',
         groups: ['Clean', 'Formulas'],
         items: [
-          { text: '"makola " with a space', group: 0 },
+          { text: '"union market " with a space', group: 0 },
           { text: 'A range stopping at row 2500', group: 1 },
           { text: 'Mixed date formats', group: 0 },
           { text: 'A typed-in total', group: 1 },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Voice and phone assistants',
-  summary: 'Tolu spends half his day at Makola market on his phone. Voice AI could help him a lot, and also embarrass him in front of a shop owner. Tey explains how to use it well.',
+  summary: 'Toni spends half his day at Union Market on his phone. Voice AI could help him a lot, and also embarrass him in front of a shop owner. Tey explains how to use it well.',
   minutes: 12,
   outcomes: [
     'Use voice AI for notes and quick drafts',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Voice is great when your hands are busy. Tolu can say his visit notes out loud after each shop and get a tidy summary.', replies: ['What else?'] },
+        { tey: 'Voice is great when your hands are busy. Toni can say his visit notes out loud after each shop and get a tidy summary.', replies: ['What else?'] },
         { tey: 'Drafting quick messages, asking how-to questions, even practising a conversation. Many assistants now have voice modes.', replies: ['Any risks?'] },
         { tey: 'Three. People around you can hear, so no customer details aloud in a busy market. Voice typing mishears names and numbers. And voice memos are still data: same rules about what goes in.', replies: ['So what\'s the habit?'] },
         { tey: 'Speak notes in private or quietly, use shop IDs instead of names, and always read the text back before you send it.' },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu uses voice AI at the market.',
+    scenario: 'Toni uses voice AI at the market.',
     items: [
       {
         kind: 'sortGroups',
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which voice note is safest?',
         options: [
-          { text: '"Ama Mensah, phone 024 555 0101, ID GHA-123, wants a refund."', why: 'Personal details aloud.' },
+          { text: '"Zoe Mendes, phone 617 555 0101, ID JAM-123, wants a refund."', why: 'Personal details aloud.' },
           { text: '"Shop S-14 wants a refund for Tuesday. Follow up Thursday."' },
           { text: '"Remember the thing."', why: 'Too vague.' },
         ],
@@ -105,9 +105,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tolu\'s voice note.',
+        prompt: 'Build Toni\'s voice note.',
         tiles: ['Shop', 'S-14', 'wants', 'a', 'refund'],
-        distractors: ['Ama'],
+        distractors: ['Zoe'],
       },
       {
         kind: 'typeAnswer',
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Tolu\'s voice note habit.',
+        prompt: 'Order Toni\'s voice note habit.',
         lines: ['Step away from customers', 'Speak notes using shop IDs', 'Let AI tidy them', 'Read back before saving or sending'],
       },
       {

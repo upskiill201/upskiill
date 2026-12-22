@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: write less',
-  summary: 'Two-line readers, six principles, five cuts and the four-part update. A quick check before Zanele finds out why she writes so much.',
+  summary: 'Two-line readers, six principles, five cuts and the four-part update. A quick check before Yuna finds out why she writes so much.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Cut a message to what matters', 'Write a four-part update'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week two',
       beats: [
-        { speaker: 'narrator', text: 'Zanele sends the week-2 update: 110 words. Mr Kamau replies in four minutes: "Good. Keep going. Fix the driver contracts."' },
+        { speaker: 'narrator', text: 'Yuna sends the week-2 update: 110 words. Mr Berg replies in four minutes: "Good. Keep going. Fix the driver contracts."' },
         { speaker: 'achieng', text: 'Three short sentences. From him, that\'s a love letter.' },
       ],
     },
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'A colleague sent me 2,000 words asking for one number.',
-        prompt: "Mrs Achieng's best reply?",
+        prompt: "Mrs Petrova's best reply?",
         options: [
           { text: 'Reply with 3,000 words.', why: 'Model the short version.' },
           { text: 'Reply with the number in the first line. And maybe send them this course.' },
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many words was Zanele\'s week-2 update?',
+        prompt: 'How many words was Yuna\'s week-2 update?',
         answers: ['110'],
         placeholder: 'A number',
       },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many minutes did Mr Kamau take to reply to week 2?',
+        prompt: 'How many minutes did Mr Berg take to reply to week 2?',
         answers: ['4', 'four'],
         placeholder: 'A number',
       },

@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Grace\'s ward rules v1',
       text: 'Rule 1: Silence is not peace. Rule 2: Triage first: risk, issue, relationship, time. Rule 3: Talk early, privately, briefly. Rule 4: Argue about the work, never the person. Rule 5: Five awkward minutes beat three days of dread.',
       hotspots: [
-        { phrase: 'Silence is not peace', note: 'Lesson 1: three days of avoiding Femi, and the team noticed.' },
+        { phrase: 'Silence is not peace', note: 'Lesson 1: three days of avoiding Finn, and the team noticed.' },
         { phrase: 'Triage first', note: 'Lesson 8: choose the mode that fits, not the default.' },
         { phrase: 'Talk early, privately, briefly', note: 'Lesson 3: what happened, how it felt, what you\'d like next.' },
         { phrase: 'Argue about the work, never the person', note: 'Lesson 4: relationship conflict hurts teams.' },

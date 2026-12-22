@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Unit Challenge: launch month',
-  summary: 'From Tolu\'s three pages of notes to launch morning at Makola market, with a bank delay in the middle. Every Unit 6 skill, under pressure.',
+  summary: 'From Toni\'s three pages of notes to launch morning at Union Market, with a bank delay in the middle. Every Unit 6 skill, under pressure.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   xp: 30,
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Week 1. Tolu\'s three pages of notes.',
+    scenario: 'Week 1. Toni\'s three pages of notes.',
     items: [
       {
         kind: 'mcq',
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Book a call with the bank (10 min)', group: 0 },
           { text: 'Bank?', group: 1 },
-          { text: 'List 60 Makola shops (1 hr)', group: 0 },
+          { text: 'List 60 Union Market shops (1 hr)', group: 0 },
           { text: 'Shops', group: 1 },
         ],
       },
@@ -60,9 +60,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Week 2. Which plan row has an ownership problem?',
-        lines: ['Flyers: Tolu, 25 Aug', 'Settlement: Ada, 20 Aug', 'Support rota: everyone', 'Banner: Tolu, 22 Aug'],
+        lines: ['Flyers: Toni, 25 Aug', 'Settlement: Ada, 20 Aug', 'Support rota: everyone', 'Banner: Toni, 22 Aug'],
         bug: 2,
-        fix: 'Support rota: Tolu owns; Ada helps.',
+        fix: 'Support rota: Toni owns; Ada helps.',
         explanation: '"Everyone" means no one.',
       },
       {
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         prompt: 'Week 2, Monday. Sort the tasks.',
         groups: ['Do now', 'Schedule', 'Drop'],
         items: [
-          { text: 'Budget to Tobi by Thursday', group: 0 },
+          { text: 'Budget to Toby by Thursday', group: 0 },
           { text: 'Pilot review template', group: 1 },
           { text: 'Rename old files', group: 2 },
           { text: 'Fix the sign-up form', group: 0 },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Week 2. Order Tolu\'s sign-up checklist test.',
+        prompt: 'Week 2. Order Toni\'s sign-up checklist test.',
         lines: ['Write out the process', 'Ask AI for easy-to-miss steps', 'Try it at one shop', 'Trim it'],
       },
       {
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Yes, it\'s off.', why: 'There are options.' },
-          { text: 'Not off. We\'re taking two options to Tobi today: on time with manual daily settlement, or two weeks later. Decision tonight.' },
+          { text: 'Not off. We\'re taking two options to Toby today: on time with manual daily settlement, or two weeks later. Decision tonight.' },
           { text: 'What delay?', why: 'Don\'t hide it.' },
         ],
         answer: 1,
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Week 3, Friday. Complete Tolu\'s status.',
-        template: 'Status: [[1]]. Settlement delayed; manual settlement agreed. Help needed: Tobi to [[2]] the extra bank fee.',
+        prompt: 'Week 3, Friday. Complete Toni\'s status.',
+        template: 'Status: [[1]]. Settlement delayed; manual settlement agreed. Help needed: Toby to [[2]] the extra bank fee.',
         blanks: [['amber', 'Amber'], ['approve']],
         distractors: ['green', 'ignore'],
       },

@@ -24,14 +24,14 @@ import l20 from './l20';
  * Chapter 2 — The brief. Why vague briefs fail, the goal in one sentence, inputs
  * and outputs, examples beat descriptions, limits, "done when", asking for
  * questions, three briefs compared, writing for a reader with no context, turning
- * Zanele's words into rules, edge cases, length, the date-format guess, common
+ * Yuna's words into rules, edge cases, length, the date-format guess, common
  * mistakes and reading someone else's brief. Climax: Brief v1.
  */
 const unit: OriginalUnit = {
   key: 'u02',
   title: 'The brief',
   marker: 'Brief v1',
-  story: 'Zanele explains what "at risk" means. Remi\'s second brief is better, and the agent still guesses the date format.',
+  story: 'Yuna explains what "at risk" means. Remi\'s second brief is better, and the agent still guesses the date format.',
   goal: 'Write a brief with a goal, inputs and outputs, examples, limits and a finish line.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

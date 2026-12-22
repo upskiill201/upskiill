@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 12 — Turning Zanele's words into rules. */
+/** Chapter 2 · Lesson 12 — Turning Yuna's words into rules. */
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Words into rules',
-  summary: 'Zanele says it the way people talk: "Friday afternoons, weekends, the far ones." Remi has to turn each phrase into something exact enough to code, and check every one with her.',
+  summary: 'Yuna says it the way people talk: "Friday afternoons, weekends, the far ones." Remi has to turn each phrase into something exact enough to code, and check every one with her.',
   minutes: 12,
   outcomes: [
     'Turn everyday phrases into exact rules',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         { speaker: 'tey', text: 'Three fuzzy phrases, three exact rules: Friday from 14:00, Saturday, over 150 km. Each one came from asking "exactly what?"' },
       ],
       choice: {
-        prompt: 'Zanele says "the far ones". What should Remi do?',
+        prompt: 'Yuna says "the far ones". What should Remi do?',
         options: [
           { text: 'Ask for a number, and where it comes from.', outcome: 'Right. "Over 150 km, where the late rate jumps" is exact and has a reason.', best: true },
           { text: 'Pick a number himself, say 100 km.', outcome: 'That\'s exactly what the agent did. A guess, now with Remi\'s name on it.' },
@@ -62,13 +62,13 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Sundays are never late', why: 'There are simply no Sunday orders.' },
           { text: 'Synergix doesn\'t take orders on Sundays' },
-          { text: 'Remi forgot it', why: 'He asked, and Zanele explained.' },
+          { text: 'Remi forgot it', why: 'He asked, and Yuna explained.' },
         ],
         answer: 1,
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match Zanele\'s words to the exact rule.',
+        prompt: 'Match Yuna\'s words to the exact rule.',
         pairs: [
           ['Friday afternoons', 'Friday from 14:00'],
           ['Weekends', 'Saturday only'],
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
     title: 'Rules with reasons',
     summary: 'A rule plus its reason ("over 150 km, where the late rate jumps") is easier to trust and to change later. Chapter 7 keeps reasons like this in the project\'s instruction file.',
   },
-  notes: 'Story facts for the course: last van leaves at 14:00 on Fridays; Synergix takes no orders on Sundays; 150 km is where the late rate jumps (Zanele\'s analysis). Practice project tests: Friday 15:00 at risk, Friday 11:00 fine, Saturday at risk, 180 km at risk, 120 km fine.',
+  notes: 'Story facts for the course: last van leaves at 14:00 on Fridays; Synergix takes no orders on Sundays; 150 km is where the late rate jumps (Yuna\'s analysis). Practice project tests: Friday 15:00 at risk, Friday 11:00 fine, Saturday at risk, 180 km at risk, 120 km fine.',
 };
 
 export default lesson;

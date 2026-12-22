@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         message: 'What happens with my blank-distance rows now?',
         prompt: "Remi's best reply?",
         options: [
-          { text: 'They\'re skipped.', why: 'Zanele asked for them to be flagged.' },
+          { text: 'They\'re skipped.', why: 'Yuna asked for them to be flagged.' },
           { text: 'No idea.', why: 'He tested it in lesson 13.' },
           { text: 'They\'re flagged at risk, so someone checks them, as you asked. Before, one blank row crashed the whole list.' },
         ],

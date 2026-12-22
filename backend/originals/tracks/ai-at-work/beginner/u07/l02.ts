@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Formulas, explained',
-  summary: 'Tolu\'s old sheet is full of formulas nobody understands. AI is excellent at explaining them in plain words, piece by piece.',
+  summary: 'Toni\'s old sheet is full of formulas nobody understands. AI is excellent at explaining them in plain words, piece by piece.',
   minutes: 12,
   outcomes: [
     'Ask AI to explain a formula piece by piece',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Here\'s a formula from Tolu\'s sheet: =SUMIF(E:E,"completed",C:C). Looks scary?', replies: ['Very'] },
+        { tey: 'Here\'s a formula from Toni\'s sheet: =SUMIF(E:E,"completed",C:C). Looks scary?', replies: ['Very'] },
         { tey: 'Ask AI: "Explain this formula piece by piece, in plain words." You\'ll get: look down column E; wherever it says "completed", add up the number in column C on that row.', replies: ['Oh. That\'s simple.'] },
         { tey: 'Most formulas are. A few to know: SUM adds a range. COUNTIF counts rows that match a rule. SUMIF adds only the rows that match.', replies: ['How do I know the explanation is right?'] },
         { tey: 'Test it on three rows you can check in your head. If the formula gives what you expect, you understand it.' },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada is decoding Tolu\'s old sheet.',
+    scenario: 'Ada is decoding Toni\'s old sheet.',
     items: [
       {
         kind: 'matchPairs',
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         prompt: 'SUMIF or COUNTIF?',
         groups: ['SUMIF', 'COUNTIF'],
         items: [
-          { text: 'Total GHS from Makola shops', group: 0 },
+          { text: 'Total dollars from Union Market shops', group: 0 },
           { text: 'How many payments failed', group: 1 },
           { text: 'Total of completed payments', group: 0 },
           { text: 'How many shops paid by card', group: 1 },

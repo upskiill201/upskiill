@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Budgets are for rich people (and other myths)',
-  summary: 'Kofi thinks budgets are for people with money to spare, and that writing things down won\'t change anything. Efua, who gets less than him and is never broke, disagrees. Who\'s right?',
+  summary: 'Niko thinks budgets are for people with money to spare, and that writing things down won\'t change anything. Emma, who gets less than him and is never broke, disagrees. Who\'s right?',
   minutes: 10,
   outcomes: [
     'Bust five common myths about budgeting',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Budgets are only useful when you have lots of money.',
           isFact: false,
-          explain: 'Myth. The less you have, the more each cedi matters, and the more a plan helps. A small income has less room for leaks.',
+          explain: 'Myth. The less you have, the more each dollar matters, and the more a plan helps. A small income has less room for leaks.',
         },
         {
           text: 'Writing down what you spend tends to change how you spend.',
@@ -32,22 +32,22 @@ const lesson: OriginalLesson = {
         {
           text: 'Most people can say roughly where their money went last month without checking.',
           isFact: false,
-          explain: 'Myth. Small, frequent payments are easy to forget, and paying by phone makes them even easier to miss. Kofi is not unusual.',
+          explain: 'Myth. Small, frequent payments are easy to forget, and paying by phone makes them even easier to miss. Niko is not unusual.',
         },
         {
           text: 'You need a special app or spreadsheet to budget.',
           isFact: false,
-          explain: 'Myth. Efua uses a notebook. Your phone\'s notes app works. The tool matters far less than looking at it every week.',
+          explain: 'Myth. Emma uses a notebook. Your phone\'s notes app works. The tool matters far less than looking at it every week.',
         },
       ],
     },
     {
       kind: 'story',
-      title: 'Efua\'s notebook',
+      title: 'Emma\'s notebook',
       beats: [
-        { speaker: 'narrator', text: 'The library, day 13. Efua, Kofi\'s classmate from Accra, now in Pharmacy, is writing in a small green notebook.' },
+        { speaker: 'narrator', text: 'The library, day 13. Emma, Niko\'s classmate from Denver, now in Pharmacy, is writing in a small green notebook.' },
         { speaker: 'kofi', text: 'Budgets are for people with money. When you\'re broke, there\'s nothing to budget.' },
-        { speaker: 'efua', text: 'My allowance is GH₵1,100. Yours is GH₵1,500. Which of us is broke on day 13?' },
+        { speaker: 'efua', text: 'My allowance is $1,100. Yours is $1,500. Which of us is broke on day 13?' },
       ],
     },
     {
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi vs Efua.',
+    scenario: 'Niko vs Emma.',
     items: [
       {
         kind: 'mcq',
@@ -82,17 +82,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Efua gets GH₵1,100 a month and Kofi gets GH₵1,500. How much more does Kofi get?',
-        answers: ['400', 'GH₵400', '400 cedis'],
+        prompt: 'Emma gets $1,100 a month and Niko gets $1,500. How much more does Niko get?',
+        answers: ['400', '$400'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'kofi',
         message: 'I don\'t need a budget. I\'ll just spend less next month.',
-        prompt: 'Efua\'s best reply?',
+        prompt: 'Emma\'s best reply?',
         options: [
-          { text: 'Fine, good luck.', why: 'True to Efua\'s dry style, but it doesn\'t help him see the problem.' },
+          { text: 'Fine, good luck.', why: 'True to Emma\'s dry style, but it doesn\'t help him see the problem.' },
           { text: 'Less on what? You don\'t know where it went yet. Find that out, then decide.' },
           { text: 'You should stop eating out completely.', why: 'He doesn\'t know yet that food is the leak. Guessing the fix before finding the cause is how plans fail.' },
         ],
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Efua gets less than Kofi but isn\'t broke. What is the most likely reason?',
+        prompt: 'Emma gets less than Niko but isn\'t broke. What is the most likely reason?',
         options: [
           { text: 'She never buys anything', why: 'She buys food, data and the odd treat like everyone. She just knows where it\'s going.' },
           { text: 'Her money is easier to spend', why: 'Same city, same prices, same phone payments.' },
@@ -127,11 +127,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which belief in Kofi\'s head is the myth?',
+        prompt: 'Which belief in Niko\'s head is the myth?',
         lines: [
-          'Mum sends GH₵1,500 a month.',
+          'Mum sends $1,500 a month.',
           'I\'ll budget once I earn more.',
-          'Efua writes down what she spends.',
+          'Emma writes down what she spends.',
         ],
         bug: 1,
         fix: 'I\'ll budget now, with what I have.',
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which tool will help Kofi most?',
+        prompt: 'Which tool will help Niko most?',
         options: [
           { text: 'Whichever one he will actually look at every week' },
           { text: 'The most expensive budgeting app', why: 'Cost and features don\'t matter if it sits unopened.' },
@@ -162,7 +162,7 @@ const lesson: OriginalLesson = {
     title: 'The study behind "write it down"',
     summary: 'Harkin et al. (2016, Psychological Bulletin) combined 138 studies with nearly 20,000 people. Keeping track of progress made people more likely to reach their goals, and the effect was stronger when the progress was recorded or reported, not just thought about.',
   },
-  notes: 'Harkin, B., Webb, T. L., Chang, B. P. I., et al. (2016). Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence. Psychological Bulletin, 142(2), 198–229. 138 studies, N = 19,951; effects larger when progress was physically recorded or reported. Efua allowance GH₵1,100 (fictional). Efua per CAST.md (course-only, Study Smarter), now Pharmacy at KNUST.',
+  notes: 'Harkin, B., Webb, T. L., Chang, B. P. I., et al. (2016). Does monitoring goal progress promote goal attainment? A meta-analysis of the experimental evidence. Psychological Bulletin, 142(2), 198–229. 138 studies, N = 19,951; effects larger when progress was physically recorded or reported. Emma allowance $1,100 (fictional). Emma per CAST.md (course-only, Study Smarter), now Pharmacy at KNUST.',
 };
 
 export default lesson;

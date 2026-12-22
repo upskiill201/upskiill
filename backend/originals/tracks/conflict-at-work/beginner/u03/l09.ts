@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
         { phrase: 'Writing has no voice', note: 'Lesson 2: writers expect about 78% accuracy; readers get about 56%.' },
         { phrase: 'Only the bottom rung is a fact', note: 'Lesson 3: the ladder of inference.' },
         { phrase: 'Do both ways', note: 'Lesson 4: own my impact, ask about their intent.' },
-        { phrase: 'If it reads as off, ask lightly', note: 'Lesson 8: the habit Grace and Femi agreed.' },
+        { phrase: 'If it reads as off, ask lightly', note: 'Lesson 8: the habit Grace and Finn agreed.' },
       ],
     },
     {

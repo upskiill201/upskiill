@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada is checking the facts in the Ghana launch plan.',
+    scenario: 'Ada is checking the facts in the Jamaica launch plan.',
     items: [
       {
         kind: 'mcq',
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
         groups: ['Changes often', 'Fairly stable'],
         items: [
           { text: 'Mobile money transfer fees', group: 0 },
-          { text: 'The capital of Ghana', group: 1 },
+          { text: 'The capital of Jamaica', group: 1 },
           { text: 'Exchange rates', group: 0 },
           { text: 'How a percentage works', group: 1 },
           { text: 'Who is CEO of a company', group: 0 },
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'The plan says transfer fees in Ghana are 1%. Is that current?',
+        message: 'The plan says transfer fees in Jamaica are 1%. Is that current?',
         prompt: 'What should Ada do?',
         options: [
           { text: 'Say yes; the AI is up to date.', why: 'It may be using old data.' },
@@ -90,10 +90,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line most needs a date check?',
         lines: [
-          'Ghana\'s capital is Accra',
+          'Jamaica\'s capital is Kingston',
           'Mobile money transfer fee: 1%',
           'Our app supports English',
-          'Launch region: Greater Accra',
+          'Launch region: Greater Kingston',
         ],
         bug: 1,
         fix: 'Mobile money transfer fee: (checked today on the provider\'s page)',

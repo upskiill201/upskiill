@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
           { text: '"Returns within 60 days"', group: 0 },
           { text: '"Return or exchange within 7 days of delivery"', group: 1 },
           { text: '"Probably yes" to men\'s shoes', group: 0 },
-          { text: '"Delivery is free on orders over ₹999"', group: 1 },
+          { text: '"Delivery is free on orders over $100"', group: 1 },
         ],
       },
       {

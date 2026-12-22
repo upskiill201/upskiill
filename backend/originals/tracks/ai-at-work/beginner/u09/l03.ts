@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Thanks and one-line summary', body: '"Thanks for the call. We agreed how to make this right for the shops."' },
         { title: '2. Decisions', body: '"We\'ll refund all fees for Monday and visit every affected shop this week."' },
-        { title: '3. Actions with owners and dates', body: '"Tolu: visits by Friday. Ada: bank alert in place by Wednesday."' },
+        { title: '3. Actions with owners and dates', body: '"Toni: visits by Friday. Ada: bank alert in place by Wednesday."' },
         { title: '4. Open questions', body: '"Carmen to confirm whether shops want a text message too."' },
         { title: '5. Next contact', body: '"I\'ll send an update Thursday at 4pm."' },
         { title: 'With AI', body: 'Paste your call notes: "Draft a follow-up in these five parts. Only include what we agreed." Then check every promise before sending.' },
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in the AI draft wasn\'t agreed on the call?',
         lines: [
           'Refund all fees for Monday',
-          'Tolu visits every affected shop by Friday',
+          'Toni visits every affected shop by Friday',
           'We guarantee this will never happen again',
           'Next update Thursday 4pm',
         ],
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         prompt: 'Clear action, or vague?',
         groups: ['Clear', 'Vague'],
         items: [
-          { text: 'Tolu: visit affected shops by Friday', group: 0 },
+          { text: 'Toni: visit affected shops by Friday', group: 0 },
           { text: 'We\'ll look into it', group: 1 },
           { text: 'Ada: bank alert by Wednesday', group: 0 },
           { text: 'Someone will follow up', group: 1 },
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the part to Ada\'s line.',
         pairs: [
           ['Decision', 'Refund fees for Monday'],
-          ['Action', 'Tolu: visits by Friday'],
+          ['Action', 'Toni: visits by Friday'],
           ['Open question', 'Do shops want a text message?'],
           ['Next contact', 'Update Thursday 4pm'],
         ],

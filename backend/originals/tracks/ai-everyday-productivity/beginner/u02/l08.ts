@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Lucía: needs, options, trade-offs, checks',
-        text: 'Prompt: "I live alone in a small flat with low water pressure, wash about 3 times a week, and have up to MX$9,000. Give me 3 types of machine that fit, the trade-offs of each, and what I should check in the shop or the reviews before buying."\n\nReply: 1) Compact front-loader: uses less water, fits small spaces, slower cycles. 2) Top-loader: often cheaper and fast, but may use more water. 3) Washer-dryer: saves space, but can be pricier and dry slowly. Check: the size against your space, the water pressure it needs, the warranty, and current prices in shops.',
+        text: 'Prompt: "I live alone in a small flat with low water pressure, wash about 3 times a week, and have up to $900. Give me 3 types of machine that fit, the trade-offs of each, and what I should check in the shop or the reviews before buying."\n\nReply: 1) Compact front-loader: uses less water, fits small spaces, slower cycles. 2) Top-loader: often cheaper and fast, but may use more water. 3) Washer-dryer: saves space, but can be pricier and dry slowly. Check: the size against your space, the water pressure it needs, the warranty, and current prices in shops.',
       },
       notes: [
         '"Best" became "best for me": she gave her space, water, habits and budget.',
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Best" with no situation means "best in general", which is often the priciest' },
           { text: 'AI works for the shops', why: 'It had no information about his needs.' },
-          { text: 'Washing machines are all expensive', why: 'Lucía\'s answer fits MX$9,000.' },
+          { text: 'Washing machines are all expensive', why: 'Lucía\'s answer fits $900.' },
         ],
         answer: 0,
       },
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the part of Lucía\'s prompt to what it gave her.',
         pairs: [
           ['"Small flat, low water pressure"', 'Machines that fit her flat'],
-          ['"Up to MX$9,000"', 'Nothing she can\'t afford'],
+          ['"Up to $900"', 'Nothing she can\'t afford'],
           ['"3 types and the trade-offs"', 'A choice, not a verdict'],
           ['"What should I check?"', 'A shopping plan'],
         ],
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         groups: ['Good', 'Weak'],
         items: [
           { text: 'Best phone?', group: 1 },
-          { text: 'Which 3 phone types suit someone who mostly takes photos, under MX$6,000, and what should I check?', group: 0 },
+          { text: 'Which 3 phone types suit someone who mostly takes photos, under $600, and what should I check?', group: 0 },
           { text: 'Best city to live in?', group: 1 },
           { text: 'What are the trade-offs between a gym and running outside for someone with 30 minutes a day?', group: 0 },
         ],
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Best gym in Mexico City?', why: 'No situation.' },
           { text: 'Which gym is cheapest?', why: 'Cheap isn\'t her only need, and prices change.' },
-          { text: 'I want to get fit, work near Colonia Juárez, train 3 mornings a week, budget MX$800 a month. What types of gym or class fit, trade-offs, and what should I ask on a trial visit?' },
+          { text: 'I want to get fit, work near Colonia Juárez, train 3 mornings a week, budget $80 a month. What types of gym or class fit, trade-offs, and what should I ask on a trial visit?' },
         ],
         answer: 2,
       },

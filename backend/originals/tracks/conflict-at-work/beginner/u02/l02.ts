@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         prompt: "Grace's best first reply?",
         options: [
           { text: '"It\'s not my fault!"', why: 'Defending escalates.' },
-          { text: '"Calm down, Femi."', why: 'That usually makes it worse.' },
+          { text: '"Calm down, Finn."', why: 'That usually makes it worse.' },
           { text: '"I know. The timing is awful, with the 14th so close."' },
         ],
         answer: 2,

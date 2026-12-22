@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'story',
-      title: 'Voice note from Lagos',
+      title: 'Voice note from Boston',
       beats: [
         { speaker: 'ada', text: 'This is my favourite trick. When I don\'t know what matters, I let it interview me. It\'s like a good assistant who asks before guessing.' },
         { speaker: 'lucia', text: 'It asked about transport for Tía Carmela. I would have forgotten her at the hotel.' },

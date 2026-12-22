@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Can you add a big number about Ghana\'s fintech market to slide 2? Any number.',
+        message: 'Can you add a big number about Jamaica\'s fintech market to slide 2? Any number.',
         prompt: 'Best reply?',
         options: [
           { text: 'Sure, I\'ll ask the AI for one.', why: 'Without a source, that risks another invented figure.' },
@@ -95,8 +95,8 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which request is the most honest way to get a statistic?',
         options: [
-          { text: 'Give me a statistic about mobile money in Ghana.', why: 'Invites an invented figure.' },
-          { text: 'Find statistics about mobile money in Ghana with sources I can open. Say "unsure" if you can\'t name a real source.' },
+          { text: 'Give me a statistic about mobile money in Jamaica.', why: 'Invites an invented figure.' },
+          { text: 'Find statistics about mobile money in Jamaica with sources I can open. Say "unsure" if you can\'t name a real source.' },
           { text: 'Give me the most impressive number you can.', why: 'Rewards invention.' },
         ],
         answer: 1,
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which step in the AI\'s working is a guess?',
-        lines: ['You told me: launch in Accra', 'I assumed: 3,000 users', 'Then: 3,000 x 10% = 300 tickets', 'So: 3 agents'],
+        lines: ['You told me: launch in Kingston', 'I assumed: 3,000 users', 'Then: 3,000 x 10% = 300 tickets', 'So: 3 agents'],
         bug: 1,
         fix: 'Replace it with Lucía\'s forecast.',
         explanation: 'The AI says "I assumed". Check that first.',

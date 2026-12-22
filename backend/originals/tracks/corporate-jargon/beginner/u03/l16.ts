@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Same letters, different meanings',
-  summary: 'Zanele reads "the PM wants the PR by 3 p.m." and panics: why does the Prime Minister want a press release? It was the product manager. And a pull request.',
+  summary: 'Yuna reads "the PM wants the PR by 3 p.m." and panics: why does the Prime Minister want a press release? It was the product manager. And a pull request.',
   minutes: 11,
   outcomes: [
     'Know the common acronyms that have more than one meaning',
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'zanele', text: 'Remi. The PM wants the PR by 3. Which PM? The Prime Minister?? What did we DO?' },
         { speaker: 'remi', text: 'It\'s from the tech channel. PM = Felix\'s product manager. PR = his pull request. They\'re reviewing code.' },
-        { speaker: 'zanele', text: 'Oh. I almost called Mrs Achieng.' },
+        { speaker: 'zanele', text: 'Oh. I almost called Mrs Petrova.' },
         { speaker: 'tey', text: "Same letters, different floor. Context does most of the work: who sent it, which team, what they were talking about. When it doesn't, ask." },
       ],
     },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s notes. Which one is wrong?',
+        prompt: 'Yuna\'s notes. Which one is wrong?',
         lines: [
           'PM can mean project manager or product manager.',
           'CS can mean customer service or computer science.',
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Remi\'s calming message to Zanele.',
+        prompt: 'Build Remi\'s calming message to Yuna.',
         tiles: ['It\'s', 'the', 'product', 'manager,', 'not', 'the', 'Prime', 'Minister.'],
         distractors: ['PR'],
       },

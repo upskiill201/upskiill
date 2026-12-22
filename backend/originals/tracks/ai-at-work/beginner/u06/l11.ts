@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         '<p>Psychologist Gary Klein popularised the <strong>pre-mortem</strong>: before starting, imagine it\'s three months from now and the project has failed. Then write down why.</p>' +
         '<p>It works because imagining a failure as certain makes reasons easier to find. A 1989 study by Mitchell, Russo and Pennington found that this "prospective hindsight" increased people\'s ability to identify reasons for an outcome by about <strong>30%</strong>.</p>' +
         '<h3>With AI</h3>' +
-        '<p><em>"It\'s December. Our 3-month pilot with 50 shops in Makola market failed. Write the 8 most likely reasons why."</em></p>' +
+        '<p><em>"It\'s December. Our 3-month pilot with 50 shops in Union Market failed. Write the 8 most likely reasons why."</em></p>' +
         '<p>Then rank each reason: <strong>how likely</strong> and <strong>how bad</strong>. Act on the ones high on both: give each an owner and a step to prevent it.</p>',
     },
     {
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu runs a pre-mortem on the pilot.',
+    scenario: 'Toni runs a pre-mortem on the pilot.',
     items: [
       {
         kind: 'mcq',
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which request gets the most honest risks?',
         options: [
           { text: 'What could go wrong with our pilot?', why: 'Tends to get polite, generic answers.' },
-          { text: 'It\'s December. Our 3-month pilot with 50 Makola shops failed. Write the 8 most likely reasons why.' },
+          { text: 'It\'s December. Our 3-month pilot with 50 Union Market shops failed. Write the 8 most likely reasons why.' },
           { text: 'Will our pilot succeed?', why: 'It can\'t know.' },
         ],
         answer: 1,
@@ -101,13 +101,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which top risk has no action?',
         lines: [
-          'Shops stop using it: weekly visits (Tolu)',
+          'Shops stop using it: weekly visits (Toni)',
           'Slow settlement: written agreement (Ada)',
           'Support unanswered: we\'ll see what happens',
-          'Fraud: ID check on sign-up (Tolu)',
+          'Fraud: ID check on sign-up (Toni)',
         ],
         bug: 2,
-        fix: 'Support unanswered: named person on the line each day (Tolu).',
+        fix: 'Support unanswered: named person on the line each day (Toni).',
         explanation: 'A top risk needs an owner and a step.',
       },
       {

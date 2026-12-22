@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'A simple cost table in five steps',
       steps: [
-        { title: '1. List every cost', body: 'Flyers, banner, Tolu\'s travel, the bank\'s manual settlement fee, support phone credit.' },
+        { title: '1. List every cost', body: 'Flyers, banner, Toni\'s travel, the bank\'s manual settlement fee, support phone credit.' },
         { title: '2. Ask AI what\'s missing', body: '"Here are the costs of a 3-month market pilot. What costs are commonly forgotten?" (Staff time? Phones? Refunds?)' },
         { title: '3. One row per cost, one column per month', body: 'Then a total column. Use SUM formulas, not typed totals.' },
         { title: '4. Divide by what matters', body: 'Total cost / 50 shops = cost per shop. Total cost / payments = cost per payment.' },
@@ -39,8 +39,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The pilot cost 15,000 GHS for 50 shops. What\'s the cost per shop?',
-        answers: ['300', '300 GHS'],
+        prompt: 'The pilot cost $15,000 for 50 shops. What\'s the cost per shop?',
+        answers: ['300', '$300'],
         placeholder: 'A number',
       },
       {
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Is the 300 GHS per shop final?',
+        message: 'Is the $300 per shop final?',
         prompt: 'The bank fee isn\'t invoiced yet. Best reply?',
         options: [
           { text: 'Yes, final.', why: 'Part of it is an estimate.' },
@@ -98,13 +98,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in the cost table is a problem?',
         lines: [
-          'Flyers: 600 GHS (invoiced)',
-          'Banner: 400 GHS (invoiced)',
-          'Bank settlement fee: 4,000 GHS',
+          'Flyers: $600 (invoiced)',
+          'Banner: $400 (invoiced)',
+          'Bank settlement fee: $4,000',
           'Total: =SUM(B2:B4)',
         ],
         bug: 2,
-        fix: 'Bank settlement fee: 4,000 GHS (estimate)',
+        fix: 'Bank settlement fee: $4,000 (estimate)',
         explanation: 'Not invoiced yet, so it must be labelled as an estimate.',
       },
       {
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '15,000 GHS total over 3 months. Cost per month?',
+        prompt: '$15,000 total over 3 months. Cost per month?',
         answers: ['5000', '5,000'],
         placeholder: 'A number',
       },

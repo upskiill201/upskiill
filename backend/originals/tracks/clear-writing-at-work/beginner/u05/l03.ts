@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Saying no in writing',
-  summary: 'Brian asks Zanele to build a weekly 12-page dashboard for every depot, starting Friday. She\'s fixing Nairobi\'s drivers. Her first reply says yes without saying yes. Her second says no clearly.',
+  summary: 'Brian asks Yuna to build a weekly 12-page dashboard for every depot, starting Friday. She\'s fixing Toronto\'s drivers. Her first reply says yes without saying yes. Her second says no clearly.',
   minutes: 12,
   outcomes: [
     'Say no clearly and kindly in writing',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Second draft',
-        text: '"Hi Brian,\nI can\'t start the depot dashboards this Friday. Until Nairobi\'s drivers are fixed, that has to come first.\nWhat I can do: a one-page weekly summary for all three depots from 14 July, using the same headings as the board report.\nWould that work?\nZanele"',
+        text: '"Hi Brian,\nI can\'t start the depot dashboards this Friday. Until Toronto\'s drivers are fixed, that has to come first.\nWhat I can do: a one-page weekly summary for all three depots from 14 July, using the same headings as the board report.\nWould that work?\nYuna"',
       },
       notes: [
         'The no is in the first line, in plain words.',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the part of the reply to its job.',
         pairs: [
           ['"I can\'t start this Friday."', 'The no'],
-          ['"Nairobi has to come first."', 'The reason'],
+          ['"Toronto has to come first."', 'The reason'],
           ['"A one-page weekly summary from 14 July"', 'The alternative'],
           ['"Would that work?"', 'The question'],
         ],
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'Saying no to Brian feels risky. He\'s senior to me.',
-        prompt: "Mrs Achieng\'s best reply?",
+        prompt: "Mrs Petrova\'s best reply?",
         options: [
           { text: 'Then just do both.', why: 'She\'d do both badly.' },
           { text: 'A vague yes is riskier: on Friday he\'ll have nothing. A clear no with an offer lets him plan.' },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'From when does Zanele offer the weekly summary?',
+        prompt: 'From when does Yuna offer the weekly summary?',
         options: [
           { text: 'This Friday', why: 'That\'s what she said no to.' },
           { text: 'Next year', why: '14 July.' },
@@ -106,10 +106,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line weakens Zanele\'s no?',
+        prompt: 'Which line weakens Yuna\'s no?',
         lines: [
           'I can\'t start the depot dashboards this Friday.',
-          'Until Nairobi\'s drivers are fixed, that has to come first.',
+          'Until Toronto\'s drivers are fixed, that has to come first.',
           'But maybe I could squeeze it in somehow, if it\'s really important?',
           'What I can do: a one-page weekly summary from 14 July.',
         ],

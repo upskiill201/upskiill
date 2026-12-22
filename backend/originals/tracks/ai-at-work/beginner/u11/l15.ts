@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Checkpoint 3. Tobi wants proof AI is worth it.', replies: ['Ready'] },
+        { tey: 'Checkpoint 3. Toby wants proof AI is worth it.', replies: ['Ready'] },
         { tey: 'Warm-up: what must you include when timing an AI task?', replies: ['The checking time'] },
         { tey: 'Always. Go.' },
       ],

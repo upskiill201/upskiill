@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Helping a new colleague get set up',
-  summary: 'Tolu keeps asking Ada the same questions. Instead of answering one at a time, she uses AI to turn her answers into a simple "first two weeks" guide.',
+  summary: 'Toni keeps asking Ada the same questions. Instead of answering one at a time, she uses AI to turn her answers into a simple "first two weeks" guide.',
   minutes: 12,
   outcomes: [
     'Turn scattered answers into a starter guide',
@@ -15,8 +15,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Tolu has asked Ada "where\'s the shared drive?" three times. Not his fault: nobody wrote it down.', replies: ['So write it down?'] },
-        { tey: 'Yes, and AI makes it quick. Ada pastes her chat answers to Tolu and asks: "Turn these into a one-page guide for a new colleague\'s first two weeks."', replies: ['How should it be organised?'] },
+        { tey: 'Toni has asked Ada "where\'s the shared drive?" three times. Not his fault: nobody wrote it down.', replies: ['So write it down?'] },
+        { tey: 'Yes, and AI makes it quick. Ada pastes her chat answers to Toni and asks: "Turn these into a one-page guide for a new colleague\'s first two weeks."', replies: ['How should it be organised?'] },
         { tey: 'By when you need it: day one (logins, people), week one (tools, how we work), week two (the project). Plus "who to ask for what".', replies: ['Anything to watch out for?'] },
         { tey: 'Two things. Never paste passwords into the AI or the guide; link to how to request access instead. And check every link and name before sharing.' },
       ],
@@ -28,11 +28,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada writes a starter guide for Tolu.',
+    scenario: 'Ada writes a starter guide for Toni.',
     items: [
       {
         kind: 'orderLines',
-        prompt: 'Order the guide by when Tolu needs it.',
+        prompt: 'Order the guide by when Toni needs it.',
         lines: ['Day one: logins and people', 'Week one: tools and how we work', 'Week two: the project', 'Who to ask for what'],
       },
       {
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line must come out of the guide?',
         lines: [
           'Day one: request laptop access from IT',
-          'Day one: meet Tobi (manager) and Ada (buddy)',
+          'Day one: meet Toby (manager) and Ada (buddy)',
           'Week one: the bank portal login is pilot2024!',
           'Week two: read the pilot brief',
         ],
@@ -103,14 +103,14 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the question to who to ask.',
         pairs: [
-          ['Expenses', 'Tobi'],
+          ['Expenses', 'Toby'],
           ['Pilot research', 'Ada'],
           ['Laptop and logins', 'IT'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many times had Tolu asked about the shared drive?',
+        prompt: 'How many times had Toni asked about the shared drive?',
         answers: ['3', 'three'],
         placeholder: 'A number',
       },
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What should Ada do after Tolu\'s first two weeks?',
+        prompt: 'What should Ada do after Toni\'s first two weeks?',
         options: [
           { text: 'Ask what was missing, and update the guide' },
           { text: 'Delete it', why: 'The next newcomer needs it.' },

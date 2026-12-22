@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Plain checklist v3',
-  summary: 'Zanele adds the point-first checks to her list. Five new lines about asks, subjects and replies. Tap each one.',
+  summary: 'Yuna adds the point-first checks to her list. Five new lines about asks, subjects and replies. Tap each one.',
   minutes: 11,
   outcomes: [
     'Add point-first checks to your checklist',
@@ -14,13 +14,13 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Zanele\'s plain checklist v3',
+      title: 'Yuna\'s plain checklist v3',
       text: 'Checks 1 to 10, plus: 11. Can I finish "I need them to..."? 12. Is the ask in the subject and the first line? 13. BLUF: bottom line, why, cost, next? 14. Is it easy to reply: closed question or options, deadline with reason, attachments? 15. One ask, or numbered asks with the urgent one first?',
       hotspots: [
-        { phrase: '"I need them to..."', note: 'Lesson 1: Mrs Achieng\'s question.' },
+        { phrase: '"I need them to..."', note: 'Lesson 1: Mrs Petrova\'s question.' },
         { phrase: 'in the subject and the first line', note: 'Lesson 4: a subject that works unopened.' },
         { phrase: 'BLUF', note: 'Lesson 2: bottom line up front.' },
-        { phrase: 'easy to reply', note: 'Lesson 6: Emeka\'s template.' },
+        { phrase: 'easy to reply', note: 'Lesson 6: Enzo\'s template.' },
         { phrase: 'numbered asks with the urgent one first', note: 'Lesson 7: Brian\'s seven questions.' },
       ],
     },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'Fifteen checks? For one email?',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'Yes, every email, even "thanks".', why: 'Match effort to stakes.' },
           { text: 'Only for emails that matter. And most checks take a second once they\'re a habit.' },

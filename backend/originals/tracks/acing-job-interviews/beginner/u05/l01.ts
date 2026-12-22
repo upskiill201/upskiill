@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Assessment day',
-  summary: 'Synergix, Monday, 9 a.m. Five candidates, one group exercise, then a panel with Brian Otieno, who speaks almost entirely in jargon. Remi\'s hands are shaking. Next to him sits a candidate called Zanele.',
+  summary: 'Synergix, Monday, 9 a.m. Five candidates, one group exercise, then a panel with Brian Walsh, who speaks almost entirely in jargon. Remi\'s hands are shaking. Next to him sits a candidate called Yuna.',
   minutes: 11,
   outcomes: [
     'Know what a final round usually involves',
@@ -16,17 +16,17 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday, 9 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'Synergix, Nairobi. Five candidates. The task: "Our delivery partner is late one in three times. Propose a plan in 30 minutes."' },
+        { speaker: 'narrator', text: 'Synergix, Toronto. Five candidates. The task: "Our delivery partner is late one in three times. Propose a plan in 30 minutes."' },
         { speaker: 'zanele', text: '(quietly, to Remi) My hands are cold. Are yours?' },
         { speaker: 'remi', text: 'Shaking. I keep telling myself I\'m excited.' },
         { speaker: 'narrator', text: 'One candidate, Brian K, starts talking at once and doesn\'t stop. Two others say nothing.' },
-        { speaker: 'narrator', text: 'After lunch: a panel with Brian Otieno, Head of Strategy & Operations. "So, let\'s deep-dive your value-add."' },
+        { speaker: 'narrator', text: 'After lunch: a panel with Brian Walsh, Head of Strategy & Operations. "So, let\'s deep-dive your value-add."' },
         { speaker: 'tey', text: 'This chapter: nerves, group exercises, final-round questions, following up, and what to do with an offer, or a no.' },
       ],
       choice: {
         prompt: 'In the group exercise, one candidate is talking over everyone. What should Remi do?',
         options: [
-          { text: 'Build on a good point, then invite a quiet candidate in: "Zanele, you mentioned data earlier?"', outcome: 'Strong. Assessors watch for people who help the group, not just themselves.', best: true },
+          { text: 'Build on a good point, then invite a quiet candidate in: "Yuna, you mentioned data earlier?"', outcome: 'Strong. Assessors watch for people who help the group, not just themselves.', best: true },
           { text: 'Talk louder than him', outcome: 'Now two people are dominating. Assessors notice.' },
           { text: 'Stay silent to be polite', outcome: 'Then the assessors have nothing to score.' },
         ],
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Brian Otieno says "deep-dive your value-add". What should Remi do if he\'s unsure what it means?',
+        prompt: 'Brian Walsh says "deep-dive your value-add". What should Remi do if he\'s unsure what it means?',
         options: [
           { text: 'Ask: "Do you mean what I\'d bring to the team?"' },
           { text: 'Nod and guess', why: 'Clarifying is better.' },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Assessment centres',
     summary: 'Many graduate and internship programmes use assessment days with group tasks, case exercises and panels. They\'re designed to see how you work, not just how you talk about work.',
   },
-  notes: 'Fictional assessment day at Synergix; Brian Otieno (Head of Strategy & Ops, CAST.md) and Zanele (the other intern in Corporate Jargon). The delivery case foreshadows Data Science for Beginners.',
+  notes: 'Fictional assessment day at Synergix; Brian Otieno (Head of Strategy & Ops, CAST.md) and Yuna (the other intern in Corporate Jargon). The delivery case foreshadows Data Science for Beginners.',
 };
 
 export default lesson;

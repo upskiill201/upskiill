@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'The board will think a one-pager is lazy.',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'Let\'s pad it to twelve pages.', why: 'Length isn\'t credibility.' },
           { text: 'The board doesn\'t care.', why: 'Answer the worry.' },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order how Zanele answers Brian\'s worry.',
+        prompt: 'Order how Yuna answers Brian\'s worry.',
         lines: ['Agree the work matters', 'Point to the appendices', 'Show page one', 'Offer to walk the board through it'],
       },
       {

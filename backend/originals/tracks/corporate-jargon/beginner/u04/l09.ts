@@ -107,14 +107,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s email. Which "sorry" should go?',
+        prompt: 'Yuna\'s email. Which "sorry" should go?',
         lines: [
-          'Sorry to bother you, Wanjiku!',
+          'Sorry to bother you, Ingrid!',
           'Could you send the October numbers?',
           'Thanks so much.',
         ],
         bug: 0,
-        fix: 'Hi Wanjiku!',
+        fix: 'Hi Ingrid!',
         explanation: 'Asking a colleague for numbers isn\'t bothering them. It\'s work.',
       },
       {

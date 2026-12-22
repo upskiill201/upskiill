@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'A deny list for one file', why: 'Everything else stays open.' },
           { text: 'An allow list: "Only change board/rules.py."' },
-          { text: 'No limit, and trust it', why: 'Then it tidies Zanele\'s report.' },
+          { text: 'No limit, and trust it', why: 'Then it tidies Yuna\'s report.' },
         ],
         answer: 1,
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'remi',
-        message: 'I wrote "Don\'t change the tests". Why did Zanele\'s test still fail?',
+        message: 'I wrote "Don\'t change the tests". Why did Yuna\'s test still fail?',
         prompt: "Felix's best reply?",
         options: [
           { text: 'The test is wrong.', why: 'It caught a real break.' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Sports jargon at work',
-  summary: 'Remi is a football fan, so "own goal" makes sense. But why does everyone keep talking about baseball, in Nairobi? A short read on the sports words offices borrowed.',
+  summary: 'Remi is a football fan, so "own goal" makes sense. But why does everyone keep talking about baseball, in Toronto? A short read on the sports words offices borrowed.',
   minutes: 12,
   outcomes: [
     'Decode common sports phrases used at work',
@@ -20,14 +20,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'check',
       question: 'Brian asks for a "ballpark figure" for the courier costs. What does he want?',
-      options: ['The exact cost to the shilling', 'The cost of a stadium', 'A rough estimate'],
+      options: ['The exact cost to the cent', 'The cost of a stadium', 'A rough estimate'],
       answer: 2,
       explanation: 'A ballpark figure is a rough number: good enough to plan with.',
     },
     {
       kind: 'story',
       beats: [
-        { speaker: 'brian', text: 'Zanele, cancelling Swift Freight was a bit of an own goal. But you stepped up to the plate and apologised to them yourself. That matters.' },
+        { speaker: 'brian', text: 'Yuna, cancelling Swift Freight was a bit of an own goal. But you stepped up to the plate and apologised to them yourself. That matters.' },
         { speaker: 'zanele', text: 'Thanks. So... the ball is in their court now?' },
         { speaker: 'brian', text: 'Exactly. We wait for their reply.' },
         { speaker: 'tey', text: "Three sports, one conversation. Football, baseball, tennis. And not a single ball in the room." },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s notes on sports jargon. Tap the wrong one.',
+        prompt: 'Yuna\'s notes on sports jargon. Tap the wrong one.',
         lines: [
           'Level playing field: everyone has a fair chance.',
           'Throw a curveball: give someone an easy, expected task.',

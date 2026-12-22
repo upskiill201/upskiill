@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Wednesday, 8pm. Ada stands in her living room with a timer. First run: 7 minutes 40. Her slot is 5.' },
         { speaker: 'ada', text: 'I keep explaining the set-up. I\'ll cut it to one sentence.' },
-        { speaker: 'narrator', text: 'Second run: 5 minutes 10. Then she types: "Act as Seun, a sharp founder who cares about cost. Ask me one hard question at a time about this deck."' },
+        { speaker: 'narrator', text: 'Second run: 5 minutes 10. Then she types: "Act as Sean, a sharp founder who cares about cost. Ask me one hard question at a time about this deck."' },
         { speaker: 'narrator', text: 'Question three: "Why should we pay for manual settlement if the bank is late again?" Ada has no answer. Yet.' },
         { speaker: 'tey', text: 'Better to find that gap tonight than tomorrow at 10am. Write the answer, say it aloud twice, then run the whole talk once more.' },
       ],
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Ada do with the question she couldn\'t answer?',
         options: [
           { text: 'Work out a short honest answer, practise saying it, and add a backup slide if needed', outcome: 'Yes. A rehearsed answer to the hardest question is worth more than another polish of the slides.', best: true },
-          { text: 'Hope Seun doesn\'t ask it', outcome: 'If the AI thought of it, Seun might too.' },
+          { text: 'Hope Sean doesn\'t ask it', outcome: 'If the AI thought of it, Sean might too.' },
           { text: 'Add three new slides about it', outcome: 'A short spoken answer, plus one backup slide at most.' },
         ],
       },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which request makes the best practice audience?',
         options: [
           { text: 'Ask me questions.', why: 'No role or focus.' },
-          { text: 'Act as Seun, a sharp founder who cares about cost. Ask me one hard question at a time about this deck, and wait for my answer before the next.' },
+          { text: 'Act as Sean, a sharp founder who cares about cost. Ask me one hard question at a time about this deck, and wait for my answer before the next.' },
           { text: 'Tell me I\'ll do great.', why: 'Comforting, not practice.' },
         ],
         answer: 1,

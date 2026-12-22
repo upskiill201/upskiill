@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What should Ada tell Tobi afterwards?',
+        prompt: 'What should Ada tell Toby afterwards?',
         options: [
           { text: 'Nothing, it\'s fixed', why: 'Managers prefer to hear it from you.' },
           { text: 'That the AI is to blame', why: 'Own it.' },

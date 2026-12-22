@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Month 3',
-  summary: 'No crisis. No GH₵63. Money in the bank. And for the first time, Kofi skips his Sunday check. By the next Sunday, the plan has quietly drifted. What does he do?',
+  summary: 'No crisis. No $63. Money in the bank. And for the first time, Niko skips his Sunday check. By the next Sunday, the plan has quietly drifted. What does he do?',
   minutes: 11,
   outcomes: [
     'Notice how budgets fade when there\'s no panic',
@@ -16,18 +16,18 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Drift',
       beats: [
-        { speaker: 'narrator', text: 'Month 3, first Sunday. Kofi has GH₵350 saved, a working phone and a full fridge shelf. He\'s tired from a match. He skips the Sunday check. "I know where everything is anyway."' },
-        { speaker: 'narrator', text: 'Second Sunday. He opens the sheet. Food out: GH₵70 over. Fun: GH₵25 over. A GH₵40 "small things" line he doesn\'t remember.' },
+        { speaker: 'narrator', text: 'Month 3, first Sunday. Niko has $350 saved, a working phone and a full fridge shelf. He\'s tired from a match. He skips the Sunday check. "I know where everything is anyway."' },
+        { speaker: 'narrator', text: 'Second Sunday. He opens the sheet. Food out: $70 over. Fun: $25 over. A $40 "small things" line he doesn\'t remember.' },
         { speaker: 'kofi', text: 'How? I wasn\'t even stressed. Nothing happened.' },
         { speaker: 'miracle', text: 'That\'s exactly how. When money\'s tight, you\'re watching. When it\'s fine, you stop. My second-year budget died in a good month, not a bad one.' },
         { speaker: 'tey', text: 'This is the real test of a budget: not surviving a crisis, but keeping going when nothing is pushing you. What now?' },
       ],
       choice: {
-        prompt: 'What should Kofi do?',
+        prompt: 'What should Niko do?',
         options: [
-          { text: 'Do the check now, rebalance the GH₵135, and set a fixed time for the check every week.', outcome: 'Yes. Ten minutes tonight fixes the drift; a fixed time makes the habit stop depending on how he feels. He picks Sunday at 8 p.m., after dinner in the hall kitchen.', best: true },
+          { text: 'Do the check now, rebalance the $135, and set a fixed time for the check every week.', outcome: 'Yes. Ten minutes tonight fixes the drift; a fixed time makes the habit stop depending on how he feels. He picks Sunday at 8 p.m., after dinner in the hall kitchen.', best: true },
           { text: 'Promise to "be more disciplined".', outcome: 'He promised himself that in month 1. Willpower fades when things feel fine. Habits don\'t need it.' },
-          { text: 'Take the GH₵135 from savings and carry on.', outcome: 'It fixes the number and teaches him that drifting is free. Next month the drift is bigger.' },
+          { text: 'Take the $135 from savings and carry on.', outcome: 'It fixes the number and teaches him that drifting is free. Next month the drift is bigger.' },
         ],
       },
     },
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Food out GH₵70 over, fun GH₵25 over, small things GH₵40. Total drift?',
-        answers: ['135', 'GH₵135', '135 cedis'],
+        prompt: 'Food out $70 over, fun $25 over, small things $40. Total drift?',
+        answers: ['135', '$135'],
         placeholder: 'A number',
       },
       {
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'No, you\'re a pro now.', why: 'That\'s what she thought in her second year. The drift proves otherwise.' },
-          { text: 'You thought you knew last Sunday too. GH₵135 says otherwise. Ten minutes a week is cheap.' },
+          { text: 'You thought you knew last Sunday too. $135 says otherwise. Ten minutes a week is cheap.' },
           { text: 'Check every day instead.', why: 'Daily checks wear people out. Weekly is enough.' },
         ],
         answer: 1,
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which fix will make the drift worse next month?',
         lines: [
           'Do the check tonight.',
-          'Rebalance the GH₵135 from flexible lines.',
+          'Rebalance the $135 from flexible lines.',
           'Cover it from savings so nothing has to change.',
           'Set Sunday 8 p.m. as check time.',
         ],
@@ -101,10 +101,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the month to what pushed Kofi.',
+        prompt: 'Match the month to what pushed Niko.',
         pairs: [
           ['Month 1', 'No plan at all'],
-          ['Month 2', 'Fear of GH₵63 again'],
+          ['Month 2', 'Fear of $63 again'],
           ['Month 3', 'Nothing: needs a habit'],
         ],
       },
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s recovery from the drift.',
+        prompt: 'Order Niko\'s recovery from the drift.',
         lines: ['Notice the drift', 'Do the check now', 'Rebalance from flexible lines', 'Fix a weekly time'],
       },
       {

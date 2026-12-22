@@ -8,7 +8,7 @@ const GOOD = 'Write is_at_risk in board/rules.py. At risk: placed on Friday from
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'The real task, written down',
-  summary: 'Remi sits with Zanele for ten minutes and writes the task down properly. Then he asks the agent if it has questions. It has six. He answers every one in the brief.',
+  summary: 'Remi sits with Yuna for ten minutes and writes the task down properly. Then he asks the agent if it has questions. It has six. He answers every one in the brief.',
   minutes: 13,
   outcomes: [
     'Turn what someone knows into a written brief',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Ten minutes with Zanele',
+      title: 'Ten minutes with Yuna',
       beats: [
         { speaker: 'zanele', text: 'At risk means: placed on Friday from 2 p.m., or any time on Saturday. Those wait all weekend. And any route over 150 km.' },
         { speaker: 'remi', text: 'What does a date look like in the data?' },
@@ -90,8 +90,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Did Zanele\'s ten minutes give Remi this, or did he still need to decide it?',
-        groups: ['From Zanele', 'Remi\'s decision'],
+        prompt: 'Did Yuna\'s ten minutes give Remi this, or did he still need to decide it?',
+        groups: ['From Yuna', 'Remi\'s decision'],
         items: [
           { text: 'Friday from 2 p.m. is at risk', group: 0 },
           { text: 'Only change board/rules.py', group: 1 },

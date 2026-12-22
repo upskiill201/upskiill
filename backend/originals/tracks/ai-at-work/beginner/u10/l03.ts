@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'The basics, in plain words',
       html:
         '<p><strong>Personal data</strong> is anything that identifies a living person: a name with a phone number, an ID number, a photo, an address, even a combination of details.</p>' +
-        '<p>Nigeria has the <strong>Nigeria Data Protection Act 2023</strong>; Ghana has the <strong>Data Protection Act 2012</strong>; Europe has the GDPR. The details differ, but core principles are similar:</p>' +
+        '<p>Brazil has the <strong>LGPD</strong>, passed in 2018; Jamaica has the <strong>Data Protection Act 2020</strong>; Europe has the GDPR. The details differ, but core principles are similar:</p>' +
         '<ul>' +
         '<li><strong>Purpose:</strong> use data only for what people were told when it was collected.</li>' +
         '<li><strong>Minimum:</strong> use only the data you actually need.</li>' +
@@ -40,8 +40,8 @@ const lesson: OriginalLesson = {
         prompt: 'Personal data, or not?',
         groups: ['Personal data', 'Not personal'],
         items: [
-          { text: 'Ama Mensah, 024 555 0101', group: 0 },
-          { text: 'Total payments in Makola last week', group: 1 },
+          { text: 'Zoe Mendes, 617 555 0101', group: 0 },
+          { text: 'Total payments in Union Market last week', group: 1 },
           { text: 'A photo of a shop owner\'s face', group: 0 },
           { text: 'The pilot\'s average failure rate', group: 1 },
         ],
@@ -68,8 +68,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'In which year did Nigeria pass its Data Protection Act?',
-        answers: ['2023'],
+        prompt: 'In which year did Brazil pass its data protection law, the LGPD?',
+        answers: ['2018'],
         placeholder: 'A year',
       },
       {
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which step in Tolu\'s plan breaks the principles?',
+        prompt: 'Which step in Toni\'s plan breaks the principles?',
         lines: [
           'Ask our data protection contact',
           'Send shops an opt-in message',
@@ -154,7 +154,7 @@ const lesson: OriginalLesson = {
     starters: ['I handle...', 'It was collected for...'],
   },
   deepen: { title: 'Try it today', summary: 'Find out who your company\'s data protection contact is, and save their name.' },
-  notes: 'Nigeria Data Protection Act 2023; Ghana Data Protection Act 2012 (Act 843); EU GDPR (2016/679). General summary, not legal advice. Phone number uses a fictional 555 pattern.',
+  notes: 'Brazil LGPD (Law 13.709/2018); Jamaica Data Protection Act, 2020; EU GDPR (2016/679). General summary, not legal advice. Phone number uses a fictional 555 pattern.',
 };
 
 export default lesson;

@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which five-year answer works best for an internship?',
         options: [
-          { text: '"In your job, Mr Njoroge."', why: 'Sounds like a joke or a threat.' },
+          { text: '"In your job, Mr Novotny."', why: 'Sounds like a joke or a threat.' },
           { text: '"Running my own company next year."', why: 'Suggests you won\'t stay.' },
           { text: '"Growing as a developer, building products for small businesses."' },
         ],

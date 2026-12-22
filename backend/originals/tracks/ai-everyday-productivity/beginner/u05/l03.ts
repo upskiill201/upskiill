@@ -123,8 +123,8 @@ const lesson: OriginalLesson = {
         prompt: 'Grace is planning Jayden\'s 18th with two helpers. Which prompt follows the plan recipe?',
         options: [
           { text: 'Plan a birthday party.', why: 'No people, days or tasks.' },
-          { text: 'Here are my 10 tasks. Helpers: me, Femi (great with music), Nan (cakes only). I work late Thursday. Order by what comes first, deadline days, one checklist each.' },
-          { text: 'Give all the jobs to Femi.', why: 'That isn\'t a plan.' },
+          { text: 'Here are my 10 tasks. Helpers: me, Finn (great with music), Nan (cakes only). I work late Thursday. Order by what comes first, deadline days, one checklist each.' },
+          { text: 'Give all the jobs to Finn.', why: 'That isn\'t a plan.' },
         ],
         answer: 1,
       },
@@ -148,7 +148,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Paste a real to-do list into an AI tool with your helpers, your blocked days, "order by what comes first" and "one checklist per person". Send each person their list.',
   },
-  notes: 'Dependency ordering and specific ownership are standard planning practice. Grace, Jayden, Femi, Nan appear per CAST (exercise only).',
+  notes: 'Dependency ordering and specific ownership are standard planning practice. Grace, Jayden, Finn, Nan appear per CAST (exercise only).',
 };
 
 export default lesson;

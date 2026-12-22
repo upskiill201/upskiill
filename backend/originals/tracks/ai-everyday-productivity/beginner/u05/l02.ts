@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'From panic to a plan',
       steps: [
         { title: '1. One sentence', body: '"Our venue for 60 guests on Day 30 in Oaxaca cancelled, and I need a new one booked by tomorrow." If she can\'t say it in one sentence, the AI can\'t help with it either.' },
-        { title: '2. Fixed and flexible', body: 'Fixed: Day 30, about 60 guests, near Oaxaca city, about MX$10,000. Flexible: indoor or outdoor, time, type of place.' },
+        { title: '2. Fixed and flexible', body: 'Fixed: Day 30, about 60 guests, near Oaxaca city, about $1,000. Flexible: indoor or outdoor, time, type of place.' },
         { title: '3. Many options', body: '"Give me at least 5 options, including unusual ones." Seven come back. Two break a fixed point (postpone; a hotel 2 hours away). Five survive.' },
         { title: '4. Trade-offs', body: '"Compare the five in a table: cost, capacity, rain plan, travel for older guests, what I still need to check." The hacienda wins on capacity and rain; it loses a little on travel.' },
         { title: '5. Decide, then a first step', body: 'She decides: the hacienda. "What should I do in the next hour?" Call the cousin, ask about date, capacity and price, get it in writing, ask about parking and a covered area.' },

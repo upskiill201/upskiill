@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Name the frustration neutrally.',
           'Take one point at a time.',
-          'Let Femi and Arjun fight it out in front of everyone.',
+          'Let Finn and Arjun fight it out in front of everyone.',
           'Check in with each person afterwards.',
         ],
         bug: 2,

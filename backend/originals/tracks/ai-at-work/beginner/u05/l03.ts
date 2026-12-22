@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada is collecting sources for the Ghana brief.',
+    scenario: 'Ada is collecting sources for the Jamaica brief.',
     items: [
       {
         kind: 'orderLines',
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         groups: ['Strong evidence', 'Ideas only'],
         items: [
           { text: 'Telecom regulator\'s subscriber statistics', group: 0 },
-          { text: 'A forum thread about fintech in Accra', group: 1 },
+          { text: 'A forum thread about fintech in Kingston', group: 1 },
           { text: 'A competitor\'s own annual report', group: 0 },
           { text: 'A sponsored "Top 10 apps" list', group: 1 },
         ],
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which request gets the most checkable sources?',
         options: [
           { text: 'Give me some sources.', why: 'Invites anything, including invented ones.' },
-          { text: 'List official or primary sources that would have data on mobile money use in Ghana, with links. Mark anything you\'re unsure exists.' },
+          { text: 'List official or primary sources that would have data on mobile money use in Jamaica, with links. Mark anything you\'re unsure exists.' },
           { text: 'Give me 20 sources quickly.', why: 'Quantity over quality.' },
         ],
         answer: 1,
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'I found a site called "Ghana Fintech Facts". It has great numbers! Use them?',
+        message: 'I found a site called "Jamaica Fintech Facts". It has great numbers! Use them?',
         prompt: 'Best reply?',
         options: [
           { text: 'Yes, the numbers look great.', why: 'Looking great isn\'t evidence.' },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which source in Ada\'s list is the weakest for a statistic?',
         lines: [
-          'Bank of Ghana report (opened, p.41)',
+          'Bank of Jamaica report (opened, p.41)',
           'National statistics office data (opened)',
           '"Best Apps 2024" sponsored blog',
           'Competitor annual report (opened)',
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
     starters: ['The site is...', 'It\'s run by...'],
   },
   deepen: { title: 'Try it today', summary: 'Pick one unfamiliar site you used recently and spend two minutes reading laterally about it.' },
-  notes: 'Wineburg & McGrew (2019), Teachers College Record, "Lateral reading and the nature of expertise" (Stanford History Education Group): fact-checkers outperformed historians and students at judging websites. "Ghana Fintech Facts" and "Best Apps 2024" are fictional.',
+  notes: 'Wineburg & McGrew (2019), Teachers College Record, "Lateral reading and the nature of expertise" (Stanford History Education Group): fact-checkers outperformed historians and students at judging websites. "Jamaica Fintech Facts" and "Best Apps 2024" are fictional.',
 };
 
 export default lesson;

@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: "<p>Friday, 11:30. Finance confirms it: Synergix paid Swift Freight twice for four deliveries. Brian's reply is one line: <em>\"Brilliant. Flag it to Finance, loop in Felix, give Mrs Achieng a heads-up, and keep me posted.\"</em></p><p>Four instructions, four different ways of telling people things. Let's go through them.</p>",
+      html: "<p>Friday, 11:30. Finance confirms it: Synergix paid Swift Freight twice for four deliveries. Brian's reply is one line: <em>\"Brilliant. Flag it to Finance, loop in Felix, give Mrs Petrova a heads-up, and keep me posted.\"</em></p><p>Four instructions, four different ways of telling people things. Let's go through them.</p>",
     },
     {
       kind: 'text',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Brian says "give Mrs Achieng a heads-up". What does Remi send her?',
+      question: 'Brian says "give Mrs Petrova a heads-up". What does Remi send her?',
       options: ['A request to fix the invoices', 'A short advance warning about the double payment', 'Nothing, she\'ll hear about it'],
       answer: 1,
       explanation: 'A heads-up warns someone early so they\'re not surprised. She doesn\'t need to act.',
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         groups: ['Needs to do something', 'Just needs to know'],
         items: [
           { text: '"Flag it to Finance so they can claim it back"', group: 0 },
-          { text: '"Give Mrs Achieng a heads-up"', group: 1 },
+          { text: '"Give Mrs Petrova a heads-up"', group: 1 },
           { text: '"FYI, the report is attached"', group: 1 },
           { text: '"Ping me the numbers by 3"', group: 0 },
         ],
@@ -74,10 +74,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'brian',
-        message: 'Brilliant. Flag it to Finance, loop in Felix, give Mrs Achieng a heads-up, and keep me posted.',
+        message: 'Brilliant. Flag it to Finance, loop in Felix, give Mrs Petrova a heads-up, and keep me posted.',
         prompt: 'Best reply?',
         options: [
-          { text: 'Will do: emailing Finance now with Felix copied, a quick note to Mrs Achieng, and I\'ll update you at the wrap-up.' },
+          { text: 'Will do: emailing Finance now with Felix copied, a quick note to Mrs Petrova, and I\'ll update you at the wrap-up.' },
           { text: 'Pinging everyone!', why: 'Different people need different things. Say what each one gets.' },
           { text: 'Should I tell the whole company?', why: 'Brian named four people. A double payment is sensitive: keep it to them.' },
         ],
@@ -101,8 +101,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Remi\'s note to Mrs Achieng.',
-        template: 'Hi Mrs Achieng, just a [[1]]: we found a double payment to Swift Freight. Finance is on it. No action [[2]], just [[3]] in case Mr Kamau asks.',
+        prompt: 'Remi\'s note to Mrs Petrova.',
+        template: 'Hi Mrs Petrova, just a [[1]]: we found a double payment to Swift Freight. Finance is on it. No action [[2]], just [[3]] in case Mr Berg asks.',
         blanks: [['heads-up'], ['needed'], ['FYI']],
         distractors: ['ping', 'urgent'],
       },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Subject: Double payment to Swift Freight, 4 deliveries in August',
           'FYI, no action needed.',
-          'We paid 4 invoices twice: KSh 186,000. Could you check and claim it back?',
+          'We paid 4 invoices twice: $1,860. Could you check and claim it back?',
           'I\'ve looped in Felix from IT in case it\'s a system issue.',
         ],
         bug: 1,
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Zanele writes "I\'ll ping the CEO about it." Why might Remi stop her?',
+        prompt: 'Yuna writes "I\'ll ping the CEO about it." Why might Remi stop her?',
         options: [
           { text: 'Because interns can never contact the CEO', why: 'There\'s no rule. But how and who matters.' },
           { text: 'Because "ping" is a rude word', why: 'It\'s not rude, just casual.' },

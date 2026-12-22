@@ -10,7 +10,7 @@ const START = `from teyro_agent import Project, PracticeAgent, run_tests\n\nproj
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Checkpoints',
-  summary: 'Steps 1 and 2 work. Remi rushes step 3 with a sloppy brief, and the agent breaks Zanele\'s report again. This time it doesn\'t matter: he saved a checkpoint first.',
+  summary: 'Steps 1 and 2 work. Remi rushes step 3 with a sloppy brief, and the agent breaks Yuna\'s report again. This time it doesn\'t matter: he saved a checkpoint first.',
   minutes: 12,
   outcomes: [
     'Save a checkpoint before each agent step',
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         starter: START + `sloppy = ${JSON.stringify(SLOPPY)}\n`,
         solution: START + `sloppy = ${JSON.stringify(SLOPPY)}\nagent.run(sloppy, project)\nprint(len(run_tests(project).failed))\n`,
         hint: 'len(run_tests(project).failed)',
-        checks: [{ message: 'Print 1 (Zanele\'s report test)', outputEquals: '1' }],
+        checks: [{ message: 'Print 1 (Yuna\'s report test)', outputEquals: '1' }],
       },
       {
         kind: 'sortGroups',

@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: '10:00pm. Match the mess to the fix.',
         pairs: [
-          ['"Makola Mkt"', 'Standardise the name'],
+          ['"Union Mkt"', 'Standardise the name'],
           ['"120 " as text', 'TRIM and convert'],
           ['A duplicate row', 'Remove and note it'],
         ],
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         groups: ['Rows', 'Columns'],
         items: [
           { text: 'Week 2', group: 0 },
-          { text: 'Makola', group: 1 },
+          { text: 'Union Market', group: 1 },
           { text: 'Week 4', group: 0 },
           { text: 'Total', group: 1 },
         ],
@@ -92,13 +92,13 @@ const lesson: OriginalLesson = {
         prompt: '1:00am. Match the question to the chart.',
         pairs: [
           ['Weekly growth', 'Line chart'],
-          ['Makola vs Kaneshie', 'Sorted bar'],
+          ['Union Market vs Harbour Street', 'Sorted bar'],
           ['Size vs failures', 'Scatter plot'],
         ],
       },
       {
         kind: 'mcq',
-        prompt: '1:30am. The AI says total processed is 5,800,000 GHS. Ada\'s head estimate is about 60,000. What now?',
+        prompt: '1:30am. The AI says total processed is $5,800,000. Ada\'s head estimate is about 60,000. What now?',
         options: [
           { text: 'Use the AI number', why: 'The estimate says it\'s wrong.' },
           { text: 'Split the difference', why: 'Recalculate.' },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: '2:00am. Which formula misses data? (rows 2 to 3001)',
-        lines: ['=SUM(C2:C3001)', '=COUNTIF(E2:E3001,"failed")', '=AVERAGE(C2:C2800)', '=SUMIF(D2:D3001,"Makola",C2:C3001)'],
+        lines: ['=SUM(C2:C3001)', '=COUNTIF(E2:E3001,"failed")', '=AVERAGE(C2:C2800)', '=SUMIF(D2:D3001,"Union Market",C2:C3001)'],
         bug: 2,
         fix: '=AVERAGE(C2:C3001)',
         explanation: 'Stops at row 2800.',

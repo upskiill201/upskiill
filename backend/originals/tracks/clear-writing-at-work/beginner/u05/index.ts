@@ -13,13 +13,13 @@ import l10 from './l10';
 /**
  * Chapter 5 — Hard messages. Week 9 bad news, five steps, saying no, feedback
  * in writing, editing with AI (Noy & Zhang 2023), the final check, myths,
- * plain checklist v5. Challenge: the Lagos memo.
+ * plain checklist v5. Challenge: the Denver memo.
  */
 const unit: OriginalUnit = {
   key: 'u05',
   title: 'Hard messages',
   marker: 'Plain checklist v5',
-  story: 'Two hours after the board says yes, week 9 comes in at 28% and two drivers quit. Zanele has to tell Mr Kamau today.',
+  story: 'Two hours after the board says yes, week 9 comes in at 28% and two drivers quit. Yuna has to tell Mr Berg today.',
   goal: 'Write the hard ones well: bad news early, a clear no, specific feedback, safe AI edits, and a calm final check.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

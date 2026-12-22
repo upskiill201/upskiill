@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, leave compute to Joel.', why: 'Everyone makes these. The point is catching them early.' },
           { text: 'They\'re not mistakes.', why: 'They are, and they\'d have cost real money.' },
-          { text: 'You wrote a plan, and we found the mistakes before spending a rupee. That\'s exactly what plans are for.' },
+          { text: 'You wrote a plan, and we found the mistakes before spending a cent. That\'s exactly what plans are for.' },
         ],
         answer: 2,
       },

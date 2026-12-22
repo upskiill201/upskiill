@@ -7,7 +7,7 @@ const GOOD = 'Write is_at_risk in board/rules.py. At risk: placed on Friday from
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Too long is a problem too',
-  summary: 'Burned by short briefs, Remi writes a page: the project\'s history, Zanele\'s whole analysis, his thoughts on dashboards. Felix finds a contradiction in paragraph four.',
+  summary: 'Burned by short briefs, Remi writes a page: the project\'s history, Yuna\'s whole analysis, his thoughts on dashboards. Felix finds a contradiction in paragraph four.',
   minutes: 11,
   outcomes: [
     'Know why long briefs fail differently',
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Count and cut',
       caption: 'Keep only sentences the agent needs.',
-      code: 'long_brief = [\n    "This project started after Zanele\'s analysis of late deliveries.",\n    "Write is_at_risk in board/rules.py.",\n    "We have had a hard quarter and the boss is keen.",\n    "At risk: placed on Friday from 2 p.m., or on Saturday, or a route over 150 km.",\n    "Dates look like 2026-03-06 15:00.",\n    "Only change board/rules.py.",\n    "Done when all tests pass.",\n]\nneeded = [s for s in long_brief if "quarter" not in s and "started" not in s]\nprint(len(" ".join(long_brief).split()), "words ->", len(" ".join(needed).split()), "words")\n',
+      code: 'long_brief = [\n    "This project started after Yuna\'s analysis of late deliveries.",\n    "Write is_at_risk in board/rules.py.",\n    "We have had a hard quarter and the boss is keen.",\n    "At risk: placed on Friday from 2 p.m., or on Saturday, or a route over 150 km.",\n    "Dates look like 2026-03-06 15:00.",\n    "Only change board/rules.py.",\n    "Done when all tests pass.",\n]\nneeded = [s for s in long_brief if "quarter" not in s and "started" not in s]\nprint(len(" ".join(long_brief).split()), "words ->", len(" ".join(needed).split()), "words")\n',
       challenge: 'Add "While you\'re there, tidy up the report." Which sentence does it contradict?',
     },
   ],
@@ -101,8 +101,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Cut the sentences that mention "quarter" or "started", and print how many sentences are left',
-        starter: 'long_brief = [\n    "This project started after Zanele\'s analysis.",\n    "Write is_at_risk in board/rules.py.",\n    "We have had a hard quarter.",\n    "Only change board/rules.py.",\n    "Done when all tests pass.",\n]\n',
-        solution: 'long_brief = [\n    "This project started after Zanele\'s analysis.",\n    "Write is_at_risk in board/rules.py.",\n    "We have had a hard quarter.",\n    "Only change board/rules.py.",\n    "Done when all tests pass.",\n]\nprint(len([s for s in long_brief if "quarter" not in s and "started" not in s]))\n',
+        starter: 'long_brief = [\n    "This project started after Yuna\'s analysis.",\n    "Write is_at_risk in board/rules.py.",\n    "We have had a hard quarter.",\n    "Only change board/rules.py.",\n    "Done when all tests pass.",\n]\n',
+        solution: 'long_brief = [\n    "This project started after Yuna\'s analysis.",\n    "Write is_at_risk in board/rules.py.",\n    "We have had a hard quarter.",\n    "Only change board/rules.py.",\n    "Done when all tests pass.",\n]\nprint(len([s for s in long_brief if "quarter" not in s and "started" not in s]))\n',
         hint: 'Keep sentences without "quarter" and without "started"',
         checks: [{ message: 'Print 3', outputEquals: '3' }],
       },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
           'Done when all tests pass.',
         ],
         bug: 2,
-        fix: 'Delete it, or make it a separate task for Zanele to approve.',
+        fix: 'Delete it, or make it a separate task for Yuna to approve.',
         explanation: 'It clashes with "Only change board/rules.py."',
       },
       {

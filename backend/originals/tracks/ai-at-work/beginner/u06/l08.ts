@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu makes a shop sign-up checklist.',
+    scenario: 'Toni makes a shop sign-up checklist.',
     items: [
       {
         kind: 'mcq',
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Tolu\'s checklist has 34 items. Isn\'t that thorough?',
+        message: 'Toni\'s checklist has 34 items. Isn\'t that thorough?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Yes, longer is better.', why: 'Long checklists get skipped.' },
@@ -128,13 +128,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tolu\'s checklist rule.',
+        prompt: 'Build Toni\'s checklist rule.',
         tiles: ['Test', 'it', 'once,', 'then', 'trim', 'it'],
         distractors: ['frame'],
       },
       {
         kind: 'orderLines',
-        prompt: 'Order how Tolu makes the checklist.',
+        prompt: 'Order how Toni makes the checklist.',
         lines: ['Write out the process', 'Ask AI for the easy-to-miss steps', 'Try it at one shop', 'Trim what didn\'t help'],
       },
       {

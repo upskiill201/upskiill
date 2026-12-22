@@ -7,9 +7,9 @@ import u03 from './coding-agents/beginner/u03';
  * Working with AI Coding Agents — storyline "The Delivery Board".
  * Outline: docs/originals/working-with-ai-coding-agents-outline.md (approved 2026-10-20).
  *
- * At Synergix in Nairobi, after Data Science for Beginners, Mr Kamau wants a
+ * At Synergix in Toronto, after Data Science for Beginners, Mr Berg wants a
  * Delivery Board that flags at-risk orders. IT is Felix, alone, so he gives
- * Remi an AI coding agent: "Build it with this. I'll review." Zanele is the
+ * Remi an AI coding agent: "Build it with this. I'll review." Yuna is the
  * first user. Lessons run real Python in the browser with the practice agent
  * (frontend/public/python/teyro_agent.py): no real AI model is ever called.
  */
@@ -28,7 +28,7 @@ const track: OriginalTrackDef = {
       shortDescription:
         'Learn to work with AI coding agents like a professional: write briefs they can\'t misread, review their code, catch their mistakes with tests, and ship safely. Practise with a built-in agent in your browser.',
       description:
-        "At Synergix in Nairobi, the boss wants a Delivery Board that flags late deliveries every morning, and IT is one person with a six-month backlog. So Felix hands Remi an AI coding agent: \"Build it with this. I'll review.\" Remi's first brief is one line, and the agent cheerfully builds the wrong thing. Follow Remi as he learns to work with an agent the way professionals do: briefs it can't misread, small steps, reading every change, tests as the judge, recovering when it goes wrong, keeping secrets and data safe, and shipping through review. You'll practise with a built-in agent in your browser that makes the real mistakes agents make, so you learn to catch them. Ten minutes a lesson, made for your phone.",
+        "At Synergix in Toronto, the boss wants a Delivery Board that flags late deliveries every morning, and IT is one person with a six-month backlog. So Felix hands Remi an AI coding agent: \"Build it with this. I'll review.\" Remi's first brief is one line, and the agent cheerfully builds the wrong thing. Follow Remi as he learns to work with an agent the way professionals do: briefs it can't misread, small steps, reading every change, tests as the judge, recovering when it goes wrong, keeping secrets and data safe, and shipping through review. You'll practise with a built-in agent in your browser that makes the real mistakes agents make, so you learn to catch them. Ten minutes a lesson, made for your phone.",
       startingPoint:
         'You can read a little Python (variables, if, functions) and want to build with AI coding agents. Nothing to install.',
       endOutcome:

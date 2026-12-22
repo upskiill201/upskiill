@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The launch, and the reset',
-      html: '<p><strong>Launch:</strong> 21 November, one week later than planned. After the fix, the pilot surgery\'s drop-out at step 3 for patients over 65 fell from 38% to 14%. Callum presents the numbers to the board and credits "Grace\'s research and Femi\'s rebuild".</p><p><strong>The reset:</strong> the whole team, one hour, one question: <em>"How do we want to handle disagreement from now on?"</em> Grace facilitates. What they agree:</p><ol><li>Disagree about the work, never the person.</li><li>Concerns about someone\'s work go one-to-one first.</li><li>Heated? Anyone can call a 20-minute pause.</li><li>Short message feels off? Ask lightly.</li><li>New work comes with "what moves?"</li></ol><p>Femi adds a sixth, to laughter: <em>"No one-word replies when someone\'s worried."</em></p>',
+      html: '<p><strong>Launch:</strong> 21 November, one week later than planned. After the fix, the pilot surgery\'s drop-out at step 3 for patients over 65 fell from 38% to 14%. Callum presents the numbers to the board and credits "Grace\'s research and Finn\'s rebuild".</p><p><strong>The reset:</strong> the whole team, one hour, one question: <em>"How do we want to handle disagreement from now on?"</em> Grace facilitates. What they agree:</p><ol><li>Disagree about the work, never the person.</li><li>Concerns about someone\'s work go one-to-one first.</li><li>Heated? Anyone can call a 20-minute pause.</li><li>Short message feels off? Ask lightly.</li><li>New work comes with "what moves?"</li></ol><p>Finn adds a sixth, to laughter: <em>"No one-word replies when someone\'s worried."</em></p>',
     },
     {
       kind: 'story',
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'How did Callum credit the team at the board?',
         options: [
-          { text: '"Grace\'s research and Femi\'s rebuild"' },
+          { text: '"Grace\'s research and Finn\'s rebuild"' },
           { text: 'He took the credit himself', why: 'He credited both.' },
           { text: 'He didn\'t mention them', why: 'He named them.' },
         ],
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     title: 'Team agreements',
     summary: 'Teams that agree simple working norms, especially about disagreement, tend to have fewer destructive conflicts. Writing them together is what makes them stick.',
   },
-  notes: 'Course and track finale (fictional): launch 21 November; over-65 step 3 drop-out 38% → 14% at the pilot surgery; team reset agreement (five rules plus Femi\'s sixth). Team norms and psychological safety: Edmondson (1999); Google\'s Project Aristotle (2015) on psychological safety.',
+  notes: 'Course and track finale (fictional): launch 21 November; over-65 step 3 drop-out 38% → 14% at the pilot surgery; team reset agreement (five rules plus Finn\'s sixth). Team norms and psychological safety: Edmondson (1999); Google\'s Project Aristotle (2015) on psychological safety.',
 };
 
 export default lesson;

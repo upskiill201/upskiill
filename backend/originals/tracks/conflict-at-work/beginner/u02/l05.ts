@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'In Grace\'s reply to Femi, at what time do they pick it up? (a number)',
+        prompt: 'In Grace\'s reply to Finn, at what time do they pick it up? (a number)',
         answers: ['3', 'three', '3pm', '3 pm'],
         placeholder: 'A time',
       },

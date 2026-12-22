@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Overspent? Move it, don\'t quit',
-  summary: 'Week 3, Wednesday. Food out is already GH₵40 over. Month 1 Kofi would have said "the budget\'s ruined" and stopped tracking. Month 2 Kofi does something better.',
+  summary: 'Week 3, Wednesday. Food out is already $40 over. Month 1 Niko would have said "the budget\'s ruined" and stopped tracking. Month 2 Niko does something better.',
   minutes: 11,
   outcomes: [
     'Rebalance a budget after overspending one line',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Two ways to handle GH₵40 over',
+      title: 'Two ways to handle $40 over',
       before: {
-        label: 'Month 1 Kofi',
-        text: '"Food out is GH₵40 over. The budget\'s ruined."\nStops checking the sheet.\nSpends freely "until next month, when I\'ll start properly".\nDay 28: out of money again.',
+        label: 'Month 1 Niko',
+        text: '"Food out is $40 over. The budget\'s ruined."\nStops checking the sheet.\nSpends freely "until next month, when I\'ll start properly".\nDay 28: out of money again.',
       },
       after: {
-        label: 'Month 2 Kofi',
-        text: '"Food out is GH₵40 over. Where can GH₵40 come from?"\nFun this week: GH₵0 (already moved to Cape Coast).\nHaircut and clothes: GH₵70 left. Moves GH₵40 from there.\nWrites it down. Adds a note: "lab days need more lunch money."\nNext month: food out GH₵440, clothes GH₵60.',
+        label: 'Month 2 Niko',
+        text: '"Food out is $40 over. Where can $40 come from?"\nFun this week: $0 (already moved to Fort Collins).\nHaircut and clothes: $70 left. Moves $40 from there.\nWrites it down. Adds a note: "lab days need more lunch money."\nNext month: food out $440, clothes $60.',
       },
       notes: [
         'Going over one line isn\'t failure. It\'s information: the line was too small for real life.',
@@ -37,11 +37,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'GH₵40 over on food out.',
+    scenario: '$40 over on food out.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'What did Month 1 Kofi do wrong?',
+        prompt: 'What did Month 1 Niko do wrong?',
         options: [
           { text: 'He overspent on food', why: 'Everyone overspends a line sometimes. The mistake was quitting.' },
           { text: 'He treated one overspent line as the end of the whole budget' },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Good line to move GH₵40 from, or not?',
+        prompt: 'Good line to move $40 from, or not?',
         groups: ['Good to move from', 'Don\'t touch'],
         items: [
           { text: 'Haircut and clothes', group: 0 },
@@ -62,8 +62,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Clothes line: GH₵70. Kofi moves GH₵40 to food out. How much is left in clothes?',
-        answers: ['30', 'GH₵30', '30 cedis'],
+        prompt: 'Clothes line: $70. Niko moves $40 to food out. How much is left in clothes?',
+        answers: ['30', '$30'],
         placeholder: 'A number',
       },
       {
@@ -75,10 +75,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'You went over? So budgets don\'t work. Told you.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'You\'re right, I\'m done.', why: 'One overspent line is information, not proof.' },
-          { text: 'I moved GH₵40 from clothes and wrote it down. Still on track. That\'s the budget working.' },
+          { text: 'I moved $40 from clothes and wrote it down. Still on track. That\'s the budget working.' },
           { text: 'I didn\'t go over.', why: 'Hiding it would break the sheet. Honesty keeps it useful.' },
         ],
         answer: 1,
@@ -94,18 +94,18 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which step would quietly break the budget?',
         lines: [
-          'Food out is GH₵40 over.',
-          'Take GH₵40 from clothes.',
-          'Leave the sheet as it was; it\'s only GH₵40.',
+          'Food out is $40 over.',
+          'Take $40 from clothes.',
+          'Leave the sheet as it was; it\'s only $40.',
           'Make food out bigger next month.',
         ],
         bug: 2,
-        fix: 'Update the sheet: clothes down GH₵40, food out up GH₵40.',
+        fix: 'Update the sheet: clothes down $40, food out up $40.',
         explanation: 'A sheet that doesn\'t match reality stops being useful very quickly.',
       },
       {
         kind: 'mcq',
-        prompt: 'Food out has gone over two months in a row. What should Kofi do?',
+        prompt: 'Food out has gone over two months in a row. What should Niko do?',
         options: [
           { text: 'Try harder next month', why: 'Two months of evidence says the line is too small for real life.' },
           { text: 'Stop budgeting food', why: 'Then it grows unchecked.' },

@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Same data, two explanations',
       before: {
         label: 'Numbers-first',
-        text: '"Completed transactions increased from n=400 to n=600 (+50% WoW cumulative), with a failure rate of 4.2% (σ=1.1), median ticket 98 GHS."',
+        text: '"Completed transactions increased from n=400 to n=600 (+50% WoW cumulative), with a failure rate of 4.2% (σ=1.1), median ticket $98."',
       },
       after: {
         label: 'Meaning-first',
-        text: '"Shops are using the app more every week: payments grew by half in four weeks, to 600 a week. Only about 1 in 25 payments fails. A typical payment is about 100 GHS, like a day\'s fabric order."',
+        text: '"Shops are using the app more every week: payments grew by half in four weeks, to 600 a week. Only about 1 in 25 payments fails. A typical payment is about $100, like a day\'s fabric order."',
       },
       notes: [
         'Start with what it means: "shops are using it more".',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
           'Shops are using the app more every week.',
           'Payments grew by half in four weeks.',
           'The n=600 cohort shows a 4.2% failure rate (σ=1.1).',
-          'A typical payment is about 100 GHS.',
+          'A typical payment is about $100.',
         ],
         bug: 2,
         fix: 'About 1 in 25 payments fails.',
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['+50%', 'Grew by half'],
           ['4%', 'About 1 in 25'],
-          ['Median 98 GHS', 'A typical payment is about 100 GHS'],
+          ['Median $98', 'A typical payment is about $100'],
         ],
       },
       {

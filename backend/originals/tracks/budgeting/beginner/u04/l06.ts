@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'No, without losing friends',
-  summary: 'After Cape Coast, Kofi\'s fun line is empty for three weeks, and the invitations keep coming: a jollof night, a match ticket, a group gift. Tey teaches the kind, clear no.',
+  summary: 'After Fort Collins, Niko\'s fun line is empty for three weeks, and the invitations keep coming: a fried rice night, a match ticket, a group gift. Tey teaches the kind, clear no.',
   minutes: 11,
   outcomes: [
     'Say no to spending without saying no to the friend',
@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Three invitations this week, and GH₵0 of fun money. Kofi\'s instinct is to say yes and "figure it out". What usually happens next?', replies: ['It comes out of food money.'] },
+        { tey: 'Three invitations this week, and $0 of fun money. Niko\'s instinct is to say yes and "figure it out". What usually happens next?', replies: ['It comes out of food money.'] },
         { tey: 'Exactly. So let\'s practise a no that keeps the friendship. Three parts: warm, clear, and an alternative.', replies: ['What does warm mean?'] },
         { tey: 'Warm means you show you want the person, not the bill: "I\'d love to." Clear means one honest reason, short: "My fun money\'s spent this month." Then the alternative: "Can I come for the first hour?" or "Let\'s cook at mine on Friday instead."', replies: ['Shouldn\'t I explain more?'] },
         { tey: 'Usually not. Long explanations sound like guilt and invite people to argue. "I\'m on a budget this month" is a complete sentence.', replies: ['What if they push?'] },
         { tey: 'Say it again, kindly, the same way. "I really can\'t this month. Next month I\'m in." Most friends back off. The ones who keep pushing are telling you something useful.', replies: ['And the group gift?'] },
-        { tey: 'Offer what fits: "I can do GH₵10, or I\'ll make the birthday card." Giving what you can, without apology, is generous. Nobody needs your food money for a cake.' },
+        { tey: 'Offer what fits: "I can do $10, or I\'ll make the birthday card." Giving what you can, without apology, is generous. Nobody needs your food money for a cake.' },
       ],
     },
     {
@@ -40,8 +40,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'Jollof night at the new place tonight, GH₵45 a plate. Coming?',
-        prompt: 'Kofi\'s best reply?',
+        message: 'Fried rice night at the new place tonight, $45 a plate. Coming?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Sorry sorry, I\'m so broke, I\'m such a failure, my budget, my mum...', why: 'Over-explaining sounds like guilt and invites debate.' },
           { text: 'Can\'t. Bye.', why: 'Clear but cold. No warmth, no alternative.' },
@@ -80,11 +80,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'Come on, it\'s just GH₵45! Live a little!',
-        prompt: 'Kofi\'s best reply when pushed?',
+        message: 'Come on, it\'s just $45! Live a little!',
+        prompt: 'Niko\'s best reply when pushed?',
         options: [
           { text: 'Fine, I\'ll take it from food.', why: 'One push and the plan folds. Repeat the no instead.' },
-          { text: 'I really can\'t this month. Next month I\'m in, first jollof is on me.' },
+          { text: 'I really can\'t this month. Next month I\'m in, first fried rice is on me.' },
           { text: 'Stop pressuring me!', why: 'Fair feeling, but a calm repeat works better.' },
         ],
         answer: 1,
@@ -101,8 +101,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The group gift asks GH₵30 each. Kofi offers GH₵10. How much less is that?',
-        answers: ['20', 'GH₵20', '20 cedis'],
+        prompt: 'The group gift asks $30 each. Niko offers $10. How much less is that?',
+        answers: ['20', '$20'],
         placeholder: 'A number',
       },
       {
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A friend keeps pushing after three kind nos. What is it telling Kofi?',
+        prompt: 'A friend keeps pushing after three kind nos. What is it telling Niko?',
         options: [
           { text: 'That he should give in', why: 'Pushing isn\'t a reason to spend food money.' },
           { text: 'Something useful about how that friend treats his limits' },
@@ -136,9 +136,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Money friends',
-    summary: 'People with similar money goals make budgets easier. Efua and Kofi cook together, split bulk buys and suggest free plans. You don\'t need new friends; you just need one or two people who know your plan and like the free option too.',
+    summary: 'People with similar money goals make budgets easier. Emma and Niko cook together, split bulk buys and suggest free plans. You don\'t need new friends; you just need one or two people who know your plan and like the free option too.',
   },
-  notes: 'Fictional prices: jollof night GH₵45 a plate; group gift GH₵30 each, Kofi offers GH₵10. Technique is general assertiveness practice (warm/clear/alternative), no study claimed.',
+  notes: 'Fictional prices: jollof night $45 a plate; group gift $30 each, Niko offers $10. Technique is general assertiveness practice (warm/clear/alternative), no study claimed.',
 };
 
 export default lesson;

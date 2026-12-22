@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Fun money is allowed',
-  summary: 'Kofi feels guilty about the GH₵30 fun line. Shouldn\'t a broke student save every cedi? Five myths about fun, guilt and budgets, tested.',
+  summary: 'Niko feels guilty about the $30 fun line. Shouldn\'t a broke student save every dollar? Five myths about fun, guilt and budgets, tested.',
   minutes: 10,
   outcomes: [
     'Explain why planned fun makes budgets last',
@@ -46,9 +46,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday',
       beats: [
-        { speaker: 'kofi', text: 'GH₵12 on kelewele. Should I feel bad?' },
+        { speaker: 'kofi', text: '$12 on loaded fries. Should I feel bad?' },
         { speaker: 'efua', text: 'Is it in the plan?' },
-        { speaker: 'kofi', text: 'GH₵30 fun line. Yes.' },
+        { speaker: 'kofi', text: '$30 fun line. Yes.' },
         { speaker: 'efua', text: 'Then the only bad thing would be not enjoying it.' },
       ],
     },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi spends GH₵12 of his GH₵30 fun line on Friday. Is his budget working?',
+        prompt: 'Niko spends $12 of his $30 fun line on Friday. Is his budget working?',
         options: [
           { text: 'No, he should have saved it', why: 'It was planned for fun. That\'s its job.' },
           { text: 'Yes, he spent planned fun money on fun' },
@@ -84,14 +84,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Fun line GH₵30, spent GH₵12. How much is left?',
-        answers: ['18', 'GH₵18', '18 cedis'],
+        prompt: 'Fun line $30, spent $12. How much is left?',
+        answers: ['18', '$18'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'I have GH₵18 of fun money left on Saturday. Should I spend it before Sunday?',
+        message: 'I have $18 of fun money left on Saturday. Should I spend it before Sunday?',
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Yes, use it or lose it!', why: 'It isn\'t lost. It can roll over or go to savings.' },
@@ -112,21 +112,21 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Efua\'s question.',
+        prompt: 'Emma\'s question.',
         template: 'Is it in the [[1]]? Then [[2]] it.',
         blanks: [['plan'], ['enjoy']],
         distractors: ['bank', 'hide'],
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Yaw\'s thinking is the problem?',
+        prompt: 'Which line in Max\'s thinking is the problem?',
         lines: [
-          'My fun line is GH₵150 this month.',
-          'I\'ve spent GH₵90 so far.',
+          'My fun line is $150 this month.',
+          'I\'ve spent $90 so far.',
           'I went over on food, so I\'ll take it from fun without telling myself.',
         ],
         bug: 2,
-        fix: 'I\'ll move GH₵20 from fun to food, on purpose, and write it down.',
+        fix: 'I\'ll move $20 from fun to food, on purpose, and write it down.',
         explanation: 'Moving money between lines is fine. Doing it secretly is how plans dissolve.',
       },
       {

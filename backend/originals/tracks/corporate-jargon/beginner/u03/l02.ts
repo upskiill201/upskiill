@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'callout',
       tone: 'warning',
-      text: 'The end-of-day trap: Emeka\'s EOD in Lagos is two hours after Remi\'s EOD in Nairobi. With people in other time zones, write a time: "by 5 p.m. Nairobi time".',
+      text: 'The end-of-day trap: Enzo\'s EOD in Denver is two hours after Remi\'s EOD in Toronto. With people in other time zones, write a time: "by 5 p.m. Toronto time".',
     },
   ],
   apply: {
@@ -75,10 +75,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emeka',
         message: 'Can you send the courier numbers by EOD?',
-        prompt: 'Emeka is in Lagos, two hours behind Nairobi. Best reply?',
+        prompt: 'Enzo is in Denver, two hours behind Toronto. Best reply?',
         options: [
-          { text: 'Sure, by EOD!', why: 'Whose EOD? Lagos EOD is two hours later than Nairobi\'s.' },
-          { text: 'Sure! I\'ll send them by 5 p.m. Nairobi time, which is 3 p.m. for you.' },
+          { text: 'Sure, by EOD!', why: 'Whose EOD? Denver EOD is two hours later than Toronto\'s.' },
+          { text: 'Sure! I\'ll send them by 5 p.m. Toronto time, which is 3 p.m. for you.' },
           { text: 'EOD is too soon.', why: 'Is it? He hasn\'t checked yet.' },
         ],
         answer: 1,
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Zanele gets a task "ASAP" from Brian. She\'s already busy with another urgent one. What should she do?',
+        prompt: 'Yuna gets a task "ASAP" from Brian. She\'s already busy with another urgent one. What should she do?',
         options: [
           { text: 'Drop everything', why: 'Maybe, but the other task might matter more.' },
           { text: 'Ask: "Is today okay, or do you need it before my other task?"' },

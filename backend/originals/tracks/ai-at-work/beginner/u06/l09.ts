@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Planning an event or launch',
-  summary: 'The pilot opens with a launch morning at Makola market. Plan it backwards from the day, with AI filling in the details you\'d forget.',
+  summary: 'The pilot opens with a launch morning at Union Market. Plan it backwards from the day, with AI filling in the details you\'d forget.',
   minutes: 12,
   outcomes: [
     'Plan an event backwards from the date',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu plans the Makola launch morning.',
+    scenario: 'Toni plans the Union Market launch morning.',
     items: [
       {
         kind: 'orderLines',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
         prompt: 'Run of show, or things to bring?',
         groups: ['Run of show', 'Things to bring'],
         items: [
-          { text: '8:00 welcome by Tolu', group: 0 },
+          { text: '8:00 welcome by Toni', group: 0 },
           { text: 'Power banks', group: 1 },
           { text: '8:30 first live payments', group: 0 },
           { text: 'Printed flyers', group: 1 },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which request gives the best plan B?',
         options: [
           { text: 'What could go wrong?', why: 'You\'ll get a long, generic list.' },
-          { text: 'For a launch morning in an outdoor Accra market with 20 shops making first payments, what are the 3 most likely problems, and a simple fix for each?' },
+          { text: 'For a launch morning in an outdoor Kingston market with 20 shops making first payments, what are the 3 most likely problems, and a simple fix for each?' },
           { text: 'Will it go well?', why: 'It can\'t know.' },
         ],
         answer: 1,
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'lucia',
         message: 'What if the mobile network goes down during the launch?',
-        prompt: 'Best reply from Tolu\'s plan?',
+        prompt: 'Best reply from Toni\'s plan?',
         options: [
           { text: 'It won\'t.', why: 'Plan for the likely problems.' },
           { text: 'Then we cancel the pilot.', why: 'Plan B, not cancel.' },
@@ -118,13 +118,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tolu\'s backwards-planning request.',
+        prompt: 'Build Toni\'s backwards-planning request.',
         tiles: ['List', 'what', 'must', 'be', 'done', 'by', 'when'],
         distractors: ['maybe'],
       },
       {
         kind: 'sortGroups',
-        prompt: 'AI can draft it, or Tolu must confirm with people?',
+        prompt: 'AI can draft it, or Toni must confirm with people?',
         groups: ['AI drafts', 'Confirm with people'],
         items: [
           { text: 'A "things to bring" list', group: 0 },

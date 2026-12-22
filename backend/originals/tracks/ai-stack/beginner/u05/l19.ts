@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 19 — Product search v0.5: everything from the chapter in one function. */
 
 const SETUP =
-  'import csv, re\nfrom teyro_ai import VectorStore\n\nrows = list(csv.DictReader(open("rao_products.csv")))\nby_id = {r["product_id"]: r for r in rows}\ncategories = sorted({r["category"] for r in rows}, key=len, reverse=True)\nstore = VectorStore()\nfor r in rows:\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]),\n              occasion=r["occasion"], category=r["category"])\n\ndef words(text):\n    return set(re.findall(r"[a-z0-9]+", text.lower()))\n';
+  'import csv, re\nfrom teyro_ai import VectorStore\n\nrows = list(csv.DictReader(open("rao_products.csv")))\nby_id = {r["product_id"]: r for r in rows}\ncategories = sorted({r["category"] for r in rows}, key=len, reverse=True)\nstore = VectorStore()\nfor r in rows:\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]),\n              occasion=r["occasion"], category=r["category"])\n\ndef words(text):\n    return set(re.findall(r"[a-z0-9]+", text.lower()))\n';
 
 const FUNC =
   'def search_products(question, k=3, max_price=None):\n    q = question.lower()\n    if re.fullmatch(r"p\\d{3}", q.strip()):            # a code: look it up\n        code = q.strip().upper()\n        return [code] if code in by_id else []\n    where = {"in_stock": 1}                          # filters\n    if "wedding" in q or "shaadi" in q:\n        where["occasion"] = "wedding"\n    for cat in categories:\n        if cat in q:\n            where["category"] = cat\n            break\n    hits = store.search(question, k=len(store), where=where)\n    hits = [h for h in hits if h["score"] >= 0.5]   # minimum score\n    if max_price is not None:\n        hits = [h for h in hits if h["price"] <= max_price]\n    for h in hits:                                   # hybrid score\n        h["hybrid"] = 0.5 * h["score"] + 0.5 * len(words(question) & words(h["text"])) / len(words(question))\n    hits.sort(key=lambda h: -h["hybrid"])\n    return [h["id"] for h in hits[:k]]\n';
@@ -25,12 +25,12 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Mr Rao types it himself: "do you have something for a wedding?"' },
         { speaker: 'narrator', text: 'Mustard silk lehenga. Green silk lehenga. Peach silk lehenga. All in stock.' },
-        { speaker: 'joel', text: 'Now "something to wear to a shaadi", under ₹5,000.' },
-        { speaker: 'narrator', text: 'Maroon silk saree, ₹3,599. Teal silk saree, ₹3,299. White silk saree, ₹3,999.' },
+        { speaker: 'joel', text: 'Now "something to wear to a shaadi", under $150.' },
+        { speaker: 'narrator', text: 'Maroon silk saree, $107. Teal silk saree, $98. White silk saree, $119.' },
         { speaker: 'kavya', text: '"Do you sell laptops?"' },
         { speaker: 'narrator', text: 'Nothing. Ask Rao says the shop sells clothes and footwear.' },
-        { speaker: 'arjun', text: 'And "lehenga under ₹3,000"?' },
-        { speaker: 'narrator', text: 'Nothing, honestly. The cheapest lehenga is ₹4,799, and Ask Rao says so.' },
+        { speaker: 'arjun', text: 'And "lehenga under $90"?' },
+        { speaker: 'narrator', text: 'Nothing, honestly. The cheapest lehenga is $143, and Ask Rao says so.' },
         { speaker: 'tey', text: 'That\'s v0.5. Search finds products by meaning. Next chapter, the same idea finds the right lines in the help page, so answers come from the shop\'s own rules.' },
       ],
     },
@@ -38,8 +38,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Ask Rao v0.5 search',
       caption: 'Every idea from the chapter, labelled.',
-      code: SETUP + '\n' + FUNC + '\nprint(search_products("do you have something for a wedding?"))\nprint(search_products("something to wear to a shaadi", max_price=5000))\nprint(search_products("navy georgette saree"))\nprint(search_products("P121"))\nprint(search_products("Do you sell laptops?"))\n',
-      challenge: 'Try "lehenga" with max_price=6000.',
+      code: SETUP + '\n' + FUNC + '\nprint(search_products("do you have something for a wedding?"))\nprint(search_products("something to wear to a shaadi", max_price=150))\nprint(search_products("navy georgette saree"))\nprint(search_products("P121"))\nprint(search_products("Do you sell laptops?"))\n',
+      challenge: 'Try "lehenga" with max_price=180.',
     },
   ],
   apply: {
@@ -47,10 +47,10 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Print search_products("something to wear to a shaadi", max_price=5000)',
+        prompt: 'Print search_products("something to wear to a shaadi", max_price=150)',
         starter: SETUP + '\n' + FUNC,
-        solution: SETUP + '\n' + FUNC + '\nprint(search_products("something to wear to a shaadi", max_price=5000))\n',
-        hint: 'print(search_products("...", max_price=5000))',
+        solution: SETUP + '\n' + FUNC + '\nprint(search_products("something to wear to a shaadi", max_price=150))\n',
+        hint: 'print(search_products("...", max_price=150))',
         checks: [{ message: "Print ['P211', 'P103', 'P184']", outputEquals: "['P211', 'P103', 'P184']" }],
       },
       {
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'do you have something for a wedding?', group: 0 },
           { text: 'Do you sell laptops?', group: 1 },
-          { text: 'lehenga, max_price=3000', group: 1 },
+          { text: 'lehenga, max_price=90', group: 1 },
           { text: 'P121', group: 0 },
         ],
       },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Calling it with a budget.',
         language: 'python',
-        template: 'search_products("lehenga", [[1]]=6000, [[2]]=3)',
+        template: 'search_products("lehenga", [[1]]=180, [[2]]=3)',
         blanks: [['max_price'], ['k']],
         distractors: ['price', 'where'],
       },
@@ -136,10 +136,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print search_products("lehenga", max_price=6000)',
+        prompt: 'Print search_products("lehenga", max_price=180)',
         starter: SETUP + '\n' + FUNC,
-        solution: SETUP + '\n' + FUNC + '\nprint(search_products("lehenga", max_price=6000))\n',
-        hint: 'max_price=6000',
+        solution: SETUP + '\n' + FUNC + '\nprint(search_products("lehenga", max_price=180))\n',
+        hint: 'max_price=180',
         checks: [{ message: "Print ['P104', 'P131', 'P158']", outputEquals: "['P104', 'P131', 'P158']" }],
       },
       {
@@ -158,7 +158,7 @@ const lesson: OriginalLesson = {
     title: 'Search is a stack too',
     summary: 'Real product search layers the same pieces: query understanding, filters, retrieval, ranking and a minimum quality bar. You just built a small one.',
   },
-  notes: 'Measured with teyro_ai: wedding question -> [P212, P203, P167] (Mustard, Green, Peach silk lehengas); "something to wear to a shaadi" max 5000 -> [P211 Maroon silk saree 3599, P103 Teal silk saree 3299, P184 White silk saree 3999]; navy georgette saree -> [P121, P157, P220]; P121 -> [P121]; p999 -> []; laptops -> []; lehenga <= 3000 -> []; lehenga <= 6000 -> [P104, P131, P158]. Cheapest lehenga 4799.',
+  notes: 'Measured with teyro_ai: wedding question -> [P212, P203, P167] (Mustard, Green, Peach silk lehengas); "something to wear to a shaadi" max 150 -> [P211 Maroon silk saree 107, P103 Teal silk saree 98, P184 White silk saree 119]; navy georgette saree -> [P121, P157, P220]; P121 -> [P121]; p999 -> []; laptops -> []; lehenga <= 90 -> []; lehenga <= 180 -> [P104, P131, P158]. Cheapest lehenga 143.',
 };
 
 export default lesson;

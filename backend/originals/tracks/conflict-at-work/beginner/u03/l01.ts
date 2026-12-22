@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"Fine."',
-  summary: 'Grace posts an update in the team channel. Femi replies with one word: "Fine." The next day he skips lunch. By Thursday, Grace is sure he\'s furious. She\'s wrong.',
+  summary: 'Grace posts an update in the team channel. Finn replies with one word: "Fine." The next day he skips lunch. By Thursday, Grace is sure he\'s furious. She\'s wrong.',
   minutes: 11,
   outcomes: [
     'See how a short message can start a misunderstanding',
@@ -19,8 +19,8 @@ const lesson: OriginalLesson = {
         { speaker: 'grace', text: '(in the channel) Re-tested step 3 after the fix: 2 of 6 older users still got stuck. Can we look again?' },
         { speaker: 'femi', text: '(nine minutes later) Fine.' },
         { speaker: 'narrator', text: 'Grace reads it ten times. "Fine." Full stop. No emoji. He\'s angry. She doesn\'t reply.' },
-        { speaker: 'narrator', text: 'Wednesday, Femi skips team lunch. Grace is now certain: he thinks she\'s ruining the launch.' },
-        { speaker: 'narrator', text: 'Thursday, Priya mentions Femi\'s daughter was in A&E on Tuesday. He\'d typed "Fine." from the hospital car park.' },
+        { speaker: 'narrator', text: 'Wednesday, Finn skips team lunch. Grace is now certain: he thinks she\'s ruining the launch.' },
+        { speaker: 'narrator', text: 'Thursday, Priya mentions Finn\'s daughter was in A&E on Tuesday. He\'d typed "Fine." from the hospital car park.' },
         { speaker: 'tey', text: 'This chapter: why writing hides tone, the stories we add, intent vs impact, checking what people meant, and clearing it up.' },
       ],
       choice: {
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Asked: "Thanks. Is now a bad time? Happy to pick it up whenever suits you."', outcome: 'Right. One kind question would have shown he was dealing with something else.', best: true },
           { text: 'Replied "Wow, OK then."', outcome: 'Her story would have become his story too, and the cold war would start for real.' },
-          { text: 'Complained to Priya that Femi was rude', outcome: 'She\'d have reported a "rudeness" that was really a dad in a hospital car park.' },
+          { text: 'Complained to Priya that Finn was rude', outcome: 'She\'d have reported a "rudeness" that was really a dad in a hospital car park.' },
         ],
       },
     },
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Where was Femi when he typed "Fine."?',
+        prompt: 'Where was Finn when he typed "Fine."?',
         options: [
           { text: 'In a hospital car park; his daughter was in A&E' },
           { text: 'At his desk, angry', why: 'That was Grace\'s story.' },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many minutes after Grace\'s message did Femi reply?',
+        prompt: 'How many minutes after Grace\'s message did Finn reply?',
         answers: ['9', 'nine'],
         placeholder: 'A number',
       },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Negativity in short messages',
     summary: 'Many people read short, neutral messages as negative, especially from someone they\'re already worried about. The worry supplies the tone the words don\'t have.',
   },
-  notes: 'Fictional: Grace\'s re-test 2 of 6 still stuck; Femi\'s "Fine." from the hospital car park (daughter in A&E). Tone ambiguity in text: Kruger et al. (2005), see Lesson 2.',
+  notes: 'Fictional: Grace\'s re-test 2 of 6 still stuck; Finn\'s "Fine." from the hospital car park (daughter in A&E). Tone ambiguity in text: Kruger et al. (2005), see Lesson 2.',
 };
 
 export default lesson;

@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Day 23, 7:02 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'Doña Lupe, close to tears: "Mija, my nephew took a wedding for the 30th. I\'m so sorry. I\'ll return your MX$5,000 deposit today."' },
+        { speaker: 'narrator', text: 'Doña Lupe, close to tears: "Mija, my nephew took a wedding for the 30th. I\'m so sorry. I\'ll return your $500 deposit today."' },
         { speaker: 'lucia', text: 'Seven days. Sixty guests. My parents. No venue.' },
         { speaker: 'narrator', text: 'She types into an AI chat: "WHAT DO I DO". The reply: "I\'m sorry to hear that! Here are some tips for dealing with stress: take deep breaths, make a list, stay positive."' },
         { speaker: 'tey', text: 'A panicked question gets a generic answer. Even in a crisis, the tool needs the problem, not the panic. What should she do?' },
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         lines: [
           'The date could move to next month.',
           '60 guests, in or near Oaxaca.',
-          'Budget for the venue: about MX$10,000.',
+          'Budget for the venue: about $1,000.',
         ],
         bug: 0,
         fix: 'Date is fixed: Day 30, their anniversary.',
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which prompt gives Lucía the most useful options?',
         options: [
-          { text: 'Our party venue in Oaxaca cancelled. Fixed: Day 30, about 60 guests, near Oaxaca city, venue budget about MX$10,000. Flexible: indoor or outdoor, time, type of place. Give me at least 5 options, including unusual ones.' },
+          { text: 'Our party venue in Oaxaca cancelled. Fixed: Day 30, about 60 guests, near Oaxaca city, venue budget about $1,000. Flexible: indoor or outdoor, time, type of place. Give me at least 5 options, including unusual ones.' },
           { text: 'Venue cancelled, help!!', why: 'Panic, no details.' },
           { text: 'What\'s the best venue in Oaxaca?', why: 'Best for whom, when, for how much?' },
         ],
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much deposit is Doña Lupe returning, in pesos? (A number.)',
-        answers: ['5000', '5,000', 'MX$5,000', 'MX$5000'],
+        prompt: 'How much deposit is Doña Lupe returning, in dollars? (A number.)',
+        answers: ['500', '$500'],
         placeholder: 'A number',
       },
       {

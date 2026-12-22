@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: 'The final round',
   marker: 'Interview card v5',
-  story: 'Synergix assessment day: five candidates, one group exercise, and a panel with Brian Otieno, who speaks in jargon.',
+  story: 'Synergix assessment day: five candidates, one group exercise, and a panel with Brian Walsh, who speaks in jargon.',
   goal: 'Manage nerves, shine in group exercises and panels, follow up well, and handle an offer or a no.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

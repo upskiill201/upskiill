@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
         prompt: 'Feels human and specific, or generic AI?',
         groups: ['Human and specific', 'Generic AI'],
         items: [
-          { text: 'A real photo from the Makola launch', group: 0 },
+          { text: 'A real photo from the Union Market launch', group: 0 },
           { text: 'Glossy purple gradient background', group: 1 },
           { text: 'The company\'s own template', group: 0 },
           { text: 'Six random icons per slide', group: 1 },

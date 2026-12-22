@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which request is safest?',
         options: [
-          { text: 'Here\'s Ama Mensah\'s complaint with her phone number. Draft a reply.', why: 'Personal data.' },
+          { text: 'Here\'s Zoe Mendes\'s complaint with her phone number. Draft a reply.', why: 'Personal data.' },
           { text: '[CUSTOMER] complained that a refund took a week. Draft a short, kind reply that explains our refund timeline.' },
           { text: 'Here\'s the full complaints database.', why: 'Far too much data.' },
         ],
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         kind: 'tapBuild',
         prompt: 'Build the safe placeholder line.',
         tiles: ['[CUSTOMER]', 'asked', 'about', 'a', 'refund'],
-        distractors: ['Ama'],
+        distractors: ['Zoe'],
       },
       {
         kind: 'typeAnswer',

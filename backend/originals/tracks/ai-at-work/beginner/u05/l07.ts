@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Researching a company or client',
-  summary: 'Before meeting a possible partner bank in Accra, Ada needs a quick, accurate picture of who they are. AI helps her prepare; sources keep her honest.',
+  summary: 'Before meeting a possible partner bank in Kingston, Ada needs a quick, accurate picture of who they are. AI helps her prepare; sources keep her honest.',
   minutes: 12,
   outcomes: [
     'Build a one-page company profile with AI',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Ada meets a possible partner bank in Accra on Thursday. She has an hour to prepare.', replies: ['Where does she start?'] },
+        { tey: 'Ada meets a possible partner bank in Kingston on Thursday. She has an hour to prepare.', replies: ['Where does she start?'] },
         { tey: 'With the company\'s own sources: their website, annual report, press releases. Paste the key parts into the AI and ask for a profile using only those.', replies: ['Why not just ask the AI about the bank?'] },
         { tey: 'It may know old facts, or mix them up with another bank. Leaders change, products change. Their own pages are the current version.', replies: ['And then?'] },
         { tey: 'Ask the AI for five smart questions to ask them, based on the profile. Questions show you did your homework, and they can\'t be wrong.' },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
           { text: 'The CEO\'s name', group: 0 },
           { text: 'What a partner bank usually does', group: 1 },
           { text: 'Their latest product launch', group: 0 },
-          { text: 'General trends in African banking', group: 1 },
+          { text: 'General trends in Caribbean banking', group: 1 },
         ],
       },
       {
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'The AI says their head of partnerships is Mr Mensah. Can I address the email to him?',
+        message: 'The AI says their head of partnerships is Mr Mendes. Can I address the email to him?',
         prompt: 'Best reply?',
         options: [
           { text: 'Yes, the AI knows.', why: 'Names and titles go stale fast.' },
@@ -100,8 +100,8 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in the profile most needs checking?',
         lines: [
           'Offers business accounts and mobile banking',
-          'Has branches in Accra and Kumasi',
-          'Their CEO is Mr Asare (from AI memory)',
+          'Has branches in Kingston and Montego Bay',
+          'Their CEO is Mr Archer (from AI memory)',
           'Launched an SME loan product this year (press release)',
         ],
         bug: 2,
@@ -148,7 +148,7 @@ const lesson: OriginalLesson = {
     starters: ['I\'m meeting...', 'I\'d verify...'],
   },
   deepen: { title: 'Try it today', summary: 'Paste a company\'s "About" page into AI and ask for five smart questions to ask them.' },
-  notes: 'The bank, Mr Mensah and Mr Asare are fictional (narrated only).',
+  notes: 'The bank, Mr Mendes and Mr Archer are fictional (narrated only).',
 };
 
 export default lesson;

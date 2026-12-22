@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 12 — Hybrid search: keywords plus meaning. */
 
 const BUILD =
-  'import csv, re\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]))\n\ndef words(text):\n    return set(re.findall(r"[a-z0-9]+", text.lower()))\n\ndef keyword_score(q, text):\n    return len(words(q) & words(text)) / len(words(q))\n';
+  'import csv, re\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]))\n\ndef words(text):\n    return set(re.findall(r"[a-z0-9]+", text.lower()))\n\ndef keyword_score(q, text):\n    return len(words(q) & words(text)) / len(words(q))\n';
 
 const lesson: OriginalLesson = {
   key: 'l12',

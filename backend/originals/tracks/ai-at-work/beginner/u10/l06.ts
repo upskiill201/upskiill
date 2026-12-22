@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Passwords, keys and secrets',
-  summary: 'Tolu pasted an error message into AI for help. It contained the bank\'s API key. What now? Five steps, fast.',
+  summary: 'Toni pasted an error message into AI for help. It contained the bank\'s API key. What now? Five steps, fast.',
   minutes: 12,
   outcomes: [
     'Recognise secrets hiding in error messages and files',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu pasted an error message with the bank API key.',
+    scenario: 'Toni pasted an error message with the bank API key.',
     items: [
       {
         kind: 'orderLines',
@@ -74,11 +74,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Tolu says he might have pasted a key into an AI chat but it\'s probably fine.',
+        message: 'Toni says he might have pasted a key into an AI chat but it\'s probably fine.',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Probably fine, leave it.', why: 'Treat it as exposed.' },
-          { text: 'Fire Tolu.', why: 'Fix it; learn from it.' },
+          { text: 'Fire Toni.', why: 'Fix it; learn from it.' },
           { text: 'Let\'s treat it as exposed: tell IT now and rotate the key. It takes ten minutes and removes the risk.' },
         ],
         answer: 2,
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Which team should Tolu tell first, besides his manager? (two letters)',
+        prompt: 'Which team should Toni tell first, besides his manager? (two letters)',
         answers: ['IT', 'it'],
         placeholder: 'Two letters',
       },
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why tell IT fast instead of hiding it?',
         options: [
           { text: 'The sooner the key is rotated, the less time anyone has to misuse it' },
-          { text: 'To get Tolu in trouble', why: 'It\'s about limiting damage.' },
+          { text: 'To get Toni in trouble', why: 'It\'s about limiting damage.' },
           { text: 'No need if deleted', why: 'Copies may remain.' },
         ],
         answer: 0,

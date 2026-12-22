@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
       task: 'Get a follow-up that answers their reply, keeps the proof, and gives a real next step.',
       base: 'Write a follow-up to my internet company.',
       parts: [
-        { label: 'Reference', text: 'On the 10th I asked you to remove an MX$1,850 early-exit fee.' },
+        { label: 'Reference', text: 'On the 10th I asked you to remove an $185 early-exit fee.' },
         { label: 'Their gap', text: 'Your reply says the fee applies under your terms, but doesn\'t address clause 11, which says no fee applies when you can\'t serve my new address. Your coverage check confirms you can\'t.' },
         { label: 'Next step', text: 'If the fee isn\'t removed within 10 days, I\'ll file a complaint with Profeco, Mexico\'s consumer protection agency.' },
         { label: 'Tone', text: 'Calm and firm, under 120 words.' },
@@ -33,9 +33,9 @@ const lesson: OriginalLesson = {
       replies: [
         { uses: [], text: 'Dear team, I am following up on my previous email. Please get back to me. Thanks.', note: 'Following up on what? It\'s easy to send another "the fee applies".' },
         { uses: [4], text: 'If you don\'t fix this, I\'ll post about you everywhere and make sure you get shut down.', note: 'A threat she can\'t carry out. It makes the agent defensive and her case weaker.' },
-        { uses: [0, 1], text: 'On the 10th I asked you to remove an MX$1,850 early-exit fee. Your reply doesn\'t address clause 11, which says no fee applies when you can\'t serve my new address, and your coverage check confirms you can\'t...', note: 'Strong proof. But what happens if they ignore it again?' },
+        { uses: [0, 1], text: 'On the 10th I asked you to remove an $185 early-exit fee. Your reply doesn\'t address clause 11, which says no fee applies when you can\'t serve my new address, and your coverage check confirms you can\'t...', note: 'Strong proof. But what happens if they ignore it again?' },
         { uses: [0, 1, 2], text: '...your coverage check confirms you can\'t. If the fee isn\'t removed within 10 days, I\'ll file a complaint with Profeco, Mexico\'s consumer protection agency. I would much prefer to resolve this directly with you, as I have been a loyal customer for many years and have always paid on time, and I trust that...', note: 'The content is right. It\'s drifting long and soft at the end. One more part.' },
-        { uses: [0, 1, 2, 3], text: 'Subject: Early-exit fee, second request (account ending 4471)\n\nHello,\nOn the 10th I asked you to remove an MX$1,850 early-exit fee. Your reply says it applies under your terms, but doesn\'t address clause 11: no fee applies when you can\'t serve my new address. Your coverage check confirms you can\'t (screenshot attached again).\n\nPlease remove the fee and confirm in writing within 10 days. If not, I\'ll file a complaint with Profeco.\n\nThank you,\nLucía Hernández', note: 'Their gap, her proof, a deadline and a real, calm next step. 85 words.' },
+        { uses: [0, 1, 2, 3], text: 'Subject: Early-exit fee, second request (account ending 4471)\n\nHello,\nOn the 10th I asked you to remove an $185 early-exit fee. Your reply says it applies under your terms, but doesn\'t address clause 11: no fee applies when you can\'t serve my new address. Your coverage check confirms you can\'t (screenshot attached again).\n\nPlease remove the fee and confirm in writing within 10 days. If not, I\'ll file a complaint with Profeco.\n\nThank you,\nLucía Hernández', note: 'Their gap, her proof, a deadline and a real, calm next step. 85 words.' },
         { uses: [0, 1, 2, 3, 4], text: '...If not, I\'ll file a complaint with Profeco, and I\'ll post about you everywhere until you\'re shut down.', note: 'The real next step is there. The empty threat undoes it. Remove "Threaten" and send again.' },
       ],
       goal: 4,
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in the AI\'s final version should she fix?',
         lines: [
-          'On the 10th I asked you to remove an MX$1,850 fee.',
+          'On the 10th I asked you to remove an $185 fee.',
           'Clause 12 says no fee applies in this case.',
           'Please confirm in writing within 10 days.',
         ],

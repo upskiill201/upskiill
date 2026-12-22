@@ -12,19 +12,19 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Unit 6, first Checkpoint. Tolu\'s first week, getting organised.', replies: ['Ready'] },
+        { tey: 'Unit 6, first Checkpoint. Toni\'s first week, getting organised.', replies: ['Ready'] },
         { tey: 'Warm-up: "Marketing" on a to-do list. Task or wish?', replies: ['Wish'] },
         { tey: 'Right. Verb first, one sitting. Go.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Checkpoint: Tolu\'s first week.',
+    scenario: 'Checkpoint: Toni\'s first week.',
     items: [
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request turns Tolu\'s notes into the best first plan?',
+        prompt: 'Which request turns Toni\'s notes into the best first plan?',
         options: [
           { text: 'Make a plan.', why: 'No shape.' },
           { text: 'From these notes, plan a 3-month pilot: phases, tasks, owner roles, rough dates. Then list questions the notes don\'t answer.' },
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
         prompt: 'Clear action or wish?',
         groups: ['Action', 'Wish'],
         items: [
-          { text: 'Email Tobi the budget table (30 min)', group: 0 },
+          { text: 'Email Toby the budget table (30 min)', group: 0 },
           { text: 'Budget', group: 1 },
           { text: 'Draft the flyer (45 min)', group: 0 },
           { text: 'Shops?', group: 1 },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'The plan says the bank\'s "Kwame" owns settlement. Who\'s Kwame?',
+        message: 'The plan says the bank\'s "Karim" owns settlement. Who\'s Karim?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'No idea, the AI knows.', why: 'The AI made him up.' },

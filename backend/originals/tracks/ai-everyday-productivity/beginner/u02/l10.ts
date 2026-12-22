@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Day 8, 6 p.m.',
       beats: [
-        { speaker: 'narrator', text: 'Señor Vargas, Flat 5\'s landlord, has answered her questions: the MX$3,000 fee is yearly, but he\'ll make it one-off if she signs for two years.' },
+        { speaker: 'narrator', text: 'Señor Vargas, Flat 5\'s landlord, has answered her questions: the $300 fee is yearly, but he\'ll make it one-off if she signs for two years.' },
         { speaker: 'lucia', text: 'Flat 5 is quiet and the water\'s strong. Flat 2 is cheaper and on a main road. One evening to decide.' },
       ],
     },
@@ -33,9 +33,9 @@ const lesson: OriginalLesson = {
         { uses: [], text: 'Both flats sound great! Consider location, price and your personal preferences.', note: 'It knows nothing about either flat. Of course the answer is empty.' },
         { uses: [4], text: 'Yes, Flat 5 sounds like the better choice!', note: 'A leading question, a leaning answer. Nothing compared, nothing checked.' },
         { uses: [0], text: 'From your notes, Flat 5 is quieter and Flat 2 is cheaper. It depends on what matters most to you.', note: 'True, and still no help. It doesn\'t know what matters to her.' },
-        { uses: [0, 1], text: 'Flat 5 wins on quiet and commute. On cost, Flat 2 is cheaper by about MX$600 a month, but Flat 5\'s one-off fee on a 2-year lease narrows the gap.', note: 'Useful. But she has to do the sums in her head on a phone.' },
-        { uses: [0, 1, 2], text: '| | Flat 5 | Flat 2 |\nRent | 14,800 | 14,200 |\n1 year | 177,600 + 3,000 fee = 180,600 | 170,400 |\n2 years | 355,200 + 3,000 once = 358,200 | 340,800 |\nQuiet at night | Yes (her visit) | No (main road) |\nCommute | 25 min | 20 min |', note: 'Clear sums. One thing missing: what hasn\'t she checked yet?' },
-        { uses: [0, 1, 2, 3], text: '| | Flat 5 | Flat 2 |\nRent | 14,800 | 14,200 |\n2 years total | 358,200 | 340,800 |\nQuiet at night | Yes (her visit) | No (main road) |\nCommute | 25 min | 20 min |\nGuarantor | required (clause 9) | unknown |\n\nStill to check: Flat 5\'s two-year offer in writing; whether Flat 2 needs a guarantor; the deposit is paid only after signing, in person.', note: 'Her notes, her criteria, the sums, and the gaps. Flat 5 costs about MX$725 a month more for quiet nights. That\'s her call to make, and now she can make it.' },
+        { uses: [0, 1], text: 'Flat 5 wins on quiet and commute. On cost, Flat 2 is cheaper by about $60 a month, but Flat 5\'s one-off fee on a 2-year lease narrows the gap.', note: 'Useful. But she has to do the sums in her head on a phone.' },
+        { uses: [0, 1, 2], text: '| | Flat 5 | Flat 2 |\nRent | 1,480 | 1,420 |\n1 year | 17,760 + 300 fee = 18,060 | 17,040 |\n2 years | 35,520 + 300 once = 35,820 | 34,080 |\nQuiet at night | Yes (her visit) | No (main road) |\nCommute | 25 min | 20 min |', note: 'Clear sums. One thing missing: what hasn\'t she checked yet?' },
+        { uses: [0, 1, 2, 3], text: '| | Flat 5 | Flat 2 |\nRent | 1,480 | 1,420 |\n2 years total | 35,820 | 34,080 |\nQuiet at night | Yes (her visit) | No (main road) |\nCommute | 25 min | 20 min |\nGuarantor | required (clause 9) | unknown |\n\nStill to check: Flat 5\'s two-year offer in writing; whether Flat 2 needs a guarantor; the deposit is paid only after signing, in person.', note: 'Her notes, her criteria, the sums, and the gaps. Flat 5 costs about $72.50 a month more for quiet nights. That\'s her call to make, and now she can make it.' },
         { uses: [0, 1, 2, 3, 4], text: 'Yes, Flat 5 is clearly better! | Flat 5 | Flat 2 |...', note: 'Everything else was right, and then the leading question tilted it. Remove it and send again.' },
       ],
       goal: 5,
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'The AI said one-bedrooms in Roma Norte cost MX$11,000. What was the right move?',
+        prompt: 'The AI said one-bedrooms in Roma Norte cost $1,100. What was the right move?',
         options: [
           { text: 'Negotiate with that number', why: 'It had no source or date.' },
           { text: 'Check current listings, and treat the AI as a starting map' },
@@ -96,8 +96,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Over two years, about how much more does Flat 5 cost per month than Flat 2? (A number in pesos.)',
-        answers: ['725', 'MX$725', '700', 'about 725', '725 pesos'],
+        prompt: 'Over two years, about how much more does Flat 5 cost per month than Flat 2? (A number in dollars.)',
+        answers: ['725', '$72.50', '700', 'about 725', '72.50', '72.5'],
         placeholder: 'A number',
       },
       {
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Whatever the AI said.', why: 'She decided herself.' },
           { text: 'I don\'t know yet.', why: 'She has everything she needs to decide.' },
-          { text: 'Flat 5, two years, offer in writing. About MX$725 a month for quiet nights. Worth it.' },
+          { text: 'Flat 5, two years, offer in writing. About $72.50 a month for quiet nights. Worth it.' },
         ],
         answer: 2,
       },
@@ -168,9 +168,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Chapter 2 challenge: research something real',
-    summary: 'Pick a real choice you have to make. Use your "Compare it" card with your criteria, mark the unknowns, and check the two most important facts yourself before you decide. Next chapter: an unfair MX$1,850 fee, 60 invitations, and Mamá\'s phone call: "You\'re giving the speech."',
+    summary: 'Pick a real choice you have to make. Use your "Compare it" card with your criteria, mark the unknowns, and check the two most important facts yourself before you decide. Next chapter: an unfair $185 fee, 60 invitations, and Mamá\'s phone call: "You\'re giving the speech."',
   },
-  notes: 'Unit Challenge for Chapter 2. Sums: Flat 5 2 years = 14,800×24 + 3,000 = 358,200; Flat 2 = 14,200×24 = 340,800; difference 17,400 / 24 = 725 per month. Señor Vargas narrated (Flat 5 landlord). Cliffhanger: internet provider MX$1,850 early-exit fee; Mamá: "You\'re giving the speech."',
+  notes: 'Unit Challenge for Chapter 2. Sums: Flat 5 2 years = 14,800×24 + 3,000 = 358,200; Flat 2 = 14,200×24 = 340,800; difference 17,400 / 24 = 725 per month. Señor Vargas narrated (Flat 5 landlord). Cliffhanger: internet provider $185 early-exit fee; Mamá: "You\'re giving the speech."',
 };
 
 export default lesson;

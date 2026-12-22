@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Zanele\'s follow-up after the courier meeting',
+      title: 'Yuna\'s follow-up after the courier meeting',
       before: {
         label: 'Version 1',
         text: 'Subject: Meeting. Hi all, thanks for the meeting! Lots of great points. Let\'s keep the momentum going! Z',
       },
       after: {
         label: 'Version 2',
-        text: 'Subject: Courier costs: decisions and next steps. Hi all, thanks for today. As discussed, we\'ll track three courier costs: fuel, late fees and refunds. Next steps: I\'ll update the courier tab by Tuesday (Zanele). Emeka will share October invoices by Monday. The updated tab is attached. Let me know if I missed anything. Zanele',
+        text: 'Subject: Courier costs: decisions and next steps. Hi all, thanks for today. As discussed, we\'ll track three courier costs: fuel, late fees and refunds. Next steps: I\'ll update the courier tab by Tuesday (Yuna). Enzo will share October invoices by Monday. The updated tab is attached. Let me know if I missed anything. Yuna',
       },
       notes: [
         'The subject line says what\'s inside: decisions and next steps.',
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put the follow-up in order.',
-        lines: ['Subject: Courier test: decisions and next steps', 'Thanks for today, everyone.', 'As discussed, we\'ll test the new courier on one route.', 'Next steps: Emeka sets it up by Monday.', 'Let me know if I missed anything.'],
+        lines: ['Subject: Courier test: decisions and next steps', 'Thanks for today, everyone.', 'As discussed, we\'ll test the new courier on one route.', 'Next steps: Enzo sets it up by Monday.', 'Let me know if I missed anything.'],
       },
       {
         kind: 'mcq',
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
           'Let me know if I missed anything.',
         ],
         bug: 2,
-        fix: 'Next steps: Emeka sets up the test by Monday; I\'ll track delivery times.',
+        fix: 'Next steps: Enzo sets up the test by Monday; I\'ll track delivery times.',
         explanation: 'Next steps need names and dates.',
       },
       {
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: '"Please find attached the courier tab." What should Zanele check before sending?',
+        prompt: '"Please find attached the courier tab." What should Yuna check before sending?',
         options: [
           { text: 'That the file is actually attached' },
           { text: 'That it\'s in capitals', why: 'Please no.' },

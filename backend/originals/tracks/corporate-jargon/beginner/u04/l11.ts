@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Thanking people properly',
-  summary: 'The client call went well, thanks to Wanjiku\'s numbers and Felix\'s fix. Remi wants to say thank you. "Thx!" doesn\'t feel like enough. It isn\'t.',
+  summary: 'The client call went well, thanks to Ingrid\'s numbers and Felix\'s fix. Remi wants to say thank you. "Thx!" doesn\'t feel like enough. It isn\'t.',
   minutes: 12,
   outcomes: [
     'Write a thank-you that people remember',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The thank-you that gets remembered',
-      html: "<p>Thursday, after the client call. Ms Wekesa ended it with \"Good. Send me the plan.\" from her, the closest thing to a smile. It worked because Wanjiku sent the right numbers in an hour and Felix fixed Remi's access from a beach.</p><p>Remi types \"thx!!\" to both. Then deletes it.</p><h3>Make it specific</h3><p>\"Thanks!\" is polite. \"Thanks for getting me the October numbers so fast. They were the first thing Ms Wekesa asked about\" is <em>memorable</em>. A specific thank-you says: I noticed exactly what you did, and here's why it mattered.</p><p>The formula: <strong>thanks + what they did + why it mattered</strong>.</p><h3>Say it where others can hear</h3><p>A private thank-you is kind. A public one is kinder, and it helps people's careers. Copy their manager in, or mention it in the team meeting: \"Wanjiku's numbers saved that call.\" It costs you nothing and people remember who gives credit.</p><h3>Match the size</h3><p>A small favour gets a short thanks: \"Thanks, much appreciated!\" A big one deserves more: a proper message, a mention to their manager, maybe a coffee. Felix fixed Remi's access on holiday. That's a coffee.</p><h3>When someone thanks you</h3><p>Don't brush it off with \"oh, it was nothing\". Accept it: <strong>\"You're welcome\"</strong>, <strong>\"Happy to help\"</strong>, <strong>\"My pleasure\"</strong>, or, more casual, <strong>\"No worries\"</strong> (common in Kenya, the UK and Australia) or <strong>\"Anytime\"</strong>.</p>",
+      html: "<p>Thursday, after the client call. Ms Walters ended it with \"Good. Send me the plan.\" from her, the closest thing to a smile. It worked because Ingrid sent the right numbers in an hour and Felix fixed Remi's access from a beach.</p><p>Remi types \"thx!!\" to both. Then deletes it.</p><h3>Make it specific</h3><p>\"Thanks!\" is polite. \"Thanks for getting me the October numbers so fast. They were the first thing Ms Walters asked about\" is <em>memorable</em>. A specific thank-you says: I noticed exactly what you did, and here's why it mattered.</p><p>The formula: <strong>thanks + what they did + why it mattered</strong>.</p><h3>Say it where others can hear</h3><p>A private thank-you is kind. A public one is kinder, and it helps people's careers. Copy their manager in, or mention it in the team meeting: \"Ingrid's numbers saved that call.\" It costs you nothing and people remember who gives credit.</p><h3>Match the size</h3><p>A small favour gets a short thanks: \"Thanks, much appreciated!\" A big one deserves more: a proper message, a mention to their manager, maybe a coffee. Felix fixed Remi's access on holiday. That's a coffee.</p><h3>When someone thanks you</h3><p>Don't brush it off with \"oh, it was nothing\". Accept it: <strong>\"You're welcome\"</strong>, <strong>\"Happy to help\"</strong>, <strong>\"My pleasure\"</strong>, or, more casual, <strong>\"No worries\"</strong> (common in Kenya, the UK and Australia) or <strong>\"Anytime\"</strong>.</p>",
     },
     {
       kind: 'check',
@@ -35,12 +35,12 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'orderLines',
-        prompt: 'Build Remi\'s thank-you to Wanjiku in order.',
-        lines: ['Thanks, Wanjiku,', 'for getting me the October numbers so fast.', 'They were the first thing Ms Wekesa asked about.'],
+        prompt: 'Build Remi\'s thank-you to Ingrid in order.',
+        lines: ['Thanks, Ingrid,', 'for getting me the October numbers so fast.', 'They were the first thing Ms Walters asked about.'],
       },
       {
         kind: 'mcq',
-        prompt: 'Why copy Brian into the thank-you to Wanjiku?',
+        prompt: 'Why copy Brian into the thank-you to Ingrid?',
         options: [
           { text: 'To show off', why: 'It\'s about her, not Remi.' },
           { text: 'So her manager-level colleagues see the credit, which helps her' },
@@ -100,9 +100,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'In the team meeting, what\'s the best way to credit Wanjiku?',
+        prompt: 'In the team meeting, what\'s the best way to credit Ingrid?',
         options: [
-          { text: '"Wanjiku\'s numbers saved the client call this morning. Thank you!"' },
+          { text: '"Ingrid\'s numbers saved the client call this morning. Thank you!"' },
           { text: 'Say nothing; she already got an email', why: 'Public credit matters too.' },
           { text: '"I did the client call." (and nothing else)', why: 'The call worked because of her numbers.' },
         ],

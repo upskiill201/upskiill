@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Money words: revenue, profit, P&L',
-  summary: 'Wanjiku from Finance gives Remi ten minutes and a whiteboard. By the end, he knows why "revenue is up" can still be bad news.',
+  summary: 'Ingrid from Finance gives Remi ten minutes and a whiteboard. By the end, he knows why "revenue is up" can still be bad news.',
   minutes: 13,
   outcomes: [
     'Know the difference between revenue and profit',
@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'reading',
-      title: 'Wanjiku\'s ten-minute money lesson',
-      html: "<p>Wednesday, 2 p.m. Wanjiku draws a box on the whiteboard. \"Every business is this,\" she says. \"Money comes in. Money goes out. What's left over is what matters.\"</p><h3>Money in: revenue</h3><p><strong>Revenue</strong> is all the money a company earns from selling things before anything is taken off. In British English it's also called <strong>turnover</strong>, and people say <strong>sales</strong> or the <strong>top line</strong>, because it's the first line of the accounts.</p><h3>Money out: costs</h3><p><strong>Costs</strong> (or <strong>expenses</strong>) are everything the company pays: salaries, rent, couriers, refunds.</p><h3>What's left: profit</h3><p><strong>Profit</strong> = revenue minus costs. It's the <strong>bottom line</strong>, literally the last line of the accounts. That's why people say \"what's the impact on the bottom line?\" when they mean \"does this make or lose us money?\"</p><p>\"So,\" says Wanjiku, \"revenue can go up 8%, and if costs go up 20%, profit goes DOWN. Revenue up is not always good news.\"</p><h3>The P&L</h3><p>A <strong>P&L</strong> (profit and loss statement) is the report that shows revenue, costs and profit for a period, like a quarter. \"Who owns the P&L?\" means: who is responsible for whether this part of the business makes money?</p><h3>Margin</h3><p><strong>Margin</strong> is profit as a share of revenue. If you sell something for KSh 100 and it costs you KSh 70, your margin is 30%. \"Thin margins\" means very little profit on each sale.</p><h3>In the red, in the black</h3><p><strong>In the red</strong> = losing money. <strong>In the black</strong> = making money. (From old accounting books, where losses were written in red ink.)</p><h3>Budget and forecast</h3><p>A <strong>budget</strong> is the plan for how much a team can spend. A <strong>forecast</strong> is the best guess of what WILL happen. \"We're over budget\" = we've spent more than the plan allowed.</p>",
+      title: 'Ingrid\'s ten-minute money lesson',
+      html: "<p>Wednesday, 2 p.m. Ingrid draws a box on the whiteboard. \"Every business is this,\" she says. \"Money comes in. Money goes out. What's left over is what matters.\"</p><h3>Money in: revenue</h3><p><strong>Revenue</strong> is all the money a company earns from selling things before anything is taken off. In British English it's also called <strong>turnover</strong>, and people say <strong>sales</strong> or the <strong>top line</strong>, because it's the first line of the accounts.</p><h3>Money out: costs</h3><p><strong>Costs</strong> (or <strong>expenses</strong>) are everything the company pays: salaries, rent, couriers, refunds.</p><h3>What's left: profit</h3><p><strong>Profit</strong> = revenue minus costs. It's the <strong>bottom line</strong>, literally the last line of the accounts. That's why people say \"what's the impact on the bottom line?\" when they mean \"does this make or lose us money?\"</p><p>\"So,\" says Ingrid, \"revenue can go up 8%, and if costs go up 20%, profit goes DOWN. Revenue up is not always good news.\"</p><h3>The P&L</h3><p>A <strong>P&L</strong> (profit and loss statement) is the report that shows revenue, costs and profit for a period, like a quarter. \"Who owns the P&L?\" means: who is responsible for whether this part of the business makes money?</p><h3>Margin</h3><p><strong>Margin</strong> is profit as a share of revenue. If you sell something for $1 and it costs you $0.70, your margin is 30%. \"Thin margins\" means very little profit on each sale.</p><h3>In the red, in the black</h3><p><strong>In the red</strong> = losing money. <strong>In the black</strong> = making money. (From old accounting books, where losses were written in red ink.)</p><h3>Budget and forecast</h3><p>A <strong>budget</strong> is the plan for how much a team can spend. A <strong>forecast</strong> is the best guess of what WILL happen. \"We're over budget\" = we've spent more than the plan allowed.</p>",
     },
     {
       kind: 'check',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Wednesday, 2 p.m. Wanjiku\'s whiteboard.',
+    scenario: 'Wednesday, 2 p.m. Ingrid\'s whiteboard.',
     items: [
       {
         kind: 'matchPairs',
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: '"What\'s the impact on the bottom line?" What is Mr Kamau asking?',
+        prompt: '"What\'s the impact on the bottom line?" What is Mr Berg asking?',
         options: [
           { text: 'Will it make or lose us money, in the end?' },
           { text: 'What\'s at the bottom of the slide?', why: 'The bottom line of the ACCOUNTS: profit.' },
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'You sell for KSh 100, it costs you KSh 70. What\'s your margin, in percent? (just the number)',
+        prompt: 'You sell for $1, it costs you $0.70. What\'s your margin, in percent? (just the number)',
         answers: ['30', '30%'],
         placeholder: 'Number',
       },
@@ -116,14 +116,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Translate Wanjiku\'s Finance update.',
+        prompt: 'Translate Ingrid\'s Finance update.',
         template: '"We\'re over budget and in the red this quarter" = "We\'ve [[1]] more than planned, and we\'re [[2]] money."',
         blanks: [['spent'], ['losing']],
         distractors: ['saved', 'making'],
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Wanjiku\'s golden rule.',
+        prompt: 'Build Ingrid\'s golden rule.',
         tiles: ['Revenue', 'up', 'is', 'not', 'always', 'good', 'news.'],
         distractors: ['profit', 'red'],
       },

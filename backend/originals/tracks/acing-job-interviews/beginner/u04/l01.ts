@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The founder\'s questions',
-  summary: 'Mtaa Labs, round two, with the founder, Mr Njoroge. He\'s friendly and fast: "Biggest weakness? Salary expectations? Here\'s a problem: solve it." Remi has stories now, but not for these.',
+  summary: 'Block Labs, round two, with the founder, Mr Novotny. He\'s friendly and fast: "Biggest weakness? Salary expectations? Here\'s a problem: solve it." Remi has stories now, but not for these.',
   minutes: 11,
   outcomes: [
     'Recognise the classic hard questions',
@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Round two',
       beats: [
-        { speaker: 'narrator', text: 'Mr Njoroge, Mtaa Labs\' founder, leans back. "What\'s your biggest weakness?"' },
+        { speaker: 'narrator', text: 'Mr Novotny, Block Labs\' founder, leans back. "What\'s your biggest weakness?"' },
         { speaker: 'remi', text: '(in his head) Don\'t say perfectionist. Don\'t say perfectionist. (out loud) "I\'m... a perfectionist?"' },
-        { speaker: 'narrator', text: 'Mr Njoroge smiles politely. "Everyone says that. Salary expectations?" Remi says "Anything is fine."' },
+        { speaker: 'narrator', text: 'Mr Novotny smiles politely. "Everyone says that. Salary expectations?" Remi says "Anything is fine."' },
         { speaker: 'narrator', text: 'Then a coding problem: find duplicate orders in a list of a million. Remi goes silent for a full minute.' },
         { speaker: 'tey', text: 'This chapter: thinking out loud, real weaknesses, salary, questions that shouldn\'t be asked, and a cheat sheet for tricky ones.' },
       ],
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'It\'s a disguised boast that interviewers hear constantly' },
           { text: 'It\'s too honest', why: 'It\'s the opposite.' },
-          { text: 'It\'s a great answer', why: 'Mr Njoroge said everyone says it.' },
+          { text: 'It\'s a great answer', why: 'Mr Novotny said everyone says it.' },
         ],
         answer: 0,
       },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'What\'s the founder\'s name? (Mr...)',
-        answers: ['Njoroge', 'njoroge', 'Mr Njoroge'],
+        answers: ['Novotny', 'njoroge', 'Mr Novotny'],
         placeholder: 'A name',
       },
     ],

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Criticism myths',
-  summary: 'Jayden says unfair criticism should be ignored. Femi says you have to hit back straight away or you look weak. Grace sorts fact from myth before Thursday.',
+  summary: 'Jayden says unfair criticism should be ignored. Finn says you have to hit back straight away or you look weak. Grace sorts fact from myth before Thursday.',
   minutes: 11,
   outcomes: [
     'Drop beliefs that make criticism harder',
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Femi\'s advice is a myth?',
+        prompt: 'Which line in Finn\'s advice is a myth?',
         lines: [
           'Ask him what he meant by "opinions".',
           'Bring the pilot data.',

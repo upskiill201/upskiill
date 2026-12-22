@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         prompt: 'Issue and relationship both high, or not?',
         groups: ['Both high: collaborate', 'Not both'],
         items: [
-          { text: 'Step 3 with Femi', group: 0 },
+          { text: 'Step 3 with Finn', group: 0 },
           { text: 'Jayden and the car', group: 0 },
           { text: 'Which café for the team lunch', group: 1 },
           { text: 'A stranger pushing in a queue', group: 1 },

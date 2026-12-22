@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Bottom line up front',
-  summary: 'Mrs Achieng learned it from a retired army officer who once ran the CEO\'s office: BLUF, bottom line up front. Four steps for any message that needs a decision or action.',
+  summary: 'Mrs Petrova learned it from a retired army officer who once ran the CEO\'s office: BLUF, bottom line up front. Four steps for any message that needs a decision or action.',
   minutes: 12,
   outcomes: [
     'Structure a message with BLUF',
@@ -18,8 +18,8 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Bottom line', body: 'The decision, answer or ask, in one sentence. "Please approve keeping the Saturday pilot running in June, plus two driver contracts."' },
         { title: '2. Why', body: 'One or two sentences of reason. "Late deliveries are down from 34% to 21%, and refunds have fallen with them."' },
-        { title: '3. What it costs or changes', body: '"It costs KES 120,000 a month for the Saturday crew. Contracts would run to 30 June."' },
-        { title: '4. What happens next', body: '"If you reply yes by Friday, Mrs Mwangi will send June rotas on Monday."' },
+        { title: '3. What it costs or changes', body: '"It costs $12,000 a month for the Saturday crew. Contracts would run to 30 June."' },
+        { title: '4. What happens next', body: '"If you reply yes by Friday, Mrs Martin will send June rotas on Monday."' },
       ],
     },
     {
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"Please approve keeping the pilot in June."', 'Bottom line'],
           ['"Late deliveries down from 34% to 21%."', 'Why'],
-          ['"KES 120,000 a month."', 'Cost'],
+          ['"$12,000 a month."', 'Cost'],
           ['"Rotas go out Monday."', 'Next'],
         ],
       },
@@ -58,15 +58,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much does the Saturday crew cost each month, in KES?',
-        answers: ['120000', '120,000'],
+        prompt: 'How much does the Saturday crew cost each month, in dollars?',
+        answers: ['12000', '12,000'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'zanele',
         message: 'What if he needs more background to decide?',
-        prompt: "Mrs Achieng\'s best reply?",
+        prompt: "Mrs Petrova\'s best reply?",
         options: [
           { text: 'Put all the background first.', why: 'Then the ask gets buried.' },
           { text: 'Never give background.', why: 'Give it second.' },

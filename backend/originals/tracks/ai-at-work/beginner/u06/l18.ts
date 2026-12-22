@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Reviewing your week',
-  summary: 'Ten minutes every Friday turns a busy week into lessons for the next one. Ada and Tolu sort the myths about reviews from what actually helps.',
+  summary: 'Ten minutes every Friday turns a busy week into lessons for the next one. Ada and Toni sort the myths about reviews from what actually helps.',
   minutes: 12,
   outcomes: [
     'Run a 10-minute weekly review',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Friday, 4:30pm. Tolu reviews his week.',
+    scenario: 'Friday, 4:30pm. Toni reviews his week.',
     items: [
       {
         kind: 'orderLines',
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Why does Tolu stop at 4:30 on Fridays? Isn\'t that lost time?',
+        message: 'Why does Toni stop at 4:30 on Fridays? Isn\'t that lost time?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Yes, he should stop.', why: 'Reflection pays off.' },
@@ -110,10 +110,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Tolu\'s review isn\'t actionable?',
+        prompt: 'Which line of Toni\'s review isn\'t actionable?',
         lines: [
           'Went well: 14 sign-ups, mostly before 11am.',
-          'Didn\'t: waited 2 days for Tobi\'s sign-off.',
+          'Didn\'t: waited 2 days for Toby\'s sign-off.',
           'Change: be better.',
           'Pattern: Tuesdays are slow at the market.',
         ],
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tolu\'s pattern question.',
+        prompt: 'Build Toni\'s pattern question.',
         tiles: ['What', 'patterns', 'do', 'you', 'see?'],
         distractors: ['nice'],
       },

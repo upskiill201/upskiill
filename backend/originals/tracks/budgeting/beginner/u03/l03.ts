@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: '50/30/20, and when to bend it',
-  summary: 'Miracle sends Kofi the most famous budgeting rule in the world. He tries it on his GH₵1,500, and it doesn\'t fit. Here\'s why, and what to do instead.',
+  summary: 'Miracle sends Niko the most famous budgeting rule in the world. He tries it on his $1,500, and it doesn\'t fit. Here\'s why, and what to do instead.',
   minutes: 11,
   outcomes: [
     'Explain the 50/30/20 rule',
@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>Kofi tries it on GH₵1,500: needs GH₵750, wants GH₵450, savings GH₵300.</p><p>His real needs (data, dues, toiletries, food staples, basic meals on lab days, transport, school) come to about <strong>GH₵860</strong>. That\'s about 57%, not 50%.</p><p>That\'s normal. On a small income, needs take a bigger share, because the basics cost the same whether you earn a lot or a little.</p>',
+      html: '<p>Niko tries it on $1,500: needs $750, wants $450, savings $300.</p><p>His real needs (data, dues, toiletries, food staples, basic meals on lab days, transport, school) come to about <strong>$860</strong>. That\'s about 57%, not 50%.</p><p>That\'s normal. On a small income, needs take a bigger share, because the basics cost the same whether you earn a lot or a little.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>How to bend it:</strong></p><ul><li>Cover needs first, at their real size.</li><li>Keep <em>some</em> savings, even if it\'s 10% or 5%. The habit matters more than the size.</li><li>Wants get what\'s left, kept small but not zero.</li></ul><p>Kofi\'s month 2: about <strong>57% needs, 30% wants, 13% savings</strong>. Not textbook, but honest, and it works.</p>',
+      html: '<p><strong>How to bend it:</strong></p><ul><li>Cover needs first, at their real size.</li><li>Keep <em>some</em> savings, even if it\'s 10% or 5%. The habit matters more than the size.</li><li>Wants get what\'s left, kept small but not zero.</li></ul><p>Niko\'s month 2: about <strong>57% needs, 30% wants, 13% savings</strong>. Not textbook, but honest, and it works.</p>',
     },
     {
       kind: 'check',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi vs the rule.',
+    scenario: 'Niko vs the rule.',
     items: [
       {
         kind: 'matchPairs',
@@ -51,17 +51,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'By the textbook rule, what is 20% of GH₵1,500?',
-        answers: ['300', 'GH₵300', '300 cedis'],
+        prompt: 'By the textbook rule, what is 20% of $1,500?',
+        answers: ['300', '$300'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi\'s real needs are GH₵860 of GH₵1,500. What percent is that, roughly?',
+        prompt: 'Niko\'s real needs are $860 of $1,500. What percent is that, roughly?',
         options: [
-          { text: 'About 43%', why: 'That would be about GH₵645.' },
+          { text: 'About 43%', why: 'That would be about $645.' },
           { text: 'About 57%' },
-          { text: 'About 86%', why: 'That would be about GH₵1,290.' },
+          { text: 'About 86%', why: 'That would be about $1,290.' },
         ],
         answer: 1,
       },
@@ -71,8 +71,8 @@ const lesson: OriginalLesson = {
         groups: ['Need', 'Want', 'Savings'],
         items: [
           { text: 'Food staples', group: 0 },
-          { text: 'Friday kelewele', group: 1 },
-          { text: 'GH₵200 put aside', group: 2 },
+          { text: 'Friday loaded fries', group: 1 },
+          { text: '$200 put aside', group: 2 },
           { text: 'Data plan for the class portal', group: 0 },
           { text: 'New sneakers', group: 1 },
         ],
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi saves GH₵200 of GH₵1,500. About what percent is that? (Round to the nearest whole number.)',
+        prompt: 'Niko saves $200 of $1,500. About what percent is that? (Round to the nearest whole number.)',
         answers: ['13', '13%', '13 percent'],
         placeholder: 'A percent',
       },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
     title: 'Other splits people use',
     summary: 'Some people use 70/20/10 (needs, savings, wants) on tight incomes, or 80/20 (spend 80, save 20 first). The exact numbers matter less than two things: savings decided first, and wants kept on purpose.',
   },
-  notes: 'Warren, E., & Warren Tyagi, A. (2005). All Your Worth: The Ultimate Lifetime Money Plan. Kofi needs (fictional) ≈ 860: data 70 + dues 20 + toiletries 40 + staples 240 + basic food out ~270 of 400 + transport 60 + school 100 + ~60 essential personal = 860 → 57%. Wants ≈ 440 (food-out extra 130, fun 120, clothes/haircut extra 40, surprises are buffer; simplified to "30%"). Savings 200 = 13.3%. Lesson presents rounded figures.',
+  notes: 'Warren, E., & Warren Tyagi, A. (2005). All Your Worth: The Ultimate Lifetime Money Plan. Niko needs (fictional) ≈ 860: data 70 + dues 20 + toiletries 40 + staples 240 + basic food out ~270 of 400 + transport 60 + school 100 + ~60 essential personal = 860 → 57%. Wants ≈ 440 (food-out extra 130, fun 120, clothes/haircut extra 40, surprises are buffer; simplified to "30%"). Savings 200 = 13.3%. Lesson presents rounded figures.',
 };
 
 export default lesson;

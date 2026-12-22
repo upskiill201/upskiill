@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Naming the task and the file', group: 0 },
           { text: 'One real example date', group: 1 },
-          { text: 'Writing Zanele\'s rule', group: 0 },
+          { text: 'Writing Yuna\'s rule', group: 0 },
         ],
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Real jargon or made up?',
-  summary: 'Zanele bets Remi lunch that he can\'t tell real office jargon from phrases she just invented. Some real ones are stranger than the fakes.',
+  summary: 'Yuna bets Remi lunch that he can\'t tell real office jargon from phrases she just invented. Some real ones are stranger than the fakes.',
   minutes: 11,
   outcomes: [
     'Tell real office phrases from made-up ones',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'myth',
       statements: [
         { text: '"Boil the ocean" is real office jargon.', isFact: true, explain: 'Real. It means trying to do something so huge it can\'t be done: "Let\'s not boil the ocean; fix one country first."' },
-        { text: '"Let\'s mango the pipeline" is real office jargon.', isFact: false, explain: 'Zanele made that one up. But "pipeline" is real: the list of work or deals coming up next.' },
+        { text: '"Let\'s mango the pipeline" is real office jargon.', isFact: false, explain: 'Yuna made that one up. But "pipeline" is real: the list of work or deals coming up next.' },
         { text: '"Let\'s put a pin in it" is real office jargon.', isFact: true, explain: 'Real. It means "let\'s pause this and come back to it later", like pinning a note to a board.' },
         { text: '"Let\'s run it up the flagpole" is real office jargon.', isFact: true, explain: 'Real, if old-fashioned. It means "let\'s test the idea and see how people react".' },
         { text: '"Let\'s pour some tea on the roadmap" is real office jargon.', isFact: false, explain: 'Invented. A "roadmap" is real, though: a plan of what will happen and when.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday, lunchtime',
       beats: [
-        { speaker: 'narrator', text: 'The Synergix canteen. Zanele, the other intern, from Johannesburg, puts down her plate of pilau. She set that quiz for Remi.' },
+        { speaker: 'narrator', text: 'The Synergix canteen. Yuna, the other intern, from Seoul, puts down her plate of pilau. She set that quiz for Remi.' },
         { speaker: 'zanele', text: 'Okay, confess. How many did you get? I invented "mango the pipeline" this morning in the lift. Lunch is on you if you fell for it.' },
         { speaker: 'remi', text: 'Fine. But you tell me what "low-hanging fruit" means. Without saying "the fruit is low".' },
         { speaker: 'zanele', text: 'It means... the fruit is... at a height that is... Anyway! I speak fluent corporate.' },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Real jargon, or did Zanele invent it?',
+        prompt: 'Real jargon, or did Yuna invent it?',
         groups: ['Real jargon', 'Made up'],
         items: [
           { text: 'Put a pin in it', group: 0 },
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Zanele says, "Let\'s run my idea up the flagpole." What does she want to do?',
+        prompt: 'Yuna says, "Let\'s run my idea up the flagpole." What does she want to do?',
         options: [
           { text: 'Fly a flag outside the office', why: 'It\'s a picture: raise it up and see who salutes. Nothing is actually raised.' },
           { text: 'Get her idea approved without discussion', why: 'The point is to test reactions, not skip them.' },
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele explains three phrases. Tap the explanation that\'s wrong.',
+        prompt: 'Yuna explains three phrases. Tap the explanation that\'s wrong.',
         lines: [
           'Put a pin in it: pause it and come back later.',
           'Boil the ocean: work extra hard all week.',
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Remi wins the bet. Build what he says to Zanele.',
+        prompt: 'Remi wins the bet. Build what he says to Yuna.',
         tiles: ['Let\'s', 'put', 'a', 'pin', 'in', 'lunch.', 'You\'re', 'paying', 'tomorrow.'],
         distractors: ['boil', 'mango'],
       },

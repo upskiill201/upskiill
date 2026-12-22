@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 2 · Lesson 20 — Chapter challenge: write a brief that can't be misread. */
 
 const START = 'from teyro_agent import Project, PracticeAgent, run_tests, read_brief\n\n';
-const MESSY = 'Flag the late ones the usual way. Don\'t mess up Zanele\'s stuff. Make it work well.';
+const MESSY = 'Flag the late ones the usual way. Don\'t mess up Yuna\'s stuff. Make it work well.';
 
 const lesson: OriginalLesson = {
   key: 'l20',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Fix it, prove it',
       beats: [
-        { speaker: 'felix', text: '"Flag the late ones the usual way. Don\'t mess up Zanele\'s stuff. Make it work well." Fix it.' },
+        { speaker: 'felix', text: '"Flag the late ones the usual way. Don\'t mess up Yuna\'s stuff. Make it work well." Fix it.' },
         { speaker: 'remi', text: 'Every sentence fails the stranger test. Give me five minutes.' },
         { speaker: 'tey', text: 'That\'s the chapter in one go. No hints you haven\'t already used.' },
       ],
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'A goal of any kind', why: '"Flag the late ones" is a rough goal.' },
           { text: 'An example of the data' },
-          { text: 'Any mention of Zanele', why: 'It mentions her stuff, vaguely.' },
+          { text: 'Any mention of Yuna', why: 'It mentions her stuff, vaguely.' },
         ],
         answer: 1,
       },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         groups: ['Exact rule', 'Limit', 'Finish line'],
         items: [
           { text: 'the late ones the usual way', group: 0 },
-          { text: 'Don\'t mess up Zanele\'s stuff', group: 1 },
+          { text: 'Don\'t mess up Yuna\'s stuff', group: 1 },
           { text: 'Make it work well', group: 2 },
         ],
       },
@@ -104,12 +104,12 @@ const lesson: OriginalLesson = {
         lines: [
           'Write is_at_risk in board/rules.py: True when a delivery is likely to arrive late.',
           'At risk: Friday from 2 p.m., Saturday, or over 150 km.',
-          'Treat blank distances the way Zanele likes.',
+          'Treat blank distances the way Yuna likes.',
           'Dates look like 2026-03-06 15:00. Only change board/rules.py. Done when all tests pass.',
         ],
         bug: 2,
         fix: 'If the distance is blank, flag it.',
-        explanation: '"The way Zanele likes" needs you to know Zanele.',
+        explanation: '"The way Yuna likes" needs you to know Yuna.',
       },
       {
         kind: 'mcq',

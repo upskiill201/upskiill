@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
       html:
         '<p>With one day left, Ada could keep reading forever. Instead she sorts what she has:</p>' +
         '<ul>' +
-        '<li><strong>Known:</strong> checked in good sources. ("Partner bank operates in Accra.")</li>' +
+        '<li><strong>Known:</strong> checked in good sources. ("Partner bank operates in Kingston.")</li>' +
         '<li><strong>Unknown but findable:</strong> could be answered with more time. ("Exact licence timeline.")</li>' +
         '<li><strong>Unknowable for now:</strong> only a pilot would tell us. ("Will shops actually switch?")</li>' +
         '</ul>' +
-        '<p>Research is enough when <strong>more of it wouldn\'t change the decision</strong>. If the big remaining questions are unknowable, the honest recommendation is often <strong>a small test</strong>: "Run a 3-month pilot in one Accra market to find out."</p>' +
+        '<p>Research is enough when <strong>more of it wouldn\'t change the decision</strong>. If the big remaining questions are unknowable, the honest recommendation is often <strong>a small test</strong>: "Run a 3-month pilot in one Kingston market to find out."</p>' +
         '<p>Ask AI: <em>"Here is what I know and don\'t know. What decision options make sense given this uncertainty?"</em></p>',
     },
     {
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         prompt: 'Known, findable, or unknowable for now?',
         groups: ['Known', 'Findable', 'Unknowable for now'],
         items: [
-          { text: 'Partner bank operates in Accra (their site)', group: 0 },
+          { text: 'Partner bank operates in Kingston (their site)', group: 0 },
           { text: 'The exact licence timeline', group: 1 },
           { text: 'Will shops actually switch?', group: 2 },
           { text: 'English is an official language', group: 0 },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of the recommendation hides uncertainty?',
         lines: [
-          'Recommend a 3-month pilot in one Accra market.',
+          'Recommend a 3-month pilot in one Kingston market.',
           'Licence timeline: confirming with the regulator by Monday.',
           'Shops will definitely switch to us.',
           'Decision point: review pilot results in month 3.',

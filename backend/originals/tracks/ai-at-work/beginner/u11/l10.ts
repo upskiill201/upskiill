@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
           { text: 'Inbox sort', group: 0 },
           { text: 'Sketching a design idea', group: 1 },
           { text: 'Follow-up drafts', group: 0 },
-          { text: 'A one-to-one with Tolu', group: 1 },
+          { text: 'A one-to-one with Toni', group: 1 },
         ],
       },
       {

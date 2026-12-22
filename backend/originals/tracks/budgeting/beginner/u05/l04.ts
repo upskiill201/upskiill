@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Tracking without hating it',
-  summary: 'Yaw finally starts a budget, and quits after four days: "Writing down every kelewele is torture." Tey shares the tricks that make tracking light enough to keep.',
+  summary: 'Max finally starts a budget, and quits after four days: "Writing down every loaded fries is torture." Tey shares the tricks that make tracking light enough to keep.',
   minutes: 10,
   outcomes: [
     'Track spending with as little effort as possible',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Yaw wrote down every payment, in a spreadsheet, with 30 categories, the moment he paid. He lasted four days. What went wrong?', replies: ['Too much work?'] },
+        { tey: 'Max wrote down every payment, in a spreadsheet, with 30 categories, the moment he paid. He lasted four days. What went wrong?', replies: ['Too much work?'] },
         { tey: 'Way too much. Tracking only has to answer one question: is each line under, on or over? You don\'t need a diary of every snack for that.', replies: ['So what\'s the minimum?'] },
-        { tey: 'Trick one: let your phone do it. Most payments already sit in your mobile money or bank history. You don\'t write them down; you read them once a week.', replies: ['And cash?'] },
-        { tey: 'Trick two: cash gets a quick note. A line in your phone\'s notes app, "kelewele 12", takes three seconds. Or take cash out once a week for one line, like fun, and when it\'s gone, it\'s gone. No tracking needed.', replies: ['How detailed should categories be?'] },
-        { tey: 'Trick three: few categories, round numbers. Seven to ten lines is plenty. GH₵12.50 is GH₵13. Nobody\'s marking you on pesewas.', replies: ['What if I miss a week?'] },
+        { tey: 'Trick one: let your phone do it. Most payments already sit in your payment app or bank history. You don\'t write them down; you read them once a week.', replies: ['And cash?'] },
+        { tey: 'Trick two: cash gets a quick note. A line in your phone\'s notes app, "loaded fries 12", takes three seconds. Or take cash out once a week for one line, like fun, and when it\'s gone, it\'s gone. No tracking needed.', replies: ['How detailed should categories be?'] },
+        { tey: 'Trick three: few categories, round numbers. Seven to ten lines is plenty. $12.50 is $13. Nobody\'s marking you on cents.', replies: ['What if I miss a week?'] },
         { tey: 'Trick four: never catch up on everything. Missed two weeks? Just check the totals, rebalance, and start fresh from today. The goal is a useful picture, not a perfect record.' },
       ],
     },
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Yaw\'s second try.',
+    scenario: 'Max\'s second try.',
     items: [
       {
         kind: 'mcq',
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Read your history once a week', group: 0 },
           { text: 'Thirty categories', group: 1 },
-          { text: 'Round to the nearest cedi', group: 0 },
+          { text: 'Round to the nearest dollar', group: 0 },
           { text: 'Write every payment in a spreadsheet the moment you pay', group: 1 },
         ],
       },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'I missed two weeks of tracking. Should I go back and log every payment?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Yes, every single one.', why: 'That\'s how a missed fortnight becomes quitting.' },
           { text: 'No. Check the totals, rebalance, start fresh from today.' },
@@ -84,13 +84,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Rounded to the nearest cedi, what is GH₵12.50? (Round up.)',
-        answers: ['13', 'GH₵13', '13 cedis'],
+        prompt: 'Rounded to the nearest dollar, what is $12.50? (Round up.)',
+        answers: ['13', '$13'],
         placeholder: 'A number',
       },
       {
         kind: 'findBug',
-        prompt: 'Which part of Yaw\'s new system will make him quit?',
+        prompt: 'Which part of Max\'s new system will make him quit?',
         lines: [
           'Weekly check on Sunday.',
           'Eight categories.',
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Yaw\'s light-tracking week.',
+        prompt: 'Order Max\'s light-tracking week.',
         lines: ['Pay by phone as usual', 'Note cash in seconds', 'Sunday: read the history', 'Sort into eight lines', 'Rebalance and set up next week'],
       },
       {

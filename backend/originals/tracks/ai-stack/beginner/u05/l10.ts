@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9: the store, top-k, vector databases, indexes. */
 
 const BUILD =
-  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]), occasion=r["occasion"])\n';
+  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]), occasion=r["occasion"])\n';
 
 const lesson: OriginalLesson = {
   key: 'l10',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       title: 'Not zero any more',
       beats: [
         { speaker: 'narrator', text: 'Joel replays Monday\'s question. Three silk outfits come back instead of nothing.' },
-        { speaker: 'kavya', text: 'Better. But one is a kids\' set and the lehenga is ₹6,699. The customer wanted something for herself, under ₹5,000.' },
+        { speaker: 'kavya', text: 'Better. But one is a kids\' set and the lehenga is $200. The customer wanted something for herself, under $150.' },
         { speaker: 'joel', text: 'Then we need filters.' },
       ],
     },
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
         groups: ['Embedded', 'Metadata'],
         items: [
           { text: '"Navy silk lehenga for women, for festivals and parties"', group: 0 },
-          { text: 'price 6699', group: 1 },
+          { text: 'price 200', group: 1 },
           { text: 'in_stock 1', group: 1 },
           { text: '"Black silk sherwani"', group: 0 },
         ],
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line embeds the wrong thing?',
         language: 'python',
-        lines: ['for r in csv.DictReader(open("rao_products.csv")):', '    text = r["price_rupees"]', '    store.add(r["product_id"], text, price=int(r["price_rupees"]))'],
+        lines: ['for r in csv.DictReader(open("rao_products.csv")):', '    text = r["price_usd"]', '    store.add(r["product_id"], text, price=int(r["price_usd"]))'],
         bug: 1,
         fix: '    text = r["name"] + ". " + r["description"]',
         explanation: 'Embed the words that carry meaning; keep price as metadata.',
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     prompt: 'Kavya spotted that the results weren\'t what the customer wanted. What else should a search know about the customer?',
     starters: ['It should know...', 'For example...'],
   },
-  notes: 'Checkpoint for Chapter 5 lessons 6-9. "simple cotton kurta for office" top = P101 (0.907, tied with P137 and P146; insertion order keeps P101 first). Shaadi top-3 scores 0.704 / 0.703 / 0.702. P176 Navy silk lehenga ₹6,699.',
+  notes: 'Checkpoint for Chapter 5 lessons 6-9. "simple cotton kurta for office" top = P101 (0.907, tied with P137 and P146; insertion order keeps P101 first). Shaadi top-3 scores 0.704 / 0.703 / 0.702. P176 Navy silk lehenga $200.',
 };
 
 export default lesson;

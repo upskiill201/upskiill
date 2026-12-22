@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which item in Tolu\'s version is wrong?',
+        prompt: 'Which item in Toni\'s version is wrong?',
         lines: [
           'Before: goal, facts, questions',
           'During: interests, not positions',

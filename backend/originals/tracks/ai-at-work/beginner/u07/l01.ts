@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which request is best?',
         options: [
           { text: 'Here are 3,000 rows. What\'s the total?', why: 'Risky maths and data.' },
-          { text: 'My sheet has columns Date, Shop ID, Amount (GHS), Method, Status. Here are 5 sample rows. Write a formula for the total of Amount where Status is "completed".' },
+          { text: 'My sheet has columns Date, Shop ID, Amount (USD), Method, Status. Here are 5 sample rows. Write a formula for the total of Amount where Status is "completed".' },
           { text: 'Analyse my data.', why: 'No description of the data or goal.' },
         ],
         answer: 1,
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which column must Ada remove before pasting samples?',
-        lines: ['Date', 'Shop ID', 'Owner phone number', 'Amount (GHS)'],
+        lines: ['Date', 'Shop ID', 'Owner phone number', 'Amount (USD)'],
         bug: 2,
         fix: 'Delete it from the sample, or replace with "XXX".',
         explanation: 'Phone numbers are personal data.',
@@ -153,7 +153,7 @@ const lesson: OriginalLesson = {
     starters: ['The task:', 'I\'d describe it as...'],
   },
   deepen: { title: 'Try it today', summary: 'Describe a sheet you use (column names + goal) to AI and ask for one formula. Run it.' },
-  notes: 'Language models can make arithmetic errors on long lists; spreadsheet formulas compute exactly. Data fictional; GHS = Ghanaian cedi.',
+  notes: 'Language models can make arithmetic errors on long lists; spreadsheet formulas compute exactly. Data fictional; USD = US dollars.',
 };
 
 export default lesson;

@@ -19,10 +19,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'At the edges',
-      text: 'Friday at 13:59 is fine and 14:00 is at risk: "from 2 p.m." includes 14:00. A route of exactly 150 km is fine, because the rule says over 150. Those match what Zanele meant. But a delivery with a blank distance crashes the code, and the brief never said what to do. Zanele\'s answer: if the distance is blank, flag it, so someone checks.',
+      text: 'Friday at 13:59 is fine and 14:00 is at risk: "from 2 p.m." includes 14:00. A route of exactly 150 km is fine, because the rule says over 150. Those match what Yuna meant. But a delivery with a blank distance crashes the code, and the brief never said what to do. Yuna\'s answer: if the distance is blank, flag it, so someone checks.',
       hotspots: [
         { phrase: '13:59 is fine and 14:00 is at risk', note: '"From 2 p.m." means 14:00 counts. "After 2 p.m." might not. The words at the edge matter.' },
-        { phrase: 'exactly 150 km is fine', note: '"Over 150" means 150 itself isn\'t at risk. If Zanele wanted 150 included, the brief would say "150 km or more".' },
+        { phrase: 'exactly 150 km is fine', note: '"Over 150" means 150 itself isn\'t at risk. If Yuna wanted 150 included, the brief would say "150 km or more".' },
         { phrase: 'crashes the code', note: 'float("") raises ValueError: could not convert string to float. One blank row and the whole morning list fails.' },
         { phrase: 'the brief never said', note: 'Edge cases nobody mentions become guesses, or crashes.' },
         { phrase: 'if the distance is blank, flag it', note: 'One sentence in the brief. The practice agent then writes code that handles blanks.' },
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add Zanele\'s blank-distance rule to the brief, run it, and print is_at_risk for a blank distance',
+        prompt: 'Add Yuna\'s blank-distance rule to the brief, run it, and print is_at_risk for a blank distance',
         starter: 'from teyro_agent import Project, PracticeAgent\n\nproject = Project()\n' + `brief = ${JSON.stringify(GOOD)}\n` + 'PracticeAgent().run(brief, project)\nrules = project.load("board.rules")\n',
         solution: 'from teyro_agent import Project, PracticeAgent\n\nproject = Project()\n' + `brief = ${JSON.stringify(GOOD)} + " If the distance is blank, flag it."\n` + 'PracticeAgent().run(brief, project)\nrules = project.load("board.rules")\nprint(rules.is_at_risk({"placed_at": "2026-03-04 10:00", "distance_km": ""}))\n',
         hint: 'Add " If the distance is blank, flag it." to the brief',

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Why plain language works',
-  summary: 'Brian worries plain words will sound "basic". Mrs Achieng sends him the evidence: governments, courts and companies have tested plain language for decades, and it keeps winning.',
+  summary: 'Brian worries plain words will sound "basic". Mrs Petrova sends him the evidence: governments, courts and companies have tested plain language for decades, and it keeps winning.',
   minutes: 12,
   outcomes: [
     'Know what plain language is',
@@ -66,11 +66,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'Plain words are fine for drivers, but for executives we need sophistication.',
-        prompt: "Mrs Achieng's best reply?",
+        prompt: "Mrs Petrova's best reply?",
         options: [
           { text: 'You\'re right, executives love jargon.', why: 'The evidence says otherwise.' },
           { text: 'Executives don\'t read.', why: 'They do, briefly.' },
-          { text: 'Mr Kamau reads two lines of everything. Executives are the busiest readers of all. Plain is how you get read.' },
+          { text: 'Mr Berg reads two lines of everything. Executives are the busiest readers of all. Plain is how you get read.' },
         ],
         answer: 2,
       },

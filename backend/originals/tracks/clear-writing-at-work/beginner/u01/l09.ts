@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Plain checklist v1',
-  summary: 'Zanele tapes a card to her monitor: the plain checklist. She\'ll run every message through it before she hits send. Version 1 has five checks. Tap each one.',
+  summary: 'Yuna tapes a card to her monitor: the plain checklist. She\'ll run every message through it before she hits send. Version 1 has five checks. Tap each one.',
   minutes: 11,
   outcomes: [
     'Start a checklist for clear writing',
@@ -14,10 +14,10 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Zanele\'s plain checklist v1',
+      title: 'Yuna\'s plain checklist v1',
       text: 'Before I send: 1. Do the first two lines say the point? 2. Is this draft two, not draft one? 3. Have I cut the warm-up, history, method, repeats and filler? 4. Does it do one job, for the people who need it? 5. Would it pass the phone test?',
       hotspots: [
-        { phrase: 'first two lines say the point', note: 'Lesson 1: "?" from Mr Kamau.' },
+        { phrase: 'first two lines say the point', note: 'Lesson 1: "?" from Mr Berg.' },
         { phrase: 'draft two, not draft one', note: 'Lesson 6: draft one is for me.' },
         { phrase: 'cut the warm-up, history, method, repeats and filler', note: 'Lesson 3: the five cuts.' },
         { phrase: 'one job, for the people who need it', note: 'Lesson 8: one message, one purpose.' },
@@ -56,10 +56,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'When should Zanele use the checklist?',
+        prompt: 'When should Yuna use the checklist?',
         options: [
           { text: 'Once a year', why: 'Every important message.' },
-          { text: 'Only for Mr Kamau', why: 'For every reader.' },
+          { text: 'Only for Mr Berg', why: 'For every reader.' },
           { text: 'Before sending anything that matters' },
         ],
         answer: 2,
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'A checklist for emails? Isn\'t that a bit much?',
-        prompt: "Zanele's best reply?",
+        prompt: "Yuna's best reply?",
         options: [
           { text: 'Yes, it\'s silly.', why: 'It works.' },
           { text: 'It takes 30 seconds and my updates went from "?" to "Good. Keep going."' },
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'About how many seconds does Zanele say the checklist takes?',
+        prompt: 'About how many seconds does Yuna say the checklist takes?',
         answers: ['30', 'thirty'],
         placeholder: 'A number',
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: two answers by Friday',
-  summary: 'Zanele sends both rewritten emails on Wednesday morning. By Thursday lunchtime she has both answers. Everything from Chapter 3.',
+  summary: 'Yuna sends both rewritten emails on Wednesday morning. By Thursday lunchtime she has both answers. Everything from Chapter 3.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Write requests that get answered quickly', 'Use everything from Chapter 3 together'],
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Wednesday to Thursday',
-      html: '<p><strong>To Mr Kamau</strong>. Subject: <em>Decision needed by Friday: keep the Saturday pilot in June?</em> The ask in line one, why, cost, next step, and a one-line table of results.</p><p><strong>Reply, Wednesday 7:40 a.m.:</strong> <em>"Yes to June and both contracts. Good work."</em></p><p><strong>To Emeka</strong>. Subject: <em>Question: can Lagos share weekend order counts by Thursday?</em> One ask, a template attached, the reason ("to see if a Lagos pilot is worth it").</p><p><strong>Reply, Wednesday 11 a.m.:</strong> the template, filled in. Lagos has 140 weekend orders a month held until Monday.</p><p>Two answers, a day early.</p>',
+      html: '<p><strong>To Mr Berg</strong>. Subject: <em>Decision needed by Friday: keep the Saturday pilot in June?</em> The ask in line one, why, cost, next step, and a one-line table of results.</p><p><strong>Reply, Wednesday 7:40 a.m.:</strong> <em>"Yes to June and both contracts. Good work."</em></p><p><strong>To Enzo</strong>. Subject: <em>Question: can Denver share weekend order counts by Thursday?</em> One ask, a template attached, the reason ("to see if a Denver pilot is worth it").</p><p><strong>Reply, Wednesday 11 a.m.:</strong> the template, filled in. Denver has 140 weekend orders a month held until Monday.</p><p>Two answers, a day early.</p>',
     },
     {
       kind: 'story',
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What did Mr Kamau reply?',
+        prompt: 'What did Mr Berg reply?',
         options: [
           { text: '"?"', why: 'That was Chapter 1.' },
           { text: '"Yes to June and both contracts. Good work."' },
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many Lagos weekend orders a month are held until Monday?',
+        prompt: 'How many Denver weekend orders a month are held until Monday?',
         answers: ['140'],
         placeholder: 'A number',
       },
@@ -47,8 +47,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the email to what made it easy.',
         pairs: [
-          ['To Mr Kamau', 'Yes/no decision in the subject'],
-          ['To Emeka', 'A template attached'],
+          ['To Mr Berg', 'Yes/no decision in the subject'],
+          ['To Enzo', 'A template attached'],
           ['Both', 'The ask in line one'],
         ],
       },
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'Should I thank them both?',
-        prompt: "Mrs Achieng\'s best reply?",
+        prompt: "Mrs Petrova\'s best reply?",
         options: [
           { text: 'No, they\'re busy.', why: 'One line of thanks is welcome.' },
           { text: 'Send a long thank-you letter.', why: 'One line.' },
@@ -84,18 +84,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At what time did Mr Kamau reply? (e.g. 7:40)',
+        prompt: 'At what time did Mr Berg reply? (e.g. 7:40)',
         answers: ['7:40', '7.40', '740', '7:40 am', '7:40 a.m.'],
         placeholder: 'A time',
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in the email to Emeka would have slowed his reply?',
+        prompt: 'Which line in the email to Enzo would have slowed his reply?',
         lines: [
           'Could you share weekend order counts by Thursday?',
           'Template attached: just fill in columns B and C.',
           'Also, could you review our whole delivery strategy?',
-          'It\'s to see if a Lagos pilot is worth it.',
+          'It\'s to see if a Denver pilot is worth it.',
         ],
         bug: 2,
         fix: 'Delete it; ask separately if needed.',
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Mr Kamau reply so early?',
+        prompt: 'Why did Mr Berg reply so early?',
         options: [
           { text: 'He had nothing else to do', why: 'He\'s very busy.' },
           { text: 'He could decide from his phone in seconds' },
@@ -113,8 +113,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Zanele\'s Wednesday.',
-        lines: ['Send both emails', 'Kamau replies at 7:40', 'Emeka replies at 11', 'Thank them both', 'Plan the board report'],
+        prompt: 'Order Yuna\'s Wednesday.',
+        lines: ['Send both emails', 'Berg replies at 7:40', 'Enzo replies at 11', 'Thank them both', 'Plan the board report'],
       },
     ],
   },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
     title: 'Speed as a signal',
     summary: 'Fast replies are a good sign you made the ask easy. If replies are slow or confused, check the subject, the first line and the effort you left for the reader.',
   },
-  notes: 'Chapter 3 challenge (fictional): Kamau approves June and two contracts (7:40 a.m.); Lagos holds 140 weekend orders/month until Monday.',
+  notes: 'Chapter 3 challenge (fictional): Berg approves June and two contracts (7:40 a.m.); Lagos holds 140 weekend orders/month until Monday.',
 };
 
 export default lesson;

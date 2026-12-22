@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The swap list',
-  summary: 'Zanele has a confession: she uses "utilise", "commence" and "endeavour" because they sound professional. Mrs Achieng gives her a swap list.',
+  summary: 'Yuna has a confession: she uses "utilise", "commence" and "endeavour" because they sound professional. Mrs Petrova gives her a swap list.',
   minutes: 12,
   outcomes: [
     'Swap complex words for plain ones',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Mrs Achieng\'s swap list:</p><table><tr><th>Instead of</th><th>Write</th></tr><tr><td>utilise</td><td>use</td></tr><tr><td>commence</td><td>start</td></tr><tr><td>endeavour</td><td>try</td></tr><tr><td>in the event that</td><td>if</td></tr><tr><td>prior to</td><td>before</td></tr><tr><td>facilitate</td><td>help, run</td></tr><tr><td>leverage</td><td>use</td></tr><tr><td>going forward</td><td>(delete, or give a date)</td></tr><tr><td>touch base</td><td>talk, meet</td></tr><tr><td>operationalise weekend throughput</td><td>open the depot on Saturdays</td></tr></table><p>Two kinds of swap:</p><ul><li><strong>Long words to short ones</strong>: same meaning, easier to read.</li><li><strong>Jargon to what it means</strong>: harder, because you have to work out what the writer meant. Often the plain version is more specific.</li></ul>',
+      html: '<p>Mrs Petrova\'s swap list:</p><table><tr><th>Instead of</th><th>Write</th></tr><tr><td>utilise</td><td>use</td></tr><tr><td>commence</td><td>start</td></tr><tr><td>endeavour</td><td>try</td></tr><tr><td>in the event that</td><td>if</td></tr><tr><td>prior to</td><td>before</td></tr><tr><td>facilitate</td><td>help, run</td></tr><tr><td>leverage</td><td>use</td></tr><tr><td>going forward</td><td>(delete, or give a date)</td></tr><tr><td>touch base</td><td>talk, meet</td></tr><tr><td>operationalise weekend throughput</td><td>open the depot on Saturdays</td></tr></table><p>Two kinds of swap:</p><ul><li><strong>Long words to short ones</strong>: same meaning, easier to read.</li><li><strong>Jargon to what it means</strong>: harder, because you have to work out what the writer meant. Often the plain version is more specific.</li></ul>',
     },
     {
       kind: 'callout',
@@ -66,12 +66,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'zanele',
-        message: 'In isiZulu and Afrikaans I never used fancy words. In English I thought I had to.',
-        prompt: "Mrs Achieng's best reply?",
+        message: 'In Korean and Japanese I never used fancy words. In English I thought I had to.',
+        prompt: "Mrs Petrova's best reply?",
         options: [
           { text: 'Yes, fancy words prove fluency.', why: 'Plain words do.' },
           { text: 'You don\'t. Your clearest English is your best English. Short words are what fluent writers use.' },
-          { text: 'Write in isiZulu then.', why: 'Plain English works.' },
+          { text: 'Write in Korean then.', why: 'Plain English works.' },
         ],
         answer: 1,
       },

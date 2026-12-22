@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Writing in your second (or third) language',
-  summary: 'Zanele still rehearses important messages in her head. Tey gives her habits that make writing in another language easier, and clearer for international readers too.',
+  summary: 'Yuna still rehearses important messages in her head. Tey gives her habits that make writing in another language easier, and clearer for international readers too.',
   minutes: 12,
   outcomes: [
     'Use habits that help when writing in another language',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Your plain style is a strength here. Short sentences are easier to get right in any language, and easier for Emeka in Lagos or a client in Johannesburg to read.', replies: ['What else helps?'] },
+        { tey: 'Your plain style is a strength here. Short sentences are easier to get right in any language, and easier for Enzo in Denver or a client in Seoul to read.', replies: ['What else helps?'] },
         { tey: 'Avoid idioms: "ballpark", "touch base", "hit the ground running". Readers from other places may not know them. Say the plain meaning.', replies: ['And grammar worries?'] },
         { tey: 'Read it aloud, slowly. You\'ll catch most mistakes by ear. For important messages, a spell-checker or a trusted colleague helps.', replies: ['Should I apologise for my English?'] },
         { tey: 'No. "Sorry for my English" makes readers look for mistakes. Your English is clear. Clear is the goal, not perfect.' },
@@ -92,10 +92,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Zanele\'s email to a client in Johannesburg is risky?',
+        prompt: 'Which line of Yuna\'s email to a client in Seoul is risky?',
         lines: [
           'Thank you for the meeting.',
-          'Here is a rough estimate: KES 2 million a year.',
+          'Here is a rough estimate: $200,000 a year.',
           'Let\'s touch base and circle back once we\'ve got our ducks in a row.',
           'Could we talk on Thursday?',
         ],
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Zanele\'s routine for important messages.',
+        prompt: 'Order Yuna\'s routine for important messages.',
         lines: ['Write draft one', 'Cut and simplify', 'Remove idioms', 'Read it aloud', 'Send without apologising'],
       },
     ],

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The lift incident',
-  summary: 'Monday, 8:01. The lift doors open. Mr Kamau steps in. Remi says "Yo." Then, to make it better, he sends the CEO a message. It makes it worse.',
+  summary: 'Monday, 8:01. The lift doors open. Mr Berg steps in. Remi says "Yo." Then, to make it better, he sends the CEO a message. It makes it worse.',
   minutes: 12,
   outcomes: [
     'See why the same words can be fine with a friend and wrong with the CEO',
@@ -16,34 +16,34 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday, 8:01 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'The lift doors open on the ground floor. Inside: Mr Kamau, the CEO, alone, holding a coffee. Remi steps in. Friday\'s KPI deck went perfectly. He is feeling unstoppable.' },
+        { speaker: 'narrator', text: 'The lift doors open on the ground floor. Inside: Mr Berg, the CEO, alone, holding a coffee. Remi steps in. Friday\'s KPI deck went perfectly. He is feeling unstoppable.' },
         { speaker: 'remi', text: 'Yo.' },
-        { speaker: 'narrator', text: 'Mr Kamau looks at him. Nods once. "Good morning." The doors close. Seven floors. Nobody speaks. It is the longest lift ride in the history of Nairobi.' },
-        { speaker: 'narrator', text: 'At his desk, Remi decides to fix it. He opens the company chat and types to Mr Kamau: "hey bro sorry abt the lift lol. u got a sec this week? wanna show u my tracker thing".' },
+        { speaker: 'narrator', text: 'Mr Berg looks at him. Nods once. "Good morning." The doors close. Seven floors. Nobody speaks. It is the longest lift ride in the history of Toronto.' },
+        { speaker: 'narrator', text: 'At his desk, Remi decides to fix it. He opens the company chat and types to Mr Berg: "hey bro sorry abt the lift lol. u got a sec this week? wanna show u my tracker thing".' },
         { speaker: 'tey', text: "Remi. Remi, no. Put the phone down. Let's think about this together." },
       ],
       choice: {
         prompt: 'The message is typed. What should Remi do?',
         options: [
           {
-            text: 'Send it. Mr Kamau seemed relaxed.',
-            outcome: 'Ten minutes later, Mrs Achieng appears at Remi\'s desk. She doesn\'t say anything. She just looks at him, for a long time. Then: "My office. Two minutes."',
+            text: 'Send it. Mr Berg seemed relaxed.',
+            outcome: 'Ten minutes later, Mrs Petrova appears at Remi\'s desk. She doesn\'t say anything. She just looks at him, for a long time. Then: "My office. Two minutes."',
           },
           {
             text: 'Delete it, and ask someone how to write to the CEO.',
-            outcome: 'Remi asks Brian. Brian laughs for a full minute, then says: "Ask Mrs Achieng. She\'s trained three CEOs and about two hundred interns." It\'s the start of a very useful week.',
+            outcome: 'Remi asks Brian. Brian laughs for a full minute, then says: "Ask Mrs Petrova. She\'s trained three CEOs and about two hundred interns." It\'s the start of a very useful week.',
             best: true,
           },
           {
-            text: 'Send it to Zanele instead, for a second opinion.',
-            outcome: 'Zanele replies: "PERFECT. Add a fire emoji." Remi realises he needs a different second opinion.',
+            text: 'Send it to Yuna instead, for a second opinion.',
+            outcome: 'Yuna replies: "PERFECT. Add a fire emoji." Remi realises he needs a different second opinion.',
           },
         ],
       },
     },
     {
       kind: 'text',
-      html: "<p>Nothing Remi said was rude. \"Yo\" and \"hey bro\" are friendly. The problem is <strong>register</strong>: how formal or casual your language is.</p><p>You change register all the time without thinking. You talk to your grandmother differently from your best friend. At work, it's the same skill, just with more people to judge it:</p><ul><li><strong>Casual:</strong> friends, close teammates. \"Hey, got a sec?\"</li><li><strong>Neutral:</strong> most colleagues, most of the time. \"Hi Brian, do you have a minute?\"</li><li><strong>Formal:</strong> senior people you don't know well, clients, first contact. \"Good morning, Mr Kamau. Would you have ten minutes this week?\"</li></ul><p>This chapter is about choosing the right one, quickly, and switching without sounding stiff.</p>",
+      html: "<p>Nothing Remi said was rude. \"Yo\" and \"hey bro\" are friendly. The problem is <strong>register</strong>: how formal or casual your language is.</p><p>You change register all the time without thinking. You talk to your grandmother differently from your best friend. At work, it's the same skill, just with more people to judge it:</p><ul><li><strong>Casual:</strong> friends, close teammates. \"Hey, got a sec?\"</li><li><strong>Neutral:</strong> most colleagues, most of the time. \"Hi Brian, do you have a minute?\"</li><li><strong>Formal:</strong> senior people you don't know well, clients, first contact. \"Good morning, Mr Berg. Would you have ten minutes this week?\"</li></ul><p>This chapter is about choosing the right one, quickly, and switching without sounding stiff.</p>",
     },
     {
       kind: 'callout',
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Yo!', group: 0 },
           { text: 'Hi Brian, do you have a minute?', group: 1 },
-          { text: 'Good morning, Mr Kamau.', group: 2 },
+          { text: 'Good morning, Mr Berg.', group: 2 },
           { text: 'u got a sec?', group: 0 },
           { text: 'Would you have ten minutes this week?', group: 2 },
         ],
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'zanele',
-        message: 'Your message to Mr Kamau is PERFECT. Add a fire emoji and send!!',
+        message: 'Your message to Mr Berg is PERFECT. Add a fire emoji and send!!',
         prompt: 'What does Remi reply?',
         options: [
           { text: 'I think I need a more... formal second opinion. Asking Brian.' },
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
           'Would you have ten minutes this week?',
         ],
         bug: 0,
-        fix: 'Good morning, Mr Kamau,',
+        fix: 'Good morning, Mr Berg,',
         explanation: '"Bro" is for friends. For the CEO, start with a proper greeting and his name.',
       },
       {
@@ -127,10 +127,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'It\'s Tuesday. Remi sees Mr Kamau in the lift again. Best greeting?',
+        prompt: 'It\'s Tuesday. Remi sees Mr Berg in the lift again. Best greeting?',
         options: [
           { text: '"Yo again!"', why: 'Bold. Not recommended.' },
-          { text: '"Good morning, Mr Kamau."' },
+          { text: '"Good morning, Mr Berg."' },
           { text: 'Pretend to be on the phone', why: 'Tempting. But a simple greeting fixes everything.' },
         ],
         answer: 1,
@@ -147,7 +147,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'tapBuild',
         prompt: 'Build Remi\'s Tuesday lift greeting.',
-        tiles: ['Good', 'morning,', 'Mr', 'Kamau.'],
+        tiles: ['Good', 'morning,', 'Mr', 'Berg.'],
         distractors: ['Yo', 'bro'],
       },
     ],

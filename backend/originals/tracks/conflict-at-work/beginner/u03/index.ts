@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u03',
   title: 'That\'s not what I meant',
   marker: 'Ward rules v3',
-  story: 'Femi replies to Grace\'s update with one word: "Fine." By Thursday she\'s sure he\'s furious. He was in a hospital car park.',
+  story: 'Finn replies to Grace\'s update with one word: "Fine." By Thursday she\'s sure he\'s furious. He was in a hospital car park.',
   goal: 'Resolve misunderstandings: tone in writing, the ladder of inference, intent vs impact, checking what people meant and clearing it up.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

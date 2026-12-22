@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Two kinds of conflict',
-      html: '<p>Researchers separate team conflict into two kinds:</p><ul><li><strong>Task conflict:</strong> disagreements about the work. "Should step 3 have one screen or two?"</li><li><strong>Relationship conflict:</strong> personal friction. "Grace is the reason we\'re always late."</li></ul><p>A 2003 meta-analysis by Carsten De Dreu and Laurie Weingart found that <strong>relationship conflict</strong> was strongly linked to worse team performance and lower satisfaction. Surprisingly, task conflict was too, on average.</p><p>A larger 2012 review by Frank de Wit, Lindred Greer and Karen Jehn added nuance: task conflict was <strong>not</strong> reliably harmful, and in some settings, like decision-making, it could help, especially when it didn\'t turn personal.</p><p>The practical lesson: disagreements about the work can be healthy. The danger is when they spill into the relationship. Femi\'s comment turned a task question (how to fix step 3) into a relationship one (Grace makes us late).</p>',
+      html: '<p>Researchers separate team conflict into two kinds:</p><ul><li><strong>Task conflict:</strong> disagreements about the work. "Should step 3 have one screen or two?"</li><li><strong>Relationship conflict:</strong> personal friction. "Grace is the reason we\'re always late."</li></ul><p>A 2003 meta-analysis by Carsten De Dreu and Laurie Weingart found that <strong>relationship conflict</strong> was strongly linked to worse team performance and lower satisfaction. Surprisingly, task conflict was too, on average.</p><p>A larger 2012 review by Frank de Wit, Lindred Greer and Karen Jehn added nuance: task conflict was <strong>not</strong> reliably harmful, and in some settings, like decision-making, it could help, especially when it didn\'t turn personal.</p><p>The practical lesson: disagreements about the work can be healthy. The danger is when they spill into the relationship. Finn\'s comment turned a task question (how to fix step 3) into a relationship one (Grace makes us late).</p>',
     },
     {
       kind: 'callout',
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
           { text: '"One screen or two for step 3?"', group: 0 },
           { text: '"Grace is the reason we\'re late."', group: 1 },
           { text: '"Should we delay launch a week?"', group: 0 },
-          { text: '"Femi never listens to anyone."', group: 1 },
+          { text: '"Finn never listens to anyone."', group: 1 },
         ],
       },
       {
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Femi\'s message turns task conflict personal?',
+        prompt: 'Which line of Finn\'s message turns task conflict personal?',
         lines: [
           'I think step 3 needs one screen, not two.',
           'Two screens add a tap for everyone.',

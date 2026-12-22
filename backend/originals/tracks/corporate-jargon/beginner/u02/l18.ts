@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 7:45 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'Remi is at his desk early, rereading the pre-read and Mrs Achieng\'s rules. The supplier review with Mr Kamau is at 10. Brian is still off sick.' },
-        { speaker: 'narrator', text: 'Ping. "Pre-sync before the CEO meeting? 9:00 to 9:45" from Zanele. Ping. "Quick catch-up re: printer" from Felix. Ping. "Brainstorm: drones" from Zanele again.' },
+        { speaker: 'narrator', text: 'Remi is at his desk early, rereading the pre-read and Mrs Petrova\'s rules. The supplier review with Mr Berg is at 10. Brian is still off sick.' },
+        { speaker: 'narrator', text: 'Ping. "Pre-sync before the CEO meeting? 9:00 to 9:45" from Yuna. Ping. "Quick catch-up re: printer" from Felix. Ping. "Brainstorm: drones" from Yuna again.' },
         { speaker: 'remi', text: '(If I go to all three, I walk into the CEO meeting unprepared.)' },
         { speaker: 'tey', text: "Here's the thing about declining: it's normal. Everyone does it. The difference between a polite no and a rude one is about ten words." },
       ],
@@ -26,15 +26,15 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Accept all three. You don\'t say no in week two.',
-            outcome: 'Remi spends 9:00 to 9:58 in meetings, runs into the CEO meeting with his notes in the wrong order, and forgets the refund numbers. Mr Kamau is polite about it. Remi is not polite to himself.',
+            outcome: 'Remi spends 9:00 to 9:58 in meetings, runs into the CEO meeting with his notes in the wrong order, and forgets the refund numbers. Mr Berg is polite about it. Remi is not polite to himself.',
           },
           {
             text: 'Decline all three with no message.',
-            outcome: 'Felix thinks Remi is ignoring him. Zanele thinks he\'s angry. At lunch, two people ask "are we okay?"',
+            outcome: 'Felix thinks Remi is ignoring him. Yuna thinks he\'s angry. At lunch, two people ask "are we okay?"',
           },
           {
-            text: 'Accept a shorter pre-sync with Zanele, and decline the other two with a short, warm note and another time.',
-            outcome: 'Zanele\'s pre-sync becomes 15 useful minutes. Felix replies "No worries, Monday works." The drones go to the parking lot, as usual. Remi walks into the CEO meeting ready.',
+            text: 'Accept a shorter pre-sync with Yuna, and decline the other two with a short, warm note and another time.',
+            outcome: 'Yuna\'s pre-sync becomes 15 useful minutes. Felix replies "No worries, Monday works." The drones go to the parking lot, as usual. Remi walks into the CEO meeting ready.',
             best: true,
           },
         ],
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<p><strong>The polite decline has three parts:</strong></p><ol><li><strong>Thanks:</strong> \"Thanks for the invite.\"</li><li><strong>A short reason:</strong> \"I'm preparing for the 10 a.m. with Mr Kamau.\" Short, true, no essay.</li><li><strong>Another way:</strong> \"Could we do Monday at 2?\" or \"Could you send me the notes?\" or \"Happy to share my thoughts by email.\"</li></ol><p><strong>When NOT to decline:</strong> when you're required and the meeting can't happen without you, or when your manager has asked you to be there. Then talk to the organiser instead.</p>",
+      html: "<p><strong>The polite decline has three parts:</strong></p><ol><li><strong>Thanks:</strong> \"Thanks for the invite.\"</li><li><strong>A short reason:</strong> \"I'm preparing for the 10 a.m. with Mr Berg.\" Short, true, no essay.</li><li><strong>Another way:</strong> \"Could we do Monday at 2?\" or \"Could you send me the notes?\" or \"Happy to share my thoughts by email.\"</li></ol><p><strong>When NOT to decline:</strong> when you're required and the meeting can't happen without you, or when your manager has asked you to be there. Then talk to the organiser instead.</p>",
     },
     {
       kind: 'callout',
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Remi\'s decline to Felix in order.',
-        lines: ['Thanks for the invite, Felix.', 'I\'m preparing for the 10 a.m. with Mr Kamau today.', 'Could we do Monday at 2 instead?'],
+        lines: ['Thanks for the invite, Felix.', 'I\'m preparing for the 10 a.m. with Mr Berg today.', 'Could we do Monday at 2 instead?'],
       },
       {
         kind: 'sortGroups',
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         message: 'Pre-sync at 9? 45 minutes? I have so many thoughts.',
         prompt: 'Remi wants to help but needs to prepare. Best reply?',
         options: [
-          { text: 'Can\'t, sorry.', why: 'Zanele wants to help him too. Find a middle way.' },
+          { text: 'Can\'t, sorry.', why: 'Yuna wants to help him too. Find a middle way.' },
           { text: 'Could we make it 15 minutes at 9? Bring your top three thoughts and I\'ll fit them into my notes.' },
           { text: 'Sure, 45 minutes!', why: 'Then there\'s no time left to prepare.' },
         ],
@@ -101,12 +101,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s decline to the drone brainstorm. Which line could hurt?',
         lines: [
-          'Thanks for the invite, Zanele!',
+          'Thanks for the invite, Yuna!',
           'Honestly, drones are a waste of everyone\'s time.',
           'Could I send you my thoughts by email instead?',
         ],
         bug: 1,
-        fix: 'I\'m prepping for Mr Kamau today.',
+        fix: 'I\'m prepping for Mr Berg today.',
         explanation: 'Declining the meeting is fine. Declining the idea, rudely, in the same message isn\'t.',
       },
       {

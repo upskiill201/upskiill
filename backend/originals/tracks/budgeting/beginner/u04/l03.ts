@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'When income comes and goes',
-  summary: 'A hall rapper pays GH₵120 for a beat. Last month: GH₵80. The month before: nothing. How do you budget money you can\'t predict? Plan on the lowest month, and give the extra a job when it lands.',
+  summary: 'A hall rapper pays $120 for a beat. Last month: $80. The month before: nothing. How do you budget money you can\'t predict? Plan on the lowest month, and give the extra a job when it lands.',
   minutes: 11,
   outcomes: [
     'Budget when part of your income is irregular',
@@ -14,20 +14,20 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Irregular income</strong> is money that changes month to month: side-hustle sales, tips, commission, freelance work, gifts. Kofi\'s beat sales: GH₵0, GH₵80, GH₵120.</p><p>The danger: budgeting on your <em>best</em> month. You plan for GH₵120 of beats, earn GH₵0, and the plan is short before it starts.</p>',
+      html: '<p><strong>Irregular income</strong> is money that changes month to month: side-hustle sales, tips, commission, freelance work, gifts. Niko\'s beat sales: $0, $80, $120.</p><p>The danger: budgeting on your <em>best</em> month. You plan for $120 of beats, earn $0, and the plan is short before it starts.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Rule 1: plan on the lowest month.</strong> Build the budget on income you\'re sure of. For Kofi, that\'s Mum\'s GH₵1,500 and GH₵0 of beats. Anything else is a bonus.</p><p>For someone whose <em>whole</em> income is irregular (a freelancer, a trader), use your lowest month from the last six, or the average of your three lowest.</p>',
+      html: '<p><strong>Rule 1: plan on the lowest month.</strong> Build the budget on income you\'re sure of. For Niko, that\'s Mum\'s $1,500 and $0 of beats. Anything else is a bonus.</p><p>For someone whose <em>whole</em> income is irregular (a freelancer, a trader), use your lowest month from the last six, or the average of your three lowest.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Rule 2: give extra money a job the day it lands.</strong> Decide a split rule in advance, so you don\'t decide in the moment. Kofi\'s rule:</p><ul><li><strong>50%</strong> to savings or sinking funds</li><li><strong>25%</strong> to whatever line is under pressure</li><li><strong>25%</strong> to enjoy</li></ul><p>GH₵120 from a beat becomes GH₵60 saved, GH₵30 to a stretched line, GH₵30 to enjoy.</p>',
+      html: '<p><strong>Rule 2: give extra money a job the day it lands.</strong> Decide a split rule in advance, so you don\'t decide in the moment. Niko\'s rule:</p><ul><li><strong>50%</strong> to savings or sinking funds</li><li><strong>25%</strong> to whatever line is under pressure</li><li><strong>25%</strong> to enjoy</li></ul><p>$120 from a beat becomes $60 saved, $30 to a stretched line, $30 to enjoy.</p>',
     },
     {
       kind: 'check',
-      question: 'Kofi earned GH₵0, GH₵80 and GH₵120 from beats in three months. What should his budget assume?',
-      options: ['GH₵0', 'GH₵120', 'GH₵67, the average'],
+      question: 'Niko earned $0, $80 and $120 from beats in three months. What should his budget assume?',
+      options: ['$0', '$120', '$67, the average'],
       answer: 0,
       explanation: 'Plan on the lowest. Any beat money is a bonus with a job waiting for it.',
     },
@@ -38,14 +38,14 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s beat money.',
+    scenario: 'Niko\'s beat money.',
     items: [
       {
         kind: 'sortGroups',
         prompt: 'Regular or irregular income?',
         groups: ['Regular', 'Irregular'],
         items: [
-          { text: 'A monthly allowance of GH₵1,500', group: 0 },
+          { text: 'A monthly allowance of $1,500', group: 0 },
           { text: 'Beat sales', group: 1 },
           { text: 'A fixed monthly salary', group: 0 },
           { text: 'Tips from a weekend job', group: 1 },
@@ -63,27 +63,27 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵120 beat sale, split 50/25/25. How much goes to savings?',
-        answers: ['60', 'GH₵60', '60 cedis'],
+        prompt: '$120 beat sale, split 50/25/25. How much goes to savings?',
+        answers: ['60', '$60'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
-        prompt: 'GH₵120 split by Kofi\'s rule. Match each part.',
+        prompt: '$120 split by Niko\'s rule. Match each part.',
         pairs: [
-          ['50%', 'GH₵60 to savings'],
-          ['25% (pressure)', 'GH₵30 to a stretched line'],
-          ['25% (enjoy)', 'GH₵30 to enjoy'],
+          ['50%', '$60 to savings'],
+          ['25% (pressure)', '$30 to a stretched line'],
+          ['25% (enjoy)', '$30 to enjoy'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'A rapper just paid GH₵120! Let\'s celebrate. Suya for the whole corridor!',
+        message: 'A rapper just paid $120! Let\'s celebrate. Kebab for the whole corridor!',
         prompt: 'Tey\'s best reply?',
         options: [
-          { text: 'Congratulations! Split rule first: GH₵60 saved, GH₵30 to the stretched line, GH₵30 for suya. Celebrate with that.' },
-          { text: 'Save every cedi of it.', why: 'A rule with no enjoyment gets broken. 25% for fun keeps it going.' },
+          { text: 'Congratulations! Split rule first: $60 saved, $30 to the stretched line, $30 for kebab. Celebrate with that.' },
+          { text: 'Save every dollar of it.', why: 'A rule with no enjoyment gets broken. 25% for fun keeps it going.' },
           { text: 'Yes! It\'s bonus money, spend it all.', why: 'Bonus money with no job tends to disappear by Friday.' },
         ],
         answer: 0,
@@ -108,14 +108,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Kofi\'s plan relies on money he might not get?',
+        prompt: 'Which line in Niko\'s plan relies on money he might not get?',
         lines: [
-          'Income: Mum\'s GH₵1,500.',
-          'Beats: GH₵0 planned, bonus if sold.',
-          'Fun: GH₵30 a week, plus GH₵100 from next month\'s beats.',
+          'Income: Mum\'s $1,500.',
+          'Beats: $0 planned, bonus if sold.',
+          'Fun: $30 a week, plus $100 from next month\'s beats.',
         ],
         bug: 2,
-        fix: 'Fun: GH₵30 a week. Beat money split by the rule if it comes.',
+        fix: 'Fun: $30 a week. Beat money split by the rule if it comes.',
         explanation: 'Promising future beat money to fun is budgeting on the best month again.',
       },
       {
@@ -125,8 +125,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A GH₵80 beat sale, split 50/25/25. How much is for enjoying?',
-        answers: ['20', 'GH₵20', '20 cedis'],
+        prompt: 'A $80 beat sale, split 50/25/25. How much is for enjoying?',
+        answers: ['20', '$20'],
         placeholder: 'A number',
       },
     ],

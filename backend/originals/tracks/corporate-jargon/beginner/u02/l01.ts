@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s plan for Monday. Which line is the problem?',
+        prompt: 'Yuna\'s plan for Monday. Which line is the problem?',
         lines: [
           'Accept every meeting invite, all fourteen.',
           'Ask Brian which ones she really needs.',

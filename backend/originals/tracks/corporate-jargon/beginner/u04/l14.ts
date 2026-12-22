@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Sounding professional on the phone',
-  summary: 'Brian\'s desk phone rings while he\'s in a meeting. Remi answers: "Hello? ...Who? ...He\'s not here. ...Dunno. Bye." The caller was Ms Wekesa.',
+  summary: 'Brian\'s desk phone rings while he\'s in a meeting. Remi answers: "Hello? ...Who? ...He\'s not here. ...Dunno. Bye." The caller was Ms Walters.',
   minutes: 12,
   outcomes: [
     'Answer a work phone call professionally',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'What he could have said',
-        text: '"Good afternoon, Brian Otieno\'s phone, Remi speaking." ... "May I ask who\'s calling?" ... "I\'m afraid Brian is in a meeting until about 4:30. Can I take a message, or ask him to call you back?" ... "Thank you, Ms Wekesa. I\'ll make sure he gets it. Have a good afternoon."',
+        text: '"Good afternoon, Brian Walsh\'s phone, Remi speaking." ... "May I ask who\'s calling?" ... "I\'m afraid Brian is in a meeting until about 4:30. Can I take a message, or ask him to call you back?" ... "Thank you, Ms Walters. I\'ll make sure he gets it. Have a good afternoon."',
       },
       notes: [
         'The greeting says whose phone it is and who\'s answering.',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         prompt: 'Best way to answer Brian\'s phone?',
         options: [
           { text: '"Hello?"', why: 'The caller doesn\'t know whose phone it is or who you are.' },
-          { text: '"Good afternoon, Brian Otieno\'s phone, Remi speaking."' },
+          { text: '"Good afternoon, Brian Walsh\'s phone, Remi speaking."' },
           { text: '"Yeah?"', why: 'Too casual for a work phone.' },
         ],
         answer: 1,
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         message: 'Back from my meeting! Did anyone call?',
         prompt: 'Remi passes on the message.',
         options: [
-          { text: 'Ms Wekesa called at 3:40 about the delivery plan. She\'d like a call back before 5. Her number is on your desk.' },
+          { text: 'Ms Walters called at 3:40 about the delivery plan. She\'d like a call back before 5. Her number is on your desk.' },
           { text: 'Someone. Dunno who.', why: 'That\'s why we take messages.' },
           { text: 'Yeah, loads of people.', why: 'Who? About what?' },
         ],

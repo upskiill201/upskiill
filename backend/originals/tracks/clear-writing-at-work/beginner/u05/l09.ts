@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Plain checklist v5',
-  summary: 'The last five checks, for hard messages and the final edit. Zanele\'s checklist is complete: 25 checks. Tap each new one.',
+  summary: 'The last five checks, for hard messages and the final edit. Yuna\'s checklist is complete: 25 checks. Tap each new one.',
   minutes: 11,
   outcomes: [
     'Add hard-message checks to your checklist',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Zanele\'s plain checklist v5',
+      title: 'Yuna\'s plain checklist v5',
       text: 'Checks 1 to 20, plus: 21. Bad news: is it early, first, with a plan and a next update? 22. Saying no: is the no in plain words, with an alternative? 23. Feedback: what I saw, what it caused, what would help? 24. If AI helped, have I checked every fact and kept private data out? 25. Final check: read aloud, read as them, facts, recipients, and am I calm?',
       hotspots: [
         { phrase: 'Bad news', note: 'Lessons 1 and 2: week 9 and the five steps.' },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'Twenty-five checks for every email? That\'ll take all day.',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'Yes, every check on every email.', why: 'Match the checks to the message.' },
           { text: 'Most take seconds, and you only need the ones that fit. Hard messages get the full list; a quick yes needs three.' },

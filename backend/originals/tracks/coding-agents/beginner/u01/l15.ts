@@ -14,9 +14,9 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Zanele\'s nod',
+      title: 'Yuna\'s nod',
       beats: [
-        { speaker: 'narrator', text: 'Zanele reads the six flagged deliveries, then nods once.' },
+        { speaker: 'narrator', text: 'Yuna reads the six flagged deliveries, then nods once.' },
         { speaker: 'zanele', text: 'Fine. Now tell me why your first try gave me the weather.' },
       ],
     },
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
         starter: 'from teyro_agent import Project\n\nproject = Project()\n',
         solution: 'from teyro_agent import Project\n\nproject = Project()\nprint(project.read("board/report.py").splitlines()[0])\n',
         hint: 'project.read("board/report.py").splitlines()[0]',
-        checks: [{ message: 'Print the owner line', outputIncludes: 'Owner: Zanele' }],
+        checks: [{ message: 'Print the owner line', outputIncludes: 'Owner: Yuna' }],
       },
       {
         kind: 'mcq',
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the idea to its lesson.',
         pairs: [
           ['README.md', 'Who owns what'],
-          ['Run it on real data', 'Does what Zanele means'],
+          ['Run it on real data', 'Does what Yuna means'],
           ['Three questions', 'See, do, show changes'],
           ['Attention', 'The forgotten cost'],
         ],
@@ -75,12 +75,12 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in Remi\'s summary is wrong?',
         lines: [
           'The project has 9 files and 7 tests.',
-          'report.py belongs to Zanele.',
+          'report.py belongs to Yuna.',
           'The rule flags 6 of 12 sample deliveries.',
-          'Passing tests prove it does what Zanele means.',
+          'Passing tests prove it does what Yuna means.',
         ],
         bug: 3,
-        fix: 'Passing tests prove it matches the examples; Zanele checks the meaning.',
+        fix: 'Passing tests prove it matches the examples; Yuna checks the meaning.',
         explanation: 'Tests cover a few cases; the real data check is separate.',
       },
       {
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
     prompt: 'Which of the three bills (money, time, attention) would worry you most if you used an agent every day? Why?',
     starters: ['The one that worries me is...', 'Because...'],
   },
-  notes: 'Checkpoint for Chapter 1 lessons 11-14. report.py first line names Zanele as owner; good brief flags 6 of 12 sample deliveries; 3000 tokens at $5/M = 0.015.',
+  notes: 'Checkpoint for Chapter 1 lessons 11-14. report.py first line names Yuna as owner; good brief flags 6 of 12 sample deliveries; 3000 tokens at $5/M = 0.015.',
 };
 
 export default lesson;

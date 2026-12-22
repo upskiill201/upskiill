@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'The AI summary says Ghana is "the obvious next market". That\'s what I thought too!',
+        message: 'The AI summary says Jamaica is "the obvious next market". That\'s what I thought too!',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Great, we agree, so it must be right.', why: 'Agreement is when we check least.' },
@@ -106,12 +106,12 @@ const lesson: OriginalLesson = {
         prompt: 'Which sentence in the summary should Ada check most?',
         lines: [
           'This summary covers four markets.',
-          'Ghana is clearly the best next market, as everyone agrees.',
+          'Jamaica is clearly the best next market, as everyone agrees.',
           'Section 2 compares fees.',
           'Section 3 lists open questions.',
         ],
         bug: 1,
-        fix: 'Ghana may be a strong option; here is the evidence for and against.',
+        fix: 'Jamaica may be a strong option; here is the evidence for and against.',
         explanation: '"Clearly" and "everyone agrees" are style, not evidence.',
       },
       {
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which follow-up best tests an answer that agrees with you?',
         options: [
           { text: 'Great, tell me more about why I\'m right.', why: 'Only strengthens the bias.' },
-          { text: 'Now argue the opposite: give the strongest reasons Ghana might be the wrong next market.' },
+          { text: 'Now argue the opposite: give the strongest reasons Jamaica might be the wrong next market.' },
           { text: 'Make it shorter.', why: 'Doesn\'t test it.' },
         ],
         answer: 1,

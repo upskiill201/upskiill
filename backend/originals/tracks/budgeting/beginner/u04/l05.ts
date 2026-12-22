@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: back from the beach',
-  summary: 'Saturday night, the bus back from Cape Coast. Sunburnt, full of fish, savings untouched. Check what you know: invitations, sinking funds, irregular income and rebalancing.',
+  summary: 'Saturday night, the bus back from Fort Collins. Sunburnt, full of fish, savings untouched. Check what you know: invitations, sinking funds, irregular income and rebalancing.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Bend a budget without breaking it', 'Plan for predictable and irregular money'],
@@ -33,8 +33,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A cost of GH₵90 comes in 3 months. How much a month for the sinking fund?',
-        answers: ['30', 'GH₵30', '30 cedis'],
+        prompt: 'A cost of $90 comes in 3 months. How much a month for the sinking fund?',
+        answers: ['30', '$30'],
         placeholder: 'A number',
       },
       {
@@ -68,11 +68,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'Food out is GH₵40 over. Is the budget ruined?',
-        prompt: 'Efua\'s best reply?',
+        message: 'Food out is $40 over. Is the budget ruined?',
+        prompt: 'Emma\'s best reply?',
         options: [
-          { text: 'Yes, start again next month.', why: 'That\'s Month 1 Kofi\'s mistake.' },
-          { text: 'No. Move GH₵40 from a flexible line, write it down, and make food bigger next month.' },
+          { text: 'Yes, start again next month.', why: 'That\'s Month 1 Niko\'s mistake.' },
+          { text: 'No. Move $40 from a flexible line, write it down, and make food bigger next month.' },
           { text: 'Take it from savings.', why: 'Savings aren\'t for overspends on food out.' },
         ],
         answer: 1,
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Review, Chapter 3: what does "zero-based" mean?',
         options: [
-          { text: 'Every cedi has a job, so nothing is left unplanned' },
+          { text: 'Every dollar has a job, so nothing is left unplanned' },
           { text: 'You spend all your money', why: 'Savings is a job too.' },
           { text: 'You start with zero savings', why: 'Nothing to do with starting savings.' },
         ],
@@ -106,14 +106,14 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Basic food', why: 'That\'s the need itself.' },
           { text: 'Soap', why: 'A basic need.' },
-          { text: 'The GH₵25 canteen lunch instead of a GH₵6 cooked one' },
+          { text: 'The $25 canteen lunch instead of a $6 cooked one' },
         ],
         answer: 2,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A GH₵200 bonus split 50/25/25. How much is saved?',
-        answers: ['100', 'GH₵100', '100 cedis'],
+        prompt: 'A $200 bonus split 50/25/25. How much is saved?',
+        answers: ['100', '$100'],
         placeholder: 'A number',
       },
       {

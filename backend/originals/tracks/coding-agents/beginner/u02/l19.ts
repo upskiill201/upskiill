@@ -12,7 +12,7 @@ const V1 =
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Brief v1',
-  summary: 'Friday. Remi writes Brief v1: goal, inputs and outputs, Zanele\'s exact rule, the blank-distance edge, a real date, one file, a finish line. He saves it in the project so it isn\'t lost.',
+  summary: 'Friday. Remi writes Brief v1: goal, inputs and outputs, Yuna\'s exact rule, the blank-distance edge, a real date, one file, a finish line. He saves it in the project so it isn\'t lost.',
   minutes: 13,
   outcomes: [
     'Write a complete brief with all five parts and an edge case',
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Brief v1',
       beats: [
-        { speaker: 'narrator', text: 'Remi reads his brief aloud to Zanele, one line at a time.' },
+        { speaker: 'narrator', text: 'Remi reads his brief aloud to Yuna, one line at a time.' },
         { speaker: 'zanele', text: 'Yes. Yes. Blank distance flagged: yes. That\'s exactly what I meant.' },
         { speaker: 'narrator', text: 'He runs it on a fresh project. One file changed. 7 of 7 tests pass. The blank-distance delivery is flagged.' },
         { speaker: 'felix', text: 'Now save it. Put it in the project as BRIEF.md. Next week someone will ask why the rule is 150 km, and the answer will be right there.' },

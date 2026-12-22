@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 11. Story with a choice: document acronyms — RFP, NDA, SOW, SOP, MoU — and Zanele nearly sends the customer list. */
+/** Chapter 3 · Lesson 11. Story with a choice: document acronyms — RFP, NDA, SOW, SOP, MoU — and Yuna nearly sends the customer list. */
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Documents: NDA, SOW, RFP, SOP, MoU',
-  summary: 'A new courier wants Synergix\'s business. Their email mentions an RFP, an NDA and a SOW. Zanele is about to attach the full customer list. Remi has about ten seconds.',
+  summary: 'A new courier wants Synergix\'s business. Their email mentions an RFP, an NDA and a SOW. Yuna is about to attach the full customer list. Remi has about ten seconds.',
   minutes: 12,
   outcomes: [
     'Decode the document acronyms: RFP, NDA, SOW, SOP, MoU',
@@ -19,18 +19,18 @@ const lesson: OriginalLesson = {
         { speaker: 'narrator', text: 'An email from Kestrel Logistics, a courier that wants to replace Swift Freight: "Thanks for the RFP. Before we send our proposal, could you share your delivery volumes by customer? Happy to sign an NDA first. If selected, we\'ll draft a SOW."' },
         { speaker: 'zanele', text: 'They want volumes by customer! Easy. I\'ll attach my spreadsheet. It has every customer, every address, every price...' },
         { speaker: 'remi', text: '(Wait. "Happy to sign an NDA FIRST.")' },
-        { speaker: 'tey', text: "Every acronym in that email is a document, and they come in a particular order. One of them exists precisely to stop what Zanele is about to do." },
+        { speaker: 'tey', text: "Every acronym in that email is a document, and they come in a particular order. One of them exists precisely to stop what Yuna is about to do." },
       ],
       choice: {
-        prompt: 'Zanele\'s cursor is on Send. What should Remi say?',
+        prompt: 'Yuna\'s cursor is on Send. What should Remi say?',
         options: [
           {
             text: '"Send it, they asked nicely."',
-            outcome: 'Kestrel now has Synergix\'s full customer list and prices, with no NDA. Wanjiku goes very quiet when she finds out. Legal goes very loud.',
+            outcome: 'Kestrel now has Synergix\'s full customer list and prices, with no NDA. Ingrid goes very quiet when she finds out. Legal goes very loud.',
           },
           {
             text: '"Stop! They offered an NDA first. Let\'s check with Brian whether one is signed, and send only what\'s needed."',
-            outcome: 'Brian confirms: no NDA yet. Legal sends one; Kestrel signs it the next morning. Then Zanele sends totals by region, not names and prices. Nobody goes loud.',
+            outcome: 'Brian confirms: no NDA yet. Legal sends one; Kestrel signs it the next morning. Then Yuna sends totals by region, not names and prices. Nobody goes loud.',
             best: true,
           },
           {
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         groups: ['NDA', 'SOW', 'SOP'],
         items: [
           { text: '"Neither side will share the other\'s data."', group: 0 },
-          { text: '"Kestrel will run 3 routes from 1 Dec at KSh X per delivery."', group: 1 },
+          { text: '"Kestrel will run 3 routes from 1 Dec at $X per delivery."', group: 1 },
           { text: '"Step 1: log the late delivery. Step 2: call the customer."', group: 2 },
           { text: '"Deliverables: weekly delivery report."', group: 1 },
         ],

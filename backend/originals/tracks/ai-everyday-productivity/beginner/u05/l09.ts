@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         { phrase: '"be my tutor, don\'t give me answers"', note: 'Why she understood the distributor\'s question on Day 29.' },
         { phrase: '#8 Untangle it', note: 'The newest card: born from a double-booked venue.' },
         { phrase: '"argue against my favourite"', note: 'How La Cocina de Inés, and Mamá\'s mole, won.' },
-        { phrase: 'I check what matters', note: 'From the made-up rent to the MX$400 the calculator found.' },
+        { phrase: 'I check what matters', note: 'From the made-up rent to the $40 the calculator found.' },
       ],
     },
     {
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which prompt uses card #8 well for a cancelled flight?',
         options: [
-          { text: 'My flight home is cancelled. Fixed: I must be at work Monday 9 a.m., budget about MX$3,000. Flexible: route, airport, bus or plane. Give me 5 options, then my first step in the next hour and a Plan B.' },
+          { text: 'My flight home is cancelled. Fixed: I must be at work Monday 9 a.m., budget about $300. Flexible: route, airport, bus or plane. Give me 5 options, then my first step in the next hour and a Plan B.' },
           { text: 'Flight cancelled!!!', why: 'Panic gets stress tips.' },
           { text: 'Which airline is best?', why: 'Not the problem she has.' },
         ],

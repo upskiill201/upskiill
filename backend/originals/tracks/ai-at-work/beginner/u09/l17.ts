@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Meetings across time zones',
-  summary: 'Lagos, Accra and Mexico City in one call. Ada books it for 4pm and Lucía turns up at the wrong time. Here\'s how to never mix up a time zone again.',
+  summary: 'Boston, Kingston and Mexico City in one call. Ada books it for 4pm and Lucía turns up at the wrong time. Here\'s how to never mix up a time zone again.',
   minutes: 12,
   outcomes: [
     'Schedule across time zones correctly',
@@ -16,13 +16,13 @@ const lesson: OriginalLesson = {
       kind: 'text',
       html:
         '<p>Ada\'s three places:</p>' +
-        '<table><tr><th>City</th><th>Time zone</th><th>When it\'s 4pm in Lagos</th></tr>' +
-        '<tr><td>Lagos</td><td>WAT (UTC+1)</td><td>4:00pm</td></tr>' +
-        '<tr><td>Accra</td><td>GMT (UTC+0)</td><td>3:00pm</td></tr>' +
-        '<tr><td>Mexico City</td><td>UTC-6</td><td>9:00am</td></tr></table>' +
+        '<table><tr><th>City</th><th>Time zone</th><th>When it\'s 4pm in Boston</th></tr>' +
+        '<tr><td>Boston</td><td>UTC-4</td><td>4:00pm</td></tr>' +
+        '<tr><td>Kingston</td><td>UTC-5</td><td>3:00pm</td></tr>' +
+        '<tr><td>Mexico City</td><td>UTC-6</td><td>2:00pm</td></tr></table>' +
         '<h3>Ada\'s rules</h3>' +
         '<ul>' +
-        '<li>Write every city\'s time in the invite: "4pm Lagos / 3pm Accra / 9am Mexico City".</li>' +
+        '<li>Write every city\'s time in the invite: "4pm Boston / 3pm Kingston / 2pm Mexico City".</li>' +
         '<li>Use the calendar\'s time-zone setting so invites convert automatically.</li>' +
         '<li>AI is handy for "what\'s a fair time for all three?", but check conversions with a world clock: some places change clocks for daylight saving.</li>' +
         '<li>Rotate awkward times so the same person isn\'t always up early.</li>' +
@@ -39,17 +39,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'It\'s 4pm in Lagos. What time is it in Accra? (e.g. 2pm)',
+        prompt: 'It\'s 4pm in Boston. What time is it in Kingston? (e.g. 2pm)',
         answers: ['3pm', '3 pm', '15:00', '3', '3:00pm', '3:00 pm'],
         placeholder: 'A time',
       },
       {
         kind: 'mcq',
-        prompt: 'It\'s 4pm in Lagos. What time is it in Mexico City?',
+        prompt: 'It\'s 4pm in Boston. What time is it in Mexico City?',
         options: [
-          { text: '10pm', why: 'Mexico City is behind, not ahead.' },
-          { text: '9am' },
-          { text: '4pm', why: 'Seven hours behind Lagos.' },
+          { text: '6pm', why: 'Mexico City is behind, not ahead.' },
+          { text: '2pm' },
+          { text: '4pm', why: 'Two hours behind Boston.' },
         ],
         answer: 1,
       },
@@ -58,10 +58,10 @@ const lesson: OriginalLesson = {
         prompt: 'Clear invite time, or confusing?',
         groups: ['Clear', 'Confusing'],
         items: [
-          { text: '4pm Lagos / 3pm Accra / 9am Mexico City', group: 0 },
+          { text: '4pm Boston / 3pm Kingston / 2pm Mexico City', group: 0 },
           { text: '4pm', group: 1 },
           { text: 'Afternoon my time', group: 1 },
-          { text: '15:00 UTC (4pm Lagos)', group: 0 },
+          { text: '20:00 UTC (4pm Boston)', group: 0 },
         ],
       },
       {
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which request is most useful?',
         options: [
           { text: 'When should we meet?', why: 'No places or hours.' },
-          { text: 'Suggest 3 meeting times that fall in working hours (9am-5pm) for Lagos, Accra and Mexico City, with each city\'s local time listed.' },
+          { text: 'Suggest 3 meeting times that fall in working hours (9am-5pm) for Boston, Kingston and Mexico City, with each city\'s local time listed.' },
           { text: 'Pick a time for me.', why: 'Give the constraints.' },
         ],
         answer: 1,
@@ -81,9 +81,9 @@ const lesson: OriginalLesson = {
         message: 'I joined at 4pm and nobody was there!',
         prompt: 'Best reply from Ada?',
         options: [
-          { text: 'You should have known it was Lagos time.', why: 'Her invite was unclear.' },
+          { text: 'You should have known it was Boston time.', why: 'Her invite was unclear.' },
           { text: 'Time zones are confusing.', why: 'Fix the invite.' },
-          { text: 'So sorry, my invite said 4pm without the city. It was 4pm Lagos, 9am for you. I\'ll put every city\'s time in invites from now on.' },
+          { text: 'So sorry, my invite said 4pm without the city. It was 4pm Boston, 2pm for you. I\'ll put every city\'s time in invites from now on.' },
         ],
         answer: 2,
       },
@@ -98,28 +98,28 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in the invite is wrong?',
         lines: [
-          '4:00pm Lagos (WAT)',
-          '3:00pm Accra (GMT)',
-          '11:00pm Mexico City',
+          '4:00pm Boston (UTC-4)',
+          '3:00pm Kingston (UTC-5)',
+          '6:00pm Mexico City',
           'Link in calendar',
         ],
         bug: 2,
-        fix: '9:00am Mexico City',
-        explanation: 'Mexico City is UTC-6: 9am when it\'s 4pm in Lagos.',
+        fix: '2:00pm Mexico City',
+        explanation: 'Mexico City is UTC-6: 2pm when it\'s 4pm in Boston.',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match the city to its offset from UTC.',
         pairs: [
-          ['Lagos', 'UTC+1'],
-          ['Accra', 'UTC+0'],
+          ['Boston', 'UTC-4'],
+          ['Kingston', 'UTC-5'],
           ['Mexico City', 'UTC-6'],
         ],
       },
       {
         kind: 'tapBuild',
         prompt: 'Build the invite time.',
-        tiles: ['4pm', 'Lagos', '/', '3pm', 'Accra', '/', '9am', 'Mexico', 'City'],
+        tiles: ['4pm', 'Boston', '/', '3pm', 'Kingston', '/', '2pm', 'Mexico', 'City'],
         distractors: ['tonight'],
       },
       {
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
           { text: 'Rotating early calls', group: 0 },
           { text: 'Lucía always at 7am', group: 1 },
           { text: 'Picking times in everyone\'s working hours', group: 0 },
-          { text: 'Booking 9pm for Accra every week', group: 1 },
+          { text: 'Booking 9pm for Kingston every week', group: 1 },
         ],
       },
       {
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
     starters: ['I meet with...', 'My invite will say...'],
   },
   deepen: { title: 'Try it today', summary: 'Add a second time zone to your calendar view for someone you work with abroad.' },
-  notes: 'Nigeria (WAT, UTC+1) and Ghana (GMT, UTC+0) do not use daylight saving; Mexico abolished most daylight saving in 2022, so Mexico City is UTC-6 year-round.',
+  notes: 'Summer times shown: Boston is UTC-4 in summer (UTC-5 in winter). Jamaica stays on UTC-5 all year; Mexico abolished most daylight saving in 2022, so Mexico City is UTC-6 year-round.',
 };
 
 export default lesson;

@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         prompt: "Joel's best reply?",
         options: [
           { text: '$0.00018, exactly, forever.', why: 'Real prices and real prompts will differ. Give a range and a date.' },
-          { text: 'In practice prices, well under a rupee per hundred chats. We\'ll give a real figure once we pick the model and price it on the day.' },
+          { text: 'In practice prices, well under a cent per hundred chats. We\'ll give a real figure once we pick the model and price it on the day.' },
           { text: 'We can\'t know.', why: 'Tokens times price times chats: it can be estimated.' },
         ],
         answer: 1,

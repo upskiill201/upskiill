@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Unit 5\'s final challenge. "Should we launch in Ghana next?" Two days, start to finish.', replies: ['Let\'s go'] },
+        { tey: 'Unit 5\'s final challenge. "Should we launch in Jamaica next?" Two days, start to finish.', replies: ['Let\'s go'] },
         { tey: 'The theme: AI to plan and challenge, sources to verify, people to decide. Go.' },
       ],
     },
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'tapBuild',
         prompt: 'Tuesday 9:00. Build Ada\'s first note.',
-        tiles: ['Decision:', 'Ghana', 'next,', 'or', 'not?'],
+        tiles: ['Decision:', 'Jamaica', 'next,', 'or', 'not?'],
         distractors: ['obviously'],
       },
       {
@@ -33,8 +33,8 @@ const lesson: OriginalLesson = {
         groups: ['Specific', 'Vague'],
         items: [
           { text: 'What licence would we need, and how long does it take?', group: 0 },
-          { text: 'Is Ghana good?', group: 1 },
-          { text: 'Which apps do Accra shop owners use now?', group: 0 },
+          { text: 'Is Jamaica good?', group: 1 },
+          { text: 'Which apps do Kingston shop owners use now?', group: 0 },
           { text: 'What about the market?', group: 1 },
         ],
       },
@@ -43,9 +43,9 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: '9:30. Which first AI request?',
         options: [
-          { text: 'Should we launch in Ghana?', why: 'Hands over the decision.' },
-          { text: 'I\'m researching whether a payments app should launch in Ghana next. What key things must I find out, and which official sources usually have the answers?' },
-          { text: 'Tell me everything about Ghana.', why: 'Too broad.' },
+          { text: 'Should we launch in Jamaica?', why: 'Hands over the decision.' },
+          { text: 'I\'m researching whether a payments app should launch in Jamaica next. What key things must I find out, and which official sources usually have the answers?' },
+          { text: 'Tell me everything about Jamaica.', why: 'Too broad.' },
         ],
         answer: 1,
       },
@@ -59,8 +59,8 @@ const lesson: OriginalLesson = {
         prompt: '11:00. Which claim in Ada\'s notes overstates its source?',
         lines: [
           '54% of 300 surveyed traders prefer mobile money for big payments [3]',
-          'Partner bank operates in Accra [2]',
-          'Ghanaian traders have abandoned cash [blog]',
+          'Partner bank operates in Kingston [2]',
+          'Jamaican traders have abandoned cash [blog]',
           'Licence: timeline to confirm with regulator',
         ],
         bug: 2,
@@ -69,9 +69,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: '12:00. The AI\'s table ends "Kenya is clearly best". What now?',
+        prompt: '12:00. The AI\'s table ends "the Philippines is clearly best". What now?',
         options: [
-          { text: 'Switch to Kenya', why: 'It decided without your criteria.' },
+          { text: 'Switch to the Philippines', why: 'It decided without your criteria.' },
           { text: 'Ask again with our criteria, a source or "unknown" in each cell, and no recommendation' },
           { text: 'Ignore the whole table', why: 'Redo it properly.' },
         ],
@@ -80,12 +80,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: '2pm. I asked the AI why Ghana is best and it totally agreed!',
+        message: '2pm. I asked the AI why Jamaica is best and it totally agreed!',
         prompt: 'Best reply?',
         options: [
           { text: 'Great, done.', why: 'Leading question, agreeing answer.' },
           { text: 'AI can\'t help with this.', why: 'It can, when asked neutrally.' },
-          { text: 'It tends to agree with how we ask. I\'ve asked it what would make Ghana the wrong choice; here\'s the biggest risk it found.' },
+          { text: 'It tends to agree with how we ask. I\'ve asked it what would make Jamaica the wrong choice; here\'s the biggest risk it found.' },
         ],
         answer: 2,
       },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         prompt: 'Thursday 9am. Known, findable or unknowable for now?',
         groups: ['Known', 'Findable', 'Unknowable'],
         items: [
-          { text: 'Partner bank in Accra (their site)', group: 0 },
+          { text: 'Partner bank in Kingston (their site)', group: 0 },
           { text: 'Exact licence timeline', group: 1 },
           { text: 'Will most shops switch?', group: 2 },
           { text: 'Survey: 54% prefer mobile money for big payments', group: 0 },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Thursday 2:15. Before my 3pm call: do we need a local company in Ghana? Yes or no?',
+        message: 'Thursday 2:15. Before my 3pm call: do we need a local company in Jamaica? Yes or no?',
         prompt: 'Best reply at 2:55?',
         options: [
           { text: 'Likely yes, based on the regulator\'s guidance (link). Not yet confirmed by a lawyer, so treat it as "probably".' },
@@ -147,14 +147,14 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: '5:00. Which citation needs fixing?',
-        lines: ['[1] Bank of Ghana report, p.41', '[2] Partner bank site, accessed 14 May', '[3] Trader survey 2024, Table 2', '[4] AI chat, Tuesday'],
+        lines: ['[1] Bank of Jamaica report, p.41', '[2] Partner bank site, accessed 14 May', '[3] Trader survey 2024, Table 2', '[4] AI chat, Tuesday'],
         bug: 3,
         fix: 'Replace with the document it pointed to, once opened, or remove.',
         explanation: 'An AI chat isn\'t a source.',
       },
       {
         kind: 'typeAnswer',
-        prompt: '5:30. Ada\'s answer: "Yes, as a ...-month pilot in one Accra market." (number)',
+        prompt: '5:30. Ada\'s answer: "Yes, as a ...-month pilot in one Kingston market." (number)',
         answers: ['3', 'three'],
         placeholder: 'A number',
       },
@@ -162,11 +162,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'lucia',
         message: 'Thursday 6pm. Carmen approved the pilot! Can your team turn it into a plan by next week?',
-        prompt: 'Tobi has asked Ada\'s new colleague Tolu to run the pilot. Best reply from Ada?',
+        prompt: 'Toby has asked Ada\'s new colleague Toni to run the pilot. Best reply from Ada?',
         options: [
           { text: 'I\'ll ask the AI to write the whole plan tonight.', why: 'Planning is next, and it needs people.' },
           { text: 'That\'s not my job.', why: 'She\'s the one who knows the research.' },
-          { text: 'Yes. Our new colleague Tolu is running it, and I\'ll work with him tomorrow to turn the brief into a plan.' },
+          { text: 'Yes. Our new colleague Toni is running it, and I\'ll work with him tomorrow to turn the brief into a plan.' },
         ],
         answer: 2,
       },
@@ -186,8 +186,8 @@ const lesson: OriginalLesson = {
     prompt: 'You finished Unit 5! Which research habit will you use on your next real question?',
     starters: ['The habit:', 'The question I\'ll use it on:'],
   },
-  deepen: { title: 'Coming next', summary: 'Unit 6: Tolu\'s first project. Ada helps her new colleague turn the pilot into a plan.' },
-  notes: 'Review of the whole unit. Tolu is Ada\'s new colleague (narrated; replaces the earlier outline idea of Grace as a colleague, per CAST.md). Content fictional.',
+  deepen: { title: 'Coming next', summary: 'Unit 6: Toni\'s first project. Ada helps her new colleague turn the pilot into a plan.' },
+  notes: 'Review of the whole unit. Toni is Ada\'s new colleague (narrated; replaces the earlier outline idea of Grace as a colleague, per CAST.md). Content fictional.',
 };
 
 export default lesson;

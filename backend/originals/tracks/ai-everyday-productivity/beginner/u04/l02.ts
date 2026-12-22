@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'How learning actually sticks',
-  summary: 'A study of about 1,000 secondary-school students found that a chatbot raised their practice scores, and then lowered their exam scores. Read why, and the three habits that make AI a tutor instead of a crutch.',
+  summary: 'A study of about 100 secondary-school students found that a chatbot raised their practice scores, and then lowered their exam scores. Read why, and the three habits that make AI a tutor instead of a crutch.',
   minutes: 13,
   outcomes: [
     'Explain why getting answers from AI can weaken learning',

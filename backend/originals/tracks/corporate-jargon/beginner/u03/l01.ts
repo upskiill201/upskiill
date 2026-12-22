@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Friday, 4:12 p.m.',
       beats: [
         { speaker: 'narrator', text: 'Remi has just sent the minutes of the CEO meeting. He is feeling, for the first time in his life, like a professional. Then Brian replies.' },
-        { speaker: 'brian', text: 'Gr8 work. FYI CEO v happy. Pls send MoM + AIs to Wanjiku & Emeka ASAP, cc me. OOO til Weds, WFH Thu. NB: KPI deck EOW. TBC re SLA. LGTM. B.' },
+        { speaker: 'brian', text: 'Gr8 work. FYI CEO v happy. Pls send MoM + AIs to Ingrid & Enzo ASAP, cc me. OOO til Weds, WFH Thu. NB: KPI deck EOW. TBC re SLA. LGTM. B.' },
         { speaker: 'remi', text: '(I know CEO. I know... ASAP? Everything else is a car registration number.)' },
         { speaker: 'narrator', text: 'Remi searches "SOW meaning" for a different email Brian sent last week. The first result is about female pigs.' },
         { speaker: 'tey', text: "Welcome to Alphabet Soup, week three. Offices shorten everything they say often. Once you know the common ones, a message like Brian's takes ten seconds to read. Let's start with what Remi does right now." },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Reply "Will do!" and work it out over the weekend.',
-            outcome: 'Remi sends the minutes on Monday. "ASAP" meant Friday. Wanjiku and Emeka spent Monday morning asking where they were.',
+            outcome: 'Remi sends the minutes on Monday. "ASAP" meant Friday. Ingrid and Enzo spent Monday morning asking where they were.',
           },
           {
             text: 'Decode what he can from context, then send one short check: "Will do! Just to confirm: MoM = the minutes and AIs = action items?"',
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: '"Pls send MoM + AIs to Wanjiku." Using context, what are "MoM" and "AIs"?',
+        prompt: '"Pls send MoM + AIs to Ingrid." Using context, what are "MoM" and "AIs"?',
         options: [
           { text: 'Brian\'s mother and some robots', why: 'Context: Remi just took minutes. Mother and robots don\'t fit.' },
           { text: 'A report and an invoice', why: 'Close, but think about what Remi just wrote.' },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'brian',
-        message: 'Pls send MoM + AIs to Wanjiku & Emeka ASAP, cc me.',
+        message: 'Pls send MoM + AIs to Ingrid & Enzo ASAP, cc me.',
         prompt: 'Best reply from Remi?',
         options: [
           { text: 'Will do! Just to confirm: MoM = the minutes and AIs = the action items? Sending now, with you copied in.' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the quick 15 that lasted an hour',
-  summary: 'Zanele books "a quick 15" with Brian and Remi to talk about one tab of her spreadsheet. Sixty-two minutes later, nobody remembers what the tab was.',
+  summary: 'Yuna books "a quick 15" with Brian and Remi to talk about one tab of her spreadsheet. Sixty-two minutes later, nobody remembers what the tab was.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Decode meeting types, invite words and agenda words', 'Spot why a meeting runs over, and fix it'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Tuesday, 4:00 p.m.',
       beats: [
-        { speaker: 'narrator', text: 'Calendar invite from Zanele: "Quick 15 re: courier tab". No agenda. No purpose. Brian and Remi are required.' },
+        { speaker: 'narrator', text: 'Calendar invite from Yuna: "Quick 15 re: courier tab". No agenda. No purpose. Brian and Remi are required.' },
         { speaker: 'zanele', text: 'Thanks for coming! So, the courier tab. Actually, first, the colours. And then I had a thought about drones...' },
         { speaker: 'narrator', text: '4:15. They\'re on the colours. 4:40. Brian is telling a story about a printer from 2011. 5:02. Brian\'s phone buzzes: he\'s late for his next meeting.' },
         { speaker: 'brian', text: 'Great session! Let\'s circle back. Remi, what did we decide?' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What did Zanele\'s "quick 15" invite need most?',
+        prompt: 'What did Yuna\'s "quick 15" invite need most?',
         options: [
           { text: 'A longer title', why: 'The title was fine. It needed a reason to exist.' },
           { text: 'A purpose and an agenda' },
@@ -86,10 +86,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s new agenda. Which line still needs work?',
+        prompt: 'Yuna\'s new agenda. Which line still needs work?',
         lines: [
           'Purpose: agree the 3 courier costs we track.',
-          '1. Show the courier tab (5 min, Zanele)',
+          '1. Show the courier tab (5 min, Yuna)',
           '2. Colours, drones, anything else (30 min, all)',
           '3. Decide and assign owners (5 min, Brian)',
         ],
@@ -99,9 +99,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A meeting invite says 3:00 p.m. EAT. Zanele\'s colleague is in Lagos, two hours behind. When does he join?',
+        prompt: 'A meeting invite says 3:00 p.m. ET. Yuna\'s colleague is in Denver, two hours behind. When does he join?',
         options: [
-          { text: '5:00 p.m.', why: 'Lagos is behind Nairobi, not ahead.' },
+          { text: '5:00 p.m.', why: 'Denver is behind Toronto, not ahead.' },
           { text: '3:00 p.m.', why: 'Different time zone.' },
           { text: '1:00 p.m.' },
         ],
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
         prompt: 'Brian asks, "What did we decide?" and the answer is nothing. What\'s the most useful thing Remi can say?',
         options: [
           { text: '"We didn\'t quite get there. Shall I send a short note with the one decision we need, so we can do it in 10 minutes tomorrow?"' },
-          { text: '"Nothing, that was a waste of time."', why: 'True-ish, but it helps nobody, and Zanele is right there.' },
+          { text: '"Nothing, that was a waste of time."', why: 'True-ish, but it helps nobody, and Yuna is right there.' },
           { text: '"We decided lots of things!"', why: 'Brian will find out it isn\'t true. Be honest, and helpful.' },
         ],
         answer: 0,

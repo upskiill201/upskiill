@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Research in an hour',
-  summary: 'Ada gives Remi a timer and a plan: five blocks, one hour, and he\'ll know more about Mtaa Labs than most candidates.',
+  summary: 'Ada gives Remi a timer and a plan: five blocks, one hour, and he\'ll know more about Block Labs than most candidates.',
   minutes: 12,
   outcomes: [
     'Research a company and role in about an hour',
@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'One hour, five blocks',
       steps: [
-        { title: '1. Use the product (15 min)', body: 'Remi installs the Mtaa Labs app and tracks a test delivery. He notices the shop owner\'s screen is all in English, no Swahili option.' },
+        { title: '1. Use the product (15 min)', body: 'Remi installs the Block Labs app and tracks a test delivery. He notices the shop owner\'s screen is all in English, no French option.' },
         { title: '2. Read the job ad closely (15 min)', body: 'He highlights the skills (JavaScript, Git, "curious about small businesses") and the work: "build features for 3,000 shop owners".' },
-        { title: '3. Look up the company (10 min)', body: 'Website, news, recent posts. Mtaa Labs raised its first funding round this year and is expanding to Mombasa.' },
-        { title: '4. Look up your interviewer (10 min)', body: 'Wanjiru, the CTO, wrote a post about building for slow phones. That\'s a great topic to mention.' },
+        { title: '3. Look up the company (10 min)', body: 'Website, news, recent posts. Block Labs raised its first funding round this year and is expanding to Sudbury.' },
+        { title: '4. Look up your interviewer (10 min)', body: 'Whitney, the CTO, wrote a post about building for slow phones. That\'s a great topic to mention.' },
         { title: '5. Write your notes (10 min)', body: 'Three facts, one "why us?" sentence, and three questions to ask. That\'s what he\'ll actually use.' },
       ],
     },
@@ -41,9 +41,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the block to what Remi found.',
         pairs: [
-          ['Use the product', 'No Swahili option'],
+          ['Use the product', 'No French option'],
           ['Job ad', '3,000 shop owners'],
-          ['Company', 'Expanding to Mombasa'],
+          ['Company', 'Expanding to Sudbury'],
           ['Interviewer', 'A post about slow phones'],
         ],
       },
@@ -95,11 +95,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The app has no Swahili option. How could Remi use that?',
+        prompt: 'The app has no French option. How could Remi use that?',
         options: [
           { text: 'To say the app is bad', why: 'Frame it as curiosity, not criticism.' },
           { text: 'Not at all', why: 'It\'s a good, specific talking point.' },
-          { text: 'As a thoughtful question: "Have you thought about Swahili for shop owners?"' },
+          { text: 'As a thoughtful question: "Have you thought about French for shop owners?"' },
         ],
         answer: 2,
       },

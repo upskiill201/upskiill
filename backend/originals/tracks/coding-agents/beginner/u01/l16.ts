@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'A live weather service', why: 'There\'s no internet call; it\'s a dictionary in the file.' },
           { text: 'The agent made up a fixed list' },
-          { text: 'Zanele\'s data', why: 'The sample has no weather column.' },
+          { text: 'Yuna\'s data', why: 'The sample has no weather column.' },
         ],
         answer: 1,
       },

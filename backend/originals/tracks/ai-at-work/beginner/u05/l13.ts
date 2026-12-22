@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       html:
         '<p>Ada\'s one-page brief has six parts:</p>' +
         '<table><tr><th>Part</th><th>Ada\'s version</th></tr>' +
-        '<tr><td><strong>The question</strong></td><td>Should we launch in Ghana next?</td></tr>' +
-        '<tr><td><strong>The answer</strong></td><td>Yes, as a 3-month pilot in one Accra market, not a full launch.</td></tr>' +
+        '<tr><td><strong>The question</strong></td><td>Should we launch in Jamaica next?</td></tr>' +
+        '<tr><td><strong>The answer</strong></td><td>Yes, as a 3-month pilot in one Kingston market, not a full launch.</td></tr>' +
         '<tr><td><strong>Why (3 reasons)</strong></td><td>Partner bank ready; English-speaking; strong mobile money use (sourced).</td></tr>' +
         '<tr><td><strong>Biggest risk</strong></td><td>Shops may not switch from apps they already use.</td></tr>' +
         '<tr><td><strong>What we don\'t know</strong></td><td>Licence timeline (confirming by Monday); switching (pilot will show).</td></tr>' +
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which drafting request keeps the brief honest?',
         options: [
-          { text: 'Write a brief about launching in Ghana.', why: 'The AI would fill gaps from memory.' },
+          { text: 'Write a brief about launching in Jamaica.', why: 'The AI would fill gaps from memory.' },
           { text: 'Using only my checked notes, draft a one-page brief in these six parts. Keep source numbers next to facts. Add nothing new.' },
           { text: 'Make the brief exciting.', why: 'Style before substance.' },
         ],
@@ -75,9 +75,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line did the AI add that wasn\'t in Ada\'s notes?',
         lines: [
-          'Answer: a 3-month pilot in one Accra market.',
+          'Answer: a 3-month pilot in one Kingston market.',
           'Why: partner bank ready [2].',
-          'Why: Ghana is Africa\'s fastest-growing fintech market.',
+          'Why: Jamaica is the Caribbean\'s fastest-growing fintech market.',
           'Risk: shops may not switch.',
         ],
         bug: 2,

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Planning your week',
-  summary: 'A to-do list isn\'t a week. Ada shows Tolu a 15-minute Monday routine: AI helps fit the tasks around meetings, energy and deadlines.',
+  summary: 'A to-do list isn\'t a week. Ada shows Toni a 15-minute Monday routine: AI helps fit the tasks around meetings, energy and deadlines.',
   minutes: 12,
   outcomes: [
     'Plan a realistic week in 15 minutes',
@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
         { title: '2. List this week\'s tasks', body: 'Verb-first, with time estimates (from lesson 2).' },
         { title: '3. Paste both into the AI', body: '"Fit these tasks around my meetings. Put deep work in the mornings. Leave 25% of each day free."' },
         { title: '4. Check it\'s realistic', body: 'Add up the hours. If it\'s more than the time you have, drop or move tasks now, not on Thursday.' },
-        { title: '5. Share what matters', body: 'Tell Tobi what will and won\'t get done this week. Surprises are worse than bad news.' },
+        { title: '5. Share what matters', body: 'Tell Toby what will and won\'t get done this week. Surprises are worse than bad news.' },
       ],
     },
     {
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Monday morning. Tolu plans his week with Ada.',
+    scenario: 'Monday morning. Toni plans his week with Ada.',
     items: [
       {
         kind: 'orderLines',
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Tolu has 30 hours of tasks but only 22 free hours. How many hours must he cut or move?',
+        prompt: 'Toni has 30 hours of tasks but only 22 free hours. How many hours must he cut or move?',
         answers: ['8', 'eight'],
         placeholder: 'A number',
       },
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Bank call, Tuesday 10am', group: 0 },
           { text: 'Draft the shop flyer (45 min)', group: 1 },
-          { text: 'Budget due to Tobi, Thursday', group: 0 },
+          { text: 'Budget due to Toby, Thursday', group: 0 },
           { text: 'List 60 shops (1 hr)', group: 1 },
         ],
       },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'lucia',
         message: 'Will the shop list be ready this week?',
-        prompt: 'Tolu cut it from this week. Best reply?',
+        prompt: 'Toni cut it from this week. Best reply?',
         options: [
           { text: 'Yes, definitely.', why: 'He already knows it won\'t be.' },
           { text: 'Maybe.', why: 'Give a clear date.' },
@@ -96,12 +96,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which part of Tolu\'s plan is unrealistic?',
+        prompt: 'Which part of Toni\'s plan is unrealistic?',
         lines: [
           'Mon: bank prep (1 hr), flyer draft (45 min)',
           'Tue: bank call, shop list (1 hr)',
           'Wed: 11 hours of tasks, no breaks',
-          'Thu: budget to Tobi, buffer time',
+          'Thu: budget to Toby, buffer time',
         ],
         bug: 2,
         fix: 'Spread Wednesday\'s tasks across the week, or drop some.',
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build the line Tolu adds to his request.',
+        prompt: 'Build the line Toni adds to his request.',
         tiles: ['Flag', 'it', 'if', 'it', 'doesn\'t', 'fit'],
         distractors: ['ignore'],
       },
@@ -129,13 +129,13 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Adding up the hours', group: 0 },
           { text: 'Planning every minute', group: 1 },
-          { text: 'Telling Tobi what won\'t get done', group: 0 },
+          { text: 'Telling Toby what won\'t get done', group: 0 },
           { text: 'Hoping it all fits', group: 1 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why tell Tobi on Monday what won\'t get done?',
+        prompt: 'Why tell Toby on Monday what won\'t get done?',
         options: [
           { text: 'Early warnings let him plan; late surprises cause problems' },
           { text: 'To avoid work', why: 'It\'s about no surprises.' },

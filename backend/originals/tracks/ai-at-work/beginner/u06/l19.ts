@@ -1,6 +1,6 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Unit 6 · Lesson 19 — Ada and Tolu's planning routine. */
+/** Unit 6 · Lesson 19 — Ada and Toni's planning routine. */
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Your planning routine',
@@ -30,11 +30,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu writes his planning routine.',
+    scenario: 'Toni writes his planning routine.',
     items: [
       {
         kind: 'sortGroups',
-        prompt: 'When does Tolu do this?',
+        prompt: 'When does Toni do this?',
         groups: ['Project start', 'Every Monday', 'Every Friday'],
         items: [
           { text: 'Run a pre-mortem', group: 0 },
@@ -62,12 +62,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Tolu\'s pilot ran so smoothly. What\'s his secret?',
+        message: 'Toni\'s pilot ran so smoothly. What\'s his secret?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Luck.', why: 'It was the routine.' },
           { text: 'A simple routine: Monday plan, Friday update and review, and replanning the same day when something changes.' },
-          { text: 'The AI did everything.', why: 'AI helped; Tolu ran the routine.' },
+          { text: 'The AI did everything.', why: 'AI helped; Toni ran the routine.' },
         ],
         answer: 1,
       },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Tolu\'s routine is a mistake?',
+        prompt: 'Which line in Toni\'s routine is a mistake?',
         lines: [
           'Monday: plan the week, 25% free',
           'Friday: five-line update',
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
           'Repeat work: short checklist',
         ],
         bug: 2,
-        fix: 'When things change: options to Tobi the same day.',
+        fix: 'When things change: options to Toby the same day.',
         explanation: 'Changes need replanning today, not Friday.',
       },
       {

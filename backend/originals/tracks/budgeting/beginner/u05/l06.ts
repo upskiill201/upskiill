@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Your budget is a draft',
-  summary: 'Kofi puts his month 2 sheet next to month 3\'s. Half the numbers have changed. Is that failure? It\'s the opposite: a budget that never changes is one nobody is using.',
+  summary: 'Niko puts his month 2 sheet next to month 3\'s. Half the numbers have changed. Is that failure? It\'s the opposite: a budget that never changes is one nobody is using.',
   minutes: 11,
   outcomes: [
     'Improve a budget using last month\'s results',
@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'Month 2 sheet vs month 4 plan',
       before: {
         label: 'Month 2 (first budget)',
-        text: 'Food out GH₵100 a week (went over twice)\nTransport GH₵15 a week (under every week)\nFun GH₵30 a week\nSchool GH₵100 (GH₵40 unused)\nSurprises GH₵150\nNo sinking funds',
+        text: 'Food out $100 a week (went over twice)\nTransport $15 a week (under every week)\nFun $30 a week\nSchool $100 ($40 unused)\nSurprises $150\nNo sinking funds',
       },
       after: {
         label: 'Month 4 plan (after three months)',
-        text: 'Food out GH₵110 a week (fits lab days)\nTransport GH₵10 a week (he walks more than he thought)\nFun GH₵25 a week (a balance he\'s happy with)\nSchool GH₵60 (exams have their own fund)\nSurprises GH₵150 (refilled)\nSinking funds: bus home, exams, phone and laptop',
+        text: 'Food out $110 a week (fits lab days)\nTransport $10 a week (he walks more than he thought)\nFun $25 a week (a balance he\'s happy with)\nSchool $60 (exams have their own fund)\nSurprises $150 (refilled)\nSinking funds: bus home, exams, phone and laptop',
       },
       notes: [
         'Lines that went over every month grew. Lines that were under every month shrank.',
         'New predictable costs got their own sinking funds instead of surprising him.',
         'Fun found its level: not as high as month 2, not as low as month 3.',
-        'Savings stayed at GH₵200 throughout. The changes happened around it.',
+        'Savings stayed at $200 throughout. The changes happened around it.',
       ],
     },
     {
@@ -47,18 +47,18 @@ const lesson: OriginalLesson = {
           { text: 'Food out: over two months in a row', group: 0 },
           { text: 'Transport: under every week', group: 1 },
           { text: 'Savings: hit every month', group: 2 },
-          { text: 'School: GH₵40 unused, exams now separate', group: 1 },
+          { text: 'School: $40 unused, exams now separate', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Transport was GH₵15 a week, now GH₵10. How much a month (4 weeks) is freed?',
-        answers: ['20', 'GH₵20', '20 cedis'],
+        prompt: 'Transport was $15 a week, now $10. How much a month (4 weeks) is freed?',
+        answers: ['20', '$20'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Half of Kofi\'s numbers changed in three months. What does that show?',
+        prompt: 'Half of Niko\'s numbers changed in three months. What does that show?',
         options: [
           { text: 'His first budget failed', why: 'It worked well enough to teach him the real numbers.' },
           { text: 'He\'s using it and improving it with real results' },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'efua',
         message: 'Your fun went 30, 20, now 25. Can\'t you decide?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Fair, I\'ll set it to zero.', why: 'Zero fun is the plan that breaks.' },
           { text: 'You\'re right, I\'ll stop changing anything.', why: 'Changing based on results is the point.' },
@@ -89,13 +89,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which change goes against what the results showed?',
         lines: [
-          'Food out up to GH₵110 (it went over).',
-          'Transport down to GH₵10 (it was under).',
-          'Savings down to GH₵50 to make room for more fun.',
+          'Food out up to $110 (it went over).',
+          'Transport down to $10 (it was under).',
+          'Savings down to $50 to make room for more fun.',
         ],
         bug: 2,
-        fix: 'Keep savings at GH₵200; take room for fun from a line that was under.',
-        explanation: 'Savings were hit every month. Cutting the line that\'s working hurts future-Kofi for no reason.',
+        fix: 'Keep savings at $200; take room for fun from a line that was under.',
+        explanation: 'Savings were hit every month. Cutting the line that\'s working hurts future-Niko for no reason.',
       },
       {
         kind: 'matchPairs',
@@ -109,11 +109,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'If one line grows by GH₵40, what has to happen?',
+        prompt: 'If one line grows by $40, what has to happen?',
         options: [
           { text: 'Nothing else changes', why: 'Then the sheet no longer adds up.' },
-          { text: 'Other lines shrink by GH₵40 in total, so it still adds up' },
-          { text: 'Borrow GH₵40', why: 'Never. Rebalance instead.' },
+          { text: 'Other lines shrink by $40 in total, so it still adds up' },
+          { text: 'Borrow $40', why: 'Never. Rebalance instead.' },
         ],
         answer: 1,
       },
@@ -124,8 +124,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'School shrinks from GH₵100 to GH₵60. How much is freed for other lines?',
-        answers: ['40', 'GH₵40', '40 cedis'],
+        prompt: 'School shrinks from $100 to $60. How much is freed for other lines?',
+        answers: ['40', '$40'],
         placeholder: 'A number',
       },
     ],

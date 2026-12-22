@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the notice goes out',
-  summary: 'Brian approves the plain notice, with one condition: "Add something about strategy." Zanele finds a way to keep it plain and keep Brian happy. Then the drivers reply. Everything from Chapter 2.',
+  summary: 'Brian approves the plain notice, with one condition: "Add something about strategy." Yuna finds a way to keep it plain and keep Brian happy. Then the drivers reply. Everything from Chapter 2.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Keep a message plain under pressure to add jargon', 'Use everything from Chapter 2 together'],
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'One condition',
-      html: '<p>Brian: <em>"I like it. But add something strategic, so they understand the big picture."</em></p><p>Zanele adds one plain line at the end: <em>"Why: Saturday deliveries mean customers wait less. So far in April, late deliveries at Nairobi fell from 34% to 21%. Thank you for making that happen."</em></p><p>Brian reads it. <em>"That\'s... actually the strategy. Send it."</em></p><p><strong>Results:</strong> 31 of 40 drivers sign up for May Saturdays within two days. Mrs Mwangi gets three questions, not the usual thirty. Baraka replies to the group: <em>"First notice I understood without asking my cousin."</em></p>',
+      html: '<p>Brian: <em>"I like it. But add something strategic, so they understand the big picture."</em></p><p>Yuna adds one plain line at the end: <em>"Why: Saturday deliveries mean customers wait less. So far in April, late deliveries at Toronto fell from 34% to 21%. Thank you for making that happen."</em></p><p>Brian reads it. <em>"That\'s... actually the strategy. Send it."</em></p><p><strong>Results:</strong> 31 of 40 drivers sign up for May Saturdays within two days. Mrs Martin gets three questions, not the usual thirty. Benito replies to the group: <em>"First notice I understood without asking my cousin."</em></p>',
     },
     {
       kind: 'story',
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'How did Zanele add "strategy" without jargon?',
+        prompt: 'How did Yuna add "strategy" without jargon?',
         options: [
           { text: 'She added "synergies"', why: 'She kept it plain.' },
           { text: 'One plain line on why: customers wait less, late deliveries fell from 34% to 21%' },
@@ -60,14 +60,14 @@ const lesson: OriginalLesson = {
         pairs: [
           ['31 of 40 signed up', 'Drivers understood and acted'],
           ['3 questions, not 30', 'The notice answered them'],
-          ['Baraka\'s message', 'It was readable first time'],
+          ['Benito\'s message', 'It was readable first time'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'brian',
         message: 'Next time, can you check my emails to the board too?',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'No, write them yourself.', why: 'Helping and teaching is better.' },
           { text: 'Only if you stop saying synergies.', why: 'Kind, not cutting.' },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many questions did Mrs Mwangi get after the notice?',
+        prompt: 'How many questions did Mrs Martin get after the notice?',
         answers: ['3', 'three'],
         placeholder: 'A number',
       },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in this version of the "why" would undo the notice?',
         lines: [
           'Why: Saturday deliveries mean customers wait less.',
-          'Late deliveries at Nairobi fell from 34% to 21%.',
+          'Late deliveries at Toronto fell from 34% to 21%.',
           'This synergises our omnichannel value proposition.',
           'Thank you for making that happen.',
         ],
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order how Zanele handled Brian\'s condition.',
+        prompt: 'Order how Yuna handled Brian\'s condition.',
         lines: ['Hear the request', 'Find what he really wants', 'Write it in one plain line', 'Show him', 'Send'],
       },
     ],

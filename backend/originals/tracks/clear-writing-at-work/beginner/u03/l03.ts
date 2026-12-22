@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Buried ask vs ask first',
-  summary: 'Zanele\'s email to Mr Kamau, before and after BLUF. Same facts, same length. One ends in "?"; the other ends in "Yes."',
+  summary: 'Yuna\'s email to Mr Berg, before and after BLUF. Same facts, same length. One ends in "?"; the other ends in "Yes."',
   minutes: 11,
   outcomes: [
     'Rewrite a message to lead with the ask',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'The June decision email',
       before: {
         label: 'Ask buried',
-        text: 'Subject: Pilot update\n"Dear Mr Kamau, the Saturday pilot has now run for three weeks. Late deliveries have fallen from 34% to 21%, and refunds have fallen too. The two Saturday drivers are on contracts ending 31 May. The Saturday crew costs KES 120,000 a month. Would it be possible to consider continuing into June?"',
+        text: 'Subject: Pilot update\n"Dear Mr Berg, the Saturday pilot has now run for three weeks. Late deliveries have fallen from 34% to 21%, and refunds have fallen too. The two Saturday drivers are on contracts ending 31 May. The Saturday crew costs $12,000 a month. Would it be possible to consider continuing into June?"',
       },
       after: {
         label: 'Ask first',
-        text: 'Subject: Decision needed by Friday: keep the Saturday pilot in June?\n"Dear Mr Kamau, please could you approve keeping the Saturday pilot running in June, including two driver contracts to 30 June?\nWhy: late deliveries are down from 34% to 21%.\nCost: KES 120,000 a month.\nIf you reply yes by Friday, June rotas go out on Monday.\nZanele"',
+        text: 'Subject: Decision needed by Friday: keep the Saturday pilot in June?\n"Dear Mr Berg, please could you approve keeping the Saturday pilot running in June, including two driver contracts to 30 June?\nWhy: late deliveries are down from 34% to 21%.\nCost: $12,000 a month.\nIf you reply yes by Friday, June rotas go out on Monday.\nYuna"',
       },
       notes: [
         'The subject line says it\'s a decision, and when.',
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does the new subject line tell Mr Kamau before he opens it?',
+        prompt: 'What does the new subject line tell Mr Berg before he opens it?',
         options: [
           { text: 'Nothing new', why: 'It carries the decision.' },
           { text: 'That the pilot failed', why: 'It asks for a decision.' },
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: '"Please could you approve" feels bossy to my boss\'s boss.',
-        prompt: "Mrs Achieng\'s best reply?",
+        prompt: "Mrs Petrova\'s best reply?",
         options: [
           { text: 'It\'s polite and clear. "Would it be possible to consider" makes him do the work of finding out what you want.' },
           { text: 'Yes, make it vaguer.', why: 'Vague asks get vague replies.' },

@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s speed-round answers. Which one is wrong?',
+        prompt: 'Yuna\'s speed-round answers. Which one is wrong?',
         lines: [
           'ETA: estimated time of arrival.',
           'MoU: memorandum of understanding.',
