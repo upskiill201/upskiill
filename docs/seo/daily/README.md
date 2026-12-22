@@ -105,3 +105,9 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-21 | /blog/brilliant-vs-duolingo | New |
 | 2026-12-21 | /blog/is-sololearn-worth-it | New |
 | 2026-12-21 | /blog/brilliant-app-alternatives, mimo-vs-sololearn, teyro-vs-duolingo | One internal link added |
+| 2026-12-22 | /blog/sql-games | Refreshed, new title + description |
+| 2026-12-22 | /blog/best-ai-course-for-beginners | Title + description, /learn-ai link |
+| 2026-12-22 | /blog/best-apps-to-learn-sql | New |
+| 2026-12-22 | /blog/best-apps-to-learn-javascript | New |
+| 2026-12-22 | /blog/apps-like-headway | New |
+| 2026-12-22 | /blog/how-to-learn-sql-for-beginners, javascript-for-beginners-guide, apps-like-imprint | One internal link added |
