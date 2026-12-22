@@ -7,6 +7,24 @@ import { storage } from './storage';
 /** The league's colour, deep enough to carry white words. Plain grey is no way to celebrate, so silver leans blue. */
 export const leagueTone = (tier: LeagueTier) => (tier === 'SILVER' ? mix(color.indigo, 42, shade(getLeagueMeta(tier).colors.dark, 82)) : deep(getLeagueMeta(tier).colors.dark, 82));
 
+/** The board with XP just earned on it, before the server has counted it. Same XP: whoever had it first stays ahead. */
+export function withXp(b: LeagueBoard, xp: number): LeagueBoard {
+  const me = b.standings.find((r) => r.isMe);
+  if (!b.joined || !me || xp <= 0) return b;
+  const standings = b.standings
+    .map((r) => (r.isMe ? { ...r, weeklyXp: r.weeklyXp + xp } : r))
+    .sort((x, y) => y.weeklyXp - x.weeklyXp || (x.isMe ? 1 : y.isMe ? -1 : x.rank - y.rank))
+    .map((r, i) => ({ ...r, rank: i + 1 }));
+  return { ...b, standings, myRank: standings.find((r) => r.isMe)!.rank };
+}
+
+/** Has the server's board counted the XP yet? A board they weren't on has once they're on it. */
+export function hasCounted(server: LeagueBoard, before: LeagueBoard | undefined, xp: number): boolean {
+  const mine = (b: LeagueBoard | undefined) => b?.standings.find((r) => r.isMe)?.weeklyXp ?? 0;
+  if (!server.joined) return false;
+  return !before || server.weekStart !== before.weekStart || mine(server) >= mine(before) + xp;
+}
+
 const first = (name: string) => name.split(' ')[0];
 
 export interface Race {
@@ -64,6 +82,14 @@ export function ranksLastTime(weekStart: string): Record<string, number> {
   } catch {
     return {};
   }
+}
+
+/** Places lost since they last looked at the board. */
+export function placesLost(b: LeagueBoard | undefined): number {
+  const me = b?.joined ? b.standings.find((r) => r.isMe) : undefined;
+  if (!b || !me) return 0;
+  const then = ranksLastTime(b.weekStart)[me.userId];
+  return then ? Math.max(0, me.rank - then) : 0;
 }
 
 export function rememberRanks(b: LeagueBoard): void {

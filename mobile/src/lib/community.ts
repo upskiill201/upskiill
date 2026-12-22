@@ -59,17 +59,22 @@ export function useCommunity(courseId: string, sort: Sort, type: string | null) 
 }
 
 export interface Locked {
-  /** What's missing: a course in this topic, or a running plan. */
-  reason: 'COURSE' | 'PLAN';
+  /** What's missing: a course in this topic, a running plan, or (the older rule, still live) a few lessons. */
+  reason: 'COURSE' | 'PLAN' | 'LESSONS';
+  /** Lessons still to finish, and in which course. */
+  left?: number;
+  courseId?: string;
   topic: string;
   name: string;
   members: number;
 }
 
-/** Learners are in from the day they enroll; this says what's missing when they aren't. */
+/** Says what's missing when a learner isn't in. The server has had two rules for this, and the app reads both. */
 export function lockedFrom(e: unknown): Locked | null {
   if (!(e instanceof ApiError) || (e.body?.error as { code?: string } | undefined)?.code !== 'COMMUNITY_LOCKED') return null;
-  const { reason, topic, communityName, memberCount } = e.body as Record<string, unknown>;
+  const { reason, topic, communityName, memberCount, lessonsNeeded, lessonsDone, courseId } = e.body as Record<string, unknown>;
+  if (lessonsNeeded !== undefined)
+    return { reason: 'LESSONS', topic: '', name: String(communityName ?? 'this'), members: Number(memberCount ?? 0), left: Math.max(1, Number(lessonsNeeded) - Number(lessonsDone ?? 0)), courseId: courseId ? String(courseId) : undefined };
   return { reason: reason === 'PLAN' ? 'PLAN' : 'COURSE', topic: String(topic ?? ''), name: String(communityName ?? 'this'), members: Number(memberCount ?? 0) };
 }
 

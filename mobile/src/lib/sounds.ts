@@ -1,152 +1,148 @@
 /**
- * Teyro's sounds, loaded once and kept ready. Respects the silent switch and
- * the learner's own settings. They're made, and balanced against
- * each other, by scripts/mix-sounds.mjs.
+ * Teyro's sounds. Respects the silent switch and the learner's own settings.
+ * They're made, and balanced against each other, by scripts/mix-sounds.mjs.
  */
-import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
-import { getComboTier } from '@/lib/lesson/comboTier';
-import award from '~assets/sounds/award.m4a';
-import back from '~assets/sounds/back.wav';
-import buy from '~assets/sounds/buy.wav';
-import charge from '~assets/sounds/charge.m4a';
-import cheer from '~assets/sounds/cheer.wav';
-import chestOpen from '~assets/sounds/chestOpen.m4a';
-import chestTap1 from '~assets/sounds/chestTap1.wav';
-import chestTap2 from '~assets/sounds/chestTap2.wav';
-import coins from '~assets/sounds/coins.wav';
-import combo from '~assets/sounds/combo.m4a';
-import comboBig from '~assets/sounds/comboBig.m4a';
-import complete from '~assets/sounds/complete.m4a';
-import correct1 from '~assets/sounds/correct1.wav';
-import correct2 from '~assets/sounds/correct2.wav';
-import correct3 from '~assets/sounds/correct3.wav';
-import correct4 from '~assets/sounds/correct4.wav';
-import correct5 from '~assets/sounds/correct5.wav';
-import count from '~assets/sounds/count.wav';
-import course from '~assets/sounds/course.m4a';
-import duelLose from '~assets/sounds/duelLose.m4a';
-import duelStart from '~assets/sounds/duelStart.m4a';
-import duelTie from '~assets/sounds/duelTie.m4a';
-import duelWin from '~assets/sounds/duelWin.m4a';
-import error from '~assets/sounds/error.wav';
-import fill from '~assets/sounds/fill.m4a';
-import fixMistakes from '~assets/sounds/fixMistakes.wav';
-import fizzle from '~assets/sounds/fizzle.wav';
-import fly from '~assets/sounds/fly.wav';
-import friend from '~assets/sounds/friend.m4a';
-import gate from '~assets/sounds/gate.m4a';
-import heartLost from '~assets/sounds/heartLost.wav';
-import hint from '~assets/sounds/hint.wav';
-import ignite from '~assets/sounds/ignite.wav';
-import land from '~assets/sounds/land.wav';
-import like from '~assets/sounds/like.wav';
-import locked from '~assets/sounds/locked.wav';
-import match from '~assets/sounds/match.wav';
-import next from '~assets/sounds/next.wav';
-import noHearts from '~assets/sounds/noHearts.m4a';
-import nudge from '~assets/sounds/nudge.wav';
-import perfect from '~assets/sounds/perfect.m4a';
-import plant from '~assets/sounds/plant.wav';
-import prize from '~assets/sounds/prize.wav';
-import pro from '~assets/sounds/pro.m4a';
-import promise from '~assets/sounds/promise.m4a';
-import promoted from '~assets/sounds/promoted.m4a';
-import quest from '~assets/sounds/quest.m4a';
-import rankUp from '~assets/sounds/rankUp.m4a';
-import saved from '~assets/sounds/saved.wav';
-import select from '~assets/sounds/select.wav';
-import sent from '~assets/sounds/sent.wav';
-import sheetClose from '~assets/sounds/sheetClose.wav';
-import sheetOpen from '~assets/sounds/sheetOpen.wav';
-import skip from '~assets/sounds/skip.wav';
-import start from '~assets/sounds/start.m4a';
-import stat from '~assets/sounds/stat.wav';
-import stay from '~assets/sounds/stay.wav';
-import step1 from '~assets/sounds/step1.wav';
-import step2 from '~assets/sounds/step2.wav';
-import step3 from '~assets/sounds/step3.wav';
-import step4 from '~assets/sounds/step4.wav';
-import step5 from '~assets/sounds/step5.wav';
-import step6 from '~assets/sounds/step6.wav';
-import step7 from '~assets/sounds/step7.wav';
-import step8 from '~assets/sounds/step8.wav';
-import streak from '~assets/sounds/streak.m4a';
-import streakLost from '~assets/sounds/streakLost.m4a';
-import streakSaved from '~assets/sounds/streakSaved.m4a';
-import tab from '~assets/sounds/tab.wav';
-import tap from '~assets/sounds/tap.wav';
-import tile from '~assets/sounds/tile.wav';
-import toggleOff from '~assets/sounds/toggleOff.wav';
-import toggleOn from '~assets/sounds/toggleOn.wav';
-import weekDone from '~assets/sounds/weekDone.m4a';
-import wrong from '~assets/sounds/wrong.wav';
+import { setAudioModeAsync } from 'expo-audio';
+import type { AudioBuffer } from 'react-native-audio-api';
+import { engine, load, sound, unload, type Voice } from './engine';
 import { duck } from './music';
 import { isOn } from './settings';
+import { SOUND_FILES } from './soundFiles';
 
-const FILES = {
-  award, back, buy, charge, cheer, chestOpen, chestTap1, chestTap2, coins, combo, comboBig, complete, correct1, correct2, correct3, correct4, correct5, count, course, duelLose, duelStart,
-  duelTie, duelWin, error, fill, fixMistakes, fizzle, fly, friend, gate, heartLost, hint, ignite, land, like, locked, match, next, noHearts, nudge, perfect, plant, prize, pro, promise, promoted, quest, rankUp, saved,
-  select, sent, sheetClose, sheetOpen, skip, start, stat, stay, step1, step2, step3, step4, step5, step6, step7, step8, streak, streakLost, streakSaved, tab, tap, tile, toggleOff, toggleOn, weekDone, wrong,
-};
-export type Sound = keyof typeof FILES;
+export type Sound = keyof typeof SOUND_FILES;
+const FILES: Record<Sound, number[]> = SOUND_FILES;
 
 /** The music bows under these, for this long. */
 const BIG: Partial<Record<Sound, number>> = {
-  gate: 1500, fill: 1400, complete: 3000, perfect: 3500, streak: 2400, streakSaved: 2000, streakLost: 2200, chestOpen: 2600, promise: 2000, pro: 3200, course: 2200, combo: 1300, comboBig: 1600,
-  award: 2600, promoted: 3200, rankUp: 1500, quest: 1500, friend: 1600, duelStart: 1800, duelWin: 2600, duelLose: 2000, duelTie: 1600, weekDone: 1500, noHearts: 1800,
+  gate: 1300, gateReflect: 1800, fill: 1300, complete: 2600, perfect: 3400, streak: 2600, streakSaved: 2000, streakLost: 2200, chestOpen: 2600, promise: 2000, pro: 3200, course: 4200,
+  run3: 900, run5: 1200, run7: 1700, run10: 2200, run15: 3000, tumbleBig: 1700, offer: 1200, bank: 1300, ride: 1100, surprise: 1300, comeback: 1300, award: 2600, promoted: 3000, joinBoard: 2300,
+  rankUp: 1200, quest: 1300, friend: 1300, duelStart: 1800, duelWin: 2600, duelLose: 2000, duelTie: 1600, weekDone: 1500, noHearts: 1800, countGo: 900,
 };
 
-const players = new Map<Sound, AudioPlayer>();
-let lastAt = 0;
+/** Loaded before the first screen, so the first touch already has its sound. */
+const FIRST: Sound[] = ['tap', 'tab', 'select', 'next', 'back', 'sheetOpen', 'sheetClose', 'launch', 'locked'];
+/** What a lesson is likely to need, loaded as it opens. */
+const LESSON: Sound[] = [
+  'start', 'selectApply', 'selectReflect', 'leap', 'snap', 'hopOut', 'match', 'deal', 'wrong', 'fly', 'gate', 'gateReflect', 'fill', 'tumble', 'run2', 'run3', 'run5', 'crack', 'bank', 'ride', 'offer', 'hint', 'skip', 'heartLost', 'surprise',
+  'comeback', 'tumbleBig', 'run7', 'run10', 'complete', 'perfect', 'stat', 'countDone', 'fixMistakes', 'stay', 'textIn', 'textOut', 'key', 'like',
+];
+/** Fanfares are the heavy ones. Only this many stay in memory; the ones not heard for longest make way. */
+const ROOM = 22;
 
-/** Called when the app opens, so the first tap already has its sound. */
-export function loadSounds(): void {
-  if (players.size > 0) return;
-  // Sounds sit on top of the learner's own music instead of stopping it.
-  void setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' }).catch(() => undefined);
-  const all = Object.keys(FILES) as Sound[];
-  for (const name of all) if (!BIG[name]) ready(name);
-  // The fanfares can wait until the first screen has had its moment.
-  setTimeout(() => all.forEach(ready), 2500);
-}
+const ready = new Map<Sound, (AudioBuffer | null)[]>();
+const fetching = new Map<Sound, Promise<void>>();
 
-function ready(name: Sound): AudioPlayer {
-  let p = players.get(name);
+function prepare(name: Sound): Promise<void> {
+  if (ready.has(name)) return Promise.resolve();
+  let p = fetching.get(name);
   if (!p) {
-    p = createAudioPlayer(FILES[name]);
-    players.set(name, p);
+    p = Promise.all(FILES[name].map(load)).then((buffers) => {
+      ready.set(name, buffers);
+      fetching.delete(name);
+      makeRoom(name);
+    });
+    fetching.set(name, p);
   }
   return p;
 }
 
-export function play(name: Sound): void {
-  lastAt = Date.now();
-  if (!isOn('sounds')) return;
-  const under = BIG[name];
-  if (under) duck(under);
-  try {
-    const p = ready(name);
-    void p.seekTo(0).catch(() => undefined);
-    p.play();
-  } catch {
-    // A sound that can't play never gets in the way of a lesson.
+function makeRoom(keep: Sound): void {
+  const heavy = [...ready.keys()].filter((n) => BIG[n]);
+  for (const name of heavy.slice(0, Math.max(0, heavy.length - ROOM))) {
+    if (name === keep) continue;
+    ready.delete(name);
+    FILES[name].forEach(unload);
   }
+}
+
+/** One after another, so loading never takes a frame from what's on screen. */
+async function prepareAll(names: Sound[]): Promise<void> {
+  for (const name of names) await prepare(name);
+}
+
+/** Called when the app opens. */
+export function loadSounds(): void {
+  // For the videos and recordings inside lessons: on top of the learner's own music, never instead of it.
+  void setAudioModeAsync({ playsInSilentMode: false, interruptionMode: 'mixWithOthers' }).catch(() => undefined);
+  if (!engine()) return;
+  void Promise.all(FIRST.map(prepare)).then(() => prepareAll((Object.keys(FILES) as Sound[]).filter((n) => !BIG[n])));
+}
+export const loadLessonSounds = () => void prepareAll(LESSON);
+
+const last = new Map<Sound, number>();
+/** Any take but the one just heard. */
+function takeOf(name: Sound, takes: number): number {
+  if (takes === 1) return 0;
+  const before = last.get(name) ?? -1;
+  const n = before < 0 ? Math.floor(Math.random() * takes) : (before + 1 + Math.floor(Math.random() * (takes - 1))) % takes;
+  last.set(name, n);
+  return n;
+}
+
+/** Where in a lesson the learner is: choosing an answer sounds different in each part. */
+type Place = 'learn' | 'apply' | 'reflect';
+let place: Place = 'learn';
+export const soundsLike = (p: Place) => {
+  place = p;
+};
+const HERE: Partial<Record<Sound, Record<Place, Sound>>> = { select: { learn: 'select', apply: 'selectApply', reflect: 'selectReflect' } };
+
+const playing = new Map<Sound, Voice>();
+/** Later than this and a sound belongs to something that has already happened. */
+const LATE_MS = 350;
+
+export interface PlayOptions {
+  /** Seconds from now, kept by the sound engine's own clock. */
+  wait?: number;
+  level?: number;
+  /** 1 is as recorded; higher is quicker and higher. */
+  rate?: number;
+}
+
+export function play(asked: Sound, o: PlayOptions = {}): void {
+  if (!isOn('sounds')) return;
+  const name = HERE[asked]?.[place] ?? asked;
+  const under = BIG[name];
+  if (under) duck(under + (o.wait ?? 0) * 1000);
+  const go = () => {
+    try {
+      const takes = ready.get(name);
+      const buffer = takes?.[takeOf(name, takes.length)];
+      const voice = buffer && sound(buffer, o);
+      if (voice) playing.set(name, voice);
+    } catch {
+      // A sound that can't play never gets in the way of a lesson.
+    }
+  };
+  if (ready.has(name)) {
+    if (BIG[name]) {
+      // Just used: back to the end of the queue.
+      const kept = ready.get(name)!;
+      ready.delete(name);
+      ready.set(name, kept);
+    }
+    return go();
+  }
+  const at = Date.now();
+  void prepare(name).then(() => Date.now() - at < LATE_MS + (o.wait ?? 0) * 1000 && go());
 }
 
 export function hush(name: Sound): void {
   try {
-    players.get(name)?.pause();
+    playing.get(name)?.source.stop();
   } catch {
     // Already quiet.
   }
+  playing.delete(name);
 }
 
-/** The plain sound of a touch, unless what it did has just made its own. */
-export function playTap(name: Sound = 'tap'): void {
-  if (Date.now() - lastAt > 40) play(name);
+/** Each right answer in a row rings one step higher, up to twelve; then the top one changes its sparkle. */
+export function correctSound(run: number): Sound {
+  if (run <= 12) return `right${Math.max(1, run) as 1}`;
+  return (['right13', 'right14', 'right12'] as const)[(run - 13) % 3];
 }
-
-/** Each right answer in a row rings higher. */
-export const playCorrect = (run: number) => play(`correct${getComboTier(run)}`);
+export const playCorrect = (run: number) => play(correctSound(run));
 /** Each step through the lesson plays the next note of one rising tune. */
-export const playStep = (note: number) => play(`step${Math.max(1, Math.min(8, note)) as 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`);
+export const playStep = (note: number) => play(`step${Math.max(1, Math.min(8, note)) as 1}`);
+/** The `i`th tick of a number counting up, out of `of`: it climbs as it goes. */
+export const playCount = (i: number, of: number) => play(`count${Math.max(1, Math.min(8, Math.ceil((i / Math.max(1, of)) * 8))) as 1}`);

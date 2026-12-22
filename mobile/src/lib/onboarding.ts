@@ -11,8 +11,8 @@ import type { RawLesson } from './queries';
 import { deviceId } from './onboardingTrack';
 import { storage } from './storage';
 
-export type Step = 'welcome' | 'learn' | 'name' | 'source' | 'goal' | 'level' | 'pace' | 'time' | 'plan' | 'test' | 'lesson' | 'streak' | 'gift' | 'save';
-export const STEPS: Step[] = ['welcome', 'learn', 'name', 'source', 'goal', 'level', 'pace', 'time', 'plan', 'test', 'lesson', 'streak', 'gift', 'save'];
+export type Step = 'welcome' | 'learn' | 'name' | 'race' | 'goal' | 'level' | 'crew' | 'pace' | 'able' | 'plan' | 'test' | 'lesson' | 'streak' | 'gift' | 'source' | 'save';
+export const STEPS: Step[] = ['welcome', 'learn', 'name', 'race', 'goal', 'level', 'crew', 'pace', 'able', 'plan', 'test', 'lesson', 'streak', 'gift', 'source', 'save'];
 
 export interface Answers {
   course?: CatalogCourse;
@@ -23,6 +23,8 @@ export interface Answers {
   level?: 'new' | 'some' | 'lots';
   pace?: '5' | '10' | '20' | '30';
   time?: 'morning' | 'afternoon' | 'evening' | 'no-preference';
+  /** They'd like the phone to remind them. Asked with the time, on unless they turn it off. */
+  remind?: boolean;
   taste?: { right: number; questions: number; bestCombo: number };
   /** Where the placement test says to start, for whoever took it instead of the lesson. */
   placed?: { targetSectionId: string; chapter: number; correct: number; total: number };

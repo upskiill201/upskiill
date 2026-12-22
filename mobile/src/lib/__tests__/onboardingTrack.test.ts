@@ -10,7 +10,8 @@ describe('onboarding steps for Teyro HQ', () => {
   });
   it('names every app step the way the website does', () => {
     for (const s of STEPS) expect(SITE_STEP[s].id.length).toBeGreaterThan(0);
-    expect(STEPS.indexOf('source')).toBe(STEPS.indexOf('name') + 1);
+    // How they found us never stands between them and the first lesson.
+    expect(STEPS.indexOf('source')).toBeGreaterThan(STEPS.indexOf('lesson'));
   });
   it('asks the same question the website asks', () => {
     expect(SOURCES.map((s) => s.id)).toEqual(['tiktok', 'instagram', 'youtube', 'google', 'friend', 'x', 'linkedin', 'app-store', 'other']);

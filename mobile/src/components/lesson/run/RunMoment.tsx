@@ -9,8 +9,10 @@ import { FlameShape } from '~/components/prize/Everyday';
 import { Paint } from '~/components/prize/kit';
 import { Txt } from '~/components/Txt';
 import { heatOf } from '~/lib/lessonRun';
+import { lively, WILD } from '~/theme/motion';
 import { color, dusk, tint } from '~/theme/tokens';
 import { HEAT } from './heat';
+import { Sky } from './Sky';
 
 export const RUN_MOMENT_MS = 1500;
 const RAYS = Array.from({ length: 14 }, (_, i) => {
@@ -25,7 +27,7 @@ const away = new Keyframe({
   100: { opacity: 0, transform: [{ translateY: -260 }, { scale: 0.35 }], easing: Easing.in(Easing.quad) },
 }).duration(240);
 
-export function RunMoment({ run, rung, gain }: { run: number; rung: ComboRung; gain: number }) {
+export function RunMoment({ run, rung, gain, news }: { run: number; rung: ComboRung; gain: number; /** What this rung changes. */ news?: string | null }) {
   const reduce = useReducedMotion();
   const { width, height } = useWindowDimensions();
   const heat = heatOf(run) || 1;
@@ -36,7 +38,7 @@ export function RunMoment({ run, rung, gain }: { run: number; rung: ComboRung; g
   const shake = useSharedValue(0);
   useEffect(() => {
     if (reduce) return;
-    slam.set(withDelay(90, withSpring(1, { damping: 9, stiffness: 190 })));
+    slam.set(withDelay(90, withSpring(1, WILD)));
     turn.set(withTiming(1, { duration: RUN_MOMENT_MS + 300, easing: Easing.out(Easing.quad) }));
     const k = 3 + heat * 2;
     shake.set(withDelay(210, withSequence(withTiming(k, { duration: 40 }), withTiming(-k, { duration: 50 }), withTiming(k * 0.5, { duration: 50 }), withTiming(-k * 0.3, { duration: 50 }), withTiming(0, { duration: 60 }))));
@@ -64,6 +66,7 @@ export function RunMoment({ run, rung, gain }: { run: number; rung: ComboRung; g
           <Path d={RAYS} fill={color.white} fillOpacity={0.14} />
         </Svg>
       </Animated.View>
+      {!reduce && <Sky run={run} w={width} h={height} fire={fire} core={core} />}
       <Animated.View exiting={away} style={[styles.middle, quake]}>
         <View style={[styles.center, { width: size, height: size }]}>
           {!reduce && <Animated.View style={[styles.ring, ring]} />}
@@ -77,10 +80,10 @@ export function RunMoment({ run, rung, gain }: { run: number; rung: ComboRung; g
             <Chunky size={run > 9 ? 100 : 120}>{String(run)}</Chunky>
           </Animated.View>
         </View>
-        <Animated.View entering={FadeInDown.delay(200).springify().damping(11)} style={styles.words}>
+        <Animated.View entering={lively(FadeInDown.delay(200))} style={styles.words}>
           <Title size={46} tone={tone}>{`${rung.name}!`}</Title>
           <Txt size={19} weight="heavy" center color={color.white}>
-            {gain > 0 ? `${run} in a row · +${gain} XP` : `${run} in a row`}
+            {news ?? (gain > 0 ? `${run} in a row, +${gain} XP` : `${run} in a row`)}
           </Txt>
         </Animated.View>
       </Animated.View>

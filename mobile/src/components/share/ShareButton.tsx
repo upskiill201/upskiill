@@ -18,13 +18,14 @@ import { haptic } from '~/lib/haptics';
 import { useTry } from '~/lib/network';
 import { makeCard, send, useSharedCard, wordsFor } from '~/lib/share';
 import { play } from '~/lib/sounds';
+import { lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 export function ShareButton({ card, tone, label = 'Share' }: { card: ShareCardRequest; tone?: string; label?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Animated.View entering={ZoomIn.delay(1200).springify().damping(11)}>
+      <Animated.View entering={lively(ZoomIn.delay(1200))}>
         <Pill quiet icon="share" tone={tone} label={label} onPress={() => setOpen(true)} />
       </Animated.View>
       <Sheet open={open} onClose={() => setOpen(false)} label="Share this">
@@ -110,7 +111,7 @@ function Body({ ask, onClose }: { ask: ShareCardRequest; onClose: () => void }) 
       <View style={[styles.stage, { height: tall }]}>{card ? <Picture key={format} url={url(card.slug)} format={format} tall={tall} /> : <Skeleton height={tall} width={Math.round((tall * 9) / 16)} radius={22} />}</View>
       <View style={styles.note} accessibilityLiveRegion="polite">
         {(reward?.rewarded || offered) && (
-          <Animated.View key={reward ? 'got' : 'offer'} entering={ZoomIn.springify().damping(8)}>
+          <Animated.View key={reward ? 'got' : 'offer'} entering={lively(ZoomIn)}>
             <Art name="coin" size={30} />
           </Animated.View>
         )}

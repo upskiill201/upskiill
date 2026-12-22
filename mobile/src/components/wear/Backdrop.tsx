@@ -1,13 +1,13 @@
 /** The seven places a learner's profile can be. Drawn 390×300, standing on the bottom edge, quiet in the middle where the face goes. */
-import { Image } from 'expo-image';
 import { memo, useEffect, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Defs, Ellipse, G, Line, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { seeded } from '@/lib/path/journey';
-import tey from '~assets/tey/cheering.webp';
+import { SHAPE } from '~/components/mascot/Rig';
 import { Spark } from '~/components/prize/kit';
 import { stopsOf } from '~/lib/cosmetics';
+import { useStill } from '~/lib/still';
 import { color, mix, tint } from '~/theme/tokens';
 
 const W = 390;
@@ -347,9 +347,10 @@ const full = { width: '100%', height: '100%', viewBox: `0 0 ${W} ${H}`, preserve
 
 function Twinkle({ big }: { big: boolean }) {
   const t = useSharedValue(1);
+  const still = useStill();
   useEffect(() => {
-    t.set(withRepeat(withTiming(0.2, { duration: 1500, easing: Easing.inOut(Easing.sin) }), -1, true));
-  }, [t]);
+    t.set(still ? 1 : withRepeat(withTiming(0.2, { duration: 1500, easing: Easing.inOut(Easing.sin) }), -1, true));
+  }, [still, t]);
   const look = useAnimatedStyle(() => ({ opacity: t.get() }));
   const r = seeded(big ? 401 : 97);
   return (
@@ -365,9 +366,10 @@ function Twinkle({ big }: { big: boolean }) {
 
 function Falling({ seed, seconds, size, height }: { seed: number; seconds: number; size: number; height: number }) {
   const t = useSharedValue(0);
+  const still = useStill();
   useEffect(() => {
-    t.set(withRepeat(withTiming(1, { duration: seconds * 1000, easing: Easing.linear }), -1));
-  }, [t, seconds]);
+    t.set(still ? 0 : withRepeat(withTiming(1, { duration: seconds * 1000, easing: Easing.linear }), -1));
+  }, [still, t, seconds]);
   const fall = useAnimatedStyle(() => ({ transform: [{ translateY: (t.get() - 1) * height }] }));
   const r = seeded(seed);
   const flakes = Array.from({ length: 20 }, () => [r() * W, r() * H, size * (0.6 + r() * 0.7)] as const);
@@ -398,7 +400,13 @@ export const Backdrop = memo(function Backdrop({ art, still, height = H }: { art
       <Svg {...full}>
         <Place />
       </Svg>
-      {art === 'bg-cosmic-tey' && <Image source={tey} style={styles.tey} contentFit="contain" tintColor={tint(color.brand, 40)} />}
+      {art === 'bg-cosmic-tey' && (
+        <View style={styles.tey}>
+          <Svg width="100%" height="100%" viewBox="30 10 240 262">
+            <Path d={SHAPE} fill={tint(color.brand, 40)} />
+          </Svg>
+        </View>
+      )}
       {moves === 'twinkle' && (
         <>
           <Twinkle big />

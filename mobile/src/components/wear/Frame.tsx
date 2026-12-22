@@ -1,10 +1,11 @@
 /** The ring a learner wears around their face: one band of blended metal, dressed differently for each frame. */
 import { memo, useEffect, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 import { Spark, starPath } from '~/components/prize/kit';
 import { stopsOf } from '~/lib/cosmetics';
+import { useStill } from '~/lib/still';
 import { color, mix, tint } from '~/theme/tokens';
 
 const R = 49;
@@ -162,11 +163,11 @@ const DRESS: Record<string, Dress> = {
 
 /** Sits over a face of `size` without taking room of its own. */
 export const Frame = memo(function Frame({ art, size, turning }: { art: string | null | undefined; size: number; /** Lets the band turn slowly. One at a time, not in lists. */ turning?: boolean }) {
-  const reduce = useReducedMotion();
+  const still = useStill();
   const t = useSharedValue(0);
-  const move = Boolean(turning && !reduce && art);
+  const move = Boolean(turning && !still && art);
   useEffect(() => {
-    if (move) t.set(withRepeat(withTiming(360, { duration: 14_000, easing: Easing.linear }), -1));
+    t.set(!move ? 0 : withRepeat(withTiming(360, { duration: 14_000, easing: Easing.linear }), -1));
   }, [move, t]);
   const spin = useAnimatedStyle(() => ({ transform: [{ rotate: `${t.get()}deg` }] }));
   if (!art || !DRESS[art]) return null;

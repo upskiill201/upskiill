@@ -12,6 +12,7 @@ import { haptic } from '~/lib/haptics';
 import { useMusic } from '~/lib/music';
 import { play } from '~/lib/sounds';
 import { say } from '~/lib/voice';
+import { wild, lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 export function Onward({ title, today, tone, onGo, onHome }: { /** The next lesson. */ title: string; /** Lessons finished today on this phone, this one included. */ today: number; tone: string; onGo: () => void; onHome: () => void }) {
@@ -39,18 +40,18 @@ export function Onward({ title, today, tone, onGo, onHome }: { /** The next less
     >
       <View style={styles.hero}>
         <TeyLine over line={line} />
-        <Animated.View entering={ZoomIn.springify().damping(10).stiffness(150)}>
+        <Animated.View entering={wild(ZoomIn)}>
           <OnPodium size={hero} tone={tone} glow={color.white} still>
-            <Tey pose="pointing" size={hero} />
+            <Tey act="point" size={hero} says={line} floating />
           </OnPodium>
         </Animated.View>
       </View>
       {today >= 2 && (
-        <Animated.View entering={ZoomIn.delay(260).springify().damping(9)}>
+        <Animated.View entering={wild(ZoomIn.delay(260))}>
           <Chunky size={height < 640 ? 36 : 46}>{sessionName(today)}</Chunky>
         </Animated.View>
       )}
-      <Animated.View entering={FadeInDown.delay(420).springify().damping(13)} style={styles.next}>
+      <Animated.View entering={lively(FadeInDown.delay(420))} style={styles.next}>
         <Txt size={17} weight="heavy" center color={color.onColorSoft}>
           Next lesson
         </Txt>

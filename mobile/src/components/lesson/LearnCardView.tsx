@@ -6,15 +6,29 @@ import { Image } from 'expo-image';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
-import { applyStatementChanges, CAST_NAMES, promptLabReply, STATEMENT_SECTIONS, type StatementLine, type StorySpeaker } from '@/lib/lesson/blocks';
+import { applyStatementChanges, promptLabReply, STATEMENT_SECTIONS, type StatementLine } from '@/lib/lesson/blocks';
 import { Button } from '~/components/Button';
 import { CodePad } from '~/components/code/CodePad';
 import { Glyph } from '~/components/Glyph';
-import { CodeBlock, InlineText, RichText } from '~/components/RichText';
+import { CodeBlock, InlineText } from '~/components/RichText';
 import { Tey, TeySays } from '~/components/Tey';
+import { TeyBadge, type Act } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
+import { haptic } from '~/lib/haptics';
+import { parseHtml } from '~/lib/html';
 import type { Card } from '~/lib/lesson';
+import { play, playStep } from '~/lib/sounds';
+import { calm, lively } from '~/theme/motion';
 import { color, font } from '~/theme/tokens';
+import { Chat } from './cards/Chat';
+import { Compare } from './cards/Compare';
+import { Myth } from './cards/Myth';
+import { Reading } from './cards/Reading';
+import { Parts, useCue, useSparks } from './cards/stage';
+import { Steps } from './cards/Steps';
+import { Story } from './cards/Story';
+import { Tip } from './cards/Tip';
+import { TypingDots } from './cards/Typing';
 import { Choice } from './Choice';
 import { AudioCard, VideoCard } from './Media';
 
@@ -23,8 +37,8 @@ interface Doing {
   onDone: () => void;
 }
 
-const appear = FadeInDown.springify().damping(16).stiffness(200);
-const rise = (order: number) => FadeInDown.delay(120 + order * 90).springify().damping(15).stiffness(180);
+const appear = calm(FadeInDown);
+const rise = (order: number) => calm(FadeInDown.delay(120 + order * 90));
 
 function Title({ children }: { children: ReactNode }) {
   return children ? (
@@ -46,153 +60,6 @@ function Caption({ children }: { children?: string }) {
   return children ? <InlineText text={children} size={15} tone={color.textSecondary} /> : null;
 }
 
-const speakerName = (s: StorySpeaker) => (s === 'narrator' ? null : s === 'tey' ? 'Tey' : CAST_NAMES[s]);
-
-function Story({ card, onDone }: { card: Of<'story'> } & Doing) {
-  const [pick, setPick] = useState<number | null>(null);
-  const chosen = pick === null ? null : card.choice?.options[pick];
-  return (
-    <View style={styles.stack}>
-      <Title>{card.title}</Title>
-      {card.beats.map((b, i) => {
-        const name = speakerName(b.speaker);
-        return name === null ? (
-          <InlineText key={i} text={b.text} size={18} weight="medium" />
-        ) : (
-          <View key={i} style={styles.said}>
-            <Txt size={13} weight="heavy" color={color.brand}>
-              {name}
-            </Txt>
-            <InlineText text={b.text} size={17} />
-          </View>
-        );
-      })}
-      {card.choice && (
-        <View style={styles.options}>
-          <InlineText text={card.choice.prompt} size={19} weight="heavy" />
-          {card.choice.options.map((o, i) => (
-            <Choice
-              key={i}
-              text={o.text}
-              mark={pick === null ? 'idle' : o.best ? 'right' : i === pick ? 'picked' : 'idle'}
-              disabled={pick !== null}
-              onPress={() => {
-                setPick(i);
-                onDone();
-              }}
-            />
-          ))}
-        </View>
-      )}
-      {chosen && <TeySays pose={chosen.best ? 'cheering' : 'thinking'} line={chosen.outcome} lineKey={`${pick}`} />}
-    </View>
-  );
-}
-
-function Chat({ card, onDone }: { card: Of<'chat'> } & Doing) {
-  const [said, setSaid] = useState<string[]>([]);
-  const shown = Math.min(card.turns.length, said.length + 1);
-  const last = card.turns[shown - 1];
-  // The last message may have no replies: reading it is the end.
-  const finished = shown === card.turns.length && (!last.replies?.length || said.length >= shown);
-  const answer = (text: string) => {
-    const next = [...said, text];
-    setSaid(next);
-    const end = card.turns[next.length];
-    if (!end || (next.length === card.turns.length - 1 && !end.replies?.length)) onDone();
-  };
-  useEffect(() => {
-    // A one-message chat is done as soon as it's shown.
-    if (card.turns.length === 1 && !card.turns[0].replies?.length) onDone();
-  }, [card, onDone]);
-  return (
-    <View style={styles.options}>
-      <Kicker>Chat with Tey</Kicker>
-      {card.turns.slice(0, shown).map((t, i) => (
-        <View key={i} style={styles.options}>
-          <Animated.View entering={appear} style={styles.tey}>
-            <InlineText text={t.tey} size={17} tone={color.white} />
-          </Animated.View>
-          {said[i] !== undefined && (
-            <Animated.View entering={appear} style={styles.me}>
-              <Txt weight="bold">{said[i]}</Txt>
-            </Animated.View>
-          )}
-        </View>
-      ))}
-      {!finished && (
-        <View style={styles.replies}>
-          {(last.replies?.length ? last.replies : ['Go on']).map((r) => (
-            <Choice key={r} compact text={r} onPress={() => answer(r)} />
-          ))}
-        </View>
-      )}
-    </View>
-  );
-}
-
-function Steps({ card, onDone }: { card: Of<'steps'> } & Doing) {
-  const [shown, setShown] = useState(1);
-  const all = shown >= card.steps.length;
-  return (
-    <View style={styles.stack}>
-      <Title>{card.title}</Title>
-      {card.steps.slice(0, shown).map((s, i) => (
-        <Animated.View key={i} entering={appear} style={styles.step}>
-          <View style={styles.stepNo}>
-            <Txt size={15} weight="heavy" color={color.white}>
-              {i + 1}
-            </Txt>
-          </View>
-          <View style={styles.stepBody}>
-            <InlineText text={s.title} size={18} weight="heavy" />
-            <InlineText text={s.body} size={16.5} weight="medium" />
-            {s.code && <CodeBlock code={s.code} />}
-          </View>
-        </Animated.View>
-      ))}
-      {!all && (
-        <Button
-          kind="quiet"
-          label={`Step ${shown + 1} of ${card.steps.length}`}
-          onPress={() => {
-            setShown(shown + 1);
-            if (shown + 1 >= card.steps.length) onDone();
-          }}
-        />
-      )}
-    </View>
-  );
-}
-
-function Compare({ card }: { card: Of<'compare'> }) {
-  return (
-    <View style={styles.stack}>
-      <Title>{card.title}</Title>
-      <View style={[styles.side, { backgroundColor: color.wrongBg }]}>
-        <Txt size={13} weight="heavy" caps color={color.wrongInk}>
-          {card.before.label ?? 'Before'}
-        </Txt>
-        <InlineText text={card.before.text} size={16.5} />
-      </View>
-      <View style={[styles.side, { backgroundColor: color.correctBg }]}>
-        <Txt size={13} weight="heavy" caps color={color.correctInk}>
-          {card.after.label ?? 'After'}
-        </Txt>
-        <InlineText text={card.after.text} size={16.5} />
-      </View>
-      {card.notes.map((n, i) => (
-        <View key={i} style={styles.line}>
-          <Glyph name="check" size={20} color={color.correct} />
-          <View style={styles.flex}>
-            <InlineText text={n} size={16.5} />
-          </View>
-        </View>
-      ))}
-    </View>
-  );
-}
-
 /** Cuts the text at each hotspot's first appearance. */
 function exploreParts(text: string, hotspots: { phrase: string }[]) {
   const at = hotspots
@@ -212,18 +79,40 @@ function exploreParts(text: string, hotspots: { phrase: string }[]) {
   return { parts, loose: hotspots.map((_, i) => i).filter((i) => !parts.some((p) => p.spot === i)) };
 }
 
+/** Tey, leaning in with one line. */
+function Said({ act, line, lineKey }: { act: Act; line: string; lineKey: string | number }) {
+  return (
+    <View style={styles.leans}>
+      <TeyBadge size={52} act={act} says={line} />
+      <Animated.View key={lineKey} entering={lively(ZoomIn)} style={styles.said}>
+        <InlineText text={line} size={17} weight="bold" />
+      </Animated.View>
+    </View>
+  );
+}
+
 function Explore({ card, onDone }: { card: Of<'explore'> } & Doing) {
   const { parts, loose } = useMemo(() => exploreParts(card.text, card.hotspots), [card]);
   const [open, setOpen] = useState<number | null>(null);
   const [seen, setSeen] = useState<number[]>([]);
+  const sparks = useSparks();
   const tap = (i: number) => {
     setOpen(i);
-    const next = seen.includes(i) ? seen : [...seen, i];
+    haptic.select();
+    if (seen.includes(i)) return play('tap');
+    const next = [...seen, i];
     setSeen(next);
-    if (next.length === card.hotspots.length) onDone();
+    // Each find is the next note up.
+    playStep(next.length);
+    const all = next.length === card.hotspots.length;
+    sparks(all ? 2 : 0);
+    if (all) onDone();
   };
+  const left = card.hotspots.findIndex((_, i) => !seen.includes(i));
+  useCue(left < 0 ? null : seen.length === 0 ? 'Show me one' : 'Next one', () => tap(left));
   return (
     <View style={styles.stack}>
+      <Parts at={seen.length - 1} of={card.hotspots.length} tone={color.correct} />
       <Title>{card.title ?? 'Tap to explore'}</Title>
       <View style={styles.paper}>
         <Txt size={18} leading={1.7}>
@@ -242,54 +131,11 @@ function Explore({ card, onDone }: { card: Of<'explore'> } & Doing) {
         <Choice key={i} compact text={card.hotspots[i].phrase} mark={open === i ? 'picked' : 'idle'} onPress={() => tap(i)} />
       ))}
       {open === null ? (
-        <Txt color={color.textSecondary}>Tap each highlighted part to see why it matters.</Txt>
+        <Txt weight="bold" color={color.textSecondary}>
+          {card.hotspots.length} things are hiding in here. Tap to find them.
+        </Txt>
       ) : (
-        <TeySays pose="pointing" line={card.hotspots[open].note} lineKey={open} />
-      )}
-      <Txt size={14} weight="bold" color={color.textSecondary}>
-        {seen.length} of {card.hotspots.length} found
-      </Txt>
-    </View>
-  );
-}
-
-function Myth({ card, onDone }: { card: Of<'myth'> } & Doing) {
-  const [said, setSaid] = useState<boolean[]>([]);
-  const i = Math.min(said.length, card.statements.length - 1);
-  const answer = (fact: boolean) => {
-    const next = [...said, fact];
-    setSaid(next);
-    if (next.length === card.statements.length) onDone();
-  };
-  return (
-    <View style={styles.stack}>
-      <Title>Myth or fact?</Title>
-      {card.statements.slice(0, i + 1).map((s, n) => {
-        const mine = said[n];
-        const right = mine === s.isFact;
-        return (
-          <Animated.View key={n} entering={appear} style={[styles.side, { backgroundColor: mine === undefined ? color.band : right ? color.correctBg : color.wrongBg }]}>
-            <InlineText text={s.text} size={18} weight="bold" />
-            {mine !== undefined && (
-              <>
-                <Txt size={14} weight="heavy" color={right ? color.correctInk : color.wrongInk}>
-                  {right ? 'Right' : 'Not quite'}: it&apos;s a {s.isFact ? 'fact' : 'myth'}
-                </Txt>
-                <InlineText text={s.explain} size={15.5} />
-              </>
-            )}
-          </Animated.View>
-        );
-      })}
-      {said.length < card.statements.length && (
-        <View style={styles.pair}>
-          <View style={styles.flex}>
-            <Choice text="Myth" onPress={() => answer(false)} />
-          </View>
-          <View style={styles.flex}>
-            <Choice text="Fact" onPress={() => answer(true)} />
-          </View>
-        </View>
+        <Said act={left < 0 ? 'nice' : 'chill'} line={card.hotspots[open].note} lineKey={open} />
       )}
     </View>
   );
@@ -298,8 +144,19 @@ function Myth({ card, onDone }: { card: Of<'myth'> } & Doing) {
 function PromptLab({ card, onDone }: { card: Of<'promptLab'> } & Doing) {
   const [picked, setPicked] = useState<number[]>([]);
   const [reply, setReply] = useState<number | null>(null);
-  const shown = reply === null ? null : card.replies[reply];
-  const reached = reply === card.goal;
+  const [writing, setWriting] = useState(false);
+  const sparks = useSparks();
+  const shown = reply === null || writing ? null : card.replies[reply];
+  const reached = reply === card.goal && !writing;
+  useEffect(() => {
+    if (!writing) return;
+    const t = setTimeout(() => {
+      setWriting(false);
+      play(reply === card.goal ? 'right4' : 'textIn');
+      if (reply === card.goal) sparks(2);
+    }, 1100);
+    return () => clearTimeout(t);
+  }, [writing, reply, card.goal, sparks]);
   return (
     <View style={styles.stack}>
       <Title>{card.title ?? 'Prompt Lab'}</Title>
@@ -322,7 +179,7 @@ function PromptLab({ card, onDone }: { card: Of<'promptLab'> } & Doing) {
             compact
             text={p.label}
             mark={picked.includes(i) ? 'picked' : 'idle'}
-            disabled={reached}
+            disabled={reached || writing}
             onPress={() => {
               setPicked(picked.includes(i) ? picked.filter((x) => x !== i) : [...picked, i]);
               setReply(null);
@@ -336,16 +193,23 @@ function PromptLab({ card, onDone }: { card: Of<'promptLab'> } & Doing) {
           onPress={() => {
             const r = promptLabReply(card.replies, new Set(picked));
             setReply(r);
+            setWriting(true);
+            play('textOut');
             if (r === card.goal) onDone();
           }}
         />
+      )}
+      {writing && (
+        <View style={[styles.said, styles.waits]}>
+          <TypingDots />
+        </View>
       )}
       {shown && (
         <Animated.View entering={appear} style={styles.options}>
           <View style={styles.said}>
             <InlineText text={shown.text} size={16.5} weight="medium" />
           </View>
-          <TeySays pose={reached ? 'cheering' : 'thinking'} line={shown.note} lineKey={`${reply}`} />
+          <TeySays act={reached ? 'nice' : 'hmm'} line={shown.note} lineKey={`${reply}`} />
         </Animated.View>
       )}
     </View>
@@ -408,7 +272,7 @@ function MoneyStatement({ card, onDone }: { card: Of<'statement'> } & Doing) {
           );
         })}
       </View>
-      {last && <TeySays pose={last.best ? 'cheering' : 'thinking'} line={last.note} lineKey={picks.length} />}
+      {last && <TeySays act={last.best ? 'nice' : 'oops'} line={last.note} lineKey={picks.length} />}
       {move && (
         <View style={styles.options}>
           <Txt size={13} weight="heavy" color={color.textSecondary}>
@@ -437,10 +301,11 @@ function MoneyStatement({ card, onDone }: { card: Of<'statement'> } & Doing) {
 function Check({ card, onDone }: { card: Of<'check'> } & Doing) {
   const [pick, setPick] = useState<number | null>(null);
   const right = pick === card.correctIndex;
+  const sparks = useSparks();
   return (
     <View style={styles.stack}>
       <Kicker>Quick check</Kicker>
-      <TeySays pose={pick === null ? 'thinking' : right ? 'cheering' : 'pointing'} line={card.question} lineKey="q" />
+      <Said act={pick === null ? 'hmm' : right ? 'nice' : 'chill'} line={card.question} lineKey="q" />
       <View style={styles.options}>
         {card.options.map(
           (o, i) =>
@@ -452,13 +317,17 @@ function Check({ card, onDone }: { card: Of<'check'> } & Doing) {
                 disabled={pick !== null}
                 onPress={() => {
                   setPick(i);
+                  const good = i === card.correctIndex;
+                  play(good ? 'right3' : 'wrong');
+                  haptic[good ? 'success' : 'error']();
+                  if (good) sparks(1);
                   onDone();
                 }}
               />
             ),
         )}
       </View>
-      {pick !== null && <TeySays pose={right ? 'cheering' : 'thinking'} line={[right ? "That's right!" : 'Not quite.', card.explanation].filter(Boolean).join(' ')} lineKey={pick} />}
+      {pick !== null && <Said act={right ? 'nice' : 'chill'} line={[right ? "That's right!" : 'Not quite.', card.explanation].filter(Boolean).join(' ')} lineKey={pick} />}
     </View>
   );
 }
@@ -470,24 +339,27 @@ function TryIt({ card, onDone }: { card: Of<'tryIt'> } & Doing) {
       <Title>{card.title ?? 'Try it live'}</Title>
       <Caption>{card.caption}</Caption>
       <CodePad language={card.language ?? 'python'} code={code} onCode={setCode} resetTo={card.code} stdin={card.stdin} database={card.database} page={card.page} storage={card.storage} onRan={(r) => (card.expectError || !r.failed) && onDone()} onUnavailable={onDone} />
-      {card.challenge && <TeySays pose="pointing" line={card.challenge} lineKey="challenge" />}
+      {card.challenge && <TeySays act="point" line={card.challenge} lineKey="challenge" />}
     </View>
   );
 }
 
-const CALLOUT = {
-  tip: { label: 'Tip', face: color.band, ink: color.brand, glyph: 'bulb' },
-  warning: { label: 'Watch out', face: color.wrongBg, ink: color.wrongInk, glyph: 'flag' },
-  remember: { label: 'Remember', face: color.correctBg, ink: color.correctInk, glyph: 'star' },
-} as const;
+function LongRead({ title, html }: { title?: string; html: string }) {
+  const nodes = useMemo(() => parseHtml(html), [html]);
+  return <Reading title={title} nodes={nodes} />;
+}
+function Notes({ paragraphs }: { paragraphs: string[] }) {
+  const nodes = useMemo(() => paragraphs.map((p) => ({ tag: 'p', attrs: {}, children: parseHtml(p) })), [paragraphs]);
+  return <Reading nodes={nodes} />;
+}
 
 export function LearnCardView({ card, title, goals, onDone }: { card: Card; title: string; goals: string[]; onDone: () => void }) {
   switch (card.kind) {
     case 'intro':
       return (
         <View style={styles.opening}>
-          <Animated.View entering={ZoomIn.springify().damping(12)}>
-            <Tey pose="cheering" size={176} />
+          <Animated.View entering={lively(ZoomIn)}>
+            <Tey act="yes" size={176} />
           </Animated.View>
           <Animated.View entering={rise(0)}>
             <Txt size={33} weight="display" center leading={1.1} accessibilityRole="header">
@@ -509,22 +381,11 @@ export function LearnCardView({ card, title, goals, onDone }: { card: Card; titl
         </View>
       );
     case 'text':
-      return <RichText nodes={card.nodes} />;
+      return <Reading nodes={card.nodes} />;
     case 'reading':
-      return (
-        <View style={styles.stack}>
-          <Title>{card.title}</Title>
-          <RichText html={card.html} />
-        </View>
-      );
+      return <LongRead title={card.title} html={card.html} />;
     case 'notes':
-      return (
-        <View style={styles.stack}>
-          {card.paragraphs.map((p, i) => (
-            <InlineText key={i} text={p} size={18} weight="medium" />
-          ))}
-        </View>
-      );
+      return <Notes paragraphs={card.paragraphs} />;
     case 'code':
       return (
         <View style={styles.options}>
@@ -539,20 +400,8 @@ export function LearnCardView({ card, title, goals, onDone }: { card: Card; titl
           <Caption>{card.caption}</Caption>
         </View>
       );
-    case 'callout': {
-      const look = CALLOUT[card.tone];
-      return (
-        <View style={[styles.side, { backgroundColor: look.face }]}>
-          <View style={styles.line}>
-            <Glyph name={look.glyph} size={22} color={look.ink} />
-            <Txt weight="heavy" color={look.ink}>
-              {look.label}
-            </Txt>
-          </View>
-          <InlineText text={card.text} size={18} />
-        </View>
-      );
-    }
+    case 'callout':
+      return <Tip card={card} />;
     case 'video':
       return <VideoCard card={card} onDone={onDone} />;
     case 'audio':
@@ -578,7 +427,7 @@ export function LearnCardView({ card, title, goals, onDone }: { card: Card; titl
     case 'tryIt':
       return <TryIt card={card} onDone={onDone} />;
     case 'empty':
-      return <TeySays pose="pointing" line="No reading in this one. Straight to the practice!" lineKey="empty" />;
+      return <TeySays act="point" line="No reading in this one. Straight to the practice!" lineKey="empty" />;
   }
 }
 
@@ -593,14 +442,9 @@ const styles = StyleSheet.create({
   line: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   pair: { flexDirection: 'row', gap: 12 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  said: { alignSelf: 'flex-start', maxWidth: '94%', gap: 2, borderRadius: 18, borderBottomLeftRadius: 6, backgroundColor: color.band, paddingHorizontal: 16, paddingVertical: 12 },
-  tey: { alignSelf: 'flex-start', maxWidth: '88%', borderRadius: 18, borderBottomLeftRadius: 6, backgroundColor: color.brand, paddingHorizontal: 16, paddingVertical: 12 },
-  me: { alignSelf: 'flex-end', maxWidth: '80%', borderRadius: 18, borderBottomRightRadius: 6, borderWidth: 2, borderColor: color.border, backgroundColor: color.section, paddingHorizontal: 16, paddingVertical: 10 },
-  replies: { alignItems: 'flex-end', gap: 8 },
-  step: { flexDirection: 'row', gap: 12 },
-  stepNo: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: color.brand },
-  stepBody: { flex: 1, gap: 8 },
-  side: { gap: 8, borderRadius: 18, padding: 16 },
+  leans: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
+  waits: { paddingVertical: 14 },
+  said: { alignSelf: 'flex-start', flexShrink: 1, maxWidth: '94%', transformOrigin: 'left bottom', gap: 2, borderRadius: 18, borderBottomLeftRadius: 6, backgroundColor: color.band, paddingHorizontal: 16, paddingVertical: 12 },
   paper: { borderRadius: 18, borderWidth: 2, borderColor: color.border, padding: 16 },
   spot: { fontFamily: font.heavy, color: color.brand, backgroundColor: color.selectBg },
   spotSeen: { color: color.correctInk, backgroundColor: color.correctBg },

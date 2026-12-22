@@ -5,14 +5,14 @@ import Animated, { FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValu
 import { Art, type ArtName } from '~/components/Art';
 import { PressFace } from '~/components/PressFace';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
+import { calm, LIVELY } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 export function JumpArt({ name, size, on }: { name: ArtName; size: number; on: boolean }) {
   const reduce = useReducedMotion();
   const t = useSharedValue(0);
   useEffect(() => {
-    if (on && !reduce) t.set(withSequence(withTiming(1, { duration: 130 }), withSpring(0, { damping: 5, stiffness: 220 })));
+    if (on && !reduce) t.set(withSequence(withTiming(1, { duration: 130 }), withSpring(0, LIVELY)));
   }, [on, reduce, t]);
   const jump = useAnimatedStyle(() => ({ transform: [{ translateY: -8 * t.get() }, { scale: 1 + 0.18 * t.get() }, { rotate: `${-9 * t.get()}deg` }] }));
   return (
@@ -37,7 +37,7 @@ interface OptionProps {
   onPick: () => void;
 }
 
-export const arrive = (order: number) => FadeInDown.delay(90 + order * 55).springify().damping(16).stiffness(190);
+export const arrive = (order: number) => calm(FadeInDown.delay(90 + order * 55));
 
 export function Option({ label, sub, art, media, on, order, tile = false, third = false, badge, onPick }: OptionProps) {
   return (
@@ -51,8 +51,9 @@ export function Option({ label, sub, art, media, on, order, tile = false, third 
         role="radio"
         label={sub ? `${label}. ${sub}` : label}
         state={{ checked: on }}
+        feel="select"
+        sound="select"
         onPress={() => {
-          haptic.select();
           onPick();
         }}
         style={tile ? [styles.tile, third && styles.small] : styles.row}

@@ -1,12 +1,12 @@
 /** Sharing a milestone: its picture, its link, and the Coins it earns. */
 import { useCallback } from 'react';
-import { Share } from 'react-native';
 import { useSWRConfig } from 'swr';
 import { isLessonMilestone, shareMessage, type CreatedShareCard, type ShareCardRequest, type ShareReward } from '@/lib/share/types';
 import type { LearningPath } from '~/shared/course-types';
 import { api } from './api';
 import { keepPicture } from './file';
 import { keys } from './queries';
+import { openShareSheet } from './shareSheet';
 
 export const makeCard = (ask: ShareCardRequest) => api<CreatedShareCard>('/api/share-cards', { method: 'POST', body: ask });
 
@@ -22,10 +22,9 @@ export function wordsFor(card: Pick<CreatedShareCard, 'kind' | 'data'>): string 
  */
 export async function send({ picture, name = 'teyro.png', words }: { picture?: string; name?: string; words: string }): Promise<boolean> {
   const file = picture ? await keepPicture(picture, name).catch(() => null) : null;
-  const r = await Share.share(file ? { url: file, message: words } : { message: words }).catch(() => {
+  return openShareSheet(file, words).catch(() => {
     throw new Error("I couldn't open sharing. Try again?");
   });
-  return r.action === Share.sharedAction;
 }
 
 /** Tells the server a card went out. Once each, and only so many a day, it pays Coins. */

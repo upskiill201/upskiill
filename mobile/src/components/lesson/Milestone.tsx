@@ -1,28 +1,50 @@
 /** A whole chapter done, or the whole course: the biggest moment there is, and its certificate. */
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import type { ArtName } from '~/components/Art';
 import { Art } from '~/components/Art';
 import { Bar } from '~/components/Bar';
 import { Button } from '~/components/Button';
 import { Chunky, OnPodium, Title } from '~/components/celebrate/Glory';
+import { Buildup, hitMs, Impact, Quake, Slam, useHit } from '~/components/celebrate/Reveal';
 import { Stage } from '~/components/celebrate/Stage';
 import { NamePage } from '~/components/certificates/NamePage';
 import { Confetti } from '~/components/Confetti';
 import { ShareButton } from '~/components/share/ShareButton';
 import { Txt } from '~/components/Txt';
 import { useCertificateName, useCourseCertificate } from '~/lib/certificates';
-import { haptic } from '~/lib/haptics';
 import { useMusic } from '~/lib/music';
 import type { Milestone as What } from '~/lib/share';
-import { play } from '~/lib/sounds';
 import { say } from '~/lib/voice';
+import { lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
-export function Milestone({ what, courseId, art, onDone }: { what: What; courseId: string; /** The course's own picture. */ art: ArtName; onDone: () => void }) {
+export function Milestone(props: MilestoneProps) {
+  const course = props.what.kind === 'course';
+  const name = course ? 'course' : 'promoted';
+  const hit = useHit(name);
+  const tone = course ? color.brandDeep : color.purple;
   useMusic('glow');
+  return (
+    <Quake on={hit} big>
+      {hit ? (
+        <Reached {...props} />
+      ) : (
+        <View style={[styles.fill, { backgroundColor: tone }]}>
+          <Buildup tone={tone} ms={hitMs(name)} lights={12}>
+            <Art name={course ? 'mortarboard' : 'books'} size={110} />
+          </Buildup>
+        </View>
+      )}
+    </Quake>
+  );
+}
+
+interface MilestoneProps { what: What; courseId: string; /** The course's own picture. */ art: ArtName; onDone: () => void;
+}
+function Reached({ what, courseId, art, onDone }: MilestoneProps) {
   const { height } = useWindowDimensions();
   const course = what.kind === 'course';
   const tone = course ? color.brandDeep : color.purple;
@@ -30,12 +52,6 @@ export function Milestone({ what, courseId, art, onDone }: { what: What; courseI
   const [naming, setNaming] = useState(false);
   const { data: paper } = useCourseCertificate(course ? courseId : null);
   const name = useCertificateName(course);
-  useEffect(() => {
-    play(course ? 'course' : 'promoted');
-    haptic.success();
-    const t = setTimeout(() => haptic.heavy(), 420);
-    return () => clearTimeout(t);
-  }, [course]);
 
   const claim = paper?.status === 'NAME_REQUIRED' && name.data !== undefined;
   const issued = paper?.status === 'ISSUED';
@@ -44,7 +60,7 @@ export function Milestone({ what, courseId, art, onDone }: { what: What; courseI
     <Stage corner={<ShareButton card={what.card} tone={tone} />}
       tone={tone}
       at={0.36}
-      says={{ line, pose: 'cheering', wait: 1300 }}
+      says={{ line, act: 'yes', wait: 1300 }}
       footer={
         claim || issued ? (
           <View>
@@ -64,13 +80,14 @@ export function Milestone({ what, courseId, art, onDone }: { what: What; courseI
         )
       }
     >
-      <Confetti pieces={course ? 80 : 60} top={0.32} />
-      <Animated.View entering={ZoomIn.delay(120).springify().damping(8).stiffness(130)}>
+      <Impact at={0.34} big />
+      <Confetti pieces={course ? 110 : 80} top={0.32} />
+      <Slam from={2.6}>
         <OnPodium size={size} tone={tone} glow={color.gold}>
           <Art name={course ? 'certificateGoal' : art} size={size} />
         </OnPodium>
-      </Animated.View>
-      <Animated.View entering={FadeInDown.delay(380).springify().damping(13)} style={styles.words}>
+      </Slam>
+      <Animated.View entering={lively(FadeInDown.delay(380))} style={styles.words}>
         {course ? (
           <Title tone={tone}>Course complete!</Title>
         ) : (
@@ -99,6 +116,7 @@ export function Milestone({ what, courseId, art, onDone }: { what: What; courseI
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   words: { alignSelf: 'stretch', gap: 6 },
   center: { alignItems: 'center' },
   bar: { gap: 6, marginTop: 4, marginHorizontal: 24 },

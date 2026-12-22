@@ -37,14 +37,15 @@ export const Coin = ({ size = 96 }: { size?: number }) => (
     <G clipPath="url(#coinFace)">
       <Path d="M22 112L82 -6H100L40 112ZM50 116L108 2H114L58 116Z" fill={color.white} opacity={0.28} />
     </G>
-    <Path d="M60 40v-9" stroke={GOLD.dd} strokeWidth={5} strokeLinecap="round" />
-    <Circle cx="60" cy="29" r="5" fill={GOLD.dd} />
-    <Rect x="30" y="50" width="60" height="18" rx="8" fill={GOLD.dd} />
-    <Rect x="35" y="41" width="50" height="39" rx="17" fill={GOLD.dd} />
-    <Rect x="35" y="38" width="50" height="39" rx="17" fill={GOLD.l} />
-    <Rect x="41" y="44" width="38" height="27" rx="12" fill={GOLD.dd} />
-    <Path d="M49 58q3.5-6 7 0M64 58q3.5-6 7 0" fill="none" stroke={GOLD.hi} strokeWidth={4} strokeLinecap="round" />
-    <Path d="M56 64q4 3 8 0" fill="none" stroke={GOLD.hi} strokeWidth={2.6} strokeLinecap="round" />
+    <Path d="M64 38Q65 30 70 27" fill="none" stroke={GOLD.dd} strokeWidth={4.5} strokeLinecap="round" />
+    <Circle cx="72" cy="26" r="4.5" fill={GOLD.dd} />
+    <Path d="M34 57C32 27 88 27 86 57" fill="none" stroke={GOLD.dd} strokeWidth={5} />
+    <Path d="M60 39C81 39 87 47 87 60S80 82 60 82S33 73 33 60S39 39 60 39Z" fill={GOLD.dd} />
+    <Path d="M60 36C81 36 87 44 87 57S80 79 60 79S33 70 33 57S39 36 60 36Z" fill={GOLD.l} />
+    <Rect x="26" y="49" width="12" height="20" rx="6" fill={GOLD.dd} />
+    <Rect x="82" y="49" width="12" height="20" rx="6" fill={GOLD.dd} />
+    <Path d="M43 56h14v2a7 7 0 0 1 -14 0zM63 56h14v2a7 7 0 0 1 -14 0z" fill={GOLD.dd} />
+    <Path d="M41 55h18M61 55h18M66 47q5 -3 10 0M54 70q7 4 13 -2" fill="none" stroke={GOLD.dd} strokeWidth={3.2} strokeLinecap="round" />
     <Gloss d="M19 46a42 42 0 0 1 22 -28" w={5} />
   </Svg>
 );

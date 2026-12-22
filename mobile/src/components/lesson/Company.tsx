@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Face } from '~/components/Face';
 import { Txt } from '~/components/Txt';
 import { useLearningToo } from '~/lib/network';
+import { calm } from '~/theme/motion';
+import { shadow } from '~/theme/shadow';
 import { color } from '~/theme/tokens';
 
 const STAY_MS = 4500;
@@ -25,7 +27,7 @@ export function Company({ lessonId }: { lessonId: string | null }) {
   }, [ids]);
   if (now.length === 0) return null;
   return (
-    <Animated.View entering={reduce ? undefined : FadeInUp.springify().damping(15)} exiting={reduce ? undefined : FadeOutUp.duration(180)} style={[styles.pill, { top: insets.top + 58 }]} accessibilityLiveRegion="polite" accessible>
+    <Animated.View entering={reduce ? undefined : calm(FadeInUp)} exiting={reduce ? undefined : FadeOutUp.duration(180)} style={[styles.pill, { top: insets.top + 58 }]} accessibilityLiveRegion="polite" accessible>
       {now.slice(0, 2).map((o) => (
         <Face key={o.id} userId={o.id} url={o.avatar} size={32} />
       ))}
@@ -37,5 +39,5 @@ export function Company({ lessonId }: { lessonId: string | null }) {
 }
 
 const styles = StyleSheet.create({
-  pill: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 9, borderRadius: 24, backgroundColor: color.white, paddingLeft: 7, paddingRight: 17, paddingVertical: 6, pointerEvents: 'none', shadowColor: color.ink, shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 5 } },
+  pill: { position: 'absolute', alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 9, borderRadius: 24, backgroundColor: color.white, paddingLeft: 7, paddingRight: 17, paddingVertical: 6, pointerEvents: 'none', ...shadow(color.ink, 0.16, 14, 5) },
 });

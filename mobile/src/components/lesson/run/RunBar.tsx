@@ -3,7 +3,7 @@
  * tip while the right answers keep coming, and burns hotter as they do.
  */
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming, ZoomIn, ZoomOut, type SharedValue } from 'react-native-reanimated';
 import Svg from 'react-native-svg';
 import { Art } from '~/components/Art';
@@ -12,6 +12,7 @@ import { FlameShape } from '~/components/prize/Everyday';
 import { Paint } from '~/components/prize/kit';
 import { Txt } from '~/components/Txt';
 import { heatOf } from '~/lib/lessonRun';
+import { wild, LIVELY, WILD } from '~/theme/motion';
 import { color, tint } from '~/theme/tokens';
 import { HEAT } from './heat';
 
@@ -47,7 +48,7 @@ export function RunBar({ value, tone, stations, run, xp, wait = 0, onPlace }: Ru
     const grew = value > before.current;
     before.current = value;
     if (reduce) p.set(value);
-    else p.set(withDelay(grew ? wait : 0, withSpring(value, { damping: 11, stiffness: 130, mass: 0.7 })));
+    else p.set(withDelay(grew ? wait : 0, withSpring(value, LIVELY)));
     if (!grew) return;
     const t = setTimeout(() => setHits((n) => n + 1), wait + 60);
     return () => clearTimeout(t);
@@ -76,6 +77,9 @@ export function RunBar({ value, tone, stations, run, xp, wait = 0, onPlace }: Ru
   );
 }
 
+/** Android can't slant a view, so there the light is tilted, and tall enough to reach both edges. */
+const LEAN = Platform.OS === 'android' ? [{ rotate: '24deg' }, { scaleY: 1.6 }] : [{ skewX: '-24deg' }];
+
 /** Light running along the bar, quicker when it's hot. */
 function Sweep({ width, fast }: { width: number; fast: number }) {
   const t = useSharedValue(0);
@@ -83,7 +87,7 @@ function Sweep({ width, fast }: { width: number; fast: number }) {
     t.set(0);
     t.set(withRepeat(withSequence(withTiming(1, { duration: 1100 - fast * 110, easing: Easing.inOut(Easing.quad) }), withDelay(1500 - fast * 260, withTiming(1, { duration: 1 })), withTiming(0, { duration: 1 })), -1));
   }, [t, fast]);
-  const go = useAnimatedStyle(() => ({ transform: [{ translateX: -50 + t.get() * (width + 60) }, { skewX: '-24deg' }] }));
+  const go = useAnimatedStyle(() => ({ transform: [{ translateX: -50 + t.get() * (width + 60) }, ...LEAN] }));
   return <Animated.View style={[styles.sweep, go]} />;
 }
 
@@ -91,7 +95,7 @@ function Station({ left, done, tone }: { left: number; done: boolean; tone: stri
   return (
     <View style={[styles.station, { left: left + EDGE - 11, backgroundColor: done ? tone : color.white, borderColor: done ? color.white : color.borderStrong }]}>
       {done && (
-        <Animated.View entering={ZoomIn.springify().damping(9)}>
+        <Animated.View entering={wild(ZoomIn)}>
           <Glyph name="check" size={11} strokeWidth={5} color={color.white} />
         </Animated.View>
       )}
@@ -136,11 +140,11 @@ function TipFlame({ run }: { run: number }) {
     if (!reduce) lick.set(withRepeat(withTiming(1, { duration: 420 - heat * 40, easing: Easing.inOut(Easing.sin) }), -1, true));
   }, [reduce, lick, heat]);
   useEffect(() => {
-    if (!reduce) jump.set(withSequence(withTiming(1.5, { duration: 110 }), withSpring(1, { damping: 7, stiffness: 230 })));
+    if (!reduce) jump.set(withSequence(withTiming(1.5, { duration: 110 }), withSpring(1, WILD)));
   }, [run, reduce, jump]);
   const burn = useAnimatedStyle(() => ({ transform: [{ scale: jump.get() }, { scaleY: 0.96 + lick.get() * 0.09 }, { rotate: `${-3 + lick.get() * 6}deg` }] }));
   return (
-    <Animated.View entering={ZoomIn.springify().damping(8)} exiting={ZoomOut.duration(160)} style={[styles.flame, { width: size, height: size, left: -size / 2, top: -size * 0.66 }]} accessible accessibilityLabel={`${run} right in a row`}>
+    <Animated.View entering={wild(ZoomIn)} exiting={ZoomOut.duration(160)} style={[styles.flame, { width: size, height: size, left: -size / 2, top: -size * 0.66 }]} accessible accessibilityLabel={`${run} right in a row`}>
       <Animated.View style={[styles.burn, burn]}>
         <Svg viewBox="0 0 120 120" width={size} height={size}>
           <Paint of={[fire, core]} />
@@ -166,7 +170,7 @@ function Pot({ xp, wait }: { xp: number | null; wait: number }) {
     const t = setTimeout(
       () => {
         setHeld({ n: xp, gain: xp - held.n });
-        if (!reduce) thump.set(withSequence(withTiming(1.34, { duration: 100 }), withSpring(1, { damping: 7, stiffness: 240 })));
+        if (!reduce) thump.set(withSequence(withTiming(1.34, { duration: 100 }), withSpring(1, WILD)));
       },
       xp > held.n ? wait + 90 : 0,
     );

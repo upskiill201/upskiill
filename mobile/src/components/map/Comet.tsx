@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming, type SharedValue } from 'react-native-reanimated';
 import { play } from '~/lib/sounds';
+import { shadow } from '~/theme/shadow';
 import { color, tint } from '~/theme/tokens';
 
 type Pt = { x: number; y: number };
@@ -49,5 +50,5 @@ export function Comet({ from, to, delay, duration = 620 }: { from: Pt; to: Pt; d
 }
 
 const styles = StyleSheet.create({
-  dot: { position: 'absolute', left: 0, top: 0, shadowColor: color.gold, shadowOpacity: 0.9, shadowRadius: 10, shadowOffset: { width: 0, height: 0 } },
+  dot: { position: 'absolute', left: 0, top: 0, ...shadow(color.gold, 0.9, 10) },
 });

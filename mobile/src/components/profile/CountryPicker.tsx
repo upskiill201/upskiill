@@ -1,12 +1,11 @@
 /** "Where you are" on the profile: one of the website's countries, or not shown at all. */
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Field } from '~/components/Field';
 import { Glyph } from '~/components/Glyph';
 import { Sheet } from '~/components/Sheet';
+import { Tap } from '~/components/Tap';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
-import { play } from '~/lib/sounds';
 import { findCountries } from '~/shared/countries';
 import { color } from '~/theme/tokens';
 
@@ -15,11 +14,10 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Pressable
+      <Tap
         accessibilityRole="button"
         accessibilityLabel={`Where you are: ${value || 'not shown'}. Change it`}
         onPress={() => {
-          haptic.tap();
           setOpen(true);
         }}
         style={styles.row}
@@ -28,13 +26,11 @@ export function CountryPicker({ value, onChange }: { value: string; onChange: (c
           {value || 'Not shown'}
         </Txt>
         <Glyph name="chevron" size={18} color={color.inkSoft} />
-      </Pressable>
+      </Tap>
       <Sheet open={open} onClose={() => setOpen(false)} label="Where are you?">
         <List
           value={value}
           onPick={(c) => {
-            haptic.select();
-            play('select');
             onChange(c);
             setOpen(false);
           }}
@@ -64,12 +60,12 @@ function List({ value, onPick }: { value: string; onPick: (country: string) => v
           choices.map((c) => {
             const on = c === value;
             return (
-              <Pressable key={c || 'none'} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => onPick(c)} style={[styles.choice, on && styles.on]}>
+              <Tap feel="select" sound="select" key={c || 'none'} accessibilityRole="radio" accessibilityState={{ checked: on }} onPress={() => onPick(c)} style={[styles.choice, on && styles.on]}>
                 <Txt size={16.5} weight={on ? 'heavy' : 'bold'} color={on ? color.brandDeep : c ? color.ink : color.textSecondary} style={styles.flex}>
                   {c || "Don't show it"}
                 </Txt>
                 {on && <Glyph name="check" size={18} strokeWidth={4} color={color.brand} />}
-              </Pressable>
+              </Tap>
             );
           })
         )}

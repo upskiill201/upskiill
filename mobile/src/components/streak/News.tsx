@@ -12,6 +12,7 @@ import { haptic } from '~/lib/haptics';
 import { timeLeft, useNow } from '~/lib/habits';
 import { play } from '~/lib/sounds';
 import { say } from '~/lib/voice';
+import { lively, wild } from '~/theme/motion';
 import { color, mix } from '~/theme/tokens';
 import { useRepair, type Offer } from './Repair';
 
@@ -21,7 +22,7 @@ const useHero = () => Math.round(Math.max(130, Math.min(210, useWindowDimensions
 
 function Words({ title, line, tone }: { title: string; line: string; tone: string }) {
   return (
-    <Animated.View entering={FadeInDown.delay(260).springify().damping(13)} style={styles.words}>
+    <Animated.View entering={lively(FadeInDown.delay(260))} style={styles.words}>
       <Title size={36} tone={tone}>
         {title}
       </Title>
@@ -40,8 +41,8 @@ export function StreakSaved({ days, freezesLeft, onDone }: { days: number; freez
     haptic.success();
   }, []);
   return (
-    <Stage tone={color.brandDeep} at={0.36} says={{ line: spoken, pose: 'cheering', wait: 1100 }} footer={<Button kind="inverted" tone={color.brandDeep} label="Thaw it with a lesson" onPress={onDone} />}>
-      <Animated.View entering={ZoomIn.springify().damping(9).stiffness(140)}>
+    <Stage tone={color.brandDeep} at={0.36} says={{ line: spoken, act: 'yes', wait: 1100 }} footer={<Button kind="inverted" tone={color.brandDeep} label="Thaw it with a lesson" onPress={onDone} />}>
+      <Animated.View entering={wild(ZoomIn)}>
         <OnPodium size={size} tone={color.brandDeep} glow={ICE.m}>
           <Art name="ice" size={size} />
         </OnPodium>
@@ -64,7 +65,7 @@ export function StreakEnded({ offer, onRepaired, onDone }: { offer: Offer; onRep
     <Stage
       tone={NIGHT}
       at={0.36}
-      says={{ line: spoken, pose: 'thinking', wait: 1100 }}
+      says={{ line: spoken, act: 'sad', wait: 1100 }}
       footer={
         <View>
           {r.error && (
@@ -77,7 +78,7 @@ export function StreakEnded({ offer, onRepaired, onDone }: { offer: Offer; onRep
         </View>
       }
     >
-      <Animated.View entering={ZoomIn.springify().damping(12).stiffness(120)}>
+      <Animated.View entering={wild(ZoomIn)}>
         <OnPodium size={size} tone={NIGHT} glow={color.amber}>
           <Art name="pace5" size={size} />
         </OnPodium>

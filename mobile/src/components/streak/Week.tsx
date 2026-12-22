@@ -6,6 +6,7 @@ import { Glyph } from '~/components/Glyph';
 import { Txt } from '~/components/Txt';
 import type { CalendarDay } from '~/shared/streak-types';
 import { ART } from '~/theme/art';
+import { lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 const NAME = { lesson: 'practiced', frozen: 'saved by a freeze', repaired: 'repaired', none: 'no practice' } as const;
@@ -21,7 +22,7 @@ function Day({ cell, order }: { cell: WeekCell; order: number }) {
       </Txt>
       <View style={[styles.dot, cell.isToday && !lit && styles.today]}>
         {lit && (
-          <Animated.View entering={reduce ? undefined : ZoomIn.delay(250 + order * 60).springify().damping(9)} style={[styles.dot, { backgroundColor: INK[cell.status] }]}>
+          <Animated.View entering={reduce ? undefined : lively(ZoomIn.delay(250 + order * 60))} style={[styles.dot, { backgroundColor: INK[cell.status] }]}>
             <Glyph name={cell.status === 'frozen' ? 'snowflake' : cell.status === 'repaired' ? 'wrench' : 'check'} size={18} strokeWidth={cell.status === 'lesson' ? 4 : 2.6} color={color.white} />
           </Animated.View>
         )}

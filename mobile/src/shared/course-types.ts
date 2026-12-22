@@ -54,6 +54,8 @@ export interface Stats {
   /** Pro: hearts are never lost. */
   unlimitedHearts?: boolean;
   livesRefillAt: string | null;
+  /** Which pot rules the server pays by (lib/pot.ts). Absent on one that pays none. */
+  pot?: number;
   lastLessonCompletedAt: string | null;
 }
 

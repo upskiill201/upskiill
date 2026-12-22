@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { Glyph } from '~/components/Glyph';
 import { Txt } from '~/components/Txt';
+import { WILD } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 const DOT = 44;
@@ -25,7 +26,7 @@ function Stop({ name, n, state, fresh, line, tone }: { name: string; n: number; 
   const beat = useSharedValue(0);
   useEffect(() => {
     if (reduce) return;
-    if (fresh) stamp.set(withDelay(480, withSpring(1, { damping: 9, stiffness: 210 })));
+    if (fresh) stamp.set(withDelay(480, withSpring(1, WILD)));
     if (state === 'now') {
       road.set(withDelay(760, withTiming(1, { duration: 380, easing: Easing.out(Easing.quad) })));
       beat.set(withDelay(1100, withRepeat(withSequence(withTiming(1, { duration: 620 }), withTiming(0, { duration: 620 })), -1)));

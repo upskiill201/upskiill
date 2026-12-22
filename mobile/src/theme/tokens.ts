@@ -2,7 +2,9 @@
  * Teyro's design tokens for the app: the only file with raw colours. Values
  * are the website's shipped ones (app/globals.css, Lesson.module.css).
  */
-function channels(hex: string): [number, number, number] {
+import { Platform } from 'react-native';
+
+export function channels(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
@@ -62,6 +64,7 @@ export function dusk(c: string): string {
   return mix(c, 46, r > g && g > b * 2 ? mix(base.ink, 52, base.red) : base.ink);
 }
 export const tint = (c: string, pct: number) => mix(c, pct, base.white);
+export const alpha = (c: string, a: number) => `rgba(${channels(c).join(', ')}, ${a})`;
 
 /** The shared path rules name unit colours as CSS variables. */
 const UNIT_COLOR: Record<string, string> = {
@@ -84,7 +87,7 @@ export const font = {
   heavy: 'PlusJakartaSans_800ExtraBold',
   /** Baloo 2, the website's celebration face: headlines only. */
   display: 'Baloo2_800ExtraBold',
-  mono: 'Menlo',
+  mono: Platform.OS === 'android' ? 'monospace' : 'Menlo',
 } as const;
 
 export const space = { xs: 8, sm: 16, md: 24, lg: 32, xl: 48 } as const;

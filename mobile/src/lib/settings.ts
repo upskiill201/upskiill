@@ -1,10 +1,10 @@
-/** What this phone should do, whoever is signed in: sounds, music, vibration. All on until turned off. */
+/** What this phone should do, whoever is signed in: sounds, music, vibration, reminders. All on until turned off. */
 import { useSyncExternalStore } from 'react';
 import { storage } from './storage';
 
-export type Setting = 'sounds' | 'music' | 'vibration';
+export type Setting = 'sounds' | 'music' | 'vibration' | 'reminders';
 
-const NAMES: Setting[] = ['sounds', 'music', 'vibration'];
+const NAMES: Setting[] = ['sounds', 'music', 'vibration', 'reminders'];
 const at = (s: Setting) => `setting:${s}`;
 const listeners = new Set<() => void>();
 const held = Object.fromEntries(NAMES.map((s) => [s, storage.get(at(s)) !== 'off'])) as Record<Setting, boolean>;

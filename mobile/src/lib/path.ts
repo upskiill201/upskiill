@@ -3,12 +3,14 @@ import { layoutUnit, type UnitLayout } from '@/lib/path/journey';
 import { certificateGoal, type CertificateGoal, type PathModel, type PathNode, type PathUnit } from '@/lib/path/model';
 
 /**
- * One lesson per row: the map bends like a globe as it scrolls (components/map/Globe),
- * and thin rows make that bend smooth.
+ * One lesson per row, so only the lessons near the screen are ever drawn.
  */
 const NODES_PER_ROW = 1;
-/** The line between two chapters (the chapter itself is pinned in the card above the map). */
-export const BANNER_H = 96;
+/** A chapter's header, and the air around it. The first one starts at the very top. */
+export const HEADER_H = 92;
+const AIR = { above: 26, below: 10 };
+/** Where the header is inside its row. */
+export const headerTop = (unitNumber: number) => (unitNumber === 1 ? 0 : AIR.above);
 const SWING = 66;
 
 export interface BannerRow {
@@ -59,8 +61,8 @@ export function mapRows(model: PathModel): MapRows {
   let currentRow = 0;
 
   for (const unit of model.units) {
-    rows.push({ type: 'banner', key: `b-${unit.sectionId}`, unit, height: BANNER_H, offset });
-    offset += BANNER_H;
+    rows.push({ type: 'banner', key: `b-${unit.sectionId}`, unit, height: headerTop(unit.unitNumber) + HEADER_H + AIR.below, offset });
+    offset += headerTop(unit.unitNumber) + HEADER_H + AIR.below;
 
     const at = unit.nodes.findIndex((n) => n.state === 'current' || n.state === 'paywalled');
     const layout = layoutUnit(unit.nodes.length, at >= 0 ? at : null, SWING);
