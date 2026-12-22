@@ -18,7 +18,7 @@
 #
 # The story inside the data: orders placed on Friday afternoon (from 2 p.m.)
 # or on Saturday wait over the weekend, so most of them arrive late. Driver
-# Baraka looks like by far the worst driver, mostly because he gets the
+# Benito looks like by far the worst driver, mostly because he gets the
 # longest routes: compare like with like and the gap shrinks to a little.
 
 import random as __teyro_random
@@ -27,13 +27,13 @@ import random as __teyro_random
 def __teyro_build_deliveries():
     rng = __teyro_random.Random(2026)
     days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-    depots = ['Nairobi', 'Mombasa', 'Kisumu']
+    depots = ['Toronto', 'Sudbury', 'Kingston']
     routes = {
-        'Nairobi': [('Nairobi', 15), ('Thika', 45), ('Nakuru', 160), ('Eldoret', 310), ('Kisumu', 345)],
-        'Mombasa': [('Mombasa', 12), ('Malindi', 120), ('Voi', 160), ('Nairobi', 485)],
-        'Kisumu': [('Kisumu', 10), ('Kakamega', 52), ('Kericho', 85), ('Eldoret', 155)],
+        'Toronto': [('Toronto', 15), ('Vaughan', 45), ('Trenton', 160), ('Cornwall', 310), ('Kingston', 345)],
+        'Sudbury': [('Sudbury', 12), ('Mattawa', 120), ('Wawa', 160), ('Toronto', 485)],
+        'Kingston': [('Kingston', 10), ('Delta', 52), ('Iroquois', 85), ('Cornwall', 155)],
     }
-    drivers = ['Wanjiru', 'Kiprop', 'Mwangi', 'Auma', 'Juma']
+    drivers = ['Whitney', 'Kieran', 'Martin', 'Anna', 'Juan']
     customers = ['Shop', 'Pharmacy', 'Supermarket']
     rows = []
     for i in range(400):
@@ -48,7 +48,7 @@ def __teyro_build_deliveries():
         km = km + rng.randrange(0, 11)
         long_route = km > 250
         if long_route and rng.random() < 0.7:
-            driver = 'Baraka'
+            driver = 'Benito'
         else:
             driver = rng.choice(drivers)
         vehicle = 'Motorbike' if km < 60 and rng.random() < 0.5 else ('Truck' if km > 250 else 'Van')
@@ -113,14 +113,14 @@ def __teyro_make_messy(rows):
 # Planted on purpose (docs/originals/machine-learning-for-beginners-outline.md):
 # long waits, no SMS reminder, distance, past no-shows and rain raise the
 # chance of a no-show. confirmed_on_day is filled in at the front desk AFTER
-# the appointment, so it leaks the answer. Gumel, the small rural clinic, has
+# the appointment, so it leaks the answer. Dover, the small rural clinic, has
 # few rows, far more no-shows and a different pattern (distance and rain
 # matter more), so a model trained mostly on city clinics does worse there.
 # clinic_visits.csv hides four kinds of clinic.
 
 import math as __teyro_math
 
-__teyro_clinics = ['Yaba', 'Surulere', 'Ikeja', 'Lekki', 'Ibadan North', 'Wuse', 'Kano City', 'Gumel']
+__teyro_clinics = ['York', 'Stamford', 'Essex', 'Logan', 'Edison North', 'Troy', 'Iowa City', 'Dover']
 __teyro_clinic_weights = [16, 15, 15, 12, 12, 12, 13, 5]
 __teyro_weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 __teyro_visit_types = ['Check-up', 'Follow-up', 'Antenatal', 'Vaccination']
@@ -138,7 +138,7 @@ def __teyro_build_appointments():
     for i in range(2400):
         week = i // 200 + 1
         clinic = rng.choices(__teyro_clinics, weights=__teyro_clinic_weights)[0]
-        rural = clinic == 'Gumel'
+        rural = clinic == 'Dover'
         weekday = rng.choice(__teyro_weekdays)
         hour = rng.randrange(8, 17)
         visit_type = rng.choices(__teyro_visit_types, weights=[40, 25, 20, 15])[0]
@@ -226,10 +226,10 @@ __teyro_clinic_visits_header = 'clinic_id,patients_per_week,avg_wait_days,sms_ra
 # each rainy day costs a little under 1.
 def __teyro_build_clinic_weeks():
     rng = __teyro_random.Random(52)
-    base = {'Yaba': -5, 'Surulere': -6, 'Ikeja': -6, 'Lekki': -8, 'Ibadan North': -8, 'Wuse': -8,
-            'Kano City': -7, 'Gumel': -14}
-    hours = {'Yaba': 50, 'Surulere': 48, 'Ikeja': 48, 'Lekki': 44, 'Ibadan North': 42, 'Wuse': 44,
-             'Kano City': 45, 'Gumel': 32}
+    base = {'York': -5, 'Stamford': -6, 'Essex': -6, 'Logan': -8, 'Edison North': -8, 'Troy': -8,
+            'Iowa City': -7, 'Dover': -14}
+    hours = {'York': 50, 'Stamford': 48, 'Essex': 48, 'Logan': 44, 'Edison North': 42, 'Troy': 44,
+             'Iowa City': 45, 'Dover': 32}
     holidays = {1, 14, 15, 22, 40, 52}
     rows = []
     for clinic in __teyro_clinics:
@@ -265,7 +265,7 @@ __teyro_rao_policies = """# Mr Rao's shop: customer help
 ## Delivery
 - Orders in Pune arrive in 1 to 2 days.
 - Orders to the rest of India arrive in 3 to 6 days.
-- Delivery is free on orders over ₹999. Below that, delivery costs ₹79.
+- Delivery is free on orders over $100. Below that, delivery costs $12.
 - We ship within 24 hours of payment, Monday to Saturday.
 
 ## Returns and exchanges
@@ -281,7 +281,7 @@ __teyro_rao_policies = """# Mr Rao's shop: customer help
 
 ## Payment
 - We accept UPI, debit and credit cards, and cash on delivery.
-- Cash on delivery is available for orders up to ₹5,000.
+- Cash on delivery is available for orders up to $1,000.
 
 ## Help
 - Our team answers WhatsApp messages from 10 a.m. to 7 p.m., Monday to Saturday.
@@ -290,15 +290,15 @@ __teyro_rao_policies = """# Mr Rao's shop: customer help
 
 # category: (gender, low price, high price, sizes, fabrics, occasions)
 __teyro_rao_categories = {
-    'kurta': ('men', 799, 2499, 'S/M/L/XL/XXL', ['cotton', 'linen', 'silk'], ['everyday', 'festive', 'office']),
-    'kurti': ('women', 599, 1999, 'S/M/L/XL/XXL', ['cotton', 'rayon', 'chanderi'], ['everyday', 'office', 'festive']),
-    'saree': ('women', 1499, 6999, 'Free size', ['silk', 'cotton', 'georgette'], ['festive', 'wedding', 'everyday']),
-    'lehenga': ('women', 3999, 12999, 'S/M/L', ['silk', 'georgette'], ['wedding', 'festive']),
-    'sherwani': ('men', 5999, 14999, '38/40/42/44', ['silk', 'brocade'], ['wedding']),
-    'nehru jacket': ('men', 1299, 2999, 'S/M/L/XL', ['cotton', 'silk'], ['festive', 'office']),
-    'dupatta': ('women', 399, 1299, 'Free size', ['chiffon', 'cotton', 'silk'], ['festive', 'everyday']),
-    'juttis': ('women', 699, 1999, '5/6/7/8/9', ['leather', 'embroidered'], ['festive', 'wedding', 'everyday']),
-    'kids kurta set': ('kids', 599, 1499, '2-4Y/4-6Y/6-8Y/8-10Y', ['cotton', 'silk'], ['festive', 'everyday']),
+    'kurta': ('men', 23, 74, 'S/M/L/XL/XXL', ['cotton', 'linen', 'silk'], ['everyday', 'festive', 'office']),
+    'kurti': ('women', 17, 59, 'S/M/L/XL/XXL', ['cotton', 'rayon', 'chanderi'], ['everyday', 'office', 'festive']),
+    'saree': ('women', 44, 209, 'Free size', ['silk', 'cotton', 'georgette'], ['festive', 'wedding', 'everyday']),
+    'lehenga': ('women', 119, 389, 'S/M/L', ['silk', 'georgette'], ['wedding', 'festive']),
+    'sherwani': ('men', 179, 449, '38/40/42/44', ['silk', 'brocade'], ['wedding']),
+    'nehru jacket': ('men', 38, 89, 'S/M/L/XL', ['cotton', 'silk'], ['festive', 'office']),
+    'dupatta': ('women', 11, 38, 'Free size', ['chiffon', 'cotton', 'silk'], ['festive', 'everyday']),
+    'juttis': ('women', 20, 59, '5/6/7/8/9', ['leather', 'embroidered'], ['festive', 'wedding', 'everyday']),
+    'kids kurta set': ('kids', 17, 44, '2-4Y/4-6Y/6-8Y/8-10Y', ['cotton', 'silk'], ['festive', 'everyday']),
 }
 __teyro_rao_colours = ['Red', 'Maroon', 'Navy', 'Mustard', 'White', 'Green', 'Pink', 'Black', 'Peach', 'Teal']
 __teyro_rao_phrases = {
@@ -319,7 +319,7 @@ def __teyro_build_rao():
         colour = rng.choice(__teyro_rao_colours)
         fabric = rng.choice(fabrics)
         occasion = rng.choice(occasions)
-        price = rng.randrange((low + 1) // 100, (high + 1) // 100 + 1) * 100 - 1
+        price = rng.randrange((low + 1) // 3, (high + 1) // 3 + 1) * 3 - 1
         in_stock = 1 if rng.random() < 0.85 else 0
         name = f'{colour} {fabric} {category}'
         description = f'{name} for {gender}, {__teyro_rao_phrases[occasion]}'
@@ -344,8 +344,8 @@ def __teyro_build_rao():
 __teyro_rao_questions = [
     ['Q01', 'How long does delivery to Pune take?', 'delivery', '1 to 2 days'],
     ['Q02', 'How many days for delivery to Delhi?', 'delivery', '3 to 6 days'],
-    ['Q03', 'Is delivery free?', 'delivery', '₹999'],
-    ['Q04', 'How much is delivery on a small order?', 'delivery', '₹79'],
+    ['Q03', 'Is delivery free?', 'delivery', '$100'],
+    ['Q04', 'How much is delivery on a small order?', 'delivery', '$12'],
     ['Q05', 'When do you ship my order after I pay?', 'delivery', '24 hours'],
     ['Q06', 'Can I return a kurta?', 'returns', '7 days'],
     ['Q07', 'What is your return policy?', 'returns', '7 days'],
@@ -359,7 +359,7 @@ __teyro_rao_questions = [
     ['Q15', 'Do kurtis come in XL?', 'size', 'XL'],
     ['Q16', 'Can I pay with UPI?', 'payment', 'UPI'],
     ['Q17', 'Do you take cash on delivery?', 'payment', 'cash on delivery'],
-    ['Q18', 'Is there a limit for cash on delivery?', 'payment', '₹5,000'],
+    ['Q18', 'Is there a limit for cash on delivery?', 'payment', '$1,000'],
     ['Q19', 'Can I pay by credit card?', 'payment', 'credit cards'],
     ['Q20', 'When can I message your team on WhatsApp?', 'help', '10 a.m. to 7 p.m.'],
     ['Q21', 'My item arrived damaged. What do I do?', 'help', 'photo'],
@@ -408,10 +408,10 @@ def __teyro_files():
             __teyro_clinic_weeks_header, __teyro_build_clinic_weeks())
         products, orders = __teyro_build_rao()
         __teyro_cache['rao_products.csv'] = __teyro_csv_rows(
-            ['product_id', 'name', 'category', 'gender', 'occasion', 'price_rupees', 'sizes', 'in_stock', 'description'],
+            ['product_id', 'name', 'category', 'gender', 'occasion', 'price_usd', 'sizes', 'in_stock', 'description'],
             products)
         __teyro_cache['rao_orders.csv'] = __teyro_csv_rows(
-            ['order_id', 'order_date', 'city', 'items', 'total_rupees', 'payment', 'status'], orders)
+            ['order_id', 'order_date', 'city', 'items', 'total_usd', 'payment', 'status'], orders)
         __teyro_cache['rao_questions.csv'] = __teyro_csv_rows(
             ['question_id', 'question', 'topic', 'answer_must_include'], __teyro_rao_questions)
         __teyro_cache['rao_policies.md'] = __teyro_rao_policies

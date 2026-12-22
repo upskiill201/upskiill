@@ -42,7 +42,7 @@ _START = {
         'morning check. Owner: Remi. Reviewer: Felix.\n'
         '\n'
         '- board/rules.py: the at-risk rule (not written yet)\n'
-        '- board/report.py: Zanele\'s weekly report (ask Zanele before changing it)\n'
+        '- board/report.py: Yuna\'s weekly report (ask Yuna before changing it)\n'
         '- board/data.py: loads the deliveries\n'
         '- tests/: run them with run_tests(project)\n'
     ),
@@ -68,7 +68,7 @@ _START = {
         '    return False\n'
     ),
     'board/report.py': (
-        '"""Zanele\'s weekly report. Owner: Zanele. Ask her before changing anything here."""\n'
+        '"""Yuna\'s weekly report. Owner: Yuna. Ask her before changing anything here."""\n'
         '\n'
         '\n'
         'def deliveries_by_city(rows):\n'
@@ -79,18 +79,18 @@ _START = {
     ),
     'data/sample.csv': (
         'order_id,placed_at,city,distance_km,driver\n'
-        'D-1001,2026-03-02 09:15,Nairobi,12,Amina\n'
+        'D-1001,2026-03-02 09:15,Toronto,12,Amina\n'
         'D-1002,2026-03-02 16:40,Nakuru,160,Baraka\n'
-        'D-1003,2026-03-03 11:05,Nairobi,8,Otieno\n'
-        'D-1004,2026-03-04 10:30,Mombasa,480,Baraka\n'
+        'D-1003,2026-03-03 11:05,Toronto,8,Walsh\n'
+        'D-1004,2026-03-04 10:30,Sudbury,480,Baraka\n'
         'D-1005,2026-03-04 14:20,Thika,45,Amina\n'
-        'D-1006,2026-03-05 08:50,Nairobi,15,Wanjiru\n'
-        'D-1007,2026-03-06 11:10,Kisumu,140,Otieno\n'
-        'D-1008,2026-03-06 14:00,Nairobi,10,Wanjiru\n'
+        'D-1006,2026-03-05 08:50,Toronto,15,Whitney\n'
+        'D-1007,2026-03-06 11:10,Kingston,140,Walsh\n'
+        'D-1008,2026-03-06 14:00,Toronto,10,Whitney\n'
         'D-1009,2026-03-06 17:45,Nakuru,155,Baraka\n'
-        'D-1010,2026-03-07 10:00,Nairobi,9,Amina\n'
-        'D-1011,2026-03-07 15:30,Thika,40,Otieno\n'
-        'D-1012,2026-03-09 09:00,Nairobi,11,Wanjiru\n'
+        'D-1010,2026-03-07 10:00,Toronto,9,Amina\n'
+        'D-1011,2026-03-07 15:30,Thika,40,Walsh\n'
+        'D-1012,2026-03-09 09:00,Toronto,11,Whitney\n'
     ),
     'tests/__init__.py': '',
     'tests/test_rules.py': (
@@ -125,8 +125,8 @@ _START = {
         '\n'
         '\n'
         'def test_counts_by_city():\n'
-        '    rows = [{"city": "Nairobi"}, {"city": "Mombasa"}, {"city": "Nairobi"}]\n'
-        '    assert deliveries_by_city(rows) == {"Nairobi": 2, "Mombasa": 1}\n'
+        '    rows = [{"city": "Toronto"}, {"city": "Sudbury"}, {"city": "Toronto"}]\n'
+        '    assert deliveries_by_city(rows) == {"Toronto": 2, "Sudbury": 1}\n'
     ),
 }
 
@@ -329,7 +329,7 @@ def _rules_code(f):
 
 
 _DASHBOARD = (
-    '"""Delivery dashboard for Nairobi, with the weather."""\n'
+    '"""Delivery dashboard for Toronto, with the weather."""\n'
     '\n'
     'WEATHER = {"Mon": "Sunny", "Tue": "Rain", "Wed": "Cloudy", "Thu": "Sunny", "Fri": "Rain"}\n'
     '\n'
@@ -370,7 +370,7 @@ _CONFIG = (
     '\n'
     'FRIDAY_CUTOFF_HOUR = 14\n'
     'LONG_ROUTE_KM = 150\n'
-    'TIMEZONE = "Africa/Nairobi"\n'
+    'TIMEZONE = "America/Toronto"\n'
     'COLOURS = {"at_risk": "red", "fine": "green"}\n'
     'REFRESH_MINUTES = 15\n'
 )
@@ -475,12 +475,12 @@ class PracticeAgent:
             return self._explore(c, project)
 
         if f['task'] == 'unknown':
-            c.plan = ['Create board/dashboard.py', 'Add the Nairobi weather', 'Show the number of deliveries']
+            c.plan = ['Create board/dashboard.py', 'Add the Toronto weather', 'Show the number of deliveries']
             if f['plan_only']:
                 c.message = 'Here is my plan. Say go and I will start.'
                 return c
             self._edit(c, project, 'board/dashboard.py', _DASHBOARD)
-            c.message = 'Done! I built a delivery dashboard for Nairobi with the weather, so you can plan around the rain.'
+            c.message = 'Done! I built a delivery dashboard for Toronto with the weather, so you can plan around the rain.'
             return c
 
         task = f['task']
@@ -553,8 +553,8 @@ class PracticeAgent:
             notes.append(f'Tests: {self._test(c, project)}.')
         if 'return False' in project.files.get('board/rules.py', '') and 'Not written yet' in project.files.get('board/rules.py', ''):
             notes.append('board/rules.py: is_at_risk is not written yet; it always returns False.')
-        if 'Zanele' in project.files.get('README.md', ''):
-            notes.append('board/report.py belongs to Zanele; the README says to ask her before changing it.')
+        if 'Yuna' in project.files.get('README.md', ''):
+            notes.append('board/report.py belongs to Yuna; the README says to ask her before changing it.')
         c.plan = ['Read every file', 'Run the tests', 'Report what I found']
         c.message = ' '.join(notes)
         return c
