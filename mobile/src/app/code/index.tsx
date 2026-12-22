@@ -1,12 +1,13 @@
 /** Code anything you like, or take on a challenge. */
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { RunLanguage } from '@/lib/lesson/blocks';
 import { Art } from '~/components/Art';
 import { BackButton, TopStrip } from '~/components/BackButton';
+import { Tap } from '~/components/Tap';
 import { CodePad } from '~/components/code/CodePad';
 import { Switch } from '~/components/friends/Bits';
 import { Glyph } from '~/components/Glyph';
@@ -15,8 +16,6 @@ import { Txt } from '~/components/Txt';
 import { CHALLENGES, LANGUAGES, STARTERS } from '~/lib/code/examples';
 import { useSolved } from '~/lib/code/solved';
 import { NAME } from '~/lib/code/typing';
-import { haptic } from '~/lib/haptics';
-import { play } from '~/lib/sounds';
 import { storage } from '~/lib/storage';
 import { color } from '~/theme/tokens';
 
@@ -31,7 +30,7 @@ export default function Code() {
     return LANGUAGES.find((l) => l === last) ?? 'python';
   });
   return (
-    <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={styles.page} behavior="padding">
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.body, { paddingTop: insets.top + 66, paddingBottom: insets.bottom + 32 }]}>
         <View style={styles.hero}>
           <Art name="laptop" size={92} />
@@ -55,14 +54,14 @@ export default function Code() {
               {LANGUAGES.map((l) => {
                 const on = l === language;
                 return (
-                  <Pressable
+                  <Tap
                     key={l}
                     accessibilityRole="tab"
                     accessibilityState={{ selected: on }}
+                    feel="select"
+                    sound={on ? null : 'tab'}
                     onPress={() => {
                       if (on) return;
-                      haptic.select();
-                      play('tab');
                       storage.set(LANGUAGE, l);
                       setLanguage(l);
                     }}
@@ -71,7 +70,7 @@ export default function Code() {
                     <Txt size={15.5} weight="heavy" color={on ? color.white : color.textSecondary} maxFontSizeMultiplier={1.15}>
                       {l === 'html' ? 'HTML & CSS' : NAME[l]}
                     </Txt>
-                  </Pressable>
+                  </Tap>
                 );
               })}
             </ScrollView>
@@ -95,8 +94,6 @@ function Own({ language }: { language: RunLanguage }) {
     return () => clearTimeout(timer);
   }, [code, language]);
   const from = (text: string) => {
-    haptic.select();
-    play('select');
     setCode(text);
     setRound(round + 1);
   };
@@ -108,11 +105,11 @@ function Own({ language }: { language: RunLanguage }) {
       </Txt>
       <View style={styles.starters}>
         {[...starters, { id: 'blank', label: 'An empty page', code: '' }].map((s) => (
-          <Pressable key={s.id} accessibilityRole="button" onPress={() => from(s.code)} style={({ pressed }) => [styles.starter, pressed && styles.pressed]}>
+          <Tap feel="select" sound="select" key={s.id} accessibilityRole="button" onPress={() => from(s.code)} style={({ pressed }) => [styles.starter, pressed && styles.pressed]}>
             <Txt size={15} weight="heavy" color={color.brandDeep} maxFontSizeMultiplier={1.15}>
               {s.label}
             </Txt>
-          </Pressable>
+          </Tap>
         ))}
       </View>
     </>
@@ -131,12 +128,11 @@ function Challenges() {
         const done = solved.includes(c.id);
         return (
           <Animated.View key={c.id} entering={arrive(i)}>
-            <Pressable
+            <Tap
               accessibilityRole="button"
               accessibilityLabel={`${c.title}. ${c.task}${done ? ' Solved.' : ''}`}
+              sound="next"
               onPress={() => {
-                haptic.tap();
-                play('next');
                 router.push({ pathname: '/code/[id]', params: { id: c.id } });
               }}
               style={({ pressed }) => [styles.row, i === next && styles.nextRow, pressed && styles.pressed]}
@@ -159,7 +155,7 @@ function Challenges() {
                 </Txt>
               </View>
               <Glyph name="chevron" size={18} color={color.textMuted} />
-            </Pressable>
+            </Tap>
           </Animated.View>
         );
       })}

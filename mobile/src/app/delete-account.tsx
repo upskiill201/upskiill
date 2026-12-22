@@ -1,7 +1,7 @@
 /** Leaving for good: what goes, said plainly, then one clear way to do it and one to stay. */
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Art, type ArtName } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
@@ -14,6 +14,7 @@ import { api, ApiError } from '~/lib/api';
 import { useTry } from '~/lib/network';
 import { useProStatus } from '~/lib/pro';
 import { useEnrollments, useMe, useStats } from '~/lib/queries';
+import { useBack } from '~/lib/back';
 import { useSession } from '~/lib/session';
 import { color } from '~/theme/tokens';
 
@@ -27,6 +28,8 @@ export default function DeleteAccount() {
   const { data: courses } = useEnrollments();
   const { data: pro } = useProStatus();
   const { busy, problem, run } = useTry();
+  // Once it's being deleted there's no stepping back out.
+  useBack(() => undefined, busy !== null);
   const [typed, setTyped] = useState('');
   const [teaches, setTeaches] = useState(false);
 
@@ -55,10 +58,10 @@ export default function DeleteAccount() {
     });
 
   return (
-    <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={styles.page} behavior="padding">
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.body, { paddingTop: insets.top + 18, paddingBottom: insets.bottom + 20 }]}>
         <View style={styles.hero}>
-          <Tey pose="thinking" size={136} />
+          <Tey act="sad" size={136} />
           <Txt size={32} weight="display" center leading={1.08} accessibilityRole="header">
             Delete your account?
           </Txt>

@@ -51,7 +51,7 @@ export function Helpers({ communityId, myId }: { communityId: string; myId?: str
         onChange={setSpan}
       />
       {rows.length === 0 ? (
-        <TeySays pose="pointing" lineKey={span} line="Nobody is on the board yet. One good answer puts you at the top!" />
+        <TeySays act="point" lineKey={span} line="Nobody is on the board yet. One good answer puts you at the top!" />
       ) : (
         <View>
           {rows.map((e) => (

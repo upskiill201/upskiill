@@ -32,35 +32,25 @@ export default function CommunityRail({
   currentUserId,
   onSeeLeaderboards,
 }: CommunityRailProps) {
-  const adminCount = Math.max(1, community.membersPreview.filter((m) => m.isCreator).length);
-
   return (
     <>
       {/* ── About ── (the page header carries the cover, stats and faces) */}
       <section className={styles.card}>
         <h3 className={styles.cardTitle}>About</h3>
         {community.description && <p className={styles.description}>{community.description}</p>}
-        {community.course?.instructor && (
-          <div className={styles.creatorRow}>
-            <Avatar src={community.course.instructor.avatarUrl ?? undefined} name={community.course.instructor.fullName} size="sm" />
-            <span>
-              Run by <strong>{community.course.instructor.fullName}</strong>
-            </span>
-          </div>
-        )}
         {community.course && (
           <Link href={courseHomeHref(community.course.id)} className={styles.railLink}>
-            <Glyph name="cap" size={16} strokeWidth={2.5} /> Go to the course
+            <Glyph name="cap" size={16} strokeWidth={2.5} /> Back to {community.course.title}
           </Link>
         )}
         <div className={styles.rolePill}>
-          {community.isModerator ? (
+          {community.canAnnounce ? (
             <>
-              <Glyph name="crown" size={15} strokeWidth={2.5} /> You teach this course
+              <Glyph name="crown" size={15} strokeWidth={2.5} /> You teach here
             </>
           ) : (
             <>
-              <Glyph name="users" size={15} strokeWidth={2.5} /> You&apos;re a member · {adminCount} admin{adminCount === 1 ? '' : 's'}
+              <Glyph name="users" size={15} strokeWidth={2.5} /> You&apos;re a member
             </>
           )}
         </div>

@@ -4,17 +4,18 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { launchImageLibraryAsync } from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Art } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
 import { Button } from '~/components/Button';
 import { Field } from '~/components/Field';
+import { Tap } from '~/components/Tap';
 import { Problem } from '~/components/friends/Bits';
 import { Glyph } from '~/components/Glyph';
 import { LeaveSheet } from '~/components/LeaveSheet';
 import { Txt } from '~/components/Txt';
-import { communityOf, lookOf, POST_TYPES, uploadPicture, useCommunityActions } from '~/lib/community';
+import { communityOf, lookOf, POST_TYPES, roomOf, uploadPicture, useCommunityActions, useMyCommunities } from '~/lib/community';
 import { haptic } from '~/lib/haptics';
 import { useTry } from '~/lib/network';
 import { play } from '~/lib/sounds';
@@ -29,8 +30,13 @@ export default function Compose() {
   const params = useLocalSearchParams<{ communityId?: string; type?: string; courseId?: string; courseTitle?: string; lessonId?: string; lessonTitle?: string }>();
   const insets = useSafeAreaInsets();
   const { publish } = useCommunityActions();
+  // From the feed there's no community yet, so they choose one.
+  const rooms = useMyCommunities().data?.communities;
+  const choose = !params.communityId && !params.courseId;
+  const [chosen, setChosen] = useState<string | null>(null);
+  const roomId = params.communityId ?? (choose ? (chosen ?? rooms?.[0]?.id) : undefined);
   const { busy, problem, run } = useTry();
-  const [type, setType] = useState(params.type && params.type in POST_TYPES ? params.type : 'QUESTION');
+  const [type, setType] = useState(params.type && params.type in POST_TYPES ? params.type : choose ? 'WIN' : 'QUESTION');
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [pictures, setPictures] = useState<string[]>([]);
@@ -64,7 +70,7 @@ export default function Compose() {
     void run('send', async () => {
       const images = poll ? [] : await Promise.all(pictures.map(uploadPicture));
       // From inside a lesson there's only the course: its topic's community is the one.
-      const room = params.communityId ?? (params.courseId ? await communityOf(params.courseId) : null);
+      const room = roomId ?? (params.courseId ? await communityOf(params.courseId) : null);
       if (!room) throw new Error("I couldn't find your course's community. Try again?");
       const made = await publish(room, {
         postType: type,
@@ -80,22 +86,38 @@ export default function Compose() {
     });
 
   return (
-    <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={styles.page} behavior="padding">
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.body, { paddingTop: insets.top + 10 }]}>
         <View style={styles.hero}>
           <Art name={look.art} size={76} />
         </View>
+        {choose && rooms && rooms.length > 1 && (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={styles.rooms} accessibilityRole="radiogroup" accessibilityLabel="Where to post it">
+            {rooms.map((r) => {
+              const on = r.id === roomId;
+              const look = roomOf(r.topic);
+              return (
+                <Tap key={r.id} accessibilityRole="radio" accessibilityState={{ checked: on }} feel="select" sound="select" onPress={() => setChosen(r.id)} style={[styles.room, on && { borderColor: look.tone, backgroundColor: tint(look.tone, 12) }]}>
+                  <Art name={look.art} size={26} />
+                  <Txt size={15} weight="heavy" color={on ? color.ink : color.textSecondary} maxFontSizeMultiplier={1.15}>
+                    {r.name}
+                  </Txt>
+                </Tap>
+              );
+            })}
+          </ScrollView>
+        )}
         <View style={styles.types} accessibilityRole="radiogroup">
           {Object.entries(POST_TYPES).map(([k, t]) => {
             const on = k === type;
             return (
-              <Pressable
+              <Tap
                 key={k}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: on }}
+                feel="select"
+                sound="select"
                 onPress={() => {
-                  haptic.select();
-                  play('select');
                   setType(k);
                 }}
                 style={[styles.type, on && { backgroundColor: tint(t.tone, 22) }]}
@@ -103,7 +125,7 @@ export default function Compose() {
                 <Txt size={15.5} weight="heavy" color={on ? mix(t.tone, 70, color.ink) : color.textSecondary} maxFontSizeMultiplier={1.15}>
                   {t.label}
                 </Txt>
-              </Pressable>
+              </Tap>
             );
           })}
         </View>
@@ -125,11 +147,10 @@ export default function Compose() {
               <Field key={i} label={`Choice ${i + 1}`} value={o} maxLength={100} autoCapitalize="sentences" autoCorrect onChangeText={(v) => setOptions(options.map((x, j) => (j === i ? v : x)))} />
             ))}
             {options.length < OPTIONS && (
-              <Pressable
+              <Tap
                 accessibilityRole="button"
+                sound="plant"
                 onPress={() => {
-                  haptic.tap();
-                  play('plant');
                   setOptions([...options, '']);
                 }}
                 style={styles.add}
@@ -138,7 +159,7 @@ export default function Compose() {
                 <Txt weight="heavy" color={color.brandDeep}>
                   Another choice
                 </Txt>
-              </Pressable>
+              </Tap>
             )}
           </View>
         ) : (
@@ -149,18 +170,17 @@ export default function Compose() {
             {pictures.map((u, i) => (
               <View key={u}>
                 <Image source={u} style={styles.picture} contentFit="cover" />
-                <Pressable
+                <Tap
                   accessibilityRole="button"
                   accessibilityLabel={`Take out picture ${i + 1}`}
                   hitSlop={8}
                   onPress={() => {
-                    haptic.tap();
                     setPictures(pictures.filter((x) => x !== u));
                   }}
                   style={styles.out}
                 >
                   <Glyph name="close" size={16} color={color.white} />
-                </Pressable>
+                </Tap>
               </View>
             ))}
           </ScrollView>
@@ -178,9 +198,9 @@ export default function Compose() {
         <Problem>{problem}</Problem>
         <View style={styles.send}>
           {!poll && (
-            <Pressable accessibilityRole="button" accessibilityLabel="Add pictures" disabled={busy !== null || pictures.length >= PICTURES} onPress={addPictures} style={[styles.camera, pictures.length >= PICTURES && styles.faint]}>
+            <Tap accessibilityRole="button" accessibilityLabel="Add pictures" disabled={busy !== null || pictures.length >= PICTURES} onPress={addPictures} style={[styles.camera, pictures.length >= PICTURES && styles.faint]}>
               {busy === 'pictures' ? <ActivityIndicator color={color.brand} /> : <Glyph name="image" size={28} color={color.brand} />}
-            </Pressable>
+            </Tap>
           )}
           <View style={styles.flex}>
             <Button label={type === 'QUESTION' ? 'Ask everyone' : 'Post it'} disabled={!ready || busy === 'pictures'} busy={busy === 'send'} onPress={send} />
@@ -199,6 +219,9 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: color.white },
   body: { paddingHorizontal: 20, paddingBottom: 24, gap: 14 },
   hero: { alignItems: 'center', minHeight: 80 },
+  bleed: { marginHorizontal: -20, flexGrow: 0 },
+  rooms: { gap: 8, paddingHorizontal: 20 },
+  room: { minHeight: 46, flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 23, borderWidth: 2, borderColor: color.border, paddingLeft: 10, paddingRight: 15 },
   types: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
   type: { minHeight: 44, justifyContent: 'center', borderRadius: 22, backgroundColor: color.section, paddingHorizontal: 17 },
   title: { fontFamily: font.display, fontSize: 27, lineHeight: 34, color: color.ink, paddingVertical: 4, marginTop: 6 },

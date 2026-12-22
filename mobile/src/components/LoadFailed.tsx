@@ -6,7 +6,7 @@ import { TeySays } from './Tey';
 export function LoadFailed({ line, busy, onRetry }: { line: string; busy: boolean; onRetry: () => void }) {
   return (
     <View style={styles.box} accessibilityLiveRegion="polite">
-      <TeySays pose="thinking" lineKey="failed" line={line} />
+      <TeySays act="oops" lineKey="failed" line={line} />
       <Button label="Try again" busy={busy} onPress={onRetry} />
     </View>
   );

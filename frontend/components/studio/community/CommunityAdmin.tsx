@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * /creator/community — the creator runs each course community from here, as
+ * /creator/community — the creator looks after their learners in the topic's community, as
  * its admin (Skool's admin view, Duolingo's look):
  *
  *   Post        announcements and challenges straight to members
@@ -123,7 +123,7 @@ export function CommunityAdmin() {
       <div className={s.page}>
         <PageHead title="Community" />
         <EmptyCard pose="waving" title="Your community opens when a course goes live">
-          Every live course gets its own community. Learners join after their second lesson, and you’re its admin.
+          Your learners join their topic’s community the day they enroll. Their questions come to you here.
         </EmptyCard>
       </div>
     );
@@ -133,7 +133,7 @@ export function CommunityAdmin() {
     <div className={s.page}>
       <PageHead
         title="Community"
-        sub={`You’re the admin of ${community.name}. Learners see your posts and replies with a CREATOR badge.`}
+        sub={`Your course is part of the ${community.name} community. Learners see your posts and replies with a CREATOR badge.`}
         actions={
           <>
             <CourseSwitcher courses={courses} course={course} onPick={setCourse} />
@@ -152,7 +152,7 @@ export function CommunityAdmin() {
       />
 
       <div className={s.stats}>
-        <StatTile icon={<Users size={18} />} label="Members" value={community.members} onClick={() => setTab('members')} />
+        <StatTile icon={<Users size={18} />} label="Your learners" value={community.members} foot={`Of ${community.totalMembers.toLocaleString()} in ${community.name}`} onClick={() => setTab('members')} />
         <StatTile
           icon={<MessageCircle size={18} />}
           tone="var(--success-green)"
@@ -179,7 +179,7 @@ export function CommunityAdmin() {
       </div>
 
       <nav className={s.chips} aria-label="Community sections">
-        {TABS.map((t, i) => (
+        {TABS.filter((t) => t.id !== 'about' || community.canEditAbout).map((t, i) => (
           <button
             key={t.id}
             type="button"
@@ -197,13 +197,14 @@ export function CommunityAdmin() {
       </nav>
 
       {tab === 'members' ? (
-        <MembersPanel communityId={community.id} onChange={refreshAll} toast={toast.show} />
-      ) : tab === 'about' ? (
+        <MembersPanel communityId={community.id} courseId={course.id} onChange={refreshAll} toast={toast.show} />
+      ) : tab === 'about' && community.canEditAbout ? (
         <AboutPanel community={community} onSaved={() => { void managed.mutate(); toast.show('Saved'); }} />
       ) : (
         <QueuePanel
           communityId={community.id}
-          tab={tab}
+          courseId={course.id}
+          tab={tab === 'about' ? 'questions' : tab}
           onOpen={setOpenPost}
           onChange={refreshAll}
           toast={toast.show}
@@ -223,6 +224,7 @@ export function CommunityAdmin() {
       <Composer
         open={composer}
         communityId={community.id}
+        courseId={course.id}
         onClose={() => setComposer(false)}
         onPosted={() => {
           setComposer(false);
@@ -240,18 +242,20 @@ export function CommunityAdmin() {
 
 function QueuePanel({
   communityId,
+  courseId,
   tab,
   onOpen,
   onChange,
   toast,
 }: {
   communityId: string;
+  courseId: string;
   tab: Exclude<Tab, 'members' | 'about'>;
   onOpen: (id: string) => void;
   onChange: () => void;
   toast: (m: string) => void;
 }) {
-  const { data, error, mutate } = useSWR<QueuePayload>(studioKeys.communityPosts(communityId, tab), studioFetch);
+  const { data, error, mutate } = useSWR<QueuePayload>(studioKeys.communityPosts(communityId, courseId, tab), studioFetch);
   const [busy, setBusy] = useState<string | null>(null);
 
   const act = async (post: QueuePost, what: 'pin' | 'lock' | 'remove') => {
@@ -410,7 +414,7 @@ function PostBadge({ type }: { type: string }) {
 
 /* ── members ──────────────────────────────────────────────────────────── */
 
-function MembersPanel({ communityId, onChange, toast }: { communityId: string; onChange: () => void; toast: (m: string) => void }) {
+function MembersPanel({ communityId, courseId, onChange, toast }: { communityId: string; courseId: string; onChange: () => void; toast: (m: string) => void }) {
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'muted'>('all');
@@ -419,7 +423,7 @@ function MembersPanel({ communityId, onChange, toast }: { communityId: string; o
     const t = setTimeout(() => setQuery(search.trim()), 250);
     return () => clearTimeout(t);
   }, [search]);
-  const { data, error, mutate } = useSWR<MembersPayload>(studioKeys.communityMembers(communityId, query, filter), studioFetch, {
+  const { data, error, mutate } = useSWR<MembersPayload>(studioKeys.communityMembers(communityId, courseId, query, filter), studioFetch, {
     keepPreviousData: true,
   });
 
@@ -466,7 +470,7 @@ function MembersPanel({ communityId, onChange, toast }: { communityId: string; o
         <Skel h={240} />
       ) : data.members.length === 0 ? (
         <EmptyCard pose="searching" title={filter === 'muted' ? 'Nobody is muted' : 'No members found'}>
-          {filter === 'muted' ? 'Mute is there for the rare bad actor. Hopefully you never need it.' : 'Learners join after their second lesson.'}
+          {filter === 'muted' ? 'Mute is there for the rare bad actor. Hopefully you never need it.' : 'Learners join the day they enroll.'}
         </EmptyCard>
       ) : (
         <div className={s.list}>
@@ -585,11 +589,13 @@ const COMPOSE_TYPES = [
 function Composer({
   open,
   communityId,
+  courseId,
   onClose,
   onPosted,
 }: {
   open: boolean;
   communityId: string;
+  courseId: string;
   onClose: () => void;
   onPosted: () => void;
 }) {
@@ -609,6 +615,7 @@ function Composer({
     try {
       await studioSend(`/api/communities/${communityId}/posts`, 'POST', {
         postType: type,
+        courseId,
         ...(title.trim() ? { title: title.trim() } : {}),
         contentText: body.trim(),
       });

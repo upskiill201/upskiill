@@ -1,14 +1,13 @@
 /** A month of the streak: days in a row join into one band, and a tap says what a day was. */
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeInLeft, FadeInRight } from 'react-native-reanimated';
 import { Button } from '~/components/Button';
 import { Glyph } from '~/components/Glyph';
 import { Skeleton } from '~/components/Skeleton';
+import { Tap } from '~/components/Tap';
 import { Txt } from '~/components/Txt';
 import { describeDay, useStreakMonth } from '~/lib/habits';
-import { haptic } from '~/lib/haptics';
-import { play } from '~/lib/sounds';
 import { monthOf, shiftMonth, type CalendarDay } from '~/shared/streak-types';
 import { ART } from '~/theme/art';
 import { color, tint } from '~/theme/tokens';
@@ -26,8 +25,6 @@ export function Calendar() {
   const { data, error, mutate, isValidating } = useStreakMonth(month);
 
   const go = (by: number) => {
-    haptic.select();
-    play(by > 0 ? 'next' : 'back');
     setDir(by);
     setPicked(null);
     setMonth(shiftMonth(month, by));
@@ -71,14 +68,14 @@ export function Calendar() {
                 const on = counts(d);
                 const band = tint(d.status === 'frozen' ? color.brand : ART.o, 26);
                 return (
-                  <Pressable
+                  <Tap
                     key={i}
                     accessibilityRole="button"
                     accessibilityLabel={describeDay(d)}
                     accessibilityState={{ selected: picked?.date === d.date }}
+                    feel="select"
+                    sound="select"
                     onPress={() => {
-                      haptic.select();
-                      play('select');
                       setPicked(picked?.date === d.date ? null : d);
                     }}
                     style={styles.cell}
@@ -96,7 +93,7 @@ export function Calendar() {
                         </Txt>
                       )}
                     </View>
-                  </Pressable>
+                  </Tap>
                 );
               })}
             </View>
@@ -125,9 +122,9 @@ export function Calendar() {
 
 function Arrow({ back, label, disabled, onPress }: { back?: boolean; label: string; disabled?: boolean; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={[styles.arrow, disabled && styles.off, back && styles.flip]}>
+    <Tap feel="select" sound={back ? 'back' : 'next'} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={[styles.arrow, disabled && styles.off, back && styles.flip]}>
       <Glyph name="chevron" size={20} color={color.ink} />
-    </Pressable>
+    </Tap>
   );
 }
 

@@ -12,7 +12,9 @@ import {
   type CommunityKind,
 } from '../../tey/notify/community.copy';
 import { TeyNotifyService } from '../../tey/notify/tey-notify.service';
+import { EnrollmentCreatedEvent } from '../../common/events/enrollment-created.event';
 import { CommunityService } from '../community.service';
+import type { TopicId } from '../community-topics';
 import {
   CommentCreatedEvent,
   ContentLikedEvent,
@@ -30,25 +32,30 @@ const FANOUT_CONCURRENCY = 10;
  */
 const EMAIL_DELAY_MS = 20 * 60_000;
 
-interface CourseContext {
-  courseId: string;
-  courseName: string;
-  /** The course's creator administers the community; their rows go to the studio bell. */
-  creatorId: string | null;
+interface RoomContext {
+  topic: TopicId;
+  /** "Coding": what the room is called in every line. */
+  name: string;
+  /** The course the post came from, when it came from one. */
+  courseId: string | null;
+  /** Everyone teaching in the topic; their rows go to the studio bell. */
+  teachers: Set<string>;
 }
 
 /**
  * Community activity → notifications.
  *
- * Learners are notified for their FOCUS course only (common/focus-course.util):
- * a reply, comment or mention from a course they are not focused on does not
- * ring, push or email them, and neither does a new post or announcement there.
+ * Learners are notified for the topic of their FOCUS course only
+ * (common/focus-course.util): a reply, comment or mention in a community that
+ * isn't about what they're studying now does not ring, push or email them,
+ * and neither does a new post there. A teacher's announcement goes only to
+ * the learners focused on that teacher's course.
  * Everything goes out in Tey's voice (tey/notify/community.copy) through the
  * Tey notify hub, so it gets the same bell row, push gate (preferences, quiet
  * hours, daily cap) and delivery ledger as every other Tey event.
  *
- * The course creator is not a "learner" here: their replies, likes and
- * mentions keep going to the studio bell exactly as before.
+ * Teachers are not "learners" here: their replies, likes and mentions go to
+ * the studio bell.
  */
 @Injectable()
 export class CommunityListener {
@@ -63,28 +70,30 @@ export class CommunityListener {
   ) {}
 
   /**
-   * Enrollment no longer seats anyone.
-   *
-   * Learners now join their course community after their SECOND completed
-   * lesson (CommunityService.seatAfterSecondLesson, called synchronously from
-   * completeLesson so the response can carry the welcome moment). Seating at
-   * enrollment filled communities with people who had never opened the course
-   * and made member counts meaningless.
-   *
-   * Access is unaffected: anyone holding an enrollment or entitlement is still
-   * seated lazily by assertMember the moment they open the community
-   * themselves — this only changes when the seat is created *for* them.
+   * Enrolling is joining: the moment a learner has a course AND a running plan
+   * or free trial, in either order, they're in its topic's community.
+   * Idempotent, and seatLearner checks the plan itself.
    */
+  @OnEvent('enrollment.created', { async: true })
+  @OnEvent('pro.trial_started', { async: true })
+  @OnEvent('pro.payment_succeeded', { async: true })
+  async handleJoined(event: EnrollmentCreatedEvent | { userId: string }) {
+    try {
+      await this.communityService.seatLearner(event.userId);
+    } catch (err) {
+      this.logger.warn(`Seating a learner failed: ${(err as Error).message}`);
+    }
+  }
 
   @OnEvent('community.post.created', { async: true })
   async handlePostCreated(event: PostCreatedEvent) {
     try {
-      const ctx = await this.courseContext(event.communityId);
+      const ctx = await this.roomContext(event.communityId, event.courseId);
       if (!ctx) return;
       const actor = await this.actorName(event.authorId);
       const mentioned = new Set(event.mentionedUserIds);
 
-      // 1. Mentions always notify (when the course is the mentioned person's
+      // 1. Mentions always notify (when the topic is the mentioned person's
       //    focus), even inside regular posts.
       if (event.mentionedUserIds.length > 0) {
         await this.notifyMentions({
@@ -99,9 +108,9 @@ export class CommunityListener {
         });
       }
 
-      // 2. Everyone else in the community whose focus is this course hears
-      //    that a classmate posted. Announcements and challenges are the
-      //    creator speaking to the class; a plain post is the throttled kind.
+      // 2. Everyone else in the community whose focus is this topic hears
+      //    that a classmate posted. Announcements and challenges are a
+      //    teacher speaking to their class; a plain post is the throttled kind.
       const announcement = event.postType === 'ANNOUNCEMENT' || event.postType === 'CHALLENGE';
       const kind: CommunityKind = announcement ? 'COMMUNITY_ANNOUNCEMENT' : 'COMMUNITY_POST';
       const members = await this.prisma.communityMembership.findMany({
@@ -111,29 +120,30 @@ export class CommunityListener {
       });
       const candidates = members
         .map((m) => m.userId)
-        .filter((id) => id !== event.authorId && id !== ctx.creatorId && !mentioned.has(id));
-      const recipients = await this.inFocus(candidates, ctx.courseId);
+        .filter((id) => id !== event.authorId && !ctx.teachers.has(id) && !mentioned.has(id));
+      const focused = await this.inFocus(candidates, ctx.topic);
+      const recipients = [...focused].filter(([, course]) => !announcement || !ctx.courseId || course === ctx.courseId);
       if (recipients.length === 0) return;
 
       const copy = communityCopy({
         kind,
         actor,
         excerpt: event.excerpt,
-        courseName: ctx.courseName,
+        courseName: ctx.name,
         headline: event.title ?? undefined,
         challenge: event.postType === 'CHALLENGE',
         seed: event.postId,
       });
-      await inChunks(recipients, FANOUT_CONCURRENCY, (userId) =>
+      await inChunks(recipients, FANOUT_CONCURRENCY, ([userId, courseId]) =>
         this.hub.notify({
           userId,
           kind,
           actorId: event.authorId,
           title: copy.title,
           body: copy.body,
-          url: communityPostUrl(ctx.courseId, event.postId),
+          url: communityPostUrl(courseId, event.postId),
           dedupeKey: `post:${event.postId}`,
-          tag: `community-${ctx.courseId}`,
+          tag: `community-${ctx.topic}`,
           inbox: {
             type: COMMUNITY_INBOX_TYPE[kind],
             entityType: 'POST',
@@ -153,9 +163,9 @@ export class CommunityListener {
     try {
       const post = await this.prisma.post.findUnique({
         where: { id: event.postId },
-        select: { communityId: true },
+        select: { communityId: true, courseId: true },
       });
-      const ctx = post?.communityId ? await this.courseContext(post.communityId) : null;
+      const ctx = post?.communityId ? await this.roomContext(post.communityId, post.courseId) : null;
       if (!ctx) return;
 
       const targets: Array<{ userId: string; kind: 'COMMUNITY_REPLY' | 'COMMUNITY_COMMENT'; legacy: string }> = [];
@@ -172,11 +182,11 @@ export class CommunityListener {
         targets.push({ userId: event.postAuthorId, kind: 'COMMUNITY_COMMENT', legacy: 'COMMENT' });
       }
 
-      const creatorRows = targets.filter((t) => t.userId === ctx.creatorId);
-      const learners = targets.filter((t) => t.userId !== ctx.creatorId);
+      const creatorRows = targets.filter((t) => ctx.teachers.has(t.userId));
+      const learners = targets.filter((t) => !ctx.teachers.has(t.userId));
       const actor = await this.actorName(event.authorId);
 
-      // The course creator keeps the studio bell, unchanged.
+      // Teachers keep the studio bell.
       await this.deliverToCreator(
         creatorRows.map((t) => ({
           userId: t.userId,
@@ -191,14 +201,15 @@ export class CommunityListener {
         event.postId,
       );
 
-      const focused = new Set(await this.inFocus(learners.map((t) => t.userId), ctx.courseId));
+      const focused = await this.inFocus(learners.map((t) => t.userId), ctx.topic);
       for (const t of learners) {
-        if (!focused.has(t.userId)) continue;
+        const courseId = focused.get(t.userId);
+        if (!courseId) continue;
         const copy = communityCopy({
           kind: t.kind,
           actor,
           excerpt: event.excerpt,
-          courseName: ctx.courseName,
+          courseName: ctx.name,
           seed: event.commentId,
         });
         await this.hub.notify({
@@ -207,14 +218,14 @@ export class CommunityListener {
           actorId: event.authorId,
           title: copy.title,
           body: copy.body,
-          url: communityPostUrl(ctx.courseId, event.postId),
+          url: communityPostUrl(courseId, event.postId),
           dedupeKey: `comment:${event.commentId}`,
           // Its own device tag per conversation: two threads must not replace
           // each other on the lock screen.
           tag: `community-${event.postId}`,
           inbox: { type: COMMUNITY_INBOX_TYPE[t.kind], entityType: 'POST', entityId: event.postId },
         });
-        await this.queueEmail(t.userId, ctx.courseId, event.postId, t.kind);
+        await this.queueEmail(t.userId, courseId, event.postId, t.kind);
       }
 
       if (event.mentionedUserIds.length > 0) {
@@ -246,9 +257,9 @@ export class CommunityListener {
       if (!postId) return;
       const post = await this.prisma.post.findUnique({
         where: { id: postId },
-        select: { communityId: true },
+        select: { communityId: true, courseId: true },
       });
-      const ctx = post?.communityId ? await this.courseContext(post.communityId) : null;
+      const ctx = post?.communityId ? await this.roomContext(post.communityId, post.courseId) : null;
       if (!ctx) return;
 
       const row: CreateNotificationInput = {
@@ -260,13 +271,13 @@ export class CommunityListener {
         title: event.excerpt.slice(0, 80),
         body: 'liked your ' + (event.entityType === 'POST' ? 'post' : 'comment'),
       };
-      if (event.ownerId === ctx.creatorId) {
+      if (ctx.teachers.has(event.ownerId)) {
         await this.deliverToCreator([row], ctx, postId);
         return;
       }
       // A like is a quiet bell row — never a push or an email — and, like
-      // everything else here, only for the focus course.
-      if ((await this.inFocus([event.ownerId], ctx.courseId)).length === 0) return;
+      // everything else here, only for the topic in focus.
+      if ((await this.inFocus([event.ownerId], ctx.topic)).size === 0) return;
       await this.notifications.createMany([row]);
     } catch (err) {
       this.logger.error('community.content.liked handler failed', err as Error);
@@ -275,7 +286,7 @@ export class CommunityListener {
 
   /** Only mention people who are actually in that community (and focused on it). */
   private async notifyMentions(args: {
-    ctx: CourseContext;
+    ctx: RoomContext;
     mentionedUserIds: string[];
     communityId: string;
     actorId: string;
@@ -292,7 +303,7 @@ export class CommunityListener {
     });
     const ids = valid.map((m) => m.userId);
 
-    const creatorRows = ids.filter((id) => id === ctx.creatorId);
+    const creatorRows = ids.filter((id) => ctx.teachers.has(id));
     await this.deliverToCreator(
       creatorRows.map((userId) => ({
         userId,
@@ -308,51 +319,50 @@ export class CommunityListener {
     );
 
     const learners = await this.inFocus(
-      ids.filter((id) => id !== ctx.creatorId),
-      ctx.courseId,
+      ids.filter((id) => !ctx.teachers.has(id)),
+      ctx.topic,
     );
     const copy = communityCopy({
       kind: 'COMMUNITY_MENTION',
       actor: args.actor,
       excerpt: args.excerpt,
-      courseName: ctx.courseName,
+      courseName: ctx.name,
       seed: args.sourceId,
     });
-    for (const userId of learners) {
+    for (const [userId, courseId] of learners) {
       await this.hub.notify({
         userId,
         kind: 'COMMUNITY_MENTION',
         actorId,
         title: copy.title,
         body: copy.body,
-        url: communityPostUrl(ctx.courseId, postId),
+        url: communityPostUrl(courseId, postId),
         dedupeKey: `mention:${args.sourceId}`,
         tag: `community-${postId}`,
         inbox: { type: COMMUNITY_INBOX_TYPE.COMMUNITY_MENTION, entityType: 'POST', entityId: postId },
       });
-      await this.queueEmail(userId, ctx.courseId, postId, 'COMMUNITY_MENTION');
+      await this.queueEmail(userId, courseId, postId, 'COMMUNITY_MENTION');
     }
   }
 
-  /** The course a community belongs to, and who created it. Null for a standalone community. */
-  private async courseContext(communityId: string): Promise<CourseContext | null> {
-    const community = await this.prisma.community.findUnique({
-      where: { id: communityId },
-      select: { courseId: true, course: { select: { title: true, instructorId: true } } },
-    });
-    if (!community?.courseId) return null;
-    return {
-      courseId: community.courseId,
-      courseName: community.course?.title ?? 'your course',
-      creatorId: community.course?.instructorId ?? null,
-    };
+  /** The topic's room, the course the post came from, and who teaches there. Null for a retired community. */
+  private async roomContext(communityId: string, courseId: string | null): Promise<RoomContext | null> {
+    const [community, teachers] = await Promise.all([
+      this.communityService.getCommunityById(communityId),
+      this.communityService.teachersOf(communityId),
+    ]);
+    if (!community.topic) return null;
+    return { topic: community.topic as TopicId, name: community.name, courseId, teachers };
   }
 
-  /** Of these learners, the ones whose focus course is `courseId`. */
-  private async inFocus(userIds: string[], courseId: string): Promise<string[]> {
-    if (userIds.length === 0) return [];
+  /** Of these learners, the ones studying this topic now, each with their focus course. */
+  private async inFocus(userIds: string[], topic: TopicId): Promise<Map<string, string>> {
+    const out = new Map<string, string>();
+    if (userIds.length === 0) return out;
     const focus = await resolveFocusCourseIds(this.prisma, [...new Set(userIds)]);
-    return [...new Set(userIds)].filter((id) => focus.get(id) === courseId);
+    const topics = await this.communityService.topicsOf([...focus.values()].filter((c): c is string => !!c));
+    for (const [userId, courseId] of focus) if (courseId && topics.get(courseId) === topic) out.set(userId, courseId);
+    return out;
   }
 
   private async actorName(userId: string): Promise<string> {
@@ -361,17 +371,17 @@ export class CommunityListener {
   }
 
   /**
-   * The course's creator administers the community, so their replies, likes
+   * A teacher looks after their course's posts, so their replies, likes
    * and mentions belong in the studio bell, opening the post in the studio's
    * community page.
    */
-  private async deliverToCreator(rows: CreateNotificationInput[], ctx: CourseContext, postId: string) {
+  private async deliverToCreator(rows: CreateNotificationInput[], ctx: RoomContext, postId: string) {
     if (rows.length === 0) return;
     await this.notifications.createMany(
       rows.map((r) => ({
         ...r,
         type: `STUDIO_${r.type}`,
-        deepLink: `/creator/community?course=${ctx.courseId}&post=${postId}`,
+        deepLink: `/creator/community?${ctx.courseId ? `course=${ctx.courseId}&` : ''}post=${postId}`,
       })),
     );
   }

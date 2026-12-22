@@ -7,18 +7,41 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useRef } from 'react';
-import { AppState, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState, Platform } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SWRConfig } from 'swr';
 import { CodeRunnerHost } from '~/components/code/CodeRunnerHost';
-import { Tey } from '~/components/Tey';
+import { LaunchCurtain } from '~/components/launch/LaunchCurtain';
+import { WaitingScreen } from '~/components/launch/WaitingScreen';
 import { api } from '~/lib/api';
 import { deviceCache } from '~/lib/cache';
 import { useProGate } from '~/lib/pro';
+import { watchReminders } from '~/lib/reminders';
 import { SessionProvider, useSession } from '~/lib/session';
 import { loadSounds, play } from '~/lib/sounds';
 import { color } from '~/theme/tokens';
+
+/** Pages push in from the side on both phones; Android's own habit is a small zoom. */
+const PUSH = Platform.OS === 'android' ? ({ animation: 'ios_from_right' } as const) : null;
+
+/** Once the waiting screen shows, it stays long enough to read a line. */
+const WAIT_AT_LEAST_MS = 2200;
+
+function useHeld(on: boolean, ms: number): boolean {
+  const [held, setHeld] = useState(on);
+  const since = useRef(0);
+  useEffect(() => {
+    if (on) {
+      since.current = Date.now();
+      const t = setTimeout(() => setHeld(true), 0);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => setHeld(false), Math.max(0, ms - (Date.now() - since.current)));
+    return () => clearTimeout(t);
+  }, [on, ms]);
+  return on || held;
+}
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -26,14 +49,16 @@ function Screens() {
   const { signedIn } = useSession();
   const gate = useProGate(signedIn);
   const before = useRef(gate);
+  const waiting = useHeld(gate === 'checking', WAIT_AT_LEAST_MS);
   useEffect(loadSounds, []);
+  useEffect(watchReminders, []);
   useEffect(() => {
     if (before.current === 'locked' && gate === 'open' && signedIn) play('pro');
     before.current = gate;
   }, [gate, signedIn]);
   return (
     <>
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.white } }}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.white }, ...PUSH }}>
         <Stack.Protected guard={signedIn && gate !== 'locked'}>
           <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
           <Stack.Screen name="streak" />
@@ -52,6 +77,7 @@ function Screens() {
           <Stack.Screen name="community/[courseId]" />
           <Stack.Screen name="post/[id]" />
           {/* Half-written words and half-played duels aren't lost to a stray swipe. */}
+          <Stack.Screen name="saved" />
           <Stack.Screen name="compose" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
           <Stack.Screen name="duel/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
           {/* Both hold unsaved choices, so a stray swipe can't throw them away. */}
@@ -78,25 +104,19 @@ function Screens() {
       </Stack>
       {/* Loads nothing until a lesson has code in it, signed in or not. */}
       <CodeRunnerHost />
-      {/* Only the first time on this phone; after that the answer is already saved. */}
-      {gate === 'checking' && (
-        <View style={styles.checking} accessibilityLabel="Opening Teyro">
-          <Tey pose="waving" size={180} />
-        </View>
-      )}
+      {/* Just after onboarding or signing in, while the account is got ready. */}
+      {waiting && <WaitingScreen />}
     </>
   );
 }
-
-const styles = StyleSheet.create({ checking: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: color.band } });
 
 export default function RootLayout() {
   const [fontsReady, fontError] = useFonts({ Baloo2_800ExtraBold, PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold, PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold });
   const ready = fontsReady || fontError !== null;
 
-  useEffect(() => {
-    if (ready) void SplashScreen.hideAsync();
-  }, [ready]);
+  // The curtain takes over from the native splash and hides it itself.
+  const [opening, setOpening] = useState(true);
+  const opened = useCallback(() => setOpening(false), []);
 
   if (!ready) return null;
   return (
@@ -119,6 +139,7 @@ export default function RootLayout() {
         <SessionProvider>
           <StatusBar style="dark" />
           <Screens />
+          {opening && <LaunchCurtain onDone={opened} />}
         </SessionProvider>
       </SWRConfig>
     </SafeAreaProvider>

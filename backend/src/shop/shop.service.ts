@@ -3,9 +3,11 @@ import {
   Injectable,
   Logger,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { ProAccessService } from '../pro/pro-access.service';
 import { StreakService } from '../streak/streak.service';
 import {
   COSMETIC_CATEGORIES,
@@ -43,6 +45,7 @@ import {
   getDailyRotation,
   getEventItems,
   getWeeklySpecial,
+  livePrice,
   msUntilNextDay,
   msUntilNextWeek,
   priceFor,
@@ -116,6 +119,16 @@ export interface ShopItemView {
   activeUntil: string | null;
 }
 
+/** The price on the card: the weekly special's if this is it, else today's. */
+function shownPrice(
+  item: ShopItemDef,
+  ctx: { event: ReturnType<typeof getActiveEvent>; weeklyId?: string },
+): number {
+  return item.id === ctx.weeklyId
+    ? weeklySpecialPrice(item, ctx.event)
+    : priceFor(item, ctx.event).price;
+}
+
 @Injectable()
 export class ShopService {
   private readonly logger = new Logger(ShopService.name);
@@ -125,6 +138,8 @@ export class ShopService {
     // Streak Repair restores through the streak engine's ledger, so a repair
     // bought here and one bought from the streak screen are the same thing.
     private streakService: StreakService,
+    // Unlimited hearts make heart power-ups worthless as chest prizes.
+    @Optional() private proAccess?: ProAccessService,
   ) {}
 
   // ═══ Metrics ═══════════════════════════════════════════════════════════════
@@ -210,32 +225,33 @@ export class ShopService {
 
     const repairable = (await this.streakService.getRepairOffer(userId, profile.streakDays)).available;
 
-    const toView = (item: ShopItemDef, overridePrice?: number): ShopItemView =>
+    const weeklyItem = getWeeklySpecial(week, event);
+    const weeklyId = weeklyItem?.id;
+
+    const toView = (item: ShopItemDef): ShopItemView =>
       this.buildItemView(item, {
         profile,
         state,
         metrics,
         owned,
         event,
-        overridePrice,
+        weeklyId,
         repairable,
       });
 
     const rotationItems = getDailyRotation(today, event);
-    const weeklyItem = getWeeklySpecial(week, event);
     const eventItems = getEventItems(event);
 
     // Featured: the weekly special first, then event exclusives, then anything
     // that just unlocked — the shop should lead with what is new to *you*.
     const featuredIds = new Set<string>();
     const featured: ShopItemView[] = [];
-    const pushFeatured = (item: ShopItemDef | null, price?: number) => {
+    const pushFeatured = (item: ShopItemDef | null) => {
       if (!item || featuredIds.has(item.id)) return;
       featuredIds.add(item.id);
-      featured.push(toView(item, price));
+      featured.push(toView(item));
     };
-    if (weeklyItem)
-      pushFeatured(weeklyItem, weeklySpecialPrice(weeklyItem, event));
+    pushFeatured(weeklyItem);
     eventItems.forEach((i) => pushFeatured(i));
     newUnlocks.forEach((id) => pushFeatured(getShopItem(id) ?? null));
 
@@ -307,7 +323,7 @@ export class ShopService {
       },
       weeklySpecial: weeklyItem
         ? {
-            item: toView(weeklyItem, weeklySpecialPrice(weeklyItem, event)),
+            item: toView(weeklyItem),
             discountPercent: WEEKLY_SPECIAL_DISCOUNT_PERCENT,
             resetsInMs: msUntilNextWeek(now, timezoneOffset),
           }
@@ -332,6 +348,7 @@ export class ShopService {
         metrics,
         owned,
         event,
+        weeklyId,
       }),
       goals: this.buildGoals(visible, {
         profile,
@@ -339,6 +356,7 @@ export class ShopService {
         metrics,
         owned,
         event,
+        weeklyId,
       }),
       newUnlocks,
     };
@@ -360,14 +378,15 @@ export class ShopService {
         { quantity: number; equipped: boolean; expiresAt: Date | null }
       >;
       event: ReturnType<typeof getActiveEvent>;
-      overridePrice?: number;
+      /** This week's special. It costs the same wherever it appears. */
+      weeklyId?: string;
       /** False when no streak just broke — Streak Repair has nothing to do. */
       repairable?: boolean;
     },
   ): ShopItemView {
-    const { profile, state, metrics, owned, event, overridePrice, repairable } = ctx;
+    const { profile, state, metrics, owned, event, repairable } = ctx;
     const pricing = priceFor(item, event);
-    const price = overridePrice ?? pricing.price;
+    const price = shownPrice(item, ctx);
     const unlock = evaluateUnlock(item.unlock, metrics);
     const row = owned.get(item.id);
     const quantity = row?.quantity ?? 0;
@@ -424,11 +443,9 @@ export class ShopService {
       price,
       basePrice: pricing.basePrice,
       discountPercent:
-        overridePrice !== undefined && overridePrice < pricing.basePrice
-          ? Math.round(
-              ((pricing.basePrice - overridePrice) / pricing.basePrice) * 100,
-            )
-          : pricing.discountPercent,
+        price < pricing.basePrice
+          ? Math.round(((pricing.basePrice - price) / pricing.basePrice) * 100)
+          : 0,
       art: item.art,
       collectionId: item.collectionId,
       prestige: Boolean(item.prestige),
@@ -490,7 +507,7 @@ export class ShopService {
           !i.grantOnly &&
           !(i.oneTime && owned.has(i.id)) &&
           evaluateUnlock(i.unlock, metrics).unlocked &&
-          priceFor(i, ctx.event).price <= profile.coins,
+          shownPrice(i, ctx) <= profile.coins,
       )
       .sort((a, b) => RARITY_ORDER[b.rarity] - RARITY_ORDER[a.rarity]);
     add(affordable[0], 'The best thing you can afford today');
@@ -543,13 +560,13 @@ export class ShopService {
           !i.grantOnly &&
           !(i.oneTime && owned.has(i.id)) &&
           evaluateUnlock(i.unlock, metrics).unlocked &&
-          priceFor(i, ctx.event).price > profile.coins,
+          shownPrice(i, ctx) > profile.coins,
       )
       .sort(
-        (a, b) => priceFor(a, ctx.event).price - priceFor(b, ctx.event).price,
+        (a, b) => shownPrice(a, ctx) - shownPrice(b, ctx),
       )[0];
     if (saving) {
-      const price = priceFor(saving, ctx.event).price;
+      const price = shownPrice(saving, ctx);
       goals.push({
         kind: 'SAVE',
         label: `Save ${(price - profile.coins).toLocaleString()} more coins for ${saving.name}`,
@@ -759,17 +776,10 @@ export class ShopService {
       }
     }
 
-    const now = new Date();
-    const event = getActiveEvent(now);
-
     // The weekly special is discounted, and the price must be recomputed
     // server-side — a client that posts its own price is a client that sets
     // its own price.
-    const weekly = getWeeklySpecial(weekKey(now, 0), event);
-    const price =
-      weekly?.id === item.id
-        ? weeklySpecialPrice(item, event)
-        : priceFor(item, event).price;
+    const price = livePrice(item, new Date());
 
     const result = await this.prisma.$transaction(async (tx) => {
       const profile = await tx.studentProfile.findUnique({ where: { userId } });
@@ -1085,8 +1095,9 @@ export class ShopService {
       }
     }
 
-    const event = getActiveEvent(new Date());
-    const price = priceFor(item, event).price;
+    // The same price the catalogue shows, weekly special included.
+    const price = livePrice(item, new Date());
+    const unlimitedHearts = (await this.proAccess?.hasPro(userId)) ?? false;
 
     return this.prisma.$transaction(async (tx) => {
       const profile = await tx.studentProfile.findUnique({ where: { userId } });
@@ -1121,7 +1132,7 @@ export class ShopService {
         ownedRows.filter((r) => r.quantity > 0).map((r) => r.itemId),
       );
 
-      const roll = rollChest(tierDef, ownedIds);
+      const roll = rollChest(tierDef, ownedIds, { unlimitedHearts });
 
       if (roll.coins > 0) {
         await tx.studentProfile.update({
@@ -1134,32 +1145,9 @@ export class ShopService {
       }
 
       if (roll.item) {
-        const wonEffect = roll.item.effect;
-        if (wonEffect.kind === 'GRANT_FREEZE') {
-          await tx.studentProfile.update({
-            where: { userId },
-            data: { streakFreezeBank: { increment: wonEffect.amount } },
-          });
-          await tx.userInventory.upsert({
-            where: { userId_itemType: { userId, itemType: 'FREEZE' } },
-            update: { quantity: { increment: wonEffect.amount } },
-            create: { userId, itemType: 'FREEZE', quantity: wonEffect.amount },
-          });
-        } else {
-          const expiresAt =
-            wonEffect.kind === 'XP_MULTIPLIER' ||
-            wonEffect.kind === 'COIN_MULTIPLIER'
-              ? new Date(Date.now() + wonEffect.minutes * 60_000)
-              : null;
-          await tx.userShopItem.upsert({
-            where: { userId_itemId: { userId, itemId: roll.item.id } },
-            update: {
-              quantity: { increment: 1 },
-              ...(expiresAt ? { expiresAt } : {}),
-            },
-            create: { userId, itemId: roll.item.id, quantity: 1, expiresAt },
-          });
-        }
+        // Through the same door as a purchase, so a prize does exactly what
+        // buying it would have done (a Freeze Vault really adds the slot).
+        await this.applyEffect(tx, userId, roll.item, profile, state);
       }
 
       await tx.shopTransaction.create({

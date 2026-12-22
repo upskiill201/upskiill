@@ -1,4 +1,4 @@
-/** "What do you want to learn?": what's hot as covers to swipe, then every topic. */
+/** "What do you want to learn?": what's hot as cards to swipe, then every topic. */
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { isHotCourse } from '@/lib/courses/hot';
@@ -6,10 +6,9 @@ import type { CatalogCourse } from '@/lib/onboarding/v3/catalog';
 import { topicOf } from '@/lib/onboarding/v3/lines';
 import { Art, topicArt } from '~/components/Art';
 import { Button } from '~/components/Button';
-import { CourseCover, topicInk } from '~/components/CourseCover';
+import { courseArt, topicInk, TopicTile } from '~/components/TopicTile';
 import { PressFace } from '~/components/PressFace';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
 import { color, mix, shade, tint } from '~/theme/tokens';
 import { arrive, Option } from './Option';
 
@@ -49,8 +48,8 @@ export function Learn({ courses, failed, onRetry, category, onCategory, selected
             key={c.id}
             order={Math.min(i, 7)}
             label={names.get(c.id) ?? c.title}
-            sub={`${c.totalLessons} lessons`}
-            media={<CourseCover course={c} url={c.thumbnailUrl} width={54} height={54} radius={14} />}
+            sub={c.firstLesson.durationMinutes ? `Starts with ${c.firstLesson.durationMinutes} ${c.firstLesson.durationMinutes === 1 ? 'minute' : 'minutes'}` : undefined}
+            media={<TopicTile course={c} size={56} />}
             on={selected === c.id}
             onPick={() => onPick(c)}
           />
@@ -79,13 +78,15 @@ export function Learn({ courses, failed, onRetry, category, onCategory, selected
                   radius={22}
                   depth={5}
                   label={c.title}
+                  feel="press"
                   onPress={() => {
-                    haptic.press();
                     onPick(c);
                   }}
                   style={styles.hot}
                 >
-                  <CourseCover course={c} url={c.thumbnailUrl} width={200} height={118} radius={0} />
+                  <View style={[styles.hotArt, { backgroundColor: tint(topicInk(c.category), 82) }]}>
+                    <Art name={courseArt(c)} size={96} />
+                  </View>
                   <Txt size={17} weight="display" color={color.white} leading={1.15} numberOfLines={2} style={styles.hotName} maxFontSizeMultiplier={1.1}>
                     {names.get(c.id)}
                   </Txt>
@@ -112,7 +113,6 @@ export function Learn({ courses, failed, onRetry, category, onCategory, selected
                   depth={5}
                   label={`${g}, ${n} courses`}
                   onPress={() => {
-                    haptic.tap();
                     onCategory(g);
                   }}
                   style={styles.topic}
@@ -143,6 +143,7 @@ const styles = StyleSheet.create({
   rail: { marginHorizontal: -20 },
   railIn: { gap: 12, paddingHorizontal: 20 },
   hot: { width: 200, height: 176, overflow: 'hidden' },
+  hotArt: { height: 118, alignItems: 'center', justifyContent: 'center' },
   hotName: { flex: 1, paddingHorizontal: 14, paddingTop: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
   half: { width: '48.4%' },

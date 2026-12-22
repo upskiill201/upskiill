@@ -1,46 +1,85 @@
 /**
- * Builds every app icon from the Tey mark in public/Tey Logo and icons/.
+ * Builds every website icon from one drawing: "The look", Tey's side-eye
+ * (founder, 2026-12-22), public/Tey Logo and icons/tey-look.svg.
  *
- * The supplied set covers "any"-purpose icons (rounded tile, transparent
- * corners). Two things it doesn't have are made here:
- *  - apple-touch-icon: full-bleed, since iOS rounds it itself and anything
- *    that doesn't would show transparent (black) corners.
- *  - the maskable icon: the same full-bleed square. Tey's body is meant to
- *    run off the bottom edge, and the antenna already sits inside the 80%
- *    safe zone, so no shrinking (shrinking left a hard cut across his body).
- * The tile's own edge colour is the background, so the seams disappear.
+ *  - rounded tiles (transparent corners) for tabs, the manifest and TeyMark;
+ *  - full-bleed squares for apple-touch and maskable icons, since iOS and
+ *    Android round those themselves. His head keeps clear of the 80% circle's
+ *    middle, and what a round mask trims is only headphone and antenna edge,
+ *    so the maskable one is drawn a little smaller on the same blue.
  *
  * Run: node scripts/gen-app-icons.mjs
  */
 import sharp from 'sharp';
-import { copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync as write } from 'node:fs';
 
 const SRC = 'public/Tey Logo and icons';
-const TILE_BLUE = { r: 8, g: 111, b: 252, alpha: 1 }; // sampled from the tile
+const svg = readFileSync(`${SRC}/tey-look.svg`);
+const BLUE = '#0172FD'; // --color-brand, the tile's own colour
 
-const copy = (from, to) => copyFileSync(`${SRC}/${from}`, `public/${to}`);
+/** Big enough that small sizes shrink cleanly instead of being drawn at 16 px. */
+const square = await sharp(svg, { density: 144 }).resize(2048, 2048).png().toBuffer();
+const master = await sharp(square)
+  .composite([{ input: Buffer.from('<svg width="2048" height="2048"><rect width="2048" height="2048" rx="460"/></svg>'), blend: 'dest-in' }])
+  .png()
+  .toBuffer();
 
-copy('favicon.ico', 'favicon.ico');
-copy('favicon-32.png', 'favicon-32.png');
-copy('favicon-96.png', 'favicon-96.png');
-copy('favicon-96.png', 'favicon.png');
-copy('android-192.png', 'Icons/icon-192.png');
-copy('png-512.png', 'Icons/icon-512.png');
+const tile = (size) => sharp(master).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
+const full = (size) => sharp(square).resize(size, size).flatten({ background: BLUE }).png({ compressionLevel: 9 }).toBuffer();
 
-const master = `${SRC}/png-1024.png`;
-
-// Full-bleed square: the rounded tile flattened onto its own blue.
-const bleed = await sharp(master).flatten({ background: TILE_BLUE }).png().toBuffer();
-
-await sharp(bleed).resize(180, 180).png().toFile('public/apple-touch-icon.png');
-
-async function maskable(size, out) {
-  const img = sharp(bleed).resize(size, size);
-  await (out.endsWith('.webp') ? img.webp({ quality: 90 }) : img.png()).toFile(out);
+/** An .ico holding PNGs, which every browser that still asks for one reads. */
+function ico(images) {
+  const head = Buffer.alloc(6 + 16 * images.length);
+  head.writeUInt16LE(1, 2);
+  head.writeUInt16LE(images.length, 4);
+  let at = head.length;
+  images.forEach(([size, png], i) => {
+    const e = 6 + 16 * i;
+    head.writeUInt8(size, e);
+    head.writeUInt8(size, e + 1);
+    head.writeUInt16LE(1, e + 4);
+    head.writeUInt16LE(32, e + 6);
+    head.writeUInt32LE(png.length, e + 8);
+    head.writeUInt32LE(at, e + 12);
+    at += png.length;
+  });
+  return Buffer.concat([head, ...images.map(([, png]) => png)]);
 }
-await maskable(512, 'public/Icons/icon-512-maskable.png');
-await maskable(512, 'public/Icons/icon-512-maskable.webp');
-await sharp(`${SRC}/png-512.png`).webp({ quality: 90 }).toFile('public/Icons/icon-512.webp');
+
+for (const n of [16, 32, 48, 96]) write(`${SRC}/favicon-${n}.png`, await tile(n));
+for (const n of [48, 72, 96, 144, 192]) write(`${SRC}/android-${n}.png`, await tile(n));
+for (const n of [60, 76, 120, 152, 180]) write(`${SRC}/ios-${n}.png`, await tile(n));
+for (const n of [512, 1024]) write(`${SRC}/png-${n}.png`, await tile(n));
+const favicon = ico([[16, await tile(16)], [32, await tile(32)], [48, await tile(48)]]);
+write(`${SRC}/favicon.ico`, favicon);
+
+write('public/favicon.ico', favicon);
+write('public/favicon-32.png', await tile(32));
+write('public/favicon-96.png', await tile(96));
+write('public/favicon.png', await tile(96));
+write('public/favicon.webp', await sharp(master).resize(96, 96).webp({ quality: 92 }).toBuffer());
+// Two names each. The site uses tey-look-*: a new name, because the image
+// optimiser and installed apps keep the old picture for an old one. icon-*
+// stays for what still asks for it (public/sw.js, saved links).
+for (const name of ['icon', 'tey-look']) {
+  write(`public/Icons/${name}-192.png`, await tile(192));
+  write(`public/Icons/${name}-512.png`, await tile(512));
+}
+write('public/Icons/icon-512.webp', await sharp(master).resize(512, 512).webp({ quality: 90 }).toBuffer());
+write('public/apple-touch-icon.png', await full(180));
+
+const small = await sharp(square).resize(430, 430).png().toBuffer();
+const maskable = await sharp({ create: { width: 512, height: 512, channels: 3, background: BLUE } })
+  .composite([{ input: small, gravity: 'centre' }])
+  .png()
+  .toBuffer();
+write('public/Icons/icon-512-maskable.png', maskable);
+write('public/Icons/tey-look-512-maskable.png', maskable);
+write('public/Icons/icon-512-maskable.webp', await sharp(maskable).webp({ quality: 90 }).toBuffer());
+
+// The phone app's own icon files come from the same drawing.
+write('../mobile/assets/icon.png', await full(1024));
+write('../mobile/assets/favicon.png', await tile(48));
 
 console.log('App icons written.');
 

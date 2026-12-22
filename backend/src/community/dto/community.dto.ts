@@ -94,6 +94,12 @@ export class CreatePostDto {
   @IsOptional()
   @IsString()
   lessonId?: string;
+
+  /** The course this is about (a topic's community covers many). */
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  courseId?: string;
 }
 
 export class UpdatePostDto {

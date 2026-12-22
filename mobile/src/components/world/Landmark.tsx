@@ -2,6 +2,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming } from 'react-native-reanimated';
+import { LIVELY } from '~/theme/motion';
 
 /** Stands with its bottom centre on (x, y). A new `id` drops in afresh. */
 export function Landmark({ x, y, width, height, sway = 1.5, children }: { x: number; y: number; width: number; height: number; sway?: number; children: ReactNode }) {
@@ -12,7 +13,7 @@ export function Landmark({ x, y, width, height, sway = 1.5, children }: { x: num
   useEffect(() => {
     if (reduce) return;
     fall.set(withTiming(1, { duration: 300, easing: Easing.in(Easing.quad) }));
-    squash.set(withDelay(290, withSequence(withTiming(0.72, { duration: 80 }), withSpring(1, { damping: 6, stiffness: 240 }))));
+    squash.set(withDelay(290, withSequence(withTiming(0.72, { duration: 80 }), withSpring(1, LIVELY))));
     lean.set(withDelay(700, withRepeat(withSequence(withTiming(1, { duration: 1700, easing: Easing.inOut(Easing.sin) }), withTiming(-1, { duration: 1700, easing: Easing.inOut(Easing.sin) })), -1, true)));
   }, [reduce, fall, squash, lean]);
   const style = useAnimatedStyle(() => ({

@@ -84,9 +84,10 @@ function build({ owner = 'creator' } = {}) {
         instructorId: owner,
         category: 'Coding',
         thumbnailUrl: null,
-        community: { id: 'comm', memberCount: 4 },
       }),
     },
+    community: { findUnique: jest.fn().mockResolvedValue({ id: 'comm' }) },
+    communityMembership: { count: jest.fn().mockResolvedValue(4) },
     section: {
       findMany: jest.fn().mockResolvedValue([
         { id: 's1', title: 'Basics', lessons: lessons(['l1', 'l2', 'l3']) },

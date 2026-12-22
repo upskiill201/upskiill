@@ -90,7 +90,7 @@ export function stashSectionChest(data: any, streakFallback: number) {
   }
 }
 
-/** Seated in the course community on their second lesson — once. */
+/** Shown around their topic's community after a lesson, once. */
 export function communityScene(data: any, onEnter: (courseId: string) => void): CelebrationScene | null {
   const cu = data?.communityUnlock;
   if (!cu) return null;
@@ -98,6 +98,7 @@ export function communityScene(data: any, onEnter: (courseId: string) => void): 
     kind: 'COMMUNITY_WELCOME',
     communityId: cu.communityId,
     courseId: cu.courseId,
+    topic: cu.topic ?? '',
     name: cu.name,
     courseTitle: cu.courseTitle,
     thumbnailUrl: cu.thumbnailUrl ?? null,

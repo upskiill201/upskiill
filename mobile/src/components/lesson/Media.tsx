@@ -7,7 +7,6 @@ import { Glyph } from '~/components/Glyph';
 import { PressFace } from '~/components/PressFace';
 import { InlineText } from '~/components/RichText';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
 import type { Card } from '~/lib/lesson';
 import { color } from '~/theme/tokens';
 
@@ -33,7 +32,8 @@ export function VideoCard({ card, onDone }: { card: Extract<Card, { kind: 'video
   }, [onDone]);
   return (
     <View style={styles.stack}>
-      <VideoView player={player} style={styles.video} contentFit="contain" />
+      {/* As a texture, or Android would leave the corners square and tear while cards slide. */}
+      <VideoView player={player} style={styles.video} contentFit="contain" surfaceType="textureView" />
       {card.caption && <InlineText text={card.caption} size={16} tone={color.textSecondary} />}
     </View>
   );
@@ -63,7 +63,6 @@ export function AudioCard({ card }: { card: Extract<Card, { kind: 'audio' }> }) 
   }, [player, endSec, status.playing, status.currentTime]);
 
   const toggle = () => {
-    haptic.tap();
     if (status.playing) return player.pause();
     if (end > 0 && status.currentTime >= end - 0.3) void player.seekTo(startSec);
     player.play();

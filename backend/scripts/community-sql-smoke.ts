@@ -12,11 +12,15 @@
  */
 import { PrismaClient } from '@prisma/client';
 import { CommunityService } from '../src/community/community.service';
+import { ProAccessService } from '../src/pro/pro-access.service';
 import { PrismaService } from '../src/prisma/prisma.service';
 import { FeedService } from '../src/community/feed.service';
 
 const prisma = new PrismaClient();
-const service = new CommunityService(prisma as unknown as PrismaService);
+const service = new CommunityService(
+  prisma as unknown as PrismaService,
+  new ProAccessService(prisma as unknown as PrismaService),
+);
 const feedService = new FeedService(prisma as unknown as PrismaService, service);
 
 async function main() {

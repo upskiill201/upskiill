@@ -140,7 +140,7 @@ export const LEARNER_FAQ = [
   {
     question: 'How do paid courses work?',
     answer:
-      'You start free: Chapter 1 of your course and 2 lessons a day. Teyro Pro ($12.99 a month or $59.99 a year, with a 7-day free trial) opens every course with unlimited lessons and hearts. You can see and manage your plan in Settings.',
+      'Every course is part of Teyro Pro: $12.99 a month or $59.99 a year. If you’re new, you start with a 7-day free trial. It opens every course with unlimited lessons and hearts. You can see and manage your plan in Settings.',
   },
   {
     question: 'How do leagues work?',
@@ -148,8 +148,8 @@ export const LEARNER_FAQ = [
       'Every week you’re placed with other learners. The XP you earn from lessons moves you up the board. Finish near the top to move up a league; the week resets every Monday.',
   },
   {
-    question: 'When can I join a course community?',
-    answer: 'After you finish two lessons of a course, its community opens for you. Ask questions, share wins and cheer others on.',
+    question: 'When do I join a community?',
+    answer: 'The moment you start a course with your free trial or plan. There’s one community for each topic, so you’re with everyone learning it. Ask questions, share wins and cheer others on.',
   },
   {
     question: 'How do I change my daily goal or reminders?',
@@ -186,6 +186,6 @@ export const CREATOR_FAQ = [
   {
     question: 'Where do learners ask me questions?',
     answer:
-      'In your course community. Unanswered questions show up on your Studio home and as a red dot on Community, so none slip through.',
+      'In your topic’s community. Unanswered questions show up on your Studio home and as a red dot on Community, so none slip through.',
   },
 ];

@@ -4,7 +4,8 @@ import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
-import type { TeyPose } from '~/components/Tey';
+import { coatOn } from '~/components/mascot/palette';
+import { TeyCoat, type Act } from '~/components/Tey';
 import { Backdrop } from '~/components/wear/Backdrop';
 import { dusk } from '~/theme/tokens';
 import { TeyLine, useSmall } from './Glory';
@@ -16,7 +17,7 @@ interface StageProps {
   /** A backdrop from the shop, in place of the rays. */
   place?: string;
   /** Tey's words, beside him above the button. */
-  says?: { line: string; pose?: TeyPose; wait?: number };
+  says?: { line: string; act?: Act; wait?: number };
   children: ReactNode;
   footer?: ReactNode;
   /** A small action in the top corner, out of the way of the moment (Share). */
@@ -46,8 +47,10 @@ export function Stage({ tone, place, says, children, footer, corner }: StageProp
           </>
         ) : null}
       </View>
-      <View style={[styles.middle, small && styles.snug]}>{children}</View>
-      {says && <TeyLine {...says} />}
+      <TeyCoat coat={coatOn(dark)}>
+        <View style={[styles.middle, small && styles.snug]}>{children}</View>
+        {says && <TeyLine {...says} />}
+      </TeyCoat>
       {footer}
       {corner && <View style={[styles.corner, { top: insets.top + 10 }]}>{corner}</View>}
     </Animated.View>

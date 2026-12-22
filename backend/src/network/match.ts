@@ -26,6 +26,23 @@ export interface MatchCandidate {
   hasPhoto?: boolean;
 }
 
+/** What someone who already knows you a little is worth in the suggestions, and how to say it. */
+export function knowsYou(c: { mutual: number; answeredMe: boolean; hourGap: number | null }): { score: number; reason: string | null } {
+  let score = 0;
+  let reason: string | null = null;
+  if (c.hourGap !== null && c.hourGap <= 2) score += 1;
+  if (c.mutual > 0) {
+    score += 2 + Math.min(c.mutual, 3);
+    reason = c.mutual === 1 ? 'Friends with a friend of yours' : `Friends with ${c.mutual} of your friends`;
+  }
+  // They have already helped: the best reason there is.
+  if (c.answeredMe) {
+    score += 4;
+    reason = 'Answered your post';
+  }
+  return { score, reason };
+}
+
 export interface MatchScore {
   score: number;
   reasons: string[];

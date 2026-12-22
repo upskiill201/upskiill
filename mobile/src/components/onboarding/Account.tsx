@@ -1,21 +1,23 @@
 /** Logging in and signing up, inside the same sheet as everything else. */
 import * as WebBrowser from 'expo-web-browser';
 import { useRef, useState, type ComponentRef } from 'react';
-import { Pressable, StyleSheet, type TextInput } from 'react-native';
+import { StyleSheet, type TextInput } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Button } from '~/components/Button';
 import { Field } from '~/components/Field';
+import { Tap } from '~/components/Tap';
 import { Txt } from '~/components/Txt';
 import { api, apiOrigin, ApiError } from '~/lib/api';
 import { haptic } from '~/lib/haptics';
+import { calm } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 export type AccountView = 'login' | 'signup' | 'code' | 'forgot' | 'sent';
 
 export const ACCOUNT_LINE: Record<AccountView, string> = {
-  login: 'Welcome back! Your path is right where you left it.',
+  login: 'Oh, now you remember me. Your path is right where you left it.',
   signup: "Let's save all this, so it's here tomorrow.",
-  code: 'I emailed you a 6-digit code. Pop it in!',
+  code: 'I emailed you a 6-digit code. Go and look.',
   forgot: "Happens to everyone. What's your email?",
   sent: 'Sent! Choose a new password, then log in here.',
 };
@@ -43,7 +45,6 @@ export function Account({ view, onView, name, onboarding, onIn }: AccountProps) 
   const next = useRef<ComponentRef<typeof TextInput>>(null);
 
   const go = (v: AccountView) => {
-    haptic.tap();
     setError(null);
     onView(v);
   };
@@ -105,7 +106,7 @@ export function Account({ view, onView, name, onboarding, onIn }: AccountProps) 
 
   const isSignup = view === 'signup';
   return (
-    <Animated.View key={view} entering={FadeInDown.springify().damping(18).stiffness(190)} style={styles.stack}>
+    <Animated.View key={view} entering={calm(FadeInDown)} style={styles.stack}>
       {view !== 'code' && view !== 'sent' && (
         <Field label="Email" value={email} onChangeText={setEmail} keyboardType="email-address" textContentType="username" autoComplete="email" returnKeyType={view === 'forgot' ? 'send' : 'next'} onSubmitEditing={() => (view === 'forgot' ? void sendReset() : next.current?.focus())} />
       )}
@@ -185,11 +186,11 @@ export function Account({ view, onView, name, onboarding, onIn }: AccountProps) 
 
 function Link({ label, onPress }: { label: string; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={styles.link}>
+    <Tap accessibilityRole="button" onPress={onPress} style={styles.link}>
       <Txt weight="heavy" size={15} center color={color.brand}>
         {label}
       </Txt>
-    </Pressable>
+    </Tap>
   );
 }
 

@@ -49,7 +49,7 @@ export default function TestPage() {
     <View style={[styles.page, { paddingTop: insets.top + 60, paddingBottom: insets.bottom + 12 }]}>
       {none ? (
         <View style={styles.gap}>
-          <TeySays pose="pointing" lineKey="none" line={error instanceof ApiError && error.status === 409 ? error.message : "There's no test for this one yet. Let's take it lesson by lesson."} />
+          <TeySays act="oops" lineKey="none" line={error instanceof ApiError && error.status === 409 ? error.message : "There's no test for this one yet. Let's take it lesson by lesson."} />
           <Button label="Back to my path" onPress={home} />
         </View>
       ) : error ? (

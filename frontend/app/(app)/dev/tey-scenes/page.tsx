@@ -407,6 +407,7 @@ export default function TeyScenesDevPage() {
           celebrate({
             kind: 'COMMUNITY_WELCOME',
             communityId: 'cm1',
+            topic: 'coding',
             courseId: 'course1',
             name: 'Copywriting that Sells',
             courseTitle: 'Copywriting that Sells',

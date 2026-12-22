@@ -1,9 +1,10 @@
 /** What a thing in the shop looks like: a picture for the shelf, and the real thing, on you, up close. */
 import { memo, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 import { Art } from '~/components/Art';
 import { Burst } from '~/components/Confetti';
+import { Tap } from '~/components/Tap';
 import { Chunky } from '~/components/celebrate/Glory';
 import { Face } from '~/components/Face';
 import { CHEST_SKIN, ChestArt, ChestSkin, type ChestTier } from '~/components/prize/Honors';
@@ -71,7 +72,7 @@ function Playing({ item }: { item: Shown }) {
   }, [reduce, turn]);
   const xp = item.category === 'XP_FX';
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel="Play it again" onPress={() => setTurn((n) => n + 1)} style={[styles.panel, styles.middle, { backgroundColor: NIGHT }]} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+    <Tap accessibilityRole="button" accessibilityLabel="Play it again" onPress={() => setTurn((n) => n + 1)} style={[styles.panel, styles.middle, { backgroundColor: NIGHT }]} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
       {reduce ? (
         <FxArt art={item.art} size={150} />
       ) : xp ? (
@@ -94,7 +95,7 @@ function Playing({ item }: { item: Shown }) {
           {width > 0 && <Burst key={turn} art={item.art} pieces={26} width={width} height={PANEL_H} top={0.45} />}
         </>
       )}
-    </Pressable>
+    </Tap>
   );
 }
 

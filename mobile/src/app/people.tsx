@@ -1,7 +1,7 @@
 /** Find someone to learn with: let Tey match you, bring a friend, or pick somebody you've seen. */
 import { useState } from 'react';
 import { Modal, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeOut, LinearTransition, ZoomIn } from 'react-native-reanimated';
 import { Art } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
 import { Button } from '~/components/Button';
@@ -19,10 +19,11 @@ import { TeySays } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
 import { haptic } from '~/lib/haptics';
 import { daysWord } from '~/lib/habits';
-import { first, shareInvite, useBuddies, useCohort, useFriendActions, useHidden, useSuggestions, useTry } from '~/lib/network';
+import { first, passedOver, passOver, shareInvite, useBuddies, useCohort, useFriendActions, useHidden, useSuggestions, useTry } from '~/lib/network';
 import { useChosenCourse, useMe } from '~/lib/queries';
 import { play } from '~/lib/sounds';
 import type { Match } from '~/shared/network-types';
+import { calm, lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 export default function People() {
@@ -37,10 +38,19 @@ export default function People() {
   const [found, setFound] = useState<Match | null>(null);
 
   const full = b !== undefined && b.buddies.length >= b.max;
-  const known = new Set([...(b?.buddies ?? []), ...(b?.incoming ?? []), ...(b?.outgoing ?? [])].map((p) => p.id));
-  const people = some.data?.people.filter((p) => !hidden.has(p.id) && !known.has(p.id));
+  // Who they knew when the page opened: someone just added stays put, with their tick.
+  const [known, setKnown] = useState<ReadonlySet<string> | null>(null);
+  if (b && !known) setKnown(new Set([...b.buddies, ...b.incoming, ...b.outgoing].map((p) => p.id)));
+  const [passed, setPassed] = useState(passedOver);
+  const pass = (id: string) => {
+    passOver(id);
+    setPassed([id, ...passed]);
+  };
+  const out = (id: string) => hidden.has(id) || known?.has(id) || passed.includes(id);
+  const asking = b?.outgoing.filter((p) => known?.has(p.id)) ?? [];
+  const people = some.data?.people.filter((p) => !out(p.id));
   const shown = new Set(people?.map((p) => p.id));
-  const others = cohort?.members.filter((m) => !m.isMe && !hidden.has(m.id) && !known.has(m.id) && !shown.has(m.id)).slice(0, 10) ?? [];
+  const others = cohort?.members.filter((m) => !m.isMe && !out(m.id) && !shown.has(m.id)).slice(0, 10) ?? [];
 
   return (
     <View style={page.root}>
@@ -55,7 +65,7 @@ export default function People() {
             Who&apos;s joining you?
           </Txt>
           {full ? (
-            <TeySays pose="cheering" lineKey="full" line={`All ${b.max} seats are taken. What a fire!`} />
+            <TeySays act="nice" lineKey="full" line={`All ${b.max} seats are taken. What a fire!`} />
           ) : (
             <>
               <Button
@@ -76,10 +86,10 @@ export default function People() {
 
           <Inviter />
 
-          {(b?.outgoing.length ?? 0) > 0 && (
+          {asking.length > 0 && (
             <View>
               <Heading>Asked</Heading>
-              {b!.outgoing.map((p) => (
+              {asking.map((p) => (
                 <PersonRow key={p.id} who={p} line="Hasn't answered yet">
                   <Pill quiet label="Undo" says={`Take back asking ${p.name}`} busy={busy === p.id} tone={color.textSecondary} onPress={() => void run(p.id, () => remove(p.id))} />
                 </PersonRow>
@@ -102,7 +112,11 @@ export default function People() {
                 Nobody new right now. Invite someone you know, or look again tomorrow.
               </Txt>
             ) : (
-              people.map((p) => <AskRow key={p.id} who={p} courseId={p.courseId} line={p.streak > 1 ? `${p.reason}. ${daysWord(p.streak)} in a row.` : p.reason} />)
+              people.map((p) => (
+                <Animated.View key={p.id} exiting={FadeOut.duration(140)} layout={calm(LinearTransition)}>
+                  <AskRow who={p} courseId={p.courseId} line={p.streak > 1 ? `${p.reason}. ${daysWord(p.streak)} in a row.` : p.reason} onPass={() => pass(p.id)} />
+                </Animated.View>
+              ))
             )}
           </View>
 
@@ -110,7 +124,7 @@ export default function People() {
             <View>
               <Heading>New this week, like you</Heading>
               {others.map((m) => (
-                <AskRow key={m.id} who={m} line={m.learning ? `Learning ${m.learning}` : `${m.lessonsThisWeek} ${m.lessonsThisWeek === 1 ? 'lesson' : 'lessons'} this week`} />
+                <AskRow key={m.id} who={m} line={m.learning ? `Learning ${m.learning}` : `${m.lessonsThisWeek} ${m.lessonsThisWeek === 1 ? 'lesson' : 'lessons'} this week`} onPass={() => pass(m.id)} />
               ))}
             </View>
           )}
@@ -122,11 +136,11 @@ export default function People() {
           <Stage
             tone={color.purple}
             at={0.36}
-            says={{ line: `Meet ${first(found.person.name)}. I have a good feeling about you two.`, pose: 'welcome', wait: 700 }}
+            says={{ line: `Meet ${first(found.person.name)}. I have a good feeling about you two.`, act: 'hey', wait: 700 }}
             footer={<Button kind="inverted" tone={color.purple} label="Lovely" onPress={() => setFound(null)} />}
           >
             <OnPodium size={170} tone={color.purple}>
-              <Animated.View entering={ZoomIn.springify().damping(10)} style={styles.met}>
+              <Animated.View entering={lively(ZoomIn)} style={styles.met}>
                 <Face userId={found.person.id} url={found.person.avatar} size={160} turning />
               </Animated.View>
             </OnPodium>

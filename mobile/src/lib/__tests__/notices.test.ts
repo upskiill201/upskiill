@@ -1,4 +1,4 @@
-import { placeOf, plainPlan, whenOf, wordsOf, type Notice } from '../notices';
+import { actOf, soundFor, placeOf, plainPlan, whenOf, wordsOf, type Notice } from '../notices';
 
 const n = (o: Partial<Notice>): Notice => ({ id: '1', type: 'SYSTEM', title: null, body: null, isRead: false, createdAt: new Date().toISOString(), actor: null, ...o });
 
@@ -40,4 +40,19 @@ test('days are grouped by the calendar, not by hours', () => {
   expect(whenOf(new Date(2026, 11, 17, 0, 5).toISOString(), now)).toBe('Today');
   expect(whenOf(new Date(2026, 11, 16, 23).toISOString(), now)).toBe('This week');
   expect(whenOf(new Date(2026, 11, 9).toISOString(), now)).toBe('Earlier');
+});
+
+describe('what to do about a notice', () => {
+  const n = (type: string, over = {}) => ({ id: '1', type, title: 't', body: null, isRead: false, createdAt: '', actor: { id: 'u2', fullName: 'Ana', avatarUrl: null }, url: null, ...over });
+  it('answers a request right there, and only when it knows who asked', () => {
+    expect(actOf(n('TEY_BUDDY_REQUEST'))).toMatchObject({ kind: 'accept', who: 'u2' });
+    expect(actOf(n('TEY_BUDDY_REQUEST', { actor: null }))).toBeNull();
+  });
+  it('takes them where the thing is done', () => {
+    expect(actOf(n('TEY_DUEL_RECEIVED', { url: '/dashboard/network/duel/d1' }))).toEqual({ kind: 'go', label: 'Play', to: { pathname: '/duel/[id]', params: { id: 'd1' } } });
+    expect(actOf(n('REPLY'))).toBeNull();
+  });
+  it('gives each kind its own sound', () => {
+    expect(['TEY_LEAGUE_PASSED', 'TEY_STREAK_AT_RISK', 'TEY_BUDDY_REQUEST', 'TEY_SQUAD_GOAL_MET', 'REPLY', 'TEY_REACH'].map(soundFor)).toEqual(['noteLeague', 'noteStreak', 'noteFriend', 'noteReward', 'noteTalk', 'noteTey']);
+  });
 });

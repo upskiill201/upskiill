@@ -99,7 +99,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
     publisher: {
       '@type': 'Organization',
       name: 'Teyro',
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/teyro-logo-blue.png` },
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/Icons/tey-look-512.png` },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
     ...(fm.tags && fm.tags.length > 0 ? { keywords: fm.tags.join(', ') } : {}),

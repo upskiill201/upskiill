@@ -1,7 +1,7 @@
 /** The nine kinds of question. The player owns the answer; these show it and change it. */
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import Animated, { LinearTransition } from 'react-native-reanimated';
+import Animated, { LinearTransition, useReducedMotion } from 'react-native-reanimated';
 import {
   BLANK_RE,
   CAST_NAMES,
@@ -10,6 +10,7 @@ import {
   pairMatchIsRight,
   seededShuffle,
   tapBuildBank,
+  type CastId,
   type Exercise,
   type ExerciseResponse,
   type FillBlankExercise,
@@ -24,10 +25,15 @@ import {
 import type { HintMemory } from '@/lib/lesson/hints';
 import { CodeExercise } from '~/components/code/CodeExercise';
 import { CodeBlock, InlineText } from '~/components/RichText';
-import { Tey, type TeyPose } from '~/components/Tey';
+import { Tey, type Act } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
+import { calm } from '~/theme/motion';
 import { color, font } from '~/theme/tokens';
+import { play } from '~/lib/sounds';
+import { CastFace } from './cards/Story';
+import { TypingDots } from './cards/Typing';
 import { Choice, type Mark } from './Choice';
+import { Leaper, LeapGround, useSendOff } from './run/Leaper';
 import { land } from './run/moves';
 
 interface ViewProps<E extends Exercise> {
@@ -39,24 +45,50 @@ interface ViewProps<E extends Exercise> {
   memory: HintMemory;
 }
 
-const move = LinearTransition.springify().damping(22).stiffness(260);
+const move = calm(LinearTransition);
 const isCode = (ex: { language?: string }) => Boolean(ex.language && ex.language !== 'plaintext');
+
+/** Someone texts you: they type, then it lands. The answers don't wait for it. */
+function Incoming({ text, who }: { text: string; who?: CastId }) {
+  const reduce = useReducedMotion();
+  const [here, setHere] = useState(reduce);
+  useEffect(() => {
+    if (here) return;
+    const t = setTimeout(() => {
+      play('textIn');
+      setHere(true);
+    }, 850);
+    return () => clearTimeout(t);
+  }, [here]);
+  return (
+    <View style={styles.incoming}>
+      {who && <CastFace who={who} size={48} />}
+      <View style={styles.message}>
+        {who && (
+          <Txt size={13} weight="heavy" color={color.brand}>
+            {CAST_NAMES[who]}
+          </Txt>
+        )}
+        {/* The words hold their place, so nothing jumps when they arrive. */}
+        <View style={!here && styles.unsent}>
+          <InlineText text={text} size={17} />
+        </View>
+        {!here && (
+          <View style={styles.dots}>
+            <TypingDots />
+          </View>
+        )}
+      </View>
+    </View>
+  );
+}
 
 function Mcq({ ex, response, onChange, checked, memory }: ViewProps<McqExercise>) {
   const picked = response?.kind === 'mcq' ? response.optionId : null;
   return (
     <View style={styles.stack}>
       {ex.code && <CodeBlock code={ex.code} />}
-      {ex.message && (
-        <View style={styles.message}>
-          {ex.character && (
-            <Txt size={13} weight="heavy" color={color.brand}>
-              {CAST_NAMES[ex.character]}
-            </Txt>
-          )}
-          <InlineText text={ex.message} size={17} />
-        </View>
-      )}
+      {ex.message && <Incoming text={ex.message} who={ex.character} />}
       <View style={styles.options} accessibilityRole="radiogroup">
         {ex.options.map((o, i) => {
           const mark: Mark = checked ? (o.id === ex.correctOptionId ? 'right' : o.id === picked ? 'wrong' : 'idle') : o.id === picked ? 'picked' : memory.eliminated.includes(o.id) ? 'out' : 'idle';
@@ -80,7 +112,7 @@ function FillBlank({ ex, response, onChange, checked }: ViewProps<FillBlankExerc
   const lines = useMemo(() => ex.template.split('\n').map((l) => l.split(BLANK_RE)), [ex.template]);
   return (
     <View style={styles.stack}>
-      <View style={[styles.template, code && styles.templateCode]}>
+      <View style={[styles.template, styles.over, code && styles.templateCode]}>
         {lines.map((parts, li) => (
           <View key={li} style={styles.templateLine}>
             {parts.map((part, pi) => {
@@ -91,7 +123,9 @@ function FillBlank({ ex, response, onChange, checked }: ViewProps<FillBlankExerc
                 return value === null ? (
                   <View key={pi} style={styles.blank} accessibilityLabel="Empty blank" />
                 ) : (
-                  <Choice key={pi} compact mono={code} text={value} mark={checked ? (right ? 'right' : 'wrong') : 'picked'} disabled={checked} onPress={() => set(filled.map((f, i) => (i === n ? null : f)))} />
+                  <Leaper key={pi} id={value} style={styles.landed}>
+                    <Choice compact mono={code} text={value} sound="hopOut" mark={checked ? (right ? 'right' : 'wrong') : 'picked'} disabled={checked} onPress={() => set(filled.map((f, i) => (i === n ? null : f)))} />
+                  </Leaper>
                 );
               }
               // Words wrap one by one around the blanks; code keeps its spaces.
@@ -112,7 +146,9 @@ function FillBlank({ ex, response, onChange, checked }: ViewProps<FillBlankExerc
           return used ? (
             <Ghost key={word} text={word} mono={code} />
           ) : (
-            <Choice key={word} compact mono={code} text={word} disabled={checked || free < 0} onPress={() => set(filled.map((f, i) => (i === free ? word : f)))} />
+            <Leaper key={word} id={word} home>
+              <Choice compact mono={code} text={word} disabled={checked || free < 0} onPress={() => set(filled.map((f, i) => (i === free ? word : f)))} />
+            </Leaper>
           );
         })}
       </View>
@@ -163,22 +199,26 @@ function OrderLines({ ex, response, onChange, checked }: ViewProps<OrderLinesExe
   const left = shuffled.filter((i) => !order.includes(i));
   return (
     <View style={styles.stack}>
-      <View style={styles.tray}>
+      <View style={[styles.tray, styles.over]}>
         {order.length === 0 && <Txt color={color.textMuted}>Tap the lines below in order</Txt>}
         {order.map((i, pos) => (
           <Animated.View key={i} layout={move}>
-            <Choice text={ex.lines[i]} mono={isCode(ex)} disabled={checked} mark={checked ? (ex.lines[i].trim() === ex.lines[pos]?.trim() ? 'right' : 'wrong') : 'picked'} onPress={() => set(order.filter((x) => x !== i))}>
-              <Txt size={14} weight="heavy" color={color.brand}>
-                {pos + 1}
-              </Txt>
-            </Choice>
+            <Leaper id={String(i)} flat>
+              <Choice text={ex.lines[i]} mono={isCode(ex)} sound="hopOut" disabled={checked} mark={checked ? (ex.lines[i].trim() === ex.lines[pos]?.trim() ? 'right' : 'wrong') : 'picked'} onPress={() => set(order.filter((x) => x !== i))}>
+                <Txt size={14} weight="heavy" color={color.brand}>
+                  {pos + 1}
+                </Txt>
+              </Choice>
+            </Leaper>
           </Animated.View>
         ))}
       </View>
       <View style={styles.options}>
         {left.map((i) => (
           <Animated.View key={i} layout={move}>
-            <Choice text={ex.lines[i]} mono={isCode(ex)} disabled={checked} onPress={() => set([...order, i])} />
+            <Leaper id={String(i)} home flat>
+              <Choice text={ex.lines[i]} mono={isCode(ex)} sound="leap" disabled={checked} onPress={() => set([...order, i])} />
+            </Leaper>
           </Animated.View>
         ))}
       </View>
@@ -248,15 +288,25 @@ function TapBuild({ ex, response, onChange, checked }: ViewProps<TapBuildExercis
   const code = isCode(ex);
   return (
     <View style={styles.stack}>
-      <View style={styles.sentence}>
+      <View style={[styles.sentence, styles.over]}>
         {picked.map((i) => (
           <Animated.View key={i} layout={move}>
-            <Choice compact mono={code} text={bank[i]} disabled={checked} mark={checked ? (right ? 'right' : 'wrong') : 'picked'} onPress={() => set(picked.filter((x) => x !== i))} />
+            <Leaper id={String(i)}>
+              <Choice compact mono={code} text={bank[i]} sound="hopOut" disabled={checked} mark={checked ? (right ? 'right' : 'wrong') : 'picked'} onPress={() => set(picked.filter((x) => x !== i))} />
+            </Leaper>
           </Animated.View>
         ))}
       </View>
       <View style={styles.bank}>
-        {bank.map((word, i) => (picked.includes(i) ? <Ghost key={i} text={word} mono={code} /> : <Choice key={i} compact mono={code} text={word} disabled={checked} onPress={() => set([...picked, i])} />))}
+        {bank.map((word, i) =>
+          picked.includes(i) ? (
+            <Ghost key={i} text={word} mono={code} />
+          ) : (
+            <Leaper key={i} id={String(i)} home>
+              <Choice compact mono={code} text={word} disabled={checked} onPress={() => set([...picked, i])} />
+            </Leaper>
+          ),
+        )}
       </View>
       {checked && !right && <Answer text={ex.tiles.join(' ')} />}
     </View>
@@ -303,6 +353,7 @@ function SortGroups({ ex, response, onChange, checked }: ViewProps<SortGroupsExe
   const items = useMemo(() => seededShuffle(ex.items, ex.id), [ex]);
   const waiting = items.filter((it) => !placed[it.id]);
   const [chosen, setChosen] = useState<string | null>(null);
+  const sendOff = useSendOff();
   // The next item is picked up by itself, so sorting is one tap each.
   const holding = waiting.find((it) => it.id === chosen) ?? waiting[0];
   const put = (groupId: string) => {
@@ -315,25 +366,36 @@ function SortGroups({ ex, response, onChange, checked }: ViewProps<SortGroupsExe
       {waiting.length > 0 && (
         <View style={styles.bank}>
           {waiting.map((it) => (
-            <Choice key={it.id} compact text={it.text} mark={it === holding ? 'picked' : 'idle'} onPress={() => setChosen(it.id)} />
+            <Leaper key={it.id} id={it.id} home>
+              <Choice compact text={it.text} sound="select" mark={it === holding ? 'picked' : 'idle'} onPress={() => setChosen(it.id)} />
+            </Leaper>
           ))}
         </View>
       )}
       <View style={styles.columns}>
         {ex.groups.map((g) => (
           <View key={g.id} style={styles.column}>
-            <Choice text={g.label} disabled={checked || !holding} onPress={() => put(g.id)} />
+            <View
+              onStartShouldSetResponderCapture={() => {
+                if (holding) sendOff(holding.id);
+                return false;
+              }}
+            >
+              <Choice text={g.label} sound="leap" disabled={checked || !holding} onPress={() => put(g.id)} />
+            </View>
             {items
               .filter((it) => placed[it.id] === g.id)
               .map((it) => (
-                <Choice
-                  key={it.id}
-                  compact
-                  text={it.text}
-                  disabled={checked}
-                  mark={checked ? (it.groupId === g.id ? 'right' : 'wrong') : 'picked'}
-                  onPress={() => onChange({ kind: 'sortGroups', placed: Object.fromEntries(Object.entries(placed).filter(([id]) => id !== it.id)) })}
-                />
+                <Leaper key={it.id} id={it.id}>
+                  <Choice
+                    compact
+                    text={it.text}
+                    sound="hopOut"
+                    disabled={checked}
+                    mark={checked ? (it.groupId === g.id ? 'right' : 'wrong') : 'picked'}
+                    onPress={() => onChange({ kind: 'sortGroups', placed: Object.fromEntries(Object.entries(placed).filter(([id]) => id !== it.id)) })}
+                  />
+                </Leaper>
               ))}
           </View>
         ))}
@@ -357,11 +419,21 @@ const TITLE: Record<Exercise['kind'], string> = {
 /** Longer than this and the question reads better on its own than in a bubble. */
 const BUBBLE_MAX = 150;
 
+/** Towards the answers. */
+const DOWN = { x: 0.5, y: 0.85 };
+
 /** Tey puts the question in his own bubble. */
-export function TeyAsks({ pose, text }: { pose: TeyPose; text: string }) {
+export function TeyAsks({ act, text, cue }: { act: Act; text: string; /** Changes make him look up. */ cue?: string | number }) {
+  // Left alone too long, he takes it personally.
+  const [bored, setBored] = useState<string>();
+  const now = `${act}${text}${cue}`;
+  useEffect(() => {
+    const t = setTimeout(() => setBored(now), 40_000);
+    return () => clearTimeout(t);
+  }, [now]);
   return (
     <View style={styles.ask}>
-      <Tey pose={pose} size={86} still />
+      <Tey act={bored === now ? 'sulk' : act} size={86} says={text} look={DOWN} cue={cue} />
       <View style={styles.asked}>
         <View style={styles.askTail} />
         <InlineText text={text} size={19} weight="heavy" />
@@ -373,15 +445,16 @@ export function TeyAsks({ pose, text }: { pose: TeyPose; text: string }) {
 export function ExerciseView(props: ViewProps<Exercise>) {
   const { ex, response, checked } = props;
   const spoken = ex.kind !== 'writeCode' && ex.prompt.length <= BUBBLE_MAX;
-  const pose = !checked ? (response ? 'pointing' : 'thinking') : gradeExercise(ex, response) ? 'cheering' : 'thinking';
+  const act: Act = !checked ? (response ? 'chill' : 'hmm') : gradeExercise(ex, response) ? 'nice' : 'oops';
   return (
+    <LeapGround>
     <View style={styles.page}>
       <View style={styles.head}>
         <Txt size={13} weight="heavy" caps color={color.correctInk}>
           {TITLE[ex.kind]}
         </Txt>
         {spoken ? (
-          <TeyAsks pose={pose} text={ex.prompt} />
+          <TeyAsks act={act} text={ex.prompt} cue={JSON.stringify(response ?? null)} />
         ) : (
           <InlineText text={ex.prompt} size={21} weight="heavy" />
         )}
@@ -397,6 +470,7 @@ export function ExerciseView(props: ViewProps<Exercise>) {
       {ex.kind === 'sortGroups' && <SortGroups {...props} ex={ex} />}
       {ex.kind === 'writeCode' && <CodeExercise ex={ex} response={props.response?.kind === 'writeCode' ? props.response : null} onChange={props.onChange} checked={props.checked} />}
     </View>
+    </LeapGround>
   );
 }
 
@@ -409,8 +483,14 @@ const styles = StyleSheet.create({
   asked: { flex: 1, borderRadius: 22, backgroundColor: color.white, paddingHorizontal: 16, paddingVertical: 14 },
   askTail: { position: 'absolute', left: -6, top: '50%', width: 16, height: 16, borderRadius: 3, backgroundColor: color.white, transform: [{ rotate: '45deg' }] },
   stack: { gap: 24 },
+  // Words fly from the bank up into here: they pass over what's below.
+  over: { zIndex: 1 },
+  landed: { marginHorizontal: 4 },
   options: { gap: 10 },
-  message: { alignSelf: 'flex-start', maxWidth: '92%', gap: 2, borderRadius: 18, borderBottomLeftRadius: 6, backgroundColor: color.white, paddingHorizontal: 16, paddingVertical: 12 },
+  incoming: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
+  unsent: { opacity: 0 },
+  dots: { position: 'absolute', left: 16, bottom: 12 },
+  message: { alignSelf: 'flex-start', flexShrink: 1, maxWidth: '92%', gap: 2, borderRadius: 18, borderBottomLeftRadius: 6, backgroundColor: color.white, paddingHorizontal: 16, paddingVertical: 12 },
   template: { gap: 6 },
   templateCode: { borderRadius: 16, backgroundColor: color.ink, padding: 16 },
   templateLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 8, minHeight: 26 },

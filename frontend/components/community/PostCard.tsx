@@ -316,6 +316,11 @@ function PostCard({
             <p className={`${styles.excerpt} ${post.title ? '' : styles.excerptLead}`}>{excerpt}</p>
           )}
 
+          {!post.lesson && post.course && (
+            <span className={styles.lessonTag}>
+              <Glyph name="cap" size={13} /> {post.course.title}
+            </span>
+          )}
           {post.lesson && (
             <span className={styles.lessonTag}>
               <Glyph name="book" size={13} /> {post.lesson.title}

@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring } from 'react-native-reanimated';
+import { CALM } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 import { Txt } from './Txt';
 
@@ -11,7 +12,7 @@ export function Bar({ value, from = 0, tone, label, height = 20, delay = 150, ba
   const reduce = useReducedMotion();
   const v = useSharedValue(part(reduce ? value : from));
   useEffect(() => {
-    v.set(reduce ? part(value) : withDelay(delay, withSpring(part(value), { damping: 20, stiffness: 110 })));
+    v.set(reduce ? part(value) : withDelay(delay, withSpring(part(value), CALM)));
   }, [value, reduce, delay, v]);
   const fill = useAnimatedStyle(() => ({ width: `${Math.min(1, Math.max(0, v.get())) * 100}%` }));
   return (

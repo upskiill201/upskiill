@@ -1,5 +1,5 @@
 /** A rounded tile with a brand's own mark on it, for "How did you hear about Teyro?". */
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import Svg, { Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 import { color } from '~/theme/tokens';
 import { BRAND_PATHS } from './paths';
@@ -11,12 +11,14 @@ const LOOK: Record<string, { bg: string | 'gram'; fg: string; ring?: boolean }> 
   google: { bg: color.white, fg: color.brand, ring: true },
   linkedin: { bg: color.brandDeep, fg: color.white },
   'app-store': { bg: color.brand, fg: color.white },
+  'google-play': { bg: color.white, fg: color.correctDark, ring: true },
   x: { bg: color.black, fg: color.white },
 };
 
 export const hasBrand = (id: string) => id in LOOK;
 
-export function BrandTile({ id, size = 52 }: { id: string; size?: number }) {
+export function BrandTile({ id: asked, size = 52 }: { id: string; size?: number }) {
+  const id = asked === 'app-store' && Platform.OS === 'android' ? 'google-play' : asked;
   const look = LOOK[id];
   const mark = BRAND_PATHS[id];
   if (!look || !mark) return null;

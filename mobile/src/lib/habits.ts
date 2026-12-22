@@ -9,6 +9,7 @@ import type { PendingChest } from '@/lib/quests/streakChests';
 import { monthOf, shiftMonth, type CalendarData, type CalendarDay, type StreakStats } from '~/shared/streak-types';
 import type { Prize } from '~/components/celebrate/Gift';
 import { api, tz } from './api';
+import { hasCounted, withXp } from './league';
 import { keys } from './queries';
 
 // ── What each endpoint answers ──────────────────────────────────────────
@@ -95,12 +96,12 @@ export function useRecentDays(): CalendarDay[] | undefined {
   return [...(prev?.days ?? []), ...cal.days];
 }
 
-/** Is there a chest on the Quests tab ready to open? */
-export function useQuestsWaiting(): boolean {
+/** How many chests on the Quests tab are ready to open. */
+export function useQuestsWaiting(): number {
   const { data: daily } = useQuests();
   const { data: monthly } = useMonthly();
   const { data: waiting } = useWaitingChests();
-  return Boolean(daily?.missions?.some((q) => isDone(q) && !isClaimed(q)) || monthly?.milestones?.some((m) => m.claimable && !m.claimed) || waiting?.chests?.length);
+  return (daily?.missions?.filter((q) => isDone(q) && !isClaimed(q)).length ?? 0) + (monthly?.milestones?.filter((m) => m.claimable && !m.claimed).length ?? 0) + (waiting?.chests?.length ?? 0);
 }
 
 // ── Doing ───────────────────────────────────────────────────────────────
@@ -116,14 +117,40 @@ export async function openWaitingChest(id: string): Promise<QuestReward> {
 export const repairStreak = () => post<{ streakDays: number }>('/api/gamification/repair-streak', { timezoneOffset: tz() });
 export const seenResult = (weekStart: string) => post('/api/leagues/me/ack-result', { weekStart });
 
+/** The server adds XP to the league a moment after it answers, so it's asked at these times until it has. */
+const ASK_AT = [350, 900, 1800, 3500, 7000];
+
+/** XP just earned: your row moves now, and the server's board takes over once it has counted it. */
+export function useCreditLeague() {
+  const { cache, mutate } = useSWRConfig();
+  return useCallback(
+    (xp: number) => {
+      if (xp <= 0) return;
+      const before = cache.get(habitKeys.league)?.data as LeagueBoard | undefined;
+      if (before) void mutate(habitKeys.league, withXp(before, xp), { revalidate: false });
+      const ask = async (n: number) => {
+        const board = await api<LeagueBoard>(habitKeys.league).catch(() => null);
+        const last = n === ASK_AT.length - 1;
+        if (board && (last || hasCounted(board, before, xp))) return void mutate(habitKeys.league, board, { revalidate: false });
+        if (!last) setTimeout(() => void ask(n + 1), ASK_AT[n + 1] - ASK_AT[n]);
+      };
+      setTimeout(() => void ask(0), ASK_AT[0]);
+    },
+    [cache, mutate],
+  );
+}
+
 /** After a lesson, a chest or a repair: everything these screens show is asked for again. */
 export function useRefreshHabits() {
   const { mutate } = useSWRConfig();
   return useCallback(
-    () =>
+    /** Without the league when `useCreditLeague` is looking after it. */
+    ({ league = true }: { league?: boolean } = {}) =>
       Promise.all([
-        mutate((k) => typeof k === 'string' && /^\/api\/(streak|v2\/|chest|leagues)/.test(k)),
+        mutate((k) => typeof k === 'string' && /^\/api\/(streak|v2\/|chest|leagues)/.test(k) && (league || k !== habitKeys.league)),
         mutate(keys.stats()),
+        // XP lands on the board a moment later than everywhere else.
+        league && new Promise((r) => setTimeout(r, 1500)).then(() => mutate(habitKeys.league)),
       ]).then(() => undefined, () => undefined),
     [mutate],
   );

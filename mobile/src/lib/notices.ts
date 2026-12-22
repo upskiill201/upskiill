@@ -6,6 +6,8 @@ import type { ArtName } from '~/components/Art';
 import { color } from '~/theme/tokens';
 import { api } from './api';
 import { HOME } from './nav';
+import type { Sound } from './sounds';
+import { storage } from './storage';
 
 export interface Notice {
   id: string;
@@ -24,9 +26,12 @@ interface Page {
   items: Notice[];
 }
 
-const LIST = '/api/notifications?scope=learner';
+export const LIST = '/api/notifications?scope=learner';
 const UNREAD = '/api/notifications/unread-count?scope=learner';
 const NONE: Notice[] = [];
+
+const CLEARED = 'notices:cleared';
+const cleared = () => JSON.parse(storage.get(CLEARED) ?? '[]') as string[];
 
 /** About the website's own app and prices: nothing to do with someone holding this one. */
 const ELSEWHERE = new Set(['TEY_REACH', 'TEY_PRO_OFFER']);
@@ -41,10 +46,11 @@ export function useNotices() {
   const [more, setMore] = useState({ page: 1, items: NONE });
   const [loading, setLoading] = useState(false);
   const { data } = first;
+  const [gone, setGone] = useState(cleared);
   const all = useMemo(() => {
-    const seen = new Set<string>();
+    const seen = new Set<string>(gone);
     return [...(data?.items ?? []), ...more.items].filter((n) => !seen.has(n.id) && seen.add(n.id) && !ELSEWHERE.has(n.type));
-  }, [data, more.items]);
+  }, [data, more.items, gone]);
   const left = data !== undefined && data.total > more.page * data.pageSize;
 
   const loadMore = async () => {
@@ -66,7 +72,14 @@ export function useNotices() {
   }, [mutate]);
   const settle = useCallback(() => void mutate<Page>(LIST, (p) => p && { ...p, items: p.items.map((n) => ({ ...n, isRead: true })) }, { revalidate: false }), [mutate]);
 
-  return { ...first, all, left, loading, loadMore, seeAll, settle };
+  /** Swiped away: off this phone's list. The server has no way to forget one. */
+  const clear = useCallback((id: string) => {
+    const next = [id, ...cleared()].slice(0, 400);
+    storage.set(CLEARED, JSON.stringify(next));
+    setGone((g) => [id, ...g]);
+  }, []);
+
+  return { ...first, all, clear, left, loading, loadMore, seeAll, settle };
 }
 
 // ── What it says ────────────────────────────────────────────────────────
@@ -139,6 +152,34 @@ export function lookFor(type: string): { art: ArtName; tone: string } {
   if (type === 'SUPPORT_REPLY') return { art: 'lifebuoy', tone: color.red };
   const hit = LOOKS.find(([r]) => r.test(type));
   return hit ? { art: hit[1], tone: hit[2] } : { art: 'bell', tone: color.amber };
+}
+
+/** Each kind has a sound of its own, so an ear can tell who's calling. */
+export function soundFor(type: string): Sound {
+  if (/^TEY_LEAGUE/.test(type)) return 'noteLeague';
+  if (/STREAK|FREEZE|DAILY/.test(type)) return 'noteStreak';
+  if (/BUDDY|FOLLOW|CHEER|NUDGE|DUEL|SQUAD_(INVITE|JOINED)|INSPIRED|AMBASSADOR/.test(type)) return 'noteFriend';
+  if (/GOAL_MET|MILESTONE|PROGRESS|PHOTO/.test(type)) return 'noteReward';
+  if (/REPLY|COMMENT|MENTION|LIKE|COMMUNITY|HELP|ANNOUNCEMENT/.test(type)) return 'noteTalk';
+  return 'noteTey';
+}
+
+/** The one thing to do about it, right there on the row. */
+export type Act = { kind: 'accept' | 'follow'; label: string; done: string; who: string } | { kind: 'go'; label: string; to: Href };
+export function actOf(n: Notice): Act | null {
+  const to = placeOf(n.url ?? n.deepLink);
+  const who = n.actor?.id;
+  if (n.type === 'TEY_BUDDY_REQUEST') return who ? { kind: 'accept', label: 'Yes!', done: 'Friends', who } : null;
+  if (n.type === 'FOLLOW') return who ? { kind: 'follow', label: 'Follow', done: 'Following', who } : null;
+  if (/^TEY_(NETWORK_CHEER|BUDDY_LEARNED|BUDDY_ACCEPTED|NUDGE_WORKED)$/.test(n.type)) return who ? { kind: 'go', label: n.type === 'TEY_NETWORK_CHEER' ? 'Cheer back' : 'Cheer', to: { pathname: '/u/[id]', params: { id: who } } } : null;
+  if (/^TEY_(BUDDY_NUDGE|BUDDY_STREAK|STREAK_(AT_RISK|CRITICAL)|DAILY|INACTIVE|LESSON_ABANDONED|COURSE_NEAR)|^CREATOR_NUDGE$/.test(n.type)) return { kind: 'go', label: 'Learn', to: HOME };
+  if (/^TEY_LEAGUE_(PASSED|ENDING|CLIMB)$/.test(n.type)) return { kind: 'go', label: 'Race', to: '/leagues' };
+  if (!to) return null;
+  if (n.type === 'TEY_DUEL_RECEIVED') return { kind: 'go', label: 'Play', to };
+  if (/^TEY_SQUAD_INVITE$/.test(n.type)) return { kind: 'go', label: 'Join', to };
+  if (/^(REPLY|COMMENT|MENTION)$/.test(n.type)) return { kind: 'go', label: 'Reply', to };
+  if (n.type === 'TEY_HELP_REQUEST') return { kind: 'go', label: 'Help', to };
+  return null;
 }
 
 // ── Where it leads ──────────────────────────────────────────────────────

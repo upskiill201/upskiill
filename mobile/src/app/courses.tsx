@@ -8,7 +8,7 @@ import type { CatalogCourse } from '@/lib/onboarding/v3/catalog';
 import { Art } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
 import { Button } from '~/components/Button';
-import { CourseCover, topicInk } from '~/components/CourseCover';
+import { topicInk, TopicTile } from '~/components/TopicTile';
 import { Glyph } from '~/components/Glyph';
 import { Learn } from '~/components/onboarding/Learn';
 import { arrive } from '~/components/onboarding/Option';
@@ -17,11 +17,12 @@ import { Sheet } from '~/components/Sheet';
 import { TeySays } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
 import { api } from '~/lib/api';
+import { useRefreshHabits } from '~/lib/habits';
 import { haptic } from '~/lib/haptics';
 import { HOME } from '~/lib/nav';
 import { useCatalog } from '~/lib/onboarding';
 import { useChosenCourse, useEnrollments } from '~/lib/queries';
-import { play, playTap } from '~/lib/sounds';
+import { play } from '~/lib/sounds';
 import { color, shade } from '~/theme/tokens';
 
 export default function Courses() {
@@ -39,13 +40,12 @@ export default function Courses() {
   const mine = enrollments.data;
   const others = useMemo(() => catalog.data?.filter((c) => !mine?.some((e) => e.courseId === c.id)), [catalog.data, mine]);
   const seen = picked === undefined ? (others?.find((c) => c.id === see) ?? null) : picked;
-  const cover = (id: string) => catalog.data?.find((c) => c.id === id)?.thumbnailUrl;
 
   const open = (courseId: string) => {
-    haptic.press();
     choose(courseId);
     router.dismissTo(HOME);
   };
+  const refreshHabits = useRefreshHabits();
   const start = async (c: CatalogCourse) => {
     setBusy(true);
     setError(null);
@@ -53,6 +53,8 @@ export default function Courses() {
       await api(`/api/courses/${c.id}/enroll`, { method: 'POST' });
       await enrollments.mutate();
       setSeen(null);
+      // A first course gives XP, which puts you on the league's board.
+      void refreshHabits();
       haptic.success();
       play('course');
       open(c.id);
@@ -72,12 +74,12 @@ export default function Courses() {
             </Txt>
             {!mine && enrollments.error !== undefined && (
               <>
-                <TeySays pose="thinking" line="I couldn't load your courses." lineKey="error" />
+                <TeySays act="oops" line="I couldn't load your courses." lineKey="error" />
                 <Button label="Try again" onPress={() => void enrollments.mutate()} />
               </>
             )}
             {!mine && enrollments.error === undefined && <View style={styles.bone} accessibilityLabel="Loading your courses" />}
-            {mine?.length === 0 && <TeySays pose="pointing" line="Nothing here yet. Pick something below and let's go!" lineKey="none" />}
+            {mine?.length === 0 && <TeySays act="point" line="Nothing here yet. I'm not judging. Pick something below." lineKey="none" />}
             {mine?.map((e, i) => {
               const on = e.courseId === now?.courseId;
               return (
@@ -93,7 +95,7 @@ export default function Courses() {
                     onPress={() => open(e.courseId)}
                     style={styles.mine}
                   >
-                    <CourseCover course={e.course} url={cover(e.courseId)} width={96} height={96} />
+                    <TopicTile course={e.course} size={92} />
                     <View style={styles.flex}>
                       {on && (
                         <Txt size={12} weight="heavy" caps color={color.brand} maxFontSizeMultiplier={1.15}>
@@ -123,8 +125,6 @@ export default function Courses() {
               depth={5}
               label="Code anything. Run your own programs, or solve a challenge."
               onPress={() => {
-                haptic.press();
-                playTap();
                 router.push('/code');
               }}
               style={styles.code}
@@ -173,13 +173,18 @@ export default function Courses() {
       <Sheet open={seen !== null} onClose={() => setSeen(null)} label="Course">
         {seen && (
           <View style={styles.sheet}>
-            <CourseCover course={seen} url={seen.thumbnailUrl} width="100%" height={170} radius={24} />
-            <Txt size={28} weight="display" leading={1.12}>
+            <View style={styles.hero}>
+              <TopicTile course={seen} size={128} />
+            </View>
+            <Txt size={28} weight="display" center leading={1.12}>
               {seen.title}
             </Txt>
-            <Txt size={14} weight="heavy" color={topicInk(seen.category)}>
-              {seen.chapters} {seen.chapters === 1 ? 'chapter' : 'chapters'} · {seen.totalLessons} lessons
-            </Txt>
+            <View style={styles.first}>
+              <Art name="clock" size={26} />
+              <Txt size={15.5} weight="heavy" color={color.brandDeep} style={styles.flex}>
+                First lesson: {seen.firstLesson.title}. {seen.firstLesson.durationMinutes} {seen.firstLesson.durationMinutes === 1 ? 'minute' : 'minutes'}.
+              </Txt>
+            </View>
             {seen.outcomes?.slice(0, 3).map((o) => (
               <View key={o} style={styles.outcome}>
                 <Glyph name="check" size={20} strokeWidth={4} color={color.correct} />
@@ -193,7 +198,7 @@ export default function Courses() {
                 {error}
               </Txt>
             )}
-            <Button label="Start this course" busy={busy} onPress={() => void start(seen)} />
+            <Button label="Let's go" tone={topicInk(seen.category)} busy={busy} onPress={() => void start(seen)} />
           </View>
         )}
       </Sheet>
@@ -216,5 +221,7 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 4 },
   back: { width: 48, height: 46, alignItems: 'center', justifyContent: 'center' },
   sheet: { gap: 12 },
+  hero: { alignItems: 'center' },
+  first: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, backgroundColor: color.selectBg, padding: 12 },
   outcome: { flexDirection: 'row', gap: 10 },
 });

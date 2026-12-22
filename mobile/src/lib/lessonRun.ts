@@ -50,6 +50,30 @@ export function beat({ before, now, questionsLeft, questions, spotless }: BeatIn
   return null;
 }
 
+export interface CheerInput {
+  /** Right in a row now, this one included. */
+  run: number;
+  /** An earlier miss, put right. */
+  fixing: boolean;
+  /** The answer before this one was a miss. */
+  afterMiss: boolean;
+  /** The longest run this phone had seen before this one. */
+  best: number;
+  /** Questions still to come on the first pass. */
+  questionsLeft: number;
+  spotless: boolean;
+  questions: number;
+}
+/** What's special about this right answer. Null when it's simply right. */
+export function cheer(c: CheerInput): string | null {
+  if (c.fixing) return null;
+  if (c.questionsLeft === 1 && c.spotless && c.questions >= PERFECT_MIN) return 'One from perfect!';
+  if (c.questionsLeft === 0 && c.spotless && c.questions >= PERFECT_MIN) return 'Every single one!';
+  if (c.afterMiss) return "And you're back!";
+  if (c.best >= 3 && c.run === c.best + 1) return 'Longest run on this phone!';
+  return null;
+}
+
 /** Which of the rising notes a step plays: low at the start of a phase, always the top one at its end. */
 export const STEP_NOTES = 8;
 export const stepNote = (done: number, of: number) => Math.max(1, Math.min(STEP_NOTES, Math.ceil((done / Math.max(1, of)) * STEP_NOTES)));

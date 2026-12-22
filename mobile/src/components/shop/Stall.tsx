@@ -61,7 +61,7 @@ export function Stall() {
         ))}
         <View style={styles.back} />
         <View style={styles.tey}>
-          <Tey pose="waving" size={128} />
+          <Tey act="hey" size={128} />
         </View>
         <View style={[styles.goods, { left: 22 }]}>
           <Potion size={46} />

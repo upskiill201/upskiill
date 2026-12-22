@@ -1,13 +1,14 @@
 /** A friend, up close: how they're doing today, and the two things to do about it. */
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { Art } from '~/components/Art';
 import { Button } from '~/components/Button';
 import { Face } from '~/components/Face';
 import { Glyph } from '~/components/Glyph';
 import { LoadFailed } from '~/components/LoadFailed';
 import { Sheet } from '~/components/Sheet';
+import { Tap } from '~/components/Tap';
 import { TeySays } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
 import { haptic } from '~/lib/haptics';
@@ -68,7 +69,7 @@ function Body({ buddy: b, frame, onClose }: { buddy: Buddy; frame?: string | nul
         />
       ) : null}
       <Button kind={b.canNudge ? 'quiet' : 'solid'} label="Challenge to a duel" onPress={() => setDueling(true)} />
-      <Pressable
+      <Tap
         accessibilityRole="button"
         onPress={() => {
           onClose();
@@ -79,7 +80,7 @@ function Body({ buddy: b, frame, onClose }: { buddy: Buddy; frame?: string | nul
         <Txt weight="heavy" color={color.brandDeep}>
           See their profile
         </Txt>
-      </Pressable>
+      </Tap>
     </View>
   );
 }
@@ -111,20 +112,19 @@ export function DuelPick({ who, onClose }: { who: Person; onClose: () => void })
         </View>
       ) : data.lessons.length === 0 ? (
         <>
-          <TeySays pose="thinking" lineKey="none" line={`You and ${name} haven't finished the same lesson yet. Once you have, you can duel on it.`} />
+          <TeySays act="hmm" lineKey="none" line={`You and ${name} haven't finished the same lesson yet. Once you have, you can duel on it.`} />
           <Button label="Got it" onPress={onClose} />
         </>
       ) : (
         <ScrollView style={styles.list} showsVerticalScrollIndicator={false}>
           {data.lessons.map((l) => (
-            <Pressable
+            <Tap
               key={l.lessonId}
               accessibilityRole="button"
               accessibilityLabel={`${l.title}, from ${l.courseTitle}`}
               disabled={busy !== null}
               onPress={() =>
                 void run(l.lessonId, async () => {
-                  haptic.press();
                   const { id } = await startDuel(who.id, l.lessonId);
                   refresh();
                   onClose();
@@ -142,7 +142,7 @@ export function DuelPick({ who, onClose }: { who: Person; onClose: () => void })
                 </Txt>
               </View>
               {busy === l.lessonId ? <ActivityIndicator color={color.brand} /> : <Glyph name="chevron" size={18} color={color.brand} />}
-            </Pressable>
+            </Tap>
           ))}
         </ScrollView>
       )}

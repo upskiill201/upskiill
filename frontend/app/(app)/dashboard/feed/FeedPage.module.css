@@ -284,18 +284,6 @@
   flex-shrink: 0;
 }
 
-.railThumbFallback {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  background: var(--fd-blue);
-  color: var(--fd-on);
-  font-weight: 900;
-}
-
 .railItemMain {
   flex: 1;
   min-width: 0;
@@ -488,17 +476,6 @@ a.friendRow:hover {
 .stripThumb {
   border-radius: 50%;
   object-fit: cover;
-}
-
-.stripThumbFallback {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--fd-blue);
-  color: var(--fd-on);
-  font-weight: 900;
 }
 
 .stripName {

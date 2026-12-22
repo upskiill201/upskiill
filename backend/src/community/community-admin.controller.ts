@@ -20,8 +20,8 @@ class UpdateCommunityDto {
 }
 
 /**
- * The creator studio's community admin. Every route also checks, per
- * community, that the caller is its creator (or a platform admin).
+ * The creator studio's community admin, one course at a time (`?course=`).
+ * Every route also checks the caller teaches it (or is a platform admin).
  */
 @Controller('communities')
 @Roles(Role.INSTRUCTOR, Role.ADMIN)
@@ -35,19 +35,26 @@ export class CommunityAdminController {
   }
 
   @Get(':id/manage/posts')
-  queue(@Req() req: any, @Param('id') id: string, @Query('tab') tab?: string, @Query('page') page?: string) {
-    return this.admin.queue(req.user, id, tab ?? 'questions', page ? Number(page) || 1 : 1);
+  queue(
+    @Req() req: any,
+    @Param('id') id: string,
+    @Query('course') course?: string,
+    @Query('tab') tab?: string,
+    @Query('page') page?: string,
+  ) {
+    return this.admin.queue(req.user, id, course, tab ?? 'questions', page ? Number(page) || 1 : 1);
   }
 
   @Get(':id/manage/members')
   members(
     @Req() req: any,
     @Param('id') id: string,
+    @Query('course') course?: string,
     @Query('search') search?: string,
     @Query('filter') filter?: string,
     @Query('page') page?: string,
   ) {
-    return this.admin.members(req.user, id, { search, filter, page: page ? Number(page) || 1 : 1 });
+    return this.admin.members(req.user, id, course, { search, filter, page: page ? Number(page) || 1 : 1 });
   }
 
   @Post(':id/members/:userId/mute')

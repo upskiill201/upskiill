@@ -66,7 +66,7 @@ export const TOUR_STEPS: TourStep[] = [
     route: '/dashboard/feed',
     target: 'nav-community',
     title: 'Community',
-    body: 'Learn with others. Ask questions and cheer on your classmates. You unlock your seat after your first two lessons.',
+    body: 'Learn with others. Ask questions and cheer on your classmates. You’re in the moment you start a course.',
     tey: 'cheering',
   },
   {

@@ -15,6 +15,7 @@ import { haptic } from '~/lib/haptics';
 import { leagueTone, resultWords } from '~/lib/league';
 import { play } from '~/lib/sounds';
 import { say } from '~/lib/voice';
+import { wild, lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 export function WeekOver({ result, onDone }: { result: WeekResult; onDone: () => void }) {
@@ -39,20 +40,20 @@ export function WeekOver({ result, onDone }: { result: WeekResult; onDone: () =>
   const tier = landed ? result.toTier : result.league;
   const tone = leagueTone(tier);
   return (
-    <Stage corner={landed && isShareableLeague(result.rank, result.outcome) && <ShareButton card={{ kind: 'LEAGUE', weekStart: result.weekStart.slice(0, 10) }} tone={tone} />} tone={tone} at={0.4} says={landed ? { line: spoken, pose: words.good ? 'cheering' : 'thinking', wait: 800 } : undefined} footer={<Button kind="inverted" tone={tone} label={words.good ? 'Start the new week' : 'Win it back'} onPress={onDone} />}>
+    <Stage corner={landed && isShareableLeague(result.rank, result.outcome) && <ShareButton card={{ kind: 'LEAGUE', weekStart: result.weekStart.slice(0, 10) }} tone={tone} />} tone={tone} at={0.4} says={landed ? { line: spoken, act: words.good ? 'yes' : 'sad', wait: 800 } : undefined} footer={<Button kind="inverted" tone={tone} label={words.good ? 'Start the new week' : 'Win it back'} onPress={onDone} />}>
       {landed && words.good && <Confetti pieces={60} top={0.32} />}
       <Txt size={17} weight="heavy" center color={color.onColorSoft}>
         Last week&apos;s league
       </Txt>
       <View style={[styles.trophy, { height: size * 1.25 }]}>
-        <Animated.View key={tier} entering={ZoomIn.springify().damping(9).stiffness(140)} exiting={ZoomOut.duration(160)}>
+        <Animated.View key={tier} entering={wild(ZoomIn)} exiting={ZoomOut.duration(160)}>
           <OnPodium size={size} tone={tone}>
             <Trophy tier={tier} size={size} />
           </OnPodium>
         </Animated.View>
       </View>
       {landed && (
-        <Animated.View entering={FadeInDown.delay(180).springify().damping(13)} style={styles.words}>
+        <Animated.View entering={lively(FadeInDown.delay(180))} style={styles.words}>
           <Title size={38} tone={tone}>
             {words.title}
           </Title>

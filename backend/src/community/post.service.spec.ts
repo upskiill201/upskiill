@@ -80,6 +80,13 @@ describe('PostService', () => {
       lesson: {
         findFirst: jest.fn().mockResolvedValue(null),
       },
+      course: { findUnique: jest.fn().mockResolvedValue(null) },
+      enrollment: {
+        findMany: jest.fn().mockResolvedValue([
+          { course: { id: 'course-ai', title: 'Use AI well', category: 'AI' } },
+          { course: { id: 'course-1', title: 'Python', category: 'Coding' } },
+        ]),
+      },
     };
     emitter = { emit: jest.fn() };
 
@@ -92,12 +99,15 @@ describe('PostService', () => {
           useValue: {
             assertMember: jest
               .fn()
-              .mockResolvedValue({ membership: { role: 'MEMBER' }, isModerator: false }),
-            assertModerator: jest.fn().mockResolvedValue({}),
-            getCommunityById: jest.fn().mockResolvedValue({ id: communityId, courseId: 'course-1' }),
-            getCommunityByCourseId: jest.fn(),
+              .mockResolvedValue({
+                community: { id: communityId, topic: 'coding' },
+                membership: { role: 'MEMBER' },
+                isModerator: false,
+                teaches: [],
+              }),
             assertCanWrite: jest.fn(),
-            creatorIdOf: jest.fn().mockResolvedValue('creator-1'),
+            teachersOf: jest.fn().mockResolvedValue(new Set(['creator-1'])),
+            assertCanModerate: jest.fn().mockResolvedValue({}),
           },
         },
         { provide: EventEmitter2, useValue: emitter },
@@ -108,6 +118,47 @@ describe('PostService', () => {
   });
 
   afterEach(() => jest.clearAllMocks());
+
+  describe('createPost — which course it is about', () => {
+    const post = (dto: object, who?: object) => {
+      const tx = makeTx();
+      prisma.$transaction.mockImplementation((cb) => cb(tx));
+      if (who) {
+        (service as any).communityService.assertMember.mockResolvedValue({
+          community: { id: communityId, topic: 'coding' },
+          membership: { role: 'MEMBER' },
+          isModerator: false,
+          teaches: [],
+          ...who,
+        });
+      }
+      return service
+        .createPost(communityId, { id: 'learner-1' }, { contentText: 'Hi', ...dto } as any)
+        .then(() => tx.post.create.mock.calls[0][0].data);
+    };
+
+    it('takes the latest course they study in this topic', async () => {
+      expect((await post({})).courseId).toBe('course-1');
+    });
+
+    it('takes a lesson’s own course, and refuses a lesson from another topic', async () => {
+      const lesson = (category: string) => ({
+        id: 'l1',
+        section: { course: { id: 'course-9', title: 'JavaScript', category } },
+      });
+      prisma.lesson.findFirst.mockResolvedValue(lesson('Coding'));
+      expect(await post({ lessonId: 'l1' })).toMatchObject({ courseId: 'course-9', lessonId: 'l1' });
+      prisma.lesson.findFirst.mockResolvedValue(lesson('Personal Finance'));
+      await expect(post({ lessonId: 'l1' })).rejects.toThrow(BadRequestException);
+    });
+
+    it('a teacher announces to their own course, never to someone else’s', async () => {
+      const teacher = { teaches: ['course-7'] };
+      expect((await post({ postType: 'ANNOUNCEMENT' }, teacher)).courseId).toBe('course-7');
+      await expect(post({ postType: 'ANNOUNCEMENT', courseId: 'course-1' }, teacher)).rejects.toThrow(ForbiddenException);
+      await expect(post({ postType: 'ANNOUNCEMENT' }, { teaches: [] })).rejects.toThrow(ForbiddenException);
+    });
+  });
 
   describe('createPost — XP daily caps', () => {
     it('pays the first two posts of the day and reports XP earned', async () => {
@@ -150,7 +201,7 @@ describe('PostService', () => {
     it('skips rewards for creators without a student profile', async () => {
       (service as any).communityService.assertMember = jest.fn().mockResolvedValue({
         membership: { role: 'ADMIN' },
-        isModerator: true,
+        isModerator: true, teaches: [], community: { id: communityId, topic: 'coding' },
       });
       const tx = makeTx({
         studentProfile: { findUnique: jest.fn().mockResolvedValue(null) },
@@ -179,7 +230,7 @@ describe('PostService', () => {
     it('allows ANNOUNCEMENT when the caller is a moderator', async () => {
       (service as any).communityService.assertMember = jest.fn().mockResolvedValue({
         membership: { role: 'ADMIN' },
-        isModerator: true,
+        isModerator: true, teaches: [], community: { id: communityId, topic: 'coding' },
       });
       const tx = makeTx({
         studentProfile: { findUnique: jest.fn().mockResolvedValue(null) },
@@ -291,7 +342,7 @@ describe('PostService', () => {
       prisma.post.findUnique.mockResolvedValue({
         id: 'p1', communityId, status: 'ACTIVE', userId: 'someone-else',
       });
-      (service as any).communityService.assertModerator = jest
+      (service as any).communityService.assertCanModerate = jest
         .fn()
         .mockRejectedValue(new ForbiddenException());
 

@@ -1,7 +1,9 @@
 import { forwardRef, useState, type ComponentRef } from 'react';
-import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { Tap } from '~/components/Tap';
 import { color, font } from '~/theme/tokens';
 import { Glyph } from './Glyph';
+import { snug } from './Txt';
 
 export interface FieldProps extends TextInputProps {
   label: string;
@@ -33,12 +35,12 @@ export const Field = forwardRef<ComponentRef<typeof TextInput>, FieldProps>(func
           setOn(false);
           rest.onBlur?.(e);
         }}
-        style={[styles.input, on && styles.on, secret && styles.secret, big && styles.big, style]}
+        style={[styles.input, snug, on && styles.on, secret && styles.secret, big && styles.big, style]}
       />
       {secret && (
-        <Pressable accessibilityRole="button" accessibilityLabel={show ? 'Hide password' : 'Show password'} onPress={() => setShow((s) => !s)} style={styles.eye}>
+        <Tap accessibilityRole="button" accessibilityLabel={show ? 'Hide password' : 'Show password'} onPress={() => setShow((s) => !s)} style={styles.eye}>
           <Glyph name={show ? 'eyeOff' : 'eye'} size={24} strokeWidth={2.4} color={color.textSecondary} />
-        </Pressable>
+        </Tap>
       )}
     </View>
   );

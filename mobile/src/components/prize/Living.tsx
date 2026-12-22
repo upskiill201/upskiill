@@ -1,8 +1,9 @@
 /** Turns a prize slowly in the light, with glints that come and go. */
 import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import Svg from 'react-native-svg';
+import { useStill } from '~/lib/still';
 import { color } from '~/theme/tokens';
 import { Spark } from './kit';
 
@@ -28,18 +29,21 @@ export function Glint({ left, top, size, wait, across }: { left: number; top: nu
 }
 
 export function Living({ size, children }: { size: number; children: ReactNode }) {
-  const reduce = useReducedMotion();
+  const still = useStill();
   const t = useSharedValue(0);
   useEffect(() => {
-    if (reduce) return;
+    if (still) {
+      t.set(withTiming(0));
+      return;
+    }
     const turn = (to: number, duration: number) => withTiming(to, { duration, easing: Easing.inOut(Easing.sin) });
     t.set(withSequence(turn(1, 1100), withRepeat(turn(-1, 2200), -1, true)));
-  }, [reduce, t]);
+  }, [still, t]);
   const sway = useAnimatedStyle(() => ({ transform: [{ perspective: 600 }, { rotateY: `${t.get() * 16}deg` }, { translateY: Math.abs(t.get()) * -size * 0.015 }] }));
   return (
     <View accessible={false}>
       <Animated.View style={sway}>{children}</Animated.View>
-      {!reduce && GLINTS.map((g) => <Glint key={g.wait} {...g} across={size} />)}
+      {!still && GLINTS.map((g) => <Glint key={g.wait} {...g} across={size} />)}
     </View>
   );
 }

@@ -992,8 +992,41 @@ export const Art = memo(function Art({ name, size = 56 }: { name: ArtName; size?
 });
 
 /** The drawing for a learning topic, from the course's category name. */
+/** Subjects with a drawing of their own, so two topics side by side never look the same. */
+const SUBJECT: [RegExp, ArtName][] = [
+  [/machine learning/, 'chip'],
+  [/agent/, 'gear'],
+  [/everyday|productiv/, 'calendar'],
+  [/react native|mobile app/, 'phone'],
+  [/\bsql\b|database/, 'search'],
+  [/data science|analy|statistic/, 'chart'],
+  [/\bgit/, 'signpost'],
+  [/\bhtml|\bcss|website/, 'laptop'],
+  [/typescript/, 'shield'],
+  [/javascript/, 'rocket'],
+  [/not rich|psycholog/, 'brain'],
+  [/work for you|invest/, 'sprout'],
+  [/budget|saving/, 'piggy'],
+  [/debt/, 'linkBroken'],
+  [/profit|cash flow/, 'chart'],
+  [/pric/, 'coin'],
+  [/validat|idea/, 'bulb'],
+  [/influence/, 'people'],
+  [/interview/, 'door'],
+  [/hired|resume|\bcv\b/, 'clipboard'],
+  [/promot|get ahead/, 'trophy'],
+  [/speak|ceo/, 'mic'],
+  [/writ/, 'envelope'],
+  [/feedback|difficult|hard conversation|keep.* peace/, 'shield'],
+  [/motivat/, 'rocket'],
+  [/expectation|goal/, 'target'],
+  [/without/, 'compass'],
+  [/time|focus/, 'hourglass'],
+];
+
 export function topicArt(category: string): ArtName {
   const c = category.toLowerCase();
+  for (const [words, art] of SUBJECT) if (words.test(c)) return art;
   if (/\bai\b|artificial|machine|intelligence|prompt/.test(c)) return 'spark';
   if (/cod|program|develop|web|software|python|javascript/.test(c)) return 'code';
   if (/data|analytic|statistic/.test(c)) return 'pie';

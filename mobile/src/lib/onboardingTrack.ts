@@ -17,16 +17,20 @@ export const SITE_STEP: Record<Step, { id: string; index: number; key?: string }
   welcome: { id: 'welcome', index: 1 },
   learn: { id: 'learn', index: 3, key: 'courseId' },
   name: { id: 'name', index: 4 },
-  source: { id: 'source', index: 5, key: 'source' },
+  // The app's own screens that show instead of ask; the website has none.
+  race: { id: 'app-race', index: 5 },
   goal: { id: 'goal', index: 6, key: 'goal' },
   level: { id: 'experience', index: 7, key: 'experienceLevel' },
+  crew: { id: 'app-friends', index: 8 },
   pace: { id: 'daily', index: 8, key: 'dailyCommitment' },
-  time: { id: 'reminder-time', index: 11, key: 'preferredTime' },
+  able: { id: 'outcome', index: 9 },
   plan: { id: 'commit', index: 12, key: 'committed' },
   test: { id: 'placement', index: 17 },
   lesson: { id: 'lesson', index: 14 },
   streak: { id: 'taste-done', index: 15 },
   gift: { id: 'chest', index: 18 },
+  // Asked after the gift here, so nobody has to answer it before their first lesson.
+  source: { id: 'source', index: 18, key: 'source' },
   save: { id: 'save', index: 19 },
 };
 
@@ -104,6 +108,7 @@ export const SOURCES: { id: string; label: string }[] = [
   { id: 'friend', label: 'A friend' },
   { id: 'x', label: 'X' },
   { id: 'linkedin', label: 'LinkedIn' },
-  { id: 'app-store', label: 'App Store' },
+  // One answer for HQ: the store this phone gets its apps from.
+  { id: 'app-store', label: Platform.OS === 'android' ? 'Google Play' : 'App Store' },
   { id: 'other', label: 'Other' },
 ];

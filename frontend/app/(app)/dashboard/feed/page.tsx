@@ -17,7 +17,9 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import useSWR from 'swr';
+import { Art } from '@/components/art/Art';
 import { Glyph } from '@/components/art/Glyph';
+import { topicArt } from '@/lib/courses/topicArt';
 import { useRouter, useSearchParams } from 'next/navigation';
 import FriendsFeed from '@/components/network/FriendsFeed';
 import { useHydrated } from '@/components/studio/useHydrated';
@@ -140,15 +142,11 @@ function FeedPageInner() {
           {communities.map((c) => (
             <Link
               key={c.id}
-              href={`/dashboard/community/${c.course?.id ?? ''}`}
+              href={`/dashboard/community/${c.course?.id ?? c.topic}`}
               className={styles.stripChip}
               onClick={() => playSound('navTap', 2)}
             >
-              {c.course?.thumbnailUrl ? (
-                <Image src={c.course.thumbnailUrl} alt="" width={34} height={34} className={styles.stripThumb} />
-              ) : (
-                <span className={styles.stripThumbFallback}>{c.name.charAt(0)}</span>
-              )}
+              <Art name={topicArt(c.topic)} size={34} />
               <span className={styles.stripName}>{c.name}</span>
             </Link>
           ))}
@@ -264,15 +262,11 @@ function FeedPageInner() {
               {communities.slice(0, 6).map((c) => (
                 <Link
                   key={c.id}
-                  href={`/dashboard/community/${c.course?.id ?? ''}`}
+                  href={`/dashboard/community/${c.course?.id ?? c.topic}`}
                   className={styles.railItem}
                   onClick={() => playSound('navTap', 2)}
                 >
-                  {c.course?.thumbnailUrl ? (
-                    <Image src={c.course.thumbnailUrl} alt="" width={40} height={40} className={styles.railThumb} />
-                  ) : (
-                    <span className={styles.railThumbFallback}>{c.name.charAt(0)}</span>
-                  )}
+                  <Art name={topicArt(c.topic)} size={40} />
                   <div className={styles.railItemMain}>
                     <div className={styles.railItemTitle}>{c.name}</div>
                     <div className={styles.railItemSub}>

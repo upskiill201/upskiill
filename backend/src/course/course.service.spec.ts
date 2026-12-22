@@ -102,9 +102,8 @@ describe('CourseService', () => {
         // the module — the service has effectively been untested since.
         {
           provide: CommunityService,
-          // Seats the learner into the course community after their 2nd
-          // lesson; fire-and-forget from the completion path.
-          useValue: { seatAfterSecondLesson: jest.fn().mockResolvedValue(undefined) },
+          // The one-time community welcome, from the completion path.
+          useValue: { welcomeAfterLesson: jest.fn().mockResolvedValue(undefined) },
         },
         {
           provide: ShopService,

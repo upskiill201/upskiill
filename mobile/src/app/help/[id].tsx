@@ -1,7 +1,7 @@
 /** One conversation with the people at Teyro. */
 import { useLocalSearchParams } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackButton, TopStrip } from '~/components/BackButton';
@@ -40,7 +40,7 @@ export default function Conversation() {
     });
 
   return (
-    <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={styles.page} behavior="padding">
       <ScrollView
         ref={scroll}
         keyboardShouldPersistTaps="handled"
@@ -63,7 +63,7 @@ export default function Conversation() {
               <Animated.View key={r.id} entering={FadeInDown.duration(200)} style={r.fromTeyro ? styles.theirs : styles.mine} accessible>
                 {r.fromTeyro && (
                   <View style={styles.tey}>
-                    <Tey pose="cheering" size={38} still />
+                    <Tey act="chill" size={38} />
                   </View>
                 )}
                 <View style={styles.shrink}>
@@ -78,11 +78,11 @@ export default function Conversation() {
                 </View>
               </Animated.View>
             ))}
-            {t.status === 'OPEN' && <TeySays pose="cheering" lineKey="got" line="We got it! Someone at Teyro will read this and answer right here. I'll put it in your news." />}
-            {t.status === 'CLOSED' && <TeySays pose="waving" lineKey="solved" line="Solved! If it comes back, write here and we'll pick it up again." />}
+            {t.status === 'OPEN' && <TeySays act="nice" lineKey="got" line="We got it! Someone at Teyro will read this and answer right here. I'll put it in your news." />}
+            {t.status === 'CLOSED' && <TeySays act="hey" lineKey="solved" line="Solved! If it comes back, write here and we'll pick it up again." />}
           </>
         ) : gone ? (
-          <TeySays pose="thinking" lineKey="gone" line="I can't find that message any more." />
+          <TeySays act="oops" lineKey="gone" line="I can't find that message any more." />
         ) : error ? (
           <LoadFailed line="I couldn't open this. Check your connection?" busy={isValidating} onRetry={() => void mutate()} />
         ) : (

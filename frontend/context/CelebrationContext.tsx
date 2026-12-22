@@ -275,6 +275,7 @@ export type CelebrationScene =
        */
       kind: 'COMMUNITY_WELCOME';
       communityId: string;
+      topic: string;
       courseId: string;
       name: string;
       courseTitle: string;

@@ -1,13 +1,14 @@
 /** The streak: today's flame, the week, the next chest, the calendar and what protects it. */
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { Easing, FadeInDown, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { yesterdayWasFrozen } from '@/lib/streak/week';
 import { Art } from '~/components/Art';
 import { Bar } from '~/components/Bar';
 import { Button } from '~/components/Button';
+import { Tap } from '~/components/Tap';
 import { Streak } from '~/components/celebrate/Streak';
 import { Glyph } from '~/components/Glyph';
 import { LoadFailed } from '~/components/LoadFailed';
@@ -19,10 +20,10 @@ import { Week } from '~/components/streak/Week';
 import { ChestArt, SocietyCrest } from '~/components/prize/Honors';
 import { Txt } from '~/components/Txt';
 import { daysWord, useRecentDays, useRefreshHabits, useStreak } from '~/lib/habits';
-import { haptic } from '~/lib/haptics';
 import { HOME } from '~/lib/nav';
-import { play, playTap } from '~/lib/sounds';
+import { play } from '~/lib/sounds';
 import { ART } from '~/theme/art';
+import { calm } from '~/theme/motion';
 import { color, mix, shade } from '~/theme/tokens';
 
 const LIT = shade(ART.o, 88);
@@ -81,7 +82,7 @@ export default function StreakScreen() {
           {/* Pulling down shows more of the same colour, not white. */}
           <View style={[styles.above, { backgroundColor: ground }]} />
           <Flame state={state} />
-          <Animated.View entering={FadeInDown.springify().damping(12).stiffness(170)} accessible accessibilityLabel={`${streak} day streak`}>
+          <Animated.View entering={calm(FadeInDown)} accessible accessibilityLabel={`${streak} day streak`}>
             <Txt size={96} weight="display" center leading={1.05} color={color.white} maxFontSizeMultiplier={1}>
               {data ? streak : '–'}
             </Txt>
@@ -155,19 +156,18 @@ export default function StreakScreen() {
                     Each one covers a day you miss.
                   </Txt>
                   {data.freezesAvailable < slots && (
-                    <Pressable
+                    <Tap
                       accessibilityRole="button"
                       hitSlop={10}
+                      sound="next"
                       onPress={() => {
-                        haptic.tap();
-                        play('next');
                         router.push('/shop');
                       }}
                     >
                       <Txt size={14.5} weight="heavy" color={color.brandDark}>
                         Get one
                       </Txt>
-                    </Pressable>
+                    </Tap>
                   )}
                 </View>
                 <View style={[styles.card, styles.flex, styles.small]} accessible accessibilityLabel={`Longest streak: ${daysWord(data.longestStreak)}`}>
@@ -196,18 +196,17 @@ export default function StreakScreen() {
           )}
         </View>
       </ScrollView>
-      <Pressable
+      <Tap
         accessibilityRole="button"
         accessibilityLabel="Back"
+        sound="back"
         onPress={() => {
-          haptic.tap();
-          playTap('back');
           router.back();
         }}
         style={[styles.back, { top: insets.top + 6, backgroundColor: mix(color.ink, 30, ground) }]}
       >
         <Glyph name="back" size={24} color={color.white} />
-      </Pressable>
+      </Tap>
       <Modal visible={repaired !== null} animationType="fade">
         {repaired !== null && <Streak days={repaired} todayDone={false} line="Good as new. One lesson today keeps it going." onDone={() => setRepaired(null)} />}
       </Modal>

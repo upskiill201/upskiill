@@ -12,14 +12,14 @@ export class CommunityController {
   ) {}
 
   /**
-   * GET /communities/course/:courseId — community landing payload
-   * (identity, stats, my role, members preview). Visiting also lazily seats
-   * eligible learners who enrolled before this feature existed.
+   * GET /communities/course/:courseId — the community of the course's topic
+   * (identity, stats, my role, members preview). Also takes a topic id
+   * ("coding"). Visiting seats anyone who belongs there but isn't in yet.
    */
   @Get('course/:courseId')
   async getCommunityByCourse(@Req() req: any, @Param('courseId') courseId: string) {
     const community = await this.communityService.getCommunityByCourseId(courseId);
-    return this.communityService.getOverview(community.id, req.user.id as string, req.user.role);
+    return this.communityService.getOverview(community.id, req.user.id as string, req.user.role, community.course);
   }
 
   /**
@@ -45,7 +45,7 @@ export class CommunityController {
     const community = await this.communityService.getCommunityByCourseId(courseId);
 
     const [overview, posts, leaderboard] = await Promise.all([
-      this.communityService.getOverview(community.id, userId, role),
+      this.communityService.getOverview(community.id, userId, role, community.course),
       this.postService.listPosts(
         community.id,
         { id: userId, role },

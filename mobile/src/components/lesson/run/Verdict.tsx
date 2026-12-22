@@ -12,6 +12,7 @@ import { InlineText } from '~/components/RichText';
 import { Tey } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
 import { heatOf } from '~/lib/lessonRun';
+import { lively, wild, CALM, WILD } from '~/theme/motion';
 import { color, mix } from '~/theme/tokens';
 import { HEAT } from './heat';
 
@@ -31,7 +32,7 @@ export function VerdictPanel({ verdict, bottom, onNext }: { verdict: Verdict; bo
   const tone = right ? color.correct : verdict.kind === 'wrong' ? color.wrong : color.brand;
   return (
     <Animated.View
-      entering={SlideInDown.springify().damping(right ? 19 : 26).stiffness(320)}
+      entering={lively(SlideInDown)}
       exiting={SlideOutDown.duration(150)}
       style={[styles.panel, { paddingBottom: bottom + 12, backgroundColor: right ? color.correctBg : verdict.kind === 'wrong' ? color.wrongBg : color.band }]}
       accessibilityLiveRegion="assertive"
@@ -41,8 +42,8 @@ export function VerdictPanel({ verdict, bottom, onNext }: { verdict: Verdict; bo
         <Txt size={26} weight="display" leading={1.15} color={ink} style={styles.flex}>
           {verdict.title}
         </Txt>
-        <Animated.View entering={ZoomIn.delay(140).springify().damping(9)} style={styles.tey}>
-          <Tey pose={right ? 'cheering' : 'thinking'} size={72} still={!right} />
+        <Animated.View entering={wild(ZoomIn.delay(140))} style={styles.tey}>
+          <Tey act={!right ? (verdict.kind === 'skip' ? 'sulk' : 'oops') : verdict.aim && verdict.aim.run >= 3 ? 'fire' : 'nice'} size={84} />
         </Animated.View>
       </View>
       {verdict.body && (
@@ -68,7 +69,7 @@ function Mark({ tone, glyph, party }: { tone: string; glyph: 'check' | 'close' |
   const s = useSharedValue(reduce ? 1 : 0);
   useEffect(() => {
     if (reduce) return;
-    s.set(withDelay(60, withSpring(1, { damping: 13, stiffness: 260 })));
+    s.set(withDelay(60, withSpring(1, CALM)));
     t.set(withDelay(110, withTiming(1, { duration: 520, easing: Easing.out(Easing.cubic) })));
   }, [reduce, s, t]);
   const pop = useAnimatedStyle(() => ({ transform: [{ scale: s.get() }, { rotate: `${(1 - s.get()) * -50}deg` }] }));
@@ -112,7 +113,7 @@ function Pip({ on, fresh, heat }: { on: boolean; fresh: boolean; heat: 1 | 2 | 3
   const reduce = useReducedMotion();
   const s = useSharedValue(1);
   useEffect(() => {
-    if (fresh && !reduce) s.set(withDelay(330, withSequence(withTiming(1.6, { duration: 110 }), withSpring(1, { damping: 7 }))));
+    if (fresh && !reduce) s.set(withDelay(330, withSequence(withTiming(1.6, { duration: 110 }), withSpring(1, WILD))));
   }, [fresh, reduce, s]);
   const pop = useAnimatedStyle(() => ({ transform: [{ scale: s.get() }] }));
   const { fire, core } = HEAT[heat];

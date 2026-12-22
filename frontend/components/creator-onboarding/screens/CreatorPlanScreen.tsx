@@ -3,7 +3,7 @@
 /**
  * "Here's your plan" — everything the creator told Tey, turned into what
  * happens next. Every line is a fact about how Teyro works today (paid from
- * the Teyro Pro pool by minutes, the community after two lessons, the
+ * the Teyro Pro pool by minutes, the community on enrolling, the
  * four-phase lesson) plus a pace estimate from their weekly hours. Rows land
  * one by one with a climbing tick.
  */
@@ -49,8 +49,8 @@ const GOAL_LINE: Record<CreatorGoal, { glyph: GlyphName; title: string; text: st
   },
   community: {
     glyph: 'users',
-    title: 'Your own community',
-    text: 'Every course gets a community. Learners join after their second lesson, and you run it.',
+    title: 'A community for your learners',
+    text: 'Learners join their topic’s community the day they enroll, and their questions come to you.',
   },
 };
 

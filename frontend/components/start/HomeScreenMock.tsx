@@ -33,7 +33,7 @@ export function HomeScreenMock({ landed = false, compact = false }: { landed?: b
                 animate={{ y: 0, scale: 1, opacity: 1 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 13, delay: 0.5 }}
               >
-                <Image src="/Icons/icon-192.png" alt="" width={96} height={96} priority />
+                <Image src="/Icons/tey-look-192.png" alt="" width={96} height={96} priority />
                 {!reduce && (
                   <motion.span
                     className={styles.ring}

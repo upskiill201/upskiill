@@ -1,8 +1,9 @@
 'use client';
 
 /**
- * CommunityWelcomeScene — the learner's first look at their course community,
- * played once, the moment their second completed lesson earns them a seat.
+ * CommunityWelcomeScene — the learner's first look at their topic's community. They
+ * joined when they enrolled; this plays once, after the first lesson they
+ * finish from then on.
  *
  * This is the only scene in the engine that is a short *flow* rather than a
  * single beat, and deliberately so: a community is the one reward that means
@@ -22,7 +23,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
+import { Art } from '@/components/art/Art';
 import { Glyph } from '@/components/art/Glyph';
+import { topicArt } from '@/lib/courses/topicArt';
 import Avatar from '@/components/ui/Avatar';
 import PostTypeArt from '@/components/community/PostTypeArt';
 import { categoryLabel } from '@/components/community/PostCard';
@@ -60,7 +63,7 @@ const REASONS: Array<{
     title: 'To get unstuck',
     sub: 'Ask when something does not click',
     reply:
-      'Post it as a Question. People who hit the same wall two lessons ago answer fastest — and every lesson has a "Discuss this lesson" button that files your question in the right place.',
+      'Post it as a Question. People who hit the same wall last week answer fastest — and every lesson has a "Discuss this lesson" button that files your question in the right place.',
   },
   {
     id: 'win',
@@ -186,13 +189,9 @@ export default function CommunityWelcomeScene({ scene, onAdvance }: Props) {
             transition={{ type: 'spring', stiffness: 220, damping: 18 }}
             style={{ width: '100%', height: '100%' }}
           >
-            {scene.thumbnailUrl ? (
-              /* eslint-disable-next-line @next/next/no-img-element -- course
-                 thumbnails are arbitrary S3/CloudFront keys. */
-              <img className={local.coverTile} src={scene.thumbnailUrl} alt="" />
-            ) : (
-              <div className={local.coverFallback}>{scene.name.charAt(0).toUpperCase()}</div>
-            )}
+            <div className={local.coverFallback}>
+              <Art name={topicArt(scene.topic)} size={120} />
+            </div>
           </motion.div>
 
           {scene.members.slice(0, ORBIT.length).map((m, i) => (
@@ -214,7 +213,7 @@ export default function CommunityWelcomeScene({ scene, onAdvance }: Props) {
         </div>
 
         <h1 className={styles.headline}>
-          You’re in the <span className={styles.headlineBlue}>{scene.courseTitle}</span> community
+          You’re in the <span className={styles.headlineBlue}>{scene.name}</span> community
         </h1>
 
         <p className={local.memberLine}>
@@ -227,8 +226,8 @@ export default function CommunityWelcomeScene({ scene, onAdvance }: Props) {
         </p>
 
         <p className={styles.subhead}>
-          Two lessons in, you’ve earned your seat. This is where the people doing this course with
-          you are.
+          Everyone learning {scene.name} is in here, whichever course they picked. You’ve been a
+          member since the day you started.
         </p>
       </SceneShell>
     );

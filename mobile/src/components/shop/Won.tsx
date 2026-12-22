@@ -12,6 +12,7 @@ import { haptic } from '~/lib/haptics';
 import { useWorn, type ShopItem } from '~/lib/shop';
 import { play } from '~/lib/sounds';
 import { say } from '~/lib/voice';
+import { wild, lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 import { Look, MyFace } from './Look';
 
@@ -28,7 +29,7 @@ const TONE = color.purple;
 function CoinsToo({ coins }: { coins: number }) {
   const n = useCountUp(coins, 700);
   return (
-    <Animated.View entering={ZoomIn.delay(520).springify().damping(11)} style={styles.coins} accessible accessibilityLabel={`Plus ${coins} Coins`}>
+    <Animated.View entering={wild(ZoomIn.delay(520))} style={styles.coins} accessible accessibilityLabel={`Plus ${coins} Coins`}>
       <Art name="coin" size={56} />
       <Chunky size={46}>{`+${n.toLocaleString()}`}</Chunky>
     </Animated.View>
@@ -53,7 +54,7 @@ export function Won({ won, main, also }: { won: WonThing; main: { label: string;
       tone={TONE}
       at={0.36}
       place={item.category === 'BACKGROUND' ? item.art : undefined}
-      says={{ line: spoken, pose: 'cheering', wait: 1000 }}
+      says={{ line: spoken, act: 'yes', wait: 1000 }}
       footer={
         <View>
           <Button kind="inverted" tone={TONE} label={main.label} onPress={main.onPress} />
@@ -62,7 +63,7 @@ export function Won({ won, main, also }: { won: WonThing; main: { label: string;
       }
     >
       {item.category === 'CELEBRATION_FX' ? <Burst art={item.art} pieces={50} width={width} height={height} top={0.36} /> : <Confetti pieces={50} top={0.36} />}
-      <Animated.View entering={ZoomIn.delay(120).springify().damping(10).stiffness(150)}>
+      <Animated.View entering={wild(ZoomIn.delay(120))}>
         {item.category === 'BACKGROUND' ? (
           <View>
             <Halo size={size * 1.5} c={color.white} />
@@ -80,7 +81,7 @@ export function Won({ won, main, also }: { won: WonThing; main: { label: string;
           </OnPodium>
         )}
       </Animated.View>
-      <Animated.View entering={FadeInDown.delay(260).springify().damping(14)} style={styles.words}>
+      <Animated.View entering={lively(FadeInDown.delay(260))} style={styles.words}>
         <Title size={38} tone={TONE}>
           {won.title}
         </Title>

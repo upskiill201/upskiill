@@ -6,7 +6,7 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
-import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown, FadeInUp, FadeOutUp, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSWRConfig } from 'swr';
@@ -17,6 +17,7 @@ import { PERFECT_BONUS_XP, type ComboRung } from '@/lib/lesson/hype';
 import { answerQuestion, currentQuestion, isFixing, nextQuestion, quizDone, reachedMistakes, startQuiz, type QuizQueue } from '@/lib/lesson/quizQueue';
 import { Art } from '~/components/Art';
 import { Button } from '~/components/Button';
+import { Tap } from '~/components/Tap';
 import { OnPodium, TeyLine, Title } from '~/components/celebrate/Glory';
 import { Stage } from '~/components/celebrate/Stage';
 import { Glyph } from '~/components/Glyph';
@@ -25,44 +26,61 @@ import { Sheet } from '~/components/Sheet';
 import { Tey, TeySays } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
 import { api, ApiError, OfflineError, tz } from '~/lib/api';
+import { useBack } from '~/lib/back';
+import { inLesson } from '~/lib/reminders';
 import { haptic } from '~/lib/haptics';
 import { cardsFor, imagesIn, needsDoing, warmEngines } from '~/lib/lesson';
-import { aim, beat, comboBonus, heatOf, minutesLeft, PERFECT_MIN, potXp, rungReached, stepNote, streakWaiting } from '~/lib/lessonRun';
-import { useMusic } from '~/lib/music';
+import { aim, beat, cheer, comboBonus, heatOf, minutesLeft, PERFECT_MIN, potXp, rungReached, stepNote, streakWaiting, type Heat } from '~/lib/lessonRun';
+import { bestRunSoFar, keepBestRun, moodForLesson, SPEED_MS } from '~/lib/lessonMood';
+import { useMusic, useSong } from '~/lib/music';
+import { offerDue, POT_VERSION, potOf, total } from '~/lib/pot';
 import { keepForLater } from '~/lib/outbox';
 import { keys, useApplyCompletion, type RawLesson } from '~/lib/queries';
-import { play, playCorrect, playStep } from '~/lib/sounds';
+import { loadLessonSounds, play, playCorrect, playStep, soundsLike } from '~/lib/sounds';
 import { storage } from '~/lib/storage';
 import type { LessonResult, Stats } from '~/shared/course-types';
 import { say } from '~/lib/voice';
-import { color, font, tint } from '~/theme/tokens';
+import { wild, lively, WILD } from '~/theme/motion';
+import { shadow } from '~/theme/shadow';
+import { color, dusk, font, tint } from '~/theme/tokens';
 import type { ShareCardRequest } from '@/lib/share/types';
 import { LessonPlace } from '~/components/code/LessonNetwork';
 import { Choice } from './Choice';
 import { ExerciseView, TeyAsks } from './ExerciseView';
 import { Finish, type SaveState } from './Finish';
+import { CardStage, type Cue } from './cards/stage';
 import { LearnCardView } from './LearnCardView';
+import { Burst, Spill } from './run/Burst';
+import { ComboStrip } from './run/ComboStrip';
+import { Countdown } from './run/Countdown';
 import { Embers } from './run/Embers';
+import { FireLine } from './run/FireLine';
 import { FLIGHT_MS, Flights, type Spot } from './run/Flights';
+import { Fuse } from './run/Fuse';
 import { Launch } from './run/Launch';
 import { dealIn, dealOut, land } from './run/moves';
+import { Offer } from './run/Offer';
 import { Over } from './run/Over';
 import { Quit } from './run/Quit';
 import { RunBar } from './run/RunBar';
 import { RUN_MOMENT_MS, RunMoment } from './run/RunMoment';
 import { Stops } from './run/Stops';
+import { SurpriseCard, type SurpriseKind } from './run/SurpriseCard';
 import { VerdictPanel, type Verdict } from './run/Verdict';
 
 const pick = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)];
 const RIGHT = ['Nice!', 'Correct!', 'Great job!', 'You got it!', 'Nailed it!', 'Spot on!'] as const;
+const HOT = ['Too easy!', 'Again!', 'Unreal!', 'Look at you go!', 'Keep burning!'] as const;
 const FIXED = ['Fixed it!', 'Got it now!', "That's the one!"] as const;
 
 /** The app has no Deepen step: a lesson ends after Reflect. */
 type LessonPhase = Exclude<WebPhase, 'deepen'>;
 
+/** Reflect is quiet: a warm, dim room after a bright one. */
+const GATE_TONE: Record<LessonPhase, string> = { learn: color.brand, apply: color.correct, reflect: dusk(color.purple) };
 const PHASE_INK: Record<LessonPhase, string> = { learn: color.brand, apply: color.correct, reflect: color.purple };
 /** Cards that bring their own frame; the rest sit on a white page. */
-const UNFRAMED = new Set(['intro', 'empty', 'callout', 'video', 'audio', 'check', 'chat', 'tryIt', 'statement']);
+const UNFRAMED = new Set(['intro', 'empty', 'callout', 'video', 'audio', 'check', 'chat', 'myth', 'tryIt', 'statement']);
 const GATE_LINE: Record<LessonPhase, string> = {
   learn: '',
   apply: 'Your turn. Use what you just learned!',
@@ -76,6 +94,9 @@ const CONFIDENCE = [
   { id: 'lost', label: "I'm lost" },
 ] as const;
 
+/** Left on a fuse lit then. */
+const secondsLeft = (lit: number) => Math.ceil((SPEED_MS - (Date.now() - lit)) / 1000);
+
 /** The sparks land first, then a new rung takes the room. */
 const MOMENT_WAIT_MS = 620;
 const BEAT_MS = 1900;
@@ -87,6 +108,8 @@ interface Moment {
   run: number;
   rung: ComboRung;
   gain: number;
+  /** What changes from here. */
+  news: string | null;
   on: boolean;
 }
 
@@ -102,6 +125,8 @@ interface Place {
   hintsUsed: number;
   skipped: number;
   seconds: number;
+  /** What happened to the pot (lib/pot.ts). */
+  trace?: string;
 }
 const PLACE_LASTS_MS = 24 * 3600_000;
 const placeKey = (lessonId: string) => `place:${lessonId}`;
@@ -132,6 +157,8 @@ export interface LessonPlayerProps {
   /** A round number of lessons: something to show a friend, on the score. */
   share?: ShareCardRequest | null;
   /** Played before signing up: nothing is sent, and these hear how it went. */
+  /** The first lesson of the course: it opens with what they'll be able to do. */
+  opening?: boolean;
   taste?: { onDone: (r: TasteResult) => void; onQuit: () => void };
 }
 
@@ -142,7 +169,7 @@ export interface TasteResult {
   seconds: number;
 }
 
-export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingHearts, stats, onSaved, onFinished, share, taste }: LessonPlayerProps) {
+export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingHearts, stats, onSaved, onFinished, share, opening, taste }: LessonPlayerProps) {
   const isTaste = taste !== undefined;
   const insets = useSafeAreaInsets();
   const { mutate } = useSWRConfig();
@@ -172,7 +199,24 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
   const [banner, setBanner] = useState<string | null>(null);
   const [launching, setLaunching] = useState(!isTaste);
   const [closing, setClosing] = useState(false);
+  const pays = !isReview && !isTaste;
+  // Settled as the lesson opens, so the rules can't change halfway.
+  const [mood] = useState(() => moodForLesson(exercises.length, pays && stats?.pot === POT_VERSION));
+  const playsPot = pays && stats?.pot === POT_VERSION;
+  const [trace, setTrace] = useState(from?.trace ?? '');
+  const [offering, setOffering] = useState(false);
+  const [surprise, setSurprise] = useState<{ kind: SurpriseKind; line: string } | null>(null);
+  const [counting, setCounting] = useState(false);
+  const [burst, setBurst] = useState<{ id: number; at: Spot; heat: Heat; worth: number } | null>(null);
+  const [spill, setSpill] = useState<{ id: number; count: number } | null>(null);
+  /** The question with a fuse on it, and when it was lit. */
+  const [fuse, setFuse] = useState<{ pos: number; at: number } | null>(null);
+  const [record] = useState(bestRunSoFar);
+  const answered = useRef<Spot | null>(null);
+  const lastMissed = useRef(false);
   const [tally, setTally] = useState({ missed: from?.missed ?? [], bestCombo: from?.bestCombo ?? 0, wrong: from?.wrong ?? 0, hintsUsed: from?.hintsUsed ?? 0, skipped: from?.skipped ?? 0 });
+  /** The learning card's own next page, while it has one. */
+  const [cue, setCue] = useState<Cue | null>(null);
   const [reflectStep, setReflectStep] = useState(0);
   const [writing, setWriting] = useState<string[]>([]);
   /** Seconds in, when they asked to leave. */
@@ -180,7 +224,9 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
   const [save, setSave] = useState<SaveState | null>(null);
   const seconds = useRef(from?.seconds ?? 0);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
-  const grown = useRef({ step: '', height: 0 });
+  const grown = useRef({ height: 0, since: 0 });
+  /** How tall the lesson's own space is, above the bottom bar. */
+  const [space, setSpace] = useState<number>();
   const touched = useRef<Spot | null>(null);
   const flights = useRef(0);
   const shake = useSharedValue(0);
@@ -198,6 +244,7 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
     return () => clearInterval(t);
   }, []);
 
+  useEffect(() => loadLessonSounds(), []);
   useEffect(() => {
     play('start');
     haptic.press();
@@ -220,7 +267,7 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
     const t = setTimeout(
       () => {
         if (momentOn) return setMoment(null);
-        play(momentRun >= 10 ? 'comboBig' : 'combo');
+        play(momentRun >= 15 ? 'run15' : momentRun >= 10 ? 'run10' : momentRun >= 7 ? 'run7' : momentRun >= 5 ? 'run5' : 'run3');
         haptic.heavy();
         setTimeout(haptic.heavy, 130);
         setMoment((m) => m && { ...m, on: true });
@@ -244,9 +291,9 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
   const isSaved = save !== null;
   useEffect(() => {
     if (isSaved) return;
-    const place: Place = { at: Date.now(), phase, card, quiz, ...tally, seconds: seconds.current };
+    const place: Place = { at: Date.now(), phase, card, quiz, ...tally, seconds: seconds.current, trace };
     storage.set(placeKey(lesson.id), JSON.stringify(place));
-  }, [isSaved, phase, card, quiz, tally, lesson.id]);
+  }, [isSaved, phase, card, quiz, tally, trace, lesson.id]);
 
   const top = () => scroll.current?.scrollTo({ y: 0, animated: false });
 
@@ -277,10 +324,10 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
 
   // The pot: only XP the server will really pay (lib/lessonRun).
   const base = typeof lesson.xpReward === 'number' ? lesson.xpReward : 10;
-  const pays = !isReview && !isTaste;
   const here = useMemo(() => ({ courseId, lessonId: lesson.id, lessonTitle: lesson.title ?? '', shareable: pays }), [courseId, lesson.id, lesson.title, pays]);
   const rightFirst = quiz.solved.filter((i) => !tally.missed.includes(exercises[i]?.id)).length;
-  const pot = pays ? potXp({ base, progress, bestRun: tally.bestCombo, rightFirstTime: rightFirst }) : null;
+  const held = playsPot ? potOf(trace) : null;
+  const pot = pays ? potXp({ base, progress, bestRun: held ? 0 : tally.bestCombo, rightFirstTime: rightFirst }) + (held ? total(held) : 0) : null;
   const questionsLeft = exercises.length - rightFirst - tally.missed.length;
   const run = phase === 'apply' ? combo : 0;
 
@@ -301,7 +348,17 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
 
   // Watching and listening come first; a winning run lifts the music.
   const listening = phase === 'learn' && !gate && (current.kind === 'video' || current.kind === 'audio');
-  useMusic(isSaved ? 'glow' : listening ? null : phase === 'apply' && combo >= 5 ? 'roll' : 'lesson');
+  useMusic(isSaved ? 'glow' : null);
+  const inPot = held ? total(held) : 0;
+  // If they wander off, the phone can say what's waiting here.
+  useEffect(() => {
+    if (isTaste || closing) return;
+    inLesson({ title: lesson.title ?? 'Your lesson', pot: inPot });
+    return () => inLesson(null);
+  }, [isTaste, closing, lesson.title, inPot]);
+  const tense = phase === 'apply' && !quizDone(quiz) && (questionsLeft === 1 || offering || Boolean(held?.riding));
+  useSong(isSaved || listening ? null : mood.song, { part: gate?.to ?? phase, run, tense });
+  useEffect(() => soundsLike(phase), [phase]);
 
   // ── Moving through the lesson ─────────────────────────────────────────
 
@@ -317,6 +374,7 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
         quizScorePct: Math.round((firstTry / exercises.length) * 100),
         missedBlockIds: tally.missed,
         bestCombo: tally.bestCombo,
+        ...(playsPot && { potTrace: trace }),
         hintsUsed: tally.hintsUsed,
         skipped: tally.skipped,
       }),
@@ -374,20 +432,20 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
       void send();
       return;
     }
-    play('gate');
-    haptic.success();
+    play(to === 'reflect' ? 'gateReflect' : 'gate');
+    haptic[to === 'reflect' ? 'tap' : 'success']();
     setGate({ to, result, says: say.phase(to === 'apply' ? 'apply' : 'reflect', phase === 'apply' && exercises.length > 0 && firstTry === exercises.length ? firstTry : undefined) });
   };
 
   const enter = (to: LessonPhase) => {
-    haptic.press();
     setGate(null);
+    setCounting(false);
     setPhase(to);
     top();
+    if (to === 'apply') arrive(quiz, trace);
   };
 
   const nextCard = () => {
-    haptic.tap();
     if (card + 1 >= cards.length) return goOn();
     setCard(card + 1);
     top();
@@ -395,11 +453,55 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
 
   const cardDone = useCallback(() => setDoneCards((d) => (d.includes(card) ? d : [...d, card])), [card]);
 
+  // A new step: what's on it now isn't growth.
+  useEffect(() => {
+    grown.current.since = Date.now();
+  }, [phase, card, quiz.pos, reflectStep]);
+
   useEffect(() => {
     if (outOfHearts) play('noHearts');
   }, [outOfHearts]);
 
   // ── Practice ──────────────────────────────────────────────────────────
+
+  const splash = (at: Spot, heat: Heat, worth: number) => {
+    if (reduce) return;
+    flights.current += 1;
+    setBurst({ id: flights.current, at, heat, worth });
+  };
+
+  const cardStage = useMemo(
+    () => ({
+      setCue,
+      sparks: (heat: Heat = 0) => {
+        if (reduce) return;
+        flights.current += 1;
+        setBurst({ id: flights.current, at: touched.current ?? { x: width / 2, y: height * 0.5 }, heat, worth: 0 });
+      },
+    }),
+    [reduce, width, height],
+  );
+
+  /** What's waiting at the question they've just reached: at most one surprise. */
+  const arrive = (q: QuizQueue, was: string) => {
+    const at = currentQuestion(q);
+    if (at === null || isFixing(q)) return;
+    const kind = exercises[at].kind;
+    const spilled = playsPot && was.endsWith('w') && !was.includes('C') ? potOf(was).spilled : 0;
+    if (spilled >= 2) {
+      setTrace(`${was}C`);
+      setSurprise({ kind: 'comeback', line: `Get this one right and the ${spilled} XP you spilled comes back.` });
+    } else if (q.pos === mood.surpriseAt && mood.surprise === 'double' && playsPot && !was.includes('D')) {
+      setTrace(`${was}D`);
+      setSurprise({ kind: 'double', line: 'This answer drops twice as much in the pot.' });
+    } else if (q.pos === mood.surpriseAt && mood.surprise === 'speed' && kind !== 'writeCode' && kind !== 'typeAnswer' && kind !== 'orderLines') {
+      setSurprise({ kind: 'speed', line: `${SPEED_MS / 1000} seconds on the fuse. Just for fun: nothing's lost if it burns out.` });
+    }
+  };
+  const surprised = () => {
+    if (surprise?.kind === 'speed') setFuse({ pos: quiz.pos, at: Date.now() });
+    setSurprise(null);
+  };
 
   const miss = (id: string) => (tally.missed.includes(id) ? tally.missed : [...tally.missed, id]);
 
@@ -409,29 +511,47 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
     const fixing = isFixing(quiz);
     setQuiz(answerQuestion(quiz, right));
     setHintLine(null);
+    const shown = response?.kind === 'writeCode' && response.usedSolution;
+    // Putting a miss right is safe ground: the pot only moves on the first go.
+    const now = fixing ? trace : trace + (right ? (shown ? 's' : 'r') : 'w');
+    const moved = playsPot ? total(potOf(now)) - total(potOf(trace)) : 0;
+    const spot = answered.current ?? { x: width / 2, y: height * 0.55 };
+    setTrace(now);
     if (right) {
       // A shown solution or a fixed mistake is progress, not a streak.
-      const run = response?.kind === 'writeCode' && response.usedSolution ? 0 : combo + 1;
+      const run = shown ? 0 : combo + 1;
       setCombo(run);
       setTally({ ...tally, bestCombo: Math.max(tally.bestCombo, run) });
       playCorrect(run);
       haptic.success();
       const rightNow = rightFirst + (tally.missed.includes(exercise.id) ? 0 : 1);
       const reached = rungReached(run, tally.bestCombo, rightNow);
-      if (reached) setMoment({ run, rung: reached.rung, gain: pays ? reached.gain : 0, on: false });
-      else if (run === 2) setTimeout(() => play('ignite'), FLIGHT_MS);
+      const gain = pays && !playsPot ? (reached?.gain ?? 0) : 0;
+      if (reached) setMoment({ run, rung: reached.rung, gain, news: !playsPot || fixing ? null : run === 5 ? 'Every right answer now pays 2' : run === 10 ? 'Every right answer now pays 3' : null, on: false });
+      else if (run === 2) play('run2', { wait: FLIGHT_MS / 1000 });
+      splash(spot, heatOf(run), moved);
+      const quick = fuse?.pos === quiz.pos ? secondsLeft(fuse.at) : 0;
+      if (quick > 0) setTimeout(() => setBanner(`Beat the fuse with ${quick} ${quick === 1 ? 'second' : 'seconds'} left!`), FLIGHT_MS + 200);
+      const special = cheer({ run, fixing, afterMiss: lastMissed.current, best: record, questionsLeft: questionsLeft - 1, spotless: perfect, questions: exercises.length });
+      if (!fixing) lastMissed.current = false;
+      keepBestRun(run);
       if (place && !reduce) {
         play('fly');
         setTimeout(haptic.tap, FLIGHT_MS);
         const tip = lessonProgress(content, { phase, questionsDone: quiz.solved.length + 1, learnCards: cards.length, learnDone: cards.length }) / whole;
-        launchSparks(touched.current ?? { x: width / 2, y: height * 0.6 }, tip, Math.min(7, 3 + heatOf(run)));
+        launchSparks(spot, tip, Math.min(7, 3 + heatOf(run)));
       }
       const next = reached || fixing ? null : aim(run, questionsLeft - 1);
-      setVerdict({ kind: 'right', title: pick(fixing ? FIXED : RIGHT), body: exercise.explanation ?? null, aim: next && { run, ...next } });
+      setVerdict({ kind: 'right', title: special ?? pick(fixing ? FIXED : run >= 5 ? HOT : RIGHT), body: exercise.explanation ?? null, aim: next && { run, ...next } });
       return;
     }
-    if (combo >= 2) setTimeout(() => play('fizzle'), 260);
-    if (!reduce) shake.set(withSequence(withTiming(-8, { duration: 45 }), withTiming(7, { duration: 60 }), withTiming(-4, { duration: 60 }), withTiming(0, { duration: 70 })));
+    lastMissed.current = true;
+    if (combo >= 2 || moved < 0) play(combo >= 7 || moved <= -8 ? 'tumbleBig' : 'tumble', { wait: 0.24 });
+    if (moved < 0 && !reduce) {
+      flights.current += 1;
+      setSpill({ id: flights.current, count: -moved });
+    }
+    if (!reduce) shake.set(withSequence(withTiming(-8 - heatOf(combo) * 2, { duration: 45 }), withTiming(7 + heatOf(combo) * 2, { duration: 60 }), withTiming(-4 - heatOf(combo), { duration: 60 }), withTiming(0, { duration: 70 })));
     setCombo(0);
     setTally({ ...tally, missed: miss(exercise.id), wrong: tally.wrong + (heartsAtRisk ? 1 : 0) });
     play('wrong');
@@ -440,8 +560,8 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
     if (exercise.kind === 'mcq' && response?.kind === 'mcq') {
       body = exercise.options.find((o) => o.id === response.optionId)?.misconception ?? body;
     }
-    const safe = pays ? comboBonus(tally.bestCombo, rightFirst) : 0;
-    setVerdict({ kind: 'wrong', title: firstEver ? 'Not quite, and no heart lost' : 'Not quite', body, note: `You'll get another go at the end.${combo >= 3 && safe > 0 ? ` Your +${safe} XP is safe.` : ''}` });
+    const safe = held ? held.banked : pays ? comboBonus(tally.bestCombo, rightFirst) : 0;
+    setVerdict({ kind: 'wrong', title: firstEver ? 'Not quite, and no heart lost' : 'Not quite', body, note: `You'll get another go at the end.${moved < 0 ? ` ${-moved} XP spilled.` : ''}${(held || combo >= 3) && safe > 0 ? ` Your +${safe} XP is safe.` : ''}` });
     if (heartsAtRisk) {
       void api<{ lives?: number; shieldAbsorbed?: boolean }>('/api/gamification/lose-life', { method: 'POST' })
         .then((r) => {
@@ -455,19 +575,16 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
   const skip = () => {
     if (!exercise || verdict) return;
     setQuiz(answerQuestion(quiz, true));
+    if (!isFixing(quiz)) setTrace(`${trace}s`);
     setCombo(0);
     setHintLine(null);
     setTally({ ...tally, missed: miss(exercise.id), skipped: tally.skipped + 1 });
-    haptic.tap();
-    play('skip');
     setVerdict({ kind: 'skip', title: "No problem. Here's the answer.", body: exercise.explanation ?? null });
   };
 
   const hint = () => {
     if (!exercise || verdict || tally.hintsUsed >= HINTS_PER_LESSON) return;
     const h = nextHint(exercise, response, memory);
-    haptic.tap();
-    play('hint');
     if (!h) {
       setHintLine("That's all the help I can give on this one. Trust yourself!");
       return;
@@ -479,26 +596,46 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
   };
 
   const afterAnswer = () => {
-    haptic.tap();
+    if (!isFixing(quiz) && playsPot && offerDue(trace, questionsLeft, mood.surprise === 'allIn')) {
+      setMoment(null);
+      setOffering(true);
+      return;
+    }
+    onward(trace);
+  };
+  const decided = (letter: 'B' | 'L') => {
+    const now = trace + letter;
+    setTrace(now);
+    setOffering(false);
+    onward(now);
+  };
+
+  const onward = (now: string) => {
     const next = nextQuestion(quiz);
     setQuiz(next);
     setResponse(null);
     setVerdict(null);
     setMoment(null);
     setMemory(NO_HINTS);
+    setFuse(null);
+    setBurst(null);
+    setSpill(null);
+    answered.current = null;
     top();
     if (quizDone(next)) goOn(`${firstTry} of ${exercises.length} right first time`);
     else if (reachedMistakes(next)) {
       play('fixMistakes');
       setFixIntro(true);
-    } else play('next');
+    } else {
+      play('deal');
+      arrive(next, now);
+    }
   };
 
   // ── Leaving ───────────────────────────────────────────────────────────
 
   const leave = () => (taste ? taste.onQuit() : router.back());
   const askToLeave = () => {
-    haptic.press();
     play('sheetOpen');
     setLeaving(seconds.current);
   };
@@ -512,6 +649,14 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
     leave();
   };
 
+  useBack(() => {
+    // The score is on its way, or has its own button.
+    if (closing || offering || surprise || counting || (save && save.status !== 'failed')) return;
+    if (save) leave();
+    else if (leaving !== null) stay();
+    else askToLeave();
+  });
+
   if (save && !closing) {
     return (
       <Finish bestCombo={tally.bestCombo}
@@ -520,6 +665,8 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
         accuracy={exercises.length > 0 ? Math.round((firstTry / exercises.length) * 100) : null}
         perfect={perfect}
         isReview={isReview}
+        pot={playsPot}
+        rounds={exercises.length}
         share={share ?? null}
         onRetry={() => void send()}
         onExit={save.status === 'saved' && onFinished ? onFinished : leave}
@@ -539,7 +686,7 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
     stepKey = 'closing';
     body = (
       <View style={styles.fix}>
-        <Animated.View entering={ZoomIn.springify().damping(8)}>
+        <Animated.View entering={wild(ZoomIn)}>
           <Art name="xp" size={150} />
         </Animated.View>
         <Txt size={42} weight="display" center leading={1.1}>
@@ -551,14 +698,18 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
   } else if (phase === 'learn') {
     const ready = !needsDoing(current) || doneCards.includes(card);
     stepKey = `learn-${card}`;
-    const view = <LearnCardView key={card} card={current} title={lesson.title ?? ''} goals={content.learn.whatYouWillLearn} onDone={cardDone} />;
+    const view = (
+      <CardStage value={cardStage}>
+        <LearnCardView key={card} card={current} title={lesson.title ?? ''} goals={content.learn.whatYouWillLearn} onDone={cardDone} />
+      </CardStage>
+    );
     body = UNFRAMED.has(current.kind) ? view : <View style={styles.paper}>{view}</View>;
-    button = { label: 'Continue', onPress: nextCard, disabled: !ready };
+    button = cue ? { label: cue.label, onPress: cue.go } : { label: 'Continue', onPress: nextCard, disabled: !ready };
   } else if (phase === 'apply' && fixIntro) {
     stepKey = 'fix';
     body = (
       <View style={styles.fix}>
-        <Tey pose="pointing" size={170} />
+        <Tey act="fire" size={170} />
         <Txt size={30} weight="display" center leading={1.12}>
           Let&apos;s fix the ones you missed
         </Txt>
@@ -570,7 +721,6 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
     button = {
       label: "Let's go",
       onPress: () => {
-        haptic.tap();
         setFixIntro(false);
       },
     };
@@ -583,23 +733,32 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
             <InlineText text={content.apply.scenario} size={16} weight="medium" />
           </View>
         )}
+        {fuse?.pos === quiz.pos && <Fuse stopped={verdict !== null} />}
         <LessonPlace.Provider value={here}>
-          <ExerciseView key={quiz.pos} ex={exercise} response={response} onChange={setResponse} checked={verdict !== null} memory={memory} />
+          <ExerciseView
+            key={quiz.pos}
+            ex={exercise}
+            response={response}
+            onChange={(r) => {
+              answered.current = touched.current;
+              setResponse(r);
+            }}
+             checked={verdict !== null} memory={memory} />
         </LessonPlace.Provider>
-        {hintLine && <TeySays pose="thinking" line={hintLine} lineKey={`${tally.hintsUsed}-${hintLine}`} />}
+        {hintLine && <TeySays act="hmm" line={hintLine} lineKey={`${tally.hintsUsed}-${hintLine}`} />}
       </View>
     );
     button = { label: 'Check', onPress: check, disabled: !isResponseComplete(exercise, response) };
   } else if (phase === 'apply') {
     // Reopened right after the last answer: nothing left to practice.
     stepKey = 'apply-done';
-    body = <TeySays pose="cheering" line="Practice done. Nice work!" lineKey="done" />;
+    body = <TeySays act="nice" line="Practice done. Not bad. Not bad at all." lineKey="done" />;
     button = { label: 'Continue', onPress: () => goOn() };
   } else if (phase === 'reflect' && reflectStep === 0) {
     stepKey = 'reflect-0';
     body = (
       <View style={styles.gap}>
-        <TeyAsks pose="waving" text="How does it feel?" />
+        <TeyAsks act="hey" text="How does it feel?" />
         <View style={styles.options}>
           {CONFIDENCE.map((c, i) => (
             <Animated.View key={c.id} entering={land(i)}>
@@ -623,7 +782,7 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
       <View style={styles.gap}>
         {prompts.map((q, i) => (
           <View key={i} style={styles.options}>
-            <TeyAsks pose={enough(i) ? 'cheering' : 'thinking'} text={q} />
+            <TeyAsks act={enough(i) ? 'yes' : 'hmm'} text={q} />
             <TextInput
               style={[styles.write, enough(i) && styles.written]}
               multiline
@@ -654,17 +813,21 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
   }
 
   // Replies, next steps and hints appear below what's on screen: follow them.
-  const follows = hintLine !== null || (phase === 'learn' && needsDoing(current) && current.kind !== 'tryIt');
+  const follows = hintLine !== null || (phase === 'learn' && current.kind !== 'tryIt' && current.kind !== 'intro');
   const onGrow = (height: number) => {
-    const was = grown.current;
-    grown.current = { step: stepKey, height };
-    if (was.step === stepKey && height > was.height + 8 && follows) scroll.current?.scrollToEnd({ animated: true });
+    const was = grown.current.height;
+    grown.current.height = height;
+    // Right after a step arrives it's only finding its size.
+    if (follows && height > was + 8 && Date.now() - grown.current.since > 450) scroll.current?.scrollToEnd({ animated: true });
   };
 
   const hintsLeft = HINTS_PER_LESSON - tally.hintsUsed;
   const asking = phase === 'apply' && exercise !== undefined && !fixIntro && verdict === null;
 
   const tone = PHASE_INK[phase];
+  // A chat takes the whole room and brings its own bar, until it's over.
+  const chatting = phase === 'learn' && !closing && current.kind === 'chat';
+  const quietFoot = chatting && !doneCards.includes(card);
   return (
     <KeyboardAvoidingView
       behavior="padding"
@@ -676,17 +839,18 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
     >
       <Embers heat={heatOf(run)} />
       <View style={styles.bar}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Leave the lesson" hitSlop={6} disabled={closing} onPress={askToLeave} style={styles.close}>
+        <Tap sound={null} accessibilityRole="button" accessibilityLabel="Leave the lesson" hitSlop={6} disabled={closing} onPress={askToLeave} style={styles.close}>
           <Glyph name="close" size={26} color={color.textMuted} />
-        </Pressable>
+        </Tap>
         <RunBar value={progress} tone={tone} stations={stations} run={run} xp={pot === null ? null : pot - (moment?.gain ?? 0)} wait={flying ? FLIGHT_MS : 0} onPlace={setPlace} />
         {heartsAtRisk && lives !== undefined && <Hearts lives={lives} />}
       </View>
+      {phase === 'apply' && !closing && <ComboStrip run={run} pot={held} />}
 
-      <ScrollView ref={scroll} style={styles.flex} contentContainerStyle={[styles.content, (phase === 'learn' || closing) && styles.contentMiddle]} onContentSizeChange={(_, h) => onGrow(h)} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
-        <Animated.View style={[phase === 'apply' && !closing && styles.grow, shaken]}>
+      <ScrollView ref={scroll} style={styles.flex} scrollEnabled={!chatting} contentContainerStyle={chatting ? styles.flex : [styles.content, (phase === 'learn' || closing) && styles.contentMiddle]} onLayout={(e) => setSpace(Math.round(e.nativeEvent.layout.height))} onContentSizeChange={(_, h) => onGrow(h)} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
+        <Animated.View style={[phase === 'apply' && !closing && styles.grow, chatting && styles.flex, shaken]}>
           {!launching && (
-            <Animated.View key={stepKey} entering={dealIn} exiting={dealOut} style={phase === 'apply' && !closing && styles.grow}>
+            <Animated.View key={stepKey} entering={dealIn} exiting={dealOut} style={[phase === 'apply' && !closing && styles.grow, chatting && styles.flex, chatting && { maxHeight: space }]}>
               {body}
             </Animated.View>
           )}
@@ -694,38 +858,49 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
       </ScrollView>
 
       {banner && (
-        <Animated.View entering={FadeInUp.springify().damping(12)} exiting={FadeOutUp.duration(180)} style={[styles.banner, { top: insets.top + 54, backgroundColor: tone }]} accessibilityLiveRegion="polite">
+        <Animated.View entering={lively(FadeInUp)} exiting={FadeOutUp.duration(180)} style={[styles.banner, { top: insets.top + (phase === 'apply' ? 114 : 54), backgroundColor: tone }]} accessibilityLiveRegion="polite">
           <Txt size={17} weight="display" leading={1.2} color={color.white} maxFontSizeMultiplier={1.15}>
             {banner}
           </Txt>
         </Animated.View>
       )}
 
-      {closing ? null : verdict ? (
+      {!closing && !quietFoot && (
+      <View style={verdict?.kind === 'right' && heatOf(run) >= 3 && styles.ground}>
+      {phase === 'apply' && !fixIntro && <FireLine heat={heatOf(run)} />}
+      {verdict ? (
         <VerdictPanel verdict={verdict} bottom={insets.bottom} onNext={afterAnswer} />
       ) : (
         <View style={[styles.foot, { paddingBottom: insets.bottom + 12 }]}>
           {asking && (
             <View style={styles.helpRow}>
-              <Pressable accessibilityRole="button" accessibilityLabel={`Hint, ${hintsLeft} left`} disabled={hintsLeft <= 0} onPress={hint} style={styles.help}>
+              <Tap sound="hint" accessibilityRole="button" accessibilityLabel={`Hint, ${hintsLeft} left`} disabled={hintsLeft <= 0} onPress={hint} style={styles.help}>
                 <Glyph name="bulb" size={22} color={hintsLeft > 0 ? color.amber : color.borderStrong} />
                 <Txt size={15} weight="heavy" color={hintsLeft > 0 ? color.ink : color.textMuted}>
                   {hintsLeft}
                 </Txt>
-              </Pressable>
-              <Pressable accessibilityRole="button" onPress={skip} style={styles.help}>
+              </Tap>
+              <Tap sound="skip" accessibilityRole="button" onPress={skip} style={styles.help}>
                 <Txt size={15} weight="heavy" color={color.textSecondary}>
                   Skip
                 </Txt>
-              </Pressable>
+              </Tap>
             </View>
           )}
           <Button tone={phase === 'apply' ? color.correct : color.brand} {...button} />
         </View>
       )}
+      </View>
+      )}
+
+      {burst && <Burst key={`b${burst.id}`} at={burst.at} heat={burst.heat} kind={mood.spark} tone={color[mood.color]} worth={burst.worth} />}
+      {spill && <Spill key={`s${spill.id}`} from={{ x: width - 60, y: insets.top + 82 }} floor={height} count={spill.count} />}
 
       {flight && <Flights key={flight.id} from={flight.from} to={flight.to} count={flight.count} />}
-      {moment?.on && <RunMoment run={moment.run} rung={moment.rung} gain={moment.gain} />}
+      {moment?.on && <RunMoment run={moment.run} rung={moment.rung} gain={moment.gain} news={moment.news} />}
+      {offering && held && <Offer pot={held} last={questionsLeft === 1} onBank={() => decided('B')} onRide={() => decided('L')} />}
+      {surprise && !launching && <SurpriseCard key={quiz.pos} kind={surprise.kind} line={surprise.line} onDone={surprised} />}
+      {counting && gate && <Countdown tone={PHASE_INK[gate.to]} onDone={() => enter(gate.to)} />}
 
       {launching && (
         <Launch
@@ -734,32 +909,33 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
           at={parts.indexOf(phase)}
           tone={tone}
           back={from && progress > 0.08 ? Math.round(progress * 100) : null}
-          upTo={pays ? base + comboBonus(exercises.length, exercises.length) + (exercises.length >= PERFECT_MIN ? PERFECT_BONUS_XP : 0) : null}
+          goals={opening && !from ? content.learn.whatYouWillLearn : []}
+          upTo={pays ? base + (playsPot ? 0 : comboBonus(exercises.length, exercises.length)) + (exercises.length >= PERFECT_MIN ? PERFECT_BONUS_XP : 0) : null}
           onDone={() => setLaunching(false)}
         />
       )}
 
       {gate && (
-        <Over tone={PHASE_INK[gate.to]} from={{ x: 0.5, y: 0.92 }}>
-          <Stage tone={PHASE_INK[gate.to]} footer={<Button kind="inverted" tone={PHASE_INK[gate.to]} label="Continue" onPress={() => enter(gate.to)} />}>
+        <Over tone={GATE_TONE[gate.to]} from={{ x: 0.5, y: 0.92 }}>
+          <Stage tone={GATE_TONE[gate.to]} footer={<Button kind="inverted" tone={GATE_TONE[gate.to]} label={gate.to === 'apply' ? "I'm ready" : 'Continue'} onPress={() => (gate.to === 'apply' && !reduce ? setCounting(true) : enter(gate.to))} />}>
             <View style={styles.gate}>
               <TeyLine over line={gate.says} wait={900} />
-              <Animated.View entering={ZoomIn.delay(160).springify().damping(11).stiffness(160)}>
-                <OnPodium size={gateHero} tone={PHASE_INK[gate.to]} glow={color.white} still>
-                  <Tey pose="cheering" size={gateHero} />
+              <Animated.View entering={wild(ZoomIn.delay(160))}>
+                <OnPodium size={gateHero} tone={GATE_TONE[gate.to]} glow={color.white} still>
+                  <Tey act={gate.to === 'reflect' ? 'hmm' : 'scheme'} size={gateHero} says={gate.says} wait={900} floating />
                 </OnPodium>
               </Animated.View>
             </View>
-            <Animated.View entering={FadeInDown.delay(260).springify().damping(13)} style={styles.gateWords}>
-              <Title size={50} tone={PHASE_INK[gate.to]}>
+            <Animated.View entering={lively(FadeInDown.delay(260))} style={styles.gateWords}>
+              <Title size={50} tone={GATE_TONE[gate.to]}>
                 {PHASE_LABEL[gate.to]}
               </Title>
               <Txt size={18} weight="bold" center color={color.white}>
                 {gate.result ?? GATE_LINE[gate.to]}
               </Txt>
             </Animated.View>
-            <Animated.View entering={FadeInDown.delay(380).springify().damping(14)} style={styles.stops}>
-              <Stops names={parts.map((p) => PHASE_LABEL[p])} at={parts.indexOf(gate.to)} tone={PHASE_INK[gate.to]} />
+            <Animated.View entering={lively(FadeInDown.delay(380))} style={styles.stops}>
+              <Stops names={parts.map((p) => PHASE_LABEL[p])} at={parts.indexOf(gate.to)} tone={GATE_TONE[gate.to]} />
             </Animated.View>
           </Stage>
         </Over>
@@ -781,7 +957,7 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
         />
       )}
 
-      <Sheet open={outOfHearts} label="Out of hearts">
+      <Sheet open={outOfHearts} onBack={quit} label="Out of hearts">
         <View style={styles.sheet}>
           <Art name="heart" size={92} />
           <Txt size={24} weight="heavy" center leading={1.2}>
@@ -804,7 +980,7 @@ function Hearts({ lives }: { lives: number }) {
   const scale = useSharedValue(1);
   const before = useRef(lives);
   useEffect(() => {
-    if (lives < before.current && !reduce) scale.value = withSequence(withTiming(1.35, { duration: 90 }), withSpring(1, { damping: 8 }));
+    if (lives < before.current && !reduce) scale.value = withSequence(withTiming(1.35, { duration: 90 }), withSpring(1, WILD));
     before.current = lives;
   }, [lives, reduce, scale]);
   const beat = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
@@ -830,10 +1006,12 @@ const styles = StyleSheet.create({
   contentMiddle: { justifyContent: 'center' },
   grow: { flexGrow: 1 },
   question: { flexGrow: 1, gap: 18 },
-  paper: { borderRadius: 28, backgroundColor: color.white, padding: 22, shadowColor: color.ink, shadowOpacity: 0.07, shadowRadius: 20, shadowOffset: { width: 0, height: 8 } },
+  paper: { borderRadius: 28, backgroundColor: color.white, padding: 22, ...shadow(color.ink, 0.07, 20, 8) },
   fix: { alignItems: 'center', gap: 12, paddingTop: 72 },
   scenario: { borderRadius: 20, backgroundColor: color.white, padding: 16 },
   foot: { paddingHorizontal: 20, paddingTop: 14, borderTopLeftRadius: 28, borderTopRightRadius: 28, backgroundColor: color.white },
+  // The flames never stand on thin air while the panel slides up.
+  ground: { borderTopLeftRadius: 30, borderTopRightRadius: 30, backgroundColor: color.correctBg },
   helpRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: -6, marginBottom: 4 },
   help: { minHeight: 44, minWidth: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   banner: { position: 'absolute', alignSelf: 'center', borderRadius: 20, paddingHorizontal: 18, paddingVertical: 8, zIndex: 4, pointerEvents: 'none' },

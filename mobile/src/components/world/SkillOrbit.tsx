@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring, type SharedValue } from 'react-native-reanimated';
 import { Art, type ArtName } from '~/components/Art';
+import { shadow } from '~/theme/shadow';
 import { color } from '~/theme/tokens';
 
 const TILE = 74;
@@ -42,10 +43,10 @@ export function SkillOrbit({ arts, front, shown, width, half }: { half: 'back' |
   const turn = useSharedValue(front);
   const show = useSharedValue(reduce && shown ? 1 : 0);
   useEffect(() => {
-    turn.set(reduce ? front : withSpring(front, { damping: 15, stiffness: 70 }));
+    turn.set(reduce ? front : withSpring(front, { damping: 15, stiffness: 70, mass: 1 }));
   }, [front, reduce, turn]);
   useEffect(() => {
-    show.set(shown ? withDelay(reduce ? 0 : 620, withSpring(1, { damping: 13, stiffness: 60 })) : withSpring(0, { damping: 20, stiffness: 160, overshootClamping: true }));
+    show.set(shown ? withDelay(reduce ? 0 : 620, withSpring(1, { damping: 13, stiffness: 60, mass: 1 })) : withSpring(0, { damping: 20, stiffness: 160, overshootClamping: true, mass: 1 }));
   }, [shown, reduce, show]);
   return (
     <>
@@ -58,6 +59,6 @@ export function SkillOrbit({ arts, front, shown, width, half }: { half: 'back' |
 
 const styles = StyleSheet.create({
   planet: { position: 'absolute', width: TILE, height: TILE },
-  tile: { flex: 1, borderRadius: 24, backgroundColor: color.white, alignItems: 'center', justifyContent: 'center', shadowColor: color.ink, shadowOpacity: 0.22, shadowRadius: 12, shadowOffset: { width: 0, height: 6 } },
+  tile: { flex: 1, borderRadius: 24, backgroundColor: color.white, alignItems: 'center', justifyContent: 'center', ...shadow(color.ink, 0.22, 12, 6) },
   ring: { position: 'absolute', top: -4, left: -4, right: -4, bottom: -4, borderRadius: 28, borderWidth: 4, borderColor: color.gold },
 });

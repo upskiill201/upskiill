@@ -64,7 +64,7 @@ function HomeScreenPhone() {
                 animate={{ y: 0, scale: 1, opacity: 1 }}
                 transition={{ delay: 0.35, type: 'spring', stiffness: 260, damping: 13 }}
               >
-                <Image src="/Icons/icon-192.png" alt="" fill sizes="44px" className="rounded-[12px]" />
+                <Image src="/Icons/tey-look-192.png" alt="" fill sizes="44px" className="rounded-[12px]" />
               </motion.span>
             ),
           )}
@@ -316,7 +316,7 @@ export function InstallStep(props: {
               <div className="flex flex-col items-center gap-3">
                 <div className={css.note} style={{ width: 'min(340px, 86vw)' }}>
                   <span className={css.noteIcon}>
-                    <Image src="/Icons/icon-192.png" alt="" width={40} height={40} />
+                    <Image src="/Icons/tey-look-192.png" alt="" width={40} height={40} />
                   </span>
                   <span className="flex-1 min-w-0 text-left">
                     <span className={css.noteHead}>

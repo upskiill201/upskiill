@@ -6,6 +6,7 @@ import { play } from '~/lib/sounds';
 import type { Activity, Buddies, Buddy, Classmate, Duel, DuelLesson, DuelSummary, Feed, Learner, Match, Person, Relation, Review, Squad, Suggestion, Timeline } from '~/shared/network-types';
 import { api, apiOrigin } from './api';
 import { daysWord } from './habits';
+import { storage } from './storage';
 
 const enc = encodeURIComponent;
 export const netKeys = {
@@ -43,11 +44,11 @@ export function useHidden(): ReadonlySet<string> {
   return useMemo(() => new Set(data?.people?.map((p) => p.id)), [data]);
 }
 
-/** Somebody is waiting for an answer: a request, or my turn in a duel. */
-export function useFriendsWaiting(): boolean {
+/** How many people are waiting for an answer: requests, and duels where it's my turn. */
+export function useFriendsWaiting(): number {
   const { data } = useBuddies();
   const { data: duels } = useDuels();
-  return Boolean(data?.incoming?.length || duels?.duels?.some((d) => d.myTurn));
+  return (data?.incoming?.length ?? 0) + (duels?.duels?.filter((d) => d.myTurn).length ?? 0);
 }
 
 // ── Doing ───────────────────────────────────────────────────────────────
@@ -67,6 +68,18 @@ export type ReportTarget = 'USER' | 'POST' | 'COMMENT' | 'ACTIVITY' | 'SQUAD';
 export type ReportReason = 'UNKIND' | 'SPAM' | 'UNSAFE' | 'OTHER';
 export const report = (target: ReportTarget, targetId: string, reason: ReportReason) => post('/api/safety/reports', { target, targetId, reason });
 
+/** Saying yes to someone who asked: they sit down now, not when the server has heard. */
+export function asked(b: Buddies, id: string): Buddies {
+  const who = b.incoming.find((p) => p.id === id);
+  if (!who) return b;
+  return { ...b, incoming: b.incoming.filter((p) => p.id !== id), buddies: [...b.buddies, { ...who, streakTogether: 0, learnedToday: false, nudgedToday: false, canNudge: false }] };
+}
+
+/** People they said "not now" to. Kept on the phone, so nobody is suggested twice. */
+const PASSED = 'people:passed';
+export const passedOver = (): string[] => JSON.parse(storage.get(PASSED) ?? '[]') as string[];
+export const passOver = (id: string) => storage.set(PASSED, JSON.stringify([id, ...passedOver().filter((x) => x !== id)].slice(0, 200)));
+
 /** Everything that changes who you're connected to. Each one throws with words to show. */
 export function useFriendActions() {
   const { mutate } = useSWRConfig();
@@ -82,9 +95,21 @@ export function useFriendActions() {
       refresh: again,
       /** Asks, or says yes when they already asked. */
       ask: async (id: string, courseId?: string) => {
-        const r = await post<Relation>(`/api/network/buddies/${enc(id)}`, courseId ? { courseId } : {});
-        again(id);
-        return r;
+        // Every screen shows it at once; if the server says no, it all goes back.
+        let buddies: Buddies | undefined;
+        let timeline: Timeline | undefined;
+        void mutate<Buddies>(netKeys.buddies, (b) => ((buddies = b), b && asked(b, id)), { revalidate: false });
+        void mutate<Timeline>(netKeys.timeline(id), (t) => ((timeline = t), t && { ...t, relation: { ...t.relation, status: t.relation.status === 'INCOMING' ? 'BUDDIES' : 'OUTGOING' } }), { revalidate: false });
+        try {
+          const r = await post<Relation>(`/api/network/buddies/${enc(id)}`, courseId ? { courseId } : {});
+          // Not the suggestions: the person just added stays where the finger was.
+          for (const k of [netKeys.buddies, netKeys.feed, netKeys.timeline(id), netKeys.learner(id)]) void mutate(k);
+          return r;
+        } catch (e) {
+          if (buddies) void mutate(netKeys.buddies, buddies, { revalidate: false });
+          if (timeline) void mutate(netKeys.timeline(id), timeline, { revalidate: false });
+          throw e;
+        }
       },
       remove: async (id: string) => {
         await drop(`/api/network/buddies/${enc(id)}`);

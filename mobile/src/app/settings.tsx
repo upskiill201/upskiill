@@ -1,11 +1,12 @@
 /** Sounds and vibration, the plan, the small print, and the way out. */
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Art } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
 import { Glyph } from '~/components/Glyph';
+import { Tap } from '~/components/Tap';
 import { SettingRow } from '~/components/Toggle';
 import { Txt } from '~/components/Txt';
 import { apiOrigin } from '~/lib/api';
@@ -41,7 +42,8 @@ export default function Settings() {
         <View style={styles.links}>
           <SettingRow setting="sounds" label="Sounds" art="bell" />
           <SettingRow setting="music" label="Music" art="mic" />
-          <SettingRow last setting="vibration" label="Vibration" art="phone" />
+          <SettingRow setting="vibration" label="Vibration" art="phone" />
+          <SettingRow last setting="reminders" label="Reminders" art="clock" />
         </View>
         <View style={styles.links}>
           <Row label="Help" onPress={() => router.push('/help')} />
@@ -65,11 +67,11 @@ export default function Settings() {
             Logged in as {me.email}
           </Txt>
         )}
-        <Pressable accessibilityRole="button" onPress={() => router.push('/delete-account')} style={styles.leave}>
+        <Tap accessibilityRole="button" onPress={() => router.push('/delete-account')} style={styles.leave}>
           <Txt size={15} weight="heavy" center color={color.textSecondary}>
             Delete my account
           </Txt>
-        </Pressable>
+        </Tap>
       </ScrollView>
       <BackButton />
     </View>
@@ -78,12 +80,12 @@ export default function Settings() {
 
 function Row({ label, tone = color.ink, last, onPress }: { label: string; tone?: string; last?: boolean; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={[styles.row, !last && styles.rowLine]}>
+    <Tap accessibilityRole="button" onPress={onPress} style={[styles.row, !last && styles.rowLine]}>
       <Txt weight="heavy" color={tone} style={styles.flex}>
         {label}
       </Txt>
       <Glyph name="chevron" size={18} color={color.textMuted} />
-    </Pressable>
+    </Tap>
   );
 }
 

@@ -6,7 +6,10 @@ export interface ManagedCommunity {
   id: string;
   name: string;
   description: string | null;
+  /** This course's learners; the topic's community has more people in it. */
   members: number;
+  totalMembers: number;
+  canEditAbout: boolean;
   course: { id: string; title: string; category: string | null; thumbnailUrl: string | null; published: boolean };
   postsThisWeek: number;
   unanswered: number;

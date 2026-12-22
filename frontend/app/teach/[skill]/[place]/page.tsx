@@ -247,7 +247,7 @@ export default async function TeachPlacePage({ params }: Props) {
                   ['Schedule', 'Booked sessions across time zones', 'None — learners take lessons any time'],
                   ['Learners', 'One at a time', 'As many as enrol'],
                   ['Motivation', 'Up to you and the student', 'Streaks, leagues and quests keep learners going'],
-                  ['Community', 'None', 'A course community with you as admin'],
+                  ['Community', 'None', 'A topic community where you look after your learners'],
                 ].map(([k, a, b]) => (
                   <tr key={k}>
                     <th scope="row">{k}</th>

@@ -11,8 +11,8 @@
 import { pickFromPool } from './pool';
 
 const FEED_EMPTY = [
-  'Join a course community and the best discussions, wins and announcements will gather here.',
-  'Nothing here yet — join a community and this fills up fast.',
+  'Start a course and the best discussions, wins and announcements will gather here.',
+  'Nothing here yet — start a course and this fills up fast.',
   "Quiet for now. Enroll in a course and I'll bring the feed to life.",
 ];
 

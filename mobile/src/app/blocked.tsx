@@ -30,7 +30,7 @@ export default function Blocked() {
             <Skeleton height={60} radius={20} />
           )
         ) : data.people.length === 0 ? (
-          <TeySays pose="waving" lineKey="none" line="Nobody here. If someone is unkind, tap the three dots on what they wrote, and you can block them." />
+          <TeySays act="hey" lineKey="none" line="Nobody here. If someone is unkind, tap the three dots on what they wrote, and you can block them." />
         ) : (
           data.people.map((p) => (
             <PersonRow key={p.id} who={p}>

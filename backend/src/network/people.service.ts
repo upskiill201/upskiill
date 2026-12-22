@@ -57,6 +57,8 @@ export class PeopleService {
         linked AS (
           SELECT "requesterId" AS id FROM study_buddies WHERE "addresseeId" = ${userId}
           UNION SELECT "addresseeId" FROM study_buddies WHERE "requesterId" = ${userId}
+          UNION SELECT "blockedId" FROM user_blocks WHERE "blockerId" = ${userId}
+          UNION SELECT "blockerId" FROM user_blocks WHERE "blockedId" = ${userId}
         )
         SELECT u.id, u."fullName", COALESCE(p."avatarUrl", u."avatarUrl") AS avatar,
                u.timezone, u."timezoneOffsetMinutes",

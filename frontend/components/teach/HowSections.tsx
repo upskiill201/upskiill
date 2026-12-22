@@ -321,10 +321,10 @@ export function Steps() {
             A classroom <em>you run.</em>
           </>
         }
-        copy="Every live course gets its own community, with you as admin. Learners join after two lessons, so the people inside are genuinely learning. Answer questions, post announcements and set challenges."
+        copy="Every topic has one community, shared by all its courses, so your learners walk into a busy room the day they enroll. Answer their questions, post announcements and set challenges."
         points={[
           'Unanswered questions flagged on your Studio home',
-          'Announcements and challenges reach every member',
+          'Announcements and challenges reach all your learners',
           'Mute rule-breakers for 1, 7 or 30 days',
         ]}
         visual={<CommunityVisual />}
@@ -528,7 +528,7 @@ export const FACTS: [string, string][] = [
   ['Creator pay', `${POOL_PCT}% of every Pro learner's net payment each month, shared among the creators they learned with by the minutes spent in each course. The same for every creator, Founding Creators included.`],
   ['Payouts', 'Recorded in USD; each payment clears after 14 days; withdraw from $50 to a bank account or mobile money, in any country.'],
   ['Quality', 'Every course is reviewed before it goes live.'],
-  ['Creator tools', 'Course wizard, lesson builder with live phone preview, learner segments, nudges and cheers, analytics, course community, coupons and a public creator page.'],
+  ['Creator tools', 'Course wizard, lesson builder with live phone preview, learner segments, nudges and cheers, analytics, learner community, coupons and a public creator page.'],
   ['Founding Creators', 'Early creators get a Founding badge and founding benefits in Studio, and are paid from the Teyro Pro pool like every creator.'],
   ['Dates', 'Creator Studio opens October 2026; the learner app launches November 2026.'],
   ['Apply', 'teyro.app/creator/onboarding'],

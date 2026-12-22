@@ -1,12 +1,13 @@
 /** You: who you are here, how far you've come, and what you've won. */
 import { router, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getLeagueMeta } from '@/lib/leagues';
 import { levelProgress } from '@/lib/level';
 import { Art } from '~/components/Art';
+import { Tap } from '~/components/Tap';
 import { Medal } from '~/components/awards/Medal';
 import { Bar } from '~/components/Bar';
 import { BellButton } from '~/components/BellButton';
@@ -23,18 +24,14 @@ import { Txt } from '~/components/Txt';
 import { bestWon, closest, countOf, progressLine, useAwards } from '~/lib/awards';
 import { useCertificateName, useCertificates } from '~/lib/certificates';
 import { daysWord, useLeague } from '~/lib/habits';
-import { haptic } from '~/lib/haptics';
 import { sinceLine, useProfile } from '~/lib/profile';
 import { useEnrollments, useMe, useStats } from '~/lib/queries';
 import { useWorn } from '~/lib/shop';
-import { play } from '~/lib/sounds';
 import { ART } from '~/theme/art';
 import { color, shade, tint } from '~/theme/tokens';
 import { useTabSpace } from '~/components/TabBar';
 
 const go = (to: Href) => {
-  haptic.tap();
-  play('next');
   router.push(to);
 };
 
@@ -62,22 +59,22 @@ export default function You() {
         <Scene height={270} backdrop={worn.BACKGROUND}>
           <View style={styles.portrait}>
             {me && (
-              <Pressable accessibilityRole="button" accessibilityLabel="Edit profile" onPress={() => go('/edit-profile')}>
+              <Tap sound="next" accessibilityRole="button" accessibilityLabel="Edit profile" onPress={() => go('/edit-profile')}>
                 <View style={[styles.avatar, Boolean(worn.FRAME) && styles.framed]}>
                   <Face userId={me.id} url={me.avatarUrl} size={132} frame={worn.FRAME} turning />
                 </View>
                 <View style={styles.pen}>
                   <Glyph name="pencil" size={19} color={color.white} />
                 </View>
-              </Pressable>
+              </Tap>
             )}
           </View>
           <View style={[styles.bell, { top: insets.top + 6 }]}>
             <BellButton />
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={() => go('/settings')} style={[styles.gear, { top: insets.top + 6 }]}>
+          <Tap sound="next" accessibilityRole="button" accessibilityLabel="Settings" onPress={() => go('/settings')} style={[styles.gear, { top: insets.top + 6 }]}>
             <Glyph name="gear" size={22} />
-          </Pressable>
+          </Tap>
         </Scene>
         <View style={page.body}>
           <View style={styles.who}>
@@ -108,7 +105,7 @@ export default function You() {
           ) : (
             <>
               <Animated.View entering={arrive(0)}>
-                <Pressable accessibilityRole="button" accessibilityLabel={`${days} day streak. See your calendar.`} onPress={() => go('/streak')} style={styles.streak}>
+                <Tap sound="next" accessibilityRole="button" accessibilityLabel={`${days} day streak. See your calendar.`} onPress={() => go('/streak')} style={styles.streak}>
                   <View style={styles.flex}>
                     <Txt size={52} weight="display" leading={1.05} color={color.white} maxFontSizeMultiplier={1.15}>
                       {s ? days : '–'}
@@ -123,7 +120,7 @@ export default function You() {
                   <View style={styles.flame}>
                     <Art name={days > 0 ? 'pace20' : 'pace5'} size={96} />
                   </View>
-                </Pressable>
+                </Tap>
               </Animated.View>
               <Animated.View entering={arrive(1)}>
                 <Level xp={s?.xp} />
@@ -139,7 +136,7 @@ export default function You() {
           <Shelf />
 
           <Animated.View entering={arrive(4)}>
-            <Pressable accessibilityRole="button" accessibilityLabel="Certificates. See the ones you've earned." onPress={() => go('/certificates')} style={styles.paper}>
+            <Tap sound="next" accessibilityRole="button" accessibilityLabel="Certificates. See the ones you've earned." onPress={() => go('/certificates')} style={styles.paper}>
               <Art name="certificateGoal" size={92} />
               <View style={styles.flex}>
                 <Txt size={24} weight="display" leading={1.1}>
@@ -150,11 +147,11 @@ export default function You() {
                 </Txt>
               </View>
               {claimable > 0 ? <View style={styles.dot} /> : <Glyph name="chevron" size={18} color={color.inkSoft} />}
-            </Pressable>
+            </Tap>
           </Animated.View>
 
           <Animated.View entering={arrive(5)}>
-            <Pressable accessibilityRole="button" accessibilityLabel="Tey's shop. Spend your Coins." onPress={() => go('/shop')} style={styles.shop}>
+            <Tap sound="next" accessibilityRole="button" accessibilityLabel="Tey's shop. Spend your Coins." onPress={() => go('/shop')} style={styles.shop}>
               <View style={styles.flex}>
                 <Txt size={26} weight="display" leading={1.1} color={color.white}>
                   Tey&apos;s shop
@@ -164,11 +161,11 @@ export default function You() {
                 </Txt>
               </View>
               <ShopChest art="chest-gold" size={84} state="ready" />
-            </Pressable>
+            </Tap>
           </Animated.View>
 
           <Animated.View entering={arrive(6)}>
-            <Pressable accessibilityRole="button" accessibilityLabel="Bring friends. Learn together and your courses stay open." onPress={() => go('/ambassador')} style={styles.bring}>
+            <Tap sound="next" accessibilityRole="button" accessibilityLabel="Bring friends. Learn together and your courses stay open." onPress={() => go('/ambassador')} style={styles.bring}>
               <View style={styles.flex}>
                 <Txt size={26} weight="display" leading={1.1} color={color.white}>
                   Bring friends
@@ -178,7 +175,7 @@ export default function You() {
                 </Txt>
               </View>
               <Art name="friends" size={84} />
-            </Pressable>
+            </Tap>
           </Animated.View>
         </View>
         <View style={{ height: tabSpace }} />
@@ -213,7 +210,7 @@ function Level({ xp }: { xp: number | undefined }) {
 
 function Stat({ value, label, icon, onPress }: { value: string; label: string; icon: ReactNode; onPress?: () => void }) {
   return (
-    <Pressable accessibilityRole={onPress ? 'button' : 'text'} accessibilityLabel={`${label}: ${value}`} disabled={!onPress} onPress={onPress} style={styles.stat}>
+    <Tap accessibilityRole={onPress ? 'button' : 'text'} accessibilityLabel={`${label}: ${value}`} disabled={!onPress} onPress={onPress} style={styles.stat}>
       {icon}
       <Txt size={20} weight="display" center leading={1.1} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.1} style={styles.wide}>
         {value}
@@ -221,7 +218,7 @@ function Stat({ value, label, icon, onPress }: { value: string; label: string; i
       <Txt size={13.5} weight="bold" center color={color.textSecondary} maxFontSizeMultiplier={1.15}>
         {label}
       </Txt>
-    </Pressable>
+    </Tap>
   );
 }
 
@@ -247,7 +244,7 @@ function Shelf() {
   const near = closest(awards);
   return (
     <Animated.View entering={arrive(4)}>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Awards. ${won} of ${total} won. See them all.`} onPress={() => go('/awards')} style={styles.awards}>
+      <Tap sound="next" accessibilityRole="button" accessibilityLabel={`Awards. ${won} of ${total} won. See them all.`} onPress={() => go('/awards')} style={styles.awards}>
         <View style={styles.ends}>
           <Txt size={27} weight="display" leading={1.1}>
             Awards
@@ -276,7 +273,7 @@ function Shelf() {
             </Txt>
           </View>
         )}
-      </Pressable>
+      </Tap>
     </Animated.View>
   );
 }

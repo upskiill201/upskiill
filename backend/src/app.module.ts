@@ -43,6 +43,7 @@ import { LeagueModule } from './league/league.module';
 import { TeyModule } from './tey/tey.module';
 import { AdminModule } from './admin/admin.module';
 import { SupportModule } from './support/support.module';
+import { SafetyModule } from './safety/safety.module';
 import { CouponsModule } from './coupons/coupons.module';
 import { EmailModule } from './email/email.module';
 import { ProModule } from './pro/pro.module';
@@ -98,6 +99,7 @@ import { PartnerModule } from './partner/partner.module';
     AdminModule,
     CouponsModule,
     SupportModule,
+    SafetyModule,
     EmailModule,
     ProModule,
     OnboardingFlowModule,

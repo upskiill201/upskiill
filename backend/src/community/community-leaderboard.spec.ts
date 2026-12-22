@@ -1,29 +1,27 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { CommunityService } from './community.service';
+import { ProAccessService } from '../pro/pro-access.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { levelForPoints, pointsToNextLevel, COMMUNITY_LEVELS } from './community-levels';
 
 /**
- * Covers the two pieces of genuinely new logic behind the Leaderboards tab
- * and the second-lesson join: ranking/level derivation on top of the scored
- * rows, and the one-shot seating that returns the welcome payload.
+ * The Leaderboards tab: ranking and level derivation on top of the scored rows.
  *
  * The point *arithmetic* itself lives in SQL (four windowed UNION branches),
  * so these tests fix the shape of what comes back out of it rather than
  * re-implementing the sum in JS.
  */
-describe('CommunityService — leaderboards & second-lesson seating', () => {
+describe('CommunityService — leaderboards', () => {
   let service: CommunityService;
   let prisma: Record<string, any>;
 
   const communityId = 'comm-1';
-  const courseId = 'course-1';
 
   beforeEach(async () => {
     prisma = {
       $queryRaw: jest.fn(),
       community: {
-        findUnique: jest.fn(),
+        findUnique: jest.fn().mockResolvedValue({ id: communityId, topic: 'coding' }),
         update: jest.fn().mockResolvedValue({}),
       },
       communityMembership: {
@@ -36,12 +34,17 @@ describe('CommunityService — leaderboards & second-lesson seating', () => {
         findFirst: jest.fn().mockResolvedValue(null),
         count: jest.fn().mockResolvedValue(0),
       },
-      enrollment: { findUnique: jest.fn() },
-      courseAccessEntitlement: { findFirst: jest.fn() },
+      course: {
+        findMany: jest.fn().mockResolvedValue([{ id: 'c', title: 'Python', category: 'Coding', instructorId: 'u1' }]),
+      },
     };
 
     const module: TestingModule = await Test.createTestingModule({
-      providers: [CommunityService, { provide: PrismaService, useValue: prisma }],
+      providers: [
+        CommunityService,
+        { provide: PrismaService, useValue: prisma },
+        { provide: ProAccessService, useValue: { hasPro: jest.fn().mockResolvedValue(true) } },
+      ],
     }).compile();
 
     service = module.get<CommunityService>(CommunityService);
@@ -122,8 +125,7 @@ describe('CommunityService — leaderboards & second-lesson seating', () => {
       prisma.communityMembership.findUnique.mockResolvedValue({ role: 'MEMBER' });
       prisma.community.findUnique.mockResolvedValue({
         id: communityId,
-        courseId,
-        course: { id: courseId, instructorId: 'creator-1' },
+        topic: 'coding',
       });
       prisma.communityMembership.count.mockResolvedValue(10);
       // Board queries return nobody; the distribution query returns 2 scorers.
@@ -144,75 +146,6 @@ describe('CommunityService — leaderboards & second-lesson seating', () => {
       expect(byLevel[5]).toBe(10);
       // A viewer with no points sits at the bottom of their own ladder.
       expect(bundle.me).toMatchObject({ points: 0, level: 1, levelName: 'Newcomer' });
-    });
-  });
-
-  // ── Second-lesson seating ────────────────────────────────────────────────
-
-  describe('seatAfterSecondLesson', () => {
-    const communityRow = {
-      id: communityId,
-      name: 'Digital Marketing Mastery',
-      memberCount: 3,
-      course: {
-        id: courseId,
-        title: 'Digital Marketing Mastery',
-        thumbnailUrl: null,
-        instructor: { id: 'creator-1', fullName: 'Ada', avatarUrl: null },
-      },
-    };
-
-    it('does nothing on the first lesson', async () => {
-      const result = await service.seatAfterSecondLesson(courseId, 'learner-1', 1);
-
-      expect(result).toBeNull();
-      expect(prisma.community.findUnique).not.toHaveBeenCalled();
-      expect(prisma.communityMembership.upsert).not.toHaveBeenCalled();
-    });
-
-    it('seats the learner on the second lesson and returns the welcome payload', async () => {
-      prisma.community.findUnique
-        .mockResolvedValueOnce(communityRow) // lookup
-        .mockResolvedValueOnce({ memberCount: 4 }); // refreshed count after seating
-      prisma.communityMembership.findUnique.mockResolvedValue(null);
-      prisma.communityMembership.findMany.mockResolvedValue([
-        { user: { id: 'u1', fullName: 'Bo', avatarUrl: null } },
-      ]);
-      prisma.post.count.mockResolvedValue(7);
-
-      const result = await service.seatAfterSecondLesson(courseId, 'learner-1', 2);
-
-      expect(prisma.communityMembership.upsert).toHaveBeenCalled();
-      expect(result).toMatchObject({
-        communityId,
-        courseId,
-        courseTitle: 'Digital Marketing Mastery',
-        memberCount: 4,
-        postCount: 7,
-      });
-      expect(result?.members).toHaveLength(1);
-    });
-
-    it('is a one-shot: an already-seated learner gets no second welcome', async () => {
-      prisma.community.findUnique.mockResolvedValue(communityRow);
-      prisma.communityMembership.findUnique.mockResolvedValue({ id: 'm1' });
-
-      const result = await service.seatAfterSecondLesson(courseId, 'learner-1', 9);
-
-      expect(result).toBeNull();
-      expect(prisma.communityMembership.upsert).not.toHaveBeenCalled();
-    });
-
-    it('returns null for a course with no community instead of throwing', async () => {
-      prisma.community.findUnique.mockResolvedValue(null);
-
-      await expect(service.seatAfterSecondLesson(courseId, 'learner-1', 2)).resolves.toBeNull();
-    });
-
-    it('never lets a seating failure break lesson completion', async () => {
-      prisma.community.findUnique.mockRejectedValue(new Error('db down'));
-
-      await expect(service.seatAfterSecondLesson(courseId, 'learner-1', 2)).resolves.toBeNull();
     });
   });
 });

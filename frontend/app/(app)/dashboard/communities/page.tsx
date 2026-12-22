@@ -6,10 +6,11 @@
  */
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import useSWR from 'swr';
+import { Art } from '@/components/art/Art';
 import { Glyph } from '@/components/art/Glyph';
+import { topicArt } from '@/lib/courses/topicArt';
 import Button from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import TeyMascot from '@/components/community/TeyMascot';
@@ -28,7 +29,7 @@ export default function CommunitiesPage() {
     <div className={styles.page}>
       <header className={styles.header}>
         <h1 className={styles.title}>My communities</h1>
-        <p className={styles.sub}>Every course you take has its own group to ask, share and celebrate in.</p>
+        <p className={styles.sub}>One for every topic you study. Ask, share and celebrate with everyone learning it.</p>
       </header>
 
       {error && !data ? (
@@ -49,7 +50,7 @@ export default function CommunitiesPage() {
         <EmptyState
           icon={<TeyMascot size={96} />}
           title="No communities yet"
-          description="Start a course and you'll join its community after your second lesson."
+          description="Start a course and you're in its topic's community straight away."
           action={
             <Button variant="primary" onClick={() => (window.location.href = '/dashboard/explore')}>
               Explore courses
@@ -61,16 +62,12 @@ export default function CommunitiesPage() {
           {communities.map((c) => (
             <Link
               key={c.id}
-              href={`/dashboard/community/${c.course?.id ?? ''}`}
+              href={`/dashboard/community/${c.course?.id ?? c.topic}`}
               className={styles.card}
               onClick={() => playSound('navTap', 2)}
             >
               <div className={styles.cover}>
-                {c.course?.thumbnailUrl ? (
-                  <Image src={c.course.thumbnailUrl} alt="" fill sizes="360px" className={styles.coverImg} />
-                ) : (
-                  <Image src="/art/ui/community.svg" alt="" width={72} height={72} />
-                )}
+                <Art name={topicArt(c.topic)} size={96} />
               </div>
               <div className={styles.body}>
                 <h2 className={styles.name}>{c.name}</h2>

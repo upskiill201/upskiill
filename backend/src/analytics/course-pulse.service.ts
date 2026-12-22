@@ -1,4 +1,5 @@
 import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { topicOf } from '../community/community-topics';
 import { PrismaService } from '../prisma/prisma.service';
 import { resolveLocalNow } from '../tey/state/local-time.util';
 import { DAY_MS, dayAdd, dayKey, pctChange } from './analytics.service';
@@ -184,7 +185,6 @@ export class CoursePulseService {
         instructorId: true,
         category: true,
         thumbnailUrl: true,
-        community: { select: { id: true, memberCount: true } },
       },
     });
     if (!course) throw new NotFoundException('Course not found');
@@ -331,11 +331,12 @@ export class CoursePulseService {
     return out;
   }
 
-  /** Questions in the course community the creator hasn't commented on yet. */
-  async unansweredQuestionIds(communityId: string, creatorId: string, sinceDays = 60): Promise<string[]> {
+  /** Community questions from this course's learners the creator hasn't commented on yet. */
+  async unansweredQuestionIds(courseId: string, creatorId: string, sinceDays = 60): Promise<string[]> {
     const posts = await this.prisma.post.findMany({
       where: {
-        communityId,
+        courseId,
+        communityId: { not: null },
         postType: 'QUESTION',
         status: 'ACTIVE',
         userId: { not: creatorId },
@@ -362,7 +363,8 @@ export class CoursePulseService {
     const prevSince = now - 2 * range * DAY_MS;
     const inWin = (d: Date | null, from: number, to: number) => !!d && d.getTime() >= from && d.getTime() < to;
 
-    const [entitlements, reviews, nudges, unanswered, postsInRange] = await Promise.all([
+    const community = await this.prisma.community.findUnique({ where: { topic: topicOf(course) }, select: { id: true } });
+    const [entitlements, reviews, nudges, unanswered, postsInRange, communityMembers] = await Promise.all([
       this.prisma.courseAccessEntitlement.findMany({
         where: { courseId: course.id, status: 'ACTIVE', expiresAt: { gt: new Date() } },
         select: { userId: true },
@@ -379,10 +381,14 @@ export class CoursePulseService {
         },
       }),
       this.recentNudges(course.id, learners.map((l) => l.userId)),
-      course.community ? this.unansweredQuestionIds(course.community.id, creatorId) : Promise.resolve([]),
-      course.community
-        ? this.prisma.post.count({
-            where: { communityId: course.community.id, status: 'ACTIVE', createdAt: { gte: new Date(since) } },
+      this.unansweredQuestionIds(course.id, creatorId),
+      this.prisma.post.count({
+        where: { courseId: course.id, communityId: { not: null }, status: 'ACTIVE', createdAt: { gte: new Date(since) } },
+      }),
+      // This course's learners among the topic's members.
+      community
+        ? this.prisma.communityMembership.count({
+            where: { communityId: community.id, user: { enrollments: { some: { courseId: course.id } } } },
           })
         : Promise.resolve(0),
     ]);
@@ -626,7 +632,7 @@ export class CoursePulseService {
         title: `Lessons finished are up ${lessonsFinished.deltaPct}%`,
         body: `${lessonsFinished.value} this ${range === 7 ? 'week' : `${range} days`}, against ${lessonsFinished.prev} before. Keep it going.`,
       });
-    } else if (newLearners.value > 0 && course.community) {
+    } else if (newLearners.value > 0 && community) {
       callouts.push({
         id: 'new',
         tone: 'good',
@@ -737,10 +743,10 @@ export class CoursePulseService {
         stars,
         count: reviews.filter((r) => r.rating === stars).length,
       })),
-      community: course.community
+      community: community
         ? {
-            id: course.community.id,
-            members: course.community.memberCount,
+            id: community.id,
+            members: communityMembers,
             postsInRange,
             unanswered: unanswered.length,
           }
@@ -762,7 +768,7 @@ export class CoursePulseService {
     if (hit && Date.now() - hit.at < 60_000) return hit.value;
     const courses = await this.prisma.course.findMany({
       where: { instructorId: creatorId, published: true },
-      select: { id: true, price: true, community: { select: { id: true } } },
+      select: { id: true, price: true },
     });
     let learners = 0;
     let community = 0;
@@ -774,7 +780,7 @@ export class CoursePulseService {
       );
       const nudged = await this.recentNudges(c.id, quiet.map((l) => l.userId));
       learners += quiet.filter((l) => !nudged.has(l.userId)).length;
-      if (c.community) community += (await this.unansweredQuestionIds(c.community.id, creatorId)).length;
+      community += (await this.unansweredQuestionIds(c.id, creatorId)).length;
     }
     const value = { learners, community };
     this.badgeCache.set(creatorId, { at: Date.now(), value });
@@ -905,7 +911,7 @@ export class CoursePulseService {
     const prev = lessons[lesson.index - 1];
     const next = lessons[lesson.index + 1];
     return {
-      course: { id: course.id, title: course.title, communityId: course.community?.id ?? null },
+      course: { id: course.id, title: course.title },
       lesson: {
         id: lesson.id,
         title: lesson.title,

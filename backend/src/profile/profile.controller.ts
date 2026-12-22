@@ -15,6 +15,7 @@ import {
 import { AuthGuard } from '@nestjs/passport';
 import { OptionalJwtAuthGuard } from '../auth/guard/optional-jwt-auth.guard';
 import { Throttle } from '@nestjs/throttler';
+import { AccountDeletionService } from './account-deletion.service';
 import { ProfileService } from './profile.service';
 import { UpdateProfileDto } from './dto/update-profile.dto';
 import { FocusCourseDto } from './dto/focus-course.dto';
@@ -23,7 +24,10 @@ import type { User } from '@prisma/client';
 
 @Controller('profile')
 export class ProfileController {
-  constructor(private readonly profileService: ProfileService) {}
+  constructor(
+    private readonly profileService: ProfileService,
+    private readonly deletion: AccountDeletionService,
+  ) {}
 
   /**
    * GET /profile/creator/:identifier
@@ -113,13 +117,14 @@ export class ProfileController {
 
   /**
    * DELETE /profile/me
-   * Permanently deletes the user account and all related data (cascade).
+   * Deletes the account and everything in it, after its payments have stopped.
    */
+  @Throttle({ default: { limit: 5, ttl: 600_000 } })
   @UseGuards(AuthGuard('jwt'))
   @HttpCode(HttpStatus.OK)
   @Delete('me')
   deleteMyAccount(@GetUser() user: User) {
-    return this.profileService.deleteMyAccount(user.id);
+    return this.deletion.deleteAccount(user.id);
   }
 }
 

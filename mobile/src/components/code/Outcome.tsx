@@ -10,6 +10,7 @@ import { Glyph } from '~/components/Glyph';
 import { Txt } from '~/components/Txt';
 import { problemsOf, type Problem } from '~/lib/code/explain';
 import type { RunReport } from '~/lib/code/protocol';
+import { lively } from '~/theme/motion';
 import { color, tint } from '~/theme/tokens';
 
 const PRINT: Partial<Record<RunLanguage, string>> = { python: 'print()', c: 'printf()', javascript: 'console.log()', typescript: 'console.log()' };
@@ -112,7 +113,7 @@ export function Checklist({ language, checks, results }: { language: RunLanguage
           <View key={i} style={styles.check} accessible accessibilityLabel={`${c.message}${r ? (r.passed ? ', done' : ', not yet') : ''}`}>
             <View style={[styles.dot, r && { backgroundColor: r.passed ? color.correct : color.wrong, borderColor: r.passed ? color.correct : color.wrong }]}>
               {r && (
-                <Animated.View key={String(r.passed)} entering={ZoomIn.springify().damping(10).delay(i * 90)}>
+                <Animated.View key={String(r.passed)} entering={lively(ZoomIn.delay(i * 90))}>
                   <Glyph name={r.passed ? 'check' : 'close'} size={14} strokeWidth={4.4} color={color.white} />
                 </Animated.View>
               )}

@@ -201,7 +201,7 @@ export default function MoneyLanding() {
             Get rich <em>together.</em>
           </>
         }
-        copy="Pair up with a study buddy, follow friends and race their streaks. Your course community answers questions and cheers every money win."
+        copy="Pair up with a study buddy, follow friends and race their streaks. The community answers questions and cheers every money win."
         points={['A study buddy who keeps you going', 'Squads and friendly duels with friends', 'Share your wins and get cheered on']}
         visual={
           <FriendsVisual

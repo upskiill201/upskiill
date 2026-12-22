@@ -3,22 +3,23 @@
  * learned today is lit by it, and the more who did, the higher it burns.
  */
 import { memo, useEffect, type ReactNode } from 'react';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming, ZoomIn, type SharedValue } from 'react-native-reanimated';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming, ZoomIn, type SharedValue } from 'react-native-reanimated';
 import Svg, { Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Art } from '~/components/Art';
 import { Face } from '~/components/Face';
 import { Glyph } from '~/components/Glyph';
+import { Tap } from '~/components/Tap';
 import { FlameShape } from '~/components/prize/Everyday';
 import { FIRE, GOLD, Paint } from '~/components/prize/kit';
 import { Logs } from '~/components/prize/Social';
 import { PropAt } from '~/components/Scenery';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
 import { first, fireSize } from '~/lib/network';
-import { play } from '~/lib/sounds';
 import type { Worn } from '~/lib/shop';
+import { useStill } from '~/lib/still';
 import type { Buddies, Buddy, Person } from '~/shared/network-types';
+import { lively, LIVELY } from '~/theme/motion';
 import { skyNow, WORLD } from '~/theme/sky';
 import { color, mix, tint } from '~/theme/tokens';
 
@@ -81,12 +82,15 @@ const FlameArt = memo(function FlameArt({ size }: { size: number }) {
 
 /** One tongue of the fire, never still. */
 function Tongue({ size, x, wait, grow, share }: { size: number; x: number; wait: number; grow: SharedValue<number>; share: number }) {
-  const reduce = useReducedMotion();
+  const still = useStill();
   const t = useSharedValue(0);
   useEffect(() => {
-    if (reduce) return;
+    if (still) {
+      cancelAnimation(t);
+      return;
+    }
     t.set(withDelay(wait, withRepeat(withSequence(withTiming(1, { duration: 260 }), withTiming(0.2, { duration: 190 }), withTiming(0.8, { duration: 230 }), withTiming(0, { duration: 300 })), -1)));
-  }, [reduce, t, wait]);
+  }, [still, t, wait]);
   const burn = useAnimatedStyle(() => {
     const g = grow.get() * share;
     return { transform: [{ skewX: `${(t.get() - 0.5) * 5}deg` }, { scaleX: g * (1.04 - t.get() * 0.07) }, { scaleY: g * (0.94 + t.get() * 0.12) }] };
@@ -106,9 +110,10 @@ const EMBERS = [
 ] as const;
 function Ember({ x, drift, wait, ms, rise }: (typeof EMBERS)[number] & { rise: number }) {
   const t = useSharedValue(0);
+  const still = useStill();
   useEffect(() => {
-    t.set(withDelay(wait, withRepeat(withTiming(1, { duration: ms, easing: Easing.out(Easing.quad) }), -1)));
-  }, [t, wait, ms]);
+    t.set(still ? 0 : withDelay(wait, withRepeat(withTiming(1, { duration: ms, easing: Easing.out(Easing.quad) }), -1)));
+  }, [still, t, wait, ms]);
   const fly = useAnimatedStyle(() => ({ opacity: t.get() === 0 ? 0 : 1 - t.get(), transform: [{ translateX: x + drift * t.get() }, { translateY: -rise * t.get() }, { scale: 1 - t.get() * 0.5 }] }));
   return <Animated.View style={[styles.ember, fly]} />;
 }
@@ -117,7 +122,7 @@ function Flames({ heat, k }: { heat: number; k: number }) {
   const reduce = useReducedMotion();
   const grow = useSharedValue(reduce ? heat : 0.1);
   useEffect(() => {
-    grow.set(reduce ? heat : withDelay(250, withSpring(heat, { damping: 10, stiffness: 70 })));
+    grow.set(reduce ? heat : withDelay(250, withSpring(heat, LIVELY)));
   }, [heat, reduce, grow]);
   const big = 128 * k;
   return (
@@ -133,7 +138,7 @@ function Flames({ heat, k }: { heat: number; k: number }) {
 function Seat({ at, k, order, children }: { at: readonly [number, number]; k: number; order: number; children: ReactNode }) {
   const w = 96 * k;
   return (
-    <Animated.View entering={ZoomIn.delay(150 + order * 80).springify().damping(11).stiffness(180)} style={[styles.seat, { width: w, left: (W / 2 + at[0]) * k - w / 2, bottom: (BASE - at[1]) * k - (FACE * k) / 2 - 22 }]}>
+    <Animated.View entering={lively(ZoomIn.delay(150 + order * 80))} style={[styles.seat, { width: w, left: (W / 2 + at[0]) * k - w / 2, bottom: (BASE - at[1]) * k - (FACE * k) / 2 - 22 }]}>
       {children}
     </Animated.View>
   );
@@ -172,11 +177,6 @@ export function Campfire({ data, me, frames, onBuddy, onMe, onAdd }: { data: Bud
   const heat = fireSize(data);
   const friends = data?.buddies ?? [];
   const asked = (data?.outgoing ?? []).slice(0, SEATS.length - 1 - friends.length);
-  const tap = (then: () => void) => () => {
-    haptic.tap();
-    play('next');
-    then();
-  };
   return (
     <View style={{ width, height: 280 * k }}>
       <Clearing heat={heat} />
@@ -185,10 +185,10 @@ export function Campfire({ data, me, frames, onBuddy, onMe, onAdd }: { data: Bud
           const lit = data?.meLearnedToday ?? false;
           return (
             <Seat key="me" at={at} k={k} order={0}>
-              <Pressable accessibilityRole="button" accessibilityLabel={lit ? 'You. You learned today.' : "You. You haven't learned today."} onPress={tap(onMe)} style={styles.hit}>
+              <Tap sound="next" accessibilityRole="button" accessibilityLabel={lit ? 'You. You learned today.' : "You. You haven't learned today."} onPress={onMe} style={styles.hit}>
                 <Sitting who={me} lit={lit} k={k} frame={frames[me.id]?.FRAME} />
                 <Name warm={lit}>You</Name>
-              </Pressable>
+              </Tap>
             </Seat>
           );
         }
@@ -196,36 +196,37 @@ export function Campfire({ data, me, frames, onBuddy, onMe, onAdd }: { data: Bud
         if (b)
           return (
             <Seat key={b.id} at={at} k={k} order={i}>
-              <Pressable
+              <Tap
                 accessibilityRole="button"
                 accessibilityLabel={`${b.name}. ${b.live ? 'In a lesson now.' : b.learnedToday ? 'Learned today.' : "Hasn't learned today."}${b.streakTogether ? ` ${b.streakTogether} day streak together.` : ''}`}
-                onPress={tap(() => onBuddy(b))}
+                sound="next"
+                onPress={() => onBuddy(b)}
                 style={styles.hit}
               >
                 <Sitting who={b} lit={b.learnedToday || Boolean(b.live)} live={b.live} k={k} frame={frames[b.id]?.FRAME} together={b.streakTogether} />
                 <Name warm={b.learnedToday || b.live}>{first(b.name)}</Name>
-              </Pressable>
+              </Tap>
             </Seat>
           );
         const wait = asked[i - 1 - friends.length];
         if (wait)
           return (
             <Seat key={wait.id} at={at} k={k} order={i}>
-              <Pressable accessibilityRole="button" accessibilityLabel={`${wait.name}. Waiting for their answer.`} onPress={tap(onAdd)} style={styles.hit}>
+              <Tap sound="next" accessibilityRole="button" accessibilityLabel={`${wait.name}. Waiting for their answer.`} onPress={onAdd} style={styles.hit}>
                 <Sitting who={wait} lit={false} k={k} faded />
                 <Name>Asked</Name>
-              </Pressable>
+              </Tap>
             </Seat>
           );
         return (
           <Seat key={`empty${i}`} at={at} k={k} order={i}>
             {data && (
-              <Pressable accessibilityRole="button" accessibilityLabel="An empty seat. Add a friend." onPress={tap(onAdd)} style={styles.hit}>
+              <Tap sound="next" accessibilityRole="button" accessibilityLabel="An empty seat. Add a friend." onPress={onAdd} style={styles.hit}>
                 <View style={[styles.empty, { width: FACE * k + 6, height: FACE * k + 6, borderRadius: FACE * k }]}>
                   <Glyph name="plus" size={24} strokeWidth={3.4} color={color.white} />
                 </View>
                 <Name> </Name>
-              </Pressable>
+              </Tap>
             )}
           </Seat>
         );

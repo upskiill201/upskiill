@@ -1,13 +1,12 @@
 /** Where the road ends: the certificate, faint from far off and lit once it's earned. */
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { CertificateGoal } from '@/lib/path/model';
 import { Art } from '~/components/Art';
+import { Tap } from '~/components/Tap';
 import { Halo } from '~/components/celebrate/Glory';
 import { Living } from '~/components/prize/Living';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
-import { play } from '~/lib/sounds';
 import { color } from '~/theme/tokens';
 
 export function Goal({ goal, height, ground, dark }: { goal: CertificateGoal; height: number; ground: string; /** A land that needs white words. */ dark: boolean }) {
@@ -18,13 +17,12 @@ export function Goal({ goal, height, ground, dark }: { goal: CertificateGoal; he
   const line = earned ? 'Earned! Tap to see it.' : testedOutLeft === left ? `Finish the ${left} you jumped over` : `${left} ${left === 1 ? 'lesson' : 'lessons'} to go`;
   const art = <Art name="certificateGoal" size={size} />;
   return (
-    <Pressable
+    <Tap
       accessibilityRole={earned ? 'button' : 'text'}
       accessibilityLabel={`Your certificate. ${line}`}
       disabled={!earned}
+      sound="next"
       onPress={() => {
-        haptic.tap();
-        play('next');
         router.push('/certificates');
       }}
       style={[styles.row, { height, backgroundColor: ground }]}
@@ -39,7 +37,7 @@ export function Goal({ goal, height, ground, dark }: { goal: CertificateGoal; he
       <Txt size={15} weight="heavy" center color={dark ? color.onColorSoft : color.inkSoft}>
         {line}
       </Txt>
-    </Pressable>
+    </Tap>
   );
 }
 

@@ -8,6 +8,7 @@ import { useSmall } from '~/components/celebrate/Glory';
 import { BLUE, FIRE, GOLD, Spark } from '~/components/prize/kit';
 import { Txt } from '~/components/Txt';
 import { haptic } from '~/lib/haptics';
+import { calm, lively } from '~/theme/motion';
 import { color, shade, tint } from '~/theme/tokens';
 
 /** Lies over its parent card. */
@@ -109,9 +110,9 @@ function Combo({ n, wait }: { n: number; wait: number }) {
   return (
     <View style={styles.combo}>
       {Array.from({ length: blocks }, (_, i) => (
-        <Animated.View key={i} entering={FadeInUp.delay(wait + i * 80).springify().damping(13).stiffness(260)} style={[styles.block, { backgroundColor: BLOCKS[i % 5], borderBottomColor: shade(BLOCKS[i % 5]) }]} />
+        <Animated.View key={i} entering={calm(FadeInUp.delay(wait + i * 80))} style={[styles.block, { backgroundColor: BLOCKS[i % 5], borderBottomColor: shade(BLOCKS[i % 5]) }]} />
       ))}
-      <Animated.View entering={ZoomIn.delay(wait + blocks * 80).springify().damping(9)} style={styles.tag}>
+      <Animated.View entering={lively(ZoomIn.delay(wait + blocks * 80))} style={styles.tag}>
         <Txt size={14} weight="heavy" color={color.ink} center numberOfLines={1} maxFontSizeMultiplier={1}>
           {n} in a row
         </Txt>

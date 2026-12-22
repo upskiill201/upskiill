@@ -10,9 +10,11 @@ function build(role: 'MEMBER' | 'ADMIN' | null = 'MEMBER') {
       findUnique: jest.fn().mockResolvedValue(role ? { role } : null),
       update: jest.fn().mockResolvedValue({}),
     },
+    enrollment: { findFirst: jest.fn(async ({ where }: any) => (where.userId === 'kim' || where.userId === 'nobody' ? { id: 'e' } : null)) },
   };
   const communities = {
-    assertModerator: jest.fn().mockResolvedValue({}),
+    assertMember: jest.fn().mockResolvedValue({ isModerator: false, teaches: ['react'] }),
+    teachersOf: jest.fn().mockResolvedValue(new Set(['creator'])),
     forgetAccess: jest.fn(),
   };
   return { service: new CommunityAdminService(prisma, communities as any), prisma, communities };
@@ -31,7 +33,7 @@ describe('CommunityAdminService.mute', () => {
     expect(prisma.communityMembership.update).toHaveBeenCalledWith(
       expect.objectContaining({ data: { mutedUntil: res.mutedUntil } }),
     );
-    expect(communities.assertModerator).toHaveBeenCalledWith('comm', 'creator', 'INSTRUCTOR');
+    expect(communities.assertMember).toHaveBeenCalledWith('comm', 'creator', 'INSTRUCTOR');
     expect(communities.forgetAccess).toHaveBeenCalledWith('comm', 'kim');
   });
 
@@ -43,15 +45,22 @@ describe('CommunityAdminService.mute', () => {
 
   it('refuses other durations, the creator, and strangers', async () => {
     await expect(build().service.mute(creator, 'comm', 'kim', 3)).rejects.toBeInstanceOf(BadRequestException);
-    await expect(build('ADMIN').service.mute(creator, 'comm', 'creator', 1)).rejects.toBeInstanceOf(BadRequestException);
+    await expect(build('ADMIN').service.mute(creator, 'comm', 'kim', 1)).rejects.toBeInstanceOf(BadRequestException);
     await expect(build(null).service.mute(creator, 'comm', 'nobody', 1)).rejects.toBeInstanceOf(NotFoundException);
   });
 
-  it('only a moderator of this community can mute', async () => {
+  it('a teacher mutes only their own learners, and a plain member nobody', async () => {
     const { service, communities, prisma } = build();
-    communities.assertModerator.mockRejectedValue(new ForbiddenException());
-    await expect(service.mute({ id: 'kim' }, 'comm', 'lee', 1)).rejects.toBeInstanceOf(ForbiddenException);
+    await expect(service.mute(creator, 'comm', 'lee', 1)).rejects.toBeInstanceOf(ForbiddenException);
+    communities.assertMember.mockResolvedValue({ isModerator: false, teaches: [] });
+    await expect(service.mute({ id: 'kim' }, 'comm', 'kim', 1)).rejects.toBeInstanceOf(ForbiddenException);
     expect(prisma.communityMembership.update).not.toHaveBeenCalled();
+  });
+
+  it('whoever runs the room can mute anyone', async () => {
+    const { service, communities } = build();
+    communities.assertMember.mockResolvedValue({ isModerator: true, teaches: [] });
+    await expect(service.mute(creator, 'comm', 'lee', 1)).resolves.toMatchObject({ id: 'lee' });
   });
 });
 

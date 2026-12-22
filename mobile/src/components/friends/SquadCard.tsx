@@ -1,13 +1,12 @@
 /** The squad: up to six people filling one chest together, week by week. */
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Art } from '~/components/Art';
 import { Bar } from '~/components/Bar';
 import { Face } from '~/components/Face';
+import { Tap } from '~/components/Tap';
 import { ChestArt } from '~/components/prize/Honors';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
-import { play } from '~/lib/sounds';
 import type { Squad } from '~/shared/network-types';
 import { color, mix } from '~/theme/tokens';
 
@@ -19,13 +18,11 @@ export const squadLeft = (s: Squad) => {
 
 export function SquadCard({ squad: s }: { squad: Squad | null }) {
   const open = () => {
-    haptic.tap();
-    play('next');
     router.push('/squad');
   };
   if (!s)
     return (
-      <Pressable accessibilityRole="button" accessibilityLabel="Start a squad. Up to six people fill one chest together every week." onPress={open} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
+      <Tap sound="next" accessibilityRole="button" accessibilityLabel="Start a squad. Up to six people fill one chest together every week." onPress={open} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
         <Art name="tent" size={88} />
         <View style={styles.flex}>
           <Txt size={23} weight="display" leading={1.1} color={color.white}>
@@ -35,10 +32,10 @@ export function SquadCard({ squad: s }: { squad: Squad | null }) {
             Up to six people. One chest to win together, every week.
           </Txt>
         </View>
-      </Pressable>
+      </Tap>
     );
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`Your squad, ${s.name}. ${s.lessonsThisWeek} of ${s.weeklyGoal} lessons this week. ${squadLeft(s)}`} onPress={open} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
+    <Tap sound="next" accessibilityRole="button" accessibilityLabel={`Your squad, ${s.name}. ${s.lessonsThisWeek} of ${s.weeklyGoal} lessons this week. ${squadLeft(s)}`} onPress={open} style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
       <View style={[styles.flex, styles.gap]}>
         <View style={styles.top}>
           <View style={styles.flex}>
@@ -60,7 +57,7 @@ export function SquadCard({ squad: s }: { squad: Squad | null }) {
           ))}
         </View>
       </View>
-    </Pressable>
+    </Tap>
   );
 }
 

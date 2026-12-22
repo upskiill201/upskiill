@@ -1,13 +1,12 @@
 /** The learner's own page or app, alive on the screen: tap it, type in it. */
 import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Glyph } from '~/components/Glyph';
+import { Tap } from '~/components/Tap';
 import { Txt } from '~/components/Txt';
 import { createLink, type Link } from '~/lib/code/link';
 import { ENGINE_PAGE } from '~/lib/code/page';
 import type { EngineCommand, EngineEvent } from '~/lib/code/protocol';
-import { haptic } from '~/lib/haptics';
-import { play } from '~/lib/sounds';
 import { color } from '~/theme/tokens';
 import { WebFrame, type FrameHandle } from './WebFrame';
 
@@ -71,12 +70,11 @@ export function LiveStage({ kind, ref, height, onOpen, onEvent, title, hint, bus
           </Txt>
         )}
         {action && (
-          <Pressable
+          <Tap
             accessibilityRole="button"
             hitSlop={8}
+            sound="tab"
             onPress={() => {
-              haptic.tap();
-              play('tab');
               action.onPress();
             }}
             style={[styles.action, kind === 'phone' && styles.actionDark]}
@@ -85,7 +83,7 @@ export function LiveStage({ kind, ref, height, onOpen, onEvent, title, hint, bus
             <Txt size={13.5} weight="heavy" color={kind === 'phone' ? color.white : color.brand} maxFontSizeMultiplier={1.15}>
               {action.label}
             </Txt>
-          </Pressable>
+          </Tap>
         )}
       </View>
       <View style={kind === 'phone' ? styles.phone : styles.page}>

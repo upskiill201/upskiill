@@ -1,6 +1,6 @@
 /** The code pad every course shares: the editor, Run, what came out of it, and the learner's page or app alive below. */
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
-import { ActivityIndicator, Keyboard, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Keyboard, StyleSheet, View } from 'react-native';
 import { straightenQuotes, usesInput } from '@/lib/code/checks';
 import { usesCInput } from '@/lib/code/cChecks';
 import type { JsLog } from '@/lib/code/jsRunner';
@@ -12,6 +12,7 @@ import { Button } from '~/components/Button';
 import { Field } from '~/components/Field';
 import { Glyph } from '~/components/Glyph';
 import { PressFace } from '~/components/PressFace';
+import { Tap } from '~/components/Tap';
 import { Txt } from '~/components/Txt';
 import { problemsOf, type Problem } from '~/lib/code/explain';
 import type { EngineEvent, RunReport } from '~/lib/code/protocol';
@@ -89,7 +90,6 @@ export function CodePad({ language, code, onCode, resetTo, checks = NO_CHECKS, s
       setAskTools(true);
       return;
     }
-    haptic.press();
     setRunning(true);
     setOffline(false);
     const clean = straightenQuotes(code);
@@ -291,19 +291,18 @@ function Saved({ data, onClear }: { data: Record<string, string>; onClear: () =>
           Saved on the page
         </Txt>
         {entries.length > 0 && (
-          <Pressable
+          <Tap
             accessibilityRole="button"
             hitSlop={12}
+            sound="back"
             onPress={() => {
-              haptic.tap();
-              play('back');
               onClear();
             }}
           >
             <Txt size={14} weight="heavy" color={color.brand}>
               Clear
             </Txt>
-          </Pressable>
+          </Tap>
         )}
       </View>
       {entries.length === 0 ? (

@@ -17,10 +17,20 @@
     },
     "android": {
       "package": "app.teyro",
+      "versionCode": 1,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android/adaptive-icon.png",
+        "monochromeImage": "./assets/android/themed-icon.png",
+        "backgroundColor": "#0172FD"
+      },
       "permissions": [
-        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ],
+      "blockedPermissions": [
         "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.SYSTEM_ALERT_WINDOW"
       ]
     },
     "web": {
@@ -34,9 +44,14 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/icon.png",
-          "imageWidth": 120,
-          "backgroundColor": "#FFFFFF"
+          "image": "./assets/launch/asleep.png",
+          "imageWidth": 288,
+          "backgroundColor": "#0172FD",
+          "android": {
+            "image": "./assets/launch/asleep.png",
+            "imageWidth": 288,
+            "backgroundColor": "#0172FD"
+          }
         }
       ],
       "expo-sqlite",
@@ -56,7 +71,24 @@
           "microphonePermission": false
         }
       ],
-      "expo-asset"
+      "expo-asset",
+      [
+        "react-native-audio-api",
+        {
+          "iosBackgroundMode": false,
+          "androidForegroundService": false,
+          "androidPermissions": [],
+          "enableFFmpeg": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android/notification.png",
+          "color": "#0172FD",
+          "sounds": ["./assets/notify/teyro_tey.wav", "./assets/notify/teyro_streak.wav"]
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
@@ -67,6 +99,13 @@
         "projectId": "74080693-c2a7-4e3b-9794-99b326367a70"
       }
     },
-    "owner": "sunnex237"
+    "owner": "sunnex237",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/74080693-c2a7-4e3b-9794-99b326367a70",
+      "fallbackToCacheTimeout": 0
+    }
   }
 }

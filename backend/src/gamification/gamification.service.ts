@@ -5,6 +5,7 @@ import { XpAwardedEvent } from '../league/events/xp-awarded.event';
 import { ShopService } from '../shop/shop.service';
 import { StreakService } from '../streak/streak.service';
 import { ProAccessService } from '../pro/pro-access.service';
+import { POT_VERSION } from '../course/lesson-pot.util';
 import { DAILY_REWARD_SCHEDULE, dailyRewardFor } from './daily-reward';
 
 @Injectable()
@@ -503,6 +504,8 @@ export class GamificationService {
       lives: profile.lives,
       maxLives: profile.maxLives,
       livesRefillAt,
+      // The phone app only shows a pot to a server that pays one.
+      pot: POT_VERSION,
       streakFreezeBank: profile.streakFreezeBank,
       streakStatus,
       lostStreakCount,

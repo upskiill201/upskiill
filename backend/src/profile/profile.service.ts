@@ -208,6 +208,10 @@ export class ProfileService {
     if (!/^[a-zA-Z0-9_]+$/.test(username)) {
       return { available: false, message: 'Only letters, numbers, and underscores.' };
     }
+    // Saving refuses these, so the live check has to say so first.
+    if (RESERVED_USERNAMES.has(username)) {
+      return { available: false, message: `@${username} is reserved by Teyro.` };
+    }
     const existing = await (this.prisma.profile as any).findFirst({
       where: {
         username: { equals: username, mode: 'insensitive' },
@@ -342,14 +346,6 @@ export class ProfileService {
     }
 
     return this.getMyProfile(userId);
-  }
-
-  /**
-   * Permanently deletes the user account (cascades to Profile, Enrollments, etc).
-   */
-  async deleteMyAccount(userId: string) {
-    await this.prisma.user.delete({ where: { id: userId } });
-    return { message: 'Account deleted successfully' };
   }
 
   /**

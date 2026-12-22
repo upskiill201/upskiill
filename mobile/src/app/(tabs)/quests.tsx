@@ -58,7 +58,7 @@ export default function Quests() {
       >
         <Scene height={232}>
           <View style={styles.cast}>
-            <Tey pose={allDone ? 'cheering' : 'pointing'} size={136} />
+            <Tey act={allDone ? 'yes' : 'point'} size={136} />
             <ChestArt state="locked" size={120} />
           </View>
         </Scene>

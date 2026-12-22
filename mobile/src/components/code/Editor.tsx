@@ -1,13 +1,12 @@
 /** The editor: lines that never wrap, numbered, with the keys an iPhone keyboard hides. */
 import { useRef, useState, type ComponentRef } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import type { RunLanguage } from '@/lib/lesson/blocks';
 import { Glyph } from '~/components/Glyph';
 import { PressFace } from '~/components/PressFace';
-import { Txt } from '~/components/Txt';
+import { Tap } from '~/components/Tap';
+import { snug, Txt } from '~/components/Txt';
 import { FILE, indentOf, KEYS, NAME, typed } from '~/lib/code/typing';
-import { haptic } from '~/lib/haptics';
-import { play } from '~/lib/sounds';
 import { color, font, shade } from '~/theme/tokens';
 
 const LINE = 23;
@@ -45,8 +44,6 @@ export function Editor({ language, code, onCode, locked, minLines = 5, errorLine
   };
 
   const insert = (text: string) => {
-    haptic.select();
-    play('select');
     const { start, end } = selection.current;
     onCode(code.slice(0, start) + text + code.slice(end));
     selection.current = { start: start + text.length, end: start + text.length };
@@ -59,13 +56,12 @@ export function Editor({ language, code, onCode, locked, minLines = 5, errorLine
           {FILE[language]}
         </Txt>
         {!locked && resetTo !== undefined && code !== resetTo && (
-          <Pressable
+          <Tap
             accessibilityRole="button"
             accessibilityLabel="Start again"
             hitSlop={8}
+            sound="back"
             onPress={() => {
-              haptic.tap();
-              play('back');
               onCode(resetTo);
             }}
             style={styles.reset}
@@ -74,7 +70,7 @@ export function Editor({ language, code, onCode, locked, minLines = 5, errorLine
             <Txt size={13} weight="heavy" color={color.white} maxFontSizeMultiplier={1.15}>
               Start again
             </Txt>
-          </Pressable>
+          </Tap>
         )}
       </View>
       <View style={styles.sheet}>
@@ -91,6 +87,7 @@ export function Editor({ language, code, onCode, locked, minLines = 5, errorLine
           ref={sideways}
           horizontal
           bounces={false}
+          overScrollMode="never"
           keyboardShouldPersistTaps="always"
           showsHorizontalScrollIndicator={false}
           scrollEventThrottle={32}
@@ -104,7 +101,7 @@ export function Editor({ language, code, onCode, locked, minLines = 5, errorLine
           style={styles.flex}
         >
           <TextInput
-            style={[styles.code, { height, width: Math.max(room, (longest + 3) * letter + PAD) }]}
+            style={[styles.code, snug, { height, width: Math.max(room, (longest + 3) * letter + PAD) }]}
             multiline
             scrollEnabled={false}
             value={code}

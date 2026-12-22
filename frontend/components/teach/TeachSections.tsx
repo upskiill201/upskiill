@@ -93,7 +93,7 @@ const COMPARE = [
   ['Paid once, then the learner is gone', 'Paid every month a learner keeps learning'],
   ['Most learners drift off after a few videos', 'Streaks, leagues and reminders bring them back daily'],
   ['You can’t tell who’s stuck, or where', 'See the lesson they stop at, and nudge them in one tap'],
-  ['A comment box under each video', 'A course community you run, with your learners in it'],
+  ['A comment box under each video', 'A busy topic community, where you look after your learners'],
   ['Learners pay up front, before they trust you', 'They start free, so they reach your lessons before they ever pay'],
 ];
 
@@ -298,7 +298,7 @@ export function Features() {
             A classroom <em>you run.</em>
           </>
         }
-        copy="Every course gets its own community. Learners join after two lessons, ask questions and share wins, and you're the admin: answer, pin announcements and set challenges."
+        copy="Every topic has one busy community, shared by all its courses. Your learners join the day they enroll, and their questions come to you: answer, pin announcements and set challenges."
         points={['Questions waiting for you, flagged in your Studio', 'Announcements and challenges reach every member', 'Moderation tools to keep it friendly']}
         visual={<CommunityVisual />}
       />
@@ -364,7 +364,7 @@ const SIDES = [
       `A share of the Teyro Pro pool every month they learn with you`,
       'A studio to build, review and publish',
       'Analytics that show who’s stuck and why',
-      'Your own community and public creator page',
+      'A community for your learners, and a public creator page',
       'Coupons to launch and reward your audience',
     ],
   },
@@ -547,7 +547,7 @@ export const TEACH_FAQ = [
   {
     question: 'Can I talk to my learners?',
     answer:
-      'Yes. Your course has its own community where you’re the admin, and your Studio shows who’s gone quiet so you can send a nudge or a cheer.',
+      'Yes. Your learners join their topic’s community, where you look after their questions, and your Studio shows who’s gone quiet so you can send a nudge or a cheer.',
   },
 ];
 

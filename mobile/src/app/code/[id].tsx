@@ -1,12 +1,13 @@
 /** One challenge: the task, the pad, and a small party when it's solved. */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ExerciseResponse, WriteCodeExercise } from '@/lib/lesson/blocks';
 import { BackButton, TopStrip } from '~/components/BackButton';
 import { Button } from '~/components/Button';
+import { Tap } from '~/components/Tap';
 import { CodeExercise } from '~/components/code/CodeExercise';
 import { Confetti } from '~/components/Confetti';
 import { TeySays } from '~/components/Tey';
@@ -15,6 +16,7 @@ import { CHALLENGES } from '~/lib/code/examples';
 import { markSolved } from '~/lib/code/solved';
 import { haptic } from '~/lib/haptics';
 import { play } from '~/lib/sounds';
+import { calm } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 export default function ChallengePage() {
@@ -44,7 +46,7 @@ function Challenge({ id }: { id: string }) {
   };
 
   return (
-    <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={styles.page} behavior="padding">
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.body, { paddingTop: insets.top + 68, paddingBottom: insets.bottom + 32 }]}>
         <View style={styles.words}>
           <Txt size={30} weight="display" leading={1.1} accessibilityRole="header">
@@ -55,8 +57,8 @@ function Challenge({ id }: { id: string }) {
           </Txt>
         </View>
         {won && (
-          <Animated.View entering={FadeInDown.springify().damping(14)} style={styles.won}>
-            <TeySays pose="cheering" lineKey="won" line={next ? 'You did it! Ready for the next one?' : "That's every challenge. Look at you!"} />
+          <Animated.View entering={calm(FadeInDown)} style={styles.won}>
+            <TeySays act="nice" lineKey="won" line={next ? 'It works. First try, right? Next one?' : "That's every challenge. I'll have to make more."} />
             <Button
               tone={color.correct}
               label={next ? 'Next challenge' : 'Back to the list'}
@@ -70,14 +72,13 @@ function Challenge({ id }: { id: string }) {
         )}
         <CodeExercise ex={ex} response={response} onChange={change} checked={false} />
         {hint ? (
-          <TeySays pose="pointing" lineKey="hint" line={c.hint} />
+          <TeySays act="point" lineKey="hint" line={c.hint} />
         ) : (
           !won && (
-            <Pressable
+            <Tap
               accessibilityRole="button"
+              sound="hint"
               onPress={() => {
-                haptic.tap();
-                play('hint');
                 setHint(true);
               }}
               style={styles.hint}
@@ -85,7 +86,7 @@ function Challenge({ id }: { id: string }) {
               <Txt size={16} weight="heavy" color={color.brand}>
                 Give me a hint
               </Txt>
-            </Pressable>
+            </Tap>
           )
         )}
       </ScrollView>

@@ -9,6 +9,7 @@ import Animated, { cancelAnimation, Easing, interpolate, useAnimatedStyle, useRe
 import Svg, { Circle, Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { haptic } from '~/lib/haptics';
 import { play } from '~/lib/sounds';
+import { WILD, CALM, LIVELY } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 import { CoinBurst, type FlightPlan } from './CoinBurst';
 import { Box, ChestArt, ChestSkin, CoinHeap, Lid, LidBack, Lock } from './Honors';
@@ -111,7 +112,7 @@ function Moving({ phase, taps, size }: { phase: ChestPhase; taps: number; size: 
   // It lands, and then it won't sit still.
   useEffect(() => {
     y.set(withDelay(120, withSequence(withTiming(0, { duration: 380, easing: Easing.in(Easing.quad) }), withTiming(-size * 0.11, { duration: 130, easing: up }), withTiming(0, { duration: 130, easing: down }))));
-    squash.set(withDelay(500, withSequence(withTiming(0.78, { duration: 70 }), withSpring(1, { damping: 7, stiffness: 240 }))));
+    squash.set(withDelay(500, withSequence(withTiming(0.78, { duration: 70 }), withSpring(1, WILD))));
     peek.set(withDelay(1500, withRepeat(withSequence(withTiming(1, { duration: 110 }), withTiming(0.2, { duration: 90 }), withTiming(0.8, { duration: 90 }), withTiming(0, { duration: 130 }), withDelay(1500, withTiming(0, { duration: 1 }))), -1)));
     const land = setTimeout(() => {
       haptic.heavy();
@@ -133,9 +134,9 @@ function Moving({ phase, taps, size }: { phase: ChestPhase; taps: number; size: 
     const air = 130 + taps * 25;
     const side = taps % 2 ? 1 : -1;
     // Crouch, leap, hang, land, bounce.
-    squash.set(withSequence(withTiming(0.84, { duration: 80 }), withTiming(1.1, { duration: 90 }), withTiming(1, { duration: air * 2 - 100 }), withTiming(0.8, { duration: 60 }), withSpring(1, { damping: 6, stiffness: 260 })));
+    squash.set(withSequence(withTiming(0.84, { duration: 80 }), withTiming(1.1, { duration: 90 }), withTiming(1, { duration: air * 2 - 100 }), withTiming(0.8, { duration: 60 }), withSpring(1, WILD)));
     y.set(withDelay(80, withSequence(withTiming(-leap, { duration: air, easing: up }), withTiming(0, { duration: air, easing: down }), withTiming(-leap * 0.2, { duration: 90, easing: up }), withTiming(0, { duration: 90, easing: down }))));
-    turn.set(withDelay(80, withSequence(withTiming(side * lean, { duration: air }), withTiming(-side * lean * 0.8, { duration: air }), withTiming(side * lean * 0.4, { duration: 100 }), withSpring(0, { damping: 6, stiffness: 220 }))));
+    turn.set(withDelay(80, withSequence(withTiming(side * lean, { duration: air }), withTiming(-side * lean * 0.8, { duration: air }), withTiming(side * lean * 0.4, { duration: 100 }), withSpring(0, WILD))));
     lid.set(withDelay(130, withSequence(withTiming(CRACK[taps], { duration: air, easing: up }), withTiming(AJAR[taps], { duration: air, easing: down }))));
     light.set(withDelay(130, withSequence(withTiming(0.35 + taps * 0.18, { duration: air }), withTiming(GLOW[taps], { duration: air * 1.6 }))));
     const land = setTimeout(() => (taps > 1 ? haptic.heavy() : haptic.press()), 80 + air * 2);
@@ -168,11 +169,11 @@ function Moving({ phase, taps, size }: { phase: ChestPhase; taps: number; size: 
     // One breath in: it shrinks, shuts and goes dark. Then everything at once.
     lid.set(withTiming(0, { duration: BREATH * 0.7 }));
     light.set(withSequence(withTiming(0.1, { duration: BREATH * 0.7 }), withTiming(1, { duration: 90 }), withTiming(0.55, { duration: 900 })));
-    swell.set(withSequence(withTiming(0.8, { duration: BREATH, easing: up }), withSpring(1, { damping: 9, stiffness: 170, velocity: 6 })));
-    squash.set(withDelay(BREATH, withSequence(withTiming(1.16, { duration: 90 }), withSpring(1, { damping: 9, stiffness: 200 }))));
-    open.set(withDelay(BREATH, withSpring(1, { damping: 13, stiffness: 190 })));
+    swell.set(withSequence(withTiming(0.8, { duration: BREATH, easing: up }), withSpring(1, { ...WILD, velocity: 6 })));
+    squash.set(withDelay(BREATH, withSequence(withTiming(1.16, { duration: 90 }), withSpring(1, WILD))));
+    open.set(withDelay(BREATH, withSpring(1, CALM)));
     flash.set(withDelay(BREATH - 20, withTiming(1, { duration: 650, easing: up })));
-    heap.set(withDelay(BREATH + 40, withSpring(1, { damping: 10, stiffness: 130 })));
+    heap.set(withDelay(BREATH + 40, withSpring(1, LIVELY)));
     float.set(withDelay(1200, withRepeat(withTiming(1, { duration: 1500, easing: ease }), -1, true)));
     const bang = setTimeout(() => haptic.heavy(), BREATH);
     return () => clearTimeout(bang);

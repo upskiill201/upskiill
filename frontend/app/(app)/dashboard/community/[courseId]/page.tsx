@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * A course community — Skool's group, Duolingo's feel.
+ * A topic's community — Skool's group, Duolingo's feel.
  *
  *   group header (cover · name · privacy · members · posts · facepile ·
  *   Invite · Classroom)
@@ -20,14 +20,15 @@ import Link from 'next/link';
 import useSWR from 'swr';
 import { useParams, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
+import { Art } from '@/components/art/Art';
 import { Glyph } from '@/components/art/Glyph';
+import { topicArt } from '@/lib/courses/topicArt';
 import Button from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import PostCard, { PostCardSkeleton, TYPE_ICON } from '@/components/community/PostCard';
 import PostComposer from '@/components/community/PostComposer';
 import CommunityRail, { formatCount } from '@/components/community/CommunityRail';
 import LeaderboardPanel, { leaderboardsKey } from '@/components/community/LeaderboardPanel';
-import Avatar from '@/components/ui/Avatar';
 import MemberAvatar from '@/components/community/MemberAvatar';
 import ProfileLink from '@/components/community/ProfileLink';
 import PostTypeArt from '@/components/community/PostTypeArt';
@@ -202,7 +203,7 @@ function CommunityPageInner() {
     setRemoved((prev) => new Set(prev).add(id));
   }, []);
 
-  // Not seated yet — two lessons earn the seat. Show how close, not a wall.
+  // Not in yet: say what's missing (a course here, or a plan), not just a wall.
   const lock = boot.error && !boot.data ? communityLockFrom(boot.error) : null;
   if (lock) {
     return (
@@ -341,7 +342,7 @@ function CommunityPageInner() {
                     <PostCard
                       key={p.id}
                       post={p}
-                      isModerator={community.isModerator}
+                      isModerator={p.canModerate ?? community.isModerator}
                       currentUserId={me?.id}
                       onDeleted={handleDeleted}
                       onCategoryClick={(t) => pickType(t, 1)}
@@ -477,8 +478,6 @@ function CommunityHero({
   onToast: (text: string) => void;
   onLevel: () => void;
 }) {
-  const thumb = community.course?.thumbnailUrl;
-  const instructor = community.course?.instructor ?? null;
   const { data: referral } = useSWR<{ code: string }>('/api/referrals/me', fetcher, { revalidateOnFocus: false });
   // Same key the Leaderboards tab reads — one request serves both.
   const { data: boards } = useSWR<LeaderboardBundle>(leaderboardsKey(community.id), fetcher, { revalidateOnFocus: false });
@@ -512,33 +511,25 @@ function CommunityHero({
 
   return (
     <section className={styles.hero} aria-label={community.name}>
-      <div className={`${styles.cover} ${thumb ? '' : styles.coverDrawn}`}>
-        {thumb ? (
-          <Image src={thumb} alt="" fill sizes="(max-width: 768px) 100vw, 1100px" className={styles.coverImg} priority />
-        ) : (
-          <>
-            {COVER_TILES.map(([type, left, top, size, tilt]) => (
-              <span
-                key={type}
-                className={styles.coverTile}
-                style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, transform: `rotate(${tilt}deg)` }}
-                aria-hidden="true"
-              >
-                <PostTypeArt postType={type} size={size} />
-              </span>
-            ))}
-            <Image src="/art/ui/community.svg" alt="" width={120} height={120} className={styles.coverArt} priority />
-          </>
-        )}
+      <div className={`${styles.cover} ${styles.coverDrawn}`}>
+        {COVER_TILES.map(([type, left, top, size, tilt]) => (
+          <span
+            key={type}
+            className={styles.coverTile}
+            style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, transform: `rotate(${tilt}deg)` }}
+            aria-hidden="true"
+          >
+            <PostTypeArt postType={type} size={size} />
+          </span>
+        ))}
+        <span className={styles.coverArt}>
+          <Art name={topicArt(community.topic)} size={120} />
+        </span>
       </div>
 
       <div className={styles.heroBody}>
         <div className={styles.groupMark}>
-          {thumb ? (
-            <Image src={thumb} alt="" width={80} height={80} className={styles.groupMarkImg} />
-          ) : (
-            <span className={styles.groupMarkLetter}>{community.name.charAt(0).toUpperCase()}</span>
-          )}
+          <Art name={topicArt(community.topic)} size={72} />
         </div>
 
         <div className={styles.heroText}>
@@ -546,7 +537,7 @@ function CommunityHero({
           {community.description && <p className={styles.heroDesc}>{community.description}</p>}
           <div className={styles.heroMeta}>
             <span>
-              <Glyph name="lock" size={14} strokeWidth={2.5} /> Private
+              <Glyph name="lock" size={14} strokeWidth={2.5} /> Members only
             </span>
             <span>
               <Glyph name="users" size={14} strokeWidth={2.5} /> <b>{formatCount(community.stats.totalMembers)}</b> members
@@ -554,14 +545,6 @@ function CommunityHero({
             <span>
               <Glyph name="bubble" size={14} strokeWidth={2.5} /> <b>{formatCount(community.stats.totalPosts)}</b> posts
             </span>
-            {instructor && (
-              <span className={styles.heroHost}>
-                <ProfileLink userId={instructor.id} label={`${instructor.fullName}'s profile`}>
-                  <Avatar src={instructor.avatarUrl ?? undefined} name={instructor.fullName} size="xs" />
-                </ProfileLink>
-                Run by <ProfileLink userId={instructor.id}><b>{instructor.fullName}</b></ProfileLink>
-              </span>
-            )}
           </div>
           <div className={styles.heroFoot}>
             {community.membersPreview.length > 0 && (

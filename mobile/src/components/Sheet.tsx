@@ -1,6 +1,6 @@
 /** A card that rises from the bottom. Drag it down or tap outside to close. */
-import { useEffect, useRef, type ReactNode } from 'react';
-import { Modal, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useEffect, useImperativeHandle, useRef, type ReactNode, type Ref } from 'react';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
@@ -11,6 +11,8 @@ interface SheetProps {
   open: boolean;
   /** Leave out for a sheet the learner has to answer. */
   onClose?: () => void;
+  /** Android's back button on a sheet that can't be closed: the same as its one way out. */
+  onBack?: () => void;
   label: string;
   tone?: string;
   children: ReactNode;
@@ -18,15 +20,17 @@ interface SheetProps {
 
 const SPRING = { damping: 24, stiffness: 320, mass: 0.8 } as const;
 
-export function Sheet({ open, ...rest }: SheetProps) {
+export function Sheet({ open, onBack, ...rest }: SheetProps) {
+  // Android's back button: the sheet slides away as if it had been dragged down.
+  const slideAway = useRef<() => void>(null);
   return (
-    <Modal visible={open} transparent animationType="none" statusBarTranslucent onRequestClose={rest.onClose}>
-      {open && <SheetBody {...rest} />}
+    <Modal visible={open} transparent animationType="none" statusBarTranslucent onRequestClose={() => (onBack ?? slideAway.current)?.()}>
+      {open && <SheetBody {...rest} ref={slideAway} />}
     </Modal>
   );
 }
 
-function SheetBody({ onClose, label, tone = color.white, children }: Omit<SheetProps, 'open'>) {
+function SheetBody({ onClose, label, tone = color.white, children, ref }: Omit<SheetProps, 'open' | 'onBack'> & { ref: Ref<() => void> }) {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const y = useSharedValue(height * 0.5);
@@ -47,9 +51,10 @@ function SheetBody({ onClose, label, tone = color.white, children }: Omit<SheetP
       }),
     );
   };
+  useImperativeHandle(ref, () => close);
 
   return (
-    <View style={styles.root} accessibilityViewIsModal accessibilityLabel={label}>
+    <KeyboardAvoidingView behavior="padding" enabled={Platform.OS === 'android'} style={styles.root} accessibilityViewIsModal accessibilityLabel={label}>
       <Animated.View entering={FadeIn.duration(140)} style={[StyleSheet.absoluteFill, { backgroundColor: color.scrim }]}>
         <Pressable style={styles.fill} accessibilityRole="button" accessibilityLabel="Close" disabled={!onClose} onPress={close} />
       </Animated.View>
@@ -76,7 +81,7 @@ function SheetBody({ onClose, label, tone = color.white, children }: Omit<SheetP
         )}
         {children}
       </Animated.View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

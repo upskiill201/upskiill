@@ -1,11 +1,12 @@
 /** Help: four ways to write to us, what we've said to each other, and the quick answers. */
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Art } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
+import { Tap } from '~/components/Tap';
 import { Heading } from '~/components/friends/Bits';
 import { Glyph } from '~/components/Glyph';
 import { LoadFailed } from '~/components/LoadFailed';
@@ -15,10 +16,8 @@ import { page, Scene } from '~/components/Scene';
 import { Skeleton } from '~/components/Skeleton';
 import { Tey } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
 import { ANSWERS, ASKS, kindOf, STATUS, useTickets, type Ticket } from '~/lib/help';
 import { ago } from '~/lib/network';
-import { play, playTap } from '~/lib/sounds';
 import { color, shade, tint } from '~/theme/tokens';
 
 export default function Help() {
@@ -29,7 +28,7 @@ export default function Help() {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom }}>
         <Scene height={222}>
           <View style={styles.tey}>
-            <Tey pose="waving" size={150} />
+            <Tey act="hey" size={150} />
           </View>
         </Scene>
         <View style={page.body}>
@@ -50,9 +49,8 @@ export default function Help() {
                   radius={26}
                   depth={5}
                   label={a.label}
+                  feel="press"
                   onPress={() => {
-                    haptic.press();
-                    playTap();
                     router.push({ pathname: '/help/new', params: { kind: a.kind } });
                   }}
                   style={styles.ask}
@@ -102,12 +100,11 @@ function Message({ t }: { t: Ticket }) {
   const look = kindOf(t.kind);
   const status = STATUS[t.status];
   return (
-    <Pressable
+    <Tap
       accessibilityRole="button"
       accessibilityLabel={`${t.userUnread ? 'New answer. ' : ''}${t.subject}. ${status.label}.`}
+      sound="next"
       onPress={() => {
-        haptic.tap();
-        play('next');
         router.push({ pathname: '/help/[id]', params: { id: t.id } });
       }}
       style={({ pressed }) => [styles.message, t.userUnread && { backgroundColor: color.correctBg }, pressed && styles.pressed]}
@@ -130,7 +127,7 @@ function Message({ t }: { t: Ticket }) {
         </Txt>
       </View>
       <Glyph name="chevron" size={18} color={color.textMuted} />
-    </Pressable>
+    </Tap>
   );
 }
 
@@ -138,12 +135,12 @@ function Answer({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
     <View style={styles.answer}>
-      <Pressable
+      <Tap
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
+        feel="select"
+        sound={open ? 'sheetClose' : 'sheetOpen'}
         onPress={() => {
-          haptic.select();
-          play(open ? 'sheetClose' : 'sheetOpen');
           setOpen(!open);
         }}
         style={styles.q}
@@ -152,7 +149,7 @@ function Answer({ q, a }: { q: string; a: string }) {
           {q}
         </Txt>
         <Glyph name={open ? 'chevronUp' : 'chevronDown'} size={18} color={open ? color.brand : color.textMuted} />
-      </Pressable>
+      </Tap>
       {open && (
         <Animated.View entering={FadeInDown.duration(180)}>
           <Txt size={16} weight="semibold" leading={1.5} color={color.inkSoft} style={styles.a}>

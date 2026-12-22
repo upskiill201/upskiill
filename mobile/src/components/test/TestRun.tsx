@@ -5,7 +5,7 @@
  */
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown, FadeInUp, FadeOutUp, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { gradeExercise, isResponseComplete, type ExerciseResponse } from '@/lib/lesson/blocks';
@@ -13,6 +13,7 @@ import { NO_HINTS } from '@/lib/lesson/hints';
 import { Art, type ArtName } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
 import { Button } from '~/components/Button';
+import { Tap } from '~/components/Tap';
 import { OnPodium, Title } from '~/components/celebrate/Glory';
 import { Stage } from '~/components/celebrate/Stage';
 import { Confetti } from '~/components/Confetti';
@@ -24,12 +25,15 @@ import { VerdictPanel, type Verdict } from '~/components/lesson/run/Verdict';
 import { Sheet } from '~/components/Sheet';
 import { Tey } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
+import { useBack } from '~/lib/back';
 import { haptic } from '~/lib/haptics';
 import { warmEngines } from '~/lib/lesson';
-import { useMusic } from '~/lib/music';
-import { play, playCorrect } from '~/lib/sounds';
+import { moodForLesson } from '~/lib/lessonMood';
+import { useMusic, useSong } from '~/lib/music';
+import { loadLessonSounds, play, playCorrect, soundsLike } from '~/lib/sounds';
 import { chaptersOf, landing, missesAllowed, START, step, type Outcome, type Test } from '~/lib/testOut';
 import { say } from '~/lib/voice';
+import { wild, lively } from '~/theme/motion';
 import { color, tint } from '~/theme/tokens';
 
 const TONE = color.indigo;
@@ -81,9 +85,9 @@ function Intro({ test, course, onStart, onExit }: { test: Test; course: string; 
         { art: 'books', line: 'Everything before that stays open, with its XP still to earn' },
       ];
   return (
-    <Stage tone={TONE} at={0.3} says={{ line: say.testStart(jump), pose: 'pointing' }} footer={<Button kind="inverted" tone={TONE} label="Start the test" onPress={onStart} />}>
+    <Stage tone={TONE} at={0.3} says={{ line: say.testStart(jump), act: 'scheme' }} footer={<Button kind="inverted" tone={TONE} label="Start the test" onPress={onStart} />}>
       <StatusBar style="light" />
-      <Animated.View entering={ZoomIn.springify().damping(11).stiffness(150)}>
+      <Animated.View entering={wild(ZoomIn)}>
         <OnPodium size={size} tone={TONE} glow={color.white}>
           <Art name={jump ? 'rocket' : 'compass'} size={size} />
         </OnPodium>
@@ -93,7 +97,7 @@ function Intro({ test, course, onStart, onExit }: { test: Test; course: string; 
       </Title>
       <View style={styles.facts}>
         {facts.map((f, i) => (
-          <Animated.View key={f.line} entering={FadeInDown.delay(220 + i * 90).springify().damping(15)} style={styles.fact}>
+          <Animated.View key={f.line} entering={lively(FadeInDown.delay(220 + i * 90))} style={styles.fact}>
             <Art name={f.art} size={38} />
             <Txt size={16} weight="bold" leading={1.3} color={color.white} style={styles.flex}>
               {f.line}
@@ -121,7 +125,17 @@ function Questions({ test, onOver, onExit }: { test: Test; onOver: (o: Outcome) 
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const shake = useSharedValue(0);
   const shaken = useAnimatedStyle(() => ({ transform: [{ translateX: shake.get() }] }));
-  useMusic(run >= 5 ? 'roll' : 'lesson');
+  const [mood] = useState(() => moodForLesson(total, false));
+  useMusic(null);
+  useEffect(() => {
+    loadLessonSounds();
+    soundsLike('apply');
+    return () => soundsLike('learn');
+  }, []);
+  const askToLeave = () => {
+    setLeaving(true);
+  };
+  useBack(askToLeave);
 
   useEffect(() => {
     if (!banner) return;
@@ -131,6 +145,7 @@ function Questions({ test, onOver, onExit }: { test: Test; onOver: (o: Outcome) 
 
   const exercise = chapters[walk.chapter].exercises[walk.pos];
   const misses = jump ? missesAllowed(total, test.passMark) - (walk.asked - walk.right) - (answer && !answer.right ? 1 : 0) : 0;
+  useSong(mood.song, { part: 'apply', run, tense: jump && misses === 0 });
   const stations = chapters.map((_, i) => chapters.slice(0, i + 1).reduce((n, c) => n + c.count, 0) / total);
 
   const check = (skipped: boolean) => {
@@ -156,7 +171,6 @@ function Questions({ test, onOver, onExit }: { test: Test; onOver: (o: Outcome) 
 
   const next = () => {
     if (!answer) return;
-    haptic.tap();
     const { walk: to, outcome, passedChapter } = step(test, walk, answer.right);
     if (outcome) return onOver(outcome);
     setWalk(to);
@@ -174,18 +188,15 @@ function Questions({ test, onOver, onExit }: { test: Test; onOver: (o: Outcome) 
     <KeyboardAvoidingView behavior="padding" style={[styles.page, { paddingTop: insets.top }]}>
       <StatusBar style="dark" />
       <View style={styles.bar}>
-        <Pressable
+        <Tap
           accessibilityRole="button"
           accessibilityLabel="Leave the test"
           hitSlop={6}
-          onPress={() => {
-            haptic.press();
-            setLeaving(true);
-          }}
+          onPress={askToLeave}
           style={styles.close}
         >
           <Glyph name="close" size={26} color={color.textMuted} />
-        </Pressable>
+        </Tap>
         <RunBar value={(walk.asked + (answer ? 1 : 0)) / total} tone={TONE} stations={stations} run={run} xp={null} />
         {jump && (
           <View style={styles.spare} accessible accessibilityLabel={`${Math.max(0, misses)} more can go wrong`}>
@@ -209,7 +220,7 @@ function Questions({ test, onOver, onExit }: { test: Test; onOver: (o: Outcome) 
       </ScrollView>
 
       {banner && (
-        <Animated.View entering={FadeInUp.springify().damping(12)} exiting={FadeOutUp.duration(180)} style={[styles.banner, { top: insets.top + 54 }]} accessibilityLiveRegion="polite">
+        <Animated.View entering={lively(FadeInUp)} exiting={FadeOutUp.duration(180)} style={[styles.banner, { top: insets.top + 54 }]} accessibilityLiveRegion="polite">
           <Txt size={17} weight="display" leading={1.2} color={color.white} maxFontSizeMultiplier={1.15}>
             {banner}
           </Txt>
@@ -220,11 +231,11 @@ function Questions({ test, onOver, onExit }: { test: Test; onOver: (o: Outcome) 
         <VerdictPanel verdict={answer.verdict} bottom={insets.bottom} onNext={next} />
       ) : (
         <View style={[styles.foot, { paddingBottom: insets.bottom + 12 }]}>
-          <Pressable accessibilityRole="button" onPress={() => check(true)} style={styles.skip}>
+          <Tap accessibilityRole="button" onPress={() => check(true)} style={styles.skip}>
             <Txt size={15} weight="heavy" color={color.textSecondary}>
               I don&apos;t know this one
             </Txt>
-          </Pressable>
+          </Tap>
           <Button tone={TONE} label="Check" disabled={!isResponseComplete(exercise, response)} onPress={() => check(false)} />
         </View>
       )}
@@ -261,6 +272,10 @@ function Result({ test, course, outcome: o, onRecord, onContinue, onExit, contin
   const place = jump ? null : landing(test, o);
   const [line] = useState(() => say.testDone(jump ? (o.passed ? 'jumped' : 'missed') : ahead ? 'placed' : 'beginning'));
   useMusic('glow');
+  // The result is being saved: its button is the way on.
+  useBack(() => {
+    if (save === 'failed') onExit();
+  });
 
   const record = () => {
     setSave('saving');
@@ -296,7 +311,7 @@ function Result({ test, course, outcome: o, onRecord, onContinue, onExit, contin
     <Stage
       tone={tone}
       at={0.36}
-      says={{ line: save === 'failed' ? "I couldn't save that. Check your connection and try again." : line, pose: save === 'failed' ? 'thinking' : 'cheering', wait: 900 }}
+      says={{ line: save === 'failed' ? "I couldn't save that. Check your connection and try again." : line, act: save === 'failed' ? 'oops' : 'yes', wait: 900 }}
       footer={
         <View>
           <Button kind="inverted" tone={tone} busy={save === 'saving'} {...button} />
@@ -306,12 +321,12 @@ function Result({ test, course, outcome: o, onRecord, onContinue, onExit, contin
     >
       <StatusBar style="light" />
       {ahead && <Confetti pieces={60} top={0.32} />}
-      <Animated.View entering={ZoomIn.springify().damping(9).stiffness(140)}>
+      <Animated.View entering={wild(ZoomIn)}>
         <OnPodium size={size} tone={tone} glow={ahead ? color.gold : color.white} still={!ahead}>
-          {ahead ? <Art name={jump ? 'rocket' : 'signpost'} size={size} /> : <Tey pose={jump ? 'flame' : 'welcome'} size={size} />}
+          {ahead ? <Art name={jump ? 'rocket' : 'signpost'} size={size} /> : <Tey act={jump ? 'fire' : 'hey'} size={size} />}
         </OnPodium>
       </Animated.View>
-      <Animated.View entering={FadeInDown.delay(260).springify().damping(13)} style={styles.words}>
+      <Animated.View entering={lively(FadeInDown.delay(260))} style={styles.words}>
         <Title size={36} tone={tone}>
           {words.title}
         </Title>

@@ -1,13 +1,14 @@
 /** The shop: where Coins go. Help for your streak and XP, chests, and things to wear. */
 import { router } from 'expo-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Modal, Pressable, RefreshControl, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Modal, RefreshControl, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { useReducedMotion, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { ShopCollection } from '@/lib/shop/types';
 import { Art } from '~/components/Art';
 import { Bar } from '~/components/Bar';
 import { Button } from '~/components/Button';
+import { Tap } from '~/components/Tap';
 import { GiftModal, type Prize } from '~/components/celebrate/Gift';
 import { Glyph } from '~/components/Glyph';
 import { LoadFailed } from '~/components/LoadFailed';
@@ -26,7 +27,8 @@ import { haptic } from '~/lib/haptics';
 import { HOME } from '~/lib/nav';
 import { useStats } from '~/lib/queries';
 import { lineOf, shelvesOf, shortName, stateOf, unlockOf, useAfterShop, useClaimSet, useFresh, useShop, useVisitBonus, useWear, VISIT_LADDER, waitWords, type Bought, type ShopItem } from '~/lib/shop';
-import { play, playTap } from '~/lib/sounds';
+import { play } from '~/lib/sounds';
+import { lively } from '~/theme/motion';
 import { color, mix, shade, tint } from '~/theme/tokens';
 
 const n = (x: number) => x.toLocaleString('en-US');
@@ -86,7 +88,6 @@ export default function Shop() {
   }, [catalog]);
 
   const show = (item: ShopItem) => {
-    haptic.tap();
     setOpen(item.id);
   };
   const next = (then: () => void) => {
@@ -170,7 +171,7 @@ export default function Shop() {
             <>
               {bonus?.reward !== undefined && <Visit day={bonus.visitStreak} reward={bonus.reward} />}
               {shelves.running.map((i) => (
-                <Pressable key={i.id} accessibilityRole="button" onPress={() => show(i)} style={styles.running}>
+                <Tap key={i.id} accessibilityRole="button" onPress={() => show(i)} style={styles.running}>
                   <Look item={i} size={48} />
                   <View style={styles.flex}>
                     <Txt size={18} weight="display" leading={1.15} color={color.correctInk}>
@@ -188,7 +189,7 @@ export default function Shop() {
                       }}
                     />
                   </View>
-                </Pressable>
+                </Tap>
               ))}
 
               {shelves.seasonal.map((i) => (
@@ -201,7 +202,7 @@ export default function Shop() {
               <Section title="Power-ups">
                 {shelves.powers.map((i, k) => (
                   <Animated.View key={i.id} entering={arrive(k)}>
-                    <Pressable accessibilityRole="button" accessibilityLabel={`${i.name}. ${lineOf(i)}`} onPress={() => show(i)} style={styles.power}>
+                    <Tap accessibilityRole="button" accessibilityLabel={`${i.name}. ${lineOf(i)}`} onPress={() => show(i)} style={styles.power}>
                       <Look item={i} size={66} />
                       <View style={styles.flex}>
                         <Txt size={18.5} weight="display" leading={1.15}>
@@ -215,7 +216,7 @@ export default function Shop() {
                         </View>
                       </View>
                       {fresh.has(i.id) && <New />}
-                    </Pressable>
+                    </Tap>
                   </Animated.View>
                 ))}
               </Section>
@@ -226,14 +227,14 @@ export default function Shop() {
                   {catalog.chests.map(
                     (c) =>
                       c.item && (
-                        <Pressable key={c.tier} accessibilityRole="button" accessibilityLabel={c.name} onPress={() => c.item && show(c.item)} style={styles.chest}>
+                        <Tap key={c.tier} accessibilityRole="button" accessibilityLabel={c.name} onPress={() => c.item && show(c.item)} style={styles.chest}>
                           <ShopChest art={c.item.art} size={Math.min(104, (width - 76) / 3)} state={stateOf(c.item, { now, xp }).kind === 'buy' ? 'ready' : 'locked'} />
                           <Txt size={16} weight="display" center leading={1.2} maxFontSizeMultiplier={1.15}>
                             {c.name.split(' ')[0]}
                           </Txt>
                           <Tag item={c.item} now={now} xp={xp} size={12.5} />
                           {fresh.has(c.item.id) && <New />}
-                        </Pressable>
+                        </Tap>
                       ),
                   )}
                 </View>
@@ -267,21 +268,20 @@ export default function Shop() {
         </View>
       </ScrollView>
 
-      <Pressable
+      <Tap
         accessibilityRole="button"
         accessibilityLabel="Back"
+        sound="back"
         onPress={() => {
-          haptic.tap();
-          playTap('back');
           router.back();
         }}
         style={[styles.back, { top: insets.top + 6 }]}
       >
         <Glyph name="back" size={24} color={color.ink} />
-      </Pressable>
+      </Tap>
       <View style={[styles.purse, { top: insets.top + 6 }]} accessible accessibilityLabel={`You have ${coins ?? 0} Coins`}>
         <Art name="coin" size={26} />
-        <Animated.View key={coins} entering={ZoomIn.springify().damping(12)}>
+        <Animated.View key={coins} entering={lively(ZoomIn)}>
           <Txt size={18} weight="heavy" leading={1.25} maxFontSizeMultiplier={1.15}>
             {coins === undefined ? '–' : n(coins)}
           </Txt>
@@ -372,14 +372,14 @@ function Row({ items, w, now, xp, fresh, picture, onOpen }: { items: ShopItem[];
       {items.map((i) => {
         const shut = !i.owned && (!i.unlock.unlocked || i.grantOnly);
         return (
-          <Pressable key={i.id} accessibilityRole="button" accessibilityLabel={`${i.name}. ${lineOf(i)}`} onPress={() => onOpen(i)} style={[styles.item, { width: w }]}>
+          <Tap key={i.id} accessibilityRole="button" accessibilityLabel={`${i.name}. ${lineOf(i)}`} onPress={() => onOpen(i)} style={[styles.item, { width: w }]}>
             <View style={shut && styles.shut}>{picture(i)}</View>
             <Txt size={15.5} weight="display" center leading={1.2} numberOfLines={1} maxFontSizeMultiplier={1.1}>
               {shortName(i)}
             </Txt>
             <Tag item={i} now={now} xp={xp} size={12.5} />
             {fresh.has(i.id) && <New />}
-          </Pressable>
+          </Tap>
         );
       })}
     </ScrollView>
@@ -391,7 +391,7 @@ function Deal({ item, over, note, now, xp, onOpen }: { item: ShopItem; over: str
   const place = item.category === 'BACKGROUND';
   const state = stateOf(item, { now, xp });
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`${over}. ${item.name}. ${note}`} onPress={() => onOpen(item)} style={[styles.deal, place && styles.dealPale]}>
+    <Tap accessibilityRole="button" accessibilityLabel={`${over}. ${item.name}. ${note}`} onPress={() => onOpen(item)} style={[styles.deal, place && styles.dealPale]}>
       {place && (
         <View style={styles.dealPlace}>
           <Backdrop art={item.art} height={180} />
@@ -418,7 +418,7 @@ function Deal({ item, over, note, now, xp, onOpen }: { item: ShopItem; over: str
         </View>
         {state.kind === 'buy' || state.kind === 'short' ? <Price item={item} size={18} /> : <Tag item={item} now={now} xp={xp} size={13.5} />}
       </View>
-    </Pressable>
+    </Tap>
   );
 }
 
@@ -428,7 +428,7 @@ function Goal({ item, coins, xp, onOpen }: { item: ShopItem; coins: number; xp: 
   const u = unlockOf(item, xp);
   const [have, need] = saving ? [coins, item.price] : [u.current, u.target];
   return (
-    <Pressable accessibilityRole="button" onPress={() => onOpen(item)} style={styles.goal}>
+    <Tap accessibilityRole="button" onPress={() => onOpen(item)} style={styles.goal}>
       <Look item={item} size={72} />
       <View style={styles.flex}>
         <Txt size={18} weight="display" leading={1.15}>
@@ -439,7 +439,7 @@ function Goal({ item, coins, xp, onOpen }: { item: ShopItem; coins: number; xp: 
         </Txt>
         <Bar tone={saving ? color.gold : color.brand} back={color.white} value={have / Math.max(1, need)} label={`${n(have)} / ${n(need)}`} />
       </View>
-    </Pressable>
+    </Tap>
   );
 }
 
@@ -454,7 +454,7 @@ function Visit({ day, reward }: { day: number; reward: number }) {
   }, []);
   const today = Math.min(day, VISIT_LADDER.length) - 1;
   return (
-    <Animated.View entering={reduce ? undefined : ZoomIn.delay(350).springify().damping(14)} style={styles.visit} accessible accessibilityLabel={`${reward} Coins for coming by. Day ${day}.`}>
+    <Animated.View entering={reduce ? undefined : lively(ZoomIn.delay(350))} style={styles.visit} accessible accessibilityLabel={`${reward} Coins for coming by. Day ${day}.`}>
       <View style={styles.visitTop}>
         <Art name="coin" size={46} />
         <View style={styles.flex}>
@@ -495,21 +495,21 @@ function SetCard({ set, busy, onOpen, onClaim }: { set: ShopCollection; busy: bo
           </Txt>
         </View>
         {set.rewardItem && (
-          <Pressable accessibilityRole="button" accessibilityLabel={set.rewardItem.name} onPress={() => set.rewardItem && onOpen(set.rewardItem)} hitSlop={8}>
+          <Tap accessibilityRole="button" accessibilityLabel={set.rewardItem.name} onPress={() => set.rewardItem && onOpen(set.rewardItem)} hitSlop={8}>
             <MyFace size={62} frame={set.rewardItem.art} />
-          </Pressable>
+          </Tap>
         )}
       </View>
       <View style={styles.pieces}>
         {set.items.map((i) => (
-          <Pressable key={i.id} accessibilityRole="button" accessibilityLabel={`${i.name}${i.owned ? ', yours' : ''}`} onPress={() => onOpen(i)} style={[styles.piece, !i.owned && styles.missing]}>
+          <Tap key={i.id} accessibilityRole="button" accessibilityLabel={`${i.name}${i.owned ? ', yours' : ''}`} onPress={() => onOpen(i)} style={[styles.piece, !i.owned && styles.missing]}>
             <Look item={i} size={48} />
             {i.owned && (
               <View style={styles.tick}>
                 <Glyph name="check" size={12} strokeWidth={4.6} color={color.white} />
               </View>
             )}
-          </Pressable>
+          </Tap>
         ))}
       </View>
       {set.claimable ? <Button kind="inverted" tone={shade(tone, 100)} label="Claim the frame" busy={busy} onPress={onClaim} /> : !set.claimed && <Bar tone={color.gold} back={color.white} value={set.ownedCount / Math.max(1, set.totalCount)} label={`${set.ownedCount} / ${set.totalCount}`} />}

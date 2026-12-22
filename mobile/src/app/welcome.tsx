@@ -1,15 +1,16 @@
 /**
- * Everything before the app knows you: one unbroken shot. The sun comes up,
- * Tey lands on his hill, then steps aside as the questions rise, and every
- * answer is planted in the world behind them.
+ * Everything before the app knows you: one unbroken shot. First the app plays
+ * itself; then Tey steps in and the questions rise, every answer planted in
+ * the world behind them, with screens that show between the ones that ask.
+ * It only makes a sound after the first tap.
  */
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Keyboard, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { BackHandler, Keyboard, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn, FadeInDown, FadeInRight, FadeInUp, FadeOut, FadeOutDown, FadeOutLeft, FadeOutUp, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { readLessonContent } from '@/lib/lesson/content';
-import { goalById } from '@/lib/onboarding/goals';
+import { defaultGoalFor, goalById } from '@/lib/onboarding/goals';
 import { chapterOneFinish } from '@/lib/onboarding/v3/catalog';
 import { topicOf } from '@/lib/onboarding/v3/lines';
 import { Art, topicArt, type ArtName } from '~/components/Art';
@@ -23,55 +24,51 @@ import { LessonPlayer } from '~/components/lesson/LessonPlayer';
 import { Account, ACCOUNT_LINE, type AccountView } from '~/components/onboarding/Account';
 import { HoldButton } from '~/components/onboarding/HoldButton';
 import { Learn } from '~/components/onboarding/Learn';
-import { Option } from '~/components/onboarding/Option';
-import type { TeyPose } from '~/components/Tey';
+import { Demo } from '~/components/onboarding/Demo';
+import { JumpArt, Option } from '~/components/onboarding/Option';
+import { Able, Crew, Race } from '~/components/onboarding/Scenes';
+import { PressFace } from '~/components/PressFace';
+import { Stay } from '~/components/Stay';
+import type { Act } from '~/components/Tey';
 import { TestRun } from '~/components/test/TestRun';
 import { BrandTile, hasBrand } from '~/components/brand/BrandTile';
 import { SOURCES, track } from '~/lib/onboardingTrack';
+import { Tap } from '~/components/Tap';
 import { Txt } from '~/components/Txt';
 import { Bubble } from '~/components/world/Bubble';
-import { SkillOrbit } from '~/components/world/SkillOrbit';
 import { World } from '~/components/world/World';
 import { api } from '~/lib/api';
+import { useBack } from '~/lib/back';
 import { haptic } from '~/lib/haptics';
 import { cardsFor, warmEngines } from '~/lib/lesson';
 import { answersForServer, claimFor, goalsForTopic, LEVELS, PACES, plantedBy, readOnboarding, saveOnboarding, STEPS, tasteOf, TIMES, useCatalog, useFirstLesson, type Answers, type Step } from '~/lib/onboarding';
 import { useSession } from '~/lib/session';
 import { useMusic } from '~/lib/music';
 import { rememberJoined } from '~/lib/pro';
+import { askToRemind, rememberHour } from '~/lib/reminders';
 import { play } from '~/lib/sounds';
 import { landing, useWelcomeTest, type Outcome } from '~/lib/testOut';
+import { calm, CALM } from '~/theme/motion';
 import { skyNow } from '~/theme/sky';
-import { color, tint } from '~/theme/tokens';
+import { color } from '~/theme/tokens';
 
-/** Each is what a real Teyro course teaches; its picture comes to the front as it's named. */
-const OUTCOMES: { art: ArtName; words: string }[] = [
-  { art: 'code', words: 'write Python that really works' },
-  { art: 'spark', words: 'put AI to work in your day' },
-  { art: 'bubbles', words: 'negotiate without caving' },
-  { art: 'badge', words: 'ace your next job interview' },
-  { art: 'piggy', words: 'build a budget you actually keep' },
-  { art: 'team', words: 'lead a team with confidence' },
-  { art: 'mic', words: 'pitch any idea in 30 seconds' },
-];
-const ORBIT = OUTCOMES.map((o) => o.art);
-const OUTCOME_MS = 2600;
 const BUTTON = 58;
 
 const PROGRESS_STEPS: Step[] = STEPS.slice(1);
 const SPRING = { damping: 21, stiffness: 150, mass: 0.9 } as const;
 
-function useKeyboardHeight() {
+/** How much of the screen's foot the keyboard covers. Android counts from the top of its own buttons, so those are added back. */
+function useKeyboardHeight(buttons: number) {
   const [h, setH] = useState(0);
   useEffect(() => {
     const ios = Platform.OS === 'ios';
-    const up = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', (e) => setH(e.endCoordinates.height));
+    const up = Keyboard.addListener(ios ? 'keyboardWillShow' : 'keyboardDidShow', (e) => setH(e.endCoordinates.height + (ios ? 0 : buttons)));
     const down = Keyboard.addListener(ios ? 'keyboardWillHide' : 'keyboardDidHide', () => setH(0));
     return () => {
       up.remove();
       down.remove();
     };
-  }, []);
+  }, [buttons]);
   return h;
 }
 
@@ -82,7 +79,7 @@ export default function Welcome() {
   const reduce = useReducedMotion();
   const { width, height } = useWindowDimensions();
   const { begin } = useSession();
-  const keyboard = useKeyboardHeight();
+  const keyboard = useKeyboardHeight(insets.bottom);
 
   const [from] = useState(readOnboarding);
   const [step, setStep] = useState<Step>(from.step);
@@ -94,7 +91,7 @@ export default function Welcome() {
   const [hop, setHop] = useState(0);
   const [promised, setPromised] = useState(false);
   const [back, setBack] = useState(false);
-  const [outcome, setOutcome] = useState(0);
+  const [leaving, setLeaving] = useState(false);
   const [now] = useState(() => skyNow());
 
   const catalog = useCatalog();
@@ -127,20 +124,6 @@ export default function Welcome() {
   const answered = (s: Step, value?: string) => track(s, 'ANSWER', { answer: value, ms: Date.now() - shownAt.current });
 
   const onWelcome = step === 'welcome' && !login;
-  useEffect(() => {
-    if (!onWelcome) return;
-    const t = setInterval(() => setOutcome((n) => n + 1), OUTCOME_MS);
-    return () => clearInterval(t);
-  }, [onWelcome, outcome]);
-  useEffect(() => {
-    if (from.step !== 'welcome') return;
-    // Tey's landing, felt.
-    const t = setTimeout(() => {
-      haptic.heavy();
-      play('land');
-    }, 640);
-    return () => clearTimeout(t);
-  }, [from]);
 
   // ── The sheet ───────────────────────────────────────────────────────────
   // Exactly as tall as what it holds, so a short question leaves more world.
@@ -161,20 +144,18 @@ export default function Welcome() {
     setReaction(null);
     // The next step's button, if it has one, reports its own height.
     setFootH(0);
+    // The likeliest answer is already picked: one tap to go on, one to change it.
+    setA((h) => (to === 'goal' ? { ...h, goal: h.goal ?? defaultGoalFor(h.course?.category).id } : to === 'level' ? { ...h, level: h.level ?? 'new' } : to === 'pace' ? { ...h, pace: h.pace ?? '10', time: h.time ?? 'evening', remind: h.remind ?? true } : h));
     setStep(to);
     if (!backwards) setHop((n) => n + 1);
   }, []);
   const next = () => {
-    const picked: Partial<Record<Step, string | undefined>> = { source: a.source, goal: a.goal, level: a.level, pace: a.pace, time: a.time, plan: 'true' };
+    const picked: Partial<Record<Step, string | undefined>> = { source: a.source, goal: a.goal, level: a.level, pace: a.pace, plan: 'true' };
     answered(step, picked[step]);
-    haptic.press();
-    play('next');
     move(STEPS[STEPS.indexOf(step) + 1]);
   };
   const goBack = () => {
     if (!login) track(step, 'BACK');
-    haptic.tap();
-    play('back');
     if (login) {
       if (view !== 'login') setView('login');
       else setLogin(false);
@@ -191,8 +172,7 @@ export default function Welcome() {
     move(STEPS[STEPS.indexOf(step) - 1], true);
   };
   const answer = (patch: Partial<Answers>, line: string) => {
-    play('select');
-    setTimeout(() => play('plant'), 240);
+    setTimeout(() => play('plant'), 160);
     setA((held) => ({ ...held, ...patch }));
     setReaction(line);
     setHop((n) => n + 1);
@@ -218,7 +198,16 @@ export default function Welcome() {
   };
 
   // The lesson brings its own music.
-  useMusic((step === 'lesson' && lesson) || (step === 'test' && test) ? undefined : 'world');
+  useMusic(onWelcome || (step === 'lesson' && lesson) || (step === 'test' && test) ? undefined : 'world');
+
+  // Android's back button is the arrow on screen. Lessons and tests have their own; prizes wait for their button.
+  const playing = (step === 'lesson' && lesson !== null) || (step === 'test' && test !== null);
+  const winning = step === 'streak' || (step === 'gift' && a.claim !== undefined);
+  const canGoBack = login || step !== 'save' || view !== 'signup';
+  useBack(() => {
+    if (onWelcome) setLeaving((v) => !v);
+    else if (!winning) goBack();
+  }, winning || onWelcome || (!playing && canGoBack));
 
   // ── Full-screen moments ─────────────────────────────────────────────────
   if (step === 'lesson' && a.course && lesson) {
@@ -273,7 +262,7 @@ export default function Welcome() {
     return (
       <>
         <StatusBar style="light" />
-        <Streak days={1} line={`You learned it and used it${hey}. Come back tomorrow for day 2.`} onDone={() => move(a.claim ? 'gift' : 'save')} />
+        <Streak days={1} line={`You learned it and used it${hey}. Come back tomorrow for day 2.`} onDone={() => move(a.claim ? 'gift' : 'source')} />
       </>
     );
   }
@@ -288,24 +277,24 @@ export default function Welcome() {
             ...(coins > 0 ? [{ art: 'coin' as const, label: `+${coins} Coins` }] : []),
             ...(streakFreezes > 0 ? [{ art: 'ice' as const, label: `+${streakFreezes} streak ${streakFreezes === 1 ? 'freeze' : 'freezes'}` }] : []),
           ]}
-          onDone={() => move('save')}
+          onDone={() => move('source')}
         />
       </>
     );
   }
 
   // ── What Tey says and what the sheet holds ──────────────────────────────
-  const settled = STEPS.indexOf(step) >= STEPS.indexOf('time');
+  const settled = STEPS.indexOf(step) >= STEPS.indexOf('pace');
   const sky = !login && settled && a.time ? (TIMES.find((t) => t.id === a.time)?.sky ?? now) : now;
   const planted = onWelcome || login ? undefined : plantedBy(a, topicArt);
   let line = '';
-  let pose: TeyPose = 'waving';
+  let act: Act = 'hey';
   let body: ReactNode = null;
   let foot: ReactNode = null;
 
   if (login || step === 'save') {
     line = view === 'signup' ? `Your plan is ready${hey}! Save it so it's all here tomorrow.` : ACCOUNT_LINE[view];
-    pose = view === 'forgot' ? 'thinking' : view === 'signup' || view === 'sent' ? 'cheering' : 'waving';
+    act = view === 'forgot' ? 'hmm' : view === 'signup' || view === 'sent' ? 'yes' : 'hey';
     body = (
       <View style={styles.stack}>
         {view === 'signup' && !keyboard && (a.taste || a.placed) && (
@@ -319,8 +308,8 @@ export default function Welcome() {
       </View>
     );
   } else if (step === 'learn') {
-    line = category ? `${category}! Which one?` : "Hi, I'm Tey! What do you want to learn?";
-    pose = 'pointing';
+    line = category ? `${category}! Which one?` : "Hey. I'm Tey. What are we learning?";
+    act = 'point';
     body = (
       <Learn
         courses={catalog.data}
@@ -331,7 +320,7 @@ export default function Welcome() {
         selected={a.course?.id}
         onPick={(course) => {
           const fits = goalsForTopic(course.category);
-          answer({ course, goal: fits.some((g) => g.id === a.goal) ? a.goal : undefined }, `${topicOf(course.title) ?? course.title}, great choice!`);
+          answer({ course, goal: fits.some((g) => g.id === a.goal) ? a.goal : undefined }, `${topicOf(course.title) ?? course.title}, huh? Good taste.`);
           // Long enough to see it land in the world.
           answered('learn', course.id);
           setTimeout(() => move('name'), 800);
@@ -341,14 +330,15 @@ export default function Welcome() {
   } else if (step === 'name') {
     line = 'What should I call you?';
     body = (
-      <Animated.View entering={FadeInDown.delay(80).springify().damping(17)}>
+      <Animated.View entering={calm(FadeInDown.delay(80))}>
         <Field label="Your first name" value={a.name ?? ''} onChangeText={(t) => setA((h) => ({ ...h, name: t.slice(0, 40) }))} autoCapitalize="words" textContentType="givenName" autoComplete="given-name" returnKeyType="next" autoFocus onSubmitEditing={() => a.name?.trim() && next()} style={styles.name} />
       </Animated.View>
     );
     foot = (
       <View style={styles.pair}>
-        <Pressable
+        <Tap
           accessibilityRole="button"
+          sound="next"
           onPress={() => {
             setA((h) => ({ ...h, name: undefined }));
             next();
@@ -358,15 +348,15 @@ export default function Welcome() {
           <Txt weight="heavy" size={16} color={color.textSecondary}>
             Skip
           </Txt>
-        </Pressable>
+        </Tap>
         <View style={styles.grow}>
-          <Button label="Continue" disabled={!a.name?.trim()} onPress={next} />
+          <Button sound="next" label="Continue" disabled={!a.name?.trim()} onPress={next} />
         </View>
       </View>
     );
   } else if (step === 'source') {
-    line = name ? `Nice to meet you, ${name}! How did you hear about Teyro?` : 'How did you hear about Teyro?';
-    pose = 'thinking';
+    line = `Last one${hey}! How did you find us?`;
+    act = 'hmm';
     body = (
       <View style={styles.grid} accessibilityRole="radiogroup">
         {SOURCES.map((s, i) => (
@@ -379,27 +369,42 @@ export default function Welcome() {
             media={hasBrand(s.id) ? <BrandTile id={s.id} size={46} /> : undefined}
             art={s.id === 'friend' ? 'friends' : s.id === 'other' ? 'planet' : undefined}
             on={a.source === s.id}
-            onPick={() => answer({ source: s.id }, s.id === 'friend' ? 'Tell your friend I said hi!' : 'Thanks! Good to know.')}
+            onPick={() => answer({ source: s.id }, s.id === 'friend' ? 'Your friend knows people. Me, for example.' : 'Interesting. Writing that down.')}
           />
         ))}
       </View>
     );
-    foot = <Button label="Continue" disabled={!a.source} onPress={next} />;
+    foot = <Button sound="next" label="Continue" disabled={!a.source} onPress={next} />;
+  } else if (step === 'race') {
+    line = name ? `${name}. Good name. Every right answer moves you up.` : 'Every right answer moves you up the league.';
+    act = 'fire';
+    body = <Race name={name} />;
+    foot = <Button sound="next" label="I'm in" onPress={next} />;
+  } else if (step === 'crew') {
+    line = "Bring friends. It's more fun when you beat someone you know.";
+    act = 'hey';
+    body = <Crew name={name} />;
+    foot = <Button sound="next" label="Continue" onPress={next} />;
+  } else if (step === 'able' && a.course) {
+    line = `Here's what you'll be able to do${hey}!`;
+    act = 'nice';
+    body = <Able course={a.course} />;
+    foot = <Button sound="next" label="I want that" onPress={next} />;
   } else if (step === 'goal') {
-    line = `Why ${topic}?`;
-    pose = 'thinking';
+    line = `Why ${topic}${hey}?`;
+    act = 'hmm';
     body = (
       <View style={styles.grid} accessibilityRole="radiogroup">
         {goalsForTopic(a.course?.category).map((g, i) => (
-          <Option key={g.id} tile order={i} label={g.label} art={g.art as ArtName} on={a.goal === g.id} onPick={() => answer({ goal: g.id }, "Love it. It's on the mountain top now!")} />
+          <Option key={g.id} tile order={i} label={g.label} art={g.art as ArtName} on={a.goal === g.id} onPick={() => answer({ goal: g.id }, "Bold. It's on the mountain now, so you can't pretend you never said it.")} />
         ))}
       </View>
     );
-    foot = <Button label="Continue" disabled={!a.goal} onPress={next} />;
+    foot = <Button sound="next" label="Continue" disabled={!a.goal} onPress={next} />;
   } else if (step === 'level') {
     line = `How much ${topic} do you know?`;
-    pose = 'thinking';
-    const reply = { new: "Planted! We'll grow it together.", some: "A good start. Let's water it!", lots: 'Impressive! Plenty more to grow.' };
+    act = 'hmm';
+    const reply = { new: "Planted. Don't make me water it alone.", some: "So you've done a bit. We'll see how much.", lots: "Oh, an expert. I'll be checking." };
     body = (
       <View style={styles.list} accessibilityRole="radiogroup">
         {LEVELS.map((l, i) => (
@@ -407,21 +412,42 @@ export default function Welcome() {
         ))}
       </View>
     );
-    foot = <Button label="Continue" disabled={!a.level} onPress={next} />;
+    foot = <Button sound="next" label="Continue" disabled={!a.level} onPress={next} />;
   } else if (step === 'pace') {
-    line = `How much time a day${hey}?`;
-    pose = 'flame';
+    line = `How much, and when${hey}?`;
+    act = 'fire';
     const end = a.course && pace ? chapterOneFinish(a.course, pace.minutes) : null;
-    const reply = { '5': 'Small and steady. That counts!', '10': 'Regular it is. Every day a bit!', '20': "Serious! You're going to fly.", '30': 'Intense! Okay, legend.' };
+    const reply = { '5': 'Five minutes. No excuses, then.', '10': "Ten a day. I'll be counting.", '20': "Twenty? Someone's serious.", '30': 'Okay, legend.' };
+    const replyTime = { morning: 'A morning person. Suspicious, but fine.', afternoon: "Afternoons. I'll keep mine free.", evening: 'Evenings. No falling asleep on me.', 'no-preference': "Whenever. I'll just be here. Waiting." };
     body = (
-      <View style={styles.list}>
-        <View style={styles.grid} accessibilityRole="radiogroup">
-          {PACES.map((p, i) => (
-            <Option key={p.id} tile order={i} label={p.label} sub={`${p.minutes} min a day`} art={p.art} on={a.pace === p.id} onPick={() => answer({ pace: p.id }, reply[p.id])} />
+      <View style={styles.stack}>
+        <View style={styles.four} accessibilityRole="radiogroup" accessibilityLabel="Minutes a day">
+          {PACES.map((p) => (
+            <Small key={p.id} art={p.art} big={String(p.minutes)} label="min" says={`${p.minutes} minutes a day`} on={a.pace === p.id} onPick={() => answer({ pace: p.id }, reply[p.id])} />
           ))}
         </View>
+        <View style={styles.four} accessibilityRole="radiogroup" accessibilityLabel="Time of day">
+          {TIMES.map((t) => (
+            <Small key={t.id} art={t.art} label={t.label} says={t.label} on={a.time === t.id} onPick={() => answer({ time: t.id }, replyTime[t.id])} />
+          ))}
+        </View>
+        <Tap
+          feel="select"
+          sound={a.remind ? 'toggleOff' : 'toggleOn'}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: a.remind }}
+          accessibilityLabel="Remind me"
+          onPress={() => setA((h) => ({ ...h, remind: !h.remind }))}
+          style={styles.remind}
+        >
+          <Art name="bell" size={36} />
+          <Txt size={16.5} weight="heavy" style={styles.grow}>
+            Remind me
+          </Txt>
+          <View style={[styles.tick, a.remind && styles.ticked]}>{a.remind && <Glyph name="check" size={18} strokeWidth={4.4} color={color.white} />}</View>
+        </Tap>
         {end && (
-          <Animated.View key={a.pace} entering={FadeInDown.springify().damping(14)} style={styles.finish}>
+          <Animated.View key={a.pace} entering={calm(FadeInDown)} style={styles.finish}>
             <Art name="map" size={40} />
             <View style={styles.grow}>
               <Txt size={13} weight="bold" color={color.textSecondary} maxFontSizeMultiplier={1.15}>
@@ -435,26 +461,25 @@ export default function Welcome() {
         )}
       </View>
     );
-    foot = <Button label="Continue" disabled={!a.pace} onPress={next} />;
-  } else if (step === 'time') {
-    line = 'When do you like to learn? Watch the sky!';
-    pose = 'pointing';
-    const reply = { morning: 'Up with the sun. I like it!', afternoon: 'A bright break in the day!', evening: 'Golden hour. Beautiful!', 'no-preference': "Whenever suits you. I'll be up!" };
-    body = (
-      <View style={styles.grid} accessibilityRole="radiogroup">
-        {TIMES.map((t, i) => (
-          <Option key={t.id} tile order={i} label={t.label} sub={t.sub} art={t.art} on={a.time === t.id} onPick={() => answer({ time: t.id }, reply[t.id])} />
-        ))}
-      </View>
+    foot = (
+      <Button
+        sound="next"
+        label="Continue"
+        onPress={() => {
+          rememberHour(a.time);
+          // The phone's own question, now that they've said yes to ours.
+          if (a.remind) void askToRemind().then(next);
+          else next();
+        }}
+      />
     );
-    foot = <Button label="Continue" disabled={!a.time} onPress={next} />;
   } else if (step === 'plan' || step === 'test' || step === 'lesson' || step === 'gift') {
     const when = TIMES.find((t) => t.id === a.time);
     const goal = goalById(a.goal);
-    line = promised ? canTest ? `It's a deal${hey}! Shall we find where you start?` : `It's a deal${hey}! Your first lesson is ready.` : `Look what we made${hey}! Shall we make it a promise?`;
-    pose = 'cheering';
+    line = promised ? canTest ? `A promise is a promise${hey}. Shall we find where you start?` : `A promise is a promise${hey}. Your first lesson is ready.` : `Look at this plan${hey}. Now promise me. I remember things.`;
+    act = 'yes';
     body = (
-      <Animated.View entering={FadeInDown.delay(60).springify().damping(15)} style={styles.ticket}>
+      <Animated.View entering={calm(FadeInDown.delay(60))} style={styles.ticket}>
         <View style={styles.ticketTop}>
           <Txt size={13} weight="heavy" caps color={color.onColorSoft} maxFontSizeMultiplier={1.1}>
             {name ? `${name}'s plan` : 'Your plan'}
@@ -476,14 +501,14 @@ export default function Welcome() {
       </Animated.View>
     );
     foot = promised ? (
-      <Animated.View entering={FadeInDown.springify().damping(13)} style={styles.gap}>
+      <Animated.View entering={calm(FadeInDown)} style={styles.gap}>
         {canTest && <Button tone={color.correct} label="Find my level" busy={!test && placement.error === undefined} onPress={() => (test ? move('test') : void placement.mutate())} />}
         <Button kind={canTest ? 'quiet' : 'solid'} tone={canTest ? color.brand : color.correct} label={canTest ? 'Start from lesson 1' : 'Start my first lesson'} busy={!lesson && first.error === undefined} onPress={() => (lesson ? move('lesson') : void first.mutate())} />
-        <Pressable accessibilityRole="button" onPress={() => move('save')} style={styles.later}>
+        <Tap accessibilityRole="button" onPress={() => move('save')} style={styles.later}>
           <Txt weight="heavy" size={15} center color={color.textSecondary}>
             {first.error !== undefined ? "The lesson didn't load. Save my plan for now" : 'Save my plan, lesson later'}
           </Txt>
-        </Pressable>
+        </Tap>
       </Animated.View>
     ) : (
       <HoldButton
@@ -502,67 +527,60 @@ export default function Welcome() {
   const headSize = width < 360 ? 26 : 31;
   const landAt = onWelcome ? height - insets.bottom - BUTTON * 2 - 44 : top + 34;
   const pale = sky === 'morning';
-  const named = OUTCOMES[outcome % OUTCOMES.length];
-  const canGoBack = login || step !== 'save' || view !== 'signup';
 
   return (
     <View style={styles.fill}>
       <StatusBar style={pale ? 'dark' : 'light'} />
-      <World
-        time={sky}
-        pose={onWelcome ? 'welcome' : pose}
-        bottom={landAt}
-        headroom={headTop + headSize * 4.6}
-        aside={!onWelcome}
-        hop={hop}
-        planted={planted}
-        intro={from.step === 'welcome'}
-        orbit={(half) => <SkillOrbit half={half} arts={ORBIT} front={outcome} shown={onWelcome} width={width} />}
-      />
+      <World time={sky} act={act} says={line} bottom={landAt} headroom={headTop + headSize * 4.6} aside={!onWelcome} hop={hop} planted={planted} intro={from.step === 'welcome'} alone={onWelcome} />
 
       {onWelcome && (
         <>
-          <View style={[styles.headline, { top: headTop }]} accessible accessibilityRole="header" accessibilityLabel="A few minutes a day, and you'll learn real skills: coding, AI, money, career and more.">
-            <Animated.View entering={reduce ? FadeIn : FadeInDown.delay(760).springify().damping(16)} exiting={FadeOutUp.duration(160)}>
-              <Txt size={headSize} weight="display" center leading={1.12} color={pale ? color.ink : color.white} maxFontSizeMultiplier={1.1}>
-                A few minutes a day,{'\n'}and you&apos;ll
-              </Txt>
-            </Animated.View>
-            <View style={styles.rotating}>
-              <Animated.View key={outcome} entering={reduce ? FadeIn : FadeInUp.delay(outcome === 0 ? 980 : 120).springify().damping(15).stiffness(190)} exiting={reduce ? FadeOut : FadeOutUp.duration(130)} style={styles.rotatingIn}>
-                <Txt size={headSize + 3} weight="display" center leading={1.08} color={pale ? color.brandDeep : tint(color.gold, 62)} maxFontSizeMultiplier={1.1}>
-                  {named.words}
-                </Txt>
-              </Animated.View>
-            </View>
-          </View>
-          <Pressable
-            accessible={false}
-            style={[styles.spin, { top: height * 0.34, bottom: insets.bottom + BUTTON * 2 + 60 }]}
-            onPress={() => {
-              haptic.select();
-              setOutcome((n) => n + 1);
-              setHop((n) => n + 1);
-            }}
-          />
-          <Animated.View entering={reduce ? FadeIn : FadeInUp.delay(1150).springify().damping(17)} exiting={FadeOutDown.duration(180)} style={[styles.doors, { bottom: insets.bottom + 14 }]}>
+          <Animated.View entering={reduce ? FadeIn : calm(FadeInDown.delay(120))} exiting={FadeOutUp.duration(160)} style={[styles.headline, { top: headTop }]}>
+            <Txt size={headSize} weight="display" center leading={1.1} color={pale ? color.ink : color.white} maxFontSizeMultiplier={1.1} accessibilityRole="header">
+              The fun way to learn{'\n'}real skills
+            </Txt>
+          </Animated.View>
+          <Animated.View entering={reduce ? FadeIn : calm(FadeInUp.delay(220))} exiting={FadeOutDown.duration(160)} style={[styles.demo, { bottom: insets.bottom + BUTTON + 88 }]}>
+            <Demo width={width} height={height - insets.bottom - BUTTON - 88 - headTop - headSize * 2.4 - 6} />
+          </Animated.View>
+          <Animated.View entering={reduce ? FadeIn : calm(FadeInUp.delay(320))} exiting={FadeOutDown.duration(180)} style={[styles.doors, { bottom: insets.bottom + 10 }]}>
             <Button
               label="Get started"
-              onPress={() => {
-                play('start');
-                move('learn');
-              }}
+              sound="start"
+              onPress={() => move('learn')}
             />
-            <Button
-              kind="inverted"
-              label="I already have an account"
+            <Tap
+              accessibilityRole="button"
+              sound="next"
               onPress={() => {
                 setView('login');
                 setLogin(true);
                 setHop((n) => n + 1);
               }}
-            />
+              style={styles.signIn}
+            >
+              <Txt size={16} weight="heavy" center color={pale ? color.brandDeep : color.white}>
+                I already have an account
+              </Txt>
+            </Tap>
           </Animated.View>
+          <Stay
+            open={leaving}
+            art="hourglass"
+            title="Leaving before we start?"
+            line="Your first lesson takes a few minutes, and you can try it before you sign up."
+            stay="Show me"
+            leave="Leave"
+            onStay={() => {
+              setLeaving(false);
+              move('learn');
+            }}
+            onClose={() => setLeaving(false)}
+            onLeave={() => {
+              setLeaving(false);
+              BackHandler.exitApp();
+            }}
+          />
         </>
       )}
 
@@ -570,9 +588,9 @@ export default function Welcome() {
         <>
           <Animated.View entering={FadeIn.delay(160)} style={[styles.bar, { top: insets.top + 6 }]}>
             {canGoBack && (
-              <Pressable accessibilityRole="button" accessibilityLabel="Back" hitSlop={8} onPress={goBack} style={styles.back}>
+              <Tap accessibilityRole="button" accessibilityLabel="Back" hitSlop={8} sound="back" onPress={goBack} style={styles.back}>
                 <Glyph name="back" size={22} strokeWidth={3.4} color={color.ink} />
-              </Pressable>
+              </Tap>
             )}
             {!login && <Progress value={(PROGRESS_STEPS.indexOf(step) + 1) / PROGRESS_STEPS.length} />}
           </Animated.View>
@@ -586,7 +604,7 @@ export default function Welcome() {
         {!onWelcome && (
           <View style={[styles.sheetIn, { height: height - top }]}>
             <View style={styles.clip}>
-              <Animated.View key={login ? 'login' : `${step}-${category ?? ''}`} style={styles.grow} entering={reduce || back ? FadeIn : FadeInRight.springify().damping(20).stiffness(190)} exiting={reduce ? FadeOut : FadeOutLeft.duration(110)}>
+              <Animated.View key={login ? 'login' : `${step}-${category ?? ''}`} style={styles.grow} entering={reduce || back ? FadeIn : calm(FadeInRight)} exiting={reduce ? FadeOut : FadeOutLeft.duration(110)}>
                 <ScrollView onContentSizeChange={(_, h) => setContentH(h)} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.content, !foot && { paddingBottom: insets.bottom + 24 + keyboard }]}>
                   {body}
                 </ScrollView>
@@ -601,9 +619,26 @@ export default function Welcome() {
   );
 }
 
+/** Four to a row: a drawing and a word or two. */
+function Small({ art, big, label, says, on, onPick }: { art: ArtName; big?: string; label: string; says: string; on: boolean; onPick: () => void }) {
+  return (
+    <PressFace face={on ? color.selectBg : color.white} lip={on ? color.brand : color.border} border={on ? color.brand : color.border} radius={18} role="radio" label={says} state={{ checked: on }} feel="select" sound="select" onPress={onPick} containerStyle={styles.quarter} style={styles.small}>
+      <JumpArt name={art} size={38} on={on} />
+      {big && (
+        <Txt size={24} weight="display" center leading={1} color={on ? color.brandDeep : color.ink} maxFontSizeMultiplier={1.05}>
+          {big}
+        </Txt>
+      )}
+      <Txt size={12.5} weight="heavy" center leading={1.15} numberOfLines={1} color={on ? color.brandDeep : color.textSecondary} maxFontSizeMultiplier={1.05}>
+        {label}
+      </Txt>
+    </PressFace>
+  );
+}
+
 function Held({ art, label, order }: { art: ArtName; label: string; order: number }) {
   return (
-    <Animated.View entering={FadeInDown.delay(160 + order * 80).springify().damping(13)} style={styles.heldItem}>
+    <Animated.View entering={calm(FadeInDown.delay(160 + order * 80))} style={styles.heldItem}>
       <Art name={art} size={34} />
       <Txt size={13} weight="heavy" center leading={1.15} maxFontSizeMultiplier={1.15}>
         {label}
@@ -626,7 +661,7 @@ function Fact({ art, label }: { art: ArtName; label: string }) {
 function Progress({ value }: { value: number }) {
   const v = useSharedValue(value);
   useEffect(() => {
-    v.set(withSpring(value, { damping: 14, stiffness: 110 }));
+    v.set(withSpring(value, CALM));
   }, [value, v]);
   const fill = useAnimatedStyle(() => ({ width: `${Math.min(100, Math.max(0, v.get() * 100))}%` }));
   return (
@@ -647,10 +682,15 @@ const styles = StyleSheet.create({
   list: { gap: 10 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
   headline: { position: 'absolute', left: 20, right: 20 },
-  rotating: { height: 80, marginTop: 4 },
-  rotatingIn: { position: 'absolute', left: 0, right: 0 },
-  spin: { position: 'absolute', left: 0, right: 0 },
-  doors: { position: 'absolute', left: 20, right: 20, gap: 10 },
+  demo: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  doors: { position: 'absolute', left: 20, right: 20, gap: 4 },
+  signIn: { minHeight: 46, alignItems: 'center', justifyContent: 'center' },
+  four: { flexDirection: 'row', gap: 8 },
+  quarter: { flex: 1 },
+  small: { minHeight: 92, alignItems: 'center', justifyContent: 'center', gap: 3, paddingVertical: 8, paddingHorizontal: 2 },
+  remind: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, backgroundColor: color.section, paddingHorizontal: 14, minHeight: 58 },
+  tick: { width: 30, height: 30, borderRadius: 10, borderWidth: 2.5, borderColor: color.borderStrong, alignItems: 'center', justifyContent: 'center' },
+  ticked: { backgroundColor: color.correct, borderColor: color.correct },
   bar: { position: 'absolute', left: 16, right: 20, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12 },
   back: { width: 44, height: 44, borderRadius: 22, backgroundColor: color.white, alignItems: 'center', justifyContent: 'center' },
   track: { flex: 1, height: 18, borderRadius: 9, padding: 3, backgroundColor: color.white },

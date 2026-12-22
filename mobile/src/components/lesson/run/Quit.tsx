@@ -11,10 +11,12 @@ import { Button } from '~/components/Button';
 import { Chunky, OnPodium, TeyLine, Title, useSmall } from '~/components/celebrate/Glory';
 import { Stage } from '~/components/celebrate/Stage';
 import { Glyph } from '~/components/Glyph';
+import { Tremble } from '~/components/Stay';
 import { Tey } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
 import { depthOf, heatOf, type Depth } from '~/lib/lessonRun';
 import { say } from '~/lib/voice';
+import { wild, lively, CALM } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 import { HEAT } from './heat';
 import { Over } from './Over';
@@ -67,13 +69,13 @@ export function Quit({ tone, progress, stepsLeft, minutes, xp, run, streak, spot
       >
         <View style={styles.hero}>
           <TeyLine over line={line} wait={420} />
-          <Animated.View entering={ZoomIn.delay(160).springify().damping(10)}>
+          <Animated.View entering={wild(ZoomIn.delay(160))}>
             <OnPodium size={hero} tone={light} glow={color.white} still>
-              <Tey pose={heat >= 2 ? 'flame' : depth === 'start' ? 'thinking' : 'pointing'} size={hero} />
+              <Tey act={depth === 'start' && heat < 2 ? 'sulk' : 'guilt'} size={hero} says={line} wait={420} floating />
             </OnPodium>
           </Animated.View>
         </View>
-        <Animated.View entering={FadeInDown.delay(240).springify().damping(13)}>
+        <Animated.View entering={lively(FadeInDown.delay(240))}>
           <Title size={42} tone={light}>
             {TITLE[depth]}
           </Title>
@@ -104,7 +106,7 @@ function Gap({ value }: { value: number }) {
   const reach = useSharedValue(0);
   useEffect(() => {
     if (reduce) return;
-    p.set(withDelay(420, withSpring(value, { damping: 13, stiffness: 90 })));
+    p.set(withDelay(420, withSpring(value, CALM)));
     reach.set(withDelay(1300, withRepeat(withSequence(withTiming(1, { duration: 900, easing: Easing.out(Easing.cubic) }), withTiming(0, { duration: 500 }), withDelay(350, withTiming(0, { duration: 1 }))), -1)));
   }, [reduce, value, p, reach]);
   const fill = useAnimatedStyle(() => ({ width: Math.max(16, p.get() * width) }));
@@ -127,8 +129,14 @@ function Stake({ art, n, label, order }: { art: ArtName; n: string; label: strin
   const small = useSmall();
   const size = small ? 50 : 64;
   return (
-    <Animated.View entering={ZoomIn.delay(480 + order * 130).springify().damping(10)} style={styles.stake} accessible accessibilityLabel={`${n} ${label}`}>
-      <Art name={art} size={size} />
+    <Animated.View entering={wild(ZoomIn.delay(480 + order * 130))} style={styles.stake} accessible accessibilityLabel={`${n} ${label}`}>
+      {order === 0 ? (
+        <Tremble>
+          <Art name={art} size={size} />
+        </Tremble>
+      ) : (
+        <Art name={art} size={size} />
+      )}
       <View style={styles.number}>
         <Chunky size={small ? 27 : 33}>{n}</Chunky>
       </View>

@@ -1,13 +1,14 @@
 /** The real name for a learner's certificates: typed once, seen on the paper as it's typed, then confirmed. */
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CERTIFICATE_NAME_MAX, certificateNameProblem, normaliseCertificateName, type CertificateNameState } from '@/lib/certificates/name';
 import { BackButton } from '~/components/BackButton';
 import { Button } from '~/components/Button';
 import { Field } from '~/components/Field';
+import { Tap } from '~/components/Tap';
 import { Problem } from '~/components/friends/Bits';
 import { Glyph } from '~/components/Glyph';
 import { Txt } from '~/components/Txt';
@@ -15,6 +16,7 @@ import { nameMode, useSaveCertificateName, type NameMode } from '~/lib/certifica
 import { haptic } from '~/lib/haptics';
 import { useTry } from '~/lib/network';
 import { play } from '~/lib/sounds';
+import { lively } from '~/theme/motion';
 import { color, tint } from '~/theme/tokens';
 import { Paper } from './Paper';
 
@@ -73,7 +75,7 @@ function Body({ state, course, onClose }: { state: CertificateNameState; course?
             {intro}
           </Txt>
         </View>
-        <Animated.View entering={ZoomIn.springify().damping(15)} style={styles.paper}>
+        <Animated.View entering={lively(ZoomIn)} style={styles.paper}>
           <Paper name={mode === 'locked' ? (was.name ?? '') : name} course={course} width={Math.min(width - 40, height * 0.5)} />
         </Animated.View>
         {mode === 'locked' ? (
@@ -104,13 +106,13 @@ function Body({ state, course, onClose }: { state: CertificateNameState; course?
                 {left && wrong ? wrong : 'Exactly as it is on your ID. Employers may check it.'}
               </Txt>
             </View>
-            <Pressable
+            <Tap
               accessibilityRole="checkbox"
               accessibilityState={{ checked: agreed }}
               accessibilityLabel="I confirm this is my real name."
+              feel="select"
+              sound={agreed ? 'toggleOff' : 'toggleOn'}
               onPress={() => {
-                haptic.select();
-                play(agreed ? 'toggleOff' : 'toggleOn');
                 setAgreed(!agreed);
               }}
               style={[styles.agree, agreed && styles.agreed]}
@@ -119,7 +121,7 @@ function Body({ state, course, onClose }: { state: CertificateNameState; course?
               <Txt weight="heavy" style={styles.flex}>
                 I confirm this is my real name.
               </Txt>
-            </Pressable>
+            </Tap>
             <Txt size={14} weight="bold" center color={color.textSecondary}>
               {mode === 'edit' && was.editableUntil ? `This is your one correction, open until ${day(was.editableUntil)}.` : 'You can correct it once within 7 days.'}
               {was.held > 0 && mode !== 'claim' ? ' It updates every certificate you have.' : ''}

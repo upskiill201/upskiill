@@ -210,6 +210,22 @@ export function weeklySpecialPrice(
   );
 }
 
+/**
+ * What an item costs right now: the one price every charge uses, power-ups and
+ * chests alike. The catalogue shows the special for the learner's own week, and
+ * weeks turn over up to 14 hours apart around the world, so the deal is
+ * honoured while it is still showing for anyone. Never charge more than shown.
+ */
+export function livePrice(item: ShopItemDef, now: Date): number {
+  const event = getActiveEvent(now);
+  const onSpecial = [0, 12 * 60, -14 * 60].some(
+    (offset) => getWeeklySpecial(weekKey(now, offset), event)?.id === item.id,
+  );
+  return onSpecial
+    ? weeklySpecialPrice(item, event)
+    : priceFor(item, event).price;
+}
+
 /** Event-exclusive items, only while their window is open. */
 export function getEventItems(event: ShopEventDef | null): ShopItemDef[] {
   if (!event) return [];

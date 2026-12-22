@@ -33,11 +33,11 @@ export const say = {
   lesson: (kind: FinishKind, run: number) => plain(pickMomentLine(kind, { daysAway: 0, today: 1, run, streak: 0, perfect: kind === 'perfect', fast: false, isReview: kind === 'practice' })),
   phase: (to: 'apply' | 'reflect', perfectRun?: number) => plain(pickPhaseUnlockLine(to, { perfectRun })),
   quit: (depth: Depth, o: { pot: boolean; run: number }) => {
-    if (o.run >= 3) return pick([`${o.run} in a row and you want to leave? I'm still clapping!`, 'That fire took work. Let it burn a little longer.']);
+    if (o.run >= 3) return pick([`${o.run} in a row and you want to leave? Now? Wow.`, "You built that fire. And you're just going to walk away from it."]);
     const lines: Record<Depth, string[]> = {
-      start: ['We only just sat down! The good part is next.', "I've read ahead. Trust me, you want to see this."],
-      middle: ["You've put real work in. Let's finish what we started.", o.pot ? "That pot is filling up nicely. It opens at the end." : "You're further in than you think."],
-      late: ['Most of it is behind you. Come on, together.', "The hard part's done. This is the fun bit!"],
+      start: ["We only just sat down. No, no. It's fine.", "I've read ahead. Trust me, you want to see this."],
+      middle: ["Halfway. Sure. That's a normal place to stop.", o.pot ? "That pot is filling up nicely. It opens at the end." : "And here I was, thinking we were having fun."],
+      late: ["The hard part's behind you, and you pick now?", "I'd already told everyone you'd finish."],
       last: ['I can see the finish from here. Can you?', "Stopping now? My heart can't take it."],
     };
     return pick(lines[depth]);
@@ -46,15 +46,15 @@ export const say = {
   testDone: (how: 'jumped' | 'missed' | 'placed' | 'beginning') =>
     pick(
       {
-        jumped: ['Look at you go! I can barely keep up.', 'I had a feeling. The door is wide open.'],
-        missed: ["Now we know what to learn next. Come on!", 'The door stays right here. So do I.'],
+        jumped: ['Fine. You knew all that. Show-off.', 'I had a feeling. The door is wide open.'],
+        missed: ["So now we know what to learn next. I won't tell anyone.", 'The door stays right here. So do I.'],
         placed: ["Found it! That's your level.", 'This is where it gets good for you.'],
         beginning: ["Good. We'll build it properly, from the ground up.", 'Best seat in the house: the beginning.'],
       }[how],
     ),
-  chapter: () => pick(['A whole chapter! I kept every page.', 'Look back at that road. You walked all of it.', "That's one less thing you can't do."]),
+  chapter: () => pick(["A whole chapter. I'm not impressed. Okay, I am.", 'Look back at that road. You walked all of it.', "That's one less thing you can't do."]),
   course: () => pick(["Every. Single. Lesson. I'm not crying, you are.", 'You started this, and you finished it. Most people never do.']),
-  onward: (today: number) => pick(today >= 3 ? ['You are on a roll. I dare you.', "I've run out of fingers to count on. One more?"] : today === 2 ? ['Two down. You know what three is called?', "You're warmed up now. Perfect time for another."] : ["While it's fresh: the next one builds on this.", "I've already opened the next one for you."]),
+  onward: (today: number) => pick(today >= 3 ? ['You are on a roll. I dare you.', "I've run out of fingers to count on. One more?"] : today === 2 ? ['Two down. You know what three is called?', "You're warmed up now. It'd be a shame to waste it."] : ["While it's fresh: the next one builds on this.", "I've already opened the next one. No pressure. Some pressure."]),
   streak: (days: number) => plain(streakMoment(days, null).milestone ? pickStreakMilestoneLine(days, false) : pickStreakLine(days)),
   streakSaved: (days: number) => plain(pickStreakSpeech('SAVED', { days })),
   streakLost: () => plain(pickStreakSpeech('LOST', { days: 0 })),
@@ -68,9 +68,9 @@ export const say = {
   week: (outcome: LeagueResultOutcome, rank: number | null) => plain(pickLeagueResultMessage(outcome, { rank })),
   duel: (end: DuelEnd, name: string) => {
     const lines = {
-      won: [`Beautifully played! ${name} will want a rematch. Say yes.`, 'Quick brain, steady hands. I was never worried. Mostly.', `That one's yours! Be kind to ${name}. For about a minute.`],
-      lost: [`${name} got this one. You got the practice. Rematch?`, 'So close I had to look away! One lesson, then we try again.', "Losing to a friend still counts as learning. I checked."],
-      tied: ['Same score? You two have been studying together!', `You and ${name} think alike. One of you blink!`],
+      won: [`${name} will want a rematch. Say yes. Win again.`, 'Quick brain, steady hands. I was never worried. Mostly.', `That one's yours! Be kind to ${name}. For about a minute.`],
+      lost: [`${name} got this one. You got the practice. Rematch?`, 'I had to look away. One lesson, then we try again.', "Losing to a friend still counts as learning. I checked."],
+      tied: ['Same score. Suspicious. Very suspicious.', `You and ${name} think alike. One of you blink!`],
       waiting: [`Your score is locked in. Now ${name} has to beat it!`, `Done! I'll go and stare at ${name} until they play.`],
       over: ['The clock got this one. Start another when you are both around.'],
     }[end];

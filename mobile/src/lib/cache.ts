@@ -5,6 +5,7 @@
  * only refreshes them.
  */
 import type { Cache, State } from 'swr';
+import { forgetSaved } from './saved';
 import { keepSettings } from './settings';
 import { forgetSolved } from './code/solved';
 import { storage } from './storage';
@@ -53,4 +54,5 @@ export function wipeDevice(): void {
   storage.clear();
   forgetSolved();
   keepSettings();
+  forgetSaved();
 }

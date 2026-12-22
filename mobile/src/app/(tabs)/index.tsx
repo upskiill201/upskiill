@@ -1,42 +1,46 @@
 import { router, useIsFocused } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, StyleSheet, View, useWindowDimensions, type FlatList, type ListRenderItem } from 'react-native';
+import { ActivityIndicator, AppState, BackHandler, StyleSheet, View, useWindowDimensions, type FlatList, type ListRenderItem } from 'react-native';
 import Animated, { FadeIn, FadeOut, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSWRConfig } from 'swr';
 import { CHEST_H, CHEST_W, NODE_H, NODE_W, pathNudge } from '@/lib/path/journey';
-import { buildPathModel, type PathNode } from '@/lib/path/model';
+import { buildPathModel, type PathNode, type PathUnit } from '@/lib/path/model';
 import { Button } from '~/components/Button';
 import { Goal } from '~/components/certificates/Goal';
 import { Glyph } from '~/components/Glyph';
 import { TopBar, TOP_BAR_H } from '~/components/home/TopBar';
-import { UnitCard, UNIT_CARD_H } from '~/components/home/UnitCard';
+import { NextUp, NEXT_UP_H } from '~/components/home/NextUp';
+import { UnitCard } from '~/components/home/UnitCard';
 import { Comet } from '~/components/map/Comet';
-import { Curved, FLAT_TOP, TopFade } from '~/components/map/Globe';
+import { Beside, Ground, groundOf } from '~/components/map/Ground';
+import { Sticky } from '~/components/map/Sticky';
 import { teySide } from '~/components/Land';
 import { Art } from '~/components/Art';
-import { courseArt } from '~/components/CourseCover';
+import { courseArt } from '~/components/TopicTile';
 import { ChestArt } from '~/components/prize/Honors';
 import { News } from '~/components/News';
 import { PathNodeButton, type Unlocking } from '~/components/PathNodeButton';
 import { useTabSpace } from '~/components/TabBar';
 import { PressFace } from '~/components/PressFace';
 import { Sheet } from '~/components/Sheet';
+import { Stay } from '~/components/Stay';
 import { Tey, TeySays } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
-import { useRefreshHabits } from '~/lib/habits';
-import { haptic } from '~/lib/haptics';
+import { useBack } from '~/lib/back';
+import { daysWord, useRefreshHabits, useStreak } from '~/lib/habits';
+import { streakWaiting } from '~/lib/lessonRun';
+import { remindAbout } from '~/lib/reminders';
+import { POT_VERSION } from '~/lib/pot';
 import { play } from '~/lib/sounds';
-import { useCatalog } from '~/lib/onboarding';
 import { flushOutbox } from '~/lib/outbox';
-import { BANNER_H, mapRows, type MapRow } from '~/lib/path';
+import { HEADER_H, headerTop, mapRows, type MapRow } from '~/lib/path';
 import { keys, useChosenCourse, useEnrollments, usePath, usePrefetchLesson, useStats } from '~/lib/queries';
 import { canJumpTo, canPlace } from '~/lib/testOut';
-import { color, unitColor } from '~/theme/tokens';
+import { useWarmUp } from '~/lib/warm';
+import { alpha, color, unitColor } from '~/theme/tokens';
 
-/** Duolingo's standard: the map is clean white, lessons alone on it, no road between them. */
-const PAGE = color.white;
 /** Lesson just finished → next one opening: when each beat lands, after the map has walked there. */
 const UNLOCK = { from: 700, fly: 820, to: 1400, done: 3800 };
 
@@ -53,7 +57,6 @@ export default function Home() {
   const enrollments = useEnrollments();
   const { data: stats } = useStats();
   const { enrollment } = useChosenCourse();
-  const cover = useCatalog().data?.find((c) => c.id === enrollment?.courseId)?.thumbnailUrl;
   const courseId = enrollment?.courseId ?? null;
   const path = usePath(courseId);
 
@@ -63,13 +66,15 @@ export default function Home() {
   const list = useRef<FlatList<MapRow>>(null);
   const tabSpace = useTabSpace();
   const scroll = useSharedValue(0);
-  const view = useSharedValue(0);
 
   const model = useMemo(() => (path.data ? buildPathModel(path.data) : null), [path.data]);
   const { rows, currentY, currentRow } = useMemo(() => (model ? mapRows(model) : { rows: [], currentY: null, currentRow: 0 }), [model]);
-  const listHeight = height - insets.top - TOP_BAR_H - UNIT_CARD_H - 8;
-  // The next lesson sits just below the middle of the flat ground, clear of the horizon.
-  const homeOffset = Math.max(0, (currentY ?? 0) - Math.max(FLAT_TOP + 40, (listHeight - tabSpace) * 0.5));
+  const listHeight = height - insets.top - TOP_BAR_H - 8;
+  /** The next lesson's own card stands over the foot of the map. */
+  const next = model?.units.flatMap((u) => u.nodes).find((n) => n.state === 'current') ?? null;
+  const foot = tabSpace + (next ? NEXT_UP_H + 4 : 0);
+  // The next lesson sits just below the middle of what's left, clear of the chapter's header and of its own START flag.
+  const homeOffset = Math.max(0, (currentY ?? 0) - Math.max(HEADER_H + 92, (listHeight + HEADER_H - foot) * 0.5));
 
   // A lesson just finished: the one they were on is done now and the next one opens.
   const currentId = model?.current?.lesson.id ?? null;
@@ -95,13 +100,37 @@ export default function Home() {
     return m;
   }, [playing]);
 
-  // The next two lessons are already on the phone when START is tapped.
+  // What the phone may remind them of, once they've left.
+  const nextTitle = next?.lesson.title ?? null;
+  const nextMinutes = next?.lesson.durationMinutes ?? null;
+  const streakDays = stats?.streakDays;
+  const lastLesson = stats?.lastLessonCompletedAt;
+  useEffect(() => {
+    if (streakDays !== undefined) remindAbout({ streak: streakDays, doneToday: isToday(lastLesson), next: nextTitle ? { title: nextTitle, minutes: nextMinutes } : null });
+  }, [streakDays, lastLesson, nextTitle, nextMinutes]);
+
+  // Leaving with a streak still to save: asked once, then the way out is the way out.
+  const { data: streak } = useStreak();
+  const burning = streakWaiting(streakDays, lastLesson);
+  const [asked, setAsked] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  useBack(
+    () => {
+      setAsked(true);
+      setLeaving(true);
+    },
+    burning > 0 && next !== null && !asked,
+  );
+
+  useWarmUp(model !== null);
+
+  // The next three lessons are already on the phone when START is tapped.
   useEffect(() => {
     if (!model?.current || !courseId || !path.data) return;
     const { hasAccess, freePreviewLessonIds } = path.data.access;
     const flat = model.units.flatMap((u) => u.nodes);
     const at = flat.findIndex((n) => n.lesson.id === model.current?.lesson.id);
-    for (const n of flat.slice(at, at + 2)) {
+    for (const n of flat.slice(at, at + 3)) {
       if (hasAccess || freePreviewLessonIds.includes(n.lesson.id)) prefetch(courseId, n.lesson.id);
     }
   }, [model, courseId, path.data, prefetch]);
@@ -137,16 +166,22 @@ export default function Home() {
     return () => clearTimeout(t);
   }, [currentY, homeOffset, courseId]);
 
-  const open = useCallback((node: PathNode) => {
-    if (node.state === 'locked') play('locked');
-    setOpened(node);
-  }, []);
 
   const startLesson = (node: PathNode) => {
     if (!courseId) return;
     setOpened(null);
     router.push({ pathname: '/lesson/[courseId]/[lessonId]', params: { courseId, lessonId: node.lesson.id } });
   };
+
+  /** The next lesson starts at the tap. Any other says what it is first. */
+  const onNode = useRef(startLesson);
+  useEffect(() => {
+    onNode.current = startLesson;
+  });
+  const open = useCallback((node: PathNode) => {
+    if (node.state === 'current') onNode.current(node);
+    else setOpened(node);
+  }, []);
 
   /** Without a chapter: the test that finds where to start. */
   const openTest = (section?: string) => {
@@ -161,8 +196,7 @@ export default function Home() {
       const d = y - homeOffset;
       const next = currentY === null || Math.abs(d) < listHeight * 0.7 ? null : d > 0 ? 'up' : 'down';
       setAway((a) => (a === next ? a : next));
-      // The card above the map shows the chapter on the flat ground under it.
-      const under = rows.findLast((r) => r.type === 'banner' && r.offset <= y + FLAT_TOP)?.unit.unitNumber ?? 1;
+      const under = rows.findLast((r) => r.type === 'banner' && r.offset + headerTop(r.unit.unitNumber) <= y)?.unit.unitNumber ?? 1;
       setLandOf((u) => (u === under ? u : under));
     },
     [homeOffset, currentY, listHeight, rows],
@@ -178,34 +212,18 @@ export default function Home() {
   });
 
   const unitHere = landOf ?? model?.current?.unitNumber ?? 1;
-  const shownUnit = model?.units.find((u) => u.unitNumber === unitHere) ?? model?.units[0];
+  const lands = useMemo(() => rows.flatMap((r) => (r.type === 'banner' ? [{ unit: r.unit, top: r.offset + headerTop(r.unit.unitNumber) }] : [])), [rows]);
+  const ground = useMemo(() => ({ tops: lands.map((l) => l.top), colors: lands.map((l) => groundOf(l.unit.unitNumber, lands.length)) }), [lands]);
+  const header = (unit: PathUnit) => <UnitCard unit={unit} tone={unitColor(unit.color)} jump={canJumpTo(path.data, unit) ? () => openTest(unit.sectionId) : undefined} />;
   const art = enrollment ? courseArt(enrollment.course) : 'book';
 
   const rowBody = (item: MapRow) => {
     const { unit } = item;
     const tone = unitColor(unit.color);
     if (item.type === 'banner') {
-      // Between chapters, a quiet line on the ground with the next chapter's name.
-      return (
-        <View style={styles.divider} accessible accessibilityRole="header" accessibilityLabel={`${unit.marker ?? `Unit ${unit.unitNumber}`}: ${unit.title}`}>
-          {unit.unitNumber > 1 && (
-            <>
-              <View style={styles.rule} />
-              <View style={styles.dividerWords}>
-                <Txt size={13} weight="heavy" caps color={color.textMuted} maxFontSizeMultiplier={1.1}>
-                  {unit.marker ?? `Unit ${unit.unitNumber}`}
-                </Txt>
-                <Txt size={17} weight="display" leading={1.2} color={color.textSecondary} numberOfLines={1} maxFontSizeMultiplier={1.1}>
-                  {unit.title}
-                </Txt>
-              </View>
-              <View style={styles.rule} />
-            </>
-          )}
-        </View>
-      );
+      return <View style={{ height: item.height, paddingTop: headerTop(unit.unitNumber) }}>{header(unit)}</View>;
     }
-    if (item.type === 'goal') return <Goal goal={item.goal} height={item.height} ground={PAGE} dark={false} />;
+    if (item.type === 'goal') return <Goal goal={item.goal} height={item.height} ground="transparent" dark={false} />;
     // Halfway down each chapter, the course's own drawing stands on the far side, as Duolingo's characters do.
     // Never behind Tey: if the next lesson is near the third, the drawing moves down the chapter.
     const near = unit.nodes.find((n) => n.state === 'current' || n.state === 'paywalled')?.numberInUnit ?? 0;
@@ -215,6 +233,7 @@ export default function Home() {
     const part = unit.nodes.length ? (unit.doneCount + unit.testedOutCount) / unit.nodes.length : 0;
     return (
       <View style={{ height: item.height }}>
+        {item.nodes.map(({ node, x, y }) => node.state !== 'current' && node.state !== 'paywalled' && node !== scenery?.node && <Beside key={`p${node.lesson.id}`} id={node.lesson.id} unitNumber={unit.unitNumber} units={lands.length} x={x} y={y} />)}
         {scenery && (
           <View pointerEvents="none" style={[styles.scenery, { left: scenery.x > 0 ? 18 : width - 18 - 128, top: scenery.y - 26 }, asleep && styles.asleep]}>
             <View style={styles.shadow} />
@@ -225,7 +244,7 @@ export default function Home() {
           <View key={node.lesson.id} style={[styles.at, { left: width / 2 + x - NODE_W / 2, top: y }]}>
             {(node.state === 'current' || node.state === 'paywalled') && (
               <View pointerEvents="none" style={[styles.guide, { left: NODE_W / 2 - x + teySide(x) * (width / 2 - 60) - 46 }]}>
-                <Tey pose="pointing" size={92} />
+                <Tey act="point" size={92} flip={teySide(x) > 0} shy />
               </View>
             )}
             <PathNodeButton node={node} tone={tone} part={part} unlocking={roles?.get(node.lesson.id) ?? null} onOpen={open} />
@@ -242,13 +261,9 @@ export default function Home() {
       </View>
     );
   };
-  const renderRow: ListRenderItem<MapRow> = ({ item }) => (
-    <Curved offset={item.offset} height={item.height} scroll={scroll} view={view}>
-      {rowBody(item)}
-    </Curved>
-  );
+  const renderRow: ListRenderItem<MapRow> = ({ item }) => rowBody(item);
 
-  const header = <TopBar enrollment={enrollment ?? undefined} cover={cover} stats={stats} />;
+  const bar = <TopBar enrollment={enrollment ?? undefined} stats={stats} />;
 
   const refresh = () => {
     void enrollments.mutate();
@@ -260,18 +275,18 @@ export default function Home() {
     const failed: unknown = enrollments.error ?? path.error;
     return (
       <View style={styles.page}>
-        {header}
+        {bar}
         <View style={styles.center}>
           {enrollments.data?.length === 0 ? (
             <>
-              <TeySays pose="thinking" lineKey="empty" line="You haven't started a course yet. Let's pick one!" />
+              <TeySays act="point" lineKey="empty" line="You haven't started a course yet. Let's pick one!" />
               <Button label="Choose a course" onPress={() => router.navigate('/courses')} />
             </>
           ) : model ? (
-            <TeySays pose="thinking" lineKey="none" line="This course has no lessons yet. Check back soon!" />
+            <TeySays act="read" lineKey="none" line="This course has no lessons yet. Check back soon!" />
           ) : failed ? (
             <>
-              <TeySays pose="thinking" lineKey="error" line={failed instanceof Error ? failed.message : "I couldn't load your path. Try again?"} />
+              <TeySays act="oops" lineKey="error" line={failed instanceof Error ? failed.message : "I couldn't load your path. Try again?"} />
               <Button label="Try again" busy={enrollments.isValidating || path.isValidating} onPress={refresh} />
             </>
           ) : (
@@ -297,9 +312,9 @@ export default function Home() {
 
   return (
     <View style={styles.page}>
-      {header}
-      {shownUnit && <UnitCard unit={shownUnit} tone={unitColor(shownUnit.color)} jump={canJumpTo(path.data, shownUnit) ? () => openTest(shownUnit.sectionId) : undefined} />}
-      <View style={styles.world} onLayout={(e) => view.set(e.nativeEvent.layout.height)}>
+      <Ground scroll={scroll} {...ground} />
+      {bar}
+      <View style={styles.world}>
         <Animated.FlatList
           // A different course is a different map: it opens at its own lesson.
           key={courseId}
@@ -318,14 +333,18 @@ export default function Home() {
           showsVerticalScrollIndicator={false}
           onRefresh={refresh}
           refreshing={false}
-          ListFooterComponent={<View style={{ height: tabSpace + 40 }} />}
+          ListFooterComponent={<View style={{ height: foot + 40 }} />}
           style={styles.list}
         />
-        <TopFade width={width} color={PAGE} />
+        {lands.map(({ unit, top }, i) => Math.abs(unit.unitNumber - unitHere) <= 1 && (
+          <Sticky key={unit.sectionId} scroll={scroll} from={top} until={lands[i + 1]?.top ?? null} height={HEADER_H + 8}>
+            {header(unit)}
+          </Sticky>
+        ))}
       </View>
 
       {away && (
-        <Animated.View entering={FadeIn.duration(140)} exiting={FadeOut.duration(120)} style={[styles.jump, { bottom: tabSpace + 4 }]}>
+        <Animated.View entering={FadeIn.duration(140)} exiting={FadeOut.duration(120)} style={[styles.jump, { bottom: foot + 10 }]}>
           <PressFace
             face={color.white}
             lip={color.border}
@@ -333,7 +352,6 @@ export default function Home() {
             radius={18}
             label="Back to your lesson"
             onPress={() => {
-              haptic.tap();
               list.current?.scrollToOffset({ offset: homeOffset, animated: true });
             }}
             style={styles.jumpFace}
@@ -343,16 +361,37 @@ export default function Home() {
         </Animated.View>
       )}
 
-      <News quiet={!focused || opened !== null} />
+      {next && (
+        <View pointerEvents="box-none" style={[styles.next, { bottom: tabSpace - 6 }]}>
+          <NextUp node={next} tone={unitColor(currentUnit?.color ?? '')} nudge={nudge} pot={stats?.pot === POT_VERSION} onStart={() => startLesson(next)} onPlace={canPlace(path.data, model) && !away ? () => openTest() : undefined} />
+        </View>
+      )}
+
+      <Stay
+        open={leaving}
+        art="pace20"
+        title={streak && streak.freezesAvailable > 0 ? `Your ${burning}-day streak needs today` : `Your ${burning}-day streak ends tonight`}
+        line={`${streak && streak.freezesAvailable > 0 ? `Without a lesson, it uses up a streak freeze. You have ${streak.freezesAvailable}.` : `${daysWord(burning)} of showing up.`} The next lesson is ${nextMinutes ? `${nextMinutes} ${nextMinutes === 1 ? 'minute' : 'minutes'}` : 'a short one'}.`}
+        stay="Save my streak"
+        leave="Leave"
+        onStay={() => {
+          setLeaving(false);
+          if (next) startLesson(next);
+        }}
+        onClose={() => setLeaving(false)}
+        onLeave={() => {
+          setLeaving(false);
+          BackHandler.exitApp();
+        }}
+      />
+      <News quiet={!focused || opened !== null || leaving} />
 
       <Sheet open={opened !== null} onClose={() => setOpened(null)} label="Lesson" tone={openedShut ? color.white : openedTone}>
         {opened && (
           <LessonCard
             node={opened}
             tone={openedTone}
-            nudge={opened.state === 'current' ? nudge : null}
             onStart={() => startLesson(opened)}
-            onPlace={opened.state === 'current' && canPlace(path.data, model) ? () => openTest() : undefined}
             jump={openedUnit && canJumpTo(path.data, openedUnit) ? { to: openedUnit.title, go: () => openTest(openedUnit.sectionId) } : undefined}
           />
         )}
@@ -380,15 +419,12 @@ function CometFor({ item, rows, from, to, width }: { item: MapRow; rows: MapRow[
 interface LessonCardProps {
   node: PathNode;
   tone: string;
-  nudge: string | null;
   onStart: () => void;
-  /** This course can work out where they should start. */
-  onPlace?: () => void;
   /** A test opens this lesson's chapter. */
   jump?: { to: string; go: () => void };
 }
 
-function LessonCard({ node, tone, nudge, onStart, onPlace, jump }: LessonCardProps) {
+function LessonCard({ node, tone, onStart, jump }: LessonCardProps) {
   const { lesson, state } = node;
   if (state === 'locked' || state === 'paywalled') {
     return (
@@ -414,34 +450,24 @@ function LessonCard({ node, tone, nudge, onStart, onPlace, jump }: LessonCardPro
           {lesson.title}
         </Txt>
       </View>
-      {nudge && (
-        <Txt weight="bold" color={color.white}>
-          {nudge}
-        </Txt>
-      )}
       {node.testedOut && (
         <Txt weight="bold" color={color.white}>
           You jumped over this one. Its XP is still here for you.
         </Txt>
       )}
-      <View>
-        <Button kind="inverted" tone={tone} label={state === 'done' && !node.testedOut ? 'Practice again' : 'Start'} onPress={onStart} />
-        {onPlace && <Button kind="plain" label="I know some of this. Find my level" onPress={onPlace} />}
-      </View>
+      <Button kind="inverted" tone={tone} label={state === 'done' && !node.testedOut ? 'Practice again' : 'Start'} onPress={onStart} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: PAGE },
+  page: { flex: 1, backgroundColor: color.white },
   world: { flex: 1, marginTop: 8, overflow: 'hidden' },
   list: { backgroundColor: 'transparent' },
-  divider: { height: BANNER_H, flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 22 },
-  rule: { flex: 1, height: 2, borderRadius: 1, backgroundColor: color.border },
   scenery: { position: 'absolute', width: 128, height: 140, alignItems: 'center', justifyContent: 'flex-end' },
-  shadow: { position: 'absolute', bottom: 4, width: 96, height: 20, borderRadius: 48, backgroundColor: color.section },
+  shadow: { position: 'absolute', bottom: 4, width: 96, height: 20, borderRadius: 48, backgroundColor: alpha(color.ink, 0.08) },
   asleep: { opacity: 0.4 },
-  dividerWords: { maxWidth: '64%', alignItems: 'center' },
+  next: { position: 'absolute', left: 14, right: 14 },
   at: { position: 'absolute' },
   guide: { position: 'absolute', top: -22, width: 92 },
   chest: { width: CHEST_W, height: CHEST_H },

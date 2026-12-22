@@ -25,6 +25,8 @@ interface Badges {
   review: number;
   payouts: number;
   support: number;
+  /** Ambassador applications nobody has read yet. */
+  ambassadors?: number;
   importsFailed: number;
   importsRunning: number;
 }
@@ -67,7 +69,7 @@ const NAV: NavGroup[] = [
       { href: '/admin/website', label: 'Website', icon: 'globe', tone: 'var(--success-green)' },
       { href: '/admin/campaigns', label: 'Campaigns', icon: 'megaphone', tone: 'var(--warning)' },
       { href: '/admin/partners', label: 'Partner links', icon: 'link', tone: 'var(--success-green)' },
-      { href: '/admin/ambassadors', label: 'Ambassadors', icon: 'userPlus', tone: 'var(--warning)' },
+      { href: '/admin/ambassadors', label: 'Ambassadors', icon: 'userPlus', tone: 'var(--warning)', badge: (b) => b.ambassadors ?? 0 },
     ],
   },
   {
