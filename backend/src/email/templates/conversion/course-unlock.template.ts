@@ -1,15 +1,16 @@
 import { BaseEmailData, RenderedEmail } from '../../types';
 import {
-  bulletList,
   clip,
   ctaButton,
   escapeHtml,
+  iconList,
+  lessonCard,
   paragraph,
-  renderLayout,
+  pathList,
+  renderEmail,
   safeName,
   smallMuted,
-  teySays,
-  teySignOff,
+  type EmailScene,
 } from '../shared';
 
 export type CourseUnlockStage = 1 | 2 | 3 | 'nag';
@@ -44,30 +45,39 @@ export function renderCourseUnlockEmail(data: CourseUnlockData): RenderedEmail {
   const next = data.nextLessons.map((t) => escapeHtml(clip(t, 90)));
   const outcomes = data.outcomes.map((o) => escapeHtml(clip(o, 140)));
   const left = Math.max(0, data.totalLessons - data.completedLessons);
-  const layout = (subject: string, preheader: string, bodyHtml: string) => ({
-    subject,
-    html: renderLayout({
-      bodyHtml,
+  const progress = data.totalLessons > 0 ? (data.completedLessons / data.totalLessons) * 100 : undefined;
+  const card = lessonCard({
+    label: 'Your course',
+    title: course,
+    sub: data.totalLessons > 0 ? `${data.completedLessons} of ${data.totalLessons} lessons done` : `By ${creator}`,
+    progress,
+    icon: 'book',
+  });
+  const layout = (subject: string, preheader: string, headline: string, bodyHtml: string, scene: EmailScene = 'resume') =>
+    renderEmail({
+      subject,
       preheader,
+      scene,
+      headline,
+      bodyHtml,
       unsubscribeUrl: data.unsubscribeUrl,
       preferencesUrl: data.preferencesUrl,
-    }),
-  });
+    });
 
   switch (data.stage) {
     case 1:
       return layout(
         next[0] ? `Next up in ${data.courseName}: ${data.nextLessons[0]}` : `You finished the free lessons of ${data.courseName}`,
         'You finished the free part. Here’s what comes next.',
+        `Look at you, ${name}.`,
         `
-        ${teySays(`Look at you, ${name}.`)}
         ${paragraph(`You finished the free lessons of <strong>${course}</strong>. That’s a real start, and I’d hate to see it stop here.`)}
         ${next.length ? paragraph('Here’s what’s waiting for you next:') : ''}
-        ${bulletList(next)}
+        ${pathList(next)}
         ${ctaButton('Unlock the course', data.unlockUrl)}
         ${smallMuted('Your progress is saved. You’ll pick up exactly where you stopped.')}
-        ${teySignOff()}
       `,
+        'done',
       );
     case 2: {
       const proof =
@@ -77,14 +87,14 @@ export function renderCourseUnlockEmail(data: CourseUnlockData): RenderedEmail {
       return layout(
         `${left} ${left === 1 ? 'lesson' : 'lessons'} between you and finishing ${data.courseName}`,
         `What you’ll be able to do after ${data.courseName}`,
+        'Quick reminder of where this goes.',
         `
-        ${teySays('Quick reminder of where this goes.')}
         ${paragraph(`You started <strong>${course}</strong> by ${creator}. Finish it, and you’ll be able to:`)}
-        ${bulletList(outcomes.length ? outcomes : next)}
+        ${iconList((outcomes.length ? outcomes : next).map((text) => ({ icon: 'check', text })))}
         ${proof}
         ${ctaButton('Keep going', data.unlockUrl)}
-        ${teySignOff()}
       `,
+        'lesson',
       );
     }
     case 'nag': {
@@ -111,11 +121,11 @@ export function renderCourseUnlockEmail(data: CourseUnlockData): RenderedEmail {
       return layout(
         v.subject,
         v.pre,
+        v.head,
         `
-        ${teySays(v.head)}
         ${paragraph(v.body)}
+        ${card}
         ${ctaButton('Unlock the course', data.unlockUrl)}
-        ${teySignOff()}
       `,
       );
     }
@@ -124,13 +134,13 @@ export function renderCourseUnlockEmail(data: CourseUnlockData): RenderedEmail {
       return layout(
         `Still thinking about ${data.courseName}?`,
         'Your spot is saved. My patience is... mostly saved.',
+        `No pressure, ${name}.`,
         `
-        ${teySays(`No pressure, ${name}.`)}
         ${paragraph(`You did ${data.completedLessons} ${data.completedLessons === 1 ? 'lesson' : 'lessons'} of <strong>${course}</strong>, and they’re saved right where you left them.`)}
+        ${card}
         ${paragraph('Whenever you’re ready to see how it ends, it’s one tap away.')}
         ${ctaButton('Unlock the course', data.unlockUrl)}
         ${smallMuted('I’ll keep checking in about this course until you unlock it. That’s a promise.')}
-        ${teySignOff()}
       `,
       );
   }

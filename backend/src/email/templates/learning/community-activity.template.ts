@@ -1,13 +1,5 @@
 import { BaseEmailData, RenderedEmail } from '../../types';
-import {
-  ctaButton,
-  escapeHtml,
-  paragraph,
-  renderLayout,
-  safeName,
-  teySays,
-  teySignOff,
-} from '../shared';
+import { ctaButton, escapeHtml, paragraph, quote, renderEmail, safeName, strong } from '../shared';
 
 export type CommunityEmailKind = 'COMMUNITY_REPLY' | 'COMMUNITY_COMMENT' | 'COMMUNITY_MENTION';
 
@@ -44,12 +36,12 @@ export function renderCommunityActivityEmail(data: CommunityActivityData): Rende
         : `${data.actor} mentioned you in ${data.courseName}`;
 
   const what = many
-    ? `<strong>${actor}</strong> and others have been busy in <strong>${course}</strong>. The latest:`
+    ? `${strong(actor)} and others have been busy in ${strong(course)}. The latest:`
     : data.kind === 'COMMUNITY_REPLY'
-      ? `<strong>${actor}</strong> replied to your comment in <strong>${course}</strong>:`
+      ? `${strong(actor)} replied to your comment in ${strong(course)}:`
       : data.kind === 'COMMUNITY_COMMENT'
-        ? `<strong>${actor}</strong> commented on your post in <strong>${course}</strong>:`
-        : `<strong>${actor}</strong> mentioned you in <strong>${course}</strong>:`;
+        ? `${strong(actor)} commented on your post in ${strong(course)}:`
+        : `${strong(actor)} mentioned you in ${strong(course)}:`;
 
   const nudge = many
     ? 'I kept count so you didn’t have to. Go catch up.'
@@ -57,22 +49,18 @@ export function renderCommunityActivityEmail(data: CommunityActivityData): Rende
       ? 'You were named. In public. I’d go see why.'
       : 'I kept your seat warm. Go answer.';
 
-  const bodyHtml = `
-    ${teySays(`${name}, somebody is talking to you.`)}
-    ${paragraph(what)}
-    <blockquote style="margin:0 0 16px;padding:12px 16px;border-left:4px solid #0172FD;background:#F1F6FF;border-radius:0 12px 12px 0;color:#071233;font-size:16px;line-height:1.5;">${escapeHtml(data.excerpt)}</blockquote>
-    ${paragraph(nudge)}
-    ${ctaButton('Open the conversation', data.postUrl)}
-    ${teySignOff()}
-  `;
-
-  return {
+  return renderEmail({
     subject,
-    html: renderLayout({
-      bodyHtml,
-      preheader: nudge,
-      unsubscribeUrl: data.unsubscribeUrl,
-      preferencesUrl: data.preferencesUrl,
-    }),
-  };
+    preheader: nudge,
+    scene: 'chat',
+    headline: `${name}, somebody is talking to you`,
+    unsubscribeUrl: data.unsubscribeUrl,
+    preferencesUrl: data.preferencesUrl,
+    bodyHtml: `
+      ${paragraph(what)}
+      ${quote(data.actor, data.excerpt)}
+      ${paragraph(nudge)}
+      ${ctaButton('Open the conversation', data.postUrl)}
+    `,
+  });
 }

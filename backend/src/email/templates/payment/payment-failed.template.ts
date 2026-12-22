@@ -1,13 +1,5 @@
 import { RenderedEmail } from '../../types';
-import {
-  clip,
-  ctaButton,
-  escapeHtml,
-  paragraph,
-  renderLayout,
-  safeName,
-  smallMuted,
-} from '../shared';
+import { clip, ctaButton, escapeHtml, note, paragraph, renderEmail, safeName, smallMuted, strong } from '../shared';
 
 export interface PaymentFailedData {
   firstName: string;
@@ -16,25 +8,18 @@ export interface PaymentFailedData {
   reason?: string;
 }
 
-export function renderPaymentFailedEmail(
-  data: PaymentFailedData,
-): RenderedEmail {
-  const name = safeName(data.firstName);
-  const courseName = escapeHtml(clip(data.courseName));
-
-  const bodyHtml = `
-    ${paragraph(`Hey ${name}.`)}
-    ${paragraph(`Your payment for <strong>${courseName}</strong> didn't go through.`)}
-    ${data.reason ? smallMuted(escapeHtml(data.reason)) : ''}
-    ${ctaButton('Try again', data.retryUrl)}
-    ${smallMuted('No charge was made. If this keeps happening, your bank or card may be declining the transaction.')}
-  `;
-
-  return {
+export function renderPaymentFailedEmail(data: PaymentFailedData): RenderedEmail {
+  return renderEmail({
     subject: "Your payment didn't go through",
-    html: renderLayout({
-      bodyHtml,
-      preheader: `Payment issue with ${data.courseName}`,
-    }),
-  };
+    preheader: `No charge was made for ${data.courseName}.`,
+    scene: 'card',
+    headline: 'Your card said no',
+    bodyHtml: `
+      ${paragraph(`Hey ${safeName(data.firstName)}. Your payment for ${strong(escapeHtml(clip(data.courseName)))} didn't go through.`)}
+      ${data.reason ? note('amber', 'What your bank said', escapeHtml(data.reason)) : ''}
+      ${note('green', 'No charge was made')}
+      ${ctaButton('Try again', data.retryUrl)}
+      ${smallMuted('If this keeps happening, your bank or card may be blocking the payment.')}
+    `,
+  });
 }

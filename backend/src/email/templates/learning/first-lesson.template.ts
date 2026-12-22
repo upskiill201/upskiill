@@ -3,12 +3,12 @@ import {
   clip,
   ctaButton,
   escapeHtml,
+  lessonCard,
   paragraph,
-  renderLayout,
+  renderEmail,
   safeName,
   smallMuted,
-  teySays,
-  teySignOff,
+  type EmailScene,
 } from '../shared';
 
 /**
@@ -66,53 +66,56 @@ export function renderFirstLessonEmail(data: FirstLessonData): RenderedEmail {
   const mins = data.lessonMinutes && data.lessonMinutes > 0 ? data.lessonMinutes : undefined;
   const length = mins ? `${mins} ${mins === 1 ? 'minute' : 'minutes'}` : 'a few minutes';
   const goal = data.goal ? GOAL_PHRASE[data.goal] : undefined;
-  const layout = (subject: string, preheader: string, bodyHtml: string) => ({
-    subject,
-    html: renderLayout({
-      bodyHtml,
+  /** Lesson 1 as its card in the app. */
+  const card = (progress?: number) =>
+    lessonCard({ label: 'Lesson 1', title: lesson, sub: `${length} · ${course}`, progress });
+  const layout = (subject: string, preheader: string, headline: string, bodyHtml: string, scene: EmailScene = 'lesson') =>
+    renderEmail({
+      subject,
       preheader,
+      scene,
+      headline,
+      bodyHtml,
       unsubscribeUrl: data.unsubscribeUrl,
       preferencesUrl: data.preferencesUrl,
-    }),
-  });
+    });
 
   switch (data.stage) {
     case 0:
       return layout(
         `You're in, ${data.firstName || 'friend'}. Now prove it (${length})`,
         `${data.lessonTitle}. ${length}. I'm watching.`,
+        `Welcome to the club, ${name}.`,
         `
-        ${teySays(`Welcome to the club, ${name}.`)}
         ${paragraph(`You just joined <strong>${course}</strong> by ${creator}. Bold move. Most people stop at "enroll." I'm sure you're not most people.`)}
-        ${paragraph(`<strong>Lesson 1: ${lesson}</strong> · ${length}`)}
-        ${goal ? paragraph(`You told me you want to ${escapeHtml(goal)}. Cute. Lesson 1 is where that stops being a wish.`) : ''}
+        ${card()}
+        ${goal ? paragraph(`You told me you want to ${escapeHtml(goal)}. Lesson 1 is where that stops being a wish.`) : ''}
         ${ctaButton('Start lesson 1', data.lessonUrl)}
         ${smallMuted("Finish it today and your streak starts. Don't, and I'll remember.")}
-        ${teySignOff()}
       `,
       );
     case 1:
       return layout(
         `${data.lessonTitle} has been waiting a whole day`,
         `It's fine. It's not like it was looking forward to meeting you or anything.`,
+        `${name}. Hi. Remember me?`,
         `
-        ${teySays(`${name}. Hi. Remember me?`)}
         ${paragraph(`Yesterday you joined <strong>${course}</strong>. Lesson 1, <strong>${lesson}</strong>, has been sitting there ever since. Waiting. Quietly. Not judging. (A little judging.)`)}
-        ${data.dailyMinutes ? paragraph(`You said you had ${data.dailyMinutes} minutes a day. Lesson 1 takes ${length}. I did the maths for you, you're welcome.`) : paragraph(`It takes ${length}. You've spent longer choosing what to watch.`)}
+        ${data.dailyMinutes ? paragraph(`You said you had ${data.dailyMinutes} minutes a day. Lesson 1 takes ${length}. I did the math for you. You're welcome.`) : paragraph(`It takes ${length}. You've spent longer choosing what to watch.`)}
+        ${card()}
         ${ctaButton('Fine, start lesson 1', data.lessonUrl)}
-        ${teySignOff()}
       `,
       );
     case 2:
       return layout(
         `I'm not mad about lesson 1. I'm disappointed.`,
         `Okay, a little mad. ${length}, ${data.firstName || 'friend'}.`,
+        `${name}, we need to talk.`,
         `
-        ${teySays(`${name}, we need to talk.`)}
         ${paragraph(`Three days ago you enrolled in <strong>${course}</strong>. Since then, lesson 1 and I have been having a lot of conversations about you. Mostly wondering where you went.`)}
         ${paragraph(`<strong>${lesson}</strong> takes ${length}. ${goal ? `And it's step one toward being able to ${escapeHtml(goal)}. Remember that? Your words, not mine.` : `That's less time than this email took to ignore.`}`)}
+        ${card()}
         ${ctaButton('Do lesson 1 now', data.lessonUrl)}
-        ${teySignOff()}
       `,
       );
     case 'resume': {
@@ -120,27 +123,28 @@ export function renderFirstLessonEmail(data: FirstLessonData): RenderedEmail {
       return layout(
         `You left ${data.lessonTitle} halfway. I noticed.`,
         'I saved your place. Because that is the kind of robot I am.',
+        `Oh, ${name}. You were doing so well.`,
         `
-        ${teySays(`Oh, ${name}. You were doing so well.`)}
         ${paragraph(`You opened <strong>${lesson}</strong>${pct ? ` and got ${pct}% of the way` : ''}, then just... left. Mid-lesson. Like a cliffhanger nobody asked for.`)}
         ${paragraph("Good news: I saved your exact spot. Bad news: I'm going to keep bringing it up until you finish. Your first finished lesson starts your streak.")}
+        ${card(pct)}
         ${ctaButton('Finish what you started', data.lessonUrl)}
         ${smallMuted('Stuck on something? Tap Help in the app and tell us. A real person reads every message. Probably nicer than me.')}
-        ${teySignOff()}
       `,
+        'resume',
       );
     }
     case 3:
       return layout(
         `These emails don't seem to be working. Yet.`,
         `Six days, ${data.firstName || 'friend'}. Lesson 1 and I have been talking about you.`,
+        `Okay ${name}, I get the hint. I'm ignoring it.`,
         `
-        ${teySays(`Okay ${name}, I get the hint. I'm ignoring it.`)}
         ${paragraph(`Six days ago you signed up for <strong>${course}</strong>. Lesson 1 is still untouched. I've started setting a place for it at dinner.`)}
         ${paragraph(`<strong>${lesson}</strong> takes ${length}. Right now. Surprise me.`)}
+        ${card()}
         ${ctaButton('Surprise Tey', data.lessonUrl)}
         ${smallMuted("Fair warning: I don't give up. Your spot stays saved, and so do my emails.")}
-        ${teySignOff()}
       `,
       );
     case 'nag':
@@ -174,12 +178,12 @@ export function renderFirstLessonEmail(data: FirstLessonData): RenderedEmail {
       return layout(
         v.subject,
         v.pre,
+        v.head,
         `
-        ${teySays(v.head)}
         ${paragraph(v.body)}
         ${goal ? paragraph(`Reminder: you said you want to ${escapeHtml(goal)}. It starts here.`) : ''}
+        ${card()}
         ${ctaButton(v.cta, data.lessonUrl)}
-        ${teySignOff()}
       `,
       );
     }
