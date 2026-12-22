@@ -15,11 +15,13 @@ export const TEY = {
   tear: tint(c.brand, 60),
 } as const;
 
-export type Coat = 'blue' | 'white';
+export type Coat = 'blue' | 'white' | 'royal';
 /** On a blue screen his hoodie is white, so he never sinks into it. */
 export const COAT: Record<Coat, { hoodie: string; deep: string; cord: string; feet: string }> = {
   blue: { hoodie: c.brand, deep: shade(c.brand, 72), cord: c.white, feet: c.white },
   white: { hoodie: c.white, deep: tint(c.brand, 26), cord: c.brand, feet: c.ink },
+  /** Only for a king: fifteen in a row. */
+  royal: { hoodie: c.purple, deep: shade(c.purple, 70), cord: c.gold, feet: c.gold },
 };
 
 /** Blue and indigo ask for the white one. */

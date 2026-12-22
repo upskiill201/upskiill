@@ -12,6 +12,7 @@ import { AwardsWon } from '~/components/awards/AwardsWon';
 import { Button } from '~/components/Button';
 import { OnPodium, TeyLine, Title, useSmall } from '~/components/celebrate/Glory';
 import { hitMs, Impact, Quake, Slam } from '~/components/celebrate/Reveal';
+import { LevelUp } from '~/components/celebrate/LevelUp';
 import { Stage } from '~/components/celebrate/Stage';
 import { Welcome } from '~/components/community/Welcome';
 import { Confetti } from '~/components/Confetti';
@@ -32,11 +33,12 @@ import type { CommunityUnlock } from '~/shared/community-types';
 import { lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
-export function After({ before, after, awards, room, onDone }: { before: Snapshot; after: Snapshot; /** Won, and not celebrated yet. */ awards: NewAward[]; /** Their topic's people, the first time. */ room?: CommunityUnlock | null; onDone: () => void }) {
+export function After({ before, after, awards, level, room, onDone }: { before: Snapshot; after: Snapshot; /** Won, and not celebrated yet. */ awards: NewAward[]; /** The XP that took them to a new level. */ level?: { xp: number; gained: number } | null; /** Their topic's people, the first time. */ room?: CommunityUnlock | null; onDone: () => void }) {
   useMusic('glow');
   const climb = useMemo(() => climbOf(before, after), [before, after]);
-  const [steps, setSteps] = useState(() => [movedQuests(before, after).length > 0 && 'quests', climb && 'climb', awards.length > 0 && 'awards', room && 'room'].filter(Boolean));
+  const [steps, setSteps] = useState(() => [level && 'level', movedQuests(before, after).length > 0 && 'quests', climb && 'climb', awards.length > 0 && 'awards', room && 'room'].filter(Boolean));
   const next = () => (steps.length > 1 ? setSteps(steps.slice(1)) : onDone());
+  if (steps[0] === 'level') return level && <LevelUp {...level} onDone={next} />;
   if (steps[0] === 'quests') return <QuestsMoved before={before.quests ?? []} after={after.quests ?? []} onDone={next} />;
   if (steps[0] === 'climb') return climb && <Climbed climb={climb} onDone={next} />;
   if (steps[0] === 'room') return room && <Welcome room={room} onDone={next} />;
@@ -67,7 +69,7 @@ function QuestsMoved({ before, after, onDone }: { before: DailyQuest[]; after: D
   const { height } = useWindowDimensions();
   const roomy = height >= 720;
   const hero = Math.min(170, height * 0.185);
-  const act = won ? 'yes' : 'point';
+  const act = won ? 'floss' : 'point';
   return (
     <Stage
       tone={tone}
@@ -85,7 +87,7 @@ function QuestsMoved({ before, after, onDone }: { before: DailyQuest[]; after: D
       {roomy && (
         <View style={styles.hero}>
           <TeyLine over line={spoken} />
-          <OnPodium size={hero} tone={tone} glow={color.white} still>
+          <OnPodium size={hero} tone={tone} still>
             <Tey act={act} size={hero} floating />
           </OnPodium>
         </View>
@@ -135,7 +137,7 @@ function Climbed({ climb, onDone }: { climb: Climb; onDone: () => void }) {
   const title = climb.kind === 'joined' ? `You're on the board` : climb.toRank === 1 ? "You're number 1!" : climb.kind === 'zone' ? 'Promotion zone!' : `Up ${places(up)}!`;
   const line = passedLine(climb.passed) ?? (climb.inPromotion ? 'Stay here until the week ends to move up.' : climb.nextUp ? `${climb.nextUp.xpToPass} XP to pass ${climb.nextUp.name.split(' ')[0]}.` : `Number ${climb.toRank} in the ${league}.`);
   return (
-    <Quake on={settled} big={joining || climb.toRank === 1}>
+    <Quake tone={tone} on={settled} big={joining || climb.toRank === 1}>
     <Stage tone={tone} at={0.36} says={{ line: spoken, act: 'yes', wait: joining ? 2100 : 1700 }} footer={<Button kind="inverted" tone={tone} label="Continue" onPress={onDone} />}>
       {settled && <Impact at={0.55} big={joining || climb.toRank === 1} />}
       {settled && <Confetti pieces={joining || climb.toRank === 1 ? 80 : 50} top={0.3} />}

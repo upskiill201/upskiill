@@ -29,6 +29,15 @@ const FIRE_RUN = 5;
 export type FinishKind = 'practice' | 'perfect' | 'onFire' | 'standard';
 export const finishKind = (o: { isReview: boolean; perfect: boolean; run: number }): FinishKind => (o.isReview ? 'practice' : o.perfect ? 'perfect' : o.run >= FIRE_RUN ? 'onFire' : 'standard');
 
+/** While he's showing off in the middle of a lesson: by how many in a row. */
+const STORM: Record<5 | 7 | 10 | 15, string[]> = {
+  5: ['Careful. The floor was new.', "Five? Okay. Now I'm awake.", 'Is it hot in here, or is it you?', 'I felt that one in my wires.'],
+  7: ['I meant to do that.', 'Totally fine. I love lightning.', "Tingly. Don't stop.", 'My antenna can hear colours now.'],
+  10: ["Ten? Who's helping you?", 'Look at these arms. You did this.', "I'd say don't get cocky. But look at us.", 'Even I would have missed one by now.'],
+  15: ['Bow. Or answer the next one.', "Fifteen. I'm not jealous. I'm king.", "You're making the rest of us look bad.", "They'll write songs about this lesson."],
+};
+export const stormLine = (rung: 5 | 7 | 10 | 15) => pick(STORM[rung]);
+
 export const say = {
   lesson: (kind: FinishKind, run: number) => plain(pickMomentLine(kind, { daysAway: 0, today: 1, run, streak: 0, perfect: kind === 'perfect', fast: false, isReview: kind === 'practice' })),
   phase: (to: 'apply' | 'reflect', perfectRun?: number) => plain(pickPhaseUnlockLine(to, { perfectRun })),
@@ -58,6 +67,8 @@ export const say = {
   streak: (days: number) => plain(streakMoment(days, null).milestone ? pickStreakMilestoneLine(days, false) : pickStreakLine(days)),
   streakSaved: (days: number) => plain(pickStreakSpeech('SAVED', { days })),
   streakLost: () => plain(pickStreakSpeech('LOST', { days: 0 })),
+  level: (level: number) => pick([`Level ${level}. I'd clap, but these are new glasses.`, `${level} already? I was still getting used to ${level - 1}.`, "Up here the view is mostly me. You're welcome.", "Don't look down. Actually do. Look how far that is."]),
+  friends: (name: string) => pick([`You and ${name}. I give it a week before you're both better than me.`, `Finally, someone else to watch you. Hi, ${name}.`, `I'm not jealous. ${name} seems nice. I'm fine.`]),
   chestShut: () => plain(pickChestTapHint()),
   chestOpen: (rarity = 'common') => plain(pickChestRevealLine(rarity.toLowerCase())),
   bought: (rarity: string) => plain(pickPurchaseLine(rarity)),

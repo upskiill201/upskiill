@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withSpring, withTiming, ZoomIn, ZoomOut, type SharedValue } from 'react-native-reanimated';
-import Svg from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Art } from '~/components/Art';
 import { Glyph } from '~/components/Glyph';
 import { FlameShape } from '~/components/prize/Everyday';
@@ -14,6 +14,7 @@ import { Txt } from '~/components/Txt';
 import { heatOf } from '~/lib/lessonRun';
 import { wild, LIVELY, WILD } from '~/theme/motion';
 import { color, tint } from '~/theme/tokens';
+import { Current, Overload, Short, Surge } from './Charge';
 import { HEAT } from './heat';
 
 const EDGE = 4;
@@ -30,11 +31,15 @@ export interface RunBarProps {
   xp: number | null;
   /** Holds the bar back until the sparks reach it. */
   wait?: number;
+  /** Changes just before a bolt leaves the bar. */
+  charge?: number;
+  /** Everything right, all the way: the bar turns every colour at once. */
+  rainbow?: boolean;
   /** Where the bar is on the screen, for things that fly to it. */
   onPlace?: (r: { x: number; y: number; width: number }) => void;
 }
 
-export function RunBar({ value, tone, stations, run, xp, wait = 0, onPlace }: RunBarProps) {
+export function RunBar({ value, tone, stations, run, xp, wait = 0, charge = 0, rainbow, onPlace }: RunBarProps) {
   const reduce = useReducedMotion();
   const [width, setWidth] = useState(0);
   const [hits, setHits] = useState(0);
@@ -43,6 +48,9 @@ export function RunBar({ value, tone, stations, run, xp, wait = 0, onPlace }: Ru
   const before = useRef(value);
   const heat = heatOf(run);
   const look = heat ? HEAT[heat] : null;
+  /** Counts the runs that ended with something to lose. */
+  const [shorts, setShorts] = useState({ run, n: 0 });
+  if (shorts.run !== run) setShorts({ run, n: shorts.n + (run === 0 && shorts.run >= 3 ? 1 : 0) });
 
   useEffect(() => {
     const grew = value > before.current;
@@ -54,6 +62,7 @@ export function RunBar({ value, tone, stations, run, xp, wait = 0, onPlace }: Ru
     return () => clearTimeout(t);
   }, [value, wait, p, reduce]);
 
+  const live = !reduce && width > 0;
   const fill = useAnimatedStyle(() => ({ width: Math.max(THICK - 6, Math.min(1, p.get()) * width) }));
   const tip = useAnimatedStyle(() => ({ transform: [{ translateX: Math.max(THICK / 2, Math.min(1, p.get()) * width) }] }));
   return (
@@ -63,17 +72,47 @@ export function RunBar({ value, tone, stations, run, xp, wait = 0, onPlace }: Ru
         track.current?.measureInWindow((x, y, w, h) => onPlace?.({ x: x + EDGE, y: y + h / 2, width: w - EDGE * 2 }));
       }} accessibilityRole="progressbar" accessibilityLabel="Lesson progress" accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}>
         <Animated.View style={[styles.fill, { backgroundColor: look?.tone ?? tone }, fill]}>
+          {rainbow && width > 0 && <Rainbow width={width} />}
           <View style={styles.shine} />
           {!reduce && width > 0 && <Sweep width={width} fast={heat} />}
         </Animated.View>
+        {live && charge > 0 && <View style={styles.wires}><Overload key={charge} width={Math.max(THICK * 2, Math.min(1, value) * width)} thick={THICK} /></View>}
+        {live && heat >= 2 && <View style={styles.wires}><Current width={width} thick={THICK} heat={heat} p={p} /></View>}
+        {live && hits > 0 && run > 0 && <View style={styles.wires}><Surge key={hits} width={width} thick={THICK} heat={heat} p={p} wait={0} /></View>}
         {width > 0 && stations.slice(0, -1).map((at) => <Station key={at} left={at * width} done={value >= at - 0.001} tone={look?.tone ?? tone} />)}
         <Animated.View style={[styles.tip, tip]}>
           {hits > 0 && !reduce && <TipBurst key={hits} c={look?.tone ?? tone} />}
+          {live && shorts.n > 0 && <Short key={`short${shorts.n}`} />}
           {heat > 0 ? <TipFlame key="lit" run={run} /> : null}
         </Animated.View>
       </View>
       <Pot xp={xp} wait={wait} />
     </>
+  );
+}
+
+const ARC = [color.wrong, color.amber, color.gold, color.correct, color.brand, color.purple, color.wrong];
+/** Every colour, sliding along the bar. */
+function Rainbow({ width }: { width: number }) {
+  const reduce = useReducedMotion();
+  const t = useSharedValue(0);
+  useEffect(() => {
+    if (!reduce) t.set(withRepeat(withTiming(1, { duration: 1100, easing: Easing.linear }), -1));
+  }, [t, reduce]);
+  const slide = useAnimatedStyle(() => ({ transform: [{ translateX: -width * (1 - t.get()) }] }));
+  return (
+    <Animated.View style={[styles.arc, slide]}>
+      <Svg width={width * 2} height={THICK}>
+        <Defs>
+          <LinearGradient id="barArc" x1="0" y1="0" x2="1" y2="0">
+            {[...ARC, ...ARC.slice(1)].map((c, i, all) => (
+              <Stop key={i} offset={String(i / (all.length - 1))} stopColor={c} />
+            ))}
+          </LinearGradient>
+        </Defs>
+        <Rect width={width * 2} height={THICK} fill="url(#barArc)" />
+      </Svg>
+    </Animated.View>
   );
 }
 
@@ -210,6 +249,8 @@ function Gain({ n }: { n: number }) {
 const styles = StyleSheet.create({
   track: { flex: 1, height: THICK + EDGE * 2, borderRadius: 13, padding: EDGE, backgroundColor: color.white },
   fill: { height: THICK, borderRadius: THICK / 2, overflow: 'hidden' },
+  arc: { position: 'absolute', left: 0, top: 0 },
+  wires: { position: 'absolute', left: EDGE, top: EDGE, pointerEvents: 'none' },
   shine: { position: 'absolute', top: 3.5, left: 8, right: 8, height: 4, borderRadius: 2, backgroundColor: color.gloss },
   sweep: { position: 'absolute', top: 0, bottom: 0, width: 26, backgroundColor: color.gloss },
   station: { position: 'absolute', top: 2, width: 22, height: 22, borderRadius: 11, borderWidth: 2.5, alignItems: 'center', justifyContent: 'center' },

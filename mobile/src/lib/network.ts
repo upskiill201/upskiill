@@ -6,6 +6,7 @@ import { play } from '~/lib/sounds';
 import type { Activity, Buddies, Buddy, Classmate, Duel, DuelLesson, DuelSummary, Feed, Learner, Match, Person, Relation, Review, Squad, Suggestion, Timeline } from '~/shared/network-types';
 import { api, apiOrigin } from './api';
 import { daysWord } from './habits';
+import { newFriend } from './moments';
 import { storage } from './storage';
 
 const enc = encodeURIComponent;
@@ -102,6 +103,9 @@ export function useFriendActions() {
         void mutate<Timeline>(netKeys.timeline(id), (t) => ((timeline = t), t && { ...t, relation: { ...t.relation, status: t.relation.status === 'INCOMING' ? 'BUDDIES' : 'OUTGOING' } }), { revalidate: false });
         try {
           const r = await post<Relation>(`/api/network/buddies/${enc(id)}`, courseId ? { courseId } : {});
+          // They'd asked first: now it's official, and worth a moment.
+          const who = buddies?.incoming.find((p) => p.id === id);
+          if (who && r.status === 'BUDDIES') newFriend.set(who);
           // Not the suggestions: the person just added stays where the finger was.
           for (const k of [netKeys.buddies, netKeys.feed, netKeys.timeline(id), netKeys.learner(id)]) void mutate(k);
           return r;

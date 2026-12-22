@@ -1,14 +1,12 @@
 /** Find someone to learn with: let Tey match you, bring a friend, or pick somebody you've seen. */
 import { useState } from 'react';
 import { Modal, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeOut, LinearTransition, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';
 import { Art } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
 import { Button } from '~/components/Button';
-import { OnPodium, Title } from '~/components/celebrate/Glory';
-import { Stage } from '~/components/celebrate/Stage';
-import { Face } from '~/components/Face';
 import { AskRow, Heading, PersonRow, Problem } from '~/components/friends/Bits';
+import { Together } from '~/components/friends/Together';
 import { Inviter } from '~/components/friends/Inviter';
 import { campSky } from '~/components/friends/Campfire';
 import { LoadFailed } from '~/components/LoadFailed';
@@ -17,13 +15,11 @@ import { page, Scene } from '~/components/Scene';
 import { Skeleton } from '~/components/Skeleton';
 import { TeySays } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
 import { daysWord } from '~/lib/habits';
-import { first, passedOver, passOver, shareInvite, useBuddies, useCohort, useFriendActions, useHidden, useSuggestions, useTry } from '~/lib/network';
+import { passedOver, passOver, shareInvite, useBuddies, useCohort, useFriendActions, useHidden, useSuggestions, useTry } from '~/lib/network';
 import { useChosenCourse, useMe } from '~/lib/queries';
-import { play } from '~/lib/sounds';
 import type { Match } from '~/shared/network-types';
-import { calm, lively } from '~/theme/motion';
+import { calm } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 export default function People() {
@@ -74,8 +70,6 @@ export default function People() {
                 onPress={() =>
                   void run('match', async () => {
                     setFound(await match());
-                    haptic.success();
-                    play('friend');
                   })
                 }
               />
@@ -133,26 +127,17 @@ export default function People() {
       <BackButton />
       <Modal visible={found !== null} animationType="fade" onRequestClose={() => setFound(null)} statusBarTranslucent>
         {found && (
-          <Stage
-            tone={color.purple}
-            at={0.36}
-            says={{ line: `Meet ${first(found.person.name)}. I have a good feeling about you two.`, act: 'hey', wait: 700 }}
-            footer={<Button kind="inverted" tone={color.purple} label="Lovely" onPress={() => setFound(null)} />}
-          >
-            <OnPodium size={170} tone={color.purple}>
-              <Animated.View entering={lively(ZoomIn)} style={styles.met}>
-                <Face userId={found.person.id} url={found.person.avatar} size={160} turning />
-              </Animated.View>
-            </OnPodium>
-            <Title tone={color.purple}>{found.relation.status === 'BUDDIES' ? `You and ${first(found.person.name)}!` : `We asked ${first(found.person.name)}!`}</Title>
-            <View style={styles.why}>
-              {found.reasons.map((r) => (
-                <Txt key={r} size={17} weight="bold" center color={color.white}>
-                  {r}
-                </Txt>
-              ))}
-            </View>
-          </Stage>
+          <Together who={found.person} asked={found.relation.status !== 'BUDDIES'} onDone={() => setFound(null)}>
+            {found.reasons.length > 0 && (
+              <View style={styles.why}>
+                {found.reasons.map((r) => (
+                  <Txt key={r} size={17} weight="bold" center color={color.white}>
+                    {r}
+                  </Txt>
+                ))}
+              </View>
+            )}
+          </Together>
         )}
       </Modal>
     </View>
@@ -162,6 +147,5 @@ export default function People() {
 const styles = StyleSheet.create({
   art: { marginBottom: 22 },
   bones: { gap: 12, marginTop: 8 },
-  met: { borderRadius: 90, borderWidth: 5, borderColor: color.white, backgroundColor: color.white },
   why: { gap: 2 },
 });

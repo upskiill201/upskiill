@@ -9,6 +9,7 @@ import { BackButton } from '~/components/BackButton';
 import { Bar } from '~/components/Bar';
 import { Button } from '~/components/Button';
 import { Chunky, Title } from '~/components/celebrate/Glory';
+import { Impact } from '~/components/celebrate/Reveal';
 import { Stage } from '~/components/celebrate/Stage';
 import { Confetti } from '~/components/Confetti';
 import { Face } from '~/components/Face';
@@ -245,6 +246,7 @@ function Result({ duel: d, onAnswers }: { duel: Duel; onAnswers: () => void }) {
           )
         }
       >
+        {end === 'won' && <Impact at={0.36} big />}
         {end === 'won' && <Confetti pieces={44} top={0.3} />}
         <Versus duel={d} scored={end !== 'over'} />
         <View>

@@ -98,7 +98,7 @@ export function AskRow({ who, line, courseId, status = 'NONE', onPass }: { who: 
     setBurst((n) => n + 1);
     setProblem(null);
     haptic.success();
-    play('friend');
+    play(was === 'INCOMING' ? 'next' : 'friend');
     ask(who.id, courseId).then(
       (r) => setNow(r.status),
       (e: unknown) => {

@@ -1,5 +1,5 @@
 /** The big-moment stage: one clean colour, nothing moving behind the moment (founder, 2026-12-21: no stripes). */
-import type { ReactNode } from 'react';
+import { use, useState, type ReactNode } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +9,9 @@ import { TeyCoat, type Act } from '~/components/Tey';
 import { Backdrop } from '~/components/wear/Backdrop';
 import { dusk } from '~/theme/tokens';
 import { TeyLine, useSmall } from './Glory';
+import { Inset, Struck } from './parts';
+
+const PAD = 24;
 
 interface StageProps {
   tone: string;
@@ -28,9 +31,11 @@ export function Stage({ tone, place, says, children, footer, corner }: StageProp
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const small = useSmall();
+  const struck = use(Struck);
+  const [hard] = useState(struck);
   const dark = place ? dusk(tone) : tone;
   return (
-    <Animated.View entering={FadeIn.duration(220)} style={[styles.stage, { backgroundColor: dark, paddingTop: insets.top + 12, paddingBottom: insets.bottom + 12 }]}>
+    <Animated.View entering={hard ? undefined : FadeIn.duration(220)} style={[styles.stage, { backgroundColor: dark, paddingTop: insets.top + 12, paddingBottom: insets.bottom + 12 }]}>
       <View style={[StyleSheet.absoluteFill, styles.clip]}>
         {place ? (
           <>
@@ -48,7 +53,9 @@ export function Stage({ tone, place, says, children, footer, corner }: StageProp
         ) : null}
       </View>
       <TeyCoat coat={coatOn(dark)}>
-        <View style={[styles.middle, small && styles.snug]}>{children}</View>
+        <Inset value={{ x: PAD, y: insets.top + 12 }}>
+          <View style={[styles.middle, small && styles.snug]}>{children}</View>
+        </Inset>
         {says && <TeyLine {...says} />}
       </TeyCoat>
       {footer}
@@ -58,7 +65,7 @@ export function Stage({ tone, place, says, children, footer, corner }: StageProp
 }
 
 const styles = StyleSheet.create({
-  stage: { flex: 1, paddingHorizontal: 24 },
+  stage: { flex: 1, paddingHorizontal: PAD },
   clip: { overflow: 'hidden', pointerEvents: 'none' },
   snug: { gap: 8 },
   corner: { position: 'absolute', right: 16 },

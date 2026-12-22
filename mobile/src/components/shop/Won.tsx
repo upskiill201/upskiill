@@ -1,16 +1,15 @@
 /** It's yours: the moment after buying something, or finishing a set. */
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import { Art } from '~/components/Art';
 import { Button } from '~/components/Button';
 import { Chunky, Halo, OnPodium, Title, useCountUp } from '~/components/celebrate/Glory';
+import { Buildup, hitMs, Impact, Quake, Slam, useHit } from '~/components/celebrate/Reveal';
 import { Stage } from '~/components/celebrate/Stage';
 import { Burst, Confetti } from '~/components/Confetti';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
 import { useWorn, type ShopItem } from '~/lib/shop';
-import { play } from '~/lib/sounds';
 import { say } from '~/lib/voice';
 import { wild, lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
@@ -36,17 +35,37 @@ function CoinsToo({ coins }: { coins: number }) {
   );
 }
 
-export function Won({ won, main, also }: { won: WonThing; main: { label: string; onPress: () => void }; also?: { label: string; onPress: () => void } }) {
+interface WonProps {
+  won: WonThing;
+  main: { label: string; onPress: () => void };
+  also?: { label: string; onPress: () => void };
+}
+
+/** Bought: the lights go down on a black shape, then it's theirs, in full colour. The rarer it is, the longer the wait. */
+export function Won(props: WonProps) {
+  const { item, coins } = props.won;
+  const rare = coins !== undefined || (item.rarity !== undefined && item.rarity !== 'COMMON');
+  const name = rare ? 'award' : 'quest';
+  const hit = useHit(name);
+  return (
+    <Quake tone={TONE} on={hit} big={rare}>
+      <View style={[styles.fill, { backgroundColor: TONE }]}>
+        {hit ? (
+          <Yours {...props} rare={rare} />
+        ) : (
+          <Buildup tone={TONE} ms={hitMs(name)} lights={rare ? 10 : 6}>
+            {item.category === 'BACKGROUND' ? <Art name="gift" size={120} /> : <Look item={item} size={150} />}
+          </Buildup>
+        )}
+      </View>
+    </Quake>
+  );
+}
+
+function Yours({ won, main, also, rare }: WonProps & { rare: boolean }) {
   const worn = useWorn();
   const { width, height } = useWindowDimensions();
   const [spoken] = useState(() => (won.coins === undefined ? say.bought(won.item.rarity ?? 'COMMON') : say.setDone()));
-  useEffect(() => {
-    const t = setTimeout(() => {
-      play(won.coins === undefined ? 'buy' : 'award');
-      haptic.success();
-    }, 180);
-    return () => clearTimeout(t);
-  }, [won.coins]);
   const { item } = won;
   const size = Math.round(Math.max(112, Math.min(220, height * (won.coins === undefined ? 0.26 : 0.21))));
   return (
@@ -54,7 +73,7 @@ export function Won({ won, main, also }: { won: WonThing; main: { label: string;
       tone={TONE}
       at={0.36}
       place={item.category === 'BACKGROUND' ? item.art : undefined}
-      says={{ line: spoken, act: 'yes', wait: 1000 }}
+      says={{ line: spoken, act: rare ? 'shades' : 'nice', wait: 1000 }}
       footer={
         <View>
           <Button kind="inverted" tone={TONE} label={main.label} onPress={main.onPress} />
@@ -62,15 +81,16 @@ export function Won({ won, main, also }: { won: WonThing; main: { label: string;
         </View>
       }
     >
+      <Impact at={0.36} big={rare} />
       {item.category === 'CELEBRATION_FX' ? <Burst art={item.art} pieces={50} width={width} height={height} top={0.36} /> : <Confetti pieces={50} top={0.36} />}
-      <Animated.View entering={wild(ZoomIn.delay(120))}>
+      <Slam from={2.4}>
         {item.category === 'BACKGROUND' ? (
           <View>
             <Halo size={size * 1.5} c={color.white} />
             <MyFace size={size * 0.8} frame={worn.FRAME} turning />
           </View>
         ) : (
-          <OnPodium size={size} tone={TONE} still={item.category === 'FRAME'}>
+          <OnPodium size={size} tone={TONE} still={item.category === 'FRAME'} blaze={color.gold}>
             {item.category === 'FRAME' ? (
               <View style={{ paddingVertical: size * 0.12 }}>
                 <MyFace size={size * 0.82} frame={item.art} turning />
@@ -80,7 +100,7 @@ export function Won({ won, main, also }: { won: WonThing; main: { label: string;
             )}
           </OnPodium>
         )}
-      </Animated.View>
+      </Slam>
       <Animated.View entering={lively(FadeInDown.delay(260))} style={styles.words}>
         <Title size={38} tone={TONE}>
           {won.title}
@@ -95,6 +115,7 @@ export function Won({ won, main, also }: { won: WonThing; main: { label: string;
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   words: { gap: 6 },
   coins: { flexDirection: 'row', alignItems: 'center', gap: 4 },
 });

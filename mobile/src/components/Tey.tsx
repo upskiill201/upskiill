@@ -13,6 +13,7 @@ import { born, LOOKS, step, type Act } from './mascot/acts';
 import { Fx, UNDER } from './mascot/Fx';
 import type { Coat } from './mascot/palette';
 import { Rig } from './mascot/Rig';
+import { SHOCK_MS, Shock } from './mascot/Shock';
 import { Txt } from './Txt';
 
 export type { Act };
@@ -48,11 +49,13 @@ export interface TeyProps {
   floating?: boolean;
   /** Facing the other way. */
   flip?: boolean;
+  /** Changes put a bolt through him: he lights up down to his wiring. */
+  zap?: number;
   /** Not to be poked: he's in a button or a list. */
   shy?: boolean;
 }
 
-export function Tey({ size, act = 'chill', first, says, wait = 0, look = AHEAD, cue, floating = false, flip = false, shy = false }: TeyProps) {
+export function Tey({ size, act = 'chill', first, says, wait = 0, look = AHEAD, cue, floating = false, flip = false, zap = 0, shy = false }: TeyProps) {
   const k = size / WIDE;
   const id = `tey${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const still = useStill();
@@ -82,8 +85,15 @@ export function Tey({ size, act = 'chill', first, says, wait = 0, look = AHEAD, 
     const t = setTimeout(() => setHeld(false), 1100);
     return () => clearTimeout(t);
   }, []);
+  const [shocked, setShocked] = useState(0);
+  useEffect(() => {
+    if (zap === 0 || still) return;
+    const t = setTimeout(() => setShocked(zap), SHOCK_MS);
+    return () => clearTimeout(t);
+  }, [zap, still]);
+  const zapped = zap !== 0 && shocked !== zap && !still;
   const speaking = !still && says !== undefined && begun === says && spoken !== says;
-  const now: Act = poked ? POKED[poke % POKED.length] : speaking ? 'talk' : held && first && !still ? first : act;
+  const now: Act = zapped ? 'zapped' : poked ? POKED[poke % POKED.length] : speaking ? 'talk' : held && first && !still ? first : act;
 
   const [start] = useState(() => born(now, look.x, look.y));
   const body = useSharedValue(start);
@@ -111,7 +121,9 @@ export function Tey({ size, act = 'chill', first, says, wait = 0, look = AHEAD, 
   const drawing = (
     <View style={{ position: 'absolute', left: flip ? undefined : -LEFT * k, right: flip ? -LEFT * k : undefined, top: -TOP * k, transform: flip ? [{ scaleX: -1 }] : undefined }}>
       {big && fx && UNDER.has(fx) && !still && <Fx clock={body} k={k} kind={fx} ink={ink} />}
-      <Rig clock={body} k={k} id={id} coat={coat} mouth={mouth} front={front} book={now === 'read'} ground={big && !floating} />
+      {zapped && <Shock key={`a${zap}`} k={k} under />}
+      <Rig clock={body} k={k} id={id} coat={coat} mouth={mouth} front={front} book={now === 'read'} lit={now === 'torch' && !still} shades={LOOKS[now].shades} ground={big && !floating} />
+      {zapped && <Shock key={`b${zap}`} k={k} />}
       {big && fx && !UNDER.has(fx) && !still && <Fx clock={body} k={k} kind={fx} ink={ink} />}
     </View>
   );

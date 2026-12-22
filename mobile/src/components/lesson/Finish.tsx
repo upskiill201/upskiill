@@ -8,7 +8,8 @@ import { comboRung } from '@/lib/lesson/hype';
 import type { ShareCardRequest } from '@/lib/share/types';
 import { ShareButton } from '~/components/share/ShareButton';
 import { OnPodium, ScoreRing, TeyLine, Title } from '~/components/celebrate/Glory';
-import { Buildup, hitMs, Impact, Quake, Slam, useHit } from '~/components/celebrate/Reveal';
+import { Buildup, hitMs, Quake, Slam, useHit } from '~/components/celebrate/Reveal';
+import { actFor, Slash } from '~/components/celebrate/Slash';
 import { Stage } from '~/components/celebrate/Stage';
 import { Streak } from '~/components/celebrate/Streak';
 import { Confetti } from '~/components/Confetti';
@@ -20,7 +21,7 @@ import { useWorn } from '~/lib/shop';
 import { finishKind, say } from '~/lib/voice';
 import type { LessonResult } from '~/shared/course-types';
 import { wild } from '~/theme/motion';
-import { color } from '~/theme/tokens';
+import { color, dusk } from '~/theme/tokens';
 
 export type SaveState = { status: 'saving' } | { status: 'saved'; result: LessonResult } | { status: 'later' } | { status: 'failed'; message: string };
 
@@ -47,14 +48,20 @@ interface FinishProps {
 
 /** The breath, the hit, then the score. */
 export function Finish(props: FinishProps) {
-  const { perfect, isReview, accuracy, rounds } = props;
+  const { perfect, isReview, accuracy, rounds, bestCombo } = props;
+  const [slashed, setSlashed] = useState(false);
+  const kind = finishKind({ isReview, perfect, run: bestCombo });
   const name = perfect ? 'perfect' : 'complete';
   const hit = useHit(name);
   const tone = perfect ? color.purple : color.brand;
   return (
-    <Quake on={hit} big={perfect}>
-      {hit ? (
-        <Score {...props} />
+    <Quake tone={hit && !slashed ? dusk(tone) : tone} on={hit} big={perfect}>
+      {hit && slashed ? (
+        <View style={[styles.fill, { backgroundColor: tone }]}>
+          <Score {...props} />
+        </View>
+      ) : hit ? (
+        <Slash kind={kind} title={TITLE[kind]} tone={tone} onDone={() => setSlashed(true)} />
       ) : (
         <View style={[styles.fill, { backgroundColor: tone }]}>
           <Buildup tone={tone} ms={hitMs(name)} lights={perfect && !isReview && accuracy !== null ? rounds : 0}>
@@ -72,6 +79,7 @@ function Score({ save, expectedXp, accuracy, perfect, isReview, pot, bestCombo, 
   const [onStreak, setOnStreak] = useState(false);
   const kind = finishKind({ isReview, perfect, run: bestCombo });
   const [line] = useState(() => say.lesson(kind, bestCombo));
+  const [act] = useState(() => actFor(kind));
 
   const result = save.status === 'saved' ? save.result : null;
   if (onStreak && result?.newStreakDays) return <Streak days={result.newStreakDays} onDone={onExit} />;
@@ -115,13 +123,12 @@ function Score({ save, expectedXp, accuracy, perfect, isReview, pot, bestCombo, 
         )
       }
     >
-      <Impact at={0.34} big={perfect} />
       <Confetti pieces={perfect ? 90 : 44} top={0.3} />
       <View style={styles.hero}>
         <TeyLine over line={spoken} wait={700} />
         <Animated.View entering={wild(ZoomIn)}>
           <OnPodium size={hero} tone={tone} glow={perfect ? color.gold : color.white} still>
-            <Tey act="yes" first="chill" size={hero} floating />
+            <Tey act={act} first="yes" size={hero} floating />
           </OnPodium>
         </Animated.View>
       </View>

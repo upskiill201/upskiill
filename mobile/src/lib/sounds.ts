@@ -15,7 +15,7 @@ const FILES: Record<Sound, number[]> = SOUND_FILES;
 /** The music bows under these, for this long. */
 const BIG: Partial<Record<Sound, number>> = {
   gate: 1300, gateReflect: 1800, fill: 1300, complete: 2600, perfect: 3400, streak: 2600, streakSaved: 2000, streakLost: 2200, chestOpen: 2600, promise: 2000, pro: 3200, course: 4200,
-  run3: 900, run5: 1200, run7: 1700, run10: 2200, run15: 3000, tumbleBig: 1700, offer: 1200, bank: 1300, ride: 1100, surprise: 1300, comeback: 1300, award: 2600, promoted: 3000, joinBoard: 2300,
+  bolt: 700, thunder: 1700, run3: 900, run5: 1200, run7: 1700, run10: 2200, run15: 3000, tumbleBig: 1700, offer: 1200, bank: 1300, ride: 1100, surprise: 1300, comeback: 1300, award: 2600, levelUp: 2400, promoted: 3000, joinBoard: 2300,
   rankUp: 1200, quest: 1300, friend: 1300, duelStart: 1800, duelWin: 2600, duelLose: 2000, duelTie: 1600, weekDone: 1500, noHearts: 1800, countGo: 900,
 };
 
@@ -23,8 +23,8 @@ const BIG: Partial<Record<Sound, number>> = {
 const FIRST: Sound[] = ['tap', 'tab', 'select', 'next', 'back', 'sheetOpen', 'sheetClose', 'launch', 'locked'];
 /** What a lesson is likely to need, loaded as it opens. */
 const LESSON: Sound[] = [
-  'start', 'selectApply', 'selectReflect', 'leap', 'snap', 'hopOut', 'match', 'deal', 'wrong', 'fly', 'gate', 'gateReflect', 'fill', 'tumble', 'run2', 'run3', 'run5', 'crack', 'bank', 'ride', 'offer', 'hint', 'skip', 'heartLost', 'surprise',
-  'comeback', 'tumbleBig', 'run7', 'run10', 'complete', 'perfect', 'stat', 'countDone', 'fixMistakes', 'stay', 'textIn', 'textOut', 'key', 'like',
+  'start', 'selectApply', 'selectReflect', 'leap', 'snap', 'hopOut', 'match', 'deal', 'wrong', 'fly', 'gate', 'gateReflect', 'fill', 'tumble', 'run2', 'surge', 'bolt', 'thunder', 'run3', 'run5', 'crack', 'bank', 'ride', 'offer', 'hint', 'skip', 'heartLost', 'surprise',
+  'comeback', 'tumbleBig', 'run7', 'run10', 'complete', 'perfect', 'levelUp', 'stat', 'countDone', 'fixMistakes', 'stay', 'textIn', 'textOut', 'key', 'like',
 ];
 /** Fanfares are the heavy ones. Only this many stay in memory; the ones not heard for longest make way. */
 const ROOM = 22;

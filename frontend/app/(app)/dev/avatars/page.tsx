@@ -6,6 +6,7 @@
  * Gated on NODE_ENV like /dev/tey-scenes.
  */
 
+import AvatarBuilder from '@/components/avatar/AvatarBuilder';
 import Avatar from '@/components/ui/Avatar';
 import { AVATAR_PARTS, STARTER_AVATARS, builtAvatarUrl, seedAvatar } from '@/lib/avatar/avatar';
 import { PERSONAS } from '@/lib/avatar/personas';
@@ -27,6 +28,11 @@ export default function AvatarBench() {
             <span className="text-[11px] font-bold text-[var(--text-secondary)]">{p.vibe} · {p.career}</span>
           </div>
         ))}
+      </div>
+
+      <h2 className="mt-6 text-[16px] font-extrabold">Builder</h2>
+      <div id="builder" className="mt-3 max-w-[480px] rounded-2xl bg-[var(--bg-card)] p-4">
+        <AvatarBuilder initial={PERSONAS[0].config} onCancel={() => undefined} onSave={() => undefined} />
       </div>
 
       <h2 className="mt-6 text-[16px] font-extrabold">Close up</h2>

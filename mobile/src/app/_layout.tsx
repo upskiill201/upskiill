@@ -9,6 +9,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
+import { TogetherHost } from '~/components/friends/Together';
+import { DiveHost } from '~/components/home/Dive';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SWRConfig } from 'swr';
 import { CodeRunnerHost } from '~/components/code/CodeRunnerHost';
@@ -84,8 +86,8 @@ function Screens() {
           <Stack.Screen name="edit-profile" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
           <Stack.Screen name="character" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
           <Stack.Screen name="test/[courseId]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
-          {/* A lesson rises over the path and has its own way out (the quit sheet). */}
-          <Stack.Screen name="lesson/[courseId]/[lessonId]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
+          {/* A lesson opens inside the colour that flooded from Start (Dive), and has its own way out (the quit sheet). */}
+          <Stack.Screen name="lesson/[courseId]/[lessonId]" options={{ animation: 'fade', gestureEnabled: false }} />
         </Stack.Protected>
         <Stack.Protected guard={signedIn && gate === 'locked'}>
           <Stack.Screen name="pro" options={{ animation: 'fade', gestureEnabled: false }} />
@@ -104,6 +106,8 @@ function Screens() {
       </Stack>
       {/* Loads nothing until a lesson has code in it, signed in or not. */}
       <CodeRunnerHost />
+      {signedIn && <TogetherHost />}
+      {signedIn && <DiveHost />}
       {/* Just after onboarding or signing in, while the account is got ready. */}
       {waiting && <WaitingScreen />}
     </>

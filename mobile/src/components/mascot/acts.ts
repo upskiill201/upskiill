@@ -6,12 +6,12 @@
  * is 0 hanging down and grows outwards and up; the elbow bends on from there.
  * Drawn for the left; the right one is mirrored.
  */
-export type Act = 'chill' | 'hey' | 'point' | 'talk' | 'nice' | 'yes' | 'fire' | 'wow' | 'hmm' | 'busy' | 'oops' | 'sad' | 'sleep' | 'read' | 'sulk' | 'guilt' | 'scheme';
-export type Mouth = 'cool' | 'grin' | 'happy' | 'wow' | 'sad' | 'flat' | 'oops' | 'sleep' | 'open' | 'sly';
+export type Act = 'chill' | 'hey' | 'point' | 'talk' | 'nice' | 'yes' | 'fire' | 'wow' | 'hmm' | 'busy' | 'oops' | 'sad' | 'sleep' | 'read' | 'sulk' | 'guilt' | 'scheme' | 'zapped' | 'charge' | 'flex' | 'slam' | 'torch' | 'clap' | 'floss' | 'dab' | 'robot' | 'blown' | 'bow' | 'rock' | 'shades';
+export type Mouth = 'cool' | 'grin' | 'happy' | 'wow' | 'sad' | 'flat' | 'oops' | 'sleep' | 'open' | 'sly' | 'grit';
 type Arm = readonly [number, number, number?];
 
 /** Beside the pose: what's drawn differently. */
-export const LOOKS: Record<Act, { mouth: Mouth; /** Arms in front of his hoodie. */ front?: boolean; fx?: 'notes' | 'dots' | 'zzz' | 'tear' | 'stars' | 'sparks' }> = {
+export const LOOKS: Record<Act, { mouth: Mouth; /** Arms in front of his hoodie. */ front?: boolean; /** Sunglasses drop onto him. */ shades?: boolean; fx?: 'notes' | 'dots' | 'zzz' | 'tear' | 'stars' | 'sparks' }> = {
   chill: { mouth: 'cool', fx: 'notes' },
   hey: { mouth: 'grin' },
   point: { mouth: 'grin' },
@@ -29,6 +29,19 @@ export const LOOKS: Record<Act, { mouth: Mouth; /** Arms in front of his hoodie.
   sulk: { mouth: 'flat', front: true },
   guilt: { mouth: 'sad', fx: 'tear' },
   scheme: { mouth: 'sly', front: true },
+  zapped: { mouth: 'grit' },
+  charge: { mouth: 'grit', front: true },
+  flex: { mouth: 'sly' },
+  slam: { mouth: 'grit', front: true },
+  torch: { mouth: 'grin' },
+  clap: { mouth: 'sly', front: true },
+  floss: { mouth: 'grin', fx: 'notes' },
+  dab: { mouth: 'grin', front: true },
+  robot: { mouth: 'flat', fx: 'notes' },
+  blown: { mouth: 'wow', fx: 'stars' },
+  bow: { mouth: 'cool', front: true },
+  rock: { mouth: 'happy', front: true, fx: 'sparks' },
+  shades: { mouth: 'sly', front: true, shades: true },
 };
 
 export interface Pose {
@@ -55,6 +68,8 @@ export interface Pose {
   /** The left eyebrow only shows when he means it. */
   browShow: number;
   mouth: number;
+  /** How far his arms have blown up. */
+  buff: number;
   aL: number;
   bL: number;
   rL: number;
@@ -63,7 +78,7 @@ export interface Pose {
   rR: number;
 }
 
-export const REST: Pose = { x: 0, y: 0, tilt: 0, dip: 0, jump: 0, squash: 0, feet: 0, lidL: 0.65, lidR: 0.65, slope: 0, pupil: 1, joy: 0, browL: 0, browR: 0, browTilt: 0, browShow: 0, mouth: 1, aL: 60, bL: -105, rL: 1, aR: 105, bR: 50, rR: 1 };
+export const REST: Pose = { x: 0, y: 0, tilt: 0, dip: 0, jump: 0, squash: 0, feet: 0, lidL: 0.65, lidR: 0.65, slope: 0, pupil: 1, joy: 0, browL: 0, browR: 0, browTilt: 0, browShow: 0, mouth: 1, buff: 0, aL: 60, bL: -105, rL: 1, aR: 105, bR: 50, rR: 1 };
 export const KEYS = Object.keys(REST) as (keyof Pose)[];
 
 const HIP: Arm = [60, -105];
@@ -279,6 +294,187 @@ export function goal(act: Act, s: number, lookX: number, lookY: number): Pose {
       p.browTilt = 15;
       p.browR = Math.max(0, sin(s * 2.3)) * 0.9;
       return p;
+    case 'zapped':
+      // Stiff as a board, and all of it shaking.
+      put(p, [96 + sin(s * 46) * 9, 20], [96 - sin(s * 46) * 9, 20]);
+      p.tilt = sin(s * 52) * 7;
+      p.jump = 0.12;
+      p.feet = 20;
+      lids(p, 1.15);
+      p.pupil = 0.4;
+      p.browL = 1.1;
+      p.browR = 1.1;
+      p.browShow = 1;
+      p.browTilt = -10;
+      return p;
+    case 'charge': {
+      // Everything he has, pulled in tight. It gets harder to hold.
+      const full = Math.min(1, s / 0.7);
+      put(p, [30, -88 + sin(s * 50) * 7 * full], [30, -88 - sin(s * 50) * 7 * full]);
+      p.dip = 1.2 + full * 0.5;
+      p.squash = 0.7 + full * 0.7;
+      p.tilt = sin(s * 48) * 4 * full;
+      lids(p, 0.1);
+      p.slope = 12;
+      p.browShow = 1;
+      p.browTilt = 18;
+      p.browL = -0.3;
+      p.browR = -0.3;
+      p.buff = full * 0.25;
+      return p;
+    }
+    case 'flex': {
+      // Look at that. No, really: look.
+      const pump = Math.max(0, sin(s * 7.5));
+      put(p, [97, 72 + pump * 13, 2.0], [97, 72 + pump * 13, 2.0]);
+      p.buff = 1 + pump * 0.18;
+      p.tilt = -7 + sin(s * 3.7) * 6;
+      p.feet = 16;
+      p.x = 0.35;
+      lids(p, 0.5);
+      p.slope = 9;
+      p.browShow = 1;
+      p.browTilt = 13;
+      p.browR = 0.5 + pump * 0.5;
+      return p;
+    }
+    case 'slam':
+      // Fist in the floor, the other arm thrown up behind him.
+      put(p, [6, -14, 1.05], [128, 14, 1.1]);
+      p.squash = 1.7;
+      p.dip = 1.4;
+      p.tilt = -13;
+      p.feet = 26;
+      p.buff = 0.35;
+      lids(p, 0.6);
+      p.slope = 13;
+      p.browShow = 1;
+      p.browTilt = 17;
+      return p;
+    case 'torch':
+      // Both fists alight and very pleased about it.
+      put(p, [104 + sin(s * 11) * 12, 42, 1.08], [104 - sin(s * 11) * 12, 42, 1.08]);
+      p.buff = 0.35;
+      p.tilt = sin(s * 11) * 6;
+      p.jump = Math.abs(sin(s * 11)) * 0.16;
+      p.feet = 12;
+      lids(p, 0.6);
+      p.slope = 11;
+      p.browShow = 1;
+      p.browTilt = 15;
+      return p;
+    case 'clap': {
+      // The slow clap. He makes you wait for each one.
+      const beat = s % 0.95;
+      const shut = beat < 0.16 ? sin((beat / 0.16) * Math.PI * 0.5) : Math.max(0, 1 - (beat - 0.16) / 0.5);
+      put(p, [86 - shut * 64, -74 - shut * 52], [86 - shut * 64, -74 - shut * 52]);
+      p.dip = 0.3 + shut * 0.5;
+      p.tilt = 7;
+      lids(p, 0.46);
+      p.browR = 0.9;
+      p.x = 0.2;
+      return p;
+    }
+    case 'floss': {
+      // Hips one way, arms the other, and no shame at all.
+      const swing = sin(s * 10);
+      put(p, [44 + swing * 48, -8], [44 - swing * 48, -8]);
+      p.tilt = -swing * 9;
+      p.x = -swing * 0.4;
+      p.feet = 10 + swing * 10;
+      p.jump = Math.abs(sin(s * 10)) * 0.08;
+      p.squash = Math.abs(swing) * 0.4;
+      p.joy = s % 4 > 2.4 ? 1 : 0;
+      lids(p, 0.62);
+      p.browR = 0.7;
+      return p;
+    }
+    case 'dab': {
+      // Wind up, dab, hold it, look up to see who saw. Then the other side.
+      const turn = s % 4.2;
+      const side = turn < 2.1 ? 1 : -1;
+      const u = turn % 2.1;
+      const hit = u > 0.28 && u < 1.35;
+      const high: Arm = [124, 12, 1.14];
+      const over: Arm = [112, 128, 0.95];
+      if (hit) put(p, side > 0 ? high : over, side > 0 ? over : high);
+      else put(p, HIP, HIP);
+      p.tilt = hit ? 24 * side : 0;
+      p.dip = hit ? 1.5 : 0;
+      p.squash = u < 0.28 ? 1 : 0;
+      p.joy = hit && u < 1.05 ? 1 : 0;
+      p.feet = hit ? 20 : 4;
+      p.browR = 0.9;
+      lids(p, 0.68);
+      return p;
+    }
+    case 'robot': {
+      // He IS a robot. He still thinks this is hilarious. Every move snaps to the beat.
+      const n = Math.floor(s * 2.6) % 6;
+      const L: Arm[] = [[90, -90], [90, 0], [90, 90], [30, 0], [90, 90], [40, -90]];
+      const Rr: Arm[] = [[90, 90], [30, 0], [90, -90], [90, 0], [90, 90], [90, -90]];
+      put(p, L[n], Rr[n]);
+      p.tilt = [-9, 0, 9, 0, 0, -9][n];
+      p.x = [-1, 0, 1, 0, -1, 1][n];
+      p.dip = n % 2 ? 0.7 : 0;
+      p.feet = n % 2 ? 16 : 0;
+      lids(p, 0.8);
+      p.browShow = 1;
+      return p;
+    }
+    case 'blown': {
+      // Hands to his head, and there it goes.
+      const u = s % 2.6;
+      const gone = u > 0.55;
+      const open = Math.min(1, Math.max(0, (u - 0.55) / 0.5));
+      if (gone) put(p, [98 + open * 34, 40 - open * 26, 1.08], [98 + open * 34, 40 - open * 26, 1.08]);
+      else put(p, CHEEK, CHEEK);
+      p.jump = gone && open < 1 ? sin(open * Math.PI) * 0.5 : 0;
+      p.dip = gone ? -0.7 : 1.1;
+      p.tilt = gone ? sin(s * 3) * 4 : sin(s * 40) * 4;
+      lids(p, gone ? 1.15 : 0.5);
+      p.pupil = gone ? 0.5 : 1;
+      p.browL = gone ? 1.1 : 0;
+      p.browR = gone ? 1.1 : 0;
+      p.browShow = 1;
+      return p;
+    }
+    case 'bow': {
+      // Thank you, thank you. No, really. Keep going.
+      const u = s % 3;
+      const down = u < 1.5 ? sin((u / 1.5) * Math.PI) : 0;
+      put(p, [28, -112], [82 + down * 22, 12]);
+      p.dip = down * 2.6;
+      p.squash = down * 0.9;
+      p.tilt = down * -9;
+      p.y = down * 0.9;
+      p.joy = down > 0.55 ? 1 : 0;
+      p.browR = u > 1.6 ? 1 : 0;
+      lids(p, 0.62);
+      return p;
+    }
+    case 'rock':
+      // The solo nobody asked for.
+      put(p, [84, 34 + sin(s * 3) * 12], [34 + sin(s * 24) * 11, -104]);
+      p.tilt = -13 + sin(s * 12) * 7;
+      p.dip = 0.4 + Math.abs(sin(s * 6)) * 0.9;
+      p.jump = Math.abs(sin(s * 6)) * 0.12;
+      p.feet = 22;
+      p.joy = 1;
+      p.browR = 0.4;
+      return p;
+    case 'shades': {
+      // Nods once the glasses land. That's all he's giving you.
+      const nod = s > 0.4 ? Math.max(0, sin((s - 0.4) * 5)) : 0;
+      put(p, CROSSED, CROSSED);
+      p.dip = nod * 0.9;
+      p.tilt = -6 + sin(s * 1.8) * 3;
+      p.x = 0.2;
+      p.browShow = 1;
+      p.browR = 0.5 + nod * 0.5;
+      p.browL = 0.5;
+      return p;
+    }
     case 'sleep':
       put(p, DOWN, DOWN);
       lids(p, 0);
