@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the poster three',
-  summary: 'Kofi moves "featured" onto the three beats the organiser picked. Three edits in the HTML, zero in the CSS. The poster three glow pink. Quick checkpoint.',
+  summary: 'Niko moves "featured" onto the three beats the organiser picked. Three edits in the HTML, zero in the CSS. The poster three glow pink. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Label elements with classes', 'Style a class with a . selector', 'Combine a base class with an extra one'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Zero edits in the CSS',
       beats: [
-        { speaker: 'narrator', text: 'The organiser sends the final three. Kofi moves the word "featured" in the HTML. The CSS doesn\'t change at all.' },
+        { speaker: 'narrator', text: 'The organiser sends the final three. Niko moves the word "featured" in the HTML. The CSS doesn\'t change at all.' },
         { speaker: 'kofi', text: 'Thirty seconds. Last month that would have been an hour.' },
         { speaker: 'tey', text: 'That\'s the power of a class. Let\'s lock it in.' },
       ],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the second card featured too, and write .featured with border-color #F0438A',
-        starter: '<style>\n  .beat-card { border: 2px solid #FF9600; padding: 16px; }\n\n</style>\n<article class="beat-card featured"><h2>Sunrise in Osu</h2></article>\n<article class="beat-card"><h2>Night Bus to Kumasi</h2></article>\n',
-        solution: '<style>\n  .beat-card { border: 2px solid #FF9600; padding: 16px; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="beat-card featured"><h2>Sunrise in Osu</h2></article>\n<article class="beat-card featured"><h2>Night Bus to Kumasi</h2></article>\n',
+        starter: '<style>\n  .beat-card { border: 2px solid #FF9600; padding: 16px; }\n\n</style>\n<article class="beat-card featured"><h2>Sunrise in Rio</h2></article>\n<article class="beat-card"><h2>Night Bus to Boulder</h2></article>\n',
+        solution: '<style>\n  .beat-card { border: 2px solid #FF9600; padding: 16px; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="beat-card featured"><h2>Sunrise in Rio</h2></article>\n<article class="beat-card featured"><h2>Night Bus to Boulder</h2></article>\n',
         hint: 'Add featured to the second card\'s class, then a .featured rule.',
         checks: [
           { message: 'Two featured beat cards', dom: { selector: '.beat-card.featured', count: 2 } },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Give the card both classes.',
         language: 'html',
-        template: '<article class="[[1]] [[2]]">Jollof Bounce</article>',
+        template: '<article class="[[1]] [[2]]">Jelly Bounce</article>',
         blanks: [['beat-card'], ['featured']],
         distractors: ['.featured', 'beat card', 'style'],
       },

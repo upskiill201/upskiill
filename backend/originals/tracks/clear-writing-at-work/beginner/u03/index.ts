@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u03',
   title: 'Point first',
   marker: 'Plain checklist v3',
-  story: 'Zanele needs two answers by Friday. Both drafts are clear and plain, and both put the ask in the very last line.',
+  story: 'Yuna needs two answers by Friday. Both drafts are clear and plain, and both put the ask in the very last line.',
   goal: 'Put the point and the ask first: BLUF, subject lines that work unopened, asks that are easy to answer, and one ask per message.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

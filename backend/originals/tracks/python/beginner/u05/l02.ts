@@ -4,31 +4,31 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Comparing values',
-  summary: 'Paid in full? Paid late? Paid too little? Every rule in the ajo is a comparison. Python has six ways to compare, and one of them looks like an assignment in disguise.',
+  summary: 'Paid in full? Paid late? Paid too little? Every rule in the club is a comparison. Python has six ways to compare, and one of them looks like an assignment in disguise.',
   minutes: 11,
   outcomes: [
     'Use the six comparison operators',
     'Tell = (store) from == (compare)',
-    'Write the ajo\'s rules as comparisons',
+    'Write the club\'s rules as comparisons',
   ],
   learn: [
     {
       kind: 'myth',
       statements: [
         {
-          text: 'paid = 30000 checks whether paid is 30000.',
+          text: 'paid = 300 checks whether paid is 300.',
           isFact: false,
-          explain: 'Myth. One = stores. To compare, use two: paid == 30000.',
+          explain: 'Myth. One = stores. To compare, use two: paid == 300.',
         },
         {
           text: '!= means "not equal to".',
           isFact: true,
-          explain: 'Fact. paid != 30000 is True when the amount is anything other than 30000.',
+          explain: 'Fact. paid != 300 is True when the amount is anything other than 300.',
         },
         {
-          text: 'paid >= 30000 is True for exactly 30000.',
+          text: 'paid >= 300 is True for exactly 300.',
           isFact: true,
-          explain: 'Fact. >= means "greater than or equal to", so 30000 counts. > alone would say False.',
+          explain: 'Fact. >= means "greater than or equal to", so 300 counts. > alone would say False.',
         },
         {
           text: 'day > 25 and day >= 26 mean different things for whole days.',
@@ -39,10 +39,10 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'The ajo\'s rules',
-      caption: 'Kemi paid 30000 on the 27th. Which rules are True?',
-      code: 'SHARE = 30000\nPAY_DAY = 25\npaid = 30000\nday = 27\n\nprint(paid >= SHARE)   # paid in full?\nprint(paid < SHARE)    # short?\nprint(day > PAY_DAY)   # late?\nprint(paid != SHARE)   # anything but exact?\n',
-      challenge: 'Change paid to 15000 and day to 20. Predict all four before running.',
+      title: 'The club\'s rules',
+      caption: 'Kira paid 300 on the 27th. Which rules are True?',
+      code: 'SHARE = 300\nPAY_DAY = 25\npaid = 300\nday = 27\n\nprint(paid >= SHARE)   # paid in full?\nprint(paid < SHARE)    # short?\nprint(day > PAY_DAY)   # late?\nprint(paid != SHARE)   # anything but exact?\n',
+      challenge: 'Change paid to 150 and day to 20. Predict all four before running.',
     },
   ],
   apply: {
@@ -61,8 +61,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print whether the payment covers the share (at least SHARE)',
-        starter: 'SHARE = 30000\npaid = 31500\n',
-        solution: 'SHARE = 30000\npaid = 31500\nprint(paid >= SHARE)\n',
+        starter: 'SHARE = 300\npaid = 315\n',
+        solution: 'SHARE = 300\npaid = 315\nprint(paid >= SHARE)\n',
         hint: 'paid >= SHARE',
         checks: [
           { message: 'Print True', outputEquals: 'True' },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'paid = 15000, SHARE = 30000. True or False?',
+        prompt: 'paid = 150, SHARE = 300. True or False?',
         groups: ['True', 'False'],
         items: [
           { text: 'paid < SHARE', group: 0 },
@@ -105,9 +105,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line stores instead of comparing?',
         language: 'python',
-        lines: ['print(paid == 30000)', 'print(paid = 30000)', 'print(paid >= 30000)'],
+        lines: ['print(paid == 300)', 'print(paid = 300)', 'print(paid >= 300)'],
         bug: 1,
-        fix: 'print(paid == 30000)',
+        fix: 'print(paid == 300)',
         explanation: 'One = inside print() is an error. Two == compare.',
       },
       {

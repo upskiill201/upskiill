@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: '"Save now, enjoy later"',
-  summary: 'Is the goal of saving to never enjoy money? Kofi\'s semester says no. Five myths about saving and living, tested.',
+  summary: 'Is the goal of saving to never enjoy money? Niko\'s semester says no. Five myths about saving and living, tested.',
   minutes: 10,
   outcomes: [
     'Balance saving with enjoying life now',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Good savers never spend money on fun.',
           isFact: false,
-          explain: 'Myth. Kofi kept a fun line all semester: Friday kelewele, team drinks, the Cape Coast day trip. Fun on purpose is part of a plan that lasts.',
+          explain: 'Myth. Niko kept a fun line all semester: Friday loaded fries, team drinks, the Fort Collins day trip. Fun on purpose is part of a plan that lasts.',
         },
         {
           text: 'Saving is about having choices later, not about having less now.',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
           explain: 'Fact. The laptop jar isn\'t about denying himself. It\'s about being able to choose his degree, without debt.',
         },
         {
-          text: 'You should save every cedi of a windfall.',
+          text: 'You should save every dollar of a windfall.',
           isFact: false,
           explain: 'Myth. A split rule (part saved, part enjoyed) is easier to stick to, and honours the joy of a gift.',
         },
@@ -58,16 +58,16 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Good savers never have fun', group: 0 },
           { text: 'Saving is about choices later', group: 1 },
-          { text: 'Save every cedi of a windfall', group: 0 },
+          { text: 'Save every dollar of a windfall', group: 0 },
           { text: 'Stop saving once you reach the goal', group: 0 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'What is the laptop jar really buying Kofi?',
+        prompt: 'What is the laptop jar really buying Niko?',
         options: [
           { text: 'The choice to do his degree without debt' },
-          { text: 'A laptop and nothing else', why: 'It\'s the laptop, plus no GH₵2,260 extra and no debt.' },
+          { text: 'A laptop and nothing else', why: 'It\'s the laptop, plus no $2,260 extra and no debt.' },
           { text: 'A reason to never have fun', why: 'He had fun all semester.' },
         ],
         answer: 0,
@@ -85,10 +85,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'So when you get the laptop, you\'ll finally stop saving and live a little?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Yes, saving is over.', why: 'The habit is the prize. Stopping wastes it.' },
-          { text: 'I\'ve been living all semester. After the laptop, the GH₵125 goes to my emergency fund, my next goal, and a bit more fun.' },
+          { text: 'I\'ve been living all semester. After the laptop, the $125 goes to my emergency fund, my next goal, and a bit more fun.' },
           { text: 'No, I\'ll never have fun.', why: 'He\'s had fun all semester.' },
         ],
         answer: 1,
@@ -106,10 +106,10 @@ const lesson: OriginalLesson = {
         lines: [
           'I keep a fun line.',
           'I split windfalls.',
-          'Every cedi I enjoy is a cedi I failed to save.',
+          'Every dollar I enjoy is a dollar I failed to save.',
         ],
         bug: 2,
-        fix: 'Every cedi has a job, and fun is one of the jobs.',
+        fix: 'Every dollar has a job, and fun is one of the jobs.',
         explanation: 'Guilt about planned fun makes saving feel like punishment, and people quit punishment.',
       },
       {
@@ -124,13 +124,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'After the laptop, Kofi splits his GH₵125 a week: GH₵50 emergency fund, GH₵50 next goal, the rest fun. How much is fun?',
-        answers: ['25', 'GH₵25', '25 cedis'],
+        prompt: 'After the laptop, Niko splits his $125 a week: $50 emergency fund, $50 next goal, the rest fun. How much is fun?',
+        answers: ['25', '$25'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s plan after the goal.',
+        prompt: 'Order Niko\'s plan after the goal.',
         lines: ['Reach the goal', 'Keep the weekly habit', 'Split it across new jobs', 'Enjoy a little more, on purpose'],
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'When browsers disagreed about boxes',
-  summary: 'Kofi sets a card to width: 300px, adds padding, and measures it: it\'s wider than 300px. Miracle laughs. "Developers argued about that for years." Here\'s the story.',
+  summary: 'Niko sets a card to width: 300px, adds padding, and measures it: it\'s wider than 300px. Miracle laughs. "Developers argued about that for years." Here\'s the story.',
   minutes: 12,
   outcomes: ['Set a box\'s width', 'Explain why padding and border can make a box wider than its width', 'Describe where box-sizing came from'],
   learn: [
@@ -41,8 +41,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the card 300px wide',
-        starter: '<style>\n  article { border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; width: 300px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n  article { border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; width: 300px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
         hint: 'Add width: 300px;',
         checks: [
           { message: '300px wide', dom: { selector: 'article', style: 'width', styleValue: '300px' } },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Pictures that fit and don\'t squash',
-  summary: 'The covers shrink on phones now, but the photo of Kofi\'s phone studio looks squashed, tall and thin. Tey explains the one extra line that keeps pictures in shape.',
+  summary: 'The covers shrink on phones now, but the photo of Niko\'s phone studio looks squashed, tall and thin. Tey explains the one extra line that keeps pictures in shape.',
   minutes: 11,
   outcomes: ['Keep images in proportion with height: auto', 'Explain why width and height attributes still help', 'Fill a box with an image using object-fit'],
   learn: [
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Squashed vs in shape',
       caption: 'Both images have width and height attributes. Only the second has height: auto. Try it at phone size.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  img { max-width: 100%; border-radius: 8px; }\n  .in-shape { height: auto; }\n</style>\n<img src="images/phone-studio.png" alt="A phone recording a beat in Kofi\'s bedroom studio" width="600" height="400">\n<img class="in-shape" src="images/phone-studio.png" alt="A phone recording a beat in Kofi\'s bedroom studio" width="600" height="400">\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  img { max-width: 100%; border-radius: 8px; }\n  .in-shape { height: auto; }\n</style>\n<img src="images/phone-studio.png" alt="A phone recording a beat in Niko\'s bedroom studio" width="600" height="400">\n<img class="in-shape" src="images/phone-studio.png" alt="A phone recording a beat in Niko\'s bedroom studio" width="600" height="400">\n',
       challenge: 'Add height: auto to the img rule, so both are in shape.',
     },
     {
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why is Kofi\'s photo squashed on a phone?',
+        prompt: 'Why is Niko\'s photo squashed on a phone?',
         options: [
           { text: 'The width shrinks to fit, but the height attribute keeps it tall' },
           { text: 'The photo file is broken', why: 'It\'s the fixed height.' },
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Keep pictures in shape: img gets max-width 100% and height auto',
-        starter: '<style>\n\n</style>\n<img src="images/phone-studio.png" alt="A phone recording a beat in Kofi\'s bedroom studio" width="600" height="400">\n',
-        solution: '<style>\n  img { max-width: 100%; height: auto; }\n</style>\n<img src="images/phone-studio.png" alt="A phone recording a beat in Kofi\'s bedroom studio" width="600" height="400">\n',
+        starter: '<style>\n\n</style>\n<img src="images/phone-studio.png" alt="A phone recording a beat in Niko\'s bedroom studio" width="600" height="400">\n',
+        solution: '<style>\n  img { max-width: 100%; height: auto; }\n</style>\n<img src="images/phone-studio.png" alt="A phone recording a beat in Niko\'s bedroom studio" width="600" height="400">\n',
         hint: 'img { max-width: 100%; height: auto; }',
         checks: [
           { message: 'Shrinks to fit', dom: { selector: 'img', style: 'max-width', styleValue: '100%' } },
@@ -137,8 +137,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make every gallery cover a square 150px box that fills without squashing: width 150px, height 150px, object-fit cover',
-        starter: '<style>\n\n</style>\n<section class="gallery"><img src="images/kofi.png" alt="Kofi wearing headphones"></section>\n',
-        solution: '<style>\n  .gallery img { width: 150px; height: 150px; object-fit: cover; }\n</style>\n<section class="gallery"><img src="images/kofi.png" alt="Kofi wearing headphones"></section>\n',
+        starter: '<style>\n\n</style>\n<section class="gallery"><img src="images/niko.png" alt="Niko wearing headphones"></section>\n',
+        solution: '<style>\n  .gallery img { width: 150px; height: 150px; object-fit: cover; }\n</style>\n<section class="gallery"><img src="images/niko.png" alt="Niko wearing headphones"></section>\n',
         hint: '.gallery img { width: 150px; height: 150px; object-fit: cover; }',
         checks: [
           { message: 'Fills without squashing', dom: { selector: '.gallery img', style: 'object-fit', styleValue: 'cover' } },
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Add img { max-width: 100%; height: auto; } to your stylesheet, keep your width and height attributes, and check every picture on a phone.',
   },
-  notes: 'height: auto with width/height attributes preserves aspect ratio and lets browsers compute aspect-ratio before load (modern browsers map attributes to aspect-ratio). object-fit per MDN. images/phone-studio.png (600x400) and images/kofi.png (400x400) are Teyro-made illustrations.',
+  notes: 'height: auto with width/height attributes preserves aspect ratio and lets browsers compute aspect-ratio before load (modern browsers map attributes to aspect-ratio). object-fit per MDN. images/phone-studio.png (600x400) and images/niko.png (400x400) are Teyro-made illustrations.',
 };
 
 export default lesson;

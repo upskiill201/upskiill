@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 1 — free. The hook: a gig offer that needs a website, and Kofi's first live page. */
+/** Chapter 1 · Lesson 1 — free. The hook: a gig offer that needs a website, and Niko's first live page. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"Send me your website"',
-  summary: 'A gig offer lands in Kofi\'s DMs with one condition: send a website. He has beats, fans and no website. You put his name on a real web page in the first two minutes.',
+  summary: 'A gig offer lands in Niko\'s DMs with one condition: send a website. He has beats, fans and no website. You put his name on a real web page in the first two minutes.',
   minutes: 11,
   outcomes: ['Say what a website is', 'Put words on a real web page', 'Change your page and watch it update'],
   learn: [
@@ -12,16 +12,16 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Saturday, 11:12pm',
       beats: [
-        { speaker: 'narrator', text: 'Osu, Accra. Twelve weeks before university. Kofi is in bed, headphones on, making a beat on his phone, when a message arrives.' },
-        { speaker: 'narrator', text: '"Hi Mensah Beats! We run Sound Up Saturdays. We\'d love you to play a set. Send me your website so I can share it with our crowd."' },
+        { speaker: 'narrator', text: 'Baker, Denver. Twelve weeks before university. Niko is in bed, headphones on, making a beat on his phone, when a message arrives.' },
+        { speaker: 'narrator', text: '"Hi Mendes Beats! We run Sound Up Saturdays. We\'d love you to play a set. Send me your website so I can share it with our crowd."' },
         { speaker: 'kofi', text: 'A gig. A REAL gig. Okay. Website. I have a... I have a WhatsApp status.' },
-        { speaker: 'narrator', text: 'His beats are scattered across forty-two voice notes in four group chats. He video-calls Miracle in Lagos.' },
-        { speaker: 'miracle', text: 'Kofi, it\'s nearly midnight. Somebody had better be on fire.' },
+        { speaker: 'narrator', text: 'His beats are scattered across forty-two voice notes in four group chats. He video-calls Miracle in Boston.' },
+        { speaker: 'miracle', text: 'Niko, it\'s nearly midnight. Somebody had better be on fire.' },
         { speaker: 'kofi', text: 'Sound Up Saturdays wants my website. I don\'t have one. Do I need an app? A designer? Money?' },
         { speaker: 'miracle', text: 'You need one file and some patience. A website is just pages, and a page is just text with labels on it. I can show you tonight.' },
       ],
       choice: {
-        prompt: 'What should Kofi do?',
+        prompt: 'What should Niko do?',
         options: [
           {
             text: '"Show me. I want to build it myself."',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: '"I\'ll pay someone on Instagram to make it."',
-            outcome: 'That can work, but every change means paying and waiting again. And Kofi has about zero cedis.',
+            outcome: 'That can work, but every change means paying and waiting again. And Niko has about zero dollars.',
           },
           {
             text: '"I\'ll just send him my voice notes."',
@@ -48,12 +48,12 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Your first web page',
       caption: 'This is a real web page. The label h1 means "the main heading", so the browser shows it big and bold. Look at the page under the code.',
-      code: '<h1>Mensah Beats</h1>\n',
-      challenge: 'Change Mensah Beats to your own name. Watch the page change as you type.',
+      code: '<h1>Mendes Beats</h1>\n',
+      challenge: 'Change Mendes Beats to your own name. Watch the page change as you type.',
     },
   ],
   apply: {
-    scenario: 'Kofi\'s first night of building.',
+    scenario: 'Niko\'s first night of building.',
     items: [
       {
         kind: 'mcq',
@@ -61,17 +61,17 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'An app you download from a store', why: 'You open a website in a browser. Nothing to download.' },
           { text: 'A set of pages, each one a file written in HTML' },
-          { text: 'A WhatsApp status that stays up', why: 'Kofi wishes. A status disappears after a day; a website stays up for anyone with the link.' },
+          { text: 'A WhatsApp status that stays up', why: 'Niko wishes. A status disappears after a day; a website stays up for anyone with the link.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
-        prompt: 'Make a main heading that says Mensah Beats',
+        prompt: 'Make a main heading that says Mendes Beats',
         starter: '',
-        solution: '<h1>Mensah Beats</h1>\n',
+        solution: '<h1>Mendes Beats</h1>\n',
         hint: 'Start with <h1>, then the words, then </h1>.',
-        checks: [{ message: 'A main heading that says Mensah Beats', dom: { selector: 'h1', text: 'Mensah Beats' } }],
+        checks: [{ message: 'A main heading that says Mendes Beats', dom: { selector: 'h1', text: 'Mendes Beats' } }],
       },
       {
         kind: 'mcq',
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Does Kofi need it to make a website?',
+        prompt: 'Does Niko need it to make a website?',
         groups: ['Needs it', 'Doesn\'t need it'],
         items: [
           { text: 'A file written in HTML', group: 0 },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the heading.',
         language: 'html',
-        template: '<[[1]]>Mensah Beats</[[2]]>',
+        template: '<[[1]]>Mendes Beats</[[2]]>',
         blanks: [['h1'], ['h1']],
         distractors: ['head', 'big', 'p'],
       },
@@ -142,8 +142,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Kofi wants the page to shout about the gig. Change the heading to Live at Sound Up Saturdays',
-        starter: '<h1>Mensah Beats</h1>\n',
+        prompt: 'Niko wants the page to shout about the gig. Change the heading to Live at Sound Up Saturdays',
+        starter: '<h1>Mendes Beats</h1>\n',
         solution: '<h1>Live at Sound Up Saturdays</h1>\n',
         hint: 'Keep <h1> and </h1>. Only change the words between them.',
         checks: [{ message: 'The heading says Live at Sound Up Saturdays', dom: { selector: 'h1', text: 'Live at Sound Up Saturdays' } }],
@@ -158,7 +158,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Open the Code playground, switch to HTML & CSS, and make a page with your name as the main heading.',
   },
-  notes: 'Kofi, Miracle, Clinton and David are shared cast (docs/originals/CAST.md); this course is the summer after Study Smarter with AI, before Kofi starts university. Miracle has just joined Afiya in Lagos. Sound Up Saturdays is fictional. h1 = top-level heading (HTML Living Standard, §4.3.6).',
+  notes: 'Niko, Miracle, Clinton and David are shared cast (docs/originals/CAST.md); this course is the summer after Study Smarter with AI, before Niko starts university. Miracle has just joined Afiya in Boston. Sound Up Saturdays is fictional. h1 = top-level heading (HTML Living Standard, §4.3.6).',
 };
 
 export default lesson;

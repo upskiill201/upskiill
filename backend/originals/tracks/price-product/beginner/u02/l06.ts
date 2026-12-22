@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Anchors',
-  summary: 'Students compare WashDay with something. If it\'s the free bucket, 1,800 sounds steep. If it\'s Mama Rose\'s 2,400, it sounds like a bargain. Clinton learns to choose the comparison.',
+  summary: 'Students compare WashDay with something. If it\'s the free bucket, 18 sounds steep. If it\'s Mama Rose\'s 24, it sounds like a bargain. Clinton learns to choose the comparison.',
   minutes: 12,
   outcomes: [
     'Explain what a price anchor is',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'What are they comparing you with?',
-      html: '<p>People rarely judge a price on its own. They compare it with the first relevant number in their head: the <strong>anchor</strong>. Psychologists Tversky and Kahneman showed that even unrelated numbers can pull people\'s estimates up or down.</p><p>WashDay has two possible anchors:</p><ul><li><strong>The free bucket.</strong> Next to zero, any price feels like a cost.</li><li><strong>Mama Rose\'s 2,400</strong> for a basket you carry yourself. Next to that, 1,800 with pickup feels like a deal.</li></ul><p>Clinton\'s old post said: "WashDay: 1,500 FCFA." Nothing to compare with, so students compared with the bucket.</p><p>His new post says: "<strong>Less than the 2,400 at the stand, and we carry it for you.</strong> 1,800 FCFA a bag, picked up from your room."</p><p>Also useful: <strong>per item</strong>. A 12-item bag at 1,800 is 150 FCFA an item, against 200 at the stand.</p><p>Anchors must be <strong>true and fair</strong>. Comparing with a real price customers know is honest. Inventing a fake "was 3,000, now 1,800" is not.</p>',
+      html: '<p>People rarely judge a price on its own. They compare it with the first relevant number in their head: the <strong>anchor</strong>. Psychologists Tversky and Kahneman showed that even unrelated numbers can pull people\'s estimates up or down.</p><p>WashDay has two possible anchors:</p><ul><li><strong>The free bucket.</strong> Next to zero, any price feels like a cost.</li><li><strong>Mama Rose\'s 24</strong> for a basket you carry yourself. Next to that, 18 with pickup feels like a deal.</li></ul><p>Clinton\'s old post said: "WashDay: $15." Nothing to compare with, so students compared with the bucket.</p><p>His new post says: "<strong>Less than the 24 at the stand, and we carry it for you.</strong> $18 a bag, picked up from your room."</p><p>Also useful: <strong>per item</strong>. A 12-item bag at 18 is $1.50 an item, against 2 at the stand.</p><p>Anchors must be <strong>true and fair</strong>. Comparing with a real price customers know is honest. Inventing a fake "was 30, now 18" is not.</p>',
     },
     {
       kind: 'callout',
@@ -38,38 +38,38 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Which anchor makes 1,800 FCFA feel like a good deal?',
+        prompt: 'Which anchor makes $18 feel like a good deal?',
         groups: ['Good deal', 'Feels expensive'],
         items: [
-          { text: 'Mama Rose\'s 2,400 basket', group: 0 },
+          { text: 'Mama Rose\'s 24 basket', group: 0 },
           { text: 'The free bucket', group: 1 },
-          { text: '200 FCFA an item at the stand', group: 0 },
+          { text: '$2 an item at the stand', group: 0 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A 12-item bag at 1,800 FCFA. What is that per item, in FCFA?',
-        answers: ['150'],
+        prompt: 'A 12-item bag at $18. What is that per item, in dollars?',
+        answers: ['1.50', '1.5', '$1.50'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match the post to what students compare it with.',
         pairs: [
-          ['"WashDay: 1,500 FCFA."', 'The free bucket'],
-          ['"Less than the 2,400 at the stand"', 'Mama Rose\'s price'],
-          ['"150 FCFA an item"', '200 an item at the stand'],
+          ['"WashDay: $15."', 'The free bucket'],
+          ['"Less than the 24 at the stand"', 'Mama Rose\'s price'],
+          ['"$1.50 an item"', '2 an item at the stand'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'Could I write "Was 3,000, now only 1,800!"?',
+        message: 'Could I write "Was 30, now only 18!"?',
         prompt: "Miracle's best reply?",
         options: [
           { text: 'Yes, everyone does it.', why: 'It\'s misleading, and may break consumer rules.' },
-          { text: 'Write "was 10,000".', why: 'Even more misleading.' },
-          { text: 'Only if it really was 3,000. It never was. Fake "was" prices are dishonest, and students would see through it. Use the real 2,400 at the stand.' },
+          { text: 'Write "was 100".', why: 'Even more misleading.' },
+          { text: 'Only if it really was 30. It never was. Fake "was" prices are dishonest, and students would see through it. Use the real 24 at the stand.' },
         ],
         answer: 2,
       },
@@ -77,12 +77,12 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'The new post.',
         template: 'Less than the [[1]] at the stand, and we [[2]] it for you.',
-        blanks: [['2,400', '2400'], ['carry']],
-        distractors: ['1,000', 'wash'],
+        blanks: [['24', '24'], ['carry']],
+        distractors: ['10', 'wash'],
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Clinton\'s old post ("WashDay: 1,500 FCFA.") make students think of the bucket?',
+        prompt: 'Why did Clinton\'s old post ("WashDay: $15.") make students think of the bucket?',
         options: [
           { text: 'It was too long', why: 'It was short; it had no anchor.' },
           { text: 'It gave no comparison, so they compared with what they do now: wash for free' },
@@ -95,18 +95,18 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of the new post is a dishonest anchor?',
         lines: [
           'Pickup from your room, back Sunday.',
-          'Less than the 2,400 at the stand.',
-          'Usually 4,000, today only 1,800!',
-          '150 FCFA an item.',
+          'Less than the 24 at the stand.',
+          'Usually 40, today only 18!',
+          '$1.50 an item.',
         ],
         bug: 2,
-        fix: 'Delete it: WashDay never charged 4,000.',
+        fix: 'Delete it: WashDay never charged 40.',
         explanation: 'A made-up "usual" price misleads customers.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At the stand it\'s 200 an item; WashDay at 1,800 a bag is 150 an item. How much cheaper per item, in FCFA?',
-        answers: ['50'],
+        prompt: 'At the stand it\'s 2 an item; WashDay at 18 a bag is $1.50 an item. How much cheaper per item, in dollars?',
+        answers: ['0.50', '0.5', '$0.50', '50 cents'],
         placeholder: 'A number',
       },
       {

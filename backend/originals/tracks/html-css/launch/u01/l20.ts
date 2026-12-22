@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Course 3 · Chapter 1 · Lesson 20 — Chapter Challenge: Mensah Beats v1.6, the booking form. */
+/** Course 3 · Chapter 1 · Lesson 20 — Chapter Challenge: Mendes Beats v1.6, the booking form. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: Mensah Beats v1.6',
-  summary: 'The Sound Up Saturdays organiser wants to book Kofi for the end-of-year show, and she wants to do it "the proper way, through your form". Build the booking form from memory: v1.6.',
+  title: 'Chapter Challenge: Mendes Beats v1.6',
+  summary: 'The Sound Up Saturdays organiser wants to book Niko for the end-of-year show, and she wants to do it "the proper way, through your form". Build the booking form from memory: v1.6.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build a complete booking form', 'Use labels, types, required and grouped choices correctly', 'Handle people\'s details honestly'],
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Two weeks to uni. A message from the organiser: "End-of-year show, 20 December. I\'ll book you the proper way, through your form."' },
         { speaker: 'kofi', text: 'Name, email, date, venue, type of event, sound system, anything else. Every answer in its place.' },
-        { speaker: 'narrator', text: 'Her booking arrives complete. Kofi replies with a price in one message, not ten.' },
+        { speaker: 'narrator', text: 'Her booking arrives complete. Niko replies with a price in one message, not ten.' },
         { speaker: 'efua', text: 'One message. That\'s professional.' },
         { speaker: 'tey', text: 'Build v1.6 from memory. Next chapter: making the site move, gently.' },
       ],
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: Mensah Beats v1.6.',
+    scenario: 'Chapter Challenge: Mendes Beats v1.6.',
     items: [
       {
         kind: 'writeCode',
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats has the booking form? (e.g. v1.5)',
+        prompt: 'What version of Mendes Beats has the booking form? (e.g. v1.5)',
         answers: ['v1.6', '1.6'],
         placeholder: 'A version',
       },

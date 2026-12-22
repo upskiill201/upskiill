@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the weak case line.',
-        lines: ['Led the retry rebuild with Kemi.', 'I\'ve been here a long time.', 'Paul: "Clear trade-offs, well argued."'],
+        lines: ['Led the retry rebuild with Kira.', 'I\'ve been here a long time.', 'Paul: "Clear trade-offs, well argued."'],
         bug: 1,
         explanation: 'Time isn\'t evidence.',
       },
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best answer.',
         from: 'miracle',
-        message: 'What will you ask Ngozi about pay if you\'re promoted?',
+        message: 'What will you ask Naomi about pay if you\'re promoted?',
         options: [
           { text: 'What Paul earns.', why: 'Ask about your own level.' },
           { text: 'Nothing.', why: 'Asking is fair.' },
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each person to their role.',
         pairs: [
           ['Miracle', 'Mentor'],
-          ['Ngozi', 'Main sponsor'],
+          ['Naomi', 'Main sponsor'],
           ['Paul', 'New sponsor'],
         ],
       },

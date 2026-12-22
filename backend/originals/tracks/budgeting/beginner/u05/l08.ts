@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: '"I\'m just bad with money"',
-  summary: 'Yaw says it every week. Kofi used to say it too. Is being "good with money" something you\'re born with, or something you learn? Five myths about money and who you are.',
+  summary: 'Max says it every week. Niko used to say it too. Is being "good with money" something you\'re born with, or something you learn? Five myths about money and who you are.',
   minutes: 10,
   outcomes: [
     'Replace "I\'m bad with money" with a skill you can learn',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Some people are just born good with money.',
           isFact: false,
-          explain: 'Myth. Money management is a set of learnable habits: tracking, planning, checking. Kofi learned them in three months.',
+          explain: 'Myth. Money management is a set of learnable habits: tracking, planning, checking. Niko learned them in three months.',
         },
         {
           text: 'How your family handled money can shape your habits, but it doesn\'t decide them.',
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       title: 'The list',
       beats: [
         { speaker: 'yaw', text: 'You\'re good with money. I\'m just bad with money.' },
-        { speaker: 'kofi', text: 'Three months ago I had GH₵63 and no idea why. I\'m not good with money. I just do the Sunday check.' },
+        { speaker: 'kofi', text: 'Three months ago I had $63 and no idea why. I\'m not good with money. I just do the Sunday check.' },
       ],
     },
     {
@@ -74,9 +74,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'I\'m just bad with money. That\'s who I am.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'Yeah, you are.', why: 'Agreeing locks the door Yaw is standing at.' },
+          { text: 'Yeah, you are.', why: 'Agreeing locks the door Max is standing at.' },
           { text: 'I was "bad with money" three months ago. It\'s habits, not who you are. Want to do the Sunday check with me?' },
           { text: 'Just try harder.', why: 'Effort without a habit fades. Offer the habit.' },
         ],
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which thought keeps Yaw stuck?',
+        prompt: 'Which thought keeps Max stuck?',
         lines: [
           'I overspent this week.',
           'I can rebalance on Sunday.',
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What made Kofi "good with money" in three months?',
+        prompt: 'What made Niko "good with money" in three months?',
         options: [
           { text: 'He started earning much more', why: 'His income barely changed.' },
           { text: 'He was secretly good all along', why: 'Day 12 says otherwise.' },
@@ -139,8 +139,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s three months.',
-        lines: ['Month 1: GH₵63 on day 12', 'Month 1: solved the case', 'Month 2: first plan, bent not broken', 'Month 3: kept going without a crisis'],
+        prompt: 'Order Niko\'s three months.',
+        lines: ['Month 1: $63 on day 12', 'Month 1: solved the case', 'Month 2: first plan, bent not broken', 'Month 3: kept going without a crisis'],
       },
       {
         kind: 'mcq',

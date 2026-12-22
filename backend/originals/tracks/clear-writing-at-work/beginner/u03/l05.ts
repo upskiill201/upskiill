@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: point first',
-  summary: '"I need them to...", BLUF, the ask first, and subject lines. A quick check before Zanele learns to make replying easy.',
+  summary: '"I need them to...", BLUF, the ask first, and subject lines. A quick check before Yuna learns to make replying easy.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Lead with the ask', 'Write useful subject lines'],
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Action by Monday: sign the June rota"', group: 0 },
           { text: '"Hello"', group: 1 },
-          { text: '"Question: can we start Lagos in June?"', group: 0 },
+          { text: '"Question: can we start Denver in June?"', group: 0 },
           { text: '"Update"', group: 1 },
         ],
       },
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'My manager says background first is more respectful.',
-        prompt: "Mrs Achieng\'s best reply?",
+        prompt: "Mrs Petrova\'s best reply?",
         options: [
           { text: 'Your manager is right.', why: 'Busy readers need the ask first.' },
           { text: 'Respect is not wasting his time. Give the ask first, then the background for anyone who wants it.' },

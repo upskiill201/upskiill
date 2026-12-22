@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 10. Final challenge: the whole course. Ending. */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Final challenge: Amma\'s friend\'s offer',
+  title: 'Final challenge: Anna\'s friend\'s offer',
   summary: 'Six months later, a new offer reaches the family: "forex robot, 4% a month, used by NRIs". Use everything from the whole course to take it apart. Then, at Sunday lunch in Mysuru, Arjun\'s map gets a new reader.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
@@ -14,16 +14,16 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Sunday lunch, six months later',
       beats: [
-        { speaker: 'narrator', text: 'Amma, passing the rasam: "Aunty\'s nephew has a forex robot. 4% a month. All the NRIs use it. There\'s a bonus if we bring people."' },
-        { speaker: 'arjun', text: 'Amma, let\'s use the family rule. Twenty-four hours, and we check it together.' },
-        { speaker: 'narrator', text: 'Across the table, Vikram, who now puts ₹10,000 a month into a broad, boring plan, quietly takes out his phone and searches the regulator\'s list.' },
+        { speaker: 'narrator', text: 'Anna, passing the rasam: "Aunt\'s nephew has a forex robot. 4% a month. All the NRIs use it. There\'s a bonus if we bring people."' },
+        { speaker: 'arjun', text: 'Anna, let\'s use the family rule. Twenty-four hours, and we check it together.' },
+        { speaker: 'narrator', text: 'Across the table, Vikram, who now puts $100 a month into a broad, boring plan, quietly takes out his phone and searches the regulator\'s list.' },
         { speaker: 'narrator', text: 'Appa, slowly: "Son. Print me a copy of that map of yours."' },
         { speaker: 'tey', text: 'Risk and return, the five kinds of risk, time and goals, spreading, and too good to be true. Arjun\'s windfall turned into a system that protects his whole family. Now, the forex robot.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Final challenge: "Forex robot, 4% a month, guaranteed. Used by NRIs. Minimum ₹1 lakh, locked 6 months. Referral bonus 5%. Join this week, only 20 places." It isn\'t on the regulator\'s list.',
+    scenario: 'Final challenge: "Forex robot, 4% a month, guaranteed. Used by NRIs. Minimum $1,000, locked 6 months. Referral bonus 5%. Join this week, only 20 places." It isn\'t on the regulator\'s list.',
     items: [
       {
         kind: 'sortGroups',
@@ -64,12 +64,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Amma says, "But Aunty\'s nephew is a good boy."',
+        message: 'Anna says, "But Aunt\'s nephew is a good boy."',
         prompt: 'What\'s Arjun\'s kindest, firmest reply?',
         options: [
           { text: 'He\'s a criminal.', why: 'He may be a victim too.' },
-          { text: 'He may be, Amma. He may have been fooled too. But it isn\'t on SEBI\'s list and it pays for recruits. Our rule says no.' },
-          { text: 'Okay, just ₹1 lakh.', why: 'The minimum is still a possible total loss.' },
+          { text: 'He may be, Anna. He may have been fooled too. But it isn\'t on SEBI\'s list and it pays for recruits. Our rule says no.' },
+          { text: 'Okay, just $1,000.', why: 'The minimum is still a possible total loss.' },
         ],
         answer: 1,
       },
@@ -94,8 +94,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If the family joined with ₹1,00,000 and it collapsed, how much of it might they get back for certain? (In rupees.)',
-        answers: ['0', 'zero', '₹0', 'none', 'nothing'],
+        prompt: 'If the family joined with $1,000 and it collapsed, how much of it might they get back for certain? (In dollars.)',
+        answers: ['0', 'zero', '$0', 'none', 'nothing'],
         placeholder: 'A number',
       },
       {
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Vikram now invests ₹10,000 a month in a broad, boring plan. Which chapter is that?',
+        prompt: 'Vikram now invests $100 a month in a broad, boring plan. Which chapter is that?',
         options: [
           { text: 'Chapter 5: options trading', why: 'He stopped trading.' },
           { text: 'Chapter 4: spreading risk' },
@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
     prompt: 'You\'ve finished Arjun\'s Windfall. Who in your family would most benefit from your red-flag list?',
     starters: ['I\'d share it with...', 'Because...'],
   },
-  notes: 'Final challenge (xp 30). 1.04^12 ≈ 1.601. Ending: Vikram\'s ₹10,000/month broad plan; Appa asks for a printed map. Amma, Aunty\'s nephew narrated.',
+  notes: 'Final challenge (xp 30). 1.04^12 ≈ 1.601. Ending: Vikram\'s $100/month broad plan; Appa asks for a printed map. Amma, Aunt\'s nephew narrated.',
 };
 
 export default lesson;

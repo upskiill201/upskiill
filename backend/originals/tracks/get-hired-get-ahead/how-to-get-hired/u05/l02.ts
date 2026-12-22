@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
         '<li><strong>Growth</strong>: training budget, mentoring, when your first salary review happens.</li>' +
         '<li><strong>Dates</strong>: start date, and the deadline to reply.</li></ul>' +
         '<p><strong>Check locally.</strong> What\'s normal (and what\'s legally required) for contracts, probation, notice, tax and social contributions depends on your country. A careers office, a trusted person in the industry, or your country\'s labour office can explain what an offer means.</p>' +
-        '<p>When you compare offers, compare the <strong>whole offer</strong>. 300,000 francs with good mentoring and a six-month review may be better for a first job than slightly more with none.</p>',
+        '<p>When you compare offers, compare the <strong>whole offer</strong>. $3,000 with good mentoring and a six-month review may be better for a first job than slightly more with none.</p>',
     },
     {
       kind: 'callout',
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each part to an example.',
         pairs: [
           ['Benefits', 'A transport allowance'],
-          ['The work', 'Offline team, reports to Ngozi'],
+          ['The work', 'Offline team, reports to Naomi'],
           ['Dates', 'Start two weeks after graduation'],
         ],
       },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Nobody, just sign.', why: 'Ask. It matters.' },
           { text: 'Guess.', why: 'Ask someone who knows the local rules.' },
-          { text: 'Brenda, and Mrs Ewane or someone in the industry who knows the local rules.' },
+          { text: 'Brenda, and Mrs Evans or someone in the industry who knows the local rules.' },
         ],
         answer: 2,
       },

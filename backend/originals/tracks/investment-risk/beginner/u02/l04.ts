@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 2: the hidden cost of hurry.</strong> If you must sell something illiquid fast, you often sell cheap. A plot worth ₹10 lakh might go for ₹7 lakh to a buyer who knows you\'re desperate. Early withdrawals from locked deposits often carry penalties.</p>',
+      html: '<p><strong>Card 2: the hidden cost of hurry.</strong> If you must sell something illiquid fast, you often sell cheap. A plot worth $10,000 might go for $7,000 to a buyer who knows you\'re desperate. Early withdrawals from locked deposits often carry penalties.</p>',
     },
     {
       kind: 'text',
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A plot worth ₹10 lakh sells for ₹7 lakh in a hurry. How much is lost, in lakh?',
-        answers: ['3', '3 lakh', 'three', '300000', '3,00,000'],
+        prompt: 'A plot worth $10,000 sells for $7,000 in a hurry. How much is lost, in dollars?',
+        answers: ['3000', '3,000'],
         placeholder: 'A number',
       },
       {

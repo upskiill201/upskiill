@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 17 — Common embedding mistakes. */
 
 const BUILD =
-  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]))\n';
+  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]))\n';
 
 const lesson: OriginalLesson = {
   key: 'l17',

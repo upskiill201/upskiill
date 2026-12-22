@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The session',
       beats: [
-        { speaker: 'narrator', text: 'Kinwell\'s biggest meeting room. Every seat taken. Femi at the front with his own warning post on a slide. Jayden on a video call from college, "for the young people\'s section".' },
+        { speaker: 'narrator', text: 'Kinwell\'s biggest meeting room. Every seat taken. Finn at the front with his own warning post on a slide. Jayden on a video call from college, "for the young people\'s section".' },
         { speaker: 'grace', text: 'Last thing. A recording of a real-style call. Spot everything.' },
         { speaker: 'narrator', text: 'Afterwards, Callum stays behind: "My dad got a call like that last year. He never told anyone. I\'m sending him your page."' },
         { speaker: 'narrator', text: 'On the tram home, Grace\'s phone buzzes. Unknown number. "Hi Mum, dropped my phone, this is my new number..." She laughs out loud, forwards it to 7726, and texts Jayden on his real number: "They\'re back. Safe word?" He replies in seconds, with the right one.' },

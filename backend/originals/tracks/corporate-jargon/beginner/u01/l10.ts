@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thursday, 9:40 p.m.',
       beats: [
-        { speaker: 'narrator', text: 'Remi is halfway through a plate of nyama choma when his phone buzzes. A voice note from Brian. 2 minutes 14 seconds.' },
+        { speaker: 'narrator', text: 'Remi is halfway through a plate of barbecue when his phone buzzes. A voice note from Brian. 2 minutes 14 seconds.' },
         { speaker: 'brian', text: 'Hey Remi, sorry for the late one! For tomorrow: top priority is the Swift Freight thing, great catch by the way. Can you drill down into the invoices with Finance, but let\'s not boil the ocean, just the last three months.' },
         { speaker: 'brian', text: 'The van logo is back burner, forget it for now. Quick win if you have time: update the FAQ. Keep me in the loop, and let\'s circle back at the Friday wrap-up. Oh, and if this moves the needle on costs, it\'s a big deal. Cheers!' },
         { speaker: 'remi', text: '(On Monday, I would have understood "Remi" and "cheers". Now...)' },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Remi\'s finding, for the wrap-up. Which version is best?',
         options: [
-          { text: 'We paid Swift Freight twice for 4 deliveries in August: KSh 186,000 we can claim back.' },
+          { text: 'We paid Swift Freight twice for 4 deliveries in August: $1,860 we can claim back.' },
           { text: 'The invoice work was a real game-changer with massive impact.', why: 'Big words, no facts. What did he find?' },
           { text: 'I looked at a lot of invoices and it took ages.', why: 'That\'s about the work, not the result.' },
         ],
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'The play-back habit',
     summary: 'For one week, whenever you get a task with more than two parts, reply with a one-line play-back: the task, the deadline, the people. Count how many misunderstandings it catches.',
   },
-  notes: 'Review of lessons 6–9, plus 1–4. KSh = Kenyan shilling; the sum is fictional. Nyama choma = Kenyan grilled meat.',
+  notes: 'Review of lessons 6–9, plus 1–4. $= Kenyan shilling; the sum is fictional. Nyama choma = Kenyan grilled meat.',
 };
 
 export default lesson;

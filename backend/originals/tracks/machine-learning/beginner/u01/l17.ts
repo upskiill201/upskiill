@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'What would the clinic do?',
-  summary: 'Chidi has an idea: "Double-book the risky patients\' slots." Bisi goes quiet. Halima asks Tey the question that will shape the whole project: what should a clinic actually do with a prediction?',
+  summary: 'Cyrus has an idea: "Double-book the risky patients\' slots." Beth goes quiet. Yasmin asks Tey the question that will shape the whole project: what should a clinic actually do with a prediction?',
   minutes: 10,
   outcomes: [
     'Link a prediction to a sensible action',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'A prediction on its own changes nothing. What matters is what someone does with it. So before building, decide the action.', replies: ['What are the options?'] },
-        { tey: 'For a likely no-show: an extra reminder call, a nearer slot, help with transport, or a time that fits better. Or, Chidi\'s idea: double-book the slot.', replies: ['What\'s wrong with double-booking?'] },
+        { tey: 'For a likely no-show: an extra reminder call, a nearer slot, help with transport, or a time that fits better. Or, Cyrus\'s idea: double-book the slot.', replies: ['What\'s wrong with double-booking?'] },
         { tey: 'Think about a wrong prediction. If the model wrongly flags someone and their slot is double-booked, a patient who DID come waits for hours, or is sent home. The mistake lands on them.', replies: ['And with a reminder call?'] },
         { tey: 'If the model wrongly flags someone, they get a friendly call they didn\'t need. A small cost. Choose actions where being wrong is cheap and being right helps someone.' },
       ],
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         prompt: 'The model wrongly flags Amina, who was always going to come. With a reminder call, what\'s the cost?',
         options: [
           { text: 'Huge: she\'s banned', why: 'A reminder call bans no one. That\'s why it\'s a good action.' },
-          { text: 'None at all, ever', why: 'There\'s a small cost: Bisi\'s time and an extra call.' },
+          { text: 'None at all, ever', why: 'There\'s a small cost: Beth\'s time and an extra call.' },
           { text: 'Small: a call she didn\'t need' },
         ],
         answer: 2,
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'Double-booking would fill more chairs. Isn\'t that the goal?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'The goal is patients getting care. When the model is wrong, double-booking makes someone who came wait or go home. Calls help without that risk.' },
           { text: 'Yes, fill the chairs at any cost.', why: 'Not when the cost falls on patients who came.' },
@@ -102,10 +102,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Spot the harmful step in Folake\'s draft plan.',
+        prompt: 'Spot the harmful step in Freya\'s draft plan.',
         lines: [
           'Each evening, the model ranks tomorrow\'s bookings.',
-          'Bisi calls the ten most likely to miss.',
+          'Beth calls the ten most likely to miss.',
           'Anyone flagged twice loses the right to book.',
           'We check every month that the calls help.',
         ],
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'I can only make about ten calls an evening.',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Then call everyone.', why: 'She can\'t. A ranked list makes ten calls count.' },
           { text: 'Then the model should rank bookings by risk, so your ten calls go to the people most likely to miss.' },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What should the model give Bisi each evening?',
+        prompt: 'What should the model give Beth each evening?',
         options: [
           { text: 'Tomorrow\'s bookings, sorted from most to least likely to miss' },
           { text: 'A list of patients to cancel', why: 'Never cancel care from a guess.' },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Bisi can make about how many calls an evening?',
+        prompt: 'Beth can make about how many calls an evening?',
         answers: ['10', 'ten'],
         placeholder: 'A number',
       },

@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 1 · Lesson 1 — free. The hook for the whole course: the question is the problem, not the AI. */
 const lesson: OriginalLesson = {
   key: 'l01',
-  title: "Kofi's first question",
-  summary: 'Kofi asks an AI to explain moles and gets a wall of text. The problem was never the AI. It was the question.',
+  title: "Niko's first question",
+  summary: 'Niko asks an AI to explain moles and gets a wall of text. The problem was never the AI. It was the question.',
   minutes: 11,
   outcomes: [
     'See why a short question gets a long, generic answer',
@@ -16,20 +16,20 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Forty weeks to go',
       beats: [
-        { speaker: 'narrator', text: 'Monday, first week of term, Accra. Kofi Mensah, 17, final year. Forty weeks until his final exams.' },
-        { speaker: 'asante', text: 'Chemistry test in three weeks. Moles and molar mass. No excuses this time, Kofi.' },
-        { speaker: 'narrator', text: 'Moles. The topic Kofi skipped last year because football practice clashed with the lesson. He never caught up.' },
+        { speaker: 'narrator', text: 'Monday, first week of term, Denver. Niko Mendes, 17, final year. Forty weeks until his final exams.' },
+        { speaker: 'asante', text: 'Chemistry test in three weeks. Moles and molar mass. No excuses this time, Niko.' },
+        { speaker: 'narrator', text: 'Moles. The topic Niko skipped last year because football practice clashed with the lesson. He never caught up.' },
         { speaker: 'narrator', text: 'That night he opens an AI chat and types four words: "explain moles in chemistry".' },
-        { speaker: 'narrator', text: 'Eleven seconds later: Avogadro, 6.022 × 10²³, "the SI base unit for amount of substance", three formulas and a history paragraph. Kofi reads it twice. He understands less than before.' },
+        { speaker: 'narrator', text: 'Eleven seconds later: Avogadro, 6.022 × 10²³, "the SI base unit for amount of substance", three formulas and a history paragraph. Niko reads it twice. He understands less than before.' },
         { speaker: 'kofi', text: "Even the AI thinks I'm supposed to know this already." },
         { speaker: 'tey', text: "Not quite. It had no idea who was asking. A professor and a student who missed the lesson typed the same four words. So it answered for nobody in particular." },
       ],
       choice: {
-        prompt: 'What should Kofi do next?',
+        prompt: 'What should Niko do next?',
         options: [
           {
             text: 'Tell it more: "I\'m in my final year of school, I missed the moles lesson, and I don\'t get what a mole even is. Explain it simply, with an everyday example, and stop after the first idea."',
-            outcome: 'The answer starts with eggs: a dozen means 12 of anything, and a mole means 6.022 × 10²³ of anything. One idea, one example. For the first time, Kofi gets it.',
+            outcome: 'The answer starts with eggs: a dozen means 12 of anything, and a mole means 6.022 × 10²³ of anything. One idea, one example. For the first time, Niko gets it.',
             best: true,
           },
           {
@@ -54,14 +54,14 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Why did Kofi get a wall of text?',
+      question: 'Why did Niko get a wall of text?',
       options: ['The AI was broken', 'His question gave it nothing about him, so it guessed', 'Moles are impossible to explain'],
       answer: 1,
       explanation: 'Four words told it the topic but nothing about who was asking.',
     },
   ],
   apply: {
-    scenario: "Kofi's first week back. Forty weeks to go.",
+    scenario: "Niko's first week back. Forty weeks to go.",
     items: [
       {
         kind: 'mcq',
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which question will get Kofi the most useful answer?',
+        prompt: 'Which question will get Niko the most useful answer?',
         options: [
           { text: 'explain moles', why: 'Topic only. The AI has to guess everything else.' },
           { text: 'Explain moles in chemistry in full detail.', why: '"Full detail" is the opposite of what he needs right now.' },
@@ -101,9 +101,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'Bro, AI is useless for chemistry. I asked it about moles and it gave me an essay. A whole essay.',
-        prompt: 'Kofi met Clinton in Miracle\'s study group. What should Kofi reply?',
+        prompt: 'Niko met Clinton in Miracle\'s study group. What should Niko reply?',
         options: [
-          { text: 'Yeah, AI is useless.', why: "Kofi just found out it isn't. The question was the problem." },
+          { text: 'Yeah, AI is useless.', why: "Niko just found out it isn't. The question was the problem." },
           { text: 'Ask it ten times until it\'s shorter.', why: 'The same question gets the same kind of guess.' },
           { text: 'Same! What did you ask it? Mine got way better when I told it my level and where I was stuck.' },
         ],
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Spot the line that will make Kofi's answer too hard.",
+        prompt: "Spot the line that will make Niko's answer too hard.",
         lines: [
           "I'm in my final year and Chemistry is my weak subject.",
           'Explain molar mass using university-level terms.',
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: "Match what Kofi tells the AI to what it changes in the answer.",
+        prompt: "Match what Niko tells the AI to what it changes in the answer.",
         pairs: [
           ['"I\'m in my final year"', 'The level of the words'],
           ['"I missed the lesson"', 'Where it starts from'],
@@ -145,18 +145,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: "Complete Kofi's better question.",
+        prompt: "Complete Niko's better question.",
         template: "I'm in my [[1]] year of school. I [[2]] the moles lesson. Explain it simply with an [[3]] example.",
         blanks: [['final', 'last'], ['missed'], ['everyday']],
         distractors: ['first', 'loved', 'advanced'],
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi copies the AI\'s answer into his notes without understanding it. What\'s the problem?',
+        prompt: 'Niko copies the AI\'s answer into his notes without understanding it. What\'s the problem?',
         options: [
           { text: 'Copying an explanation is not the same as understanding it' },
           { text: 'Nothing, notes are notes', why: 'Notes he doesn\'t understand won\'t help him in the test.' },
-          { text: 'The AI will be offended', why: "It won't. But Kofi's test result might suffer." },
+          { text: 'The AI will be offended', why: "It won't. But Niko's test result might suffer." },
         ],
         answer: 0,
       },

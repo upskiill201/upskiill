@@ -63,14 +63,14 @@ const lesson: OriginalLesson = {
           { text: 'Top 20 reached each week', group: 0 },
           { text: 'Minutes at 20 and 5', group: 0 },
           { text: 'The one measure the tree wins', group: 1 },
-          { text: 'Dropping Lekki because it looks bad', group: 1 },
+          { text: 'Dropping Logan because it looks bad', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'emmanuel',
-        message: 'Gumel 6 of 6! Can we say the model is perfect at Gumel?',
-        prompt: 'Halima\'s best reply?',
+        message: 'Dover 6 of 6! Can we say the model is perfect at Dover?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes: 100% recall.', why: 'Six patients is far too few.' },
           { text: 'It\'s 6 patients in one week. Good sign, not proof. Let\'s watch it over more weeks before we say anything.' },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Minutes lost', 'Which mistake costs more?'],
           ['Harmonic mean', 'F1, honestly'],
-          ['Lekki 1 of 3', 'Scores per clinic'],
+          ['Logan 1 of 3', 'Scores per clinic'],
           ['Write it down first', 'Choosing the metric'],
         ],
       },

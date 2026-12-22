@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: every tab has a name',
-  summary: 'Kofi opens every page of his site in a row of tabs. "Home | Mensah Beats", "Upcoming gigs | Mensah Beats", "Book Kofi | Mensah Beats". No more "index". Quick checkpoint.',
+  summary: 'Niko opens every page of his site in a row of tabs. "Home | Mendes Beats", "Upcoming gigs | Mendes Beats", "Book Niko | Mendes Beats". No more "index". Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Write specific titles for every page', 'Add honest meta descriptions', 'Link pages so they can be found'],
@@ -24,12 +24,12 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Make the booking page search-ready: title "Book Kofi | Mensah Beats" and a meta description about booking him for events',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>index</title>\n\n</head>\n<body><h1>Book Kofi</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Book Kofi | Mensah Beats</title>\n  <meta name="description" content="Book Mensah Beats for weddings, parties and club nights in Ghana. Send your date and venue and get a reply with a price.">\n</head>\n<body><h1>Book Kofi</h1></body>\n</html>\n',
+        prompt: 'Make the booking page search-ready: title "Book Niko | Mendes Beats" and a meta description about booking him for events',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>index</title>\n\n</head>\n<body><h1>Book Niko</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Book Niko | Mendes Beats</title>\n  <meta name="description" content="Book Mendes Beats for weddings, parties and club nights in Colorado. Send your date and venue and get a reply with a price.">\n</head>\n<body><h1>Book Niko</h1></body>\n</html>\n',
         hint: 'Change the title, and add <meta name="description" content="...">.',
         checks: [
-          { message: 'A specific title', dom: { selector: 'title', text: 'Book Kofi' } },
+          { message: 'A specific title', dom: { selector: 'title', text: 'Book Niko' } },
           { message: 'A description', dom: { selector: 'meta[name="description"]', attr: 'content' } },
         ],
       },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'No meta description. What might the search result show under the title?',
-        code: '<title>Mensah Beats | Beat producer in Accra</title>\n<!-- no description -->',
+        code: '<title>Mendes Beats | Beat producer in Denver</title>\n<!-- no description -->',
         language: 'html',
         options: [
           { text: 'Some text the search engine picks from the page, maybe the nav links' },
@@ -66,18 +66,18 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the broken tag.',
         language: 'html',
-        lines: ['<title>Upcoming gigs | Mensah Beats</title>', '<meta name="description" value="Gigs in Accra.">', '<meta name="viewport" content="width=device-width, initial-scale=1">'],
+        lines: ['<title>Upcoming gigs | Mendes Beats</title>', '<meta name="description" value="Gigs in Denver.">', '<meta name="viewport" content="width=device-width, initial-scale=1">'],
         bug: 1,
         explanation: 'A meta description uses content, not value.',
-        fix: '<meta name="description" content="Gigs in Accra.">',
+        fix: '<meta name="description" content="Gigs in Denver.">',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match each page to a good title.',
         pairs: [
-          ['The home page', 'Mensah Beats | Beat producer in Accra'],
-          ['The gigs page', 'Upcoming gigs | Mensah Beats'],
-          ['The booking page', 'Book Kofi | Mensah Beats'],
+          ['The home page', 'Mendes Beats | Beat producer in Denver'],
+          ['The gigs page', 'Upcoming gigs | Mendes Beats'],
+          ['The booking page', 'Book Niko | Mendes Beats'],
         ],
       },
       {
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the description.',
         language: 'html',
-        template: '<meta [[1]]="description" [[2]]="Upcoming gigs in Accra and Kumasi.">',
+        template: '<meta [[1]]="description" [[2]]="Upcoming gigs in Denver and Boulder.">',
         blanks: [['name'], ['content']],
         distractors: ['value', 'property', 'type'],
       },

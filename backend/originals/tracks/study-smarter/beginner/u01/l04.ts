@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'First group call',
       beats: [
-        { speaker: 'narrator', text: "Thursday, 7pm. Kofi's first video call with his mentor, Miracle, a final-year Software Engineering student in Buea, Cameroon." },
-        { speaker: 'narrator', text: 'Two more faces on the call: Clinton and David, both in their final year at a school in Buea.' },
-        { speaker: 'miracle', text: "Show me your last AI question, Kofi. Not the answer. The question." },
+        { speaker: 'narrator', text: "Thursday, 7pm. Niko's first video call with his mentor, Miracle, a final-year Software Engineering student in Eugene, Oregon." },
+        { speaker: 'narrator', text: 'Two more faces on the call: Clinton and David, both in their final year at a school in Eugene.' },
+        { speaker: 'miracle', text: "Show me your last AI question, Niko. Not the answer. The question." },
         { speaker: 'kofi', text: '"I\'m in my last year and I missed the moles lesson. Explain it simply." It worked!' },
         { speaker: 'miracle', text: "Good. Now let's make it work every time, for every subject. I use a recipe. Four parts. I wish someone had given it to me at your age." },
       ],
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'The recipe is too long. I just want the answer fast.',
-        prompt: 'What should Kofi tell Clinton?',
+        prompt: 'What should Niko tell Clinton?',
         options: [
           { text: 'It takes 30 seconds to type and saves ten minutes of reading the wrong answer.' },
           { text: 'You\'re right, skip it.', why: "A fast question that gets a useless answer isn't fast." },
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: "Complete Kofi's question.",
+        prompt: "Complete Niko's question.",
         template: "Who: final year, I know moles. What: molar [[1]]. Need: [[2]] me with 3 questions. How: one at a [[3]].",
         blanks: [['mass'], ['quiz', 'test'], ['time']],
         distractors: ['marry', 'week', 'pay'],
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: "Build a good 'How' for Kofi.",
+        prompt: "Build a good 'How' for Niko.",
         tiles: ['Step', 'by', 'step,', 'with', 'one', 'example'],
         distractors: ['every', 'formula'],
       },

@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu breaks down the recruiting phase.',
+    scenario: 'Toni breaks down the recruiting phase.',
     items: [
       {
         kind: 'orderLines',
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which request gives the best breakdown?',
         options: [
           { text: 'What do I need to do?', why: 'Too open.' },
-          { text: 'Break "recruit 50 shops in Makola market" into tasks. Show which tasks depend on others, and what "done" means for each.' },
+          { text: 'Break "recruit 50 shops in Union Market" into tasks. Show which tasks depend on others, and what "done" means for each.' },
           { text: 'Make it simple.', why: 'No structure asked for.' },
         ],
         answer: 1,
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Can Tolu start visiting shops tomorrow?',
+        message: 'Can Toni start visiting shops tomorrow?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Yes, why not.', why: 'Dependencies aren\'t ready.' },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many shops a day will Tolu visit?',
+        prompt: 'How many shops a day will Toni visit?',
         answers: ['15', 'fifteen'],
         placeholder: 'A number',
       },

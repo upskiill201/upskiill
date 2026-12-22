@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The snow-shovel study',
-      html: '<p>Economists Kahneman, Knetsch and Thaler asked people about a hardware store that raised the price of snow shovels from $15 to $20 the morning after a big snowstorm. <strong>82%</strong> said it was unfair. Same shovel, same shop: but raising the price because people suddenly need it felt like taking advantage.</p><p>Their research found a pattern:</p><ul><li><strong>Raising prices because your costs went up</strong> usually feels fair.</li><li><strong>Raising prices because customers are desperate</strong> usually feels unfair, and people remember.</li></ul><p>For WashDay:</p><ul><li>A rain-only "double price" would hit students exactly when they most need help. Brenda would remember it all semester.</li><li>The <strong>hill zone fee</strong> is different: it covers a real cost (moto-taxis), it\'s the same in all weather, and it\'s shown up front.</li><li>The new 1,800 price is explained by a real cost too: two washers paid fairly.</li></ul><p>Fair-feeling prices protect the thing a small business needs most: customers who trust you and tell their friends.</p>',
+      html: '<p>Economists Kahneman, Knetsch and Thaler asked people about a hardware store that raised the price of snow shovels from $15 to $20 the morning after a big snowstorm. <strong>82%</strong> said it was unfair. Same shovel, same shop: but raising the price because people suddenly need it felt like taking advantage.</p><p>Their research found a pattern:</p><ul><li><strong>Raising prices because your costs went up</strong> usually feels fair.</li><li><strong>Raising prices because customers are desperate</strong> usually feels unfair, and people remember.</li></ul><p>For WashDay:</p><ul><li>A rain-only "double price" would hit students exactly when they most need help. Brenda would remember it all semester.</li><li>The <strong>hill zone fee</strong> is different: it covers a real cost (rideshares), it\'s the same in all weather, and it\'s shown up front.</li><li>The new 18 price is explained by a real cost too: two washers paid fairly.</li></ul><p>Fair-feeling prices protect the thing a small business needs most: customers who trust you and tell their friends.</p>',
     },
     {
       kind: 'callout',
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
         prompt: 'Likely to feel fair or unfair?',
         groups: ['Fair', 'Unfair'],
         items: [
-          { text: 'Hill fee for moto-taxi costs, all year', group: 0 },
+          { text: 'Hill fee for rideshare costs, all year', group: 0 },
           { text: 'Double prices on the rainiest Saturdays', group: 1 },
           { text: 'A rise to pay a second washer', group: 0 },
           { text: 'A surprise exam-week price jump', group: 1 },
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the price change to its reason.',
         pairs: [
-          ['Hill zone fee', 'Real moto-taxi cost'],
-          ['1,800 Standard', 'Two washers paid fairly'],
+          ['Hill zone fee', 'Real rideshare cost'],
+          ['18 Standard', 'Two washers paid fairly'],
           ['Rain-only double price', 'Customers\' desperation'],
         ],
       },
@@ -95,10 +95,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Clinton\'s plan risks feeling unfair?',
         lines: [
-          'Hill zone: +500 all year, shown on the card.',
-          'Standard 1,800, explained by two washers.',
+          'Hill zone: +5 all year, shown on the card.',
+          'Standard 18, explained by two washers.',
           'Storm days: everything doubles, announced that morning.',
-          'Regulars keep 1,600 until month end.',
+          'Regulars keep 16 until month end.',
         ],
         bug: 2,
         fix: 'Delete it: keep prices steady in bad weather.',

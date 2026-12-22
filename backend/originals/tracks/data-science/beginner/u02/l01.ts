@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '408, not 400',
-  summary: '4 weeks to Kamau. Monday. Felix sends the real export, straight from the delivery system. March had 400 deliveries. The file has 408 rows. Zanele hasn\'t cleaned anything yet, and already something doesn\'t add up.',
+  summary: '4 weeks to Berg. Monday. Felix sends the real export, straight from the delivery system. March had 400 deliveries. The file has 408 rows. Yuna hasn\'t cleaned anything yet, and already something doesn\'t add up.',
   minutes: 11,
   outcomes: [
     'Load the raw file and compare it with what you expected',
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
         { speaker: 'remi', text: 'So if we\'d used this straight away, we\'d have counted some deliveries twice?' },
       ],
       choice: {
-        prompt: 'What should Zanele do now?',
+        prompt: 'What should Yuna do now?',
         options: [
           {
             text: 'Look properly at what\'s wrong before changing anything.',
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Go back to Felix\'s tidy file.',
-            outcome: 'Easier, but she\'d never know what "tidy" changed, and Kamau will ask.',
+            outcome: 'Easier, but she\'d never know what "tidy" changed, and Berg will ask.',
           },
         ],
       },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The real export',
       code: 'import pandas as pd\n\nraw = pd.read_csv("deliveries.csv")\nprint(raw.shape)\nprint(raw.head(5))\n',
-      caption: 'Press Run. 408 rows. Look at row 3 (the 4th row): its city is "kisumu", lower case. That\'s the first sign of mess.',
+      caption: 'Press Run. 408 rows. Look at row 3 (the 4th row): its city is "kingston", lower case. That\'s the first sign of mess.',
       challenge: 'Print raw.tail() for the last 5 rows. Anything odd?',
     },
     {
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'Sometimes the system saves twice. Sometimes people improvise. Is that a problem?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Huge. You\'ve ruined everything.', why: 'Every real dataset is like this. Felix is her best source.' },
           { text: 'Only a small one. I\'ll ignore it.', why: 'Eight duplicates could change the answer.' },
@@ -121,11 +121,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s plan. Which step is a mistake?',
+        prompt: 'Yuna\'s plan. Which step is a mistake?',
         lines: ['Load the raw export.', 'Count the rows and compare with 400.', 'Fix problems by typing over the raw file.', 'List every kind of mess before cleaning.'],
         bug: 2,
         fix: 'Fix problems in code, on a copy, so the raw file stays as evidence.',
-        explanation: 'Edits by hand leave no record. Nobody, including Zanele, could check what changed.',
+        explanation: 'Edits by hand leave no record. Nobody, including Yuna, could check what changed.',
       },
       {
         kind: 'matchPairs',
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['deliveries.csv', 'The real export: 408 rows'],
           ['deliveries_clean.csv', 'Felix\'s tidied version: 400 rows'],
-          ['raw', 'Zanele\'s name for the untouched data'],
+          ['raw', 'Yuna\'s name for the untouched data'],
         ],
       },
       {

@@ -126,11 +126,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add up an order of ₹799 and ₹1,299 with code and print the total',
-        starter: 'items = [799, 1299]\n',
-        solution: 'items = [799, 1299]\nprint(sum(items))\n',
+        prompt: 'Add up an order of $143 and $389 with code and print the total',
+        starter: 'items = [143, 389]\n',
+        solution: 'items = [143, 389]\nprint(sum(items))\n',
         hint: 'sum(items)',
-        checks: [{ message: 'Print 2098', outputEquals: '2098' }],
+        checks: [{ message: 'Print 532', outputEquals: '532' }],
       },
       {
         kind: 'typeAnswer',
@@ -148,7 +148,7 @@ const lesson: OriginalLesson = {
     title: 'Tools for maths',
     summary: 'Many AI products let the model call a calculator or run code for maths, instead of guessing. That\'s tool calling, Chapter 7.',
   },
-  notes: 'Common misconceptions: statelessness, knowledge cut-off, no built-in fact-checking, size does not eliminate hallucination, tokenization hampers character-level tasks. tokenize("kurta") = [kurt, a]. 799 + 1299 = 2098. date(2026, 11, 14) is an illustrative date in the story.',
+  notes: 'Common misconceptions: statelessness, knowledge cut-off, no built-in fact-checking, size does not eliminate hallucination, tokenization hampers character-level tasks. tokenize("kurta") = [kurt, a]. 143 + 389 = 532. date(2026, 11, 14) is an illustrative date in the story.',
 };
 
 export default lesson;

@@ -1,19 +1,19 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 1 · Lesson 18 — Kofi's speculative email to a bakery that got him his first paid website. Tap to explore. */
+/** Level 2 · Chapter 1 · Lesson 18 — Niko's speculative email to a bakery that got him his first paid website. Tap to explore. */
 const lesson: OriginalLesson = {
   key: 'l18',
-  title: 'Kofi\'s bakery email',
-  summary: 'Clinton asks Kofi how he got his first paid website job in Accra. Kofi forwards the email he sent to a bakery that had never advertised anything. It\'s seven lines. Tap each one.',
+  title: 'Niko\'s bakery email',
+  summary: 'Clinton asks Niko how he got his first paid website job in Denver. Niko forwards the email he sent to a bakery that had never advertised anything. It\'s seven lines. Tap each one.',
   minutes: 11,
   outcomes: ['Recognise every part of a strong speculative message', 'Lead with the other person\'s problem', 'Offer something small and concrete'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap each part of Kofi\'s email',
-      text: 'Subject: An idea for Auntie Esi\'s online orders\nHi Auntie Esi,\nI buy your bofrot every Saturday, and I noticed customers keep asking on WhatsApp what\'s left and when you close.\nI\'m a student who builds websites, and I made one for a youth club with an opening-hours page and a menu that updates in a minute.\nI could make you a simple one-page site with today\'s menu and hours, so the WhatsApp questions slow down.\nCould I show you a two-minute demo on my phone next Saturday?\nKofi',
+      title: 'Tap each part of Niko\'s email',
+      text: 'Subject: An idea for Auntie Eva\'s online orders\nHi Auntie Eva,\nI buy your doughnuts every Saturday, and I noticed customers keep asking on WhatsApp what\'s left and when you close.\nI\'m a student who builds websites, and I made one for a youth club with an opening-hours page and a menu that updates in a minute.\nI could make you a simple one-page site with today\'s menu and hours, so the WhatsApp questions slow down.\nCould I show you a two-minute demo on my phone next Saturday?\nNiko',
       hotspots: [
-        { phrase: 'Subject: An idea for Auntie Esi\'s online orders', note: 'A subject about her business, not "Job request". It tells her this message is about her.' },
+        { phrase: 'Subject: An idea for Auntie Eva\'s online orders', note: 'A subject about her business, not "Job request". It tells her this message is about her.' },
         { phrase: 'I noticed customers keep asking on WhatsApp what\'s left and when you close.', note: 'The problem he spotted, in her words. It shows he\'s paid attention.' },
         { phrase: 'I made one for a youth club', note: 'Proof. One real example beats a list of skills.' },
         { phrase: 'so the WhatsApp questions slow down', note: 'The result for her, not what he wants. Their problem, not his need.' },
@@ -27,16 +27,16 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton studies Kofi\'s email.',
+    scenario: 'Clinton studies Niko\'s email.',
     items: [
       {
         kind: 'orderLines',
-        prompt: 'Put Kofi\'s email in order.',
+        prompt: 'Put Niko\'s email in order.',
         lines: ['A subject about her business', 'The problem he noticed', 'One piece of proof', 'The result for her', 'A small ask'],
       },
       {
         kind: 'mcq',
-        prompt: 'Why is the subject line "An idea for Auntie Esi\'s online orders" strong?',
+        prompt: 'Why is the subject line "An idea for Auntie Eva\'s online orders" strong?',
         options: [
           { text: 'It\'s long', why: 'It\'s about her, that\'s why.' },
           { text: 'It\'s about her business, so she wants to open it' },
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'About Auntie Esi, or about Kofi?',
+        prompt: 'About Auntie Eva, or about Niko?',
         groups: ['About her', 'About him'],
         items: [
           { text: 'Customers keep asking what\'s left', group: 0 },
@@ -58,10 +58,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the line Kofi wisely left out.',
+        prompt: 'Tap the line Niko wisely left out.',
         lines: ['I noticed customers keep asking what\'s left.', 'Please give me a job, I am very hardworking.', 'Could I show you a two-minute demo?'],
         bug: 1,
-        explanation: 'Begging and adjectives. Kofi showed proof and a result instead.',
+        explanation: 'Begging and adjectives. Niko showed proof and a result instead.',
       },
       {
         kind: 'chatReply',
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match Kofi\'s line to Clinton\'s version for Kmer.',
+        prompt: 'Match Niko\'s line to Clinton\'s version for Cascade.',
         pairs: [
           ['Customers keep asking what\'s left', 'More deliveries means more tracking'],
           ['I made one for a youth club', 'I built a tracker that 60 people use'],
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which ask is the best fit for Auntie Esi?',
+        prompt: 'Which ask is the best fit for Auntie Eva?',
         options: [
           { text: 'A two-minute demo at her shop on Saturday' },
           { text: 'A one-hour video call on a weekday', why: 'She\'s running a bakery. Keep it short and where she is.' },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many minutes is Kofi\'s demo? (a number)',
+        prompt: 'How many minutes is Niko\'s demo? (a number)',
         answers: ['2', 'two'],
         placeholder: 'A number',
       },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'An idea for your delivery tracking', group: 0 },
           { text: 'Job request', group: 1 },
-          { text: 'Tchami suggested I write', group: 0 },
+          { text: 'Chandler suggested I write', group: 0 },
           { text: 'URGENT PLS READ', group: 1 },
         ],
       },
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write a subject line and the "problem I noticed" sentence for one business you know. Keep both about them.',
   },
-  notes: 'Kofi (shared cast) is at university in Accra; his web skills come from HTML & CSS for Beginners ("Kofi Goes Live", the youth-club site). Auntie Esi and the bakery are named extras. Bofrot is a Ghanaian doughnut.',
+  notes: 'Niko (shared cast) is at university in Denver; his web skills come from HTML & CSS for Beginners ("Niko Goes Live", the youth-club site). Auntie Eva and the bakery are named extras.',
 };
 
 export default lesson;

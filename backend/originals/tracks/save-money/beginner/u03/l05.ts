@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: Sunday, 8:01 p.m.',
-  summary: 'Week 7. At 8 p.m. Kofi\'s phone says "Laptop: check the jar." At 8:01 the GH₵70 has already moved. He didn\'t have to do anything. Check what you know: automatic saving, pay yourself first, distance and names.',
+  summary: 'Week 7. At 8 p.m. Niko\'s phone says "Laptop: check the jar." At 8:01 the $70 has already moved. He didn\'t have to do anything. Check what you know: automatic saving, pay yourself first, distance and names.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Set up saving that runs without you', 'Choose the right distance and name for each pot'],
@@ -50,8 +50,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵230 on the 1st plus GH₵70 every Sunday for 4 Sundays. Total for the month?',
-        answers: ['510', 'GH₵510', '510 cedis'],
+        prompt: '$230 on the 1st plus $70 every Sunday for 4 Sundays. Total for the month?',
+        answers: ['510', '$510'],
         placeholder: 'A number',
       },
       {
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'I named my savings "Sneakers fund". Is that earmarking?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'No, sneakers don\'t count.', why: 'Any goal counts. Earmarking is about the name and purpose.' },
           { text: 'Yes! Now put it in its own pot and add a weekly reminder.' },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'GH₵90 leaked in two missed weeks. What fixed it?',
+        prompt: '$90 leaked in two missed weeks. What fixed it?',
         options: [
           { text: 'Trying harder', why: 'He already tried.' },
           { text: 'A bigger goal', why: 'The goal wasn\'t the issue.' },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 2: at GH₵20 an hour, how many hours is GH₵140?',
+        prompt: 'Review, Chapter 2: at $20 an hour, how many hours is $140?',
         answers: ['7', 'seven', '7 hours'],
         placeholder: 'A number',
       },

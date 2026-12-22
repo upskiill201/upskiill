@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Exit line 1: the honest goal</h3><p>\"I promised myself I'd meet three new people tonight, so I'm going to go and be brave. It was lovely talking to you!\"</p><h3>Exit line 2: the refill</h3><p>\"I'm going to grab another drink. Great to meet you, Gerald.\" (Then actually get a drink.)</p><h3>Exit line 3: the introduction</h3><p>\"Have you met Femi? He'd love your extension story.\" Introduce them to someone, then step back.</p>",
+      html: "<h3>Exit line 1: the honest goal</h3><p>\"I promised myself I'd meet three new people tonight, so I'm going to go and be brave. It was lovely talking to you!\"</p><h3>Exit line 2: the refill</h3><p>\"I'm going to grab another drink. Great to meet you, Gerald.\" (Then actually get a drink.)</p><h3>Exit line 3: the introduction</h3><p>\"Have you met Finn? He'd love your extension story.\" Introduce them to someone, then step back.</p>",
     },
     {
       kind: 'check',
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each exit line to its type.',
         pairs: [
           ['"I\'m going to grab another drink."', 'The refill'],
-          ['"Have you met Femi?"', 'The introduction'],
+          ['"Have you met Finn?"', 'The introduction'],
           ['"Good luck with the extension!"', 'The summary'],
           ['"I promised myself I\'d meet three people."', 'The honest goal'],
         ],
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
           { text: '"Lovely to meet you, Gerald. Good luck with the extension!"', group: 0 },
           { text: 'Walking away mid-sentence', group: 1 },
           { text: '"I\'m bored, bye."', group: 1 },
-          { text: '"Have you met Femi? He\'d love this story."', group: 0 },
+          { text: '"Have you met Finn? He\'d love this story."', group: 0 },
         ],
       },
       {

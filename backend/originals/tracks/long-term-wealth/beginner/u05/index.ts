@@ -14,14 +14,14 @@ import l10 from './l10';
  * Chapter 5 — The long game. Staying calm in a fall, the "When it falls"
  * page, insurance basics, helping family without sinking, Dad's retirement
  * plan, the money conversation, long-game myths, and the 40-year map v5.
- * Final challenge: Chidi's map. Ending: Dad's tutoring group and his savings
+ * Final challenge: Cyrus's map. Ending: Dad's tutoring group and his savings
  * for the cousins.
  */
 const unit: OriginalUnit = {
   key: 'u05',
   title: 'The long game',
   marker: 'The long game',
-  story: 'In one week Miracle\'s long-term pot falls 15%, Dad\'s pension turns out smaller than promised, and her uncle asks for ₦800,000.',
+  story: 'In one week Miracle\'s long-term pot falls 15%, Dad\'s pension turns out smaller than promised, and her uncle asks for $8,000.',
   goal: 'Stay the course through falls, protect what you\'ve built, and support family without sinking, with a plan you\'ll keep for decades.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

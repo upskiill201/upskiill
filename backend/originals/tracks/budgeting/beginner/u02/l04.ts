@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Cheap swaps that aren\'t miserable',
-  summary: 'Efua\'s secret isn\'t starving. It\'s swapping. Same needs, cheaper versions, and a few small joys kept on purpose. Kofi\'s day, before and after.',
+  summary: 'Emma\'s secret isn\'t starving. It\'s swapping. Same needs, cheaper versions, and a few small joys kept on purpose. Niko\'s day, before and after.',
   minutes: 11,
   outcomes: [
     'Swap the expensive version of a need for a cheaper one',
@@ -14,20 +14,20 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Kofi\'s day, before and after',
+      title: 'Niko\'s day, before and after',
       before: {
-        label: 'Before (about GH₵65 a day)',
-        text: 'Breakfast from the stall: GH₵10\nLunch from the canteen: GH₵25\nKelewele at night: GH₵12\nDrinks: GH₵8\nDaily data bundle: GH₵10',
+        label: 'Before (about $65 a day)',
+        text: 'Breakfast from the stall: $10\nLunch from the canteen: $25\nLoaded fries at night: $12\nDrinks: $8\nDaily data bundle: $10',
       },
       after: {
-        label: 'After (about GH₵12 a day)',
-        text: 'Bread and tea in the room: GH₵3\nRice and stew cooked in the hall with Efua and Yaw: GH₵6\nGari and groundnuts at night: GH₵2\nWater from the hall\'s filter: GH₵0\nCampus Wi-Fi plus a small plan: about GH₵1 a day\nKept: one kelewele on Friday, GH₵12 a week',
+        label: 'After (about $12 a day)',
+        text: 'Bread and tea in the room: $3\nRice and stew cooked in the hall with Emma and Max: $6\nCereal and peanuts at night: $2\nWater from the hall\'s filter: $0\nCampus Wi-Fi plus a small plan: about $1 a day\nKept: one loaded fries on Friday, $12 a week',
       },
       notes: [
         'Every need is still met: breakfast, lunch, dinner, water, data. Only the expensive versions changed.',
         'Cooking together splits the cost of oil, gas and seasoning three ways.',
-        'Friday kelewele stays on purpose. A plan with no joy in it doesn\'t survive the week.',
-        'From about GH₵65 a day to about GH₵12 is roughly GH₵53 saved every single day.',
+        'Friday loaded fries stays on purpose. A plan with no joy in it doesn\'t survive the week.',
+        'From about $65 a day to about $12 is roughly $53 saved every single day.',
       ],
     },
     {
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s swaps.',
+    scenario: 'Niko\'s swaps.',
     items: [
       {
         kind: 'matchPairs',
@@ -51,17 +51,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'About GH₵65 a day before, about GH₵12 after. How much is saved each day?',
-        answers: ['53', 'GH₵53', '53 cedis'],
+        prompt: 'About $65 a day before, about $12 after. How much is saved each day?',
+        answers: ['53', '$53'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why does Kofi keep Friday kelewele?',
+        prompt: 'Why does Niko keep Friday loaded fries?',
         options: [
           { text: 'He forgot to cut it', why: 'It\'s kept on purpose.' },
           { text: 'Because a plan with no joy usually gets abandoned' },
-          { text: 'Because kelewele is a need', why: 'It\'s a want. A small, chosen one.' },
+          { text: 'Because loaded fries is a need', why: 'It\'s a want. A small, chosen one.' },
         ],
         answer: 1,
       },
@@ -73,18 +73,18 @@ const lesson: OriginalLesson = {
           { text: 'Cooking with roommates to share costs', group: 0 },
           { text: 'Skipping dinner every day', group: 1 },
           { text: 'Using campus Wi-Fi for big downloads', group: 0 },
-          { text: 'Walking 90 minutes to avoid a GH₵3 ride before an exam', group: 1 },
+          { text: 'Walking 90 minutes to avoid a $3 ride before an exam', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'yaw',
         message: 'Cooking in the hall? Chale, that\'s for broke people.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'I AM broke, Yaw. That\'s literally the point.', why: 'Honest, and funny, but he could also invite Yaw in.' },
-          { text: 'Fine, I\'ll keep buying lunch then.', why: 'That\'s how food reached GH₵660.' },
-          { text: 'It\'s GH₵6 instead of GH₵25, and it tastes better. Join us tonight, you can bring the pepper.' },
+          { text: 'I AM broke, Max. That\'s literally the point.', why: 'Honest, and funny, but he could also invite Max in.' },
+          { text: 'Fine, I\'ll keep buying lunch then.', why: 'That\'s how food reached $660.' },
+          { text: 'It\'s $6 instead of $25, and it tastes better. Join us tonight, you can bring the pepper.' },
         ],
         answer: 2,
       },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which swap will probably backfire?',
         lines: [
-          'Cook rice and stew with Efua and Yaw.',
+          'Cook rice and stew with Emma and Max.',
           'Use the hall\'s filtered water.',
           'Never buy anything nice for 18 days, not even once.',
           'Download lecture videos on campus Wi-Fi.',
@@ -110,8 +110,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Lunch saving: GH₵25 down to GH₵6. Over 18 days, how much is saved on lunch alone?',
-        answers: ['342', 'GH₵342', '342 cedis'],
+        prompt: 'Lunch saving: $25 down to $6. Over 18 days, how much is saved on lunch alone?',
+        answers: ['342', '$342'],
         placeholder: 'A number',
         explanation: '25 − 6 = 19 a day. 19 × 18 = 342.',
       },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Someone who takes the bus most days and keeps a taxi for late nights' },
           { text: 'Someone who takes a taxi everywhere because it\'s nicer', why: 'No swap at all.' },
-          { text: 'Someone who walks home alone late at night to save GH₵5', why: 'Safety is a need. Never swap it away.' },
+          { text: 'Someone who walks home alone late at night to save $5', why: 'Safety is a need. Never swap it away.' },
         ],
         answer: 0,
       },

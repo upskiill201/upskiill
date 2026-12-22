@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 2 · Lesson 5. Checkpoint 1: lessons 1–4, plus review. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Femi\'s report',
-  summary: 'Femi reports the platform and tells his bank. He\'s lost £500, not £900, and he\'s posted a warning on his own Instagram. Check what you know about fee walls, fake platforms, romance scams and recruitment schemes.',
+  title: 'Checkpoint: Finn\'s report',
+  summary: 'Finn reports the platform and tells his bank. He\'s lost $500, not $900, and he\'s posted a warning on his own Instagram. Check what you know about fee walls, fake platforms, romance scams and recruitment schemes.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Spot investment and money-making scams', 'Explain why they fail most people'],
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'The warning post',
       beats: [
         { speaker: 'femi', text: 'I posted about it. Forty people messaged me. Six of them follow the same "mentor".' },
-        { speaker: 'grace', text: 'That post might be worth more than the £500.' },
+        { speaker: 'grace', text: 'That post might be worth more than the $500.' },
       ],
     },
   ],
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Fake trading platform', 'A friendly "mentor"'],
           ['Romance-investment', 'Months of affection'],
-          ['Gifting circle', '"Put in £100, get £800"'],
+          ['Gifting circle', '"Put in $100, get $800"'],
         ],
       },
       {
@@ -59,10 +59,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'femi',
-        message: 'A "recovery expert" just messaged me. He can get my £500 back for £150.',
+        message: 'A "recovery expert" just messaged me. He can get my $500 back for $150.',
         prompt: 'Grace\'s best reply?',
         options: [
-          { text: 'Worth a try.', why: 'You\'d just lose £150 more.' },
+          { text: 'Worth a try.', why: 'You\'d just lose $150 more.' },
           { text: 'Negotiate him down.', why: 'Don\'t engage at all.' },
           { text: 'That\'s the recovery scam. Real help comes from your bank and the police, and they don\'t charge you.' },
         ],

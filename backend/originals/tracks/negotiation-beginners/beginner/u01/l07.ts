@@ -124,9 +124,9 @@ const lesson: OriginalLesson = {
         groups: ['Soft on the person', 'Firm on the problem'],
         items: [
           { text: '"Thank you for telling me early."', group: 0 },
-          { text: '"₦1,500,000 is more than I can pay."', group: 1 },
+          { text: '"$15,000 is more than I can pay."', group: 1 },
           { text: '"I\'ve enjoyed living here."', group: 0 },
-          { text: '"I need the rent to stay under ₦1,400,000."', group: 1 },
+          { text: '"I need the rent to stay under $14,000."', group: 1 },
         ],
       },
       {

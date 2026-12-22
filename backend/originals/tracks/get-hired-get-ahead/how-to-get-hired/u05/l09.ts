@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Ask together, not against',
-  summary: 'Two ways to ask for the same 330,000 francs. One makes Brenda the enemy. The other makes her a partner trying to solve a problem with him. Same number, very different call.',
+  summary: 'Two ways to ask for the same $3,300. One makes Brenda the enemy. The other makes her a partner trying to solve a problem with him. Same number, very different call.',
   minutes: 11,
   outcomes: ['Frame a negotiation as solving a problem together', 'Avoid threats and pressure', 'Give the other side room to help'],
   learn: [
     {
       kind: 'compare',
       title: 'Two ways to ask',
-      before: { label: 'Against', text: '"300,000 is too low. I know my worth. I need 330,000, or I\'ll have to go elsewhere."\n\nIt\'s a demand and a threat. Brenda now has to defend the company. Even if she agrees, it starts the job badly.' },
-      after: { label: 'Together', text: '"I really want to make this work. Based on my offline experience and what I\'ve seen for similar roles, I was hoping for around 330,000. Is there any flexibility, or another way we could get closer, like a review after probation?"\n\nSame number. But now Brenda is helping him find a solution, and she has options to offer.' },
+      before: { label: 'Against', text: '"$3,000 is too low. I know my worth. I need $3,300, or I\'ll have to go elsewhere."\n\nIt\'s a demand and a threat. Brenda now has to defend the company. Even if she agrees, it starts the job badly.' },
+      after: { label: 'Together', text: '"I really want to make this work. Based on my offline experience and what I\'ve seen for similar roles, I was hoping for around $3,300. Is there any flexibility, or another way we could get closer, like a review after probation?"\n\nSame number. But now Brenda is helping him find a solution, and she has options to offer.' },
       notes: [
         '"I want to make this work" puts you on the same side.',
         'Ask "Is there any flexibility?" instead of "I need".',
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each "against" line to a "together" one.',
         pairs: [
-          ['I need 330,000', 'I was hoping for around 330,000'],
+          ['I need $3,300', 'I was hoping for around $3,300'],
           ['Or I\'ll go elsewhere', 'I really want to make this work'],
           ['Take it or leave it', 'Is there any flexibility?'],
         ],

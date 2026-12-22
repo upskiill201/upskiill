@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Writing a formula from words',
-  summary: 'Ada knows what she wants: "total payments from Makola shops in September". She doesn\'t know the formula. Describe it in words, and check what comes back.',
+  summary: 'Ada knows what she wants: "total payments from Union Market shops in September". She doesn\'t know the formula. Describe it in words, and check what comes back.',
   minutes: 12,
   outcomes: [
     'Describe a calculation precisely in words',
@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       title: 'From words to a working formula',
       steps: [
         { title: '1. Name your tool', body: '"Google Sheets" or "Excel": formulas are similar, but not always identical.' },
-        { title: '2. Describe the columns', body: '"A: Date, B: Shop ID, C: Amount (GHS), D: Market, E: Status."' },
-        { title: '3. Say exactly what you want', body: '"Total of column C where D is Makola, E is completed, and the date is in September 2024."' },
+        { title: '2. Describe the columns', body: '"A: Date, B: Shop ID, C: Amount (USD), D: Market, E: Status."' },
+        { title: '3. Say exactly what you want', body: '"Total of column C where D is Union Market, E is completed, and the date is in September 2024."' },
         { title: '4. Ask for an explanation too', body: '"Give the formula, and explain each part in one line." Now you can check it.' },
         { title: '5. Test it', body: 'Filter the sheet by hand for a few rows and check the formula agrees. If not, tell the AI what\'s wrong.' },
       ],
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada needs September\'s Makola total.',
+    scenario: 'Ada needs September\'s Union Market total.',
     items: [
       {
         kind: 'orderLines',
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which request gets the right formula first time?',
         options: [
-          { text: 'Makola total formula?', why: 'Missing tool, columns and conditions.' },
-          { text: 'In Google Sheets, columns are A Date, C Amount, D Market, E Status. Give me a formula for the total of C where D is "Makola", E is "completed" and A is in September 2024, and explain each part.' },
+          { text: 'Union Market total formula?', why: 'Missing tool, columns and conditions.' },
+          { text: 'In Google Sheets, columns are A Date, C Amount, D Market, E Status. Give me a formula for the total of C where D is "Union Market", E is "completed" and A is in September 2024, and explain each part.' },
           { text: 'Do the maths for me.', why: 'A formula is better than a guess.' },
         ],
         answer: 1,
@@ -55,16 +55,16 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Total of C where E is "completed"', group: 0 },
           { text: 'The money stuff', group: 1 },
-          { text: 'Count rows where D is "Makola"', group: 0 },
+          { text: 'Count rows where D is "Union Market"', group: 0 },
           { text: 'How did we do?', group: 1 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'The formula gives 0 but Ada knows there are Makola sales. What\'s a likely cause?',
+        prompt: 'The formula gives 0 but Ada knows there are Union Market sales. What\'s a likely cause?',
         options: [
           { text: 'There are no sales', why: 'She knows there are.' },
-          { text: 'The text doesn\'t match exactly, e.g. "makola" vs "Makola" or extra spaces' },
+          { text: 'The text doesn\'t match exactly, e.g. "union market" vs "Union Market" or extra spaces' },
           { text: 'Spreadsheets can\'t add', why: 'They can; the rule didn\'t match.' },
         ],
         answer: 1,
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Is the Makola total right? It seems low.',
+        message: 'Is the Union Market total right? It seems low.',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'The AI wrote it, so yes.', why: 'Test it.' },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the words to the formula idea.',
         pairs: [
           ['"Only completed payments"', 'A condition on column E'],
-          ['"From Makola"', 'A condition on column D'],
+          ['"From Union Market"', 'A condition on column D'],
           ['"Add up the amounts"', 'Sum column C'],
         ],
       },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Makola completed rows: 120, 80, 50 GHS. What should the formula return?',
+        prompt: 'Union Market completed rows: $120, $80, $50. What should the formula return?',
         answers: ['250'],
         placeholder: 'A number',
       },

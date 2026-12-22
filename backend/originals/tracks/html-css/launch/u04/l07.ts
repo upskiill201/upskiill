@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'What to keep, what to skip',
       caption: 'The head of a modern page: no meta keywords, just what helps.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta name="description" content="Highlife-inspired beats from Accra. Listen free, see gigs, and book Kofi for your event.">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta name="description" content="Samba-inspired beats from Denver. Listen free, see gigs, and book Niko for your event.">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
       challenge: 'Find the line that helps phone-first search most.',
     },
   ],
@@ -67,12 +67,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Clean up the old tutorial\'s head: delete the meta keywords line',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta name="keywords" content="beats, producer, accra, music, best, cheap, free">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta name="keywords" content="beats, producer, denver, music, best, cheap, free">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
         hint: 'Remove the line with name="keywords".',
         checks: [
           { message: 'No meta keywords', dom: { selector: 'meta[name="keywords"]', count: 0 } },
-          { message: 'The title is kept', dom: { selector: 'title', text: 'Mensah Beats' } },
+          { message: 'The title is kept', dom: { selector: 'title', text: 'Mendes Beats' } },
         ],
       },
       {

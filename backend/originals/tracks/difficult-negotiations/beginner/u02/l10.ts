@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Thursday\'s call',
-      html: '<p>Arjun sends two options: <strong>A</strong>, the full app for £48,000; <strong>B</strong>, a core app (points, scan in shop, rewards) for £40,000 in 12 weeks, with extras in phase two.</p><p>Mr Pryce: <em>"£40,000? Hmm."</em> (Long silence.)</p><p><em>"Our finance director still says £30,000. And honestly, the other agencies are hungrier."</em></p><p><em>"Look, £32,000 for option B, decide today, and we\'ll sign tomorrow."</em></p><p>Ms Okafor-Lane: <em>"I really hope we can make this happen, Arjun."</em></p><p>Pryce: <em>"Oh, and the in-shop staff training is included, right?"</em></p><p>Arjun takes a breath, and goes to the balcony.</p>',
+      html: '<p>Arjun sends two options: <strong>A</strong>, the full app for $48,000; <strong>B</strong>, a core app (points, scan in shop, rewards) for $40,000 in 12 weeks, with extras in phase two.</p><p>Mr Pryce: <em>"$40,000? Hmm."</em> (Long silence.)</p><p><em>"Our finance director still says $30,000. And honestly, the other agencies are hungrier."</em></p><p><em>"Look, $32,000 for option B, decide today, and we\'ll sign tomorrow."</em></p><p>Ms Osborne-Lane: <em>"I really hope we can make this happen, Arjun."</em></p><p>Pryce: <em>"Oh, and the in-shop staff training is included, right?"</em></p><p>Arjun takes a breath, and goes to the balcony.</p>',
     },
     {
       kind: 'story',
@@ -31,8 +31,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each line from Thursday\'s call to the tactic.',
         pairs: [
-          ['"£40,000? Hmm." (silence)', 'The flinch'],
-          ['"Finance still says £30,000."', 'Higher authority'],
+          ['"$40,000? Hmm." (silence)', 'The flinch'],
+          ['"Finance still says $30,000."', 'Higher authority'],
           ['"Other agencies are hungrier."', 'Competition'],
           ['"Decide today."', 'Deadline'],
           ['"Training is included, right?"', 'Nibble'],
@@ -40,9 +40,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'After "£40,000? Hmm." and a long silence, what should Arjun do?',
+        prompt: 'After "$40,000? Hmm." and a long silence, what should Arjun do?',
         options: [
-          { text: 'Drop to £35,000 to fill the silence', why: 'That rewards the flinch.' },
+          { text: 'Drop to $35,000 to fill the silence', why: 'That rewards the flinch.' },
           { text: 'Ask "Are you OK?"', why: 'Just let the silence sit.' },
           { text: 'Stay calm; maybe say once what option B includes' },
         ],
@@ -50,15 +50,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Option B is £40,000. Pryce offers £32,000. How far apart, in pounds?',
-        answers: ['8000', '8,000', '£8,000'],
+        prompt: 'Option B is $40,000. Pryce offers $32,000. How far apart, in dollars?',
+        answers: ['8000', '8,000', '$8,000'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Is £32,000 for option B above Arjun\'s walk-away?',
+        prompt: 'Is $32,000 for option B above Arjun\'s walk-away?',
         options: [
-          { text: 'Not for the full scope (£36,000); he\'d have to check what option B really costs' },
+          { text: 'Not for the full scope ($36,000); he\'d have to check what option B really costs' },
           { text: 'Yes, clearly', why: 'His walk-away was for the full app; B needs costing.' },
           { text: 'It doesn\'t matter', why: 'Walk-aways always matter.' },
         ],
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Sure, training\'s included!"', group: 0 },
           { text: '"Let me check what training involves."', group: 1 },
-          { text: '"OK, £32,000 today."', group: 0 },
+          { text: '"OK, $32,000 today."', group: 0 },
           { text: '"I\'ll come back on Monday."', group: 1 },
         ],
       },
@@ -99,13 +99,13 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Joel\'s suggested reply rewards a tactic?',
         lines: [
           'Thank you both.',
-          'Since other agencies are hungrier, we\'ll drop to £30,000.',
+          'Since other agencies are hungrier, we\'ll drop to $30,000.',
           'Let me check what staff training involves.',
           'I\'ll come back on Monday.',
         ],
         bug: 1,
         fix: 'Delete it.',
-        explanation: 'It rewards the competition tactic with £10,000.',
+        explanation: 'It rewards the competition tactic with $10,000.',
       },
       {
         kind: 'typeAnswer',
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     title: 'Same playbook, faster',
     summary: 'Hard negotiators repeat tactics that worked before. A tactic log means each repeat gets a faster, calmer answer, until they stop using it.',
   },
-  notes: 'Chapter 2 challenge (fictional): option A £48,000 full app; option B core app £40,000/12 weeks; Pryce counters £32,000 "decide today" plus free staff training (nibble). Arjun replies Monday.',
+  notes: 'Chapter 2 challenge (fictional): option A $48,000 full app; option B core app $40,000/12 weeks; Pryce counters $32,000 "decide today" plus free staff training (nibble). Arjun replies Monday.',
 };
 
 export default lesson;

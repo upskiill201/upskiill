@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s ask card v4: the rent, round two',
-      text: 'Open with questions: what made you decide on the rise, and what worries you? Issues: rent, lease length, repairs, payment timing. Fair standard: similar flats rent for ₦1,300,000 to ₦1,450,000; my neighbour renewed at ₦1,350,000. Packages: A ₦1,400,000 for one year; B ₦1,350,000 for two years; C ₦1,320,000 for two years, I handle small repairs. Never give away: the two-year lease on its own. Walk-away (private): ₦1,450,000.',
+      text: 'Open with questions: what made you decide on the rise, and what worries you? Issues: rent, lease length, repairs, payment timing. Fair standard: similar flats rent for $13,000 to $14,500; my neighbour renewed at $13,500. Packages: A $14,000 for one year; B $13,500 for two years; C $13,200 for two years, I handle small repairs. Never give away: the two-year lease on its own. Walk-away (private): $14,500.',
       hotspots: [
         { phrase: 'Open with questions', note: 'Lesson 3: find his interests before proposing anything.' },
         { phrase: 'Issues: rent, lease length, repairs, payment timing', note: 'Lesson 4: four issues to trade, not one number to split.' },
-        { phrase: 'my neighbour renewed at ₦1,350,000', note: 'Lesson 7: a fair standard he can agree with.' },
+        { phrase: 'my neighbour renewed at $13,500', note: 'Lesson 7: a fair standard he can agree with.' },
         { phrase: 'Packages:', note: 'Lesson 6: three offers, all fine for Ada. His choice shows his priorities.' },
         { phrase: 'Never give away: the two-year lease on its own', note: 'Lesson 5: trade it, never give it free.' },
       ],
@@ -55,8 +55,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Package C: ₦1,320,000 for two years. Total, in naira?',
-        answers: ['2640000', '2,640,000'],
+        prompt: 'Package C: $13,200 for two years. Total, in dollars?',
+        answers: ['26400', '26,400'],
         placeholder: 'A number',
       },
       {
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         groups: ['Say it', 'Private'],
         items: [
           { text: 'The three packages', group: 0 },
-          { text: 'The ₦1,450,000 walk-away', group: 1 },
+          { text: 'The $14,500 walk-away', group: 1 },
           { text: 'The neighbour\'s renewal', group: 0 },
           { text: 'How much she wants to stay', group: 1 },
         ],
@@ -104,13 +104,13 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of this ask card copy is wrong?',
         lines: [
           'Open with questions.',
-          'Package B: ₦1,350,000 for two years.',
-          'Package D: ₦1,500,000 for one year.',
-          'Walk-away: ₦1,450,000 (private).',
+          'Package B: $13,500 for two years.',
+          'Package D: $15,000 for one year.',
+          'Walk-away: $14,500 (private).',
         ],
         bug: 2,
         fix: 'Delete it.',
-        explanation: '₦1,500,000 is above her walk-away; every package must be fine for her.',
+        explanation: '$15,000 is above her walk-away; every package must be fine for her.',
       },
       {
         kind: 'typeAnswer',
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     prompt: 'Add issues, two packages and a fair standard to your own ask card.',
     starters: ['Issues:...', 'Packages:...'],
   },
-  notes: 'Ask card v4 (fictional): packages A ₦1,400,000/1 yr, B ₦1,350,000/2 yrs, C ₦1,320,000/2 yrs + small repairs; market ₦1,300,000–₦1,450,000; neighbour ₦1,350,000.',
+  notes: 'Ask card v4 (fictional): packages A $14,000/1 yr, B $13,500/2 yrs, C $13,200/2 yrs + small repairs; market $13,000–$14,500; neighbour $13,500.',
 };
 
 export default lesson;

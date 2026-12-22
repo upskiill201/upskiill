@@ -33,7 +33,7 @@ const unit: OriginalUnit = {
   key: 'u07',
   title: 'Is it actually good?',
   marker: 'v0.7',
-  story: 'Folake: "It\'s 82% accurate, ship it!" But "everyone comes" scores 81.5%. Halima finds the numbers that actually matter.',
+  story: 'Freya: "It\'s 82% accurate, ship it!" But "everyone comes" scores 81.5%. Yasmin finds the numbers that actually matter.',
   goal: 'Measure a classifier honestly with baselines, confusion matrices, precision, recall and costs, and choose its threshold.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

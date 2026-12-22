@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Extra money, no creep',
-  summary: 'The café pays ₦125,000 for the logo, and two more cafés want one. Ada could earn an extra ₦250,000 a month. Tey makes sure this money doesn\'t vanish the way her raise did.',
+  summary: 'The café pays $1,250 for the logo, and two more cafés want one. Ada could earn an extra $2,500 a month. Tey makes sure this money doesn\'t vanish the way her raise did.',
   minutes: 11,
   outcomes: [
     'Give extra income a job before it arrives',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Two more cafés want logos. Ada could earn ₦250,000 extra next month. What happened last time her income went up?', replies: ['It disappeared into rides and delivery.'] },
-        { tey: 'Right. So this time, every naira gets a job before it lands. Ada\'s rule: half to goals, a quarter to taxes and business costs, a quarter to enjoy.', replies: ['Taxes?'] },
+        { tey: 'Two more cafés want logos. Ada could earn $2,500 extra next month. What happened last time her income went up?', replies: ['It disappeared into rides and delivery.'] },
+        { tey: 'Right. So this time, every dollar gets a job before it lands. Ada\'s rule: half to goals, a quarter to taxes and business costs, a quarter to enjoy.', replies: ['Taxes?'] },
         { tey: 'Freelance income is usually taxable, and she\'ll need software, a better drawing tablet one day, transport to client meetings. Setting a quarter aside means no nasty surprises.', replies: ['And the half to goals?'] },
-        { tey: 'Car fund, laptop fund, emergency fund: the values plan already tells her where. The quarter to enjoy can be guilt-free: a nice dinner, a new sketchbook.', replies: ['What about pricing? The first café got ₦125,000.'] },
-        { tey: 'She remembered her negotiation lessons: she checked what other designers charge, and quoted the café ₦125,000 with two rounds of changes. She\'ll quote the next ones the same, maybe a little more as her portfolio grows.', replies: ['Will she burn out?'] },
+        { tey: 'Car fund, laptop fund, emergency fund: the values plan already tells her where. The quarter to enjoy can be guilt-free: a nice dinner, a new sketchbook.', replies: ['What about pricing? The first café got $1,250.'] },
+        { tey: 'She remembered her negotiation lessons: she checked what other designers charge, and quoted the café $1,250 with two rounds of changes. She\'ll quote the next ones the same, maybe a little more as her portfolio grows.', replies: ['Will she burn out?'] },
         { tey: 'Good question. Two logos a month, not ten. Extra income is only worth it if it doesn\'t eat her sleep, her art class and her Friday dinners.' },
       ],
     },
@@ -34,17 +34,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₦250,000 extra: half to goals. How much?',
-        answers: ['125000', '125,000', '₦125,000', '₦125000'],
+        prompt: '$2,500 extra: half to goals. How much?',
+        answers: ['1250', '1,250', '$1,250', '$1250'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
-        prompt: '₦250,000 split by Ada\'s rule. Match each part.',
+        prompt: '$2,500 split by Ada\'s rule. Match each part.',
         pairs: [
-          ['Goals (half)', '₦125,000'],
-          ['Taxes and costs (a quarter)', '₦62,500, set aside'],
-          ['Enjoy (a quarter)', '₦62,500, guilt-free'],
+          ['Goals (half)', '$1,250'],
+          ['Taxes and costs (a quarter)', '$625, set aside'],
+          ['Enjoy (a quarter)', '$625, guilt-free'],
         ],
       },
       {
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         prompt: 'Healthy extra income, or creep risk?',
         groups: ['Healthy', 'Creep risk'],
         items: [
-          { text: 'Every naira given a job before it lands', group: 0 },
+          { text: 'Every dollar given a job before it lands', group: 0 },
           { text: '"I earn more now, so rides are back"', group: 1 },
           { text: 'Two logos a month, art class protected', group: 0 },
           { text: 'Ten logos a month, no sleep', group: 1 },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
         prompt: 'How did Ada price the first logo?',
         options: [
           { text: 'She guessed', why: 'She used what she learned about negotiating.' },
-          { text: 'She checked what other designers charge and quoted ₦125,000 with two rounds of changes' },
+          { text: 'She checked what other designers charge and quoted $1,250 with two rounds of changes' },
           { text: 'She did it for free', why: 'She charged a fair price.' },
         ],
         answer: 1,

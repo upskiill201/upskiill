@@ -8,7 +8,7 @@ const MED = 'Write is_at_risk in board/rules.py. At risk: placed on Friday from 
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Why vague briefs fail',
-  summary: 'Monday. Remi writes a second brief with Zanele\'s rule in it. Much better: the agent stays in one file and reports honestly. And 6 of 7 tests still fail, because of one thing he didn\'t write down.',
+  summary: 'Monday. Remi writes a second brief with Yuna\'s rule in it. Much better: the agent stays in one file and reports honestly. And 6 of 7 tests still fail, because of one thing he didn\'t write down.',
   minutes: 11,
   outcomes: [
     'See how one missing detail breaks a whole change',

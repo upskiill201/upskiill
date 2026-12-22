@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: '161 km',
-  summary: '4 weeks to Kamau. Zanele asks for the average distance and pandas refuses. Five deliveries have "km" typed after the number, so the whole column is text. The fix: take out the " km", then tell pandas it\'s a number.',
+  summary: '4 weeks to Berg. Yuna asks for the average distance and pandas refuses. Five deliveries have "km" typed after the number, so the whole column is text. The fix: take out the " km", then tell pandas it\'s a number.',
   minutes: 11,
   outcomes: [
     'Find text hiding in a number column',
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'Someone types "km" after the distance. Helpful, technically?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'It\'s fixed in code now. If the system only accepted numbers in that box, it would never happen again.' },
           { text: 'Very helpful, keep doing it.', why: 'It turns the column into text every time.' },

@@ -3,8 +3,9 @@ import {
   clip,
   ctaButton,
   escapeHtml,
+  lessonCard,
   paragraph,
-  renderLayout,
+  renderEmail,
   safeName,
   smallMuted,
 } from '../shared';
@@ -33,42 +34,48 @@ export interface AccessEndingData {
 export function renderAccessEndingEmail(data: AccessEndingData): RenderedEmail {
   const name = safeName(data.firstName);
   const course = escapeHtml(clip(data.courseName));
-  const progress =
-    data.totalLessons > 0
-      ? `You've finished <strong>${data.completedLessons} of ${data.totalLessons}</strong> lessons.`
-      : '';
 
   let subject: string;
   let lead: string;
   let cta: string;
+  let headline: string;
   if (data.daysLeft === -1) {
     subject = `Your access to ${clip(data.courseName, 40)} has ended`;
     lead = `Your access to <strong>${course}</strong> ended on ${escapeHtml(data.endDate)}. Your progress and streak are saved, so renewing picks up exactly where you stopped.`;
     cta = 'Renew and keep going';
+    headline = 'Your access has ended';
   } else if (data.daysLeft === 1) {
     subject = `Your access to ${clip(data.courseName, 40)} ends tomorrow`;
     lead = `Your access to <strong>${course}</strong> ends tomorrow (${escapeHtml(data.endDate)}). Renew today and you won't lose a single day.`;
     cta = 'Renew now';
+    headline = 'Your access ends tomorrow';
   } else {
     subject = `3 days left on ${clip(data.courseName, 40)}`;
     lead = `Your access to <strong>${course}</strong> ends on ${escapeHtml(data.endDate)}. Renew any time before then and the new period starts when this one ends, so you never lose days.`;
     cta = 'Renew my access';
+    headline = '3 days left on your course';
   }
 
   const how = data.mobileMoney
     ? 'Mobile Money plans don’t renew automatically. Renewing takes one approval on your phone.'
     : 'Your plan was set not to renew. Renewing takes a minute.';
 
-  const bodyHtml = `
-    ${paragraph(`Hey ${name}.`)}
-    ${paragraph(lead)}
-    ${progress ? paragraph(progress) : ''}
-    ${ctaButton(cta, data.renewUrl)}
-    ${smallMuted(how)}
-  `;
-
-  return {
+  return renderEmail({
     subject,
-    html: renderLayout({ bodyHtml, preheader: subject }),
-  };
+    preheader: 'Your progress is saved either way.',
+    scene: data.daysLeft === -1 ? 'paused' : 'time',
+    headline,
+    bodyHtml: `
+      ${lessonCard({
+        label: 'Your course',
+        title: course,
+        sub: data.totalLessons > 0 ? `${data.completedLessons} of ${data.totalLessons} lessons done` : undefined,
+        progress: data.totalLessons > 0 ? (data.completedLessons / data.totalLessons) * 100 : undefined,
+        icon: 'book',
+      })}
+      ${paragraph(`Hey ${name}. ${lead}`)}
+      ${ctaButton(cta, data.renewUrl)}
+      ${smallMuted(how)}
+    `,
+  });
 }

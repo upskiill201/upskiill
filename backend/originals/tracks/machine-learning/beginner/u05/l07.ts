@@ -5,7 +5,7 @@ import { BASE } from './code';
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Finding the best line',
-  summary: 'Halima chose 0.7 by eye. Could 0.6 or 0.8 be better? She tries five slopes on the training weeks and keeps whichever misses least. That search, done smarter, is what "training" a line means.',
+  summary: 'Yasmin chose 0.7 by eye. Could 0.6 or 0.8 be better? She tries five slopes on the training weeks and keeps whichever misses least. That search, done smarter, is what "training" a line means.',
   minutes: 12,
   outcomes: [
     'Compare several lines by their error',
@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Halima\'s slope search',
+      title: 'Yasmin\'s slope search',
       text: 'Five lines, all passing through the middle of the data (27.8 bookings at 43.6 hours). Training MAE: slope 0.5 misses by 4.11. Slope 0.6: 3.91. Slope 0.7: 3.82. Slope 0.8: 3.83. Slope 0.9: 3.98. Too flat or too steep, and the error grows. The best is somewhere between 0.7 and 0.8.',
       hotspots: [
         { phrase: 'all passing through the middle of the data', note: 'A simple trick: fix the line through the average point, then only the slope needs choosing.' },
         { phrase: 'Training MAE', note: 'Chosen on training weeks only. The test weeks stay locked, as in Chapter 4.' },
         { phrase: 'slope 0.5 misses by 4.11', note: 'Too flat: long weeks get under-predicted.' },
         { phrase: 'Slope 0.9: 3.98', note: 'Too steep: long weeks get over-predicted.' },
-        { phrase: 'between 0.7 and 0.8', note: 'Halima\'s eye was close. A computer can search finely and find the exact best: that\'s next lesson.' },
+        { phrase: 'between 0.7 and 0.8', note: 'Yasmin\'s eye was close. A computer can search finely and find the exact best: that\'s next lesson.' },
       ],
     },
     {
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'Why not test each slope on weeks 41 to 52 and pick the best there?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'That\'s Chapter 4\'s peeking. Choose on the training weeks; the test weeks get opened once, at the end.' },
           { text: 'Good idea.', why: 'Choosing on the test weeks makes the final score too hopeful.' },

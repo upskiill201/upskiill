@@ -4,13 +4,13 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Read the brief',
-  summary: 'Mr Tamba writes Clinton\'s project on the whiteboard in five lines. Samuel reads it in two seconds and starts coding. Clinton reads it for ten minutes. Tap each line to see what he noticed.',
+  summary: 'Mr Tanner writes Clinton\'s project on the whiteboard in five lines. Samuel reads it in two seconds and starts coding. Clinton reads it for ten minutes. Tap each line to see what he noticed.',
   minutes: 11,
   outcomes: ['Find the goal, the user and the limits in a brief', 'Agree what "done" means before you start', 'Ask one clarifying question'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap each line of Mr Tamba\'s brief',
+      title: 'Tap each line of Mr Tanner\'s brief',
       text: 'Project: offline delivery confirmations.\nWho: our 14 drivers, mostly on basic Android phones.\nProblem: no mobile data in some areas, so deliveries aren\'t confirmed until evening.\nMust: work with no data, and sync when data comes back.\nDone by the end of the internship: three drivers using it for a full week.',
       hotspots: [
         { phrase: 'Project: offline delivery confirmations.', note: 'The goal in four words. Everything Clinton builds should serve this.' },
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'The code compiles', why: 'Done means real use, not finished code.' },
           { text: 'Three drivers using it for a full week' },
-          { text: 'Mr Tamba likes the colours', why: 'Done is three drivers using it for a week.' },
+          { text: 'Mr Tanner likes the colours', why: 'Done is three drivers using it for a week.' },
         ],
         answer: 1,
       },
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap Samuel\'s mistake.',
-        lines: ['Read the brief once.', 'Built a version that only works online.', 'Showed it to Mr Tamba.'],
+        lines: ['Read the brief once.', 'Built a version that only works online.', 'Showed it to Mr Tanner.'],
         bug: 1,
         explanation: 'The brief\'s hard limit is "work with no data".',
       },
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick Clinton\'s best clarifying question.',
         from: 'clinton',
-        message: 'The brief doesn\'t say how drivers confirm. What should I ask Mr Tamba?',
+        message: 'The brief doesn\'t say how drivers confirm. What should I ask Mr Tanner?',
         options: [
           { text: '"Can you rewrite the whole brief?"', why: 'Ask one specific question.' },
           { text: 'Ask nothing and guess.', why: 'A one-line question saves a week of rework.' },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many drivers does Kmer have? (a number)',
+        prompt: 'How many drivers does Cascade have? (a number)',
         answers: ['14', 'fourteen'],
         placeholder: 'A number',
       },
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Take any task on your list. Write its five parts: goal, user, why it matters, limits, done. Notice which one you don\'t know.',
   },
-  notes: 'Project brief reading is general workplace practice. Kmer\'s details are invented.',
+  notes: 'Project brief reading is general workplace practice. Cascade\'s details are invented.',
 };
 
 export default lesson;

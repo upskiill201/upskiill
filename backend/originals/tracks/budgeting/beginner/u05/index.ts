@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: 'Keeping it going',
   marker: 'Day 30',
-  story: 'No crisis, money in the bank, and for the first time Kofi skips his Sunday check.',
+  story: 'No crisis, money in the bank, and for the first time Niko skips his Sunday check.',
   goal: 'Keep your budget going with a ten-minute weekly money check, and build your own.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

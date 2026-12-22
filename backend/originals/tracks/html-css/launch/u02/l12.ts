@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'One after another',
-  summary: 'Efua wants the three newest covers to arrive one after another when the gallery opens: one, two, three, like cards being dealt. Miracle shows Kofi how. Tap each part.',
+  summary: 'Emma wants the three newest covers to arrive one after another when the gallery opens: one, two, three, like cards being dealt. Miracle shows Niko how. Tap each part.',
   minutes: 11,
   outcomes: ['Write keyframes with several steps', 'Stagger animations with animation-delay', 'Keep the starting state sensible'],
   learn: [
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Deal the covers',
       caption: 'Run it again to replay. Each cover arrives 100ms after the last.',
-      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n  .gallery img { width: 100%; height: auto; border-radius: 6px; }\n  .new-cover { animation: deal 500ms ease-out 1 both; }\n  .new-cover:nth-child(2) { animation-delay: 100ms; }\n  .new-cover:nth-child(3) { animation-delay: 200ms; }\n  @keyframes deal {\n    0% { opacity: 0; transform: translateY(16px); }\n    60% { opacity: 1; transform: translateY(-2px); }\n    100% { opacity: 1; transform: translateY(0); }\n  }\n</style>\n<section class="gallery">\n  <img class="new-cover" src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400">\n  <img class="new-cover" src="cover-2.png" alt="Kumasi Express cover" width="400" height="400">\n  <img class="new-cover" src="cover-3.png" alt="Last Light Jamestown cover" width="400" height="400">\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n  .gallery img { width: 100%; height: auto; border-radius: 6px; }\n  .new-cover { animation: deal 500ms ease-out 1 both; }\n  .new-cover:nth-child(2) { animation-delay: 100ms; }\n  .new-cover:nth-child(3) { animation-delay: 200ms; }\n  @keyframes deal {\n    0% { opacity: 0; transform: translateY(16px); }\n    60% { opacity: 1; transform: translateY(-2px); }\n    100% { opacity: 1; transform: translateY(0); }\n  }\n</style>\n<section class="gallery">\n  <img class="new-cover" src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400">\n  <img class="new-cover" src="cover-2.png" alt="Boulder Express cover" width="400" height="400">\n  <img class="new-cover" src="cover-3.png" alt="Last Light City Park cover" width="400" height="400">\n</section>\n',
       challenge: 'Change the delays to 300ms and 600ms. Too slow to wait for?',
     },
     {
@@ -50,8 +50,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Stagger the third cover: .new-cover:nth-child(3) gets animation-delay 200ms',
-        starter: '<style>\n  .new-cover { animation: deal 500ms ease-out 1 both; }\n  .new-cover:nth-child(2) { animation-delay: 100ms; }\n\n  @keyframes deal { from { opacity: 0; } to { opacity: 1; } }\n</style>\n<section><img class="new-cover" src="cover-1.png" alt="Rain on Zinc cover"><img class="new-cover" src="cover-2.png" alt="Kumasi Express cover"><img class="new-cover" src="cover-3.png" alt="Last Light Jamestown cover"></section>\n',
-        solution: '<style>\n  .new-cover { animation: deal 500ms ease-out 1 both; }\n  .new-cover:nth-child(2) { animation-delay: 100ms; }\n  .new-cover:nth-child(3) { animation-delay: 200ms; }\n  @keyframes deal { from { opacity: 0; } to { opacity: 1; } }\n</style>\n<section><img class="new-cover" src="cover-1.png" alt="Rain on Zinc cover"><img class="new-cover" src="cover-2.png" alt="Kumasi Express cover"><img class="new-cover" src="cover-3.png" alt="Last Light Jamestown cover"></section>\n',
+        starter: '<style>\n  .new-cover { animation: deal 500ms ease-out 1 both; }\n  .new-cover:nth-child(2) { animation-delay: 100ms; }\n\n  @keyframes deal { from { opacity: 0; } to { opacity: 1; } }\n</style>\n<section><img class="new-cover" src="cover-1.png" alt="Rain on Zinc cover"><img class="new-cover" src="cover-2.png" alt="Boulder Express cover"><img class="new-cover" src="cover-3.png" alt="Last Light City Park cover"></section>\n',
+        solution: '<style>\n  .new-cover { animation: deal 500ms ease-out 1 both; }\n  .new-cover:nth-child(2) { animation-delay: 100ms; }\n  .new-cover:nth-child(3) { animation-delay: 200ms; }\n  @keyframes deal { from { opacity: 0; } to { opacity: 1; } }\n</style>\n<section><img class="new-cover" src="cover-1.png" alt="Rain on Zinc cover"><img class="new-cover" src="cover-2.png" alt="Boulder Express cover"><img class="new-cover" src="cover-3.png" alt="Last Light City Park cover"></section>\n',
         hint: '.new-cover:nth-child(3) { animation-delay: 200ms; }',
         checks: [
           { message: 'The third cover waits', codeIncludes: 'nth-child(3)' },

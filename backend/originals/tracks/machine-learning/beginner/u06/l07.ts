@@ -5,7 +5,7 @@ import { TREE_BASE } from './code';
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Decision trees',
-  summary: 'Bisi says: "I don\'t think in coefficients. I think: has she missed before? Does she live far?" That\'s a decision tree: a flowchart of yes/no questions, learned from the data. scikit-learn grows one in two lines.',
+  summary: 'Beth says: "I don\'t think in coefficients. I think: has she missed before? Does she live far?" That\'s a decision tree: a flowchart of yes/no questions, learned from the data. scikit-learn grows one in two lines.',
   minutes: 12,
   outcomes: [
     'Explain a decision tree as learned yes/no questions',
@@ -15,20 +15,20 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Bisi\'s questions',
+      title: 'Beth\'s questions',
       beats: [
         { speaker: 'bisi', text: 'When I decide who to call, I don\'t add numbers. I ask: missed a lot before? Lives far? Then I decide.' },
         { speaker: 'miracle', text: 'That\'s a decision tree. The model asks yes/no questions, one after another, and learns which questions split misses from comes best.' },
         { speaker: 'halima', text: 'And it can bend. Remember the nurses curve? A tree can say "more than 2 nurses: busy" without needing a straight line.' },
         { speaker: 'chidi', text: 'How many questions does it ask?' },
-        { speaker: 'tey', text: 'As many as you let it. max_depth sets the limit. Bisi wants something she could read on one page. Where should Halima start?' },
+        { speaker: 'tey', text: 'As many as you let it. max_depth sets the limit. Beth wants something she could read on one page. Where should Yasmin start?' },
       ],
       choice: {
-        prompt: 'Where should Halima start?',
+        prompt: 'Where should Yasmin start?',
         options: [
           { text: 'A tree of depth 2: just two questions, so everyone can read it.', outcome: 'Yes. Start small and readable. Depth 2 scores 83.5% on week 12 with only four end points. Deeper trees come later, with care.', best: true },
           { text: 'No depth limit: let it ask everything.', outcome: 'An unlimited tree memorises the training weeks (93.8%) and does worse on week 12 (79.5%). Chapter 9 is about exactly this.' },
-          { text: 'Skip trees: logistic regression is enough.', outcome: 'Trees can bend and read like Bisi\'s own thinking. Worth trying.' },
+          { text: 'Skip trees: logistic regression is enough.', outcome: 'Trees can bend and read like Beth\'s own thinking. Worth trying.' },
         ],
       },
     },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'The unlimited tree gets 93.8%! Best model yet!',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'On the training weeks. On week 12 it gets 79.5%, below guessing. It memorised; Chapter 9 is all about this.' },
           { text: 'Yes, ship it.', why: 'That\'s a training score. The test score is worse than guessing.' },

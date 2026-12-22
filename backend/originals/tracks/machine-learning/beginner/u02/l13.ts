@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Making a new column',
-  summary: 'Halima\'s nurse brain thinks in weeks, not days, and in "long wait" or not. She can add those as new columns. And the distances typed as "12 km" need turning into real numbers.',
+  summary: 'Yasmin\'s nurse brain thinks in weeks, not days, and in "long wait" or not. She can add those as new columns. And the distances typed as "12 km" need turning into real numbers.',
   minutes: 12,
   outcomes: [
     'Add a new column worked out from another',
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Halima thinks in weeks; the data is in days. What column would YOU add to this table from your own knowledge?',
+    prompt: 'Yasmin thinks in weeks; the data is in days. What column would YOU add to this table from your own knowledge?',
     starters: ['I\'d add...', 'Because...'],
   },
   deepen: {

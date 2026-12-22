@@ -5,7 +5,7 @@ import { FEATS, KNN, LOAD, SETUP } from './code';
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: three piles',
-  summary: 'Miracle hands Halima the marker: "Draw the whole process." Three piles, one clean file, a fixed seed, and a sentence with a baseline. Check you can do every step.',
+  summary: 'Miracle hands Yasmin the marker: "Draw the whole process." Three piles, one clean file, a fixed seed, and a sentence with a baseline. Check you can do every step.',
   minutes: 14,
   milestone: 'CHECKPOINT',
   outcomes: ['Use training, validation and test sets', 'Report a score with its baseline and range'],
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'My seed gave 13 of 20. Let\'s report that.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Sure, 13 is real.', why: 'It\'s real but lucky. Report the honest test and the range.' },
           { text: 'Seeds ranged from 6 to 13. Reporting the best one is choosing a lucky draw. We report the week-12 test and the range.' },
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Draw Halima\'s process from memory. Which step would you be most tempted to skip?',
+    prompt: 'Draw Yasmin\'s process from memory. Which step would you be most tempted to skip?',
     starters: ['I\'d be tempted to skip...', 'Because...'],
   },
   notes: 'Checkpoint for Chapter 4 lessons 11-14. Raw 2,412 rows, 2,400 after drop_duplicates. Validation (weeks 10-11, trained on 1-9): k = 5 top 40 23; k = 15 24. Week 12 accuracy 0.825.',

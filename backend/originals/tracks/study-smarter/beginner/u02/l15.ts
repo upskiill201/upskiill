@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14 with earlier material. Story beat: Efua asks for help. */
+/** Chapter 2 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14 with earlier material. Story beat: Emma asks for help. */
 const lesson: OriginalLesson = {
   key: 'l15',
-  title: 'Checkpoint: Efua asks for help',
-  summary: 'For the first time ever, Efua is stuck and Kofi isn\'t. Photos, key words, real life and disagreements, all mixed together.',
+  title: 'Checkpoint: Emma asks for help',
+  summary: 'For the first time ever, Emma is stuck and Niko isn\'t. Photos, key words, real life and disagreements, all mixed together.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Show you can use photos, key words, real-life links and disagreements well', 'Mix them with the whole chapter so far'],
@@ -13,18 +13,18 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The tables turn',
       beats: [
-        { speaker: 'efua', text: "Kofi. Don't laugh. I don't get limiting reagents with real numbers. The jollof version, yes. The grams version, no." },
+        { speaker: 'efua', text: "Niko. Don't laugh. I don't get limiting reagents with real numbers. The fried rice version, yes. The grams version, no." },
         { speaker: 'kofi', text: "I won't laugh. ...OK, I'll laugh a little. Then I'll help." },
-        { speaker: 'tey', text: "Remember: everyone is stuck on something. Efua was never \"the clever one who doesn't need help\". She just got stuck later. Let's make sure you're ready to help her." },
+        { speaker: 'tey', text: "Remember: everyone is stuck on something. Emma was never \"the clever one who doesn't need help\". She just got stuck later. Let's make sure you're ready to help her." },
       ],
     },
   ],
   apply: {
-    scenario: 'Checkpoint 3: Kofi gets ready to help Efua.',
+    scenario: 'Checkpoint 3: Niko gets ready to help Emma.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Kofi photographs a textbook question for Efua. What should he ask the AI first?',
+        prompt: 'Niko photographs a textbook question for Emma. What should he ask the AI first?',
         options: [
           { text: 'To solve it', why: 'Read back first, or it may solve a misread question.' },
           { text: 'To write the question out exactly as it sees it, so he can check it' },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: "Efua's question. 2H₂ + O₂ → 2H₂O. You have 2 moles of H₂ and 2 moles of O₂. How many moles of O₂ are actually used?",
+        prompt: "Emma's question. 2H₂ + O₂ → 2H₂O. You have 2 moles of H₂ and 2 moles of O₂. How many moles of O₂ are actually used?",
         answers: ['1', 'one'],
         placeholder: 'Number',
         explanation: '2 moles of H₂ need only 1 mole of O₂ (ratio 2 : 1). H₂ is limiting; 1 mole of O₂ is left over.',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'efua',
         message: 'The AI says the answer is 18 g. My textbook says 17.9 g. Which do I write?',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Look for the difference first. Probably different molar mass precision. Check which values your notes say to use.' },
           { text: 'Write the AI one, it is rounder.', why: 'Rounder is not the reason to pick one.' },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Efua wants to start limiting reagents properly. Which first request is best?',
+        prompt: 'Emma wants to start limiting reagents properly. Which first request is best?',
         options: [
           { text: 'Solve 10 limiting reagent questions.', why: 'Answers, not understanding.' },
           { text: 'What are the key words for limiting reagent questions? One-line plain definition and tiny example for each.' },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which line in Efua's glossary is mixed up?",
+        prompt: "Which line in Emma's glossary is mixed up?",
         lines: ['Limiting reagent: runs out first.', 'Excess reagent: decides how much product you get.', 'Product: what comes out.'],
         bug: 1,
         fix: 'Excess reagent: the one left over at the end.',
@@ -111,13 +111,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build the explain-it-back line Kofi will use with Efua.',
+        prompt: 'Build the explain-it-back line Niko will use with Emma.',
         tiles: ['Explain', 'it', 'to', 'me', 'in', 'your', 'own', 'words'],
         distractors: ['copy', 'mine'],
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi wants to help Efua without doing it for her. What fits the think-first rule?',
+        prompt: 'Niko wants to help Emma without doing it for her. What fits the think-first rule?',
         options: [
           { text: 'Do her homework so she has the answers', why: 'Then she learns nothing.' },
           { text: 'Send her his answers', why: 'Same problem.' },

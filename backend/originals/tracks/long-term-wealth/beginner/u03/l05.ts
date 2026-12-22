@@ -23,8 +23,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₦200,000 at 10%. Total after one year?',
-        answers: ['220000', '220,000', '₦220,000', '₦220000'],
+        prompt: '$2,000 at 10%. Total after one year?',
+        answers: ['2200', '2,200', '$2,200', '$2200'],
         placeholder: 'A number',
       },
       {

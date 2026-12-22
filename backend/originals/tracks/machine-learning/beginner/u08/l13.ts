@@ -12,7 +12,7 @@ const ID_MODEL =
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Too many features',
-  summary: 'Chidi one-hot encodes appointment_id: 1,800 new columns, one per training booking. Training accuracy hits 100%. Validation doesn\'t move. Before and after, side by side.',
+  summary: 'Cyrus one-hot encodes appointment_id: 1,800 new columns, one per training booking. Training accuracy hits 100%. Validation doesn\'t move. Before and after, side by side.',
   minutes: 12,
   outcomes: [
     'Explain how too many features lead to memorising',
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Fit Chidi\'s ID model and print its training accuracy, rounded to 3 places',
+        prompt: 'Fit Cyrus\'s ID model and print its training accuracy, rounded to 3 places',
         starter: BASE + ID_MODEL,
         solution: BASE + ID_MODEL + 'print(round(model.score(train[cols], train["no_show"]), 3))\n',
         hint: 'model.score(train[cols], train["no_show"])',

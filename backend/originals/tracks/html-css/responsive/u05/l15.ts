@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the ten-minute test',
-  summary: 'Kofi runs the whole routine: device mode down to 320px, 200% zoom, Grandma\'s big text, Ama\'s old phone, sideways. Nothing sticks out. Nothing is hidden. Quick checkpoint.',
+  summary: 'Niko runs the whole routine: device mode down to 320px, 200% zoom, Grandma\'s big text, Zoe\'s old phone, sideways. Nothing sticks out. Nothing is hidden. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Keep content on phones and make it easy to reach', 'Write a layered phones-first stylesheet', 'Test a page properly'],
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the test that wouldn\'t catch a sideways-scrolling problem.',
-        lines: ['Drag device mode down to 320px.', 'Check it once on a 1400px monitor.', 'Open it on Ama\'s old phone.'],
+        lines: ['Drag device mode down to 320px.', 'Check it once on a 1400px monitor.', 'Open it on Zoe\'s old phone.'],
         bug: 1,
         explanation: 'A wide monitor hides problems that only appear on narrow screens.',
       },

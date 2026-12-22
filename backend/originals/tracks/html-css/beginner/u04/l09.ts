@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Picking what to style',
-  summary: 'Kofi\'s stylesheet has five rules that all say color: orange. Tey shows him how one selector can pick several kinds of element at once, and how to pick only the links inside his gig list.',
+  summary: 'Niko\'s stylesheet has five rules that all say color: orange. Tey shows him how one selector can pick several kinds of element at once, and how to pick only the links inside his gig list.',
   minutes: 11,
   outcomes: ['Group selectors with a comma', 'Pick elements inside other elements', 'Write shorter, clearer stylesheets'],
   learn: [
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Group and target',
       caption: 'The comma groups the headings and links. The space picks only links inside the list.',
-      code: '<style>\n  h1, h2 { color: orange; }\n  li a { color: gold; }\n</style>\n<h1>Mensah Beats</h1>\n<h2>Gigs</h2>\n<ul>\n  <li><a href="#">Sound Up Saturdays</a></li>\n</ul>\n<p><a href="#">Book me</a></p>\n',
+      code: '<style>\n  h1, h2 { color: orange; }\n  li a { color: gold; }\n</style>\n<h1>Mendes Beats</h1>\n<h2>Gigs</h2>\n<ul>\n  <li><a href="#">Sound Up Saturdays</a></li>\n</ul>\n<p><a href="#">Book me</a></p>\n',
       challenge: 'Notice the Book me link stays blue: it isn\'t inside an li. Add a rule for p a too.',
     },
     {
@@ -33,13 +33,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi tidies his stylesheet.',
+    scenario: 'Niko tidies his stylesheet.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Make h1 and h2 both orange with one grouped rule',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n',
-        solution: '<style>\n  h1, h2 { color: orange; }\n</style>\n<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n',
+        solution: '<style>\n  h1, h2 { color: orange; }\n</style>\n<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n',
         hint: 'h1, h2 { color: orange; }',
         checks: [
           { message: 'The h1 is orange', dom: { selector: 'h1', style: 'color', styleValue: 'orange' } },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the selector that doesn\'t do what Kofi wanted (both headings orange).',
+        prompt: 'Tap the selector that doesn\'t do what Niko wanted (both headings orange).',
         language: 'css',
         lines: ['body { color: white; }', 'h1 h2 { color: orange; }', 'a { color: orange; }'],
         bug: 1,

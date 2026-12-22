@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'How the meeting ended',
       before: { label: 'Vague yes', text: 'Remi: "So everyone\'s happy to help?" Everyone: "Sure." Felix: "I\'ll look into the screen." Pauline: "I\'ll think about the emails." (A week later: nothing.)' },
-      after: { label: 'Real commitment', text: 'Remi: "Felix, what\'s your first step, and when?" Felix: "On Tuesday after stand-up I\'ll add the new refund field." Pauline: "When Wanjiku\'s pilot results arrive, I\'ll draft the email that same day." Remi reads them out and sends them within the hour.' },
+      after: { label: 'Real commitment', text: 'Remi: "Felix, what\'s your first step, and when?" Felix: "On Tuesday after stand-up I\'ll add the new refund field." Pauline: "When Ingrid\'s pilot results arrive, I\'ll draft the email that same day." Remi reads them out and sends them within the hour.' },
       notes: [
         '"Look into it" has no action and no time.',
         '"On Tuesday after stand-up I\'ll..." is a plan.',
@@ -101,11 +101,11 @@ const lesson: OriginalLesson = {
         prompt: 'Remi\'s meeting notes. Which line is a vague yes?',
         lines: [
           'Felix: Tuesday after stand-up, adds the refund field.',
-          'Emeka: will try to sort the reference numbers soon.',
+          'Enzo: will try to sort the reference numbers soon.',
           'Pauline: drafts the email the day pilot results arrive.',
         ],
         bug: 1,
-        fix: 'Emeka: Monday 9 a.m. Lagos, adds the field to the return form.',
+        fix: 'Enzo: Monday 9 a.m. Denver, adds the field to the return form.',
         explanation: '"Try" and "soon" have no action and no time.',
       },
       {

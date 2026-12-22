@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Shame makes it worse',
-  summary: 'For three weeks, Yaw hid his phone face down and didn\'t open the apps. The debt grew. Why does shame make money problems worse, and what helps instead? Five myths, tested.',
+  summary: 'For three weeks, Max hid his phone face down and didn\'t open the apps. The debt grew. Why does shame make money problems worse, and what helps instead? Five myths, tested.',
   minutes: 10,
   outcomes: [
     'Explain how shame leads to avoidance',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Talking to someone about money problems usually makes them easier to deal with.',
           isFact: true,
-          explain: 'Fact. Saying it out loud turns a fear into a list, and a list into a plan. Yaw\'s night with Kofi did more than three weeks of hiding.',
+          explain: 'Fact. Saying it out loud turns a fear into a list, and a list into a plan. Max\'s night with Niko did more than three weeks of hiding.',
         },
         {
           text: 'People in debt are bad people.',
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'yaw', text: 'I kept the phone face down for three weeks. If I didn\'t look, it wasn\'t real.' },
         { speaker: 'kofi', text: 'And?' },
-        { speaker: 'yaw', text: 'It was real. And GH₵80 more in late fees.' },
+        { speaker: 'yaw', text: 'It was real. And $80 more in late fees.' },
       ],
     },
     {
@@ -73,10 +73,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did three weeks of hiding cost Yaw?',
+        prompt: 'What did three weeks of hiding cost Max?',
         options: [
           { text: 'Nothing', why: 'The debt grew while he hid.' },
-          { text: 'GH₵80 in late fees, and more stress' },
+          { text: '$80 in late fees, and more stress' },
           { text: 'It saved him money', why: 'The opposite.' },
         ],
         answer: 1,
@@ -93,8 +93,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'I\'m such an idiot. Who gets into GH₵2,900 of debt for sneakers?',
-        prompt: 'Kofi\'s best reply?',
+        message: 'I\'m such an idiot. Who gets into $2,900 of debt for sneakers?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Yeah, it was dumb.', why: 'True or not, shame makes it harder to act.' },
           { text: 'Don\'t worry about it at all.', why: 'He does need to act. Kindly.' },
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A lender has messaged Yaw\'s contacts. What should he do?',
+        prompt: 'A lender has messaged Max\'s contacts. What should he do?',
         options: [
           { text: 'Screenshot the messages and report it to the financial regulator or consumer body' },
           { text: 'Nothing; it\'s allowed', why: 'In many places it isn\'t.' },
@@ -133,8 +133,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'App 1 was GH₵1,150 before late fees of GH₵80. What is it now?',
-        answers: ['1230', '1,230', 'GH₵1,230', 'GH₵1230'],
+        prompt: 'App 1 was $1,150 before late fees of $80. What is it now?',
+        answers: ['1230', '1,230', '$1,230', '$1230'],
         placeholder: 'A number',
       },
       {
@@ -162,7 +162,7 @@ const lesson: OriginalLesson = {
     title: 'Free debt help',
     summary: 'Many countries have free, independent debt advice: charities, consumer bodies or university welfare offices. They can help list debts, talk to lenders and spot unfair practices. Avoid anyone who charges upfront fees to "fix" your debt.',
   },
-  notes: 'Shame and avoidance in financial behaviour: e.g. Gladstone et al. (2021), "Financial shame spirals", Journal of Personality and Social Psychology; stated qualitatively. Digital lender contact harassment: regulated/prohibited in several markets (e.g. Kenya, Nigeria, India guidance); stated generally. Late fees GH₵80 (fictional): App 1 1,150 → 1,230.',
+  notes: 'Shame and avoidance in financial behaviour: e.g. Gladstone et al. (2021), "Financial shame spirals", Journal of Personality and Social Psychology; stated qualitatively. Digital lender contact harassment: regulated/prohibited in several markets (e.g. Kenya, Nigeria, India guidance); stated generally. Late fees $80 (fictional): App 1 1,150 → 1,230.',
 };
 
 export default lesson;

@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Six things inside every price',
       steps: [
-        { title: '1. The main direct cost', body: 'What you pay for each sale. For WashDay: Mama Rose\'s 1,000 FCFA a bag.' },
+        { title: '1. The main direct cost', body: 'What you pay for each sale. For WashDay: Mama Rose\'s $10 a bag.' },
         { title: '2. Supplies', body: 'Things used up with each sale: the plastic bag and the name tag.' },
-        { title: '3. Payment fees', body: 'What it costs to get paid. Mobile Money fees when Clinton takes cash out to pay Mama Rose.' },
+        { title: '3. Payment fees', body: 'What it costs to get paid. Mobile payment fees when Clinton takes cash out to pay Mama Rose.' },
         { title: '4. A share of running costs', body: 'Costs that keep the business going whatever you sell: bike repairs, phone data for WhatsApp. Spread them across all the bags.' },
         { title: '5. Your time', body: 'Hours spent collecting, cycling, answering messages. If the price doesn\'t pay for your time, you\'re working for free.' },
         { title: '6. Profit and a buffer', body: 'Something left over: for bad weeks, repairs, and growth. A business with no buffer breaks the first time something goes wrong.' },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which group does this WashDay cost belong to?',
         groups: ['Direct cost', 'Supplies', 'Running costs'],
         items: [
-          { text: 'Mama Rose\'s 1,000 FCFA a bag', group: 0 },
+          { text: 'Mama Rose\'s $10 a bag', group: 0 },
           { text: 'Plastic bag and name tag', group: 1 },
           { text: 'Bike chain repair', group: 2 },
           { text: 'Phone data for WhatsApp', group: 2 },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the item to the WashDay example.',
         pairs: [
           ['Direct cost', 'Mama Rose\'s washing'],
-          ['Payment fees', 'Mobile Money cash-out'],
+          ['Payment fees', 'Mobile payment cash-out'],
           ['Your time', 'Hours on the bicycle'],
           ['Buffer', 'Money for a bad week'],
         ],
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which item did Clinton\'s 1,500 FCFA price really cover when he set it?',
+        prompt: 'Which item did Clinton\'s $15 price really cover when he set it?',
         options: [
           { text: 'Only the main direct cost, Mama Rose\'s washing' },
           { text: 'All six', why: 'He forgot five of them.' },
@@ -102,10 +102,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in this freelancer\'s pricing is missing a whole group?',
         lines: [
-          'Software subscription: 5,000 FCFA a month.',
-          'Mobile Money fees: about 2%.',
+          'Software subscription: $50 a month.',
+          'Mobile payment fees: about 2%.',
           'Price: the same as what my software costs, per project.',
-          'Internet data: 3,000 FCFA a month.',
+          'Internet data: $30 a month.',
         ],
         bug: 2,
         fix: 'Price: costs plus my hours plus a buffer.',

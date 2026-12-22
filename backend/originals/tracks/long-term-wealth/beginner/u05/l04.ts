@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Help family without sinking',
-  summary: 'Her uncle wants ₦800,000. Her dad needs support. Her cousins need school fees. Miracle loves them all, and she can\'t say yes to everything. Three cards for giving generously and sustainably.',
+  summary: 'Her uncle wants $8,000. Her dad needs support. Her cousins need school fees. Miracle loves them all, and she can\'t say yes to everything. Three cards for giving generously and sustainably.',
   minutes: 10,
   outcomes: [
     'Set a family pot you can sustain',
@@ -14,20 +14,20 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Card 1: a family pot.</strong> Miracle decides a fixed amount for family each month: ₦100,000, taken from her wants budget, not from saving. When a request comes, she checks the pot. Giving becomes a plan, not a crisis.</p>',
+      html: '<p><strong>Card 1: a family pot.</strong> Miracle decides a fixed amount for family each month: $1,000, taken from her wants budget, not from saving. When a request comes, she checks the pot. Giving becomes a plan, not a crisis.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 2: gift, not loan, when you can.</strong> Money lent to family often isn\'t paid back, and that can hurt the relationship. Folake\'s rule: only give what you can afford never to see again, and call it a gift. If it comes back, it\'s a nice surprise.</p>',
+      html: '<p><strong>Card 2: gift, not loan, when you can.</strong> Money lent to family often isn\'t paid back, and that can hurt the relationship. Freya\'s rule: only give what you can afford never to see again, and call it a gift. If it comes back, it\'s a nice surprise.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 3: say what you <em>can</em> do.</strong> Instead of "no", say: "I can\'t do ₦800,000, but I can give ₦100,000 this month." Or offer help that isn\'t money: a call to the school, help with a budget, a job lead. Saying no to one request lets you keep saying yes to Dad every month.</p>',
+      html: '<p><strong>Card 3: say what you <em>can</em> do.</strong> Instead of "no", say: "I can\'t do $8,000, but I can give $1,000 this month." Or offer help that isn\'t money: a call to the school, help with a budget, a job lead. Saying no to one request lets you keep saying yes to Dad every month.</p>',
     },
     {
       kind: 'check',
-      question: 'Her uncle asks for ₦800,000. Her family pot is ₦100,000 a month. What fits Folake\'s rules?',
-      options: ['Offer ₦100,000 as a gift', 'Lend ₦800,000 from her emergency fund', 'Ignore the message'],
+      question: 'Her uncle asks for $8,000. Her family pot is $1,000 a month. What fits Freya\'s rules?',
+      options: ['Offer $1,000 as a gift', 'Lend $8,000 from her emergency fund', 'Ignore the message'],
       answer: 0,
       explanation: 'A gift within the pot, said warmly. The emergency fund stays safe.',
     },
@@ -64,8 +64,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'miracle',
-        message: 'My uncle will be upset if I don\'t give him ₦800,000.',
-        prompt: 'Folake\'s best reply?',
+        message: 'My uncle will be upset if I don\'t give him $8,000.',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'Then give it all.', why: 'It would empty her emergency fund.' },
           { text: 'Block him.', why: 'Warm limits beat silence.' },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Folake\'s rule.',
+        prompt: 'Freya\'s rule.',
         template: 'Only give what you can afford never to see [[1]], and call it a [[2]].',
         blanks: [['again'], ['gift']],
         distractors: ['twice', 'loan'],
@@ -84,22 +84,22 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each request to a good response.',
         pairs: [
-          ['Uncle: ₦800,000', '₦100,000 gift this month'],
+          ['Uncle: $8,000', '$1,000 gift this month'],
           ['Cousin: school fees', 'Help plan and part-pay from the pot'],
           ['Friend: a loan for a party', 'A kind no'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A ₦100,000 family pot every month. How much is that a year?',
-        answers: ['1200000', '1,200,000', '₦1,200,000', '₦1200000'],
+        prompt: 'A $1,000 family pot every month. How much is that a year?',
+        answers: ['12000', '12,000', '$12,000', '$12000'],
         placeholder: 'A number',
       },
       {
         kind: 'findBug',
         prompt: 'Which family plan will sink Miracle?',
         lines: [
-          'Family pot: ₦100,000 a month from wants.',
+          'Family pot: $1,000 a month from wants.',
           'Gifts, not loans.',
           'Any extra requests: take from the emergency fund.',
         ],
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
     title: 'Black tax',
     summary: '"Black tax" is a term used across many African countries for the expectation that people who earn more will support extended family. It comes from love and real need. Planning it, rather than reacting to it, protects both the giver and the family.',
   },
-  notes: 'Family pot ₦100,000 from wants (₦365,000 → ₦265,000); saving unchanged at ₦355,000. Uncle: narrated. "Black tax": widely used term.',
+  notes: 'Family pot $1,000 from wants ($3,650 → $2,650); saving unchanged at $3,550. Uncle: narrated. "Black tax": widely used term.',
 };
 
 export default lesson;

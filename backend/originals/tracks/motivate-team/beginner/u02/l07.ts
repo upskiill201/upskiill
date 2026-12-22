@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
           replies: ['Should I set it, or the team?'],
         },
         {
-          tey: "Build it with them. Bring the problem: \"What would tell us we did a great job by rollout?\" Chidi will say the northern clinics. Halima will say clinics feeling supported. Bisi will say no clinic waiting more than a day. Your job is to shape it into one sentence.",
+          tey: "Build it with them. Bring the problem: \"What would tell us we did a great job by rollout?\" Cyrus will say the northern clinics. Yasmin will say clinics feeling supported. Beth will say no clinic waiting more than a day. Your job is to shape it into one sentence.",
           replies: ['And then?'],
         },
         {
@@ -88,9 +88,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to what they\'d add to the goal.',
         pairs: [
-          ['Chidi', 'The northern clinics'],
-          ['Halima', 'Clinics feeling supported'],
-          ['Bisi', 'No clinic waits over a day'],
+          ['Cyrus', 'The northern clinics'],
+          ['Yasmin', 'Clinics feeling supported'],
+          ['Beth', 'No clinic waits over a day'],
         ],
       },
       {

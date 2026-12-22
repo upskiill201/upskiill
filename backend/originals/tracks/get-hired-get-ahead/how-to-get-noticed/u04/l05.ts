@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 1 · Chapter 4 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Mrs Ewane's quiz. */
+/** Level 1 · Chapter 4 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Mrs Evans's quiz. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Mrs Ewane\'s quiz',
-  summary: 'Mrs Ewane has a new rule this term: no cover letter leaves her office until the student passes her five-question quiz. Clinton sits down. Openings, purpose, specifics and structure, mixed together.',
+  title: 'Checkpoint: Mrs Evans\'s quiz',
+  summary: 'Mrs Evans has a new rule this term: no cover letter leaves her office until the student passes her five-question quiz. Clinton sits down. Openings, purpose, specifics and structure, mixed together.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Write a strong opening line', 'Explain why them and why you', 'Use the four-paragraph shape and the swap-the-name test'],
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
         { speaker: 'ewane', text: 'Last year a student sent a letter that began "I am writing to apply" and ended "Yours faithfully, [Name]". He forgot to type his name. Sit. Five questions.' },
         { speaker: 'clinton', text: 'I would never forget my own name.' },
         { speaker: 'ewane', text: 'That is what he said.' },
-        { speaker: 'tey', text: 'Let\'s pass Mrs Ewane\'s quiz.' },
+        { speaker: 'tey', text: 'Let\'s pass Mrs Evans\'s quiz.' },
       ],
     },
   ],
@@ -48,9 +48,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Question 3: tap the sentence that fails the swap-the-name test.',
-        lines: ['Njangi Pay turns njangi exercise books into a trusted app.', 'I admire your commitment to excellence and innovation.', 'Your reminders feature is what my mum\'s group needed.'],
+        lines: ['Penny Pay turns savings club exercise books into a trusted app.', 'I admire your commitment to excellence and innovation.', 'Your reminders feature is what my mum\'s group needed.'],
         bug: 1,
-        explanation: 'Works for any company on earth. Say something only true of Njangi Pay.',
+        explanation: 'Works for any company on earth. Say something only true of Penny Pay.',
       },
       {
         kind: 'orderLines',
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Mrs Ewane\'s rule.',
+        prompt: 'Complete Mrs Evans\'s rule.',
         template: 'If you can [[1]] the company name and nothing breaks, [[2]] it.',
         blanks: [['swap', 'change'], ['rewrite']],
         distractors: ['send', 'keep', 'print'],
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Which of Mrs Ewane\'s five questions would you have got wrong a week ago?',
+    prompt: 'Which of Mrs Evans\'s five questions would you have got wrong a week ago?',
     starters: ['A week ago I\'d have said...', 'Now I know...'],
   },
   deepen: {

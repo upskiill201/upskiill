@@ -5,7 +5,7 @@ import { LR_FIT } from './code';
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'The threshold',
-  summary: 'At the default 0.5, the classifier flags 11 bookings and catches 6 of the 37 no-shows. Bisi can make far more calls than 11. Move the line to 0.3 and the list grows to 44, catching 22. Who decides where the line goes?',
+  summary: 'At the default 0.5, the classifier flags 11 bookings and catches 6 of the 37 no-shows. Beth can make far more calls than 11. Move the line to 0.3 and the list grows to 44, catching 22. Who decides where the line goes?',
   minutes: 12,
   outcomes: [
     'Explain what a decision threshold is',
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
       title: 'Moving the line',
       caption: 'Flags and catches at three thresholds.',
       code: LR_FIT + '\np = model.predict_proba(test[feats])[:, 1]\nfor cut in [0.5, 0.3, 0.2]:\n    flagged = p >= cut\n    caught = (flagged & (test["no_show"] == 1)).sum()\n    print(cut, "flagged:", flagged.sum(), " caught:", caught, "of 37")\n',
-      challenge: 'Bisi can make about 40 calls. Which threshold fits?',
+      challenge: 'Beth can make about 40 calls. Which threshold fits?',
     },
   ],
   apply: {
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'At 0.3 I\'d call 44 people and 22 wouldn\'t have missed anyway. Isn\'t that wasteful?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Those 22 get a friendly reminder they didn\'t need. In exchange you reach 22 of the 37 no-shows instead of 6. For a cheap call, that\'s a good trade.' },
           { text: 'Yes, stay at 0.5.', why: 'Then 31 of 37 no-shows get no call.' },
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is 0.5 often the wrong threshold for Bisi\'s calls?',
+        prompt: 'Why is 0.5 often the wrong threshold for Beth\'s calls?',
         options: [
           { text: '0.5 is always wrong', why: 'It depends on the job.' },
           { text: 'scikit-learn ignores it', why: 'It uses it by default.' },

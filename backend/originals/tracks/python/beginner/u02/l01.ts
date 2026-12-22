@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 1 — Variables are labelled boxes. Story: Ada retypes "OFFICE AJO" for the ninth time. */
+/** Chapter 2 · Lesson 1 — Variables are labelled boxes. Story: Ada retypes "OFFICE CLUB" for the ninth time. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Variables are labelled boxes',
-  summary: 'Ada has typed "OFFICE AJO" nine times and 20000 eleven times. Then the group votes to raise the share. Arjun shows her a box with a label on it.',
+  summary: 'Ada has typed "OFFICE CLUB" nine times and 200 eleven times. Then the group votes to raise the share. Arjun shows her a box with a label on it.',
   minutes: 11,
   outcomes: [
     'Store a value in a variable with =',
@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'A Monday, after the vote',
       beats: [
-        { speaker: 'narrator', text: 'The group votes: the monthly share goes up from 20000 to 25000. Ada opens her Ajo Tracker and starts hunting for every 20000.' },
+        { speaker: 'narrator', text: 'The group votes: the monthly share goes up from 200 to 250. Ada opens her Club Tracker and starts hunting for every 200.' },
         { speaker: 'ada', text: 'There are eleven of them. I missed one last time and the pot came out wrong.' },
-        { speaker: 'arjun', text: '(on a call from Bengaluru) Write it once. Put 20000 in a box, label the box share, and use the label everywhere.' },
+        { speaker: 'arjun', text: '(on a call from Bengaluru) Write it once. Put 200 in a box, label the box share, and use the label everywhere.' },
         { speaker: 'ada', text: 'And when it changes?' },
         { speaker: 'arjun', text: 'You change the box. One line.' },
       ],
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Ada do with the eleven 20000s?',
         options: [
           {
-            text: 'Store the share once, as share = 25000, and use share everywhere.',
+            text: 'Store the share once, as share = 250, and use share everywhere.',
             outcome: 'Next time the group votes, she changes one line, and every sum updates itself.',
             best: true,
           },
@@ -43,13 +43,13 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>A <strong>variable</strong> is a name that points at a value. Think of a box with a label: <code>share = 25000</code> puts 25000 in a box labelled <code>share</code>.</p><p>The <code>=</code> means <strong>store</strong>, not "equals". The name goes on the left, the value on the right. After that, writing <code>share</code> is the same as writing 25000, and <code>print(share)</code> prints <code>25000</code> (no quotes around the name: it\'s a label, not text).</p>',
+      html: '<p>A <strong>variable</strong> is a name that points at a value. Think of a box with a label: <code>share = 250</code> puts 250 in a box labelled <code>share</code>.</p><p>The <code>=</code> means <strong>store</strong>, not "equals". The name goes on the left, the value on the right. After that, writing <code>share</code> is the same as writing 250, and <code>print(share)</code> prints <code>250</code> (no quotes around the name: it\'s a label, not text).</p>',
     },
     {
       kind: 'tryIt',
       title: 'Boxes with labels',
-      caption: 'Change share to 30000 and run it again. Both totals update.',
-      code: 'group = "OFFICE AJO"\nmembers = 10\nshare = 25000\n\nprint(group)\nprint("Share:", share)\nprint("Pot:", members * share)\n',
+      caption: 'Change share to 300 and run it again. Both totals update.',
+      code: 'group = "OFFICE CLUB"\nmembers = 10\nshare = 250\n\nprint(group)\nprint("Share:", share)\nprint("Pot:", members * share)\n',
       challenge: 'A new member joins. Change members to 11. Which lines did you have to touch?',
     },
   ],
@@ -58,23 +58,23 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What does share = 25000 do?',
+        prompt: 'What does share = 250 do?',
         options: [
-          { text: 'Checks whether share is 25000', why: 'One = stores. Checking comes later, with ==.' },
-          { text: 'Stores 25000 in a variable called share' },
-          { text: 'Prints 25000', why: 'Nothing is printed until you use print().' },
+          { text: 'Checks whether share is 250', why: 'One = stores. Checking comes later, with ==.' },
+          { text: 'Stores 250 in a variable called share' },
+          { text: 'Prints 250', why: 'Nothing is printed until you use print().' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
-        prompt: 'Store 25000 in a variable called share, then print it',
+        prompt: 'Store 250 in a variable called share, then print it',
         starter: '# Store the share, then print it\n',
-        solution: 'share = 25000\nprint(share)\n',
-        hint: 'share = 25000 on one line, print(share) on the next.',
+        solution: 'share = 250\nprint(share)\n',
+        hint: 'share = 250 on one line, print(share) on the next.',
         checks: [
-          { message: 'Print 25000', outputEquals: '25000' },
-          { message: 'Make a variable called share', expr: 'share == 25000' },
+          { message: 'Print 250', outputEquals: '250' },
+          { message: 'Make a variable called share', expr: 'share == 250' },
         ],
       },
       {
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Store the group name in a variable.',
         language: 'python',
-        template: 'group [[1]] "OFFICE AJO"',
+        template: 'group [[1]] "OFFICE CLUB"',
         blanks: [['=']],
         distractors: ['==', ':'],
       },
@@ -104,19 +104,19 @@ const lesson: OriginalLesson = {
         groups: ['Variable name', 'Value'],
         items: [
           { text: 'share', group: 0 },
-          { text: '25000', group: 1 },
+          { text: '250', group: 1 },
           { text: 'members', group: 0 },
-          { text: '"OFFICE AJO"', group: 1 },
+          { text: '"OFFICE CLUB"', group: 1 },
         ],
       },
       {
         kind: 'writeCode',
         prompt: 'Work out the pot from two variables',
-        starter: 'members = 10\nshare = 25000\n# Print the pot: members times share\n',
-        solution: 'members = 10\nshare = 25000\nprint(members * share)\n',
+        starter: 'members = 10\nshare = 250\n# Print the pot: members times share\n',
+        solution: 'members = 10\nshare = 250\nprint(members * share)\n',
         hint: 'print(members * share)',
         checks: [
-          { message: 'Print 250000', outputEquals: '250000' },
+          { message: 'Print 2500', outputEquals: '2500' },
           { message: 'Use the variables, not the numbers', codeIncludes: 'members * share' },
         ],
       },
@@ -124,9 +124,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line is the wrong way round?',
         language: 'python',
-        lines: ['members = 10', '25000 = share', 'print(members * share)'],
+        lines: ['members = 10', '250 = share', 'print(members * share)'],
         bug: 1,
-        fix: 'share = 25000',
+        fix: 'share = 250',
         explanation: 'The name goes on the left of =, the value on the right.',
       },
       {
@@ -150,8 +150,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'share = 25000. What does print(share) show?',
-        answers: ['25000'],
+        prompt: 'share = 250. What does print(share) show?',
+        answers: ['250'],
         placeholder: 'Output',
       },
     ],

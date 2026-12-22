@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>3. Your university.</strong> Careers offices, lecturers and alumni networks hear directly from employers. Mrs Ewane gets emails like "Do you have a student who could help us for three months?" that never become adverts.</p>',
+      html: '<p><strong>3. Your university.</strong> Careers offices, lecturers and alumni networks hear directly from employers. Mrs Evans gets emails like "Do you have a student who could help us for three months?" that never become adverts.</p>',
     },
     {
       kind: 'check',
@@ -71,15 +71,15 @@ const lesson: OriginalLesson = {
         prompt: 'Match each place to an example.',
         pairs: [
           ['Communities', 'A founder posting in a developer chat'],
-          ['Your university', 'An employer emailing Mrs Ewane'],
-          ['Growing companies', 'A start-up that just opened a Douala office'],
+          ['Your university', 'An employer emailing Mrs Evans'],
+          ['Growing companies', 'A start-up that just opened a Portland office'],
         ],
       },
       {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Kmer Logistics just won a contract with a big supermarket chain. Is that useful to know?',
+        message: 'Cascade Logistics just won a contract with a big supermarket chain. Is that useful to know?',
         options: [
           { text: 'No, it\'s just business news.', why: 'Growth is a hiring signal.' },
           { text: 'I\'ll demand a job because they\'re rich now.', why: 'Use it as a reason to talk, politely.' },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which community should Clinton join first?',
         options: [
-          { text: 'A Douala developer group where fintech people talk' },
+          { text: 'A Portland developer group where fintech people talk' },
           { text: 'A celebrity fan page', why: 'Not his field.' },
           { text: 'A group selling exam answers', why: 'Never. And it\'s not his field.' },
         ],
@@ -149,7 +149,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Find two communities (online or in person) in your field near you. Join them, and just listen for a week before posting.',
   },
-  notes: 'Places hidden roles appear: common careers-service guidance; no statistics used. Kmer Logistics is invented. Where you live: community platforms differ by country (WhatsApp, Telegram, Slack, Discord); check what people in your field use locally.',
+  notes: 'Places hidden roles appear: common careers-service guidance; no statistics used. Cascade Logistics is invented. Where you live: community platforms differ by country (WhatsApp, Telegram, Slack, Discord); check what people in your field use locally.',
 };
 
 export default lesson;

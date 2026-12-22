@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Common beginner myths',
-  summary: 'The team has opinions. Emmanuel thinks the model "understands" patients. Chidi thinks you need a maths degree. Folake thinks it will be done in a week. Halima reads Miracle\'s list of the myths every beginner believes.',
+  summary: 'The team has opinions. Emmanuel thinks the model "understands" patients. Cyrus thinks you need a maths degree. Freya thinks it will be done in a week. Yasmin reads Miracle\'s list of the myths every beginner believes.',
   minutes: 11,
   outcomes: [
     'Spot five common myths about machine learning',
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'The model knows patients miss when it rains. So it understands rain?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, it understands weather now.', why: 'It sees a number pattern, nothing more.' },
           { text: 'Models can\'t use rain at all.', why: 'They can use it as a feature.' },
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Chidi: "I failed maths at school, so ML isn\'t for me." Best reply?',
+        prompt: 'Cyrus: "I failed maths at school, so ML isn\'t for me." Best reply?',
         options: [
           { text: 'He\'s right, give up', why: 'This course needs nothing beyond percentages.' },
           { text: 'Using ML well needs clear thinking and percentages; the tools do the heavy maths' },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Folake\'s timeline is unrealistic?',
+        prompt: 'Which line in Freya\'s timeline is unrealistic?',
         lines: [
           'Week 1: agree the question and the action.',
           'Weeks 2-3: clean the data and set up a fair test.',
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Two models: a simple one at 74%, a complicated one at 75%. The clinics need to understand it. Which might Halima pick?',
+        prompt: 'Two models: a simple one at 74%, a complicated one at 75%. The clinics need to understand it. Which might Yasmin pick?',
         options: [
           { text: 'Always the complicated one', why: '1% isn\'t worth a model nobody trusts.' },
           { text: 'Neither: both are useless', why: 'Both may beat the lazy guess. We\'d check.' },
@@ -113,8 +113,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'folake',
-        message: 'The model scored 95% on Chidi\'s laptop. Ship it today.',
-        prompt: "Halima's best reply?",
+        message: 'The model scored 95% on Cyrus\'s laptop. Ship it today.',
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'First: was it tested on bookings it never saw? And what does a lazy guess score? Then we decide.' },
           { text: 'Yes, 95% is enough.', why: 'A score without a fair test can mislead.' },
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which belief will help Halima most?',
+        prompt: 'Which belief will help Yasmin most?',
         options: [
           { text: 'The computer will do all the thinking', why: 'It does the counting. People choose the question, data and action.' },
           { text: 'Only engineers can do ML', why: 'The people who know the problem build the most useful models.' },

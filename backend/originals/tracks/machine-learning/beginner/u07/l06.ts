@@ -5,18 +5,18 @@ import { PRED, PROBS } from './code';
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Precision',
-  summary: 'Bisi asks a simple question: "When the model tells me to call someone, how often is it right?" That question has a name: precision. Tey walks through it.',
+  summary: 'Beth asks a simple question: "When the model tells me to call someone, how often is it right?" That question has a name: precision. Tey walks through it.',
   minutes: 11,
   outcomes: [
     'Explain precision in plain words',
     'Calculate precision by hand and with precision_score',
-    'Connect precision to Bisi\'s call list',
+    'Connect precision to Beth\'s call list',
   ],
   learn: [
     {
       kind: 'chat',
       turns: [
-        { tey: 'Bisi\'s question: of the people the model flags, how many really miss? That\'s precision.', replies: ['How do I work it out?'] },
+        { tey: 'Beth\'s question: of the people the model flags, how many really miss? That\'s precision.', replies: ['How do I work it out?'] },
         { tey: 'True positives divided by everyone flagged. At 0.5, v0.6 flagged 11 and 6 really missed: 6 ÷ 11 = 0.545.', replies: ['So just over half her calls are useful?'] },
         { tey: 'Yes. And her top-20 list? 12 of 20 really missed: precision 0.6. You\'ve been measuring precision since Chapter 4 without the name.', replies: ['Is high precision always good?'] },
         { tey: 'It means few wasted calls. But a model could flag just its single surest booking, be right, and score precision 1.0 while missing 36 no-shows.', replies: ['So precision isn\'t enough on its own.'] },
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print the precision of Bisi\'s top-20 list: the share of the top 20 who really missed',
+        prompt: 'Print the precision of Beth\'s top-20 list: the share of the top 20 who really missed',
         starter: PROBS + 't = test.assign(p=p)\ntop = t.nlargest(20, "p")\n',
         solution: PROBS + 't = test.assign(p=p)\ntop = t.nlargest(20, "p")\nprint(top["no_show"].mean())\n',
         hint: 'top["no_show"].mean()',
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'I flagged only the single riskiest booking. Precision 1.0! Best model ever?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, ship it.', why: 'It catches one no-show a week.' },
           { text: 'Precision can\'t be 1.0.', why: 'It can, with one correct flag.' },
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Precision at k',
-    summary: 'Precision of the top k items of a ranked list is called "precision at k". Search engines and recommendation systems live by it. Bisi\'s list has precision at 20 of 0.6.',
+    summary: 'Precision of the top k items of a ranked list is called "precision at k". Search engines and recommendation systems live by it. Beth\'s list has precision at 20 of 0.6.',
   },
   notes: 'Week 12 v0.6 at 0.5: precision 6/11 = 0.545. Top-20 list precision 12/20 = 0.6. 40 flagged, 19 hit -> 0.475 ~ 0.48.',
 };

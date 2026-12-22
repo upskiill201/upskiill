@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. The label', body: 'What the question is, in plain words.', code: '<label for="venue">Venue</label>', language: 'html' },
         { title: '2. The input, with a matching id', body: 'The box. Its id matches the label\'s for.', code: '<input id="venue">', language: 'html' },
-        { title: '3. A name', body: 'name is what the answer is called when the form is sent, like venue = "Labadi Beach". It can match the id.', code: '<input id="venue" name="venue">', language: 'html' },
+        { title: '3. A name', body: 'name is what the answer is called when the form is sent, like venue = "Lakeside Beach". It can match the id.', code: '<input id="venue" name="venue">', language: 'html' },
         { title: '4. Stack and size it', body: 'Labels on their own line, boxes full width so they\'re easy to tap on a phone, and a gap between fields.', code: 'label { display: block; margin: 16px 0 4px; }\ninput { width: 100%; padding: 12px; font-size: 1rem; }', language: 'css' },
       ],
     },

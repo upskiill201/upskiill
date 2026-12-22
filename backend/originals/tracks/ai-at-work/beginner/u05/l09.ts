@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The sceptical investor',
       beats: [
-        { speaker: 'narrator', text: 'Wednesday night. Ada\'s draft: "Launch in Ghana next. Big market, partner bank ready, English-speaking."' },
+        { speaker: 'narrator', text: 'Wednesday night. Ada\'s draft: "Launch in Jamaica next. Big market, partner bank ready, English-speaking."' },
         { speaker: 'ada', text: 'Act as a sceptical investor. Here is my recommendation. What are the three biggest holes?' },
         { speaker: 'narrator', text: 'The AI: "1. You assume small shops will switch from apps they already use. Why would they? 2. No licence timeline. 3. No cost for customer support in local languages."' },
         { speaker: 'ada', text: 'Number one. I never asked why anyone would switch.' },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
           { text: 'Why would shops switch apps?', group: 0 },
           { text: 'Licence timeline unknown', group: 0 },
           { text: 'Logo might need a local twist', group: 1 },
-          { text: 'Office location in Accra', group: 1 },
+          { text: 'Office location in Kingston', group: 1 },
         ],
       },
       {
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which request finds the most useful gaps?',
         options: [
           { text: 'Is my plan good?', why: 'Invites agreement.' },
-          { text: 'Act as a busy shop owner in Accra who already uses a payments app. Read our pitch and tell me honestly why you wouldn\'t switch.' },
+          { text: 'Act as a busy shop owner in Kingston who already uses a payments app. Read our pitch and tell me honestly why you wouldn\'t switch.' },
           { text: 'Find anything wrong.', why: 'Too vague; may return trivia.' },
         ],
         answer: 1,
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
         groups: ['Assumption', 'Checked fact'],
         items: [
           { text: 'Shops will want to switch', group: 0 },
-          { text: 'The partner bank operates in Accra (their site)', group: 1 },
+          { text: 'The partner bank operates in Kingston (their site)', group: 1 },
           { text: 'Support costs will be low', group: 0 },
           { text: 'English is an official language (official sources)', group: 1 },
         ],

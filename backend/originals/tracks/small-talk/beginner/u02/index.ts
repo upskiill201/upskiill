@@ -12,7 +12,7 @@ import l10 from './l10';
 
 /**
  * Chapter 2 — Keep it going. Grace's second week: conversations that die after
- * nine seconds, Femi's follow-up secret, and the team lunch with Priya.
+ * nine seconds, Finn's follow-up secret, and the team lunch with Priya.
  * Outline: docs/originals/small-talk-outline.md.
  */
 const unit: OriginalUnit = {

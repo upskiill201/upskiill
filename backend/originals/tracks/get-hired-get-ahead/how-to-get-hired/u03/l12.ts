@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>2. Plan the journey with spare time.</strong> Aim to arrive about 10–15 minutes early, and plan for traffic. Clinton checks the bus from Buea to Douala and books the one that arrives an hour early. He\'ll wait at a café.</p>',
+      html: '<p><strong>2. Plan the journey with spare time.</strong> Aim to arrive about 10–15 minutes early, and plan for traffic. Clinton checks the bus from Eugene to Portland and books the one that arrives an hour early. He\'ll wait at a café.</p>',
     },
     {
       kind: 'text',
@@ -79,11 +79,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'I don\'t know what to wear for Njangi Pay. Suit? Jeans?',
+        message: 'I don\'t know what to wear for Penny Pay. Suit? Jeans?',
         options: [
           { text: 'My party shirt.', why: 'A little smarter than the team.' },
           { text: 'Borrow an expensive suit I can\'t move in.', why: 'Clean and comfortable beats expensive.' },
-          { text: 'I\'ll ask Brenda or Tchami what the team wears, and go a little smarter than that.' },
+          { text: 'I\'ll ask Brenda or Chandler what the team wears, and go a little smarter than that.' },
         ],
         answer: 2,
       },

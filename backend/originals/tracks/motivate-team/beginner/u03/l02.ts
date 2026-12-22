@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Rewards can backfire',
-  summary: 'Folake loves Bisi\'s script. "Let\'s pay ₦5,000 for every script improvement anyone makes!" It sounds generous. Miracle has a strange feeling it might ruin the thing that made Bisi do it in the first place. Myth or fact?',
+  summary: 'Freya loves Beth\'s script. "Let\'s pay $50 for every script improvement anyone makes!" It sounds generous. Miracle has a strange feeling it might ruin the thing that made Beth do it in the first place. Myth or fact?',
   minutes: 11,
   outcomes: [
     'Know when rewards help and when they backfire',
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         { text: 'Expected, "do this, get that" rewards can reduce interest in tasks people already enjoy.', isFact: true, explain: 'Fact. A review of 128 experiments by Edward Deci, Richard Koestner and Richard Ryan (1999) found that expected, tangible rewards tied to doing an interesting task tended to reduce people\'s own interest in it.' },
         { text: 'Rewards never work.', isFact: false, explain: 'Myth. Rewards can work well for routine, boring tasks, and for quantity. A review by Christopher Cerasoli and colleagues (2014) found that incentives were better at predicting quantity of work, while intrinsic motivation was better at predicting quality.' },
         { text: 'Unexpected thanks after the fact is less likely to backfire.', isFact: true, explain: 'Fact, broadly. Surprise recognition ("that script was brilliant, here\'s lunch on me") tends to feel like appreciation, not payment, so it doesn\'t turn the work into a transaction.' },
-        { text: 'Bisi rewrote the script mainly because she wanted a bonus.', isFact: false, explain: 'Myth. She did it because she cared about the nurses and had ideas nobody let her try. Paying per script risks replacing that reason with a price.' },
+        { text: 'Beth rewrote the script mainly because she wanted a bonus.', isFact: false, explain: 'Myth. She did it because she cared about the nurses and had ideas nobody let her try. Paying per script risks replacing that reason with a price.' },
       ],
     },
     {
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Myth or fact: the ₦5,000-per-script idea.',
+    scenario: 'Myth or fact: the $50-per-script idea.',
     items: [
       {
         kind: 'mcq',
@@ -55,11 +55,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'folake',
-        message: '₦5,000 per script improvement! Generous, right?',
+        message: '$50 per script improvement! Generous, right?',
         prompt: 'Miracle\'s best reply?',
         options: [
-          { text: 'Generous, yes. But research says paying for things people already love can make them care less. Could we thank Bisi publicly and give her ownership instead?' },
-          { text: 'Great idea!', why: 'Risks turning Bisi\'s care into a price.' },
+          { text: 'Generous, yes. But research says paying for things people already love can make them care less. Could we thank Beth publicly and give her ownership instead?' },
+          { text: 'Great idea!', why: 'Risks turning Beth\'s care into a price.' },
           { text: 'Money is bad.', why: 'Too simple. It depends on the task.' },
         ],
         answer: 0,
@@ -93,8 +93,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s counter-proposal. Which line repeats the risk?',
         lines: [
-          'Bisi owns the onboarding script from now on.',
-          'Anyone who suggests a change gets ₦5,000 each time.',
+          'Beth owns the onboarding script from now on.',
+          'Anyone who suggests a change gets $50 each time.',
           'We thank people at stand-up when their ideas work.',
         ],
         bug: 1,
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     title: 'Thank after, not before',
     summary: 'Next time you want to reward good work, try a specific, unexpected thank-you after it happens, instead of announcing a prize in advance.',
   },
-  notes: 'Mark R. Lepper, David Greene & Richard E. Nisbett (1973), "Undermining children\'s intrinsic interest with extrinsic reward", J. Personality & Social Psychology 28(1). Edward L. Deci, Richard Koestner & Richard M. Ryan (1999), meta-analysis of 128 studies, Psychological Bulletin 125(6). Christopher P. Cerasoli, Jessica M. Nicklin & Michael T. Ford (2014), meta-analysis, Psychological Bulletin 140(4): intrinsic motivation predicted quality; incentives predicted quantity. ₦ = Nigerian naira.',
+  notes: 'Mark R. Lepper, David Greene & Richard E. Nisbett (1973), "Undermining children\'s intrinsic interest with extrinsic reward", J. Personality & Social Psychology 28(1). Edward L. Deci, Richard Koestner & Richard M. Ryan (1999), meta-analysis of 128 studies, Psychological Bulletin 125(6). Christopher P. Cerasoli, Jessica M. Nicklin & Michael T. Ford (2014), meta-analysis, Psychological Bulletin 140(4): intrinsic motivation predicted quality; incentives predicted quantity. $ = Nigerian dollars.',
 };
 
 export default lesson;

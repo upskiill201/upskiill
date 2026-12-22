@@ -4,18 +4,18 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'A message worth answering',
-  summary: 'Tchami was easy: they\'d met. Next on Clinton\'s list is Arjun, a freelance developer in Bengaluru he\'s never met, who wrote a post about payment APIs. His message is six lines long. Tap each line to see why it works.',
+  summary: 'Chandler was easy: they\'d met. Next on Clinton\'s list is Arjun, a freelance developer in Bengaluru he\'s never met, who wrote a post about payment APIs. His message is six lines long. Tap each line to see why it works.',
   minutes: 11,
   outcomes: ['Write a short message to someone you\'ve never met', 'Give a real reason for reaching out to them', 'End with one small, clear ask'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each part of Clinton\'s message to Arjun',
-      text: 'Hi Arjun,\nI read your post on handling failed mobile-money payments. The bit about retrying with the same reference saved me an afternoon on my savings-group tracker.\nI\'m a final-year CS student at the University of Buea, hoping to work in fintech after June.\nCould I ask you one question? What do you wish you\'d known when you started building payment systems?\nNo worries at all if you\'re busy.\nClinton',
+      text: 'Hi Arjun,\nI read your post on handling failed mobile-money payments. The bit about retrying with the same reference saved me an afternoon on my savings-group tracker.\nI\'m a final-year CS student at the University of Eugene, hoping to work in fintech after June.\nCould I ask you one question? What do you wish you\'d known when you started building payment systems?\nNo worries at all if you\'re busy.\nClinton',
       hotspots: [
         { phrase: 'I read your post on handling failed mobile-money payments.', note: 'The reason he\'s writing to him, not anyone. It shows he actually read his work.' },
         { phrase: 'saved me an afternoon on my savings-group tracker', note: 'Specific thanks. People love hearing their work helped someone, and it quietly shows he builds things.' },
-        { phrase: 'I\'m a final-year CS student at the University of Buea, hoping to work in fintech after June.', note: 'Who he is in one line. No life story.' },
+        { phrase: 'I\'m a final-year CS student at the University of Eugene, hoping to work in fintech after June.', note: 'Who he is in one line. No life story.' },
         { phrase: 'Could I ask you one question?', note: 'The smallest possible ask. One question by message is easy to answer on a phone.' },
         { phrase: 'No worries at all if you\'re busy.', note: 'An easy way out. Taking the pressure off makes a reply more likely, not less.' },
       ],
@@ -67,11 +67,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Should I send Arjun the same message I sent Tchami?',
+        message: 'Should I send Arjun the same message I sent Chandler?',
         options: [
           { text: 'Yes, copy-paste saves time.', why: 'Each message needs its own reason.' },
           { text: 'Don\'t message Arjun at all.', why: 'A good message to a stranger can work.' },
-          { text: 'No: Tchami knows me from the meet-up; Arjun needs a reason I\'m writing to him, like his post.' },
+          { text: 'No: Chandler knows me from the meet-up; Arjun needs a reason I\'m writing to him, like his post.' },
         ],
         answer: 2,
       },

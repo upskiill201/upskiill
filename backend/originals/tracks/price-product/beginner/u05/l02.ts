@@ -17,9 +17,9 @@ const lesson: OriginalLesson = {
       title: 'Five rules for a clear price list',
       steps: [
         { title: '1. Say what\'s included', body: '"A bag: up to 12 items, washed, dried and folded." Then nobody argues about a 13th shirt.' },
-        { title: '2. Show every fee up front', body: 'The hill fee goes next to the prices, not in a message after booking: "Hill hostels +500, rain or shine."' },
-        { title: '3. Show the total before they pay', body: 'When a hill student books Standard, the reply says "2,300 FCFA total" before they send money.' },
-        { title: '4. Include your own costs', body: 'Mobile Money fees are Clinton\'s cost, already inside the price. No "+ transaction fee" at the end.' },
+        { title: '2. Show every fee up front', body: 'The hill fee goes next to the prices, not in a message after booking: "Hill hostels +5, rain or shine."' },
+        { title: '3. Show the total before they pay', body: 'When a hill student books Standard, the reply says "$23 total" before they send money.' },
+        { title: '4. Include your own costs', body: 'Mobile payment fees are Clinton\'s cost, already inside the price. No "+ transaction fee" at the end.' },
         { title: '5. Write the rules once, clearly', body: 'Plan rollover, what happens if a bag is late, how to cancel. One short list, the same for everyone.' },
       ],
     },
@@ -39,8 +39,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A hill student books Standard. What total should the reply show, in FCFA?',
-        answers: ['2300', '2,300'],
+        prompt: 'A hill student books Standard. What total should the reply show, in dollars?',
+        answers: ['23'],
         placeholder: 'A number',
       },
       {
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         prompt: 'Clear or hidden?',
         groups: ['Clear', 'Hidden'],
         items: [
-          { text: '"Hill hostels +500" on the price list', group: 0 },
+          { text: '"Hill hostels +5" on the price list', group: 0 },
           { text: '"+ transaction fee" added at payment', group: 1 },
           { text: '"Up to 12 items" on the card', group: 0 },
           { text: 'Extra charge for a 13th item, mentioned on Sunday', group: 1 },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Who pays the Mobile Money fees on the new card?',
+        prompt: 'Who pays the mobile payment fees on the new card?',
         options: [
           { text: 'The customer, added at the end', why: 'That would be a hidden fee.' },
           { text: 'Mama Rose', why: 'They\'re Clinton\'s cost.' },
@@ -107,10 +107,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of this draft price list breaks a rule?',
         lines: [
-          'Standard: 1,800 a bag (up to 12 items).',
-          'Hill hostels: +500, rain or shine.',
+          'Standard: 18 a bag (up to 12 items).',
+          'Hill hostels: +5, rain or shine.',
           'Small extra charges may apply.',
-          'Plan: 6,400 a month, one unused bag rolls over.',
+          'Plan: 64 a month, one unused bag rolls over.',
         ],
         bug: 2,
         fix: 'Delete it, or list exactly what they are.',
@@ -118,8 +118,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A hill student books Express. 2,500 + 500. What total should the reply show, in FCFA?',
-        answers: ['3000', '3,000'],
+        prompt: 'A hill student books Express. 25 + 5. What total should the reply show, in dollars?',
+        answers: ['30'],
         placeholder: 'A number',
       },
     ],

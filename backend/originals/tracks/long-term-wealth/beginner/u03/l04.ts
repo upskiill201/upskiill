@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'The rule of 72',
-  summary: 'A trick Folake does in her head: how long until money doubles? Divide 72 by the growth rate. Three cards, and suddenly long-term numbers make sense.',
+  summary: 'A trick Freya does in her head: how long until money doubles? Divide 72 by the growth rate. Three cards, and suddenly long-term numbers make sense.',
   minutes: 10,
   outcomes: [
     'Use the rule of 72 to estimate doubling time',

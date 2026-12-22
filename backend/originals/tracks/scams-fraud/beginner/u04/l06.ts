@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 6. Before/After: Femi's aunt and the "wrong transfer". */
+/** Chapter 4 · Lesson 6. Before/After: Finn's aunt and the "wrong transfer". */
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'The "wrong transfer"',
-  summary: 'Femi\'s aunt in Lagos gets a text: "₦85,000 credited", then a call from a stranger: "I sent it to you by mistake, please send it back." She does. There was never any money. Before and after: what happened, and what she\'ll do next time.',
+  summary: 'Finn\'s aunt in Boston gets a text: "$850 credited", then a call from a stranger: "I sent it to you by mistake, please send it back." She does. There was never any money. Before and after: what happened, and what she\'ll do next time.',
   minutes: 11,
   outcomes: [
     'Recognise fake-credit and "reversal" scams',
@@ -14,10 +14,10 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Aunty Bimpe: last time and next time',
+      title: 'Aunt Bianca: last time and next time',
       before: {
         label: 'What happened',
-        text: 'SMS: "Credit alert: ₦85,000 from O. ADEYEMI"\nA call minutes later: a polite, panicked man, "Ma, I sent school fees to your number by mistake!"\nShe felt sorry for him and sent ₦85,000 back\nThe SMS was fake, sent from an ordinary number\nHer real balance never went up\nLoss: ₦85,000',
+        text: 'SMS: "Credit alert: $850 from O. ROMANO"\nA call minutes later: a polite, panicked man, "Ma, I sent school fees to your number by mistake!"\nShe felt sorry for him and sent $850 back\nThe SMS was fake, sent from an ordinary number\nHer real balance never went up\nLoss: $850',
       },
       after: {
         label: 'What she\'ll do next time',
@@ -102,8 +102,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many naira did Aunty Bimpe lose?',
-        answers: ['85000', '85,000', '₦85,000', '₦85000'],
+        prompt: 'How many dollars did Aunt Bianca lose?',
+        answers: ['850', '$850'],
         placeholder: 'A number',
       },
       {
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Aunty Bimpe\'s new routine.',
+        prompt: 'Order Aunt Bianca\'s new routine.',
         lines: ['Ignore the SMS', 'Check the real balance herself', 'If no money: block the number', 'If real money: tell the bank'],
       },
       {
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     title: 'Fake alerts everywhere',
     summary: 'Fake credit alert scams are widely reported in Nigeria, Ghana, Kenya and elsewhere with mobile money and bank SMS alerts. Banks and mobile money providers regularly warn customers to confirm balances in the app or with official codes.',
   },
-  notes: 'Fake credit alert / reversal scams: widely reported (e.g. Nigerian and Ghanaian banks\' customer warnings). Aunty Bimpe narrated (Femi\'s aunt). No banks or providers named.',
+  notes: 'Fake credit alert / reversal scams: widely reported (e.g. Nigerian and Ghanaian banks\' customer warnings). Aunt Bimpe narrated (Finn\'s aunt). No banks or providers named.',
 };
 
 export default lesson;

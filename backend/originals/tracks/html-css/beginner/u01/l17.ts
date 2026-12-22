@@ -12,24 +12,24 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Ten seconds',
       beats: [
-        { speaker: 'narrator', text: 'Tuesday night. Clinton sends Kofi a screen recording: he types "make me a music website" into an AI chatbot, and a whole page of code appears.' },
+        { speaker: 'narrator', text: 'Tuesday night. Clinton sends Niko a screen recording: he types "make me a music website" into an AI chatbot, and a whole page of code appears.' },
         { speaker: 'clinton', text: 'Ten seconds, bro. Why are you learning tags like it\'s 1991?' },
-        { speaker: 'narrator', text: 'Kofi tries it. The page looks okay. Then he tries to change the gig date and has no idea which line to touch. Then he spots that the AI wrote "Mensah Beats" with a heading tag that doesn\'t exist.' },
+        { speaker: 'narrator', text: 'Niko tries it. The page looks okay. Then he tries to change the gig date and has no idea which line to touch. Then he spots that the AI wrote "Mendes Beats" with a heading tag that doesn\'t exist.' },
         { speaker: 'miracle', text: 'AI is a brilliant tutor and a terrible replacement for understanding. If you can\'t read the code, you can\'t fix it the night before the gig. And it does make mistakes.' },
         { speaker: 'kofi', text: 'So how do I use it?' },
         { speaker: 'miracle', text: 'Ask it to explain, not to build. "What does this tag do?" "Why is my heading huge?" Then you write it, and you understand it.' },
       ],
       choice: {
-        prompt: 'What should Kofi do with AI?',
+        prompt: 'What should Niko do with AI?',
         options: [
           {
             text: 'Ask it to explain things he\'s stuck on, then write the code himself.',
-            outcome: 'Kofi asks why his paragraph is inside his heading. The AI explains the missing closing tag. He fixes it himself, and now he\'ll never forget it.',
+            outcome: 'Niko asks why his paragraph is inside his heading. The AI explains the missing closing tag. He fixes it himself, and now he\'ll never forget it.',
             best: true,
           },
           {
             text: 'Let AI build the whole site and send it to the organiser.',
-            outcome: 'It works until Saturday morning, when the organiser asks for a change and Kofi can\'t find the line. Owning your code means understanding it.',
+            outcome: 'It works until Saturday morning, when the organiser asks for a change and Niko can\'t find the line. Owning your code means understanding it.',
           },
           {
             text: 'Never touch AI, it\'s cheating.',
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Check the AI\'s work',
       caption: 'This is the code Clinton\'s AI wrote. It looks fine at a glance. Look at the page: the title isn\'t a heading at all. Can you see why?',
-      code: '<header1>Mensah Beats</header1>\n<p>Music producer from Accra.</p>\n',
-      challenge: 'Fix the made-up tag so Mensah Beats becomes a real main heading.',
+      code: '<header1>Mendes Beats</header1>\n<p>Music producer from Denver.</p>\n',
+      challenge: 'Fix the made-up tag so Mendes Beats becomes a real main heading.',
     },
     {
       kind: 'callout',
@@ -52,23 +52,23 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi uses AI the honest way.',
+    scenario: 'Niko uses AI the honest way.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Fix the AI\'s made-up tag: header1 isn\'t a real HTML tag',
-        starter: '<header1>Mensah Beats</header1>\n<p>Music producer from Accra.</p>\n',
-        solution: '<h1>Mensah Beats</h1>\n<p>Music producer from Accra.</p>\n',
+        starter: '<header1>Mendes Beats</header1>\n<p>Music producer from Denver.</p>\n',
+        solution: '<h1>Mendes Beats</h1>\n<p>Music producer from Denver.</p>\n',
         hint: 'The main heading tag is h1. Change both tags.',
         checks: [
-          { message: 'A real main heading that says Mensah Beats', dom: { selector: 'h1', text: 'Mensah Beats' } },
+          { message: 'A real main heading that says Mendes Beats', dom: { selector: 'h1', text: 'Mendes Beats' } },
           { message: 'The paragraph is still there', dom: { selector: 'p', text: 'Music producer' } },
         ],
       },
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which question to AI helps Kofi LEARN?',
+        prompt: 'Which question to AI helps Niko LEARN?',
         options: [
           { text: '"Build my whole website."', why: 'He\'d get a page, but learn nothing, and couldn\'t fix it later.' },
           { text: '"Why does my paragraph show up inside my heading?"' },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'The AI wrote this. Tap the line that\'s wrong.',
         language: 'html',
-        lines: ['<h1>Mensah Beats</h1>', '<p>Next gig: Saturday</p>', '<paragraph>Book me for your event.</paragraph>'],
+        lines: ['<h1>Mendes Beats</h1>', '<p>Next gig: Saturday</p>', '<paragraph>Book me for your event.</paragraph>'],
         bug: 2,
         fix: '<p>Book me for your event.</p>',
         explanation: 'There\'s no paragraph tag. It\'s p. AI makes confident mistakes, so read what it gives you.',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         from: 'clinton',
         message: 'So you\'re saying AI is useless?',
         options: [
-          { text: 'Yes, totally useless.', why: 'That\'s not what Kofi learned. AI is a great tutor.' },
+          { text: 'Yes, totally useless.', why: 'That\'s not what Niko learned. AI is a great tutor.' },
           { text: 'Yes, and it\'ll steal your job.', why: 'Not the point here. The point is how to learn with it.' },
           { text: 'No, it\'s a great tutor. I just need to understand the code myself, so I can fix it.' },
         ],
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why does Kofi still need to understand HTML if AI can write it?',
+        prompt: 'Why does Niko still need to understand HTML if AI can write it?',
         options: [
           { text: 'To check AI\'s code and fix his site himself, any time' },
           { text: 'He doesn\'t, AI never makes mistakes', why: 'It just wrote header1 and paragraph, two tags that don\'t exist.' },
@@ -143,11 +143,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Fix both of the AI\'s made-up tags',
-        starter: '<header1>Mensah Beats</header1>\n<paragraph>Book me for your event.</paragraph>\n',
-        solution: '<h1>Mensah Beats</h1>\n<p>Book me for your event.</p>\n',
+        starter: '<header1>Mendes Beats</header1>\n<paragraph>Book me for your event.</paragraph>\n',
+        solution: '<h1>Mendes Beats</h1>\n<p>Book me for your event.</p>\n',
         hint: 'header1 should be h1. paragraph should be p.',
         checks: [
-          { message: 'A main heading that says Mensah Beats', dom: { selector: 'h1', text: 'Mensah Beats' } },
+          { message: 'A main heading that says Mendes Beats', dom: { selector: 'h1', text: 'Mendes Beats' } },
           { message: 'A real paragraph that says Book me', dom: { selector: 'p', text: 'Book me for your event' } },
         ],
       },

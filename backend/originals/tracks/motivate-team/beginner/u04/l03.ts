@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Recognition that lands',
-  summary: 'Miracle realises she\'s been recognising people the way she\'d want to be recognised: a big "well done" in front of everyone. Halima hates that. Bisi wants her boss to know. Chidi barely notices praise at all. Tey deals out the cards.',
+  summary: 'Miracle realises she\'s been recognising people the way she\'d want to be recognised: a big "well done" in front of everyone. Yasmin hates that. Beth wants her boss to know. Cyrus barely notices praise at all. Tey deals out the cards.',
   minutes: 11,
   outcomes: [
     'Make recognition specific, timely and personal',
@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 1: Specific</h3><p>\"Nineteen clinics this week, and two of them were the Ogun ones nobody could crack.\" Not \"great job\".</p><h3>Card 2: Soon</h3><p>Friday's stand-up, not the quarterly review. The closer to the moment, the more it means.</p><h3>Card 3: Their way</h3><p>Bisi: in front of Folake. Halima: a private message. Chidi: a harder problem. Ask in a one-to-one: \"How do you like to be thanked?\"</p>",
+      html: "<h3>Card 1: Specific</h3><p>\"Nineteen clinics this week, and two of them were the Vermont ones nobody could crack.\" Not \"great job\".</p><h3>Card 2: Soon</h3><p>Friday's stand-up, not the quarterly review. The closer to the moment, the more it means.</p><h3>Card 3: Their way</h3><p>Beth: in front of Freya. Yasmin: a private message. Cyrus: a harder problem. Ask in a one-to-one: \"How do you like to be thanked?\"</p>",
     },
     {
       kind: 'text',
-      html: "<h3>Card 4: Effort and growth too</h3><p>Emmanuel's four clinics included Dr Bello's, the hardest login bug in Abeokuta. Recognise the hard ones and the improvement, not only the biggest number.</p><h3>Card 5: Peers, not just the boss</h3><p>Recognition from colleagues can matter as much as from managers. A two-minute \"shout-outs\" round at Friday stand-up, where anyone can thank anyone, spreads it.</p><h3>Card 6: Never as a sandwich</h3><p>\"Great clinics, but you need to answer faster\" turns praise into a warning. Keep recognition on its own.</p>",
+      html: "<h3>Card 4: Effort and growth too</h3><p>Emmanuel's four clinics included Dr Bruno's, the hardest login bug in Salem. Recognise the hard ones and the improvement, not only the biggest number.</p><h3>Card 5: Peers, not just the boss</h3><p>Recognition from colleagues can matter as much as from managers. A two-minute \"shout-outs\" round at Friday stand-up, where anyone can thank anyone, spreads it.</p><h3>Card 6: Never as a sandwich</h3><p>\"Great clinics, but you need to answer faster\" turns praise into a warning. Keep recognition on its own.</p>",
     },
     {
       kind: 'check',
@@ -42,11 +42,11 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Which recognition lands best for Bisi?',
+        prompt: 'Which recognition lands best for Beth?',
         options: [
           { text: '"Great job, everyone!"', why: 'Too vague, and too shared.' },
           { text: 'A thank-you in the quarterly review', why: 'Too late.' },
-          { text: '"Nineteen clinics, including the two Ogun ones nobody could crack," said in front of Folake' },
+          { text: '"Nineteen clinics, including the two Vermont ones nobody could crack," said in front of Freya' },
         ],
         answer: 2,
       },
@@ -57,18 +57,18 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Specific, the same day', group: 0 },
           { text: '"Great job, team!"', group: 1 },
-          { text: 'A private note for Halima', group: 0 },
+          { text: 'A private note for Yasmin', group: 0 },
           { text: 'Praise with a "but" attached', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'emmanuel',
-        message: 'I only did four clinics. Bisi did nineteen.',
+        message: 'I only did four clinics. Beth did nineteen.',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Yes, you need to catch up.', why: 'He just showed you he cares. Recognise the hard one.' },
-          { text: 'One of your four was Dr Bello: the hardest login bug in Abeokuta. Nobody else had cracked it. That counts.' },
+          { text: 'One of your four was Dr Bruno: the hardest login bug in Salem. Nobody else had cracked it. That counts.' },
           { text: 'It\'s not a competition.', why: 'True, but it skips what he did well.' },
         ],
         answer: 1,
@@ -83,9 +83,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to how they like to be thanked.',
         pairs: [
-          ['Bisi', 'In front of Folake'],
-          ['Halima', 'A private message'],
-          ['Chidi', 'A harder problem'],
+          ['Beth', 'In front of Freya'],
+          ['Yasmin', 'A private message'],
+          ['Cyrus', 'A harder problem'],
         ],
       },
       {
@@ -102,12 +102,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s Friday recognition. Which line is a sandwich?',
         lines: [
-          'Bisi: 19 clinics, including the two Ogun ones.',
-          'Halima: brilliant Kano week, but your notes need to be shorter.',
-          'Emmanuel: cracked Dr Bello\'s login.',
+          'Beth: 19 clinics, including the two Vermont ones.',
+          'Yasmin: brilliant Iowa week, but your notes need to be shorter.',
+          'Emmanuel: cracked Dr Bruno\'s login.',
         ],
         bug: 1,
-        fix: 'Halima: three Kano clinics live in Hausa, and two nurses trained.',
+        fix: 'Yasmin: three Iowa clinics live in Spanish, and two nurses trained.',
         explanation: 'A "but" turns the praise into a warning. Give feedback separately.',
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Telling your manager',
-  summary: 'Clinton\'s plan points towards product. Ngozi is an engineering manager who just promoted him to Developer. Will she feel betrayed? Tey helps him see why telling her is usually the smart move.',
+  summary: 'Clinton\'s plan points towards product. Naomi is an engineering manager who just promoted him to Developer. Will she feel betrayed? Tey helps him see why telling her is usually the smart move.',
   minutes: 11,
   outcomes: ['Decide whether to share your plan with your manager', 'Frame it so it helps the team', 'Ask for specific support'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Many people hide their plans from their manager, afraid it looks disloyal. What do you think happens if Ngozi finds out later?',
+          tey: 'Many people hide their plans from their manager, afraid it looks disloyal. What do you think happens if Naomi finds out later?',
           replies: ['She\'d feel surprised', 'She\'d feel hurt'],
         },
         {
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton tells Ngozi about his plan.',
+    scenario: 'Clinton tells Naomi about his plan.',
     items: [
       {
         kind: 'mcq',
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick Clinton\'s best opening.',
         from: 'clinton',
-        message: 'What do I say to Ngozi?',
+        message: 'What do I say to Naomi?',
         options: [
           { text: '"I\'m leaving engineering."', why: 'He hasn\'t decided; frame it as growth.' },
           { text: 'Say nothing for a year.', why: 'Hidden plans cause surprises.' },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the line that worries Ngozi unnecessarily.',
+        prompt: 'Tap the line that worries Naomi unnecessarily.',
         lines: ['I\'m drawn to product.', 'I\'ll probably stop caring about my current work.', 'Could I take one research task?'],
         bug: 1,
         explanation: 'Commit to current work; that makes the experiment easy to support.',
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'If Ngozi says no, what has Clinton learned?',
+        prompt: 'If Naomi says no, what has Clinton learned?',
         options: [
           { text: 'Something useful about his options here' },
           { text: 'That he\'s a failure', why: 'He\'s learned about options.' },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Who is Njangi Pay\'s product manager? (one word)',
+        prompt: 'Who is Penny Pay\'s product manager? (one word)',
         answers: ['aicha', 'aïcha'],
         placeholder: 'A name',
       },

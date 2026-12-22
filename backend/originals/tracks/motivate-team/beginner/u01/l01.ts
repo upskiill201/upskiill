@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The third manager',
-  summary: 'Week 1, Monday, Lagos. Miracle, a developer, is now leading Afiya\'s Clinic Success team: five people, the lowest morale in the company, eight weeks before 300 clinics go live. Her first stand-up. Bisi smiles: "Welcome. You\'re our third manager in two years."',
+  summary: 'Week 1, Monday, Boston. Miracle, a developer, is now leading Afiya\'s Clinic Success team: five people, the lowest morale in the company, eight weeks before 300 clinics go live. Her first stand-up. Beth smiles: "Welcome. You\'re our third manager in two years."',
   minutes: 11,
   outcomes: [
     'See what low motivation really looks like in a team',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Week 1, Monday, 9:00 a.m.',
       beats: [
         { speaker: 'bisi', text: 'Welcome! You\'re our third manager in two years. The last one lasted four months. We have a sweepstake.' },
-        { speaker: 'narrator', text: 'Chidi is looking at his phone. Halima is taking notes nobody asked for. Emmanuel is eating chin chin. On the wall, last quarter\'s team survey: "I feel motivated at work: 2.1 out of 5."' },
+        { speaker: 'narrator', text: 'Cyrus is looking at his phone. Yasmin is taking notes nobody asked for. Emmanuel is eating pretzels. On the wall, last quarter\'s team survey: "I feel motivated at work: 2.1 out of 5."' },
         { speaker: 'folake', text: '(passing by, quietly to Miracle) Eight weeks to rollout. Buy them pizza on Friday. Morale is a pizza problem.' },
       ],
       choice: {
@@ -30,10 +30,10 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Give a big motivational speech about the rollout.',
-            outcome: 'Bisi has heard two of those already. She mouths the words along with Miracle, quietly, and Emmanuel snorts.',
+            outcome: 'Beth has heard two of those already. She mouths the words along with Miracle, quietly, and Emmanuel snorts.',
           },
           {
-            text: 'Buy pizza on Friday, as Folake said.',
+            text: 'Buy pizza on Friday, as Freya said.',
             outcome: 'Everyone enjoys the pizza. On Monday, the survey would still say 2.1.',
           },
         ],
@@ -117,9 +117,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to the team.',
         pairs: [
-          ['Bisi', 'First support hire, 4 years in'],
-          ['Chidi', 'Top performer, bored'],
-          ['Halima', 'Newest, a former nurse'],
+          ['Beth', 'First support hire, 4 years in'],
+          ['Cyrus', 'Top performer, bored'],
+          ['Yasmin', 'Newest, a former nurse'],
         ],
       },
       {

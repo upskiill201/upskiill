@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'The v2.0 stylesheet',
-  summary: 'Miracle asks Kofi to explain his own style.css, top to bottom, before it goes live. He finds it\'s in layers, each one from a different chapter. Tap each part.',
+  summary: 'Miracle asks Niko to explain his own style.css, top to bottom, before it goes live. He finds it\'s in layers, each one from a different chapter. Tap each part.',
   minutes: 11,
   outcomes: ['Read a complete stylesheet in sensible layers', 'Say what each layer is for', 'Spot where a new rule belongs'],
   learn: [
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Layers in action',
       caption: 'A short version of the stylesheet. Make the preview narrow and wide.',
-      code: '<style>\n  /* 1. Base */\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  a { color: #FFC83D; }\n  /* 2. Layout */\n  main { padding: 16px; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; }\n  .gallery img { width: 100%; height: auto; border-radius: 12px; }\n  /* 3. Components */\n  .button { display: inline-block; margin-top: 16px; padding: 12px 24px; background-color: #FF9600; color: #14213D; border-radius: 999px; text-decoration: none; font-weight: bold; transition: transform 0.15s ease-out; }\n  .button:hover { transform: translateY(-2px); }\n  /* 4. Motion */\n  @media (prefers-reduced-motion: reduce) { * { transition: none; } }\n  /* 5. Bigger screens */\n  @media (min-width: 768px) { main { max-width: 960px; margin: 0 auto; } }\n</style>\n<main>\n  <h1>Mensah Beats</h1>\n  <section class="gallery">\n    <img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400">\n    <img src="cover-2.png" alt="Kente Code cover" width="400" height="400">\n    <img src="cover-3.png" alt="Labadi Waves cover" width="400" height="400">\n  </section>\n  <a class="button" href="book.html">Book Kofi</a>\n</main>\n',
+      code: '<style>\n  /* 1. Base */\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  a { color: #FFC83D; }\n  /* 2. Layout */\n  main { padding: 16px; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; }\n  .gallery img { width: 100%; height: auto; border-radius: 12px; }\n  /* 3. Components */\n  .button { display: inline-block; margin-top: 16px; padding: 12px 24px; background-color: #FF9600; color: #14213D; border-radius: 999px; text-decoration: none; font-weight: bold; transition: transform 0.15s ease-out; }\n  .button:hover { transform: translateY(-2px); }\n  /* 4. Motion */\n  @media (prefers-reduced-motion: reduce) { * { transition: none; } }\n  /* 5. Bigger screens */\n  @media (min-width: 768px) { main { max-width: 960px; margin: 0 auto; } }\n</style>\n<main>\n  <h1>Mendes Beats</h1>\n  <section class="gallery">\n    <img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400">\n    <img src="cover-2.png" alt="Silk Code cover" width="400" height="400">\n    <img src="cover-3.png" alt="Lakeside Waves cover" width="400" height="400">\n  </section>\n  <a class="button" href="book.html">Book Niko</a>\n</main>\n',
       challenge: 'Add a footer style in the right layer.',
     },
     {

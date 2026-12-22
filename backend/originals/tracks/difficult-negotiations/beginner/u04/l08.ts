@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'How to walk away well',
-  summary: 'Arjun has decided: if Friday stays at £35,000, he\'ll decline. Grace helps him write a walk-away that\'s honest, polite, and leaves the door wide open.',
+  summary: 'Arjun has decided: if Friday stays at $35,000, he\'ll decline. Grace helps him write a walk-away that\'s honest, polite, and leaves the door wide open.',
   minutes: 12,
   outcomes: [
     'Decline a deal without burning the bridge',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>A good walk-away has five parts. Arjun\'s draft for Friday:</p><table><tr><th>Part</th><th>Arjun\'s words</th></tr><tr><td>Thanks</td><td>"Thank you for the time you and Ms Okafor-Lane have put into this."</td></tr><tr><td>The decision, clearly</td><td>"At £35,000 we can\'t take on phase one, so we\'ll have to decline."</td></tr><tr><td>The honest reason</td><td>"It doesn\'t cover the team and the till integration for 12 weeks."</td></tr><tr><td>The open door</td><td>"If a price around £40,000 becomes possible, or the scope changes, we\'d love to talk again."</td></tr><tr><td>Goodwill</td><td>"Either way, good luck with the spring launch."</td></tr></table><p><strong>Mistakes to avoid:</strong> walking away angrily, walking away as a bluff you\'d reverse, blaming them, or going silent. Each one closes a door you might want open.</p>',
+      html: '<p>A good walk-away has five parts. Arjun\'s draft for Friday:</p><table><tr><th>Part</th><th>Arjun\'s words</th></tr><tr><td>Thanks</td><td>"Thank you for the time you and Ms Osborne-Lane have put into this."</td></tr><tr><td>The decision, clearly</td><td>"At $35,000 we can\'t take on phase one, so we\'ll have to decline."</td></tr><tr><td>The honest reason</td><td>"It doesn\'t cover the team and the till integration for 12 weeks."</td></tr><tr><td>The open door</td><td>"If a price around $40,000 becomes possible, or the scope changes, we\'d love to talk again."</td></tr><tr><td>Goodwill</td><td>"Either way, good luck with the spring launch."</td></tr></table><p><strong>Mistakes to avoid:</strong> walking away angrily, walking away as a bluff you\'d reverse, blaming them, or going silent. Each one closes a door you might want open.</p>',
     },
     {
       kind: 'callout',
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Decision', '"We\'ll have to decline."'],
           ['Reason', '"It doesn\'t cover the team for 12 weeks."'],
-          ['Open door', '"If around £40,000 becomes possible..."'],
+          ['Open door', '"If around $40,000 becomes possible..."'],
           ['Goodwill', '"Good luck with the spring launch."'],
         ],
       },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'The open door.',
-        template: '"If a price around £40,000 becomes [[1]], we\'d love to talk [[2]]."',
+        template: '"If a price around $40,000 becomes [[1]], we\'d love to talk [[2]]."',
         blanks: [['possible'], ['again']],
         distractors: ['illegal', 'never'],
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of the walk-away email closes the door?',
         lines: [
           'Thank you for your time.',
-          'At £35,000 we\'ll have to decline.',
+          'At $35,000 we\'ll have to decline.',
           'Please don\'t contact us again about this.',
           'Good luck with the spring launch.',
         ],
@@ -105,8 +105,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'In the open door, about what price does Arjun mention, in pounds?',
-        answers: ['40000', '40,000', '£40,000'],
+        prompt: 'In the open door, about what price does Arjun mention, in dollars?',
+        answers: ['40000', '40,000', '$40,000'],
         placeholder: 'A number',
       },
       {

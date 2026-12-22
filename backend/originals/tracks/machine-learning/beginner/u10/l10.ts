@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Folake\'s slide says "What causes no-shows". What should it say?',
+        prompt: 'Freya\'s slide says "What causes no-shows". What should it say?',
         options: [
           { text: 'Keep it', why: 'Importance isn\'t cause.' },
           { text: '"What doesn\'t matter"', why: 'It shows what helps prediction.' },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which statement is wrong?',
-        lines: ['The forest\'s top clue is past misses.', 'Distance partly stands in for Gumel.', 'Reminders barely matter because their importance is 0.13.'],
+        lines: ['The forest\'s top clue is past misses.', 'Distance partly stands in for Dover.', 'Reminders barely matter because their importance is 0.13.'],
         bug: 2,
         fix: 'Reminder patients miss far less; importance just favours many-valued features.',
         explanation: '12.4% vs 26.2%: hardly "barely matters".',
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'How would you title Folake\'s chart so nobody misreads it?',
+    prompt: 'How would you title Freya\'s chart so nobody misreads it?',
     starters: ['I\'d call it...'],
   },
   notes: 'Checkpoint for Chapter 10 lessons 6-9. RF importance sms 0.131; no-reminder no-show rate 0.262; unlimited tree weeks 1-9 -> 10-11 1615 minutes.',

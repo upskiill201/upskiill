@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'So should I wait for Ngozi to promote me when she thinks I\'m ready?',
+        message: 'So should I wait for Naomi to promote me when she thinks I\'m ready?',
         options: [
           { text: 'Yes, just wait.', why: 'Make her case easy.' },
           { text: 'Ask every week.', why: 'Build evidence instead.' },

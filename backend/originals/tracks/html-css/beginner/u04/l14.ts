@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Choosing a font',
-  summary: 'The default font makes Mensah Beats look like a school report. Kofi wants something rounder and more modern. Here\'s how font-family works, and why every font choice needs a backup.',
+  summary: 'The default font makes Mendes Beats look like a school report. Niko wants something rounder and more modern. Here\'s how font-family works, and why every font choice needs a backup.',
   minutes: 12,
   outcomes: ['Set a font with font-family', 'Write a font stack with fallbacks', 'Tell serif from sans-serif fonts'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Two fonts, one page',
       caption: 'A serif heading and a sans-serif body. Each has a backup.',
-      code: '<style>\n  body { font-family: Verdana, Arial, sans-serif; }\n  h1 { font-family: Georgia, serif; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Beats from Accra, made late at night.</p>\n',
+      code: '<style>\n  body { font-family: Verdana, Arial, sans-serif; }\n  h1 { font-family: Georgia, serif; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Beats from Denver, made late at night.</p>\n',
       challenge: 'Change the heading to font-family: "Trebuchet MS", sans-serif;',
     },
     {
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Mensah Beats gets a new font.',
+    scenario: 'Mendes Beats gets a new font.',
     items: [
       {
         kind: 'orderLines',
@@ -43,8 +43,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give the whole page the font stack Verdana, Arial, sans-serif',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n<p>Beats from Accra.</p>\n',
-        solution: '<style>\n  body { font-family: Verdana, Arial, sans-serif; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Beats from Accra.</p>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n<p>Beats from Denver.</p>\n',
+        solution: '<style>\n  body { font-family: Verdana, Arial, sans-serif; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Beats from Denver.</p>\n',
         hint: 'body { font-family: Verdana, Arial, sans-serif; }',
         checks: [
           { message: 'The page has the font stack', dom: { selector: 'body', style: 'font-family', styleValue: 'Verdana, Arial, sans-serif' } },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Fair. I\'ll keep two: one for headings, one for everything else.' },
           { text: 'More fonts, more style.', why: 'Two is usually plenty.' },
-          { text: 'I\'ll use eight.', why: 'Efua would leave the chat.' },
+          { text: 'I\'ll use eight.', why: 'Emma would leave the chat.' },
         ],
         answer: 0,
       },

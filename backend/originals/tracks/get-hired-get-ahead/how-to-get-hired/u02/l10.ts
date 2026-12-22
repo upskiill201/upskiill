@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 2 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: Mrs Ewane checks in. */
+/** Level 2 · Chapter 2 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: Mrs Evans checks in. */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Checkpoint: Mrs Ewane checks in',
-  summary: 'Mrs Ewane asks every student with a placement to come in for ten minutes. "So, Mr Clinton. Are you useful, or just present?" Then the quiz. Briefs, questions, updates, and busy versus useful.',
+  title: 'Checkpoint: Mrs Evans checks in',
+  summary: 'Mrs Evans asks every student with a placement to come in for ten minutes. "So, Mr Clinton. Are you useful, or just present?" Then the quiz. Briefs, questions, updates, and busy versus useful.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Read a brief and agree what "done" means', 'Ask good questions and give clear updates', 'Show what changed, not how busy you were'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Ten minutes',
       beats: [
-        { speaker: 'narrator', text: 'The careers office. Mrs Ewane has a list of every student with a placement, and a pen.' },
+        { speaker: 'narrator', text: 'The careers office. Mrs Evans has a list of every student with a placement, and a pen.' },
         { speaker: 'ewane', text: 'So, Mr Clinton. Are you useful, or just present?' },
         { speaker: 'clinton', text: 'One driver confirmed 23 deliveries with no data last Saturday.' },
         { speaker: 'ewane', text: 'Useful, then. Let us make sure you know why.' },
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint 2: Mrs Ewane\'s quiz.',
+    scenario: 'Checkpoint 2: Mrs Evans\'s quiz.',
     items: [
       {
         kind: 'orderLines',
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best answer to Mrs Ewane.',
+        prompt: 'Pick the best answer to Mrs Evans.',
         from: 'ewane',
         message: 'Give me your Friday update in four parts.',
         options: [
@@ -84,13 +84,13 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Three drivers using it for a full week' },
           { text: 'Code finished', why: 'Done means real use.' },
-          { text: 'Mr Tamba smiles', why: 'Three drivers, one week.' },
+          { text: 'Mr Tanner smiles', why: 'Three drivers, one week.' },
         ],
         answer: 0,
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Mrs Ewane\'s board.',
+        prompt: 'Complete Mrs Evans\'s board.',
         template: 'Read the [[1]]. Try, then [[2]]. Show what [[3]].',
         blanks: [['brief'], ['ask'], ['changed']],
         distractors: ['news', 'hide', 'cost'],

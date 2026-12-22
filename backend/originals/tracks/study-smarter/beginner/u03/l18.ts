@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: "Clinton asks an AI to fill a gap in his Biology notes. It writes: \"All enzymes work best at exactly 37°C.\" He doesn't mark it as AI. It sounds right." },
         { speaker: 'narrator', text: 'David borrows his notes. Now it is in two folders. Clinton puts it on a revision sheet for the group chat.' },
-        { speaker: 'kofi', text: "Wait. Efua's notes say different enzymes have different best temperatures. Where did \"exactly 37\" come from?" },
+        { speaker: 'kofi', text: "Wait. Emma's notes say different enzymes have different best temperatures. Where did \"exactly 37\" come from?" },
         { speaker: 'clinton', text: "...The AI. I think. I didn't mark it." },
         { speaker: 'tey', text: "Here's the trouble with an unchecked fact: once it's in your handwriting, it feels like yours. Then it travels." },
       ],
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "I'm about to post my revision sheet in the group chat. 40 people are in it.",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Post it now, quick.', why: 'Unchecked lines would spread to 40 people.' },
           { text: 'Never share notes.', why: 'Sharing is great once it is checked.' },

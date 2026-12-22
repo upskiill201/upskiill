@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Wednesday night. Miracle shares her screen. Three applications for a graduate role at Afiya, with names changed and details invented so nobody real is shown.' },
         { speaker: 'miracle', text: 'This is my desk every week. Two minutes each. Tell me who I call for an interview, and why.' },
-        { speaker: 'clinton', text: 'Applicant A says "fluent in 5 languages, expert in AI". Applicant B has "intermediate French" and three projects. Applicant C has lots of adjectives.' },
+        { speaker: 'clinton', text: 'Applicant A says "fluent in 5 languages, expert in AI". Applicant B has "intermediate Spanish" and three projects. Applicant C has lots of adjectives.' },
         { speaker: 'miracle', text: 'And which one do you believe?' },
         { speaker: 'tey', text: 'You\'re on the hiring side now. Let\'s see everything you\'ve learned from Miracle\'s chair.' },
       ],
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Applicant B: "French: intermediate. Built 3 small projects. Currently learning testing (writing tests for my budget app)." Who\'s B?',
+        prompt: 'Applicant B: "Spanish: intermediate. Built 3 small projects. Currently learning testing (writing tests for my budget app)." Who\'s B?',
         options: [
           { text: 'Weak, because "intermediate" isn\'t fluent', why: 'Honest and improving beats an overclaim.' },
           { text: 'The most believable applicant, with honest levels, proof and a plan for the gap' },
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Applicant C\'s profile. Tap the line that\'s pure adjectives.',
-        lines: ['Final-year Economics student.', 'Dynamic, passionate, hardworking go-getter.', 'Treasurer of the student union: managed a budget of 2 million francs.'],
+        lines: ['Final-year Economics student.', 'Dynamic, passionate, hardworking go-getter.', 'Treasurer of the student union: managed a budget of $20,000.'],
         bug: 1,
         explanation: 'Four claims, no proof. The treasurer line shows more than all four adjectives.',
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each idea to the lesson where you learned it.',
         pairs: [
-          ['Honest skill levels', '"Fluent in French"?'],
+          ['Honest skill levels', '"Fluent in Spanish"?'],
           ['Growing skills worldwide', 'Skills that last'],
           ['Gap + plan + deadline', 'Your gaps are a plan'],
           ['A weekly wins note', 'Your evidence bank'],
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Complete an evidence-bank entry for Applicant C.',
-        template: 'Managed a student union [[1]] of 2 million francs; ended the year with no [[2]].',
+        template: 'Managed a student union [[1]] of $20,000; ended the year with no [[2]].',
         blanks: [['budget'], ['debt', 'overspend']],
         distractors: ['party', 'friends', 'grades'],
       },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Built 3 small projects', group: 0 },
           { text: 'Expert in AI', group: 1 },
-          { text: 'Managed a 2 million franc budget', group: 0 },
+          { text: 'Managed a $20,000 budget', group: 0 },
           { text: 'Results-driven', group: 1 },
         ],
       },

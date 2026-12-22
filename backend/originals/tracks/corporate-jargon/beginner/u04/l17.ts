@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'You don\'t need perfect English to sound professional',
-  summary: 'Zanele admits something at lunch: she rehearses every message three times because English is her third language. Remi is stunned. She\'s the most confident person on the floor.',
+  summary: 'Yuna admits something at lunch: she rehearses every message three times because English is her third language. Remi is stunned. She\'s the most confident person on the floor.',
   minutes: 12,
   outcomes: [
     'Know that clear beats perfect in work English',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Clear beats perfect',
-      html: "<p>Friday lunch. Zanele, quietly: \"English is my third language. isiZulu first, then Afrikaans at school. I rehearse every message three times. Sometimes four.\"</p><p>Remi stares. Zanele, of the drones and the kippy deck, is nervous?</p><h3>Most of the world speaks English as an extra language</h3><p>Far more people speak English as a second or additional language than as their first. In most workplaces, especially international ones, perfect native-speaker English is not the standard. <strong>Clear</strong> English is.</p><h3>What \"professional\" actually means</h3><p>Professional English is clear, polite and right for the reader. It is not perfect grammar, a particular accent, or long words. A short, clear message with one small grammar slip beats a long, perfect one nobody can follow.</p><h3>Many Englishes, all valid</h3><p>Kenyan, Nigerian, South African, Indian, British, American: each has its own words and habits. \"Kindly\", \"I'm coming\", \"revert\", \"now now\". None is wrong English. The professional skill is knowing your <em>reader's</em> English and adjusting when you need to.</p><h3>Accents are not a problem to fix</h3><p>Everyone has an accent. If people sometimes don't catch you, slow down a little and pause between ideas. That helps far more than trying to change how you sound.</p><h3>Phrases that buy you time</h3><ul><li>\"Let me think about that for a second.\"</li><li>\"Could you say that another way?\"</li><li>\"Just to check I understood: you mean...?\"</li><li>\"I'll put it in writing after the call.\"</li></ul><p>Zanele grins. \"So my 'kippy deck' was a pronunciation choice.\" Remi: \"Let's not go that far.\"</p>",
+      html: "<p>Friday lunch. Yuna, quietly: \"English is my third language. Korean first, then Japanese at school. I rehearse every message three times. Sometimes four.\"</p><p>Remi stares. Yuna, of the drones and the kippy deck, is nervous?</p><h3>Most of the world speaks English as an extra language</h3><p>Far more people speak English as a second or additional language than as their first. In most workplaces, especially international ones, perfect native-speaker English is not the standard. <strong>Clear</strong> English is.</p><h3>What \"professional\" actually means</h3><p>Professional English is clear, polite and right for the reader. It is not perfect grammar, a particular accent, or long words. A short, clear message with one small grammar slip beats a long, perfect one nobody can follow.</p><h3>Many Englishes, all valid</h3><p>Kenyan, Nigerian, South African, Indian, British, American: each has its own words and habits. \"Kindly\", \"I'm coming\", \"revert\", \"now now\". None is wrong English. The professional skill is knowing your <em>reader's</em> English and adjusting when you need to.</p><h3>Accents are not a problem to fix</h3><p>Everyone has an accent. If people sometimes don't catch you, slow down a little and pause between ideas. That helps far more than trying to change how you sound.</p><h3>Phrases that buy you time</h3><ul><li>\"Let me think about that for a second.\"</li><li>\"Could you say that another way?\"</li><li>\"Just to check I understood: you mean...?\"</li><li>\"I'll put it in writing after the call.\"</li></ul><p>Yuna grins. \"So my 'kippy deck' was a pronunciation choice.\" Remi: \"Let's not go that far.\"</p>",
     },
     {
       kind: 'check',
@@ -31,11 +31,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Friday lunch. Zanele\'s confession.',
+    scenario: 'Friday lunch. Yuna\'s confession.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Zanele\'s English has small grammar slips sometimes. Does that make her unprofessional?',
+        prompt: 'Yuna\'s English has small grammar slips sometimes. Does that make her unprofessional?',
         options: [
           { text: 'Yes, perfect grammar is required', why: 'Clear and polite matters far more.' },
           { text: 'Only if she has an accent', why: 'Everyone has an accent.' },
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'zanele',
-        message: 'Emeka says "I\'m coming" and then leaves for 20 minutes. Is that bad English?',
+        message: 'Our Lagos partner says "I\'m coming" and then leaves for 20 minutes. Is that bad English?',
         prompt: 'What does Remi say?',
         options: [
           { text: 'Yes, he\'s wrong.', why: 'It\'s normal in Nigerian and Ghanaian English.' },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s notes to herself. Which belief should she drop?',
+        prompt: 'Yuna\'s notes to herself. Which belief should she drop?',
         lines: [
           'Clear and polite is what matters.',
           'I must never send anything with a single grammar mistake.',
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Your time-buying phrase',
     summary: 'Pick one time-buying phrase and keep it ready. Use it in your next meeting when you need a moment. It sounds thoughtful, not lost.',
   },
-  notes: 'Estimates consistently show non-native English speakers outnumber native speakers worldwide (e.g. Ethnologue, British Council estimates). World Englishes: "revert" = reply (Indian, some African business English), "I\'m coming" = I\'ll be back (Nigerian/Ghanaian English), "now now" (South African English). Zanele\'s languages (isiZulu, Afrikaans) are new details; add to CAST.md.',
+  notes: 'Estimates consistently show non-native English speakers outnumber native speakers worldwide (e.g. Ethnologue, British Council estimates). World Englishes: "revert" = reply (Indian, some African business English), "I\'m coming" = I\'ll be back (Nigerian/Ghanaian English), "now now" (South African English). Yuna\'s languages (isiZulu, Afrikaans) are new details; add to CAST.md.',
 };
 
 export default lesson;

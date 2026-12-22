@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Motion that plays by itself',
-  summary: 'Transitions need something to happen first, like a hover. But Kofi wants the "New" badge on his latest beat to pulse when the page opens, without anyone touching it. Tey explains animations, one card at a time.',
+  summary: 'Transitions need something to happen first, like a hover. But Niko wants the "New" badge on his latest beat to pulse when the page opens, without anyone touching it. Tey explains animations, one card at a time.',
   minutes: 11,
   outcomes: ['Describe the steps of an animation with @keyframes', 'Run it with the animation property', 'Control how many times it plays'],
   learn: [

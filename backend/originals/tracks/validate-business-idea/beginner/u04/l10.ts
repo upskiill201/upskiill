@@ -112,8 +112,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '19 bags at 1,500 FCFA. How much came in, in FCFA?',
-        answers: ['28500', '28,500'],
+        prompt: '19 bags at $15. How much came in, in dollars?',
+        answers: ['285', '$285'],
         placeholder: 'A number',
       },
       {
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
     prompt: 'Plan a second test for your idea: what would your new pass mark be, and what limit might you hit?',
     starters: ['My new pass mark is...', 'The limit I might hit is...'],
   },
-  notes: 'Chapter 4 challenge (fictional weekend 2): pass mark ≥15 paid, ≥5 repeats, ≥80% on time; results ~450 reached, 52 interested, 19 paid (≈37% of interested), 6 repeats, 17/19 on time (≈89%); 28,500 FCFA in; Mama Rose limit ~25 bags per Saturday.',
+  notes: 'Chapter 4 challenge (fictional weekend 2): pass mark ≥15 paid, ≥5 repeats, ≥80% on time; results ~450 reached, 52 interested, 19 paid (≈37% of interested), 6 repeats, 17/19 on time (≈89%); $285 in; Mama Rose limit ~25 bags per Saturday.',
 };
 
 export default lesson;

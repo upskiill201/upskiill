@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 3 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: Mrs Ewane's mock interview. */
+/** Level 2 · Chapter 3 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: Mrs Evans's mock interview. */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Checkpoint: Mrs Ewane\'s mock interview',
-  summary: 'The careers office runs mock interviews for final-years, and Mrs Ewane takes Clinton\'s herself. She is much harder than David. Mistake stories, weaknesses, story banks and "Why us?".',
+  title: 'Checkpoint: Mrs Evans\'s mock interview',
+  summary: 'The careers office runs mock interviews for final-years, and Mrs Evans takes Clinton\'s herself. She is much harder than David. Mistake stories, weaknesses, story banks and "Why us?".',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Answer a mistake question honestly', 'Give a real weakness with action', 'Answer "Why us?" with specifics'],
@@ -13,14 +13,14 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The mock',
       beats: [
-        { speaker: 'narrator', text: 'The careers office. Mrs Ewane, a clipboard, and no smile at all.' },
+        { speaker: 'narrator', text: 'The careers office. Mrs Evans, a clipboard, and no smile at all.' },
         { speaker: 'ewane', text: 'Mr Clinton. I am not Mr David. I will not laugh at your jokes. Tell me about a mistake.' },
-        { speaker: 'narrator', text: 'Clinton tells the broken-sync story. Mrs Ewane writes something down. Then she asks another question, and another.' },
+        { speaker: 'narrator', text: 'Clinton tells the broken-sync story. Mrs Evans writes something down. Then she asks another question, and another.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Checkpoint 2: Mrs Ewane\'s mock interview.',
+    scenario: 'Checkpoint 2: Mrs Evans\'s mock interview.',
     items: [
       {
         kind: 'orderLines',
@@ -39,13 +39,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best answer to Mrs Ewane.',
+        prompt: 'Pick the best answer to Mrs Evans.',
         from: 'ewane',
-        message: 'Why do you want to work at Njangi Pay? And do not tell me they are "innovative".',
+        message: 'Why do you want to work at Penny Pay? And do not tell me they are "innovative".',
         options: [
           { text: 'They\'re a leading company with growth opportunities.', why: 'She warned you.' },
           { text: 'The salary.', why: 'Say what you\'d bring.' },
-          { text: 'My mum\'s njangi ran on a notebook. Njangi Pay is solving that, and their offline mode is the problem I\'ve been solving at Kmer.' },
+          { text: 'My mum\'s savings club ran on a notebook. Penny Pay is solving that, and their offline mode is the problem I\'ve been solving at Cascade.' },
         ],
         answer: 2,
       },
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that would lose marks.',
-        lines: ['I told Mr Tamba within ten minutes.', 'It was mostly the phone\'s fault, not mine.', 'Now I test on all three phones first.'],
+        lines: ['I told Mr Tanner within ten minutes.', 'It was mostly the phone\'s fault, not mine.', 'Now I test on all three phones first.'],
         bug: 1,
         explanation: 'Blame undoes the story. Own it.',
       },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Mrs Ewane\'s notes.',
+        prompt: 'Complete Mrs Evans\'s notes.',
         template: 'Mistake: [[1]] it. Weakness: [[2]] one. Why us: [[3]].',
         blanks: [['owned', 'own'], ['real'], ['specific']],
         distractors: ['hid', 'fake', 'generic'],
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Mrs Ewane gives a question with no obvious story. What should Clinton do?',
+        prompt: 'Mrs Evans gives a question with no obvious story. What should Clinton do?',
         options: [
           { text: 'Make one up', why: 'Never invent. Use a real one.' },
           { text: 'Say "pass"', why: 'Pause and pick the closest real story.' },
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Try it now',
-    summary: 'Book a mock interview with your careers office, or ask a strict friend to play Mrs Ewane.',
+    summary: 'Book a mock interview with your careers office, or ask a strict friend to play Mrs Evans.',
   },
   notes: 'Checkpoint 2. Reviews l06–l09.',
 };

@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 5 · Lesson 10 — Unit Challenge (the finale). Friday: Mr Kamau's office. The whole analysis, raw file to answer. */
+/** Chapter 5 · Lesson 10 — Unit Challenge (the finale). Friday: Mr Berg's office. The whole analysis, raw file to answer. */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Challenge: Mr Kamau',
-  summary: 'Kamau week. Friday, 10 a.m. Mr Kamau\'s office. One headline, three numbers, three tests, one limits slide and one ask. Kamau listens, asks his three questions, and then a fourth one nobody prepared for: "I heard a driver was the problem?"',
+  title: 'Challenge: Mr Berg',
+  summary: 'Berg week. Friday, 10 a.m. Mr Berg\'s office. One headline, three numbers, three tests, one limits slide and one ask. Berg listens, asks his three questions, and then a fourth one nobody prepared for: "I heard a driver was the problem?"',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Take a dataset from raw file to a decision', 'Present a finding with its evidence, limits and ask'],
@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
         { speaker: 'kamau', text: 'Is it true?' },
         { speaker: 'zanele', text: 'We tried to break it three ways. Thursday afternoons are fine. Weekend orders are almost exactly two days late. Every depot, every driver.' },
         { speaker: 'kamau', text: 'I heard a driver was the problem.' },
-        { speaker: 'zanele', text: 'Baraka. He drives most of our long routes, and long routes are late whoever drives them. Compared fairly, long route with long route, the gap shrinks from three times to a little: 60% against 49%. The routes need a look. Baraka doesn\'t need an HR file.' },
-        { speaker: 'kamau', text: '(after a long pause) I started in that warehouse. We never dispatched on Saturdays, and nobody ever asked why. Run your pilot at Nairobi. One month. And Zanele: you\'ll run April\'s numbers?' },
+        { speaker: 'zanele', text: 'Benito. He drives most of our long routes, and long routes are late whoever drives them. Compared fairly, long route with long route, the gap shrinks from three times to a little: 60% against 49%. The routes need a look. Benito doesn\'t need an HR file.' },
+        { speaker: 'kamau', text: '(after a long pause) I started in that warehouse. We never dispatched on Saturdays, and nobody ever asked why. Run your pilot at Toronto. One month. And Yuna: you\'ll run April\'s numbers?' },
         { speaker: 'zanele', text: 'I\'ll press Run.' },
       ],
     },
@@ -40,10 +40,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kamau asks "is it true?". What\'s the strongest answer?',
+        prompt: 'Berg asks "is it true?". What\'s the strongest answer?',
         options: [
-          { text: 'The correlation is very high', why: 'Correlation isn\'t causation, and Kamau may know it.' },
-          { text: 'Everyone in logistics agrees', why: 'Everyone agreed it was Baraka, too.' },
+          { text: 'The correlation is very high', why: 'Correlation isn\'t causation, and Berg may know it.' },
+          { text: 'Everyone in logistics agrees', why: 'Everyone agreed it was Benito, too.' },
           { text: 'We tried to break it three ways, and it held every time' },
         ],
         answer: 2,
@@ -61,27 +61,27 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Zanele\'s five weeks in order.',
+        prompt: 'Put Yuna\'s five weeks in order.',
         lines: ['Ask a clear question', 'Clean the messy data', 'Find what\'s normal', 'Find the real pattern', 'Test it and present it honestly'],
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the trap to the chapter where Zanele avoided it.',
+        prompt: 'Match the trap to the chapter where Yuna avoided it.',
         pairs: [
           ['Trusting a tidied file', 'Messy data'],
           ['An average pulled by a typo', 'What\'s normal?'],
-          ['Blaming Baraka', 'Patterns'],
+          ['Blaming Benito', 'Patterns'],
           ['Buying six trucks', 'The answer'],
         ],
       },
       {
         kind: 'writeCode',
-        prompt: 'The fair comparison: on long routes (over 250 km), print the late rate for Baraka and for everyone else, rounded to 2, on two lines.',
+        prompt: 'The fair comparison: on long routes (over 250 km), print the late rate for Benito and for everyone else, rounded to 2, on two lines.',
         starter: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nlong = df[df["distance_km"] > 250]\n',
-        solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nlong = df[df["distance_km"] > 250]\nprint(round(long[long["driver"] == "Baraka"]["is_late"].mean(), 2))\nprint(round(long[long["driver"] != "Baraka"]["is_late"].mean(), 2))\n',
-        hint: 'Filter long with == "Baraka" and != "Baraka".',
+        solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nlong = df[df["distance_km"] > 250]\nprint(round(long[long["driver"] == "Benito"]["is_late"].mean(), 2))\nprint(round(long[long["driver"] != "Benito"]["is_late"].mean(), 2))\n',
+        hint: 'Filter long with == "Benito" and != "Benito".',
         checks: [
-          { message: 'Print Baraka\'s 0.6', outputIncludes: '0.6' },
+          { message: 'Print Benito\'s 0.6', outputIncludes: '0.6' },
           { message: 'Print the others\' 0.49', outputIncludes: '0.49' },
         ],
       },
@@ -89,11 +89,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'kamau',
         message: 'I heard a driver was the problem.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'He drives most of our long routes, and long routes are late whoever drives them. Compared fairly, long route with long route, the gap shrinks from three times to a little: 60% against 49%.' },
-          { text: 'No comment.', why: 'Kamau deserves the answer, and so does Baraka.' },
-          { text: 'Yes, Baraka. 60% late.', why: 'That\'s the unfair comparison she spent a week undoing.' },
+          { text: 'No comment.', why: 'Berg deserves the answer, and so does Benito.' },
+          { text: 'Yes, Benito. 60% late.', why: 'That\'s the unfair comparison she spent a week undoing.' },
         ],
         answer: 0,
       },
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which sentence would Zanele never say in that room?',
+        prompt: 'Which sentence would Yuna never say in that room?',
         lines: ['Weekend orders cause most of our late deliveries.', 'This is one month of data; the pilot will tell us more.', 'The data proves that fixing Saturdays will end late deliveries.'],
         bug: 2,
         fix: 'Fixing weekend orders could take us from about 1 in 3 late to about 1 in 5.',
@@ -130,14 +130,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Kamau\'s decision.',
+        prompt: 'Berg\'s decision.',
         template: 'Run a Saturday [[1]] pilot at [[2]] for one month.',
-        blanks: [['dispatch'], ['Nairobi']],
-        distractors: ['truck', 'Mombasa'],
+        blanks: [['dispatch'], ['Toronto']],
+        distractors: ['truck', 'Sudbury'],
       },
       {
         kind: 'mcq',
-        prompt: 'Why can Zanele "press Run" for April\'s numbers?',
+        prompt: 'Why can Yuna "press Run" for April\'s numbers?',
         options: [
           { text: 'Felix will do it', why: 'Felix exports; the analysis is hers.' },
           { text: 'Every step, from raw file to answer, is in code she can re-run' },
@@ -154,14 +154,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Five weeks ago Zanele had never written code. What question in your own life could you answer with data now? What\'s your first step?',
+    prompt: 'Five weeks ago Yuna had never written code. What question in your own life could you answer with data now? What\'s your first step?',
     starters: ['My question is...', 'My first step is...'],
   },
   deepen: {
     title: 'Your own dataset',
     summary: 'Find a small dataset you care about (your spending, a sports league, your country\'s open data portal). Ask one clear question, load it with pandas, and answer it honestly.',
   },
-  notes: 'Finale. All figures re-checked by npm run originals: raw -> 393 rows; weekend 0.88 vs 0.19; long routes Baraka 0.60 vs others 0.49; what-if 19%. Kamau (CEO, started in the warehouse) from Corporate Jargon / How to Lead Without Being the Boss. The Saturday dispatch pilot is a story decision.',
+  notes: 'Finale. All figures re-checked by npm run originals: raw -> 393 rows; weekend 0.88 vs 0.19; long routes Baraka 0.60 vs others 0.49; what-if 19%. Berg (CEO, started in the warehouse) from Corporate Jargon / How to Lead Without Being the Boss. The Saturday dispatch pilot is a story decision.',
 };
 
 export default lesson;

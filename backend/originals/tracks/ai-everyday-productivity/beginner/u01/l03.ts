@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         groups: ['Context', 'Limit'],
         items: [
           { text: 'It\'s for my parents\' anniversary', group: 0 },
-          { text: 'Under MX$10,000', group: 1 },
+          { text: 'Under $1,000', group: 1 },
           { text: 'I don\'t drive', group: 1 },
           { text: 'I\'m seeing venues', group: 0 },
         ],

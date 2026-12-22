@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday afternoon',
       beats: [
-        { speaker: 'narrator', text: 'Grace and Femi spend an hour on step 3. It\'s awkward for five minutes, then it\'s just work.' },
+        { speaker: 'narrator', text: 'Grace and Finn spend an hour on step 3. It\'s awkward for five minutes, then it\'s just work.' },
         { speaker: 'grace', text: 'Three days of dread, for five awkward minutes. I need to remember that.' },
       ],
     },

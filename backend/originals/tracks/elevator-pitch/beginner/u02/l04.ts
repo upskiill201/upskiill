@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         lines: [
           'I help farmers sell directly to restaurants.',
           'Forty farmers use it so far.',
-          'Basically I\'m revolutionising all of African agriculture.',
+          'Basically I\'m revolutionising all of world agriculture.',
         ],
         bug: 2,
         fix: 'They earn about a third more per crate.',

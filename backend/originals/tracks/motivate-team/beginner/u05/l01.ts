@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Week 8, Monday, 2:25 p.m.',
       beats: [
         { speaker: 'emmanuel', text: 'Six hours. Fifty-nine clinics. Five days. We\'re not going to make it.' },
-        { speaker: 'narrator', text: 'Bisi is quiet. Halima looks at Miracle. Chidi is already doing maths on a sticky note. Folake has messaged three times: "Status?"' },
+        { speaker: 'narrator', text: 'Beth is quiet. Yasmin looks at Miracle. Cyrus is already doing maths on a sticky note. Freya has messaged three times: "Status?"' },
         { speaker: 'narrator', text: 'Miracle feels the panic too. Eight weeks ago, this team had a 2.1 out of 5 on motivation. Now they care, which is exactly why this hurts. Her next sentence will set the tone for the whole week.' },
       ],
       choice: {
@@ -25,15 +25,15 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: '"It\'s a bad day. And 59 clinics in four and a half days is 13 a day. We did 15 last Thursday. Let\'s plan it together, now."',
-            outcome: 'Chidi holds up his sticky note: "I got 13 too." The mood shifts from "impossible" to "hard". By 4 p.m. there\'s a plan on the board.',
+            outcome: 'Cyrus holds up his sticky note: "I got 13 too." The mood shifts from "impossible" to "hard". By 4 p.m. there\'s a plan on the board.',
             best: true,
           },
           {
             text: '"We HAVE to make it. Everyone stays late every night this week."',
-            outcome: 'Everyone stays late on Monday. By Wednesday, two people are making mistakes, and Halima\'s eyes are red.',
+            outcome: 'Everyone stays late on Monday. By Wednesday, two people are making mistakes, and Yasmin\'s eyes are red.',
           },
           {
-            text: '"Don\'t worry, I\'ll tell Folake we\'ll be late."',
+            text: '"Don\'t worry, I\'ll tell Freya we\'ll be late."',
             outcome: 'The team relaxes, then deflates. Nobody asked them if they could do it.',
           },
         ],
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Miracle\'s message to Folake. Which line spreads panic?',
+        prompt: 'Miracle\'s message to Freya. Which line spreads panic?',
         lines: [
           'Servers were down six hours. We\'re at 241.',
           'Honestly, the team is falling apart.',
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
         ],
         bug: 1,
         fix: 'The team has a plan on the board by 4 p.m.',
-        explanation: 'It\'s not true, and it would make Folake panic too.',
+        explanation: 'It\'s not true, and it would make Freya panic too.',
       },
       {
         kind: 'matchPairs',

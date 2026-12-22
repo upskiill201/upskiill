@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Measuring a guess',
-  summary: 'Folake asks the question every boss asks: "How good is it?" Halima needs one honest number. Miracle teaches her the first one: accuracy.',
+  summary: 'Freya asks the question every boss asks: "How good is it?" Yasmin needs one honest number. Miracle teaches her the first one: accuracy.',
   minutes: 11,
   outcomes: [
     'Work out accuracy: right ÷ total',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: '92%! Tell the board it\'s 92% accurate.',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, 92% it is.', why: 'That number came from the same page the rule was made from.' },
           { text: 'Accuracy doesn\'t matter.', why: 'It matters; it just has to be measured fairly.' },

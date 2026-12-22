@@ -37,8 +37,8 @@ const lesson: OriginalLesson = {
         lines: [
           'Pilot: 840 of 1,200 users active weekly (our data)',
           'Fees: 1.5% (provider\'s page, checked today)',
-          '"68% of Ghanaian traders want digital payments" (AI)',
-          'Launch region: Greater Accra',
+          '"68% of Jamaican traders want digital payments" (AI)',
+          'Launch region: Greater Kingston',
         ],
         bug: 2,
         fix: 'Remove it, or replace it with a sourced figure.',
@@ -60,8 +60,8 @@ const lesson: OriginalLesson = {
         prompt: '9:40. Slide 4 personas. Biased or fine?',
         groups: ['Biased', 'Fine'],
         items: [
-          { text: '"Ama needs help understanding technology"', group: 0 },
-          { text: '"Ama sells fabric and pays suppliers by phone"', group: 1 },
+          { text: '"Zoe needs help understanding technology"', group: 0 },
+          { text: '"Zoe sells fabric and pays suppliers by phone"', group: 1 },
           { text: '"Esi is too old for apps"', group: 0 },
           { text: '"Esi pays school fees by phone"', group: 1 },
         ],
@@ -88,10 +88,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: '10:15. Slide 6 needs Ghana\'s rules on storing ID numbers. Which request?',
+        prompt: '10:15. Slide 6 needs Jamaica\'s rules on storing ID numbers. Which request?',
         options: [
           { text: 'What are the rules? I\'ll put them on the slide.', why: 'High stakes; AI isn\'t the final word.' },
-          { text: 'List the questions to ask our legal adviser about storing ID numbers in Ghana, and the official bodies whose guidance applies.' },
+          { text: 'List the questions to ask our legal adviser about storing ID numbers in Jamaica, and the official bodies whose guidance applies.' },
           { text: 'Summarise data protection law in one line.', why: 'Too risky to oversimplify.' },
         ],
         answer: 1,
@@ -110,8 +110,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: '10:45. The closing slide. Which line is a risky promise?',
         lines: [
-          'Pilot in Accra from Q3',
-          'Support in English and Twi',
+          'Pilot in Kingston from Q3',
+          'Support in English and Patois',
           'Guaranteed zero downtime at launch',
           'Review results after 90 days',
         ],
@@ -177,12 +177,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: '12:30. Carmen loved it. One question though: should we launch in Ghana next, or somewhere else? I need an answer in two days.',
+        message: '12:30. Carmen loved it. One question though: should we launch in Jamaica next, or somewhere else? I need an answer in two days.',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'I\'ll ask the AI and send you its answer in five minutes.', why: 'A big decision needs real research.' },
           { text: 'I\'ll research it properly: real sources, options side by side, and I\'ll flag what we can\'t know. Two days works.' },
-          { text: 'Ghana, obviously.', why: 'That\'s the agreeable answer to test, not to assume.' },
+          { text: 'Jamaica, obviously.', why: 'That\'s the agreeable answer to test, not to assume.' },
         ],
         answer: 1,
       },
@@ -202,7 +202,7 @@ const lesson: OriginalLesson = {
     prompt: 'You finished Unit 4! What is one thing you will now always check before sending AI-assisted work?',
     starters: ['I will always check...', 'Because...'],
   },
-  deepen: { title: 'Coming next', summary: 'Unit 5: Lucía\'s big question. Ada has two days to research whether to launch in Ghana, with AI as her research assistant.' },
+  deepen: { title: 'Coming next', summary: 'Unit 5: Lucía\'s big question. Ada has two days to research whether to launch in Jamaica, with AI as her research assistant.' },
   notes: 'Review of the whole unit. All names, numbers and claims are fictional; legal content is illustrative, not advice.',
 };
 

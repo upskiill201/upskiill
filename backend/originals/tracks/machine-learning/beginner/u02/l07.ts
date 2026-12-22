@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Filtering',
-  summary: 'Halima\'s sticky-note rule was about patients who waited over 14 days with no reminder. How many are there in the real data? Tey shows her how to keep only the rows she wants.',
+  summary: 'Yasmin\'s sticky-note rule was about patients who waited over 14 days with no reminder. How many are there in the real data? Tey shows her how to keep only the rows she wants.',
   minutes: 12,
   outcomes: [
     'Filter rows with df[condition]',
@@ -17,16 +17,16 @@ const lesson: OriginalLesson = {
       turns: [
         { tey: 'df["wait_days"] > 14 asks the question for every row at once. You get a column of True and False, one per booking.', replies: ['How do I keep the True ones?'] },
         { tey: 'Put the question inside df[ ]: long = df[df["wait_days"] > 14]. That\'s a new, smaller table with only the long waits. len(long) is 371.', replies: ['And two conditions?'] },
-        { tey: 'Join them with &, and put each one in its own brackets:\ndf[(df["wait_days"] > 14) & (df["sms_reminder"] == 0)]\nThat\'s Halima\'s rule: 151 bookings.', replies: ['Why & and not "and"?'] },
+        { tey: 'Join them with &, and put each one in its own brackets:\ndf[(df["wait_days"] > 14) & (df["sms_reminder"] == 0)]\nThat\'s Yasmin\'s rule: 151 bookings.', replies: ['Why & and not "and"?'] },
         { tey: 'Plain Python "and" works on one True or False. & works on a whole column at a time. For pandas filters, always & (and | for "or").' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'The rule, in the real data',
-      caption: 'How many bookings match Halima\'s sticky note?',
+      caption: 'How many bookings match Yasmin\'s sticky note?',
       code: 'import pandas as pd\n\ndf = pd.read_csv("appointments.csv")\nlong = df[df["wait_days"] > 14]\nprint(len(long))\n\nrule = df[(df["wait_days"] > 14) & (df["sms_reminder"] == 0)]\nprint(len(rule))\n',
-      challenge: 'How many bookings are at Gumel?',
+      challenge: 'How many bookings are at Dover?',
     },
   ],
   apply: {
@@ -52,15 +52,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Count the bookings at the Gumel clinic',
+        prompt: 'Count the bookings at the Dover clinic',
         starter: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\n',
-        solution: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\nprint(len(df[df["clinic"] == "Gumel"]))\n',
-        hint: 'df[df["clinic"] == "Gumel"] (two equals signs)',
+        solution: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\nprint(len(df[df["clinic"] == "Dover"]))\n',
+        hint: 'df[df["clinic"] == "Dover"] (two equals signs)',
         checks: [{ message: 'Print 134', outputEquals: '134' }],
       },
       {
         kind: 'writeCode',
-        prompt: 'Count the bookings matching Halima\'s rule: wait over 14 AND no reminder (sms_reminder == 0)',
+        prompt: 'Count the bookings matching Yasmin\'s rule: wait over 14 AND no reminder (sms_reminder == 0)',
         starter: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\n',
         solution: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\nrule = df[(df["wait_days"] > 14) & (df["sms_reminder"] == 0)]\nprint(len(rule))\n',
         hint: 'Each condition in its own brackets, joined with &',
@@ -80,9 +80,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Bookings at Yaba.',
+        prompt: 'Bookings at York.',
         language: 'python',
-        template: 'yaba = df[df["clinic"] [[1]] "Yaba"]',
+        template: 'york = df[df["clinic"] [[1]] "York"]',
         blanks: [['==']],
         distractors: ['=', 'is'],
       },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the filter to its count.',
         pairs: [
           ['df["wait_days"] > 14', '371 rows'],
-          ['df["clinic"] == "Gumel"', '134 rows'],
+          ['df["clinic"] == "Dover"', '134 rows'],
           ['wait over 14 & no reminder', '151 rows'],
         ],
       },
@@ -102,8 +102,8 @@ const lesson: OriginalLesson = {
         items: [
           { text: '(a > 1) & (b == 0)', group: 0 },
           { text: 'a > 1 and b == 0', group: 1 },
-          { text: 'df["clinic"] == "Yaba"', group: 0 },
-          { text: 'df["clinic"] = "Yaba"', group: 1 },
+          { text: 'df["clinic"] == "York"', group: 0 },
+          { text: 'df["clinic"] = "York"', group: 1 },
         ],
       },
       {
@@ -127,8 +127,8 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Filtering is asking "show me only the ones that..." What filter would Bisi find most useful for her evening calls?',
-    starters: ['Bisi would want...', 'The filter would be...'],
+    prompt: 'Filtering is asking "show me only the ones that..." What filter would Beth find most useful for her evening calls?',
+    starters: ['Beth would want...', 'The filter would be...'],
   },
   deepen: {
     title: 'Or: the | symbol',

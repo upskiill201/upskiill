@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Unit 6 · Lesson 1 — from mess to plan. Story: Tolu's notes. */
+/** Unit 6 · Lesson 1 — from mess to plan. Story: Toni's notes. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'From mess to plan',
-  summary: 'Tolu, Ada\'s new colleague, has to plan the Accra pilot. His notes are three pages of everything at once. AI can turn a mess into a first plan in minutes.',
+  summary: 'Toni, Ada\'s new colleague, has to plan the Kingston pilot. His notes are three pages of everything at once. AI can turn a mess into a first plan in minutes.',
   minutes: 12,
   outcomes: [
     'Turn messy notes into a first plan with AI',
@@ -14,19 +14,19 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Tolu\'s three pages',
+      title: 'Toni\'s three pages',
       beats: [
-        { speaker: 'narrator', text: 'Month 4. Tolu started on Monday. By Wednesday he has three pages of notes for the Accra pilot and no idea where to start.' },
+        { speaker: 'narrator', text: 'Month 4. Toni started on Monday. By Wednesday he has three pages of notes for the Kingston pilot and no idea where to start.' },
         { speaker: 'ada', text: 'Paste the notes in. Ask for a plan, but tell it the shape you want: phases, tasks, owners, dates.' },
         { speaker: 'narrator', text: 'Two minutes later: four phases (Prepare, Recruit shops, Run, Review), 22 tasks, and a list of questions the notes didn\'t answer.' },
-        { speaker: 'tey', text: 'The plan isn\'t right yet. But Tolu now has something to react to, instead of a blank page.' },
+        { speaker: 'tey', text: 'The plan isn\'t right yet. But Toni now has something to react to, instead of a blank page.' },
         { speaker: 'ada', text: 'And the questions list is gold. "Who signs off on the budget?" Nobody knew.' },
       ],
       choice: {
-        prompt: 'What should Tolu do with the AI\'s first plan?',
+        prompt: 'What should Toni do with the AI\'s first plan?',
         options: [
           { text: 'Treat it as a draft: fix the tasks, add real owners and dates, and answer the open questions', outcome: 'Yes. A draft to react to, not a finished plan.', best: true },
-          { text: 'Send it to Tobi as the final plan', outcome: 'Owners and dates are guesses until people agree them.' },
+          { text: 'Send it to Toby as the final plan', outcome: 'Owners and dates are guesses until people agree them.' },
           { text: 'Start again from a blank page', outcome: 'He\'d lose the structure and the useful questions.' },
         ],
       },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu is turning his notes into a plan.',
+    scenario: 'Toni is turning his notes into a plan.',
     items: [
       {
         kind: 'mcq',
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'It\'s the final plan', why: 'It\'s a draft.' },
           { text: 'Something to react to, plus the questions nobody had answered' },
-          { text: 'It saves Tolu from talking to anyone', why: 'He still needs owners to agree.' },
+          { text: 'It saves Toni from talking to anyone', why: 'He still needs owners to agree.' },
         ],
         answer: 1,
       },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request gives Tolu the most useful first plan?',
+        prompt: 'Which request gives Toni the most useful first plan?',
         options: [
           { text: 'Make a plan.', why: 'No shape, no context.' },
           { text: 'From these notes, make a plan for a 3-month pilot: phases, tasks, a suggested owner role and rough dates for each. Then list questions the notes don\'t answer.' },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Tolu sent me a plan already! Is it final?',
+        message: 'Toni sent me a plan already! Is it final?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Yes, the AI made it.', why: 'Owners and dates need agreeing.' },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Phase 1: Prepare (weeks 1-3)',
           'Task: write the shop sign-up form',
-          'Owner: Kwame from the partner bank',
+          'Owner: Karim from the partner bank',
           'Open question: who signs off the budget?',
         ],
         bug: 2,
@@ -125,9 +125,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the plan part to who decides it.',
         pairs: [
-          ['Phases and task list', 'AI drafts, Tolu edits'],
+          ['Phases and task list', 'AI drafts, Toni edits'],
           ['Owners', 'Agreed with each person'],
-          ['Budget sign-off', 'Tobi'],
+          ['Budget sign-off', 'Toby'],
         ],
       },
       {
@@ -136,8 +136,8 @@ const lesson: OriginalLesson = {
         groups: ['Paste it', 'Not needed'],
         items: [
           { text: 'The pilot brief', group: 0 },
-          { text: 'Tolu\'s meeting notes', group: 0 },
-          { text: 'Tolu\'s lunch order', group: 1 },
+          { text: 'Toni\'s meeting notes', group: 0 },
+          { text: 'Toni\'s lunch order', group: 1 },
           { text: 'Ada\'s holiday photos', group: 1 },
         ],
       },
@@ -158,7 +158,7 @@ const lesson: OriginalLesson = {
     starters: ['The mess:', 'The shape I need:'],
   },
   deepen: { title: 'Try it today', summary: 'Paste your messiest notes into AI and ask for phases, tasks and open questions. Keep the questions.' },
-  notes: 'Tolu is Ada\'s new colleague (narrated). Kwame is a fictional name the AI invented in the scenario.',
+  notes: 'Toni is Ada\'s new colleague (narrated). Karim is a fictional name the AI invented in the scenario.',
 };
 
 export default lesson;

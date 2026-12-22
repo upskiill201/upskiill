@@ -156,7 +156,7 @@ const lesson: OriginalLesson = {
     starters: ['My industry:', 'Tasks that need a check:'],
   },
   deepen: { title: 'Try it today', summary: 'Find out who reviews customer communications in your organisation, and when.' },
-  notes: 'Financial regulators (e.g. the Central Bank of Nigeria, Bank of Ghana) set consumer-protection rules for communications. General guidance, not compliance advice.',
+  notes: 'Financial regulators (e.g. the Central Bank of Nigeria, Bank of Jamaica) set consumer-protection rules for communications. General guidance, not compliance advice.',
 };
 
 export default lesson;

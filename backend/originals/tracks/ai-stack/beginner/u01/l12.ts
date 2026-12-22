@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The demo',
       beats: [
-        { speaker: 'narrator', text: 'Kavya shares her screen. "Is delivery free?" Ask Rao: "Delivery is free on orders over ₹999." Mr Rao nods.' },
+        { speaker: 'narrator', text: 'Kavya shares her screen. "Is delivery free?" Ask Rao: "Delivery is free on orders over $100." Mr Rao nods.' },
         { speaker: 'narrator', text: 'Mr Rao types: "Where is my order R-1042?" Ask Rao: "I don\'t know. That isn\'t in the information I was given."' },
         { speaker: 'kavya', text: '(quietly, to Joel in the team chat) Why?! It worked all week!' },
         { speaker: 'joel', text: 'It only reads the help page. Order R-1042 isn\'t on the help page. It\'s in the order records, and those change every minute.' },
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
         language: 'python',
         options: [
           { text: 'Delivery is free and takes 1 day anywhere in India.', why: 'That\'s its made-up answer WITHOUT context.' },
-          { text: 'Delivery is free on orders over ₹999.' },
+          { text: 'Delivery is free on orders over $100.' },
           { text: 'I don\'t know.', why: 'The help page answers this one.' },
         ],
         answer: 1,
@@ -151,7 +151,7 @@ const lesson: OriginalLesson = {
     title: 'Two kinds of knowledge',
     summary: 'Documents (policies, guides) change rarely and suit retrieval. Live records (orders, stock, payments) change constantly and need a tool that asks the system directly. Most assistants need both.',
   },
-  notes: 'With rao_policies.md as context: "Is delivery free?" -> "Delivery is free on orders over ₹999."; "Where is my order R-1042?" -> "I don\'t know. That isn\'t in the information I was given." Without context the order question gets the made-up "Your order has been delivered."',
+  notes: 'With rao_policies.md as context: "Is delivery free?" -> "Delivery is free on orders over $100."; "Where is my order R-1042?" -> "I don\'t know. That isn\'t in the information I was given." Without context the order question gets the made-up "Your order has been delivered."',
 };
 
 export default lesson;

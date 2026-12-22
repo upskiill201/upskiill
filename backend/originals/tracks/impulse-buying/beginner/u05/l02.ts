@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'The pause rule',
-  summary: 'The single most useful tool in the course: a set waiting time before any unplanned purchase. Twenty-four hours for small things, thirty days for big ones. Step by step, here\'s how Kofi\'s works.',
+  summary: 'The single most useful tool in the course: a set waiting time before any unplanned purchase. Twenty-four hours for small things, thirty days for big ones. Step by step, here\'s how Niko\'s works.',
   minutes: 11,
   outcomes: [
     'Set your own pause rule for small and big purchases',
@@ -14,11 +14,11 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'steps',
-      title: 'Kofi\'s pause rule',
+      title: 'Niko\'s pause rule',
       steps: [
-        { title: '1. Set your line', body: 'Pick an amount that separates small from big. For Kofi: GH₵200. Under it is small; over it is big.' },
-        { title: '2. Small: 24 hours', body: 'Anything unplanned under GH₵200 waits a day. Most urges fade overnight, as his log showed.' },
-        { title: '3. Big: 30 days', body: 'Anything unplanned over GH₵200 waits 30 days. A month lets the "want" settle, and gives time to save for it properly if it\'s still wanted.' },
+        { title: '1. Set your line', body: 'Pick an amount that separates small from big. For Niko: $200. Under it is small; over it is big.' },
+        { title: '2. Small: 24 hours', body: 'Anything unplanned under $200 waits a day. Most urges fade overnight, as his log showed.' },
+        { title: '3. Big: 30 days', body: 'Anything unplanned over $200 waits 30 days. A month lets the "want" settle, and gives time to save for it properly if it\'s still wanted.' },
         { title: '4. Screenshot it to a wishlist', body: 'Nothing is lost: screenshot it into a "Wishlist" album with the date. That tiny step calms the fear of missing out.' },
         { title: '5. When the pause ends, ask three questions', body: 'Do I still want it? Does it fit my budget, from a planned line? Is the price fair against the usual price? Three yeses: buy it, happily.' },
         { title: '6. Planned items skip the pause', body: 'Things already on your list (like the interface) don\'t need it. They\'ve already had their pause.' },
@@ -40,13 +40,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'With Kofi\'s GH₵200 line: 24 hours or 30 days?',
+        prompt: 'With Niko\'s $200 line: 24 hours or 30 days?',
         groups: ['24 hours', '30 days'],
         items: [
-          { text: 'A GH₵60 jersey', group: 0 },
-          { text: 'A GH₵450 speaker', group: 1 },
-          { text: 'A GH₵15 phone stand', group: 0 },
-          { text: 'A GH₵1,200 microphone', group: 1 },
+          { text: 'A $60 jersey', group: 0 },
+          { text: 'A $450 speaker', group: 1 },
+          { text: 'A $15 phone stand', group: 0 },
+          { text: 'A $1,200 microphone', group: 1 },
         ],
       },
       {
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'But if I wait 30 days, the sale will be over!',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'True, buy now.', why: 'That\'s the urgency trick.' },
           { text: 'Then never buy it.', why: 'The pause isn\'t a ban.' },
@@ -90,9 +90,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which part of Yaw\'s pause rule defeats the point?',
+        prompt: 'Which part of Max\'s pause rule defeats the point?',
         lines: [
-          'Line: GH₵150.',
+          'Line: $150.',
           'Small things wait a day.',
           'Big things wait 30 days, unless there\'s a countdown.',
         ],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s wishlist has 10 items from last month. After the pause, he still wanted 2. How many faded?',
+        prompt: 'Niko\'s wishlist has 10 items from last month. After the pause, he still wanted 2. How many faded?',
         answers: ['8', 'eight'],
         placeholder: 'A number',
       },
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What happened to most items on Kofi\'s wishlist?',
+        prompt: 'What happened to most items on Niko\'s wishlist?',
         options: [
           { text: 'The want faded during the pause' },
           { text: 'He bought them all', why: 'Only 2 of 10.' },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'The 30-day rule',
     summary: 'Versions of the 30-day rule are widely recommended by personal finance writers. It works for the same reason the urge log does: the "want" signal peaks before buying and fades with time. Waiting lets the calm part of you decide.',
   },
-  notes: 'Pause rule thresholds personal (Kofi GH₵200). Wishlist 10 → 2 (fictional). Mechanism links to Knutson et al. (2007) anticipation (Ch1 L3).',
+  notes: 'Pause rule thresholds personal (Niko $200). Wishlist 10 → 2 (fictional). Mechanism links to Knutson et al. (2007) anticipation (Ch1 L3).',
 };
 
 export default lesson;

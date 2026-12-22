@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 1. Story: Emeka's "2.7 days" average came from the raw file. mean() vs median(). */
+/** Chapter 3 · Lesson 1. Story: Enzo's "2.7 days" average came from the raw file. mean() vs median(). */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The average that lied',
-  summary: '3 weeks to Kamau. Emeka has already told the depot managers: "Average delivery time is 2.7 days." He worked it out from the raw export, with the duplicates and the 99-day typo still in it. One impossible delivery moved the whole average.',
+  summary: '3 weeks to Berg. Enzo has already told the depot managers: "Average delivery time is 2.7 days." He worked it out from the raw export, with the duplicates and the 99-day typo still in it. One impossible delivery moved the whole average.',
   minutes: 11,
   outcomes: [
     'Work out an average with mean() and the middle value with median()',
@@ -22,11 +22,11 @@ const lesson: OriginalLesson = {
         { speaker: 'zanele', text: 'The delivery that took 99 days. It didn\'t, but your average thinks it did.' },
       ],
       choice: {
-        prompt: 'How should Zanele show Emeka the problem?',
+        prompt: 'How should Yuna show Enzo the problem?',
         options: [
           {
             text: 'Run the mean and the median on both files, side by side.',
-            outcome: 'Raw file: mean 2.70, median 2. Clean file: mean 2.465, median 2. The median didn\'t move. The mean did. Emeka goes quiet, then unmutes: "Ah."',
+            outcome: 'Raw file: mean 2.70, median 2. Clean file: mean 2.465, median 2. The median didn\'t move. The mean did. Enzo goes quiet, then unmutes: "Ah."',
             best: true,
           },
           {
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Emeka\'s 2.7 days.',
+    scenario: 'Enzo\'s 2.7 days.',
     items: [
       {
         kind: 'writeCode',
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Emeka get 2.7 days?',
+        prompt: 'Why did Enzo get 2.7 days?',
         options: [
           { text: 'Deliveries got slower over the weekend', why: 'It\'s the same March data.' },
           { text: 'The raw file still had the 99-day typo and duplicates in it' },
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emeka',
         message: 'Ah. So my 2.7 is wrong. I\'ve told everyone. What do I say?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Easy fix: "Correction, the typical delivery takes 2 days (median). My first number included a typo." People trust you more for correcting.' },
           { text: 'Say nothing, it\'s close enough.', why: 'People are planning around it.' },

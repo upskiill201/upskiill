@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         {
           text: 'A quick estimate in your head can catch big AI maths errors.',
           isFact: true,
-          explain: '50 shops x about 12 payments x about 100 GHS is about 60,000. If the AI says 6,000,000, something\'s wrong.',
+          explain: '50 shops x about 12 payments x about $100 is about 60,000. If the AI says 6,000,000, something\'s wrong.',
         },
         {
           text: 'If the AI shows its working, the answer must be right.',
@@ -59,13 +59,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Rough estimate: 50 shops x 12 payments x 100 GHS. About how much?',
+        prompt: 'Rough estimate: 50 shops x 12 payments x $100. About how much?',
         answers: ['60000', '60,000'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'The AI says the pilot processed 6,000,000 GHS. Ada\'s estimate is about 60,000. What now?',
+        prompt: 'The AI says the pilot processed $6,000,000. Ada\'s estimate is about 60,000. What now?',
         options: [
           { text: 'Trust the AI', why: 'The estimate says it\'s far too high.' },
           { text: 'Recalculate in the spreadsheet; the AI is likely off by a factor of 100' },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'The AI says average payment is 127.4 GHS. Can I quote it?',
+        message: 'The AI says average payment is $127.4. Can I quote it?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Yes, it\'s precise.', why: 'Precise isn\'t the same as correct.' },
@@ -113,12 +113,12 @@ const lesson: OriginalLesson = {
         prompt: 'Which step in the AI\'s working is wrong?',
         lines: [
           'Payments: 600 in week 4',
-          'Average amount: 100 GHS',
-          'Total: 600 x 100 = 6,000 GHS',
-          'So week 4 processed 60,000 GHS',
+          'Average amount: $100',
+          'Total: 600 x 100 = $6,000',
+          'So week 4 processed $60,000',
         ],
         bug: 2,
-        fix: 'Total: 600 x 100 = 60,000 GHS',
+        fix: 'Total: 600 x 100 = $60,000',
         explanation: '600 x 100 is 60,000, not 6,000. The last line happens to be right, but the step isn\'t.',
       },
       {

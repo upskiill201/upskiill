@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'The hardest conversation',
-  summary: 'Before the weekend in Buea, Miracle was dreading the conversation more than the numbers. How do you talk to a parent about money without hurting them? Tey talks her through it.',
+  summary: 'Before the weekend in Eugene, Miracle was dreading the conversation more than the numbers. How do you talk to a parent about money without hurting them? Tey talks her through it.',
   minutes: 12,
   outcomes: [
     'Open a money conversation with respect',

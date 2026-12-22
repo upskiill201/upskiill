@@ -52,8 +52,8 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which formula request is best?',
         options: [
-          { text: 'Formula for Makola?', why: 'Missing tool, columns, conditions.' },
-          { text: 'In Excel, columns A Date, C Amount, D Market, E Status. Formula for total C where D is "Makola" and E is "completed". Explain each part.' },
+          { text: 'Formula for Union Market?', why: 'Missing tool, columns, conditions.' },
+          { text: 'In Excel, columns A Date, C Amount, D Market, E Status. Formula for total C where D is "Union Market" and E is "completed". Explain each part.' },
           { text: 'Add it all up for me.', why: 'Use a formula.' },
         ],
         answer: 1,
@@ -75,15 +75,15 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the mess to the fix.',
         pairs: [
-          ['"makola "', 'TRIM and standardise'],
-          ['"GHS 80" as text', 'Convert to a number'],
+          ['"union market "', 'TRIM and standardise'],
+          ['"USD 80" as text', 'Convert to a number'],
           ['Duplicate payment', 'Remove and note'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'The formula says 0 for Makola. Is the pilot dead?',
+        message: 'The formula says 0 for Union Market. Is the pilot dead?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Yes, zero sales.', why: 'Check the data first.' },

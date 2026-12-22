@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Which picture shows up?',
-  summary: 'The preview card needs a picture. Kofi\'s choices: a crisp wide image made for sharing, a tiny square cover that gets cropped oddly, or a photo of a famous rapper "because it gets attention". Choose the share image.',
+  summary: 'The preview card needs a picture. Niko\'s choices: a crisp wide image made for sharing, a tiny square cover that gets cropped oddly, or a photo of a famous rapper "because it gets attention". Choose the share image.',
   minutes: 11,
   outcomes: ['Choose a share image that works in previews', 'Use a wide image of about 1200 by 630 pixels', 'Describe the share image with og:image:alt'],
   learn: [
@@ -12,17 +12,17 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The picture on the card',
       beats: [
-        { speaker: 'narrator', text: 'Kofi tests three pictures in the preview card.' },
+        { speaker: 'narrator', text: 'Niko tests three pictures in the preview card.' },
         { speaker: 'clinton', text: 'Use a photo of a famous rapper. Everyone will tap it!' },
         { speaker: 'efua', text: 'I\'ll make you a wide one: your name, the orange sun, night blue. Big enough to look sharp.' },
-        { speaker: 'tey', text: 'The share image is often the first thing a stranger ever sees of Mensah Beats.' },
+        { speaker: 'tey', text: 'The share image is often the first thing a stranger ever sees of Mendes Beats.' },
       ],
       choice: {
-        prompt: 'Which share image should Kofi use?',
+        prompt: 'Which share image should Niko use?',
         options: [
           {
-            text: 'Efua\'s wide 1200 by 630 image with his name and colours, described with og:image:alt.',
-            outcome: 'It looks sharp in every chat and feed, and it\'s clearly Mensah Beats. People know what they\'re tapping.',
+            text: 'Emma\'s wide 1200 by 630 image with his name and colours, described with og:image:alt.',
+            outcome: 'It looks sharp in every chat and feed, and it\'s clearly Mendes Beats. People know what they\'re tapping.',
             best: true,
           },
           {
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The share image tags',
       caption: 'The image, its size, and a description.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n  <meta property="og:image:alt" content="Mensah Beats in orange letters over an orange sun on a night-blue background">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n  <meta property="og:image:alt" content="Mendes Beats in orange letters over an orange sun on a night-blue background">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
       challenge: 'Write your own og:image:alt for a picture that represents you.',
     },
     {
@@ -68,20 +68,20 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Describe the share image: add og:image:alt "Mensah Beats in orange letters over an orange sun"',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n  <meta property="og:image:alt" content="Mensah Beats in orange letters over an orange sun">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+        prompt: 'Describe the share image: add og:image:alt "Mendes Beats in orange letters over an orange sun"',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n  <meta property="og:image:alt" content="Mendes Beats in orange letters over an orange sun">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
         hint: '<meta property="og:image:alt" content="...">',
         checks: [
           { message: 'The image is described', dom: { selector: 'meta[property="og:image:alt"]', attr: 'content' } },
-          { message: 'Saying what\'s in it', dom: { selector: 'meta[property="og:image:alt"][content*="Mensah Beats"]', count: 1 } },
+          { message: 'Saying what\'s in it', dom: { selector: 'meta[property="og:image:alt"][content*="Mendes Beats"]', count: 1 } },
         ],
       },
       {
         kind: 'matchPairs',
         prompt: 'Match each choice to what happened.',
         pairs: [
-          ['Efua\'s wide image', 'Sharp, and clearly him'],
+          ['Emma\'s wide image', 'Sharp, and clearly him'],
           ['The square cover', 'Cropped or blurry'],
           ['A famous rapper\'s photo', 'Misleading and not his to use'],
         ],
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
         message: 'But the rapper photo would get way more taps!',
         options: [
           { text: 'True, use it.', why: 'It\'s misleading and not his to use.' },
-          { text: 'It\'s not Kofi\'s photo to use, and it tricks people. The taps would come from people expecting someone else.' },
+          { text: 'It\'s not Niko\'s photo to use, and it tricks people. The taps would come from people expecting someone else.' },
           { text: 'Use it but make it small.', why: 'Still misleading.' },
         ],
         answer: 1,
@@ -113,10 +113,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the tag with a problem.',
         language: 'html',
-        lines: ['<meta property="og:image" content="https://mensahbeats.example.app/share.jpg">', '<meta property="og:image:alt" content="image">', '<meta property="og:image:width" content="1200">'],
+        lines: ['<meta property="og:image" content="https://mendesbeats.example.app/share.jpg">', '<meta property="og:image:alt" content="image">', '<meta property="og:image:width" content="1200">'],
         bug: 1,
         explanation: '"image" describes nothing. Say what\'s in the picture.',
-        fix: '<meta property="og:image:alt" content="Mensah Beats in orange letters over an orange sun">',
+        fix: '<meta property="og:image:alt" content="Mendes Beats in orange letters over an orange sun">',
       },
       {
         kind: 'mcq',

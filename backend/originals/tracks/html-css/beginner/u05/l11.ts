@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'The curly font problem',
-  summary: 'Kofi finds a gorgeous curly script font and sets the whole page in it. It looks like a wedding invitation, and nobody can read the track list. Choose how he uses fonts.',
+  summary: 'Niko finds a gorgeous curly script font and sets the whole page in it. It looks like a wedding invitation, and nobody can read the track list. Choose how he uses fonts.',
   minutes: 11,
   outcomes: ['Set a font with font-family', 'Write a fallback list of fonts', 'Keep fancy fonts for headings only'],
   learn: [
@@ -12,16 +12,16 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Wedding invitation',
       beats: [
-        { speaker: 'narrator', text: 'Every word on Mensah Beats is now in a swirly script font. The track names loop into each other.' },
-        { speaker: 'clinton', text: 'Is that "Jollof Bounce" or "Tallest Bounce"?' },
+        { speaker: 'narrator', text: 'Every word on Mendes Beats is now in a swirly script font. The track names loop into each other.' },
+        { speaker: 'clinton', text: 'Is that "Jelly Bounce" or "Tallest Bounce"?' },
         { speaker: 'kofi', text: 'But it looks so stylish!' },
         { speaker: 'tey', text: 'It does, in big letters. The question is where a fancy font belongs.' },
       ],
       choice: {
-        prompt: 'How should Kofi use his fonts?',
+        prompt: 'How should Niko use his fonts?',
         options: [
           {
-            text: 'A clear, plain font for all the reading, and the stylish one only for the big "Mensah Beats" name.',
+            text: 'A clear, plain font for all the reading, and the stylish one only for the big "Mendes Beats" name.',
             outcome: 'The name has personality, the track list is easy to read, and the page still feels like him.',
             best: true,
           },
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Use five different fonts so every section feels different.',
-            outcome: 'The page looks like a ransom note. Efua: "It wobbles again."',
+            outcome: 'The page looks like a ransom note. Emma: "It wobbles again."',
           },
         ],
       },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Plain for reading, special for the name',
       caption: 'The body uses a plain font list. Only the h1 gets the fancy one, with a fallback.',
-      code: '<style>\n  body { font-family: Verdana, sans-serif; }\n  h1 { font-family: Georgia, serif; }\n</style>\n<h1>Mensah Beats</h1>\n<ul><li>Sunrise in Osu</li><li>Jollof Bounce</li></ul>\n',
+      code: '<style>\n  body { font-family: Verdana, sans-serif; }\n  h1 { font-family: Georgia, serif; }\n</style>\n<h1>Mendes Beats</h1>\n<ul><li>Sunrise in Rio</li><li>Jelly Bounce</li></ul>\n',
       challenge: 'Change the h1\'s font-family to cursive. Readable as a big name? Now try it on the list.',
     },
     {
@@ -69,8 +69,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give the page body the font list Verdana, sans-serif',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n<p>New every Friday.</p>\n',
-        solution: '<style>\n  body { font-family: Verdana, sans-serif; }\n</style>\n<h1>Mensah Beats</h1>\n<p>New every Friday.</p>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n<p>New every Friday.</p>\n',
+        solution: '<style>\n  body { font-family: Verdana, sans-serif; }\n</style>\n<h1>Mendes Beats</h1>\n<p>New every Friday.</p>\n',
         hint: 'body { font-family: Verdana, sans-serif; }',
         checks: [
           { message: 'Body uses Verdana, then sans-serif', dom: { selector: 'body', style: 'font-family', styleValue: 'Verdana, sans-serif' } },
@@ -147,8 +147,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give only the h1 the font list Georgia, serif',
-        starter: '<style>\n  body { font-family: Verdana, sans-serif; }\n</style>\n<h1>Mensah Beats</h1>\n<p>New every Friday.</p>\n',
-        solution: '<style>\n  body { font-family: Verdana, sans-serif; }\n  h1 { font-family: Georgia, serif; }\n</style>\n<h1>Mensah Beats</h1>\n<p>New every Friday.</p>\n',
+        starter: '<style>\n  body { font-family: Verdana, sans-serif; }\n</style>\n<h1>Mendes Beats</h1>\n<p>New every Friday.</p>\n',
+        solution: '<style>\n  body { font-family: Verdana, sans-serif; }\n  h1 { font-family: Georgia, serif; }\n</style>\n<h1>Mendes Beats</h1>\n<p>New every Friday.</p>\n',
         hint: 'Add h1 { font-family: Georgia, serif; }',
         checks: [
           { message: 'h1 uses Georgia, then serif', dom: { selector: 'h1', style: 'font-family', styleValue: 'Georgia, serif' } },

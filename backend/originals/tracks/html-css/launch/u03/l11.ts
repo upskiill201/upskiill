@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Tab, tab, tab, tab, tab',
-  summary: 'David counts: on every page, he has to press Tab nine times to get past the logo and nav links before he reaches anything new. Choose how Kofi saves him the trip.',
+  summary: 'David counts: on every page, he has to press Tab nine times to get past the logo and nav links before he reaches anything new. Choose how Niko saves him the trip.',
   minutes: 11,
   outcomes: ['Explain what a skip link is for', 'Add a skip link to main as the first thing on the page', 'Hide it until it gets keyboard focus'],
   learn: [
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
         { speaker: 'miracle', text: 'Keep them. Give keyboard users a shortcut instead: a skip link.' },
       ],
       choice: {
-        prompt: 'How should Kofi help David?',
+        prompt: 'How should Niko help David?',
         options: [
           {
             text: 'Add a "Skip to main content" link as the very first thing, pointing to main. It stays hidden until it gets keyboard focus.',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The hidden shortcut',
       caption: 'Click in the preview, then press Tab once. The skip link slides into view. Press Enter to jump to main.',
-      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .skip-link { position: absolute; top: -100px; left: 8px; padding: 12px 16px; background-color: #FFC83D; color: #14213D; border-radius: 8px; }\n  .skip-link:focus { top: 8px; }\n  header { padding: 16px; background-color: #1F2E52; }\n  nav a { color: #FF9600; margin-right: 12px; }\n  main { padding: 16px; }\n</style>\n<a class="skip-link" href="#main">Skip to main content</a>\n<header>\n  <nav><a href="#beats">Beats</a> <a href="#gigs">Gigs</a> <a href="#videos">Videos</a> <a href="#merch">Merch</a> <a href="#book">Book me</a></nav>\n</header>\n<main id="main">\n  <h1>Mensah Beats</h1>\n  <p>New every Friday.</p>\n</main>\n',
+      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .skip-link { position: absolute; top: -100px; left: 8px; padding: 12px 16px; background-color: #FFC83D; color: #14213D; border-radius: 8px; }\n  .skip-link:focus { top: 8px; }\n  header { padding: 16px; background-color: #1F2E52; }\n  nav a { color: #FF9600; margin-right: 12px; }\n  main { padding: 16px; }\n</style>\n<a class="skip-link" href="#main">Skip to main content</a>\n<header>\n  <nav><a href="#beats">Beats</a> <a href="#gigs">Gigs</a> <a href="#videos">Videos</a> <a href="#merch">Merch</a> <a href="#book">Book me</a></nav>\n</header>\n<main id="main">\n  <h1>Mendes Beats</h1>\n  <p>New every Friday.</p>\n</main>\n',
       challenge: 'Remove top: -100px from .skip-link. Now everyone sees it all the time.',
     },
     {
@@ -68,8 +68,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add the skip link: first in the page, an a with class skip-link and href="#main" saying "Skip to main content", and give main id="main"',
-        starter: '<header><nav><a href="#beats">Beats</a> <a href="#gigs">Gigs</a></nav></header>\n<main>\n  <h1>Mensah Beats</h1>\n</main>\n',
-        solution: '<a class="skip-link" href="#main">Skip to main content</a>\n<header><nav><a href="#beats">Beats</a> <a href="#gigs">Gigs</a></nav></header>\n<main id="main">\n  <h1>Mensah Beats</h1>\n</main>\n',
+        starter: '<header><nav><a href="#beats">Beats</a> <a href="#gigs">Gigs</a></nav></header>\n<main>\n  <h1>Mendes Beats</h1>\n</main>\n',
+        solution: '<a class="skip-link" href="#main">Skip to main content</a>\n<header><nav><a href="#beats">Beats</a> <a href="#gigs">Gigs</a></nav></header>\n<main id="main">\n  <h1>Mendes Beats</h1>\n</main>\n',
         hint: '<a class="skip-link" href="#main">Skip to main content</a> at the top, and <main id="main">.',
         checks: [
           { message: 'A skip link', dom: { selector: 'a.skip-link[href="#main"]', count: 1 } },

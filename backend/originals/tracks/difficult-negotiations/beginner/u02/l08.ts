@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
           { text: '"What does the spring launch need?"', group: 0 },
           { text: 'A fake deadline of our own', group: 1 },
           { text: '"Let\'s look at what\'s fair for this scope."', group: 0 },
-          { text: 'An extreme counter of £90,000', group: 1 },
+          { text: 'An extreme counter of $90,000', group: 1 },
         ],
       },
       {

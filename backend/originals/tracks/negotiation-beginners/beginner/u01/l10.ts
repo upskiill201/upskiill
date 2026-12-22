@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Three asks by Monday',
-      html: '<p><strong>Ask 1:</strong> the market seller who delivers Ada\'s foodstuffs charges ₦1,500 delivery. Ada asks: "I order every week. Could you do ₦1,000 if I order before Thursday?" <strong>He says yes.</strong></p><p><strong>Ask 2:</strong> Ngozi wanted Ada to cover all the generator fuel this month, ₦40,000. Ada asks: "We both use it. Could we split it, and take turns next month?" <strong>Ngozi says yes, slightly embarrassed.</strong></p><p><strong>Ask 3:</strong> at lunch, Ada asks if she can swap rice for extra plantain. <strong>The answer is no.</strong> Nothing bad happens.</p><p>Two yeses, one no, and no damage.</p>',
+      html: '<p><strong>Ask 1:</strong> the market seller who delivers Ada\'s foodstuffs charges $15 delivery. Ada asks: "I order every week. Could you do $10 if I order before Thursday?" <strong>He says yes.</strong></p><p><strong>Ask 2:</strong> Naomi wanted Ada to cover all the generator fuel this month, $400. Ada asks: "We both use it. Could we split it, and take turns next month?" <strong>Naomi says yes, slightly embarrassed.</strong></p><p><strong>Ask 3:</strong> at lunch, Ada asks if she can swap rice for extra plantain. <strong>The answer is no.</strong> Nothing bad happens.</p><p>Two yeses, one no, and no damage.</p>',
     },
     {
       kind: 'story',
@@ -29,14 +29,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Delivery went from ₦1,500 to ₦1,000. Ada orders weekly. How much does she save in 4 weeks, in naira?',
-        answers: ['2000', '2,000'],
+        prompt: 'Delivery went from $15 to $10. Ada orders weekly. How much does she save in 4 weeks, in dollars?',
+        answers: ['20', '$20'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Fuel is ₦40,000. Split equally, how much does Ada pay this month, in naira?',
-        answers: ['20000', '20,000'],
+        prompt: 'Fuel is $400. Split equally, how much does Ada pay this month, in dollars?',
+        answers: ['200'],
         placeholder: 'A number',
       },
       {
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which of Ada\'s asks is this?',
         groups: ['Delivery', 'Fuel', 'Lunch'],
         items: [
-          { text: '"Could you do ₦1,000?"', group: 0 },
+          { text: '"Could you do $10?"', group: 0 },
           { text: '"Could we split it?"', group: 1 },
           { text: '"Extra plantain instead of rice?"', group: 2 },
           { text: '"We both use it."', group: 1 },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Ada\'s message to Ngozi could cause a fight?',
+        prompt: 'Which line of Ada\'s message to Naomi could cause a fight?',
         lines: [
           'Hey! About the fuel.',
           'We both use the generator.',
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     title: 'Practice makes asking normal',
     summary: 'Many negotiation teachers suggest practising with small, low-stakes requests. Each yes, and each harmless no, makes the next ask feel more normal.',
   },
-  notes: 'Chapter 1 challenge (fictional): delivery ₦1,500 → ₦1,000 weekly (₦2,000 per 4 weeks); fuel ₦40,000 split (₦20,000 each); lunch swap refused.',
+  notes: 'Chapter 1 challenge (fictional): delivery $15 → $10 weekly ($20 per 4 weeks); fuel $400 split ($200 each); lunch swap refused.',
 };
 
 export default lesson;

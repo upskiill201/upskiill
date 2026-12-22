@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Apology that works',
-        text: '"On Monday, our app stopped your shops taking payments for two hours. That was our responsibility, and I\'m sorry. We\'ve fixed the connection and added an alert that warns us within minutes. Every affected shop gets that day\'s fees refunded, and Tolu is visiting each one this week. I\'ll update you Thursday at 4pm."',
+        text: '"On Monday, our app stopped your shops taking payments for two hours. That was our responsibility, and I\'m sorry. We\'ve fixed the connection and added an alert that warns us within minutes. Every affected shop gets that day\'s fees refunded, and Toni is visiting each one this week. I\'ll update you Thursday at 4pm."',
       },
       notes: [
         'It names exactly what happened and its impact.',

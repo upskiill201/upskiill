@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Write a message about splitting bills.', why: 'It\'ll invent his voice.' },
           { text: 'Write a professional message about bills.', why: 'Too stiff for a flatmate.' },
-          { text: 'Here\'s my text: "hey so the lights bill came, 900 pesos, half each? send by friday x". Fix anything unclear, keep it casual, don\'t add anything.' },
+          { text: 'Here\'s my text: "hey so the lights bill came, $90, half each? send by friday x". Fix anything unclear, keep it casual, don\'t add anything.' },
         ],
         answer: 2,
       },

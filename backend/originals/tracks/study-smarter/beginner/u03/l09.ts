@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi tackles a 30-page History chapter.',
+    scenario: 'Niko tackles a 30-page History chapter.',
     items: [
       {
         kind: 'orderLines',
@@ -44,11 +44,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which is the best question for the heading "Causes of the 1948 Accra riots"?',
+        prompt: 'Which is the best question for the heading "Causes of the 1948 Denver riots"?',
         options: [
           { text: '1948', why: 'A year, not a question.' },
           { text: 'Were there riots?', why: 'Too easy. It does not guide the reading.' },
-          { text: 'What caused the 1948 Accra riots, and which cause mattered most?' },
+          { text: 'What caused the 1948 Denver riots, and which cause mattered most?' },
         ],
         answer: 2,
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "I just pasted the whole History chapter into the AI and got a one-page summary. Done in 2 minutes.",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Smart move.', why: 'He skipped the learning.' },
           { text: "You've got a summary, but you haven't read it. Use the AI for the questions and to check your notes, not instead of reading." },

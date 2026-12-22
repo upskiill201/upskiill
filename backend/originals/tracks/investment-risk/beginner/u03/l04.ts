@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 2: how big.</strong> A common guide is three to six months of essential costs. With steady pay, nearer three can work. With uneven income, like Arjun\'s freelancing, nearer six is safer. Arjun\'s costs are ₹60,000 a month, so he aims for ₹3.6 lakh.</p>',
+      html: '<p><strong>Card 2: how big.</strong> A common guide is three to six months of essential costs. With steady pay, nearer three can work. With uneven income, like Arjun\'s freelancing, nearer six is safer. Arjun\'s costs are $600 a month, so he aims for $3,600.</p>',
     },
     {
       kind: 'text',
@@ -26,8 +26,8 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Arjun\'s costs are ₹60,000 a month and his income is uneven. Which target fits best?',
-      options: ['About six months: ₹3.6 lakh', 'One week: ₹15,000', 'Two years: ₹14.4 lakh'],
+      question: 'Arjun\'s costs are $600 a month and his income is uneven. Which target fits best?',
+      options: ['About six months: $3,600', 'One week: $150', 'Two years: $14,400'],
       answer: 0,
       explanation: 'Uneven income points to the higher end of three to six months.',
     },
@@ -52,8 +52,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Joel\'s costs are ₹30,000 a month; he wants four months. How much?',
-        answers: ['120000', '1,20,000', '120,000', '₹1,20,000'],
+        prompt: 'Joel\'s costs are $300 a month; he wants four months. How much?',
+        answers: ['1200', '1,200', '$1,200'],
         placeholder: 'A number',
       },
       {
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
     title: 'Essential costs',
     summary: 'Size the fund on essential costs (rent, food, bills, transport, loan repayments), not on everything you spend. In an emergency, extras can pause.',
   },
-  notes: '3–6 months is a common guide. Arjun EF ₹3.6L. Mr Rao narrated.',
+  notes: '3–6 months is a common guide. Arjun EF $0.03.6L. Mr Rao narrated.',
 };
 
 export default lesson;

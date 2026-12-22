@@ -61,7 +61,7 @@ export const HTML_EXAMPLES: PlaygroundExample[] = [
   {
     id: 'html-hello',
     label: 'Hello',
-    code: `<h1>Hello, I'm Kofi</h1>
+    code: `<h1>Hello, I'm Niko</h1>
 <p>Change my name to yours and watch the page change.</p>
 `,
   },
@@ -73,8 +73,8 @@ export const HTML_EXAMPLES: PlaygroundExample[] = [
   h1 { color: #ff9600; }
 </style>
 
-<h1>Mensah Beats</h1>
-<p>Beats made on a phone in Accra.</p>
+<h1>Mendes Beats</h1>
+<p>Beats made on a phone in Denver.</p>
 `,
   },
   {
@@ -86,7 +86,7 @@ export const HTML_EXAMPLES: PlaygroundExample[] = [
 </style>
 
 <div class="card">
-  <h2>Sunrise in Osu</h2>
+  <h2>Sunrise in Rio</h2>
   <p>Beat 1 · 92 BPM</p>
   <audio controls src="beat-1.mp3"></audio>
 </div>
@@ -156,13 +156,13 @@ print(f"Hello, {name}! Welcome to Python.")
   {
     id: 'ajo',
     label: 'Savings pot',
-    code: `# An ajo: everyone pays in, one person takes the pot each month.
+    code: `# A savings club: everyone pays in, one person takes the pot each month.
 members = 10
-contribution = 20000  # naira per member
+contribution = 200  # dollars per member
 
 pot = members * contribution
-print(f"This month's pot: ₦{pot:,}")
-print(f"Over {members} months, you pay in ₦{contribution * members:,} and take out ₦{pot:,}.")
+print(f"This month's pot: \${pot:,}")
+print(f"Over {members} months, you pay in \${contribution * members:,} and take out \${pot:,}.")
 `,
   },
   {

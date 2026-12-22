@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'If I one-hot encode appointment_id, how many columns is that?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'One.', why: 'One per value, and every ID is different.' },
           { text: '2,400: one per booking. Each would describe exactly one patient, so the model would just memorise. Lesson 13 shows what happens.' },

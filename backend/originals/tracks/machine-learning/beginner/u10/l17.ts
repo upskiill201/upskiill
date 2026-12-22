@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'My forest got a different score from yours with the same code!',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Did you set random_state? Without it, every run draws different bookings and features. Use 42 and we\'ll match.' },
           { text: 'Forests are broken.', why: 'They\'re random unless you fix the seed.' },

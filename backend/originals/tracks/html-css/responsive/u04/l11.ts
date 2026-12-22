@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'The gig list is data',
-  summary: 'Kofi has five gigs coming up, each with a date, a venue, a city and tickets. Fresh from Grid, he wants to build it as a grid of boxes. Miracle asks one question: "Is this a layout, or is it data?" Choose how to build it.',
+  summary: 'Niko has five gigs coming up, each with a date, a venue, a city and tickets. Fresh from Grid, he wants to build it as a grid of boxes. Miracle asks one question: "Is this a layout, or is it data?" Choose how to build it.',
   minutes: 11,
   outcomes: ['Tell layout from data', 'Build a simple table with table, tr, th and td', 'Give a table a caption'],
   learn: [
@@ -14,20 +14,20 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Five gigs. Each one: a date, a venue, a city, and whether tickets are left.' },
         { speaker: 'kofi', text: 'Four columns! I\'ll make a grid of twenty little boxes.' },
-        { speaker: 'miracle', text: 'Is it a layout, or is it data? Would you read it across a row, like "18 Oct, Labadi, Accra, tickets left"?' },
+        { speaker: 'miracle', text: 'Is it a layout, or is it data? Would you read it across a row, like "18 Oct, Lakeside, Denver, tickets left"?' },
         { speaker: 'kofi', text: '...It\'s data.' },
       ],
       choice: {
-        prompt: 'How should Kofi build the gig list?',
+        prompt: 'How should Niko build the gig list?',
         options: [
           {
             text: 'A real HTML table, with column headings for Date, Venue, City and Tickets.',
-            outcome: 'Screen readers can say "Venue: Labadi Beach" as Ama\'s friend moves along a row. It looks neat, and it means exactly what it is.',
+            outcome: 'Screen readers can say "Venue: Lakeside Beach" as Zoe\'s friend moves along a row. It looks neat, and it means exactly what it is.',
             best: true,
           },
           {
             text: 'A grid of twenty boxes styled to look like a table.',
-            outcome: 'It looks right, but it\'s twenty unrelated boxes. A screen reader just reads "18 Oct, Labadi Beach, Accra, Yes, 25 Oct..." with no headings.',
+            outcome: 'It looks right, but it\'s twenty unrelated boxes. A screen reader just reads "18 Oct, Lakeside Beach, Denver, Yes, 25 Oct..." with no headings.',
           },
           {
             text: 'Five paragraphs, one per gig.',
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Upcoming gigs',
       caption: 'A real table: a caption, a heading row, and one row per gig.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  table { border-collapse: collapse; width: 100%; }\n  th, td { padding: 8px; border-bottom: 1px solid #1F2E52; text-align: left; }\n  th { color: #FF9600; }\n</style>\n<table>\n  <caption>Upcoming gigs</caption>\n  <tr><th>Date</th><th>Venue</th><th>City</th><th>Tickets</th></tr>\n  <tr><td>18 Oct</td><td>Labadi Beach</td><td>Accra</td><td>Yes</td></tr>\n  <tr><td>25 Oct</td><td>Sound Up Saturdays</td><td>Accra</td><td>Sold out</td></tr>\n</table>\n',
-      challenge: 'Add a third gig: 1 Nov, Campus Night, Kumasi, Yes.',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  table { border-collapse: collapse; width: 100%; }\n  th, td { padding: 8px; border-bottom: 1px solid #1F2E52; text-align: left; }\n  th { color: #FF9600; }\n</style>\n<table>\n  <caption>Upcoming gigs</caption>\n  <tr><th>Date</th><th>Venue</th><th>City</th><th>Tickets</th></tr>\n  <tr><td>18 Oct</td><td>Lakeside Beach</td><td>Denver</td><td>Yes</td></tr>\n  <tr><td>25 Oct</td><td>Sound Up Saturdays</td><td>Denver</td><td>Sold out</td></tr>\n</table>\n',
+      challenge: 'Add a third gig: 1 Nov, Campus Night, Boulder, Yes.',
     },
     {
       kind: 'callout',
@@ -69,8 +69,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add the heading row: a tr with th cells Date, Venue and City',
-        starter: '<table>\n  <caption>Upcoming gigs</caption>\n\n  <tr><td>18 Oct</td><td>Labadi Beach</td><td>Accra</td></tr>\n</table>\n',
-        solution: '<table>\n  <caption>Upcoming gigs</caption>\n  <tr><th>Date</th><th>Venue</th><th>City</th></tr>\n  <tr><td>18 Oct</td><td>Labadi Beach</td><td>Accra</td></tr>\n</table>\n',
+        starter: '<table>\n  <caption>Upcoming gigs</caption>\n\n  <tr><td>18 Oct</td><td>Lakeside Beach</td><td>Denver</td></tr>\n</table>\n',
+        solution: '<table>\n  <caption>Upcoming gigs</caption>\n  <tr><th>Date</th><th>Venue</th><th>City</th></tr>\n  <tr><td>18 Oct</td><td>Lakeside Beach</td><td>Denver</td></tr>\n</table>\n',
         hint: '<tr><th>Date</th><th>Venue</th><th>City</th></tr>',
         checks: [
           { message: 'Three headings', dom: { selector: 'th', count: 3 } },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the cell that should be a heading.',
         language: 'html',
-        lines: ['<tr><td>Date</td><th>Venue</th><th>City</th></tr>', '<tr><td>18 Oct</td><td>Labadi Beach</td><td>Accra</td></tr>', '<caption>Upcoming gigs</caption>'],
+        lines: ['<tr><td>Date</td><th>Venue</th><th>City</th></tr>', '<tr><td>18 Oct</td><td>Lakeside Beach</td><td>Denver</td></tr>', '<caption>Upcoming gigs</caption>'],
         bug: 0,
         explanation: '"Date" is a column heading, so it should be th, like Venue and City.',
         fix: '<tr><th>Date</th><th>Venue</th><th>City</th></tr>',
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'How many rows of gigs (not counting the heading row)?',
-        code: '<table>\n  <tr><th>Date</th><th>City</th></tr>\n  <tr><td>18 Oct</td><td>Accra</td></tr>\n  <tr><td>25 Oct</td><td>Accra</td></tr>\n  <tr><td>1 Nov</td><td>Kumasi</td></tr>\n</table>',
+        code: '<table>\n  <tr><th>Date</th><th>City</th></tr>\n  <tr><td>18 Oct</td><td>Denver</td></tr>\n  <tr><td>25 Oct</td><td>Denver</td></tr>\n  <tr><td>1 Nov</td><td>Boulder</td></tr>\n</table>',
         language: 'html',
         options: [
           { text: 'Four', why: 'The first tr is the heading row.' },
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete one gig row.',
         language: 'html',
-        template: '<[[1]]><[[2]]>1 Nov</td><td>Kumasi</td></tr>',
+        template: '<[[1]]><[[2]]>1 Nov</td><td>Boulder</td></tr>',
         blanks: [['tr'], ['td']],
         distractors: ['th', 'row', 'cell'],
       },
@@ -148,13 +148,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add a third gig row: 1 Nov, Campus Night, Kumasi',
-        starter: '<table>\n  <tr><th>Date</th><th>Venue</th><th>City</th></tr>\n  <tr><td>18 Oct</td><td>Labadi Beach</td><td>Accra</td></tr>\n  <tr><td>25 Oct</td><td>Sound Up Saturdays</td><td>Accra</td></tr>\n\n</table>\n',
-        solution: '<table>\n  <tr><th>Date</th><th>Venue</th><th>City</th></tr>\n  <tr><td>18 Oct</td><td>Labadi Beach</td><td>Accra</td></tr>\n  <tr><td>25 Oct</td><td>Sound Up Saturdays</td><td>Accra</td></tr>\n  <tr><td>1 Nov</td><td>Campus Night</td><td>Kumasi</td></tr>\n</table>\n',
-        hint: '<tr><td>1 Nov</td><td>Campus Night</td><td>Kumasi</td></tr>',
+        prompt: 'Add a third gig row: 1 Nov, Campus Night, Boulder',
+        starter: '<table>\n  <tr><th>Date</th><th>Venue</th><th>City</th></tr>\n  <tr><td>18 Oct</td><td>Lakeside Beach</td><td>Denver</td></tr>\n  <tr><td>25 Oct</td><td>Sound Up Saturdays</td><td>Denver</td></tr>\n\n</table>\n',
+        solution: '<table>\n  <tr><th>Date</th><th>Venue</th><th>City</th></tr>\n  <tr><td>18 Oct</td><td>Lakeside Beach</td><td>Denver</td></tr>\n  <tr><td>25 Oct</td><td>Sound Up Saturdays</td><td>Denver</td></tr>\n  <tr><td>1 Nov</td><td>Campus Night</td><td>Boulder</td></tr>\n</table>\n',
+        hint: '<tr><td>1 Nov</td><td>Campus Night</td><td>Boulder</td></tr>',
         checks: [
           { message: 'Four rows in all', dom: { selector: 'tr', count: 4 } },
-          { message: 'Kumasi is there', dom: { selector: 'td', text: 'Kumasi' } },
+          { message: 'Boulder is there', dom: { selector: 'td', text: 'Boulder' } },
         ],
       },
     ],

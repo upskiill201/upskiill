@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'The AI made it, so yes.', why: 'Check with the people who do it.' },
           { text: 'Roughly.', why: 'It should be checked.' },
-          { text: 'I\'ve checked it with Tolu and our support lead; they corrected one step. Now it matches what really happens.' },
+          { text: 'I\'ve checked it with Toni and our support lead; they corrected one step. Now it matches what really happens.' },
         ],
         answer: 2,
       },

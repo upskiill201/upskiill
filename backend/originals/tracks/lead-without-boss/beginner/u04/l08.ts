@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 4: Don't preach</h3><p>\"Customers deserve better!\" every day starts to sound like a lecture. Let results and other people's voices do the work: Njeri telling her team, Wanjiku telling Finance.</p><h3>Card 5: Win the curious, not the cynics</h3><p>You don't need everyone. Focus on the people who are curious. Cynics often come round once most people around them have.</p><h3>Card 6: Expect it to take time</h3><p>Minority influence often works slowly, and sometimes shows up later than expected. Sales' eye-rolling today may be curiosity next month.</p>",
+      html: "<h3>Card 4: Don't preach</h3><p>\"Customers deserve better!\" every day starts to sound like a lecture. Let results and other people's voices do the work: Irena telling her team, Ingrid telling Finance.</p><h3>Card 5: Win the curious, not the cynics</h3><p>You don't need everyone. Focus on the people who are curious. Cynics often come round once most people around them have.</p><h3>Card 6: Expect it to take time</h3><p>Minority influence often works slowly, and sometimes shows up later than expected. Sales' eye-rolling today may be curiosity next month.</p>",
     },
     {
       kind: 'check',
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why let Njeri and Wanjiku tell the story instead of Remi?',
+        prompt: 'Why let Irena and Ingrid tell the story instead of Remi?',
         options: [
           { text: 'Remi is shy', why: 'It\'s about how the message lands.' },
           { text: 'Other voices sound like evidence; one voice repeating sounds like preaching' },

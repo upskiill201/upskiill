@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'The budget that didn\'t add up',
-  summary: 'Day 27, moving boxes everywhere. The AI says the party comes in MX$600 under budget. Lucía nearly relaxes. Then she adds it up on her phone calculator. Tey on why AI and numbers need a second look.',
+  summary: 'Day 27, moving boxes everywhere. The AI says the party comes in $60 under budget. Lucía nearly relaxes. Then she adds it up on her phone calculator. Tey on why AI and numbers need a second look.',
   minutes: 11,
   outcomes: [
     'Know that chat AI can make arithmetic mistakes',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'The AI said: total MX$45,400, budget MX$46,000, MX$600 to spare. Lucía\'s calculator says MX$46,400. Who\'s right?', replies: ['The calculator', 'The AI, surely'] },
-        { tey: 'The calculator. Venue 10,000, food 19,500, mariachi 11,000, decorations 2,400, transport 1,800, cake 1,700. That\'s 46,400. She\'s MX$400 short, not MX$600 ahead.', replies: ['How did the AI get it wrong?'] },
+        { tey: 'The AI said: total $4,540, budget $4,600, $60 to spare. Lucía\'s calculator says $4,640. Who\'s right?', replies: ['The calculator', 'The AI, surely'] },
+        { tey: 'The calculator. Venue 1,000, food 1,950, mariachi 1,100, decorations 240, transport 180, cake 170. That\'s 4,640. She\'s $40 short, not $60 ahead.', replies: ['How did the AI get it wrong?'] },
         { tey: 'Chat AIs write numbers the way they write words: by predicting what comes next. They\'re often right, and sometimes slip on sums, especially long ones. Some tools can run real calculations, but you can\'t always tell which way it worked.', replies: ['So never use it for money?'] },
-        { tey: 'Use it, and check it. Two habits: ask "show your working, one line per item", so you can see each step. Then check the total with a calculator or a spreadsheet.', replies: ['And the MX$400?'] },
-        { tey: 'Now it\'s a normal problem. She asks AI for three ways to save MX$400 without touching food or music. It suggests fewer flowers. Decorations go from 2,400 to 2,000. Done.', replies: ['Phew'] },
+        { tey: 'Use it, and check it. Two habits: ask "show your working, one line per item", so you can see each step. Then check the total with a calculator or a spreadsheet.', replies: ['And the $40?'] },
+        { tey: 'Now it\'s a normal problem. She asks AI for three ways to save $40 without touching food or music. It suggests fewer flowers. Decorations go from 240 to 200. Done.', replies: ['Phew'] },
         { tey: 'Words: AI is great. Numbers: AI is a helpful assistant who needs a calculator next to it. That\'s you.' },
       ],
     },
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Add it up: 10,000 + 19,500 + 11,000 + 2,400 + 1,800 + 1,700 = ? (A number.)',
-        answers: ['46400', '46,400', 'MX$46,400', 'MX$46400'],
+        prompt: 'Add it up: 1,000 + 1,950 + 1,100 + 240 + 180 + 170 = ? (A number.)',
+        answers: ['4640', '4,640', '$4,640', '$4640'],
         placeholder: 'A number',
       },
       {
@@ -82,14 +82,14 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of the AI\'s working is wrong?',
         lines: [
-          'Venue + food = 29,500',
-          '29,500 + mariachi 11,000 = 40,500',
-          '40,500 + decorations 2,400 = 41,900',
-          '41,900 + transport 1,800 + cake 1,700 = 45,400',
+          'Venue + food = 2,950',
+          '2,950 + mariachi 1,100 = 4,050',
+          '4,050 + decorations 240 = 4,190',
+          '4,190 + transport 180 + cake 170 = 4,540',
         ],
         bug: 2,
-        fix: '40,500 + 2,400 = 42,900',
-        explanation: 'That\'s where it slipped by 1,000, and every line after it carried the mistake. Showing the working made it findable.',
+        fix: '4,050 + 240 = 4,290',
+        explanation: 'That\'s where it slipped by 100, and every line after it carried the mistake. Showing the working made it findable.',
       },
       {
         kind: 'mcq',
@@ -106,16 +106,16 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the numbers.',
         pairs: [
-          ['Budget plus cousins', 'MX$46,000'],
-          ['Real total', 'MX$46,400'],
-          ['The AI\'s total', 'MX$45,400'],
-          ['Saved on decorations', 'MX$400'],
+          ['Budget plus cousins', '$4,600'],
+          ['Real total', '$4,640'],
+          ['The AI\'s total', '$4,540'],
+          ['Saved on decorations', '$40'],
         ],
       },
       {
         kind: 'orderLines',
         prompt: 'Order Lucía\'s budget check.',
-        lines: ['Ask AI for the total, with working', 'Check it on a calculator', 'Find the gap: MX$400 short', 'Ask AI for ways to save MX$400', 'Update the budget'],
+        lines: ['Ask AI for the total, with working', 'Check it on a calculator', 'Find the gap: $40 short', 'Ask AI for ways to save $40', 'Update the budget'],
       },
       {
         kind: 'chatReply',
@@ -123,8 +123,8 @@ const lesson: OriginalLesson = {
         message: 'Budget sorted?',
         prompt: 'Lucía\'s reply?',
         options: [
-          { text: 'The AI said I was MX$600 under, so yes.', why: 'She\'d have been MX$400 short.' },
-          { text: 'AI said MX$600 under. Calculator said MX$400 over. Fewer flowers fixed it. Always check the sum.' },
+          { text: 'The AI said I was $60 under, so yes.', why: 'She\'d have been $40 short.' },
+          { text: 'AI said $60 under. Calculator said $40 over. Fewer flowers fixed it. Always check the sum.' },
           { text: 'I gave up on the budget.', why: 'She fixed it.' },
         ],
         answer: 1,

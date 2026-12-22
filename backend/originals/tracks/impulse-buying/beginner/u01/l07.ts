@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: '"It\'s just weak willpower"',
-  summary: 'After the boots, Kofi calls himself weak. But impulse buying is something shops, apps and our own moods work on together. Five myths about impulse buying, tested.',
+  summary: 'After the boots, Niko calls himself weak. But impulse buying is something shops, apps and our own moods work on together. Five myths about impulse buying, tested.',
   minutes: 10,
   outcomes: [
     'Explain why impulse buying isn\'t just a willpower problem',
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Weak',
       beats: [
-        { speaker: 'kofi', text: 'I saved for 16 weeks and then threw GH₵480 away in 40 seconds. I\'m weak.' },
+        { speaker: 'kofi', text: 'I saved for 16 weeks and then threw $480 away in 40 seconds. I\'m weak.' },
         { speaker: 'miracle', text: 'You were tired, upset, alone at 2 a.m., and looking at a page built by experts to make you tap. That\'s not weak. That\'s outnumbered.' },
       ],
     },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'I\'m just weak with money. Can\'t help it.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Yes, you are.', why: 'Unkind and unhelpful.' },
           { text: 'Same here at 2 a.m. But change the situation: no apps after 11, card details deleted. It\'s not about being strong.' },
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Kofi\'s rule is "no buying after 11 p.m.", was 2:14 a.m. before or after 11 p.m.? (Type before or after.)',
+        prompt: 'If Niko\'s rule is "no buying after 11 p.m.", was 2:14 a.m. before or after 11 p.m.? (Type before or after.)',
         answers: ['after'],
         placeholder: 'before / after',
       },

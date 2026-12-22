@@ -4,16 +4,16 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Read the letter',
-  summary: 'Njangi Pay\'s offer letter has six lines that matter. Clinton almost skipped four of them. Tap each one to see what it really means for him.',
+  summary: 'Penny Pay\'s offer letter has six lines that matter. Clinton almost skipped four of them. Tap each one to see what it really means for him.',
   minutes: 11,
   outcomes: ['Read each line of an offer letter', 'Spot lines worth a question', 'Know what to clarify before you negotiate'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each line of the offer',
-      text: 'Role: Graduate Developer, Offline Team, reporting to Ngozi Bate.\nSalary: 300,000 XAF per month, before tax and social contributions.\nContract: permanent, with a six-month probation period.\nBenefits: transport allowance; health cover after probation.\nReview: salary reviewed annually.\nStart: two weeks after graduation. Please reply by Friday.',
+      text: 'Role: Graduate Developer, Offline Team, reporting to Naomi Bates.\nSalary: $3,000 per month, before tax and social contributions.\nContract: permanent, with a six-month probation period.\nBenefits: transport allowance; health cover after probation.\nReview: salary reviewed annually.\nStart: two weeks after graduation. Please reply by Friday.',
       hotspots: [
-        { phrase: 'reporting to Ngozi Bate', note: 'Who you\'ll learn from every day. Clinton met her on Monday and liked how direct she was. That\'s worth a lot.' },
+        { phrase: 'reporting to Naomi Bates', note: 'Who you\'ll learn from every day. Clinton met her on Monday and liked how direct she was. That\'s worth a lot.' },
         { phrase: 'before tax and social contributions', note: 'Gross, not take-home. Ask someone local what that means in actual money each month.' },
         { phrase: 'six-month probation period', note: 'A trial period. Ask what notice applies during it, and what happens at the end.' },
         { phrase: 'health cover after probation', note: 'Not from day one. Worth knowing, and possibly worth asking about.' },
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each line to what it means.',
         pairs: [
-          ['Reporting to Ngozi', 'Who he\'ll learn from'],
+          ['Reporting to Naomi', 'Who he\'ll learn from'],
           ['Six-month probation', 'A trial period'],
           ['Reviewed annually', 'A year until a pay change'],
         ],
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line Clinton almost misread.',
-        lines: ['Reporting to Ngozi Bate.', '300,000 is what I\'ll take home each month.', 'Start two weeks after graduation.'],
+        lines: ['Reporting to Naomi Bates.', '$3,000 is what I\'ll take home each month.', 'Start two weeks after graduation.'],
         bug: 1,
         explanation: 'It\'s before tax and contributions. Take-home is less.',
       },
@@ -104,8 +104,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What does XAF stand for? CFA ___. (one word)',
-        answers: ['franc', 'francs'],
+        prompt: 'Is the $3,000 in the offer before or after tax? (one word)',
+        answers: ['before'],
         placeholder: 'One word',
       },
       {
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     title: 'Check locally',
     summary: 'Find out roughly what is deducted from salaries where you live (tax, social contributions), so you can estimate take-home pay from any offer.',
   },
-  notes: 'XAF = Central African CFA franc, used in Cameroon. Probation, deductions and health cover terms are story details; check local rules.',
+  notes: 'Probation, deductions and health cover terms are story details; check local rules.',
 };
 
 export default lesson;

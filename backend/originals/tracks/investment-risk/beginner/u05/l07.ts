@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Saying no to people you love',
-  summary: 'Amma calls: her friend from the temple has a "very safe" scheme and wants Arjun to join, with Appa\'s pension too. How do you say no without hurting anyone? Tey talks him through it.',
+  summary: 'Anna calls: her friend from the temple has a "very safe" scheme and wants Arjun to join, with Appa\'s pension too. How do you say no without hurting anyone? Tey talks him through it.',
   minutes: 12,
   outcomes: [
     'Say no to an investment pitch from someone you love',
@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'Pitches from family are the hardest, because saying no can feel like saying "I don\'t trust you". Want a gentle way through?', replies: ['Please.'] },
-        { tey: 'Separate the person from the offer. "I trust Aunty completely. I just check every investment the same way, even mine."', replies: ['Then what?'] },
+        { tey: 'Separate the person from the offer. "I trust Aunt completely. I just check every investment the same way, even mine."', replies: ['Then what?'] },
         { tey: 'Ask the checking questions out loud, kindly: "Is it on SEBI\'s list? Where do the returns come from? Can I get my money out anytime? Is there a bonus for bringing people?" Often the answers do the convincing for you.', replies: ['What if they push?'] },
         { tey: 'Use a rule, not an argument: "I have a rule: no investment I can\'t check on the regulator\'s site, and nothing with guaranteed returns." Rules are harder to argue with than opinions.', replies: ['And Appa\'s pension?'] },
-        { tey: 'Gently protect it. Offer to help Amma and Appa check any offer before they decide, and agree a family rule: big money decisions wait 24 hours and get a second opinion. Scammers often target retirees.', replies: ['What if Aunty\'s already invested?'] },
+        { tey: 'Gently protect it. Offer to help Anna and Appa check any offer before they decide, and agree a family rule: big money decisions wait 24 hours and get a second opinion. Scammers often target retirees.', replies: ['What if Aunt\'s already invested?'] },
         { tey: 'Then she may be a victim too, not a villain. Be kind. If it collapses, she\'ll need support, not blame.' },
       ],
     },
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Amma\'s call.',
+    scenario: 'Anna\'s call.',
     items: [
       {
         kind: 'orderLines',
@@ -50,12 +50,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Amma says I\'m insulting Aunty by asking questions.',
+        message: 'Anna says I\'m insulting Aunt by asking questions.',
         prompt: 'What could Arjun say?',
         options: [
-          { text: 'Aunty is a scammer.', why: 'She may be a victim too.' },
+          { text: 'Aunt is a scammer.', why: 'She may be a victim too.' },
           { text: 'Fine, put Appa\'s pension in.', why: 'Without checks, it\'s a big risk.' },
-          { text: 'Amma, I ask these questions about everything, even my own money. It\'s not about Aunty. It\'s my rule.' },
+          { text: 'Anna, I ask these questions about everything, even my own money. It\'s not about Aunt. It\'s my rule.' },
         ],
         answer: 2,
       },
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'If Aunty has already invested, how should Arjun think of her?',
+        prompt: 'If Aunt has already invested, how should Arjun think of her?',
         options: [
           { text: 'Possibly a victim, who may need support' },
           { text: 'A villain', why: 'She may have been fooled too.' },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'Affinity fraud',
     summary: 'Scams that spread through religious, ethnic or community groups are called affinity fraud. They work because members trust each other. The protection is a rule everyone follows, whoever is asking.',
   },
-  notes: 'Affinity fraud: standard term (US SEC investor alerts). Amma, Aunty narrated.',
+  notes: 'Affinity fraud: standard term (US SEC investor alerts). Amma, Aunt narrated.',
 };
 
 export default lesson;

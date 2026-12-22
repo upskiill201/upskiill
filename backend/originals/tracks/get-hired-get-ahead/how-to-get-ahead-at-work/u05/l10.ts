@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The panel',
       beats: [
-        { speaker: 'narrator', text: 'A meeting room. Aïcha, her manager, and Brenda Fon from talent.' },
+        { speaker: 'narrator', text: 'A meeting room. Aïcha, her manager, and Brenda Ford from talent.' },
         { speaker: 'brenda', text: 'Last time I interviewed you, you were a graduate who almost missed his bus. So, Clinton: why the change?' },
       ],
     },
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the profile overclaim.',
-        lines: ['Developer at Njangi Pay.', 'Product Manager (soon, probably).', 'User research for drivers.'],
+        lines: ['Developer at Penny Pay.', 'Product Manager (soon, probably).', 'User research for drivers.'],
         bug: 1,
         explanation: 'Claim titles only when you have them.',
       },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each advert line to Clinton\'s evidence.',
         pairs: [
-          ['Talk to users weekly', 'Bafoussam workshop'],
+          ['Talk to users weekly', 'Bend workshop'],
           ['Specs and priorities', 'Two specs, priority draft'],
           ['Say no to good ideas', 'Practising in feature-request reviews'],
         ],
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Practise your "Why the change?" answer out loud three times, with a friend playing the panel.',
   },
-  notes: 'Checkpoint 2. Reviews l06–l09. Brenda (CastId brenda) returns, a callback to the Njangi Pay graduate interview.',
+  notes: 'Checkpoint 2. Reviews l06–l09. Brenda (CastId brenda) returns, a callback to the Penny Pay graduate interview.',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'When units fight',
-  summary: 'Halima adds the reminder to the distance: 1 for a reminder, 0 for none. Nothing changes. Not one prediction. Tey shows her why: next to gaps of 10 or 20 days, a gap of 1 barely counts.',
+  summary: 'Yasmin adds the reminder to the distance: 1 for a reminder, 0 for none. Nothing changes. Not one prediction. Tey shows her why: next to gaps of 10 or 20 days, a gap of 1 barely counts.',
   minutes: 12,
   outcomes: [
     'See how a feature with small numbers gets drowned out',
@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'The invisible reminder',
       steps: [
         { title: '1. Add a third feature', body: 'Reminder: 1 = yes, 0 = no. Add its squared gap to the distance.', code: 'd = (gap_wait ** 2 + gap_km ** 2 + gap_rem ** 2) ** 0.5', language: 'python' },
-        { title: '2. Yemi and Musa', body: 'Yemi: 11 days, 7 km, no reminder. Musa: 5 days, 4 km, reminder. Gaps: 6, 3 and 1.', code: 'print(round((6 ** 2 + 3 ** 2 + 1 ** 2) ** 0.5, 2))   # 6.78', language: 'python' },
+        { title: '2. Yuri and Milo', body: 'Yuri: 11 days, 7 km, no reminder. Milo: 5 days, 4 km, reminder. Gaps: 6, 3 and 1.', code: 'print(round((6 ** 2 + 3 ** 2 + 1 ** 2) ** 0.5, 2))   # 6.78', language: 'python' },
         { title: '3. Barely moved', body: 'Without the reminder, they were 6.71 apart. With it, 6.78. A reminder gap of 1 is tiny next to 36 from the wait.' },
-        { title: '4. Give it weight', body: 'Halima\'s judgement: a reminder matters about as much as 10 days of waiting. Multiply its gap by 10.', code: 'print(round((6 ** 2 + 3 ** 2 + (10 * 1) ** 2) ** 0.5, 2))   # 12.04', language: 'python' },
-        { title: '5. The result', body: 'Now patients with a different reminder status are much further apart. With k = 3, Yemi\'s neighbours become Kelechi, Hauwa and Obi: 2 of 3 missed, so "likely to miss". Yemi missed. 4 of 4 right.' },
+        { title: '4. Give it weight', body: 'Yasmin\'s judgement: a reminder matters about as much as 10 days of waiting. Multiply its gap by 10.', code: 'print(round((6 ** 2 + 3 ** 2 + (10 * 1) ** 2) ** 0.5, 2))   # 12.04', language: 'python' },
+        { title: '5. The result', body: 'Now patients with a different reminder status are much further apart. With k = 3, Yuri\'s neighbours become Kelsey, Heidi and Oli: 2 of 3 missed, so "likely to miss". Yuri missed. 4 of 4 right.' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'Weigh the reminder',
       caption: 'Try weights of 1, 10 and 30.',
-      code: 'weight = 10\n# Yemi: 11 days, 7 km, no reminder (0). Musa: 5 days, 4 km, reminder (1).\nd = ((11 - 5) ** 2 + (7 - 4) ** 2 + (weight * (0 - 1)) ** 2) ** 0.5\nprint(round(d, 2))\n',
+      code: 'weight = 10\n# Yuri: 11 days, 7 km, no reminder (0). Milo: 5 days, 4 km, reminder (1).\nd = ((11 - 5) ** 2 + (7 - 4) ** 2 + (weight * (0 - 1)) ** 2) ** 0.5\nprint(round(d, 2))\n',
       challenge: 'What weight makes the reminder count as much as 20 days?',
     },
   ],
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Print the distance between Yemi and Musa with the reminder weighted by 10, rounded to 2 places',
+        prompt: 'Print the distance between Yuri and Milo with the reminder weighted by 10, rounded to 2 places',
         starter: 'gap_wait = 11 - 5\ngap_km = 7 - 4\ngap_rem = 0 - 1\nweight = 10\n',
         solution: 'gap_wait = 11 - 5\ngap_km = 7 - 4\ngap_rem = 0 - 1\nweight = 10\nd = (gap_wait ** 2 + gap_km ** 2 + (weight * gap_rem) ** 2) ** 0.5\nprint(round(d, 2))\n',
         hint: '(weight * gap_rem) ** 2 for the third part',
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Yemi to Musa. Match the version to the distance.',
+        prompt: 'Yuri to Milo. Match the version to the distance.',
         pairs: [
           ['Wait and km only', '6.71'],
           ['Plus reminder, weight 1', '6.78'],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Chidi\'s plan would drown the past no-shows?',
+        prompt: 'Which line in Cyrus\'s plan would drown the past no-shows?',
         lines: [
           'Use wait_days, distance_km and previous_no_shows.',
           'Leave them in their own units: days, km and counts.',
@@ -117,8 +117,8 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What changed when the reminder got a weight of 10?',
         options: [
-          { text: 'Patients with a different reminder status moved far apart, so Yemi\'s neighbours changed' },
-          { text: 'Nothing', why: 'Yemi\'s neighbours changed, and so did the prediction.' },
+          { text: 'Patients with a different reminder status moved far apart, so Yuri\'s neighbours changed' },
+          { text: 'Nothing', why: 'Yuri\'s neighbours changed, and so did the prediction.' },
           { text: 'Every patient became the same', why: 'It separated patients by reminder status.' },
         ],
         answer: 0,
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Halima decided a reminder is "worth 10 days". Her nurse judgement went straight into the maths. Is that a strength or a risk?',
+    prompt: 'Yasmin decided a reminder is "worth 10 days". Her nurse judgement went straight into the maths. Is that a strength or a risk?',
     starters: ['It\'s a strength because...', 'It\'s a risk because...'],
   },
   deepen: {

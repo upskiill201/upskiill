@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the customer to their reason to switch.',
         pairs: [
           ['Brenda', 'No carrying, faster return'],
-          ['Ama', 'Get her Saturday back'],
+          ['Zoe', 'Get her Saturday back'],
           ['Esther', 'Stop buying extra clothes'],
         ],
       },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Cheap is illegal', why: 'It\'s about the competition, not rules.' },
           { text: 'Its biggest competitor, hand-washing, is free' },
-          { text: 'Mama Rose is free', why: 'She charges about 2,400 FCFA a basket.' },
+          { text: 'Mama Rose is free', why: 'She charges about $24 a basket.' },
         ],
         answer: 1,
       },

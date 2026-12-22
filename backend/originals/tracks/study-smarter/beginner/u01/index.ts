@@ -28,7 +28,7 @@ const unit: OriginalUnit = {
   key: 'u01',
   title: 'First day back',
   marker: '40 weeks to go',
-  story: "A Chemistry test in three weeks, on the one topic Kofi skipped last year.",
+  story: "A Chemistry test in three weeks, on the one topic Niko skipped last year.",
   goal: 'Get clear, useful study help from any AI tool.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

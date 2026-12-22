@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Stressed buy vs calm choice',
-  summary: 'The night before the anatomy test, Kofi wants GH₵300 headphones "to focus". The same want, handled two ways: the stressed way and the calm way.',
+  summary: 'The night before the anatomy test, Niko wants $300 headphones "to focus". The same want, handled two ways: the stressed way and the calm way.',
   minutes: 11,
   outcomes: [
     'Notice when stress is making the decision',
@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'Headphones, the night before a test',
       before: {
         label: 'The stressed way',
-        text: '11:30 p.m., anatomy test tomorrow\n"I can\'t focus, I need noise-cancelling headphones"\nBuys GH₵300 headphones in two minutes\nDelivery: in three days, after the test\nStill can\'t focus; scrolls reviews instead of revising\nTest goes badly; GH₵300 gone',
+        text: '11:30 p.m., anatomy test tomorrow\n"I can\'t focus, I need noise-cancelling headphones"\nBuys $300 headphones in two minutes\nDelivery: in three days, after the test\nStill can\'t focus; scrolls reviews instead of revising\nTest goes badly; $300 gone',
       },
       after: {
         label: 'The calm way',
-        text: '11:30 p.m., anatomy test tomorrow\nHALT + BS: stressed, tired\nTen minutes of flashcards, then sleep\nNext evening, after the test: still want headphones?\nYes, a bit. Adds them to the list; compares prices\nBuys a GH₵120 pair in three weeks, from the fun line',
+        text: '11:30 p.m., anatomy test tomorrow\nHALT + BS: stressed, tired\nTen minutes of flashcards, then sleep\nNext evening, after the test: still want headphones?\nYes, a bit. Adds them to the list; compares prices\nBuys a $120 pair in three weeks, from the fun line',
       },
       notes: [
         'Stress makes a purchase feel like a solution to a problem it can\'t solve: the headphones would arrive after the test.',
         'The calm way still takes the want seriously; it just moves the decision to a calmer time.',
         'The real need that night was sleep and ten minutes of revision.',
-        'Decided calmly, the want shrank: a GH₵120 pair, not GH₵300.',
+        'Decided calmly, the want shrank: a $120 pair, not $300.',
       ],
     },
     {
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why couldn\'t the GH₵300 headphones help with the test?',
+        prompt: 'Why couldn\'t the $300 headphones help with the test?',
         options: [
           { text: 'Headphones never help focus', why: 'They might, sometimes. The timing made them useless here.' },
           { text: 'They\'d arrive after the test' },
@@ -51,8 +51,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Stressed way: GH₵300. Calm way: GH₵120. How much saved?',
-        answers: ['180', 'GH₵180', '180 cedis'],
+        prompt: 'Stressed way: $300. Calm way: $120. How much saved?',
+        answers: ['180', '$180'],
         placeholder: 'A number',
       },
       {
@@ -108,12 +108,12 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"I need it now"', 'It arrives after the test'],
           ['"It\'ll fix my focus"', 'Sleep and revision fix focus'],
-          ['"I must have the best one"', 'A GH₵120 pair does the job'],
+          ['"I must have the best one"', 'A $120 pair does the job'],
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'How did the want change when Kofi decided calmly?',
+        prompt: 'How did the want change when Niko decided calmly?',
         options: [
           { text: 'It grew', why: 'Calm decisions tend to be smaller.' },
           { text: 'It shrank: a cheaper pair, bought later, from the fun line' },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The GH₵120 pair comes from a GH₵30-a-week fun line. How many weeks?',
+        prompt: 'The $120 pair comes from a $30-a-week fun line. How many weeks?',
         answers: ['4', 'four', '4 weeks'],
         placeholder: 'A number',
       },

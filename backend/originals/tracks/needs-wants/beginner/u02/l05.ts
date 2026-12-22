@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'BRT',
       beats: [
-        { speaker: 'ada', text: 'Twenty-five extra minutes. One episode about colour theory. ₦1,000 saved. I\'m weirdly proud.' },
+        { speaker: 'ada', text: 'Twenty-five extra minutes. One episode about colour theory. $10 saved. I\'m weirdly proud.' },
         { speaker: 'narrator', text: 'Lucía, by voice note: "Welcome back to normal life. Normal life is underrated."' },
       ],
     },
@@ -38,11 +38,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which saves Ada more: cooking with Ngozi, or giving up chocolate?',
+        prompt: 'Which saves Ada more: cooking with Naomi, or giving up chocolate?',
         options: [
-          { text: 'Cooking with Ngozi: food is a big-three line' },
+          { text: 'Cooking with Naomi: food is a big-three line' },
           { text: 'Chocolate', why: 'A small joy, a small saving.' },
-          { text: 'Same', why: 'About ₦25,000 vs ₦3,000.' },
+          { text: 'Same', why: 'About $250 vs $30.' },
         ],
         answer: 0,
       },
@@ -55,8 +55,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s cuts so far: gym and subscriptions ₦20,000, transport ₦20,000, food ₦25,000. Total?',
-        answers: ['65000', '65,000', '₦65,000', '₦65000'],
+        prompt: 'Ada\'s cuts so far: gym and subscriptions $200, transport $200, food $250. Total?',
+        answers: ['650', '$650'],
         placeholder: 'A number',
       },
       {
@@ -109,13 +109,13 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Rides every day', 'Bus on dry mornings'],
           ['Delivery most nights', 'Shared cooking'],
-          ['A new laptop now', 'A ₦40,000 fix'],
+          ['A new laptop now', 'A $400 fix'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada still needs ₦130,000 more a month. After ₦65,000 of cuts, how much more?',
-        answers: ['65000', '65,000', '₦65,000', '₦65000'],
+        prompt: 'Ada still needs $1,300 more a month. After $650 of cuts, how much more?',
+        answers: ['650', '$650'],
         placeholder: 'A number',
       },
     ],

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the plan on paper',
-  summary: 'A week after "not yet", Clinton and Ngozi sit down with the career ladder and a blank page. Before they start, Miracle sends a quick quiz. "Not yet", how promotions work, evidence over effort, and finding the criteria.',
+  summary: 'A week after "not yet", Clinton and Naomi sit down with the career ladder and a blank page. Before they start, Miracle sends a quick quiz. "Not yet", how promotions work, evidence over effort, and finding the criteria.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Respond well to "not yet"', 'Explain how promotions work', 'Ask with evidence against criteria'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'A blank page',
       beats: [
-        { speaker: 'narrator', text: 'One week later. Ngozi, Clinton, the career ladder and a blank page titled "Path to Developer".' },
+        { speaker: 'narrator', text: 'One week later. Naomi, Clinton, the career ladder and a blank page titled "Path to Developer".' },
         { speaker: 'miracle', text: '(by message, before the meeting) Quick quiz. Then go and build that plan.' },
       ],
     },
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best answer to Miracle.',
         from: 'miracle',
-        message: 'What did Ngozi say the biggest difference was?',
+        message: 'What did Naomi say the biggest difference was?',
         options: [
           { text: 'Developers work later.', why: 'Independence.' },
           { text: 'Developers have better laptops.', why: 'Independence.' },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What two gaps did Ngozi name?',
+        prompt: 'What two gaps did Naomi name?',
         options: [
           { text: 'Typing speed and punctuality', why: 'Leading others and independent design.' },
           { text: 'None', why: 'She named two.' },

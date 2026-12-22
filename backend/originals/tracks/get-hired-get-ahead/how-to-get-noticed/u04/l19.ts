@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that fails the checks.',
-        lines: ['Dear Mbanga Bakeries team,', 'I am writing to apply for the advertised position.', 'Kind regards, Ngum Fru'],
+        lines: ['Dear Maple Bakeries team,', 'I am writing to apply for the advertised position.', 'Kind regards, Nina Frost'],
         bug: 1,
         explanation: 'The most-read line, wasted. Open with your story.',
       },

@@ -12,9 +12,9 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Why you, in four steps',
       steps: [
-        { title: '1. Pick two must-haves', body: 'From the advert, choose the two requirements that matter most and where your proof is strongest. For Njangi Pay: "explain technical ideas to non-technical colleagues" and "stay calm when things break".' },
+        { title: '1. Pick two must-haves', body: 'From the advert, choose the two requirements that matter most and where your proof is strongest. For Penny Pay: "explain technical ideas to non-technical colleagues" and "stay calm when things break".' },
         { title: '2. Name the need', body: 'Start each proof by naming what they asked for, in their words. "You\'re looking for someone who can explain technical ideas to non-technical people."' },
-        { title: '3. Prove it in two sentences', body: 'A mini-STAR: what happened and what you did, then the result. "Every Saturday I explain phone repairs to customers at my aunt\'s stall, in plain words and in pidgin when needed. Most come back for their next repair."' },
+        { title: '3. Prove it in two sentences', body: 'A mini-STAR: what happened and what you did, then the result. "Every Saturday I explain phone repairs to customers at my aunt\'s stall, in plain words and in Spanish when needed. Most come back for their next repair."' },
         { title: '4. Link it to them', body: 'One short phrase that shows how it helps in their job. "...which is what your customer-facing developers do every day." Then the second proof, the same way.' },
       ],
     },
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Explain technical ideas simply', 'Explains repairs to customers every Saturday'],
           ['Stay calm when things break', 'Moved 40 people when the venue cancelled'],
-          ['At least one real project', 'The Njangi Tracker, used by 42 people'],
+          ['At least one real project', 'The Club Tracker, used by 42 people'],
         ],
       },
       {
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'miracle',
-        message: 'Your "why you" has six examples. Which two matter most to Njangi Pay?',
+        message: 'Your "why you" has six examples. Which two matter most to Penny Pay?',
         options: [
           { text: 'All six are important!', why: 'Pick the two that match their must-haves best.' },
           { text: 'Football and music.', why: 'Not on their advert.' },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Use your evidence bank to find the best proof for each of your two must-haves. If one is weak, that\'s a gap plan (Chapter 1).',
   },
-  notes: 'Requirement-matching in cover letters ("you need X; here is evidence of X") is standard careers-service guidance; reuses STAR (Ch1 l08). Pidgin (Cameroonian Pidgin English) is widely spoken in Buea.',
+  notes: 'Requirement-matching in cover letters ("you need X; here is evidence of X") is standard careers-service guidance; reuses STAR (Ch1 l08).',
 };
 
 export default lesson;

@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: 'Choosing on purpose',
   marker: 'Mexico City',
-  story: 'Mum\'s shop freezer dies: ₦200,000. The Mexico fund is ₦55,000 short already. Family, or the trip of her life?',
+  story: 'Mum\'s shop freezer dies: $2,000. The Mexico fund is $550 short already. Family, or the trip of her life?',
   goal: 'Build a spending plan from your values, handle family requests, and plan for future raises.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

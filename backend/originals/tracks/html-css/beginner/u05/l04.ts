@@ -10,7 +10,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Tap each part of Kofi\'s orange',
+      title: 'Tap each part of Niko\'s orange',
       text: 'h1 { color: #FF9600; }\nh2 { color: rgb(255, 150, 0); }',
       hotspots: [
         { phrase: '#', note: 'The # says "a colour code follows".' },
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi cracks the code.',
+    scenario: 'Niko cracks the code.',
     items: [
       {
         kind: 'matchPairs',
@@ -57,12 +57,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Write Kofi\'s orange the other way: make the h2 rgb(255, 150, 0)',
+        prompt: 'Write Niko\'s orange the other way: make the h2 rgb(255, 150, 0)',
         starter: '<style>\n\n</style>\n<h2>New beat</h2>\n',
         solution: '<style>\n  h2 { color: rgb(255, 150, 0); }\n</style>\n<h2>New beat</h2>\n',
         hint: 'h2 { color: rgb(255, 150, 0); }',
         checks: [
-          { message: 'The h2 is Kofi\'s orange', dom: { selector: 'h2', style: 'color', styleValue: '#FF9600' } },
+          { message: 'The h2 is Niko\'s orange', dom: { selector: 'h2', style: 'color', styleValue: '#FF9600' } },
         ],
       },
       {

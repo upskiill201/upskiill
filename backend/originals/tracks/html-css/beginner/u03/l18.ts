@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Your page, chapter 3',
       steps: [
         { title: '1. Where you are', body: 'Your name, an About, and a list of things you love.', code: '<h1>Your name</h1>\n<h2>Things I love</h2>\n<ul>\n  <li>Football</li>\n</ul>', language: 'html' },
-        { title: '2. Make the list go somewhere', body: 'Turn list items into links: your favourite team, a song, a recipe. Link text says where it goes.', code: '<li><a href="https://en.wikipedia.org/wiki/Accra_Hearts_of_Oak_S.C.">Hearts of Oak on Wikipedia</a></li>', language: 'html' },
+        { title: '2. Make the list go somewhere', body: 'Turn list items into links: your favourite team, a song, a recipe. Link text says where it goes.', code: '<li><a href="https://en.wikipedia.org/wiki/Colorado_Rapids">Colorado Rapids on Wikipedia</a></li>', language: 'html' },
         { title: '3. Add a picture', body: 'Use a picture you made or have permission for. In this course, phone-studio.png and the covers are free for you to use. Alt says what it shows; width and height stop the jump.', code: '<img src="phone-studio.png" alt="A phone recording a song" width="300" height="200">', language: 'html' },
         { title: '4. A jump link', body: 'Give your Things I love heading an id, and add a jump link to it near the top.', code: '<p><a href="#love">Things I love</a></p>\n<h2 id="love">Things I love</h2>', language: 'html' },
       ],
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Make it yours',
       caption: 'A starting point for your page. Swap in your own name, links and words.',
-      code: '<h1>Your name</h1>\n<p><a href="#love">Things I love</a></p>\n<img src="phone-studio.png" alt="A phone recording a song" width="300" height="200">\n<h2 id="love">Things I love</h2>\n<ul>\n  <li><a href="https://en.wikipedia.org/wiki/Jollof_rice">Jollof rice on Wikipedia</a></li>\n</ul>\n',
+      code: '<h1>Your name</h1>\n<p><a href="#love">Things I love</a></p>\n<img src="phone-studio.png" alt="A phone recording a song" width="300" height="200">\n<h2 id="love">Things I love</h2>\n<ul>\n  <li><a href="https://en.wikipedia.org/wiki/Jelly_rice">Jelly rice on Wikipedia</a></li>\n</ul>\n',
       challenge: 'Add two more links to things you love, each with link text that says where it goes.',
     },
     {
@@ -37,8 +37,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Turn one of your loves into a link: a list item with a link to any https:// address, with clear link text',
-        starter: '<h2>Things I love</h2>\n<ul>\n  <li>Jollof rice</li>\n</ul>\n',
-        solution: '<h2>Things I love</h2>\n<ul>\n  <li><a href="https://en.wikipedia.org/wiki/Jollof_rice">Jollof rice on Wikipedia</a></li>\n</ul>\n',
+        starter: '<h2>Things I love</h2>\n<ul>\n  <li>Jelly rice</li>\n</ul>\n',
+        solution: '<h2>Things I love</h2>\n<ul>\n  <li><a href="https://en.wikipedia.org/wiki/Jelly_rice">Jelly rice on Wikipedia</a></li>\n</ul>\n',
         hint: 'Wrap the words in <a href="https://...">...</a>.',
         checks: [
           { message: 'A link in your list', dom: { selector: 'li a[href^="https://"]', min: 1 } },
@@ -93,9 +93,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'miracle',
-        message: 'Your links all say "link 1, link 2, link 3". What would Ama\'s phone read out?',
+        message: 'Your links all say "link 1, link 2, link 3". What would Zoe\'s phone read out?',
         options: [
-          { text: 'It would be fine.', why: 'Three identical, meaningless links: Ama would give up.' },
+          { text: 'It would be fine.', why: 'Three identical, meaningless links: Zoe would give up.' },
           { text: '"Link 1, link 2, link 3". I\'ll make each one say where it goes.' },
           { text: 'Phones skip links.', why: 'They read them out, which is why link text matters.' },
         ],

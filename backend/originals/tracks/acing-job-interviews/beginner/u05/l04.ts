@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'The panel',
-  summary: 'Brian Otieno: "Let\'s deep-dive your value-add and see if there\'s alignment." Tey helps Remi handle a jargon-heavy panel, and choose his final-round questions.',
+  summary: 'Brian Walsh: "Let\'s deep-dive your value-add and see if there\'s alignment." Tey helps Remi handle a jargon-heavy panel, and choose his final-round questions.',
   minutes: 12,
   outcomes: [
     'Clarify jargon politely in an interview',

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Unit Challenge: Remi\'s turn to speak',
-  summary: 'Friday, 5 p.m. The whole team, the Lagos office on screen, and Brian turns to the intern: "Remi, how was your week?" Everything from this chapter, all at once.',
+  summary: 'Friday, 5 p.m. The whole team, the Denver office on screen, and Brian turns to the intern: "Remi, how was your week?" Everything from this chapter, all at once.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -18,12 +18,12 @@ const lesson: OriginalLesson = {
       title: 'Friday, 5:00 p.m., the weekly wrap-up',
       beats: [
         { speaker: 'narrator', text: 'Five days ago, Remi sat in this room and understood nothing. Today, the same chairs, the same screen, the same Brian.' },
-        { speaker: 'brian', text: 'Okay team, quick wrap-up before the weekend. Let\'s not boil the ocean. Big picture: Q4 is about late deliveries, so let\'s get our ducks in a row and keep the drone moonshot on the back burner, Zanele.' },
+        { speaker: 'brian', text: 'Okay team, quick wrap-up before the weekend. Let\'s not boil the ocean. Big picture: Q4 is about late deliveries, so let\'s get our ducks in a row and keep the drone moonshot on the back burner, Yuna.' },
         { speaker: 'zanele', text: 'I hear you.' },
-        { speaker: 'brian', text: 'Zanele...' },
+        { speaker: 'brian', text: 'Yuna...' },
         { speaker: 'zanele', text: 'I mean: I\'m on board. Fully. Aligned.' },
         { speaker: 'brian', text: 'Ha! Good. Now, our newest team player. Remi, you really hit the ground running. Give us a status update on the supplier deep dive, and flag anything I need to take offline.' },
-        { speaker: 'narrator', text: 'Eleven faces turn towards him. Three more on the screen from Lagos. Remi\'s heart is pounding. But this time, he understood every single word.' },
+        { speaker: 'narrator', text: 'Eleven faces turn towards him. Three more on the screen from Denver. Remi\'s heart is pounding. But this time, he understood every single word.' },
         { speaker: 'tey', text: "This is it. Everything from this week, all at once. You've got this. So has he." },
       ],
     },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Zanele first says "I hear you." Why does Brian pause?',
+        prompt: 'Yuna first says "I hear you." Why does Brian pause?',
         options: [
           { text: 'Because it\'s rude', why: 'Not rude. Just not a yes.' },
           { text: 'Because he didn\'t hear her', why: 'He heard her fine. He just didn\'t hear a yes.' },
@@ -85,9 +85,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Remi\'s finding, in front of eleven people and the Lagos office. Which version?',
+        prompt: 'Remi\'s finding, in front of eleven people and the Denver office. Which version?',
         options: [
-          { text: 'We paid Swift Freight KSh 186,000 twice because someone in Finance coded it wrong.', why: 'That names someone\'s mistake in front of everyone. It\'s exactly the kind of thing to take offline.' },
+          { text: 'We paid Swift Freight $1,860 twice because someone in Finance coded it wrong.', why: 'That names someone\'s mistake in front of everyone. It\'s exactly the kind of thing to take offline.' },
           { text: 'We found a double payment to a supplier. Finance is on it, and I can give Brian the details after.' },
           { text: 'There was a game-changing finding with significant impact.', why: 'Big words, no facts.' },
         ],
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele whispers her bingo notes. Which one is wrong?',
+        prompt: 'Yuna whispers her bingo notes. Which one is wrong?',
         lines: [
           'Hit the ground running: started fast from day one.',
           'Flag it: point out a problem.',
@@ -137,11 +137,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Someone on the Lagos screen asks, "Can you give us a ballpark on the savings?" Remi isn\'t sure of the exact number yet. Best answer?',
+        prompt: 'Someone on the Denver screen asks, "Can you give us a ballpark on the savings?" Remi isn\'t sure of the exact number yet. Best answer?',
         options: [
           { text: '"I don\'t know yet."', why: 'A ballpark is a rough estimate. He can give one and promise the exact figure later.' },
-          { text: '"Roughly KSh 180,000 to 190,000. I\'ll confirm the exact figure in Monday\'s summary."' },
-          { text: '"KSh 186,412.50."', why: 'Precise, but not yet confirmed. Saying it too early can backfire.' },
+          { text: '"Roughly $1,800 to $1,900. I\'ll confirm the exact figure in Monday\'s summary."' },
+          { text: '"$1,864.12."', why: 'Precise, but not yet confirmed. Saying it too early can backfire.' },
         ],
         answer: 1,
       },
@@ -178,7 +178,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A man from the Lagos office says something Remi doesn\'t understand: "We\'ll need an SLA on that." What\'s the best move?',
+        prompt: 'A man from the Denver office says something Remi doesn\'t understand: "We\'ll need an SLA on that." What\'s the best move?',
         options: [
           { text: '"Quick question: what does SLA mean here?"' },
           { text: 'Nod and google it later, even though it affects his task', why: 'If it affects your task, ask now.' },

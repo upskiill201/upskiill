@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'When someone shares your link',
-  summary: 'Efua shares Mensah Beats in her group chat. It shows up as a plain grey address with no picture. Her friend\'s bakery link, right above, shows a big photo and a title. Here\'s the difference, and the tags behind it.',
+  summary: 'Emma shares Mendes Beats in her group chat. It shows up as a plain grey address with no picture. Her friend\'s bakery link, right above, shows a big photo and a title. Here\'s the difference, and the tags behind it.',
   minutes: 11,
   outcomes: ['Explain what a link preview is', 'Add Open Graph title, description, image and URL tags', 'Check that the preview matches the page'],
   learn: [
     {
       kind: 'compare',
       title: 'Bare link vs preview card',
-      before: { label: 'No preview tags', text: 'mensahbeats.example.app\n\nIn the chat, it\'s just an address. Some apps grab a random bit of text or no image at all. Nobody can tell it\'s a music producer, so nobody taps.' },
-      after: { label: 'Open Graph tags', text: '<meta property="og:title" content="Mensah Beats | Beat producer in Accra">\n<meta property="og:description" content="Listen free, see gigs, and book Kofi for your event.">\n<meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n<meta property="og:url" content="https://mensahbeats.example.app/">\n\nThe chat shows a card: Kofi\'s cover image, the title and a line of description. It looks like a real music site.' },
+      before: { label: 'No preview tags', text: 'mendesbeats.example.app\n\nIn the chat, it\'s just an address. Some apps grab a random bit of text or no image at all. Nobody can tell it\'s a music producer, so nobody taps.' },
+      after: { label: 'Open Graph tags', text: '<meta property="og:title" content="Mendes Beats | Beat producer in Denver">\n<meta property="og:description" content="Listen free, see gigs, and book Niko for your event.">\n<meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n<meta property="og:url" content="https://mendesbeats.example.app/">\n\nThe chat shows a card: Niko\'s cover image, the title and a line of description. It looks like a real music site.' },
       notes: [
         'Open Graph tags tell chat and social apps what to show when your link is shared.',
         'og:image needs a full address, starting with https://.',
@@ -23,8 +23,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The sharing tags',
       caption: 'These tags live in the head. They don\'t change the page; they change how the link looks when shared.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta name="description" content="Listen free, see gigs, and book Kofi for your event.">\n  <meta property="og:title" content="Mensah Beats | Beat producer in Accra">\n  <meta property="og:description" content="Listen free, see gigs, and book Kofi for your event.">\n  <meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n  <meta property="og:url" content="https://mensahbeats.example.app/">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-      challenge: 'Change og:description to a line Efua\'s friends would want to tap.',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta name="description" content="Listen free, see gigs, and book Niko for your event.">\n  <meta property="og:title" content="Mendes Beats | Beat producer in Denver">\n  <meta property="og:description" content="Listen free, see gigs, and book Niko for your event.">\n  <meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n  <meta property="og:url" content="https://mendesbeats.example.app/">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+      challenge: 'Change og:description to a line Emma\'s friends would want to tap.',
     },
     {
       kind: 'callout',
@@ -47,9 +47,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add the preview title and image: og:title "Mensah Beats | Beat producer in Accra" and og:image "https://mensahbeats.example.app/share.jpg"',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta property="og:title" content="Mensah Beats | Beat producer in Accra">\n  <meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+        prompt: 'Add the preview title and image: og:title "Mendes Beats | Beat producer in Denver" and og:image "https://mendesbeats.example.app/share.jpg"',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta property="og:title" content="Mendes Beats | Beat producer in Denver">\n  <meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
         hint: '<meta property="og:title" content="..."> and <meta property="og:image" content="https://...">',
         checks: [
           { message: 'A preview title', dom: { selector: 'meta[property="og:title"]', attr: 'content' } },
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Chats can\'t show images.', why: 'They can, with a full address.' },
           { text: 'Use a bigger file.', why: 'The address is the problem.' },
-          { text: 'Apps fetch the image from outside your site, so they need the full address: https://mensahbeats.example.app/share.jpg.' },
+          { text: 'Apps fetch the image from outside your site, so they need the full address: https://mendesbeats.example.app/share.jpg.' },
         ],
         answer: 2,
       },
@@ -94,16 +94,16 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the tag that won\'t show an image.',
         language: 'html',
-        lines: ['<meta property="og:title" content="Mensah Beats">', '<meta property="og:image" content="share.jpg">', '<meta property="og:url" content="https://mensahbeats.example.app/">'],
+        lines: ['<meta property="og:title" content="Mendes Beats">', '<meta property="og:image" content="share.jpg">', '<meta property="og:url" content="https://mendesbeats.example.app/">'],
         bug: 1,
         explanation: 'og:image needs a full address starting with https://.',
-        fix: '<meta property="og:image" content="https://mensahbeats.example.app/share.jpg">',
+        fix: '<meta property="og:image" content="https://mendesbeats.example.app/share.jpg">',
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'Does adding Open Graph tags change how the page itself looks?',
-        code: '<meta property="og:title" content="Mensah Beats">',
+        code: '<meta property="og:title" content="Mendes Beats">',
         language: 'html',
         options: [
           { text: 'No: only how the link looks when shared' },
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the preview tag.',
         language: 'html',
-        template: '<meta [[1]]="og:description" [[2]]="Listen free and book Kofi.">',
+        template: '<meta [[1]]="og:description" [[2]]="Listen free and book Niko.">',
         blanks: [['property'], ['content']],
         distractors: ['name', 'value', 'og'],
       },

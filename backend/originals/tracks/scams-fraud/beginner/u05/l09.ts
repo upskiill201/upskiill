@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
       hotspots: [
         { phrase: 'urgency, authority, emotion, secrecy', note: 'Chapter 1: the recipe behind case 1, "Hi Mum", and almost every case since.' },
         { phrase: 'use my own channel, never theirs', note: 'The rule that stopped seven of the twelve cases.' },
-        { phrase: 'Pay to withdraw', note: 'Chapter 2: Femi\'s £400 "tax release fee".' },
+        { phrase: 'Pay to withdraw', note: 'Chapter 2: Finn\'s $400 "tax release fee".' },
         { phrase: 'Move money to a "safe account"', note: 'Chapter 3: the call Grace hung up on.' },
         { phrase: 'Let money pass through my account', note: 'Chapter 4: Jayden\'s rule, now company policy too.' },
         { phrase: 'stop, call the bank (159), secure accounts, save evidence, report, tell someone', note: 'Chapter 5: the first hour, in one line.' },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Maureen' },
           { text: 'Callum', why: 'Maureen.' },
-          { text: 'Femi', why: 'Maureen.' },
+          { text: 'Finn', why: 'Maureen.' },
         ],
         answer: 0,
       },

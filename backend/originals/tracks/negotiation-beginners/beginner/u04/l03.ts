@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Questions that find interests',
-  summary: 'Ada can\'t trade if she doesn\'t know what Mr Adeyemi values. Lucía gives her five questions that get people talking about what really matters to them.',
+  summary: 'Ada can\'t trade if she doesn\'t know what Mr Romano values. Lucía gives her five questions that get people talking about what really matters to them.',
   minutes: 12,
   outcomes: [
     'Ask open questions that reveal interests',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         groups: ['Open', 'Closed'],
         items: [
           { text: '"What matters most to you in a tenant?"', group: 0 },
-          { text: '"Will you take ₦1,300,000?"', group: 1 },
+          { text: '"Will you take $13,000?"', group: 1 },
           { text: '"What worries you about this?"', group: 0 },
           { text: '"Is that your final offer?"', group: 1 },
         ],
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         lines: [
           'What made you decide on the rise?',
           'What matters most to you in a tenant?',
-          'Don\'t you think ₦1,500,000 is unfair?',
+          'Don\'t you think $15,000 is unfair?',
           'What would a great outcome look like?',
         ],
         bug: 2,

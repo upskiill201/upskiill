@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The browser keeps going',
       caption: 'One line is misspelled. The browser skips it and still applies the others.',
-      code: '<style>\n  h1 {\n    colr: orange;\n    background-color: black;\n    color: white;\n  }\n</style>\n<h1>Mensah Beats</h1>\n',
+      code: '<style>\n  h1 {\n    colr: orange;\n    background-color: black;\n    color: white;\n  }\n</style>\n<h1>Mendes Beats</h1>\n',
       challenge: 'Fix colr to color and move it below color: white. What colour wins now?',
     },
   ],
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Fix the misspelled property so the heading is orange',
-        starter: '<style>\n  h1 { colr: orange; }\n</style>\n<h1>Mensah Beats</h1>\n',
-        solution: '<style>\n  h1 { color: orange; }\n</style>\n<h1>Mensah Beats</h1>\n',
+        starter: '<style>\n  h1 { colr: orange; }\n</style>\n<h1>Mendes Beats</h1>\n',
+        solution: '<style>\n  h1 { color: orange; }\n</style>\n<h1>Mendes Beats</h1>\n',
         hint: 'colr should be color.',
         checks: [
           { message: 'The heading is orange', dom: { selector: 'h1', style: 'color', styleValue: 'orange' } },

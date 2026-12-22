@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
           ['"Edit, don\'t rewrite"', 'Mateo: "Who hacked your phone?"'],
           ['"No laws I haven\'t checked"', 'Article 47'],
           ['"Don\'t change names"', 'Mamá became Rose'],
-          ['"Proof, request, deadline"', 'The MX$1,850 fee'],
+          ['"Proof, request, deadline"', 'The $185 fee'],
         ],
       },
       {

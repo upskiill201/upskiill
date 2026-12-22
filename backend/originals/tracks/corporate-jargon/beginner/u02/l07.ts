@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: '"You\'re on mute" and other video-call phrases',
-  summary: 'Halfway through the supplier sync, Emeka in Lagos talks for two minutes. Nobody hears a word. Video calls have their own language, and their own manners.',
+  summary: 'Halfway through the supplier sync, Enzo in Denver talks for two minutes. Nobody hears a word. Video calls have their own language, and their own manners.',
   minutes: 11,
   outcomes: [
     'Decode common video-call phrases',
@@ -26,11 +26,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'story',
       beats: [
-        { speaker: 'narrator', text: 'Emeka, Synergix\'s logistics lead in Lagos, is talking. His mouth is moving. There is no sound. He has been talking for two minutes.' },
-        { speaker: 'zanele', text: '(in the chat) EMEKA YOU ARE ON MUTE' },
-        { speaker: 'remi', text: 'Sorry Emeka, I think you\'re on mute.' },
-        { speaker: 'narrator', text: 'Emeka unmutes. "Ah! Did nobody hear the last two minutes? It was my best work."' },
-        { speaker: 'tey', text: "Two ways to say the same thing. Zanele's ALL CAPS feels like shouting. Remi's \"Sorry, I think you're on mute\" is the classic: polite, quick, a little bit funny. Everyone has been on mute." },
+        { speaker: 'narrator', text: 'Enzo, Synergix\'s logistics lead in Denver, is talking. His mouth is moving. There is no sound. He has been talking for two minutes.' },
+        { speaker: 'zanele', text: '(in the chat) ENZO YOU ARE ON MUTE' },
+        { speaker: 'remi', text: 'Sorry Enzo, I think you\'re on mute.' },
+        { speaker: 'narrator', text: 'Enzo unmutes. "Ah! Did nobody hear the last two minutes? It was my best work."' },
+        { speaker: 'tey', text: "Two ways to say the same thing. Yuna's ALL CAPS feels like shouting. Remi's \"Sorry, I think you're on mute\" is the classic: polite, quick, a little bit funny. Everyone has been on mute." },
       ],
     },
     {
@@ -43,11 +43,11 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Emeka is talking but nobody can hear him. What\'s the best thing to say?',
+        prompt: 'Enzo is talking but nobody can hear him. What\'s the best thing to say?',
         options: [
-          { text: 'EMEKA YOU ARE ON MUTE (in the chat)', why: 'It works, but capitals feel like shouting.' },
+          { text: 'ENZO YOU ARE ON MUTE (in the chat)', why: 'It works, but capitals feel like shouting.' },
           { text: 'Nothing, he\'ll notice', why: 'He won\'t, and his best work is being lost.' },
-          { text: '"Sorry Emeka, I think you\'re on mute."' },
+          { text: '"Sorry Enzo, I think you\'re on mute."' },
         ],
         answer: 2,
       },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Remi and Emeka start talking at exactly the same time. What\'s the polite move?',
+        prompt: 'Remi and Enzo start talking at exactly the same time. What\'s the polite move?',
         options: [
           { text: 'Talk louder', why: 'That\'s how two people end up shouting into a delay.' },
           { text: '"Sorry, go ahead."' },
@@ -148,7 +148,7 @@ const lesson: OriginalLesson = {
     title: 'Your video-call checklist',
     summary: 'Before your next call: check your mic and camera, find a quiet spot or plan to stay on mute, and know how to share your screen. Thirty seconds of checking saves five minutes of "can you hear me?".',
   },
-  notes: '"Breaking up" (Cambridge: of a phone signal, becoming hard to hear), "jump/drop off a call" (informal), "hop on a call" (informal), "on mute". Camera norms vary by organisation and region; lesson presents this as varying. Emeka is a Synergix Lagos colleague (named extra).',
+  notes: '"Breaking up" (Cambridge: of a phone signal, becoming hard to hear), "jump/drop off a call" (informal), "hop on a call" (informal), "on mute". Camera norms vary by organisation and region; lesson presents this as varying. Enzo is a Synergix Lagos colleague (named extra).',
 };
 
 export default lesson;

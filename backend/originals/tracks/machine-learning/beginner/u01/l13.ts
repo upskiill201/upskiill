@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'What ML can\'t do',
-  summary: 'Folake\'s list of things the model will do keeps growing: "...and predict which clinics will open next year, and why patients feel unwell." Halima needs to explain, kindly, what machine learning can\'t do.',
+  summary: 'Freya\'s list of things the model will do keeps growing: "...and predict which clinics will open next year, and why patients feel unwell." Yasmin needs to explain, kindly, what machine learning can\'t do.',
   minutes: 10,
   outcomes: [
     'Name the limits of machine learning',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The model finds that patients who wait long miss more. What can Halima say?',
+        prompt: 'The model finds that patients who wait long miss more. What can Yasmin say?',
         options: [
           { text: 'Long waits cause no-shows: proven', why: 'A pattern isn\'t proof of cause.' },
           { text: 'Nothing at all', why: 'The pattern is real and useful, just not proof of cause.' },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Can it predict no-shows at the clinics we open next year?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, exactly.', why: 'It has never seen those clinics.' },
           { text: 'Only roughly. It has no examples from those clinics yet. Once they have a few months of bookings, we can check.' },
@@ -92,17 +92,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A new bus route opens near Yaba clinic. What might happen to the model?',
+        prompt: 'A new bus route opens near York clinic. What might happen to the model?',
         options: [
           { text: 'It automatically knows about the bus', why: 'It only knows what was in its examples.' },
           { text: 'Nothing can change a model', why: 'The world changing makes a model\'s patterns stale.' },
-          { text: 'Its patterns for Yaba may go out of date' },
+          { text: 'Its patterns for York may go out of date' },
         ],
         answer: 2,
       },
       {
         kind: 'findBug',
-        prompt: 'Spot the wrong claim in Folake\'s draft.',
+        prompt: 'Spot the wrong claim in Freya\'s draft.',
         lines: [
           'The model learns from past bookings.',
           'It flags bookings likely to be missed.',
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Chidi trains a model on shirt colours and it scores well on the training data. What\'s the likely truth?',
+        prompt: 'Cyrus trains a model on shirt colours and it scores well on the training data. What\'s the likely truth?',
         options: [
           { text: 'It found a pattern in noise that won\'t hold for new patients' },
           { text: 'Shirt colour predicts no-shows', why: 'With no real reason behind it, the "pattern" is almost certainly chance.' },
@@ -166,7 +166,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Saying "I don\'t know"',
-    summary: 'A good ML builder says what the model can\'t do as clearly as what it can. Halima will write those limits into a model card in Chapter 13.',
+    summary: 'A good ML builder says what the model can\'t do as clearly as what it can. Yasmin will write those limits into a model card in Chapter 13.',
   },
   notes: 'Standard ML limitations: extrapolation beyond training data, overfitting to noise, correlation vs causation, distribution shift/drift. Shirt-colour example is a made-up illustration.',
 };

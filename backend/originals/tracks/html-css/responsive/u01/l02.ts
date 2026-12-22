@@ -11,7 +11,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'compare',
       title: 'No padding vs padding',
-      before: { label: 'Squashed', text: 'article { border: 2px solid #FF9600; }\n\nThe words sit right against the border. On a phone, "Sunrise in Osu" almost touches the orange line. Efua: "It looks trapped."' },
+      before: { label: 'Squashed', text: 'article { border: 2px solid #FF9600; }\n\nThe words sit right against the border. On a phone, "Sunrise in Rio" almost touches the orange line. Emma: "It looks trapped."' },
       after: { label: 'Room to breathe', text: 'article {\n  border: 2px solid #FF9600;\n  padding: 16px;\n}\n\n16px of space on every side, inside the border. The background colour fills the padding too, so the card looks bigger and calmer.' },
       notes: [
         'Padding is space inside the border, between the edge and the content.',
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give the card 16px of padding',
-        starter: '<style>\n  article { border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n  article { border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
         hint: 'Add padding: 16px; inside the article rule.',
         checks: [
           { message: '16px at the top', dom: { selector: 'article', style: 'padding-top', styleValue: '16px' } },

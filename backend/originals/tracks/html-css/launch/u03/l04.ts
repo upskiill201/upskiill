@@ -3,21 +3,21 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Course 3 · Chapter 3 · Lesson 4 — what a screen reader announces for landmarks, headings, links, images, lists. Tap to explore. */
 const lesson: OriginalLesson = {
   key: 'l04',
-  title: 'What Kwesi hears',
-  summary: 'Kwesi records a minute of his screen reader going through the new page and sends it to Kofi. Every element announces itself. Tap each part of the code to hear, roughly, what he hears.',
+  title: 'What Kevin hears',
+  summary: 'Kevin records a minute of his screen reader going through the new page and sends it to Niko. Every element announces itself. Tap each part of the code to hear, roughly, what he hears.',
   minutes: 11,
   outcomes: ['Predict roughly what a screen reader announces', 'Explain why the right element matters more than the look', 'Spot elements that announce nothing useful'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each part',
-      text: '<nav>\n  <ul>\n    <li><a href="#gigs">Gigs</a></li>\n  </ul>\n</nav>\n<main>\n  <h2>Gigs</h2>\n  <img src="cover-1.png" alt="Sunrise in Osu cover: an orange sun rising over the sea">\n  <button type="submit">Send booking request</button>\n</main>',
+      text: '<nav>\n  <ul>\n    <li><a href="#gigs">Gigs</a></li>\n  </ul>\n</nav>\n<main>\n  <h2>Gigs</h2>\n  <img src="cover-1.png" alt="Sunrise in Rio cover: an orange sun rising over the sea">\n  <button type="submit">Send booking request</button>\n</main>',
       hotspots: [
-        { phrase: '<nav>', note: '"Navigation, landmark." Kwesi can jump here directly.' },
+        { phrase: '<nav>', note: '"Navigation, landmark." Kevin can jump here directly.' },
         { phrase: '<ul>', note: '"List, 1 item." He knows how many links there are before he starts.' },
         { phrase: '<a href="#gigs">Gigs</a>', note: '"Gigs, link." The link text is all he hears, which is why "click here" fails.' },
         { phrase: '<h2>Gigs</h2>', note: '"Heading level 2, Gigs." He can jump between headings.' },
-        { phrase: 'alt="Sunrise in Osu cover: an orange sun rising over the sea"', note: '"Image, Sunrise in Osu cover: an orange sun rising over the sea." Without alt, he might hear the file name.' },
+        { phrase: 'alt="Sunrise in Rio cover: an orange sun rising over the sea"', note: '"Image, Sunrise in Rio cover: an orange sun rising over the sea." Without alt, he might hear the file name.' },
         { phrase: '<button type="submit">', note: '"Send booking request, button." A real button is announced as one and works with the keyboard.' },
       ],
     },
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Read it like a screen reader',
       caption: 'Go through the page top to bottom and say out loud what each element would announce.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  a { color: #FF9600; }\n  img { max-width: 200px; height: auto; border-radius: 8px; }\n</style>\n<nav><ul><li><a href="#gigs">Gigs</a></li><li><a href="#book">Book me</a></li></ul></nav>\n<main>\n  <h2 id="gigs">Gigs</h2>\n  <img src="cover-1.png" alt="Sunrise in Osu cover: an orange sun rising over the sea" width="400" height="400">\n  <p>End-of-year show, 20 December.</p>\n</main>\n',
-      challenge: 'Delete the alt. What would Kwesi hear instead? (Often the file name: "cover-1 dot png".)',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  a { color: #FF9600; }\n  img { max-width: 200px; height: auto; border-radius: 8px; }\n</style>\n<nav><ul><li><a href="#gigs">Gigs</a></li><li><a href="#book">Book me</a></li></ul></nav>\n<main>\n  <h2 id="gigs">Gigs</h2>\n  <img src="cover-1.png" alt="Sunrise in Rio cover: an orange sun rising over the sea" width="400" height="400">\n  <p>End-of-year show, 20 December.</p>\n</main>\n',
+      challenge: 'Delete the alt. What would Kevin hear instead? (Often the file name: "cover-1 dot png".)',
     },
     {
       kind: 'callout',
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'What Kwesi hears.',
+    scenario: 'What Kevin hears.',
     items: [
       {
         kind: 'matchPairs',
@@ -49,13 +49,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Give the cover image alt text that describes it: "Sunrise in Osu cover: an orange sun rising over the sea"',
+        prompt: 'Give the cover image alt text that describes it: "Sunrise in Rio cover: an orange sun rising over the sea"',
         starter: '<img src="cover-1.png" width="400" height="400">\n',
-        solution: '<img src="cover-1.png" alt="Sunrise in Osu cover: an orange sun rising over the sea" width="400" height="400">\n',
-        hint: 'alt="Sunrise in Osu cover: an orange sun rising over the sea"',
+        solution: '<img src="cover-1.png" alt="Sunrise in Rio cover: an orange sun rising over the sea" width="400" height="400">\n',
+        hint: 'alt="Sunrise in Rio cover: an orange sun rising over the sea"',
         checks: [
           { message: 'The image has alt text', dom: { selector: 'img', attr: 'alt' } },
-          { message: 'Naming the beat', dom: { selector: 'img[alt*="Sunrise in Osu"]', count: 1 } },
+          { message: 'Naming the beat', dom: { selector: 'img[alt*="Sunrise in Rio"]', count: 1 } },
         ],
       },
       {
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '<a href="#gigs">Gigs</a>', group: 0 },
           { text: '<a href="#gigs">Click here</a>', group: 1 },
-          { text: '<img alt="Kofi at Sound Up Saturdays">', group: 0 },
+          { text: '<img alt="Niko at Sound Up Saturdays">', group: 0 },
           { text: '<img src="IMG_2041.jpg"> with no alt', group: 1 },
         ],
       },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'kofi',
-        message: 'Kwesi says my footer links all just say "here". What do I change?',
+        message: 'Kevin says my footer links all just say "here". What do I change?',
         options: [
           { text: 'Rewrite each link to say where it goes: "Email bookings", "Instagram", "Download press photo".' },
           { text: 'Add more "here" links.', why: 'He still can\'t tell them apart.' },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         lines: ['<a href="#gigs">See upcoming gigs</a>', '<a href="#book">Click here</a>', '<h2>Book me</h2>'],
         bug: 1,
         explanation: '"Click here, link" says nothing about where it goes.',
-        fix: '<a href="#book">Book Kofi for your event</a>',
+        fix: '<a href="#book">Book Niko for your event</a>',
       },
       {
         kind: 'mcq',
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Make the link announce something useful.',
         language: 'html',
-        template: '<a href="#book">[[1]] Kofi for your [[2]]</a>',
+        template: '<a href="#book">[[1]] Niko for your [[2]]</a>',
         blanks: [['Book'], ['event']],
         distractors: ['Click', 'here', 'more'],
       },

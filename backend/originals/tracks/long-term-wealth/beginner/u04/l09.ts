@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Miracle\'s 40-year map v4',
-      text: 'INCOME: ₦1,250,000 take-home. MUST-HAVES: ₦530,000 (new Yaba flat). WANTS: ₦365,000, more than ever, all planned. TO FUTURE ME: ₦355,000 (28%), automatic on payday. Split: pension extra, long-term pot, home deposit. SKILLS: data course, two evenings a week. DEBT: staff loan finished. No car loan. RULE: half of every raise or bonus to future me. NET WORTH: ₦5,600,000. DAD: not on the map yet.',
+      text: 'INCOME: $12,500 take-home. MUST-HAVES: $5,300 (new York flat). WANTS: $3,650, more than ever, all planned. TO FUTURE ME: $3,550 (28%), automatic on payday. Split: pension extra, long-term pot, home deposit. SKILLS: data course, two evenings a week. DEBT: staff loan finished. No car loan. RULE: half of every raise or bonus to future me. NET WORTH: $56,000. DAD: not on the map yet.',
       hotspots: [
-        { phrase: 'MUST-HAVES: ₦530,000', note: 'Up ₦50,000 for the bigger flat, chosen from the "now" half.' },
-        { phrase: 'WANTS: ₦365,000, more than ever, all planned', note: 'She\'s not living smaller. She\'s living better, on purpose.' },
-        { phrase: 'TO FUTURE ME: ₦355,000 (28%)', note: 'Up from 13% at the start of the course. Each raise pushed it up without a single cut.' },
+        { phrase: 'MUST-HAVES: $5,300', note: 'Up $500 for the bigger flat, chosen from the "now" half.' },
+        { phrase: 'WANTS: $3,650, more than ever, all planned', note: 'She\'s not living smaller. She\'s living better, on purpose.' },
+        { phrase: 'TO FUTURE ME: $3,550 (28%)', note: 'Up from 13% at the start of the course. Each raise pushed it up without a single cut.' },
         { phrase: 'SKILLS: data course', note: 'The investment in her own earning power.' },
-        { phrase: 'staff loan finished', note: 'Its old ₦25,000 repayment now goes half to saving, half to life.' },
-        { phrase: 'NET WORTH: ₦5,600,000', note: 'From ₦2,250,000 at the start. More than doubled in under a year, mostly from the gap.' },
+        { phrase: 'staff loan finished', note: 'Its old $250 repayment now goes half to saving, half to life.' },
+        { phrase: 'NET WORTH: $56,000', note: 'From $22,500 at the start. More than doubled in under a year, mostly from the gap.' },
         { phrase: 'DAD: not on the map yet', note: 'The piece she\'s been avoiding. He retires in a few months.' },
       ],
     },
@@ -37,17 +37,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Income ₦1,250,000 − must-haves ₦530,000 − to future me ₦355,000. How much for wants?',
-        answers: ['365000', '365,000', '₦365,000', '₦365000'],
+        prompt: 'Income $12,500 − must-haves $5,300 − to future me $3,550. How much for wants?',
+        answers: ['3650', '3,650', '$3,650', '$3650'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match each map line to its amount.',
         pairs: [
-          ['Must-haves', '₦530,000'],
-          ['Wants', '₦365,000'],
-          ['To future me', '₦355,000'],
+          ['Must-haves', '$5,300'],
+          ['Wants', '$3,650'],
+          ['To future me', '$3,550'],
         ],
       },
       {
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         prompt: 'On the map: growing the gap, or a cost?',
         groups: ['Growing the gap', 'A cost'],
         items: [
-          { text: 'Automatic ₦355,000 on payday', group: 0 },
+          { text: 'Automatic $3,550 on payday', group: 0 },
           { text: 'The bigger flat', group: 1 },
           { text: 'Finished staff loan', group: 0 },
           { text: 'Planned wants', group: 1 },
@@ -104,8 +104,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Net worth went from ₦2,250,000 to ₦5,600,000. How much did it grow?',
-        answers: ['3350000', '3,350,000', '₦3,350,000', '₦3350000'],
+        prompt: 'Net worth went from $22,500 to $56,000. How much did it grow?',
+        answers: ['33500', '33,500', '$33,500', '$33500'],
         placeholder: 'A number',
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Duplicates and spellings',
-  summary: 'Halima counts the clinics in the export and gets 21. Afiya\'s pilot has 8. Meanwhile 12 bookings appear twice. Emmanuel, very quietly: "The export button might have been pressed... more than once."',
+  summary: 'Yasmin counts the clinics in the export and gets 21. Afiya\'s pilot has 8. Meanwhile 12 bookings appear twice. Emmanuel, very quietly: "The export button might have been pressed... more than once."',
   minutes: 12,
   outcomes: [
     'Find and drop duplicate rows',
@@ -16,14 +16,14 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '21 clinics',
       beats: [
-        { speaker: 'halima', text: 'df["clinic"].nunique() says 21. "Yaba", "YABA", "yaba". "Lekki" and "Lekki " with a space. The computer thinks they\'re all different clinics.' },
-        { speaker: 'tey', text: 'To a computer, "Yaba" and "yaba" are different text. Clean them all the same way: .str.strip() removes stray spaces, .str.title() makes "YABA" and "yaba" into "Yaba".' },
+        { speaker: 'halima', text: 'df["clinic"].nunique() says 21. "York", "YORK", "yaba". "Logan" and "Logan " with a space. The computer thinks they\'re all different clinics.' },
+        { speaker: 'tey', text: 'To a computer, "York" and "yaba" are different text. Clean them all the same way: .str.strip() removes stray spaces, .str.title() makes "YORK" and "yaba" into "York".' },
         { speaker: 'halima', text: 'And the 12 bookings that appear twice?' },
         { speaker: 'tey', text: 'df.duplicated().sum() counts rows that are exact copies of an earlier row. df.drop_duplicates() keeps the first copy of each.' },
         { speaker: 'emmanuel', text: 'In my defence, the button didn\'t say anything when I pressed it.' },
       ],
       choice: {
-        prompt: 'What should Halima do about the duplicates?',
+        prompt: 'What should Yasmin do about the duplicates?',
         options: [
           { text: 'Drop the exact copies and note "removed 12 duplicate rows".', outcome: 'Each booking counts once, and the notes say what changed.', best: true },
           { text: 'Leave them in: 12 rows won\'t matter.', outcome: 'Those 12 bookings would count twice in every rate and teach the model twice. Small, but wrong.' },
@@ -52,10 +52,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why does pandas count "Yaba" and "YABA" as two clinics?',
+        prompt: 'Why does pandas count "York" and "YORK" as two clinics?',
         options: [
           { text: 'To a computer, different capitals make different text' },
-          { text: 'They really are two clinics', why: 'There\'s one Yaba clinic, typed two ways.' },
+          { text: 'They really are two clinics', why: 'There\'s one York clinic, typed two ways.' },
           { text: 'pandas has a bug', why: 'It\'s doing exactly what it\'s told: comparing text exactly.' },
         ],
         answer: 0,
@@ -72,10 +72,10 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the messy name to what .str.strip().str.title() makes it.',
         pairs: [
-          ['"YABA"', '"Yaba"'],
-          ['"lekki"', '"Lekki"'],
-          ['"Wuse "', '"Wuse"'],
-          ['"KANO CITY"', '"Kano City"'],
+          ['"YORK"', '"York"'],
+          ['"logan"', '"Logan"'],
+          ['"Troy "', '"Troy"'],
+          ['"IOWA CITY"', '"Iowa City"'],
         ],
       },
       {
@@ -108,20 +108,20 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'After .str.strip().str.title(), the same clinic as "Ikeja", or not?',
-        groups: ['Becomes "Ikeja"', 'Stays different'],
+        prompt: 'After .str.strip().str.title(), the same clinic as "Essex", or not?',
+        groups: ['Becomes "Essex"', 'Stays different'],
         items: [
-          { text: '"IKEJA"', group: 0 },
-          { text: '"Ikeja "', group: 0 },
-          { text: '"Ikoyi"', group: 1 },
-          { text: '"ikeja"', group: 0 },
+          { text: '"ESSEX"', group: 0 },
+          { text: '"Essex "', group: 0 },
+          { text: '"Beacon Hill"', group: 1 },
+          { text: '"essex"', group: 0 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'miracle',
         message: 'How do you know you\'ve found all the spelling problems?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'I looked at a few rows.', why: 'A few rows can miss rare spellings. Check the full list of names.' },
           { text: 'pandas would warn me.', why: 'It won\'t: to pandas, every spelling is valid text.' },

@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Ada wants her program to "sort out the ajo". Can a computer do that?', replies: ['Sounds hard', 'Maybe?'] },
-        { tey: "Not as it's written. \"Sort out the ajo\" is too big and too vague. Computers need tiny, exact steps." },
-        { tey: 'So programmers break it down. What does "sort out the ajo" actually mean each month?', replies: ['Collect money', 'Say who gets paid'] },
+        { tey: 'Ada wants her program to "sort out the club". Can a computer do that?', replies: ['Sounds hard', 'Maybe?'] },
+        { tey: "Not as it's written. \"Sort out the club\" is too big and too vague. Computers need tiny, exact steps." },
+        { tey: 'So programmers break it down. What does "sort out the club" actually mean each month?', replies: ['Collect money', 'Say who gets paid'] },
         { tey: 'Yes! Keep going smaller: show the members, show what each pays, work out the pot, say whose turn it is. Each of those is small enough to code.' },
         { tey: 'Writing the plan in plain words like this is called pseudocode ("fake code"). Put it in comments, then fill in a line of Python under each one.', replies: ['Show me'] },
         { tey: '# 1. Show the title\n# 2. Show how many members\n# 3. Work out the pot\n# 4. Say whose turn it is\n\nNow each comment gets one line of code. The plan becomes the program.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Plan first, then code',
       caption: 'The comments are the plan. Each one has its line of code. Press Run.',
-      code: '# 1. Show the title\nprint("OFFICE AJO")\n# 2. Show how many members\nprint("Members:", 10)\n# 3. Work out the pot\nprint("Pot:", 10 * 20000)\n# 4. Say whose turn it is\nprint("This month: Tunde")\n',
+      code: '# 1. Show the title\nprint("OFFICE CLUB")\n# 2. Show how many members\nprint("Members:", 10)\n# 3. Work out the pot\nprint("Pot:", 10 * 200)\n# 4. Say whose turn it is\nprint("This month: Timur")\n',
       challenge: 'Add step 5 to the plan, "Say who is next", with its own line of code.',
     },
     {
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which step is small enough to turn straight into code?',
         options: [
           { text: 'Print how many members there are' },
-          { text: 'Sort out the ajo', why: 'Too big and too vague. Break it down.' },
+          { text: 'Sort out the club', why: 'Too big and too vague. Break it down.' },
           { text: 'Make everyone happy', why: 'Not something a program can do in one step.' },
         ],
         answer: 0,
@@ -57,12 +57,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Fill in a line of code under each step of the plan',
-        starter: '# 1. Show the title: PAY DAY\n\n# 2. Show the pot for 10 members paying 20000\n\n',
-        solution: '# 1. Show the title: PAY DAY\nprint("PAY DAY")\n# 2. Show the pot for 10 members paying 20000\nprint("Pot:", 10 * 20000)\n',
+        starter: '# 1. Show the title: PAY DAY\n\n# 2. Show the pot for 10 members paying 200\n\n',
+        solution: '# 1. Show the title: PAY DAY\nprint("PAY DAY")\n# 2. Show the pot for 10 members paying 200\nprint("Pot:", 10 * 200)\n',
         hint: 'One print( ) under each comment.',
         checks: [
           { message: 'Print PAY DAY first', outputIncludes: 'PAY DAY' },
-          { message: 'Then print the pot: 200000', outputIncludes: '200000' },
+          { message: 'Then print the pot: 2000', outputIncludes: '2000' },
           { message: 'Keep the plan as comments', codeIncludes: '# 1.' },
         ],
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         groups: ['Small enough', 'Break it down'],
         items: [
           { text: 'Print the title', group: 0 },
-          { text: 'Run the whole ajo', group: 1 },
+          { text: 'Run the whole club', group: 1 },
           { text: 'Multiply members by the share', group: 0 },
           { text: 'Fix all the money problems', group: 1 },
         ],
@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each plan step to its code.',
         pairs: [
-          ['# Show the title', 'print("OFFICE AJO")'],
-          ['# Work out the pot', 'print(10 * 20000)'],
+          ['# Show the title', 'print("OFFICE CLUB")'],
+          ['# Work out the pot', 'print(10 * 200)'],
           ['# Leave a blank line', 'print()'],
         ],
       },

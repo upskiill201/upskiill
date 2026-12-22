@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
           ['"Tía Carmela, 84"', '"An older relative"'],
           ['"Uncle Pepe and Aunt Luz hate each other"', '"Guests A and B"'],
           ['"Calle Reforma 112"', '"A hotel in the centre"'],
-          ['"My salary is MX$38,000"', '"A budget of about MX$40,000"'],
+          ['"My salary is $3,800"', '"A budget of about $4,000"'],
         ],
       },
       {

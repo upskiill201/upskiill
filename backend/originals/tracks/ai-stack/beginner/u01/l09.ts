@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
     title: 'This shape has a name',
     summary: 'Find the relevant facts, then have the model answer from them: that\'s retrieval-augmented generation, or RAG. Chapter 6 builds it properly.',
   },
-  notes: 'rao_policies.md has 15 bullet lines. Search "Is delivery free?" k=2 -> the delivery-fee line (score 0.769) and the size-chart line; reply "Delivery is free on orders over ₹999." (44 tokens in, 13 out). "What sizes do kurtas come in?" -> "Kurtas and kurtis come in S, M, L, XL and XXL."',
+  notes: 'rao_policies.md has 15 bullet lines. Search "Is delivery free?" k=2 -> the delivery-fee line (score 0.769) and the size-chart line; reply "Delivery is free on orders over $100." (44 tokens in, 13 out). "What sizes do kurtas come in?" -> "Kurtas and kurtis come in S, M, L, XL and XXL."',
 };
 
 export default lesson;

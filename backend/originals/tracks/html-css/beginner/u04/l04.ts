@@ -4,26 +4,26 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Style the whole page',
-  summary: 'Kofi\'s heading is orange, but the page is still blinding white. Miracle\'s tip: style body, the element that holds everything you see. Tap each line of Kofi\'s new rules.',
+  summary: 'Niko\'s heading is orange, but the page is still blinding white. Miracle\'s tip: style body, the element that holds everything you see. Tap each line of Niko\'s new rules.',
   minutes: 11,
   outcomes: ['Style the whole page with body', 'Set background and text colours together', 'See how body\'s text colour flows into the page'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap each part of Kofi\'s stylesheet',
+      title: 'Tap each part of Niko\'s stylesheet',
       text: '<style>\n  body {\n    background-color: midnightblue;\n    color: white;\n  }\n  h1 { color: orange; }\n</style>',
       hotspots: [
         { phrase: 'body {', note: 'body holds everything you see on the page. Style it and you style the whole page at once.' },
-        { phrase: 'background-color: midnightblue;', note: 'The colour behind everything. A deep night blue, like Accra after a gig.' },
+        { phrase: 'background-color: midnightblue;', note: 'The colour behind everything. A deep night blue, like Denver after a gig.' },
         { phrase: 'color: white;', note: 'The text colour for the page. Paragraphs and lists inside body take it on, unless another rule says otherwise.' },
         { phrase: 'h1 { color: orange; }', note: 'A more specific rule for the heading. It overrides the white for h1 only.' },
       ],
     },
     {
       kind: 'tryIt',
-      title: 'Night mode for Mensah Beats',
+      title: 'Night mode for Mendes Beats',
       caption: 'One body rule changes the whole page. The h1 rule keeps the heading orange.',
-      code: '<style>\n  body {\n    background-color: midnightblue;\n    color: white;\n  }\n  h1 { color: orange; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Beats from Accra, made late at night.</p>\n',
+      code: '<style>\n  body {\n    background-color: midnightblue;\n    color: white;\n  }\n  h1 { color: orange; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Beats from Denver, made late at night.</p>\n',
       challenge: 'Try a light version: background-color: ivory; and color: black;',
     },
     {
@@ -33,13 +33,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Mensah Beats gets night mode.',
+    scenario: 'Mendes Beats gets night mode.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Give the whole page a midnightblue background and white text',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n<p>Beats from Accra.</p>\n',
-        solution: '<style>\n  body {\n    background-color: midnightblue;\n    color: white;\n  }\n</style>\n<h1>Mensah Beats</h1>\n<p>Beats from Accra.</p>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n<p>Beats from Denver.</p>\n',
+        solution: '<style>\n  body {\n    background-color: midnightblue;\n    color: white;\n  }\n</style>\n<h1>Mendes Beats</h1>\n<p>Beats from Denver.</p>\n',
         hint: 'body { background-color: midnightblue; color: white; }',
         checks: [
           { message: 'A midnightblue page', dom: { selector: 'body', style: 'background-color', styleValue: 'midnightblue' } },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What colour is the paragraph?',
-        code: '<style>\n  body { color: white; background-color: black; }\n  h1 { color: orange; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Made in Accra.</p>',
+        code: '<style>\n  body { color: white; background-color: black; }\n  h1 { color: orange; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Made in Denver.</p>',
         language: 'html',
         options: [
           { text: 'Orange', why: 'The orange rule is for h1 only.' },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Ama can\'t read anything. Tap the problem.',
+        prompt: 'Zoe can\'t read anything. Tap the problem.',
         language: 'css',
         lines: ['body {', '  background-color: black;', '  color: black;', '}'],
         bug: 2,
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         message: 'Why is the heading orange but the rest white?',
         options: [
           { text: 'It\'s a bug.', why: 'It\'s on purpose: two rules.' },
-          { text: 'Orange is the default.', why: 'The default is black. Kofi\'s rules changed it.' },
+          { text: 'Orange is the default.', why: 'The default is black. Niko\'s rules changed it.' },
           { text: 'The page rule makes text white, and a separate h1 rule makes the heading orange.' },
         ],
         answer: 2,
@@ -127,8 +127,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Keep the night page, and make the h1 orange with its own rule',
-        starter: '<style>\n  body { background-color: midnightblue; color: white; }\n\n</style>\n<h1>Mensah Beats</h1>\n',
-        solution: '<style>\n  body { background-color: midnightblue; color: white; }\n  h1 { color: orange; }\n</style>\n<h1>Mensah Beats</h1>\n',
+        starter: '<style>\n  body { background-color: midnightblue; color: white; }\n\n</style>\n<h1>Mendes Beats</h1>\n',
+        solution: '<style>\n  body { background-color: midnightblue; color: white; }\n  h1 { color: orange; }\n</style>\n<h1>Mendes Beats</h1>\n',
         hint: 'Add h1 { color: orange; } on the empty line.',
         checks: [
           { message: 'The heading is orange', dom: { selector: 'h1', style: 'color', styleValue: 'orange' } },

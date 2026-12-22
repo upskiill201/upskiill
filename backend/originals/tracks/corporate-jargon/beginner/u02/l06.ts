@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'How meetings start',
-  summary: 'Wednesday, 9:00. Supplier sync. Six people on the call, three from Lagos. Brian texts: "Running 10 min late, can you kick it off?" Remi has never started a meeting in his life.',
+  summary: 'Wednesday, 9:00. Supplier sync. Six people on the call, three from Denver. Brian texts: "Running 10 min late, can you kick it off?" Remi has never started a meeting in his life.',
   minutes: 12,
   outcomes: [
     'Use the phrases that open almost every meeting',
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele opens her meeting. Which line should she drop?',
+        prompt: 'Yuna opens her meeting. Which line should she drop?',
         lines: [
           'Hi everyone, thanks for coming.',
           'Sorry, I\'m really bad at this, I\'ve never done it, it\'ll probably be a mess.',

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Point-first myths',
-  summary: 'Zanele\'s manager says context should come first. Remi says deadlines are pushy. Felix says nobody reads subject lines. Fact or myth?',
+  summary: 'Yuna\'s manager says context should come first. Remi says deadlines are pushy. Felix says nobody reads subject lines. Fact or myth?',
   minutes: 11,
   outcomes: [
     'Answer common objections to point-first writing',
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'Putting "by Friday" in an email to the CEO feels pushy.',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'You\'re right, I\'ll remove it.', why: 'Then he can\'t prioritise.' },
           { text: 'Make it "by today".', why: 'Use the real deadline.' },
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How long did Emeka take to reply to the specific ask, in hours?',
+        prompt: 'How long did Enzo take to reply to the specific ask, in hours?',
         answers: ['1', 'one'],
         placeholder: 'A number',
       },

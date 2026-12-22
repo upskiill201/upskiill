@@ -5,7 +5,7 @@ import { LR_BASE, LR_FIT } from './code';
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Classification',
-  summary: 'Folake wants the no-show predictor, built with the real tools this time. The answer is "miss" or "come", not a number: that\'s classification. The same fit and predict work, with a different kind of model.',
+  summary: 'Freya wants the no-show predictor, built with the real tools this time. The answer is "miss" or "come", not a number: that\'s classification. The same fit and predict work, with a different kind of model.',
   minutes: 12,
   outcomes: [
     'Explain classification and how it differs from regression',
@@ -21,10 +21,10 @@ const lesson: OriginalLesson = {
         { speaker: 'halima', text: 'Back to appointments.csv. Each booking is "missed" (1) or "came" (0). That\'s a class, not a number.' },
         { speaker: 'miracle', text: 'Predicting a class is classification. Same pattern you learned in Chapter 5: create, fit, predict, score once. Different model: LogisticRegression.' },
         { speaker: 'chidi', text: 'Logistic... regression? For yes/no? That name is a trap.' },
-        { speaker: 'tey', text: 'It is. Despite "regression" in the name, it\'s a classifier. Halima has v0.4, her hand-built neighbours. What should she do with the new tool?' },
+        { speaker: 'tey', text: 'It is. Despite "regression" in the name, it\'s a classifier. Yasmin has v0.4, her hand-built neighbours. What should she do with the new tool?' },
       ],
       choice: {
-        prompt: 'What should Halima do first?',
+        prompt: 'What should Yasmin do first?',
         options: [
           { text: 'Train LogisticRegression on weeks 1 to 11, test on week 12, and compare it with v0.4 the same way.', outcome: 'Yes. Same split, same scoring, so the comparison is fair. A new tool earns its place by beating the old one honestly.', best: true },
           { text: 'Throw away v0.4: scikit-learn must be better.', outcome: 'Maybe, maybe not. Keep v0.4 as the bar to beat until the numbers say otherwise.' },
@@ -93,8 +93,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'folake',
-        message: '82%. Is that better than Halima\'s old predictor?',
-        prompt: 'Halima\'s best reply?',
+        message: '82%. Is that better than Yasmin\'s old predictor?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Much better.', why: '82% vs 82.5%: about the same.' },
           { text: 'Worse, so scikit-learn is useless.', why: 'Half a point on one week means very little.' },

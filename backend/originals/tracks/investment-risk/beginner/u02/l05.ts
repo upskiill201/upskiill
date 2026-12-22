@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'The call',
       beats: [
         { speaker: 'narrator', text: 'The lawyer: "Three brothers claim this land. Anyone who bought it would be in court for years."' },
-        { speaker: 'arjun', text: 'A ₹50,000 token would have bought me a lawsuit.' },
+        { speaker: 'arjun', text: 'A $500 token would have bought me a lawsuit.' },
       ],
     },
   ],

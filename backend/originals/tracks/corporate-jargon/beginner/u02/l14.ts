@@ -22,11 +22,11 @@ const lesson: OriginalLesson = {
         },
         {
           title: 'Recap the decisions',
-          body: '"To recap: we\'re testing the new courier on the Mombasa route first." A recap repeats what was DECIDED, in one or two sentences, so nobody leaves with a different version.',
+          body: '"To recap: we\'re testing the new courier on the Sudbury route first." A recap repeats what was DECIDED, in one or two sentences, so nobody leaves with a different version.',
         },
         {
           title: 'Next steps, with names',
-          body: '"Next steps: Emeka sets up the test by Monday. Remi tracks delivery times. I\'ll update Mr Kamau." Every action has an owner, like the action items from last week.',
+          body: '"Next steps: Enzo sets up the test by Monday. Remi tracks delivery times. I\'ll update Mr Berg." Every action has an owner, like the action items from last week.',
         },
         {
           title: 'AOB',
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
         { speaker: 'zanele', text: 'Yes! The drones!' },
         { speaker: 'brian', text: 'Parking lot. Anything else?' },
         { speaker: 'narrator', text: 'Silence. Brian smiles. "Great, five minutes back." Everyone leaves a little happier.' },
-        { speaker: 'tey', text: "AOB isn't a second chance for the parking lot, Zanele. But nice try." },
+        { speaker: 'tey', text: "AOB isn't a second chance for the parking lot, Yuna. But nice try." },
       ],
     },
   ],
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Brian\'s close in order.',
-        lines: ['We\'re nearly at time.', 'To recap: we\'re testing the new courier first.', 'Next steps: Emeka sets up the test by Monday.', 'Any other business?', 'Thanks all, I\'ll give you five minutes back.'],
+        lines: ['We\'re nearly at time.', 'To recap: we\'re testing the new courier first.', 'Next steps: Enzo sets up the test by Monday.', 'Any other business?', 'Thanks all, I\'ll give you five minutes back.'],
       },
       {
         kind: 'mcq',
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'We talked about lots of courier stuff and drones.', why: 'A recap is the decisions, not the topics.' },
           { text: 'Everything was great!', why: 'Nice, but nobody knows what was decided.' },
-          { text: 'We\'re testing the new courier on the Mombasa route first. Emeka sets it up by Monday, and I\'ll track the delivery times.' },
+          { text: 'We\'re testing the new courier on the Sudbury route first. Enzo sets it up by Monday, and I\'ll track the delivery times.' },
         ],
         answer: 2,
       },
@@ -97,14 +97,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele closes her meeting. Which line is a mistake?',
+        prompt: 'Yuna closes her meeting. Which line is a mistake?',
         lines: [
           'We\'re nearly at time.',
           'Next steps: someone should probably look at couriers at some point.',
           'Any other business?',
         ],
         bug: 1,
-        fix: 'Next steps: Zanele updates the courier tab by Tuesday.',
+        fix: 'Next steps: Yuna updates the courier tab by Tuesday.',
         explanation: 'A next step needs a name and a date. "Someone, at some point" means nobody, never.',
       },
       {

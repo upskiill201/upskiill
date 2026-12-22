@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Why money slips away unnoticed',
-  summary: 'Kofi isn\'t careless. His brain is doing exactly what everyone\'s does. Three quiet forces make money disappear without anyone noticing, and you can work with all three.',
+  summary: 'Niko isn\'t careless. His brain is doing exactly what everyone\'s does. Three quiet forces make money disappear without anyone noticing, and you can work with all three.',
   minutes: 12,
   outcomes: [
     'Name three reasons spending goes unnoticed',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Three quiet forces',
-      html: '<p><strong>1. Paying by phone doesn\'t hurt.</strong> Handing over notes feels like losing something. Tapping "confirm" doesn\'t. Researchers call this the <em>pain of paying</em>. In a well-known experiment at MIT, people offered noticeably more for the same sports tickets when they were told they\'d pay by card instead of cash (Prelec and Simester, 2001). Mobile money works the same way: the money leaves, but nothing leaves your hand.</p><p><strong>2. Small payments don\'t trigger alarms.</strong> We pay attention to big numbers. A GH₵300 shoe makes us stop and think. Thirty GH₵10 payments don\'t, even though they\'re the same money. Each one is too small to feel like a decision.</p><p><strong>3. Memory edits the story.</strong> When Kofi thinks back on his month, he remembers the course pack and the party: the big, unusual things. The everyday payments blur into "just normal life". So he honestly believes he "didn\'t spend much".</p><p><strong>None of this means you\'re bad with money.</strong> It means money needs to be made visible on purpose. Three habits do it:</p><ul><li><strong>Look before you guess.</strong> Check your history weekly, not when a payment fails.</li><li><strong>Name the habit, not the payment.</strong> Think "my GH₵300-a-month bundle habit", not "GH₵10".</li><li><strong>Add a moment of friction.</strong> A one-second pause before you confirm, "Is this in the plan?", brings some of the pain of paying back.</li></ul>',
+      html: '<p><strong>1. Paying by phone doesn\'t hurt.</strong> Handing over notes feels like losing something. Tapping "confirm" doesn\'t. Researchers call this the <em>pain of paying</em>. In a well-known experiment at MIT, people offered noticeably more for the same sports tickets when they were told they\'d pay by card instead of cash (Prelec and Simester, 2001). Paying by phone works the same way: the money leaves, but nothing leaves your hand.</p><p><strong>2. Small payments don\'t trigger alarms.</strong> We pay attention to big numbers. A $300 shoe makes us stop and think. Thirty $10 payments don\'t, even though they\'re the same money. Each one is too small to feel like a decision.</p><p><strong>3. Memory edits the story.</strong> When Niko thinks back on his month, he remembers the course pack and the party: the big, unusual things. The everyday payments blur into "just normal life". So he honestly believes he "didn\'t spend much".</p><p><strong>None of this means you\'re bad with money.</strong> It means money needs to be made visible on purpose. Three habits do it:</p><ul><li><strong>Look before you guess.</strong> Check your history weekly, not when a payment fails.</li><li><strong>Name the habit, not the payment.</strong> Think "my $300-a-month bundle habit", not "$10".</li><li><strong>Add a moment of friction.</strong> A one-second pause before you confirm, "Is this in the plan?", brings some of the pain of paying back.</li></ul>',
     },
     {
       kind: 'check',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Why Kofi didn\'t see it coming.',
+    scenario: 'Why Niko didn\'t see it coming.',
     items: [
       {
         kind: 'matchPairs',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Yes, phones are the problem.', why: 'Phone payments are safe and useful. The aim is visibility, not giving them up.' },
-          { text: 'No, just ignore it.', why: 'Ignoring it is how he got to GH₵63.' },
+          { text: 'No, just ignore it.', why: 'Ignoring it is how he got to $63.' },
           { text: 'You don\'t have to. Keep using your phone, but check your history weekly and pause before you confirm.' },
         ],
         answer: 2,
@@ -84,22 +84,22 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which of Kofi\'s thoughts is memory editing the story?',
+        prompt: 'Which of Niko\'s thoughts is memory editing the story?',
         lines: [
-          'I paid for a course pack: GH₵180.',
+          'I paid for a course pack: $180.',
           'I didn\'t spend much on food; I just ate normally.',
-          'The party was GH₵150.',
+          'The party was $150.',
         ],
         bug: 1,
-        fix: 'Food was GH₵660, the biggest category, spread over many small payments.',
+        fix: 'Food was $660, the biggest category, spread over many small payments.',
         explanation: '"I just ate normally" hides 40-plus payments. Everyday spending blurs in memory.',
       },
       {
         kind: 'mcq',
-        prompt: 'Thirty GH₵10 payments vs one GH₵300 payment. Which is Kofi more likely to notice?',
+        prompt: 'Thirty $10 payments vs one $300 payment. Which is Niko more likely to notice?',
         options: [
-          { text: 'The single GH₵300 one' },
-          { text: 'The thirty GH₵10 ones', why: 'Each one feels too small to notice, even though the total is the same.' },
+          { text: 'The single $300 one' },
+          { text: 'The thirty $10 ones', why: 'Each one feels too small to notice, even though the total is the same.' },
           { text: 'Both equally', why: 'Same money, but big single payments get far more attention.' },
         ],
         answer: 0,
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What\'s the healthiest way for Kofi to think about this?',
+        prompt: 'What\'s the healthiest way for Niko to think about this?',
         options: [
           { text: '"I\'m terrible with money."', why: 'Everyone\'s brain works this way. Blaming himself won\'t help him see the money.' },
           { text: '"It\'s my phone\'s fault."', why: 'The phone is just a tool. He can change how he uses it.' },

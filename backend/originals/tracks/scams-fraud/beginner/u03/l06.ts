@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'The genuine',
-        text: '"We\'ve noticed a payment of £89.99 to an online shop. If you don\'t recognise it, please contact us using the number on the back of your card or in our app."\nCalm tone\nNo link\nPoints you to the number you already have\nNo request for codes or details',
+        text: '"We\'ve noticed a payment of $89.99 to an online shop. If you don\'t recognise it, please contact us using the number on the back of your card or in our app."\nCalm tone\nNo link\nPoints you to the number you already have\nNo request for codes or details',
       },
       notes: [
         'Genuine messages usually point you to channels you already trust: the app, the card, the official website.',
@@ -90,8 +90,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The genuine text mentioned a payment of how many pounds? (e.g. 89.99)',
-        answers: ['89.99', '£89.99'],
+        prompt: 'The genuine text mentioned a payment of how many dollars? (e.g. 89.99)',
+        answers: ['89.99', '$89.99'],
         placeholder: 'A number',
       },
       {

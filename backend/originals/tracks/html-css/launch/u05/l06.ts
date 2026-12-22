@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Your own web address',
-  summary: 'Kofi wants to announce a short address from the stage, not a long free one with a hosting name in it. Tey explains what a domain is, what it costs, and how it points at his site.',
+  summary: 'Niko wants to announce a short address from the stage, not a long free one with a hosting name in it. Tey explains what a domain is, what it costs, and how it points at his site.',
   minutes: 11,
   outcomes: ['Explain what a domain name is', 'Know that domains are rented yearly from a registrar', 'Describe how a domain is pointed at your host'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'A domain is the name people type, like mensahbeats.example.app. You don\'t buy it forever. You rent it, usually a year at a time, from a company called a registrar.',
+          tey: 'A domain is the name people type, like mendesbeats.example.app. You don\'t buy it forever. You rent it, usually a year at a time, from a company called a registrar.',
           replies: ['How much does it cost?'],
         },
         {
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'One address, every page',
       caption: 'Once the domain points at your host, every file gets an address on it.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  code { color: #FFC83D; }\n</style>\n<h1>Where each file lives</h1>\n<ul>\n  <li>index.html is <code>https://mensahbeats.example.app/</code></li>\n  <li>gigs.html is <code>https://mensahbeats.example.app/gigs.html</code></li>\n  <li>book.html is <code>https://mensahbeats.example.app/book.html</code></li>\n</ul>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  code { color: #FFC83D; }\n</style>\n<h1>Where each file lives</h1>\n<ul>\n  <li>index.html is <code>https://mendesbeats.example.app/</code></li>\n  <li>gigs.html is <code>https://mendesbeats.example.app/gigs.html</code></li>\n  <li>book.html is <code>https://mendesbeats.example.app/book.html</code></li>\n</ul>\n',
       challenge: 'Add the address for beats.html.',
     },
     {
@@ -66,12 +66,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Update the og:url to the new domain: "https://mensahbeats.example.app/"',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta property="og:url" content="https://kofi-mensah.free-host.example/">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta property="og:url" content="https://mensahbeats.example.app/">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        hint: 'Change the content to https://mensahbeats.example.app/',
+        prompt: 'Update the og:url to the new domain: "https://mendesbeats.example.app/"',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta property="og:url" content="https://niko-mendes.free-host.example/">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta property="og:url" content="https://mendesbeats.example.app/">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        hint: 'Change the content to https://mendesbeats.example.app/',
         checks: [
-          { message: 'The new address', dom: { selector: 'meta[property="og:url"]', attr: 'content', attrValue: 'https://mensahbeats.example.app/' } },
+          { message: 'The new address', dom: { selector: 'meta[property="og:url"]', attr: 'content', attrValue: 'https://mendesbeats.example.app/' } },
         ],
       },
       {
@@ -107,13 +107,13 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'The domain points at Kofi\'s host. What address opens this file?',
+        prompt: 'The domain points at Niko\'s host. What address opens this file?',
         code: 'Folder:\n  index.html\n  gigs.html\n  book.html',
         language: 'html',
         options: [
           { text: 'gigs.html has no address', why: 'Every uploaded file gets one.' },
           { text: 'Only index.html is online', why: 'All uploaded files are.' },
-          { text: 'gigs.html opens at https://mensahbeats.example.app/gigs.html' },
+          { text: 'gigs.html opens at https://mendesbeats.example.app/gigs.html' },
         ],
         answer: 2,
       },
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why might Kofi want his own domain rather than the free address?',
+        prompt: 'Why might Niko want his own domain rather than the free address?',
         options: [
           { text: 'Free addresses don\'t work', why: 'They work fine.' },
           { text: 'It\'s easier to say on stage, and keeps working if he moves host' },

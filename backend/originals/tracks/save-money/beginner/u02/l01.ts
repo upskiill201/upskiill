@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The leak hunt',
-  summary: 'Kofi thought he\'d plugged every leak in Budgeting for Beginners. Miracle bets him GH₵50 he hasn\'t. One evening, three months of history, and a list that surprises them both.',
+  summary: 'Niko thought he\'d plugged every leak in Budgeting for Beginners. Miracle bets him $50 he hasn\'t. One evening, three months of history, and a list that surprises them both.',
   minutes: 12,
   outcomes: [
     'Hunt for leaks in spending you thought was sorted',
@@ -16,21 +16,21 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The bet',
       beats: [
-        { speaker: 'miracle', text: 'I bet you GH₵50 there\'s at least GH₵200 a month hiding in your spending.' },
+        { speaker: 'miracle', text: 'I bet you $50 there\'s at least $200 a month hiding in your spending.' },
         { speaker: 'kofi', text: 'Deal. I\'ve already fixed food, data, all of it.' },
-        { speaker: 'narrator', text: 'Sunday evening. Kofi scrolls three months of history, line by line, with Efua reading over his shoulder.' },
-        { speaker: 'efua', text: 'What\'s this GH₵25 every month?' },
+        { speaker: 'narrator', text: 'Sunday evening. Niko scrolls three months of history, line by line, with Emma reading over his shoulder.' },
+        { speaker: 'efua', text: 'What\'s this $25 every month?' },
         { speaker: 'kofi', text: '...A music app. I signed up for a free trial in first week. I haven\'t opened it since.' },
         { speaker: 'efua', text: 'And these cash-out fees? Twelve this month.' },
-        { speaker: 'narrator', text: 'By 10 p.m. the list is nine lines long: the music app, night-data add-ons, cash-out fees, lab-day lunches, staples bought one day at a time at the hall shop, sachet water, phone credit for calls, toiletries, haircuts.' },
+        { speaker: 'narrator', text: 'By 10 p.m. the list is nine lines long: the music app, night-data add-ons, cash-out fees, lab-day lunches, staples bought one day at a time at the hall shop, bottled water, phone credit for calls, toiletries, haircuts.' },
         { speaker: 'kofi', text: 'How much does it add up to?' },
         { speaker: 'tey', text: 'Hold on. Not everything on that list is a leak. Some of it is life. Let\'s sort it first, then add it up.' },
       ],
       choice: {
-        prompt: 'Which item should Kofi cut first?',
+        prompt: 'Which item should Niko cut first?',
         options: [
-          { text: 'The music app he hasn\'t opened in three months.', outcome: 'Yes. Zero value, five minutes to cancel, and it saves GH₵25 every month forever. Easy wins first build momentum.', best: true },
-          { text: 'Haircuts: he\'ll cut his own hair.', outcome: 'Possible, but a haircut has real value for Kofi, and a bad one has a cost too. Stretching the time between cuts is a gentler fix.' },
+          { text: 'The music app he hasn\'t opened in three months.', outcome: 'Yes. Zero value, five minutes to cancel, and it saves $25 every month forever. Easy wins first build momentum.', best: true },
+          { text: 'Haircuts: he\'ll cut his own hair.', outcome: 'Possible, but a haircut has real value for Niko, and a bad one has a cost too. Stretching the time between cuts is a gentler fix.' },
           { text: 'Lab-day lunches: he\'ll skip lunch on lab days.', outcome: 'Skipping meals on long lab days hurts studying. Packing lunch saves the money without the hunger.' },
         ],
       },
@@ -52,14 +52,14 @@ const lesson: OriginalLesson = {
           { text: 'A music app he never opens', group: 0 },
           { text: 'Fees from twelve small cash-outs', group: 0 },
           { text: 'One haircut a month', group: 1 },
-          { text: 'Friday kelewele with friends', group: 1 },
+          { text: 'Friday loaded fries with friends', group: 1 },
         ],
       },
       {
         kind: 'mcq',
         prompt: 'Why start with the music app?',
         options: [
-          { text: 'Because it\'s the biggest', why: 'It\'s GH₵25. Small, but the easiest.' },
+          { text: 'Because it\'s the biggest', why: 'It\'s $25. Small, but the easiest.' },
           { text: 'Because music is bad', why: 'Music is great. Paying for an app he never uses isn\'t.' },
           { text: 'Zero value, quick to cancel, and it saves every month' },
         ],
@@ -67,8 +67,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵25 a month for 16 weeks (about 4 months). How much does cancelling save?',
-        answers: ['100', 'GH₵100', '100 cedis'],
+        prompt: '$25 a month for 16 weeks (about 4 months). How much does cancelling save?',
+        answers: ['100', '$100'],
         placeholder: 'A number',
       },
       {
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Lab-day lunches', 'Pack lunch two days a week'],
           ['Haircut every 2 weeks', 'Every 3 weeks'],
-          ['Sachet water', 'A filter bottle from the hall'],
+          ['Bottled water', 'A filter bottle from the hall'],
           ['Staples from the hall shop daily', 'Market trip once a week, shared'],
         ],
       },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Miracle bet there was GH₵200 a month hiding. Why was she so sure?',
+        prompt: 'Miracle bet there was $200 a month hiding. Why was she so sure?',
         options: [
           { text: 'Because she checked his account', why: 'She hasn\'t seen it. She knows how leaks work.' },
           { text: 'Lucky guess', why: 'Experience, not luck.' },
@@ -130,8 +130,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Twelve cash-outs at about GH₵3.50 each. Roughly how much in fees? (Round to the nearest cedi.)',
-        answers: ['42', 'GH₵42', '42 cedis'],
+        prompt: 'Twelve cash-outs at about $3.50 each. Roughly how much in fees? (Round to the nearest dollar.)',
+        answers: ['42', '$42'],
         placeholder: 'A number',
       },
     ],

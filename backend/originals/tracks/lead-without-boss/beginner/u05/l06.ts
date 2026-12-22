@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Influence, not manipulation',
-  summary: 'A Sales manager, Mr Ouma, is impressed. He corners Remi: "Teach me your tricks. How do I get Finance to do what I want?" Remi realises his six weeks could be told two ways. Tey puts them side by side.',
+  summary: 'A Sales manager, Mr Olsen, is impressed. He corners Remi: "Teach me your tricks. How do I get Finance to do what I want?" Remi realises his six weeks could be told two ways. Tey puts them side by side.',
   minutes: 11,
   outcomes: [
     'Tell ethical influence from manipulation',
@@ -15,8 +15,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'compare',
       title: 'The same six weeks, two ways',
-      before: { label: 'Manipulation', text: 'Flatter Wanjiku so she drops her guard. Do Felix a favour so he "owes" you. Tell Pauline and Wanjiku different things before the meeting. Hint that Kamau will be angry if Finance says no.' },
-      after: { label: 'Influence', text: 'Find Wanjiku\'s real interest and protect it. Help Felix with no strings. Tell everyone the same proposal. Lead with what Finance actually gets. Credit everyone honestly.' },
+      before: { label: 'Manipulation', text: 'Flatter Ingrid so she drops her guard. Do Felix a favour so he "owes" you. Tell Pauline and Ingrid different things before the meeting. Hint that Berg will be angry if Finance says no.' },
+      after: { label: 'Influence', text: 'Find Ingrid\'s real interest and protect it. Help Felix with no strings. Tell everyone the same proposal. Lead with what Finance actually gets. Credit everyone honestly.' },
       notes: [
         'The tools look similar. The intent and honesty are opposite.',
         'Manipulation hides what you\'re doing. Influence would survive being seen.',
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Mr Ouma wants "the tricks".',
+    scenario: 'Mr Olsen wants "the tricks".',
     items: [
       {
         kind: 'sortGroups',
@@ -63,11 +63,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: '"Teach me your tricks. How do I get Finance to do what I want?"',
-        prompt: 'Remi\'s best answer to Mr Ouma?',
+        prompt: 'Remi\'s best answer to Mr Olsen?',
         options: [
           { text: 'Flatter them first, then ask.', why: 'That\'s the manipulation version.' },
-          { text: 'Tell them Kamau wants it.', why: 'Borrowed authority. It cost Remi in Week 5.' },
-          { text: 'No tricks, honestly. I asked Wanjiku what she was worried about, then built the plan around it. Want to know what Finance worries about?' },
+          { text: 'Tell them Berg wants it.', why: 'Borrowed authority. It cost Remi in Week 5.' },
+          { text: 'No tricks, honestly. I asked Ingrid what she was worried about, then built the plan around it. Want to know what Finance worries about?' },
         ],
         answer: 2,
       },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Mr Ouma\'s plan. Which line fails the test?',
+        prompt: 'Mr Olsen\'s plan. Which line fails the test?',
         lines: [
           'Ask Finance what they\'re worried about.',
           'Tell them the discount offer ends today (it doesn\'t).',

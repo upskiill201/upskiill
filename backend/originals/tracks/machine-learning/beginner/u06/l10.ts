@@ -5,7 +5,7 @@ import { DATA, IMPORTS, LR_FIT, TREE, TREE_BASE, VAL_SPLIT } from './code';
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: trees and thresholds',
-  summary: 'Two kinds of classifier, one threshold to choose, and a tree Bisi pinned above her phone. Check you can move a threshold, grow and read a tree, and pick its depth without peeking.',
+  summary: 'Two kinds of classifier, one threshold to choose, and a tree Beth pinned above her phone. Check you can move a threshold, grow and read a tree, and pick its depth without peeking.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Move a threshold and count the effect', 'Train, read and size a decision tree'],
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'Unlimited depth fits the training weeks at 93.8%. Why not use it?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Use it, 93.8 is high.', why: 'That\'s the training score.' },
           { text: 'Trees can\'t go that deep.', why: 'They can: 487 leaves.' },

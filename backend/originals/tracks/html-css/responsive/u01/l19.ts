@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'The whole layout, box by box',
-  summary: 'Before uploading v1.1, Kofi reads his new style.css from top to bottom with Miracle. Every line is about boxes now. Tap each part.',
+  summary: 'Before uploading v1.1, Niko reads his new style.css from top to bottom with Miracle. Every line is about boxes now. Tap each part.',
   minutes: 11,
   outcomes: ['Read a complete box-model stylesheet', 'Explain how page, column, cards and buttons fit together', 'Spot a line that would break the layout'],
   learn: [
@@ -20,15 +20,15 @@ const lesson: OriginalLesson = {
         { phrase: 'margin-bottom: 16px;', note: 'The gap between cards.' },
         { phrase: 'article h2 { margin: 0 0 8px; }', note: 'No extra space on top of the card\'s padding.' },
         { phrase: 'img { max-width: 100%; border-radius: 8px; }', note: 'Covers never stick out, on any screen.' },
-        { phrase: 'article a { display: inline-block; padding: 12px 16px; margin: 0 8px 8px 0; }', note: 'Thumb-sized buttons, with gaps so Ama hits the right one.' },
+        { phrase: 'article a { display: inline-block; padding: 12px 16px; margin: 0 8px 8px 0; }', note: 'Thumb-sized buttons, with gaps so Zoe hits the right one.' },
       ],
     },
     {
       kind: 'tryIt',
-      title: 'Mensah Beats v1.1',
+      title: 'Mendes Beats v1.1',
       caption: 'The full stylesheet with one card. Try phone and laptop sizes.',
-      code: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  main { max-width: 640px; margin: 0 auto; padding: 16px; }\n  article { background-color: #1F2E52; padding: 16px; border: 2px solid #FF9600; border-radius: 12px; margin-bottom: 16px; }\n  article h2 { margin: 0 0 8px; }\n  img { max-width: 100%; border-radius: 8px; }\n  article a { display: inline-block; background-color: #FF9600; color: #14213D; padding: 12px 16px; margin: 0 8px 8px 0; border-radius: 8px; }\n</style>\n<main>\n  <article>\n    <h2>Night Bus to Kumasi</h2>\n    <img src="cover-3.png" alt="Album cover for Night Bus to Kumasi">\n    <p><a href="#play">Play</a><a href="#share">Share</a></p>\n  </article>\n</main>\n',
-      challenge: 'Copy the article and change it to Jollof Bounce with cover-2.png.',
+      code: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  main { max-width: 640px; margin: 0 auto; padding: 16px; }\n  article { background-color: #1F2E52; padding: 16px; border: 2px solid #FF9600; border-radius: 12px; margin-bottom: 16px; }\n  article h2 { margin: 0 0 8px; }\n  img { max-width: 100%; border-radius: 8px; }\n  article a { display: inline-block; background-color: #FF9600; color: #14213D; padding: 12px 16px; margin: 0 8px 8px 0; border-radius: 8px; }\n</style>\n<main>\n  <article>\n    <h2>Night Bus to Boulder</h2>\n    <img src="cover-3.png" alt="Album cover for Night Bus to Boulder">\n    <p><a href="#play">Play</a><a href="#share">Share</a></p>\n  </article>\n</main>\n',
+      challenge: 'Copy the article and change it to Jelly Bounce with cover-2.png.',
     },
     {
       kind: 'callout',
@@ -52,8 +52,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add the first line every stylesheet in this course starts with, and remove the body\'s margin',
-        starter: '<style>\n\n  main { max-width: 640px; margin: 0 auto; }\n</style>\n<main><article><h2>Night Bus to Kumasi</h2></article></main>\n',
-        solution: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; }\n  main { max-width: 640px; margin: 0 auto; }\n</style>\n<main><article><h2>Night Bus to Kumasi</h2></article></main>\n',
+        starter: '<style>\n\n  main { max-width: 640px; margin: 0 auto; }\n</style>\n<main><article><h2>Night Bus to Boulder</h2></article></main>\n',
+        solution: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; }\n  main { max-width: 640px; margin: 0 auto; }\n</style>\n<main><article><h2>Night Bus to Boulder</h2></article></main>\n',
         hint: '* { box-sizing: border-box; } and body { margin: 0; }',
         checks: [
           { message: 'Border-box everywhere', dom: { selector: 'article', style: 'box-sizing', styleValue: 'border-box' } },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the line that would make Ama scroll sideways.',
+        prompt: 'Tap the line that would make Zoe scroll sideways.',
         language: 'css',
         lines: ['main { max-width: 640px; margin: 0 auto; }', 'article { width: 640px; padding: 16px; }', 'img { max-width: 100%; }'],
         bug: 1,

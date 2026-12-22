@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Learn a topic in one evening',
       steps: [
         { title: '1. Get the map', body: '"I\'m new to payments regulation. Give me the 6 key ideas I need, in plain words, in the order to learn them."' },
-        { title: '2. One idea at a time', body: '"Explain idea 1 with a simple example from small shops in Accra." Short answers you can actually take in.' },
+        { title: '2. One idea at a time', body: '"Explain idea 1 with a simple example from small shops in Kingston." Short answers you can actually take in.' },
         { title: '3. Explain it back', body: 'Write two sentences in your own words and ask: "Is my explanation right? What did I miss?"' },
         { title: '4. Let it quiz you', body: '"Ask me three questions about this, one at a time, and tell me if I\'m right." Recall makes it stick far better than re-reading.' },
         { title: '5. Check the facts that matter', body: 'Understanding comes from the tutor. Rules, numbers and dates come from official sources.' },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         groups: ['Tutor is fine', 'Official source'],
         items: [
           { text: 'What "e-money" means in general', group: 0 },
-          { text: 'The exact licence categories in Ghana', group: 1 },
+          { text: 'The exact licence categories in Jamaica', group: 1 },
           { text: 'Why regulators care about customer funds', group: 0 },
           { text: 'The current capital requirement', group: 1 },
         ],
@@ -135,10 +135,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why ask for examples from small shops in Accra?',
+        prompt: 'Why ask for examples from small shops in Kingston?',
         options: [
           { text: 'Examples close to your work make ideas easier to understand and remember' },
-          { text: 'The AI only knows Accra', why: 'It\'s about relevance to Ada.' },
+          { text: 'The AI only knows Kingston', why: 'It\'s about relevance to Ada.' },
           { text: 'No reason', why: 'Relevant examples help.' },
         ],
         answer: 0,

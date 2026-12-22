@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The freezer',
-  summary: 'Mum\'s shop freezer has died. A new one is ₦200,000. Ada\'s Mexico fund is ₦55,000 short already. Family is her top value; Mexico is the trip of her life. What does she do?',
+  summary: 'Mum\'s shop freezer has died. A new one is $2,000. Ada\'s Mexico fund is $550 short already. Family is her top value; Mexico is the trip of her life. What does she do?',
   minutes: 12,
   outcomes: [
     'Handle a family request when two values clash',
@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'Midnight',
       beats: [
         { speaker: 'narrator', text: 'Ada lies awake. Her mum\'s provisions shop runs on that freezer: fish, drinks, ice. Without it, she loses customers every day.' },
-        { speaker: 'ada', text: 'If I give her ₦200,000 from the fund, there\'s no Mexico. If I don\'t, what kind of daughter am I?' },
-        { speaker: 'narrator', text: 'She voice-notes Lucía, then deletes it. She voice-notes Ngozi in the next room instead. Ngozi walks in.' },
-        { speaker: 'narrator', text: '"You have a brother and a sister who also have jobs. Have you called them? And didn\'t that café in Yaba ask you to design their logo?"' },
+        { speaker: 'ada', text: 'If I give her $2,000 from the fund, there\'s no Mexico. If I don\'t, what kind of daughter am I?' },
+        { speaker: 'narrator', text: 'She voice-notes Lucía, then deletes it. She voice-notes Naomi in the next room instead. Naomi walks in.' },
+        { speaker: 'narrator', text: '"You have a brother and a sister who also have jobs. Have you called them? And didn\'t that café in York ask you to design their logo?"' },
         { speaker: 'tey', text: 'When two top values clash, the answer is rarely all-or-nothing. What should Ada do?' },
       ],
       choice: {
         prompt: 'What should Ada do?',
         options: [
-          { text: 'Give Mum the whole ₦200,000 from the Mexico fund tonight.', outcome: 'Loving and fast. Mexico is gone, her siblings never got the chance to help, and Mum feels terrible that she cost Ada the trip. Everyone loses something.' },
+          { text: 'Give Mum the whole $2,000 from the Mexico fund tonight.', outcome: 'Loving and fast. Mexico is gone, her siblings never got the chance to help, and Mum feels terrible that she cost Ada the trip. Everyone loses something.' },
           { text: 'Tell Mum she can\'t help right now.', outcome: 'Mexico survives. But family is her top value, and Mum is in real trouble. She\'d carry that.' },
-          { text: 'Call her brother and sister to share the cost, offer her own share, and take the café logo job to fund it.', outcome: 'Yes. Obinna gives ₦70,000, Chidinma ₦60,000, Ada ₦70,000. The café pays ₦125,000 for the logo, covering her share and the Mexico gap. The freezer arrives on Friday.', best: true },
+          { text: 'Call her brother and sister to share the cost, offer her own share, and take the café logo job to fund it.', outcome: 'Yes. Oliver gives $700, Claudia $600, Ada $700. The café pays $1,250 for the logo, covering her share and the Mexico gap. The freezer arrives on Friday.', best: true },
         ],
       },
     },
@@ -42,14 +42,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Obinna ₦70,000 + Chidinma ₦60,000 + Ada ₦70,000. Total for the freezer?',
-        answers: ['200000', '200,000', '₦200,000', '₦200000'],
+        prompt: 'Oliver $700 + Claudia $600 + Ada $700. Total for the freezer?',
+        answers: ['2000', '2,000', '$2,000', '$2000'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The café pays ₦125,000. Ada gives ₦70,000 to the freezer. How much is left for Mexico?',
-        answers: ['55000', '55,000', '₦55,000', '₦55000'],
+        prompt: 'The café pays $1,250. Ada gives $700 to the freezer. How much is left for Mexico?',
+        answers: ['550', '$550'],
         placeholder: 'A number',
       },
       {
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Obinna, Mum\'s freezer died. It\'s ₦200,000. I can do ₦70,000. Can you and Chidinma cover the rest between you?',
+        message: 'Oliver, Mum\'s freezer died. It\'s $2,000. I can do $700. Can you and Claudia cover the rest between you?',
         prompt: 'Why is this a strong message?',
         options: [
           { text: 'It\'s demanding', why: 'It\'s clear and fair.' },
@@ -96,9 +96,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each person to their part.',
         pairs: [
-          ['Obinna', '₦70,000'],
-          ['Chidinma', '₦60,000'],
-          ['Ada', '₦70,000, from the café job'],
+          ['Oliver', '$700'],
+          ['Claudia', '$600'],
+          ['Ada', '$700, from the café job'],
         ],
       },
       {
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
     title: 'Family requests across cultures',
     summary: 'In many families, the person with a steady job is expected to help when things go wrong. That\'s love and duty, and it can also be heavy. Sharing among siblings, a planned family line, and honest conversations make it sustainable.',
   },
-  notes: 'Ch5 running numbers: freezer 200,000 = Obinna 70,000 + Chidinma 60,000 + Ada 70,000 (Ada\'s siblings, narrated, new). Café logo ₦125,000 (Yaba café, narrated): 70,000 to freezer + 55,000 closes the Mexico gap → fund 900,000.',
+  notes: 'Ch5 running numbers: freezer 200,000 = Obinna 70,000 + Chidinma 60,000 + Ada 70,000 (Ada\'s siblings, narrated, new). Café logo $1,250 (Yaba café, narrated): 70,000 to freezer + 55,000 closes the Mexico gap → fund 900,000.',
 };
 
 export default lesson;

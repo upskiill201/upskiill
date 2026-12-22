@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Send it to clear the air', why: 'It will make things worse.' },
           { text: 'Not send it; give it to the AI to turn into a calm reply' },
-          { text: 'Send it to Tobi', why: 'Don\'t send it at all.' },
+          { text: 'Send it to Toby', why: 'Don\'t send it at all.' },
         ],
         answer: 1,
       },

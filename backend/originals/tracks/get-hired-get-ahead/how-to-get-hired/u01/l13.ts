@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Applying when there\'s no advert',
-  summary: 'Tchami says Kmer Logistics "might" need a part-time developer, but there\'s no advert. Can Clinton apply for a job that doesn\'t officially exist? Tey explains the speculative application.',
+  summary: 'Chandler says Cascade Logistics "might" need a part-time developer, but there\'s no advert. Can Clinton apply for a job that doesn\'t officially exist? Tey explains the speculative application.',
   minutes: 11,
   outcomes: ['Explain what a speculative application is', 'Spot a real problem you could help with', 'Send a short, specific pitch to the right person'],
   learn: [
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
           replies: ['A bit', 'Not if it\'s done well'],
         },
         {
-          tey: 'Done well, it\'s welcome, especially at small companies. The trick is to be about their problem, not your need. Kmer Logistics just won a supermarket contract. More deliveries means more tracking. What might they need?',
+          tey: 'Done well, it\'s welcome, especially at small companies. The trick is to be about their problem, not your need. Cascade Logistics just won a supermarket contract. More deliveries means more tracking. What might they need?',
           replies: ['Someone to help with the tracking tools?'],
         },
         {
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
           replies: ['Should I attach my CV?'],
         },
         {
-          tey: 'Yes, attach it, but the message must stand on its own. Keep it under 150 words. And if Tchami agrees, mention him: "Tchami suggested I get in touch." A name they trust makes it much more likely they\'ll read on.',
+          tey: 'Yes, attach it, but the message must stand on its own. Keep it under 150 words. And if Chandler agrees, mention him: "Chandler suggested I get in touch." A name they trust makes it much more likely they\'ll read on.',
         },
       ],
     },
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton writes to Kmer Logistics.',
+    scenario: 'Clinton writes to Cascade Logistics.',
     items: [
       {
         kind: 'mcq',
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, general inboxes always get read.', why: 'They often don\'t. Find the decision-maker.' },
           { text: 'Send it to every email on their site.', why: 'Spammy. One right person.' },
-          { text: 'Better to find the founder, Tchami\'s friend, and write to him directly.' },
+          { text: 'Better to find the founder, Chandler\'s friend, and write to him directly.' },
         ],
         answer: 2,
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which opening line is best?',
         options: [
-          { text: '"Tchami suggested I get in touch: congratulations on the supermarket contract."' },
+          { text: '"Chandler suggested I get in touch: congratulations on the supermarket contract."' },
           { text: '"Dear Hiring Manager, I am seeking any position."', why: 'Generic, and there\'s no hiring manager at a start-up.' },
           { text: '"You don\'t know me, but I\'m desperate."', why: 'About his need. Lead with theirs.' },
         ],
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'A small, growing start-up', group: 0 },
           { text: 'A company that just froze all hiring', group: 1 },
-          { text: 'A founder Tchami knows', group: 0 },
+          { text: 'A founder Chandler knows', group: 0 },
           { text: 'A random company with no link to your skills', group: 1 },
         ],
       },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Pick one company. Find one piece of recent news about it, and write a two-sentence "what I noticed, how I could help" pitch.',
   },
-  notes: 'Speculative (unsolicited) applications are standard careers advice and common for small firms. Where you live: in some countries and large companies, speculative applications go through a formal portal; check locally. Kmer Logistics and its domain are invented (.cm used for Cameroon flavour; the address is fictional).',
+  notes: 'Speculative (unsolicited) applications are standard careers advice and common for small firms. Where you live: in some countries and large companies, speculative applications go through a formal portal; check locally. Cascade Logistics and its domain are invented (.cm used for Oregon flavour; the address is fictional).',
 };
 
 export default lesson;

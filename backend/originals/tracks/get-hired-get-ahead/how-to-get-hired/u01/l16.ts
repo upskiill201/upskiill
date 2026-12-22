@@ -11,7 +11,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'myth',
       statements: [
-        { text: 'Networking is just using people for favours.', isFact: false, explain: 'Done well, it\'s asking for advice, saying thank you, and helping back. Clinton reported back to Tchami and shared his notes with the meet-up. That\'s a relationship, not a transaction.' },
+        { text: 'Networking is just using people for favours.', isFact: false, explain: 'Done well, it\'s asking for advice, saying thank you, and helping back. Clinton reported back to Chandler and shared his notes with the meet-up. That\'s a relationship, not a transaction.' },
         { text: 'Exactly 80% of jobs are never advertised.', isFact: false, explain: 'This number is everywhere, but nobody has found a solid study behind it. What is well supported: many roles are filled through referrals and networks, sometimes before they\'re posted.' },
         { text: 'People you know only a little can help your job search a lot.', isFact: true, explain: 'The weak-ties research (Granovetter, 1973; the LinkedIn study in Science, 2022) found moderately weak ties led to the most job moves.' },
         { text: 'Introverts can\'t network.', isFact: false, explain: 'One-to-one calls, thoughtful written messages and small events suit many introverts better than big parties. Networking isn\'t one style.' },
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Someone says I should stop talking to Tchami now he\'s helped me. Fair?',
+        message: 'Someone says I should stop talking to Chandler now he\'s helped me. Fair?',
         options: [
           { text: 'Yes, I\'ve got what I needed.', why: 'Relationships last longer than one favour.' },
           { text: 'Ask him for a bigger favour next.', why: 'Give back, too.' },

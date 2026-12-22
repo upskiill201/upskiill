@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'What about rows?',
-  summary: 'Some covers have a one-line title and some have two lines, so the rows end up slightly different heights. Kofi asks Tey whether he can control rows too.',
+  summary: 'Some covers have a one-line title and some have two lines, so the rows end up slightly different heights. Niko asks Tey whether he can control rows too.',
   minutes: 11,
   outcomes: ['Explain how Grid makes rows automatically', 'Give every automatic row the same height with grid-auto-rows', 'Set specific rows with grid-template-rows'],
   learn: [
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Even rows',
       caption: 'Every automatic row is at least 140px, and grows if a card needs more room.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gig-wall { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(140px, auto); gap: 16px; }\n  .gig-wall article { background-color: #1F2E52; border-radius: 12px; padding: 16px; }\n</style>\n<section class="gig-wall">\n  <article><h3>Sound Up Saturdays</h3></article>\n  <article><h3>Labadi Beach Session</h3><p>Sunset set, bring water.</p></article>\n  <article><h3>Kumasi Campus Night</h3></article>\n  <article><h3>Osu Open Mic</h3></article>\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gig-wall { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(140px, auto); gap: 16px; }\n  .gig-wall article { background-color: #1F2E52; border-radius: 12px; padding: 16px; }\n</style>\n<section class="gig-wall">\n  <article><h3>Sound Up Saturdays</h3></article>\n  <article><h3>Lakeside Beach Session</h3><p>Sunset set, bring water.</p></article>\n  <article><h3>Boulder Campus Night</h3></article>\n  <article><h3>Baker Open Mic</h3></article>\n</section>\n',
       challenge: 'Change minmax(140px, auto) to 60px. Watch the longer card spill.',
     },
     {

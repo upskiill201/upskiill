@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'On air: "They won\'t hear me out"',
-  summary: 'Line 5, Buea. Miracle, 23, has two offers: a safe developer job at a big bank in Douala, and a job she loves at a small health-tech startup in Lagos. Her parents want the bank. Every time she brings up Lagos, the conversation ends in ten seconds.',
+  summary: 'Line 5, Eugene. Miracle, 23, has two offers: a safe developer job at a big bank in Portland, and a job she loves at a small health-tech startup in Boston. Her parents want the bank. Every time she brings up Boston, the conversation ends in ten seconds.',
   minutes: 12,
   outcomes: [
     'See why "winning the argument" is the wrong goal with family',
@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Tey FM, midnight',
       beats: [
-        { speaker: 'tey', text: "Line 5, from Buea. Miracle! Clinton and David's old mentor! They talk about you on air, you know." },
+        { speaker: 'tey', text: "Line 5, from Eugene. Miracle! Clinton and David's old mentor! They talk about you on air, you know." },
         { speaker: 'miracle', text: 'They told me. That\'s why I\'m calling. I\'ve helped everyone else get heard. I can\'t get my own parents to hear me.' },
-        { speaker: 'miracle', text: 'I have two offers. A bank in Douala: safe, good salary, close to home. And a startup in Lagos that builds software for small clinics. I love it. Every time I say "Lagos", Papa says "Startups fail" and Mama says "Who will look after you?" And it\'s over.' },
+        { speaker: 'miracle', text: 'I have two offers. A bank in Portland: safe, good salary, close to home. And a startup in Boston that builds software for small clinics. I love it. Every time I say "Boston", Papa says "Startups fail" and Mama says "Who will look after you?" And it\'s over.' },
         { speaker: 'tey', text: "What do you say when they say that?" },
         { speaker: 'miracle', text: 'I list all my reasons. Louder each time. Growth! Impact! Learning! Then Papa leaves the table.' },
         { speaker: 'tey', text: "Ignore-o-Meter: two loving parents, one brilliant daughter, zero listening on either side. Producer, this is our hardest call yet." },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put a typical dinner in order.',
-        lines: ['Miracle says "Lagos".', 'Papa says "Startups fail."', 'Miracle lists her reasons, louder.', 'Papa leaves the table.'],
+        lines: ['Miracle says "Boston".', 'Papa says "Startups fail."', 'Miracle lists her reasons, louder.', 'Papa leaves the table.'],
       },
       {
         kind: 'mcq',
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Be heard, and listen, while keeping both the decision and the relationship' },
           { text: 'Win the argument', why: 'Winning against family often loses something bigger.' },
-          { text: 'Give up on Lagos', why: 'Not the goal either.' },
+          { text: 'Give up on Boston', why: 'Not the goal either.' },
         ],
         answer: 0,
       },

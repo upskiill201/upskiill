@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'How people read on screens',
-  summary: 'Mrs Achieng\'s "90 seconds" sounds harsh. Zanele looks up the research on how people really read screens. It\'s even less than she feared.',
+  summary: 'Mrs Petrova\'s "90 seconds" sounds harsh. Yuna looks up the research on how people really read screens. It\'s even less than she feared.',
   minutes: 12,
   outcomes: [
     'Know how much of a page people actually read',
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'So people won\'t read my careful paragraphs at all?',
-        prompt: "Mrs Achieng\'s best reply?",
+        prompt: "Mrs Petrova\'s best reply?",
         options: [
           { text: 'Some will, if the first sentence earns it. Put the point first, and the paragraph becomes optional detail.' },
           { text: 'Nobody reads anything, ever.', why: 'People read what earns it.' },
@@ -97,11 +97,11 @@ const lesson: OriginalLesson = {
         lines: [
           'Late deliveries fell from 34% to 21%.',
           'Refunds fell by a third.',
-          'After careful analysis over several weeks of collected data, it seems costs are KES 120,000 a month.',
+          'After careful analysis over several weeks of collected data, it seems costs are $12,000 a month.',
           'Recommendation: roll out to all depots.',
         ],
         bug: 2,
-        fix: 'Cost: KES 120,000 a month per depot.',
+        fix: 'Cost: $12,000 a month per depot.',
         explanation: 'The number is at the end of a long line.',
       },
       {

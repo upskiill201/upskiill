@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: '"Any questions for us?"',
-  summary: 'At the end of the mock interview, Mrs Ewane asked, "Any questions for me?" Clinton said, "No, I think you covered everything." She wrote one word on her clipboard. Tey explains why that answer is a missed chance.',
+  summary: 'At the end of the mock interview, Mrs Evans asked, "Any questions for me?" Clinton said, "No, I think you covered everything." She wrote one word on her clipboard. Tey explains why that answer is a missed chance.',
   minutes: 11,
   outcomes: ['Prepare good questions to ask at the end', 'Use questions to learn if the job fits you', 'Avoid questions that hurt you'],
   learn: [
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton prepares questions for Njangi Pay.',
+    scenario: 'Clinton prepares questions for Penny Pay.',
     items: [
       {
         kind: 'mcq',
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the question Clinton should cut.',
-        lines: ['What would success look like in three months?', 'What year was Njangi Pay founded?', 'How do new graduates learn here?'],
+        lines: ['What would success look like in three months?', 'What year was Penny Pay founded?', 'How do new graduates learn here?'],
         bug: 1,
         explanation: 'It\'s on their website. Ask what only they can tell you.',
       },

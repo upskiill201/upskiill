@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'femi',
-        message: 'The tax office emailed me saying I\'m owed a £326 refund. Nice!',
+        message: 'The tax office emailed me saying I\'m owed a $326 refund. Nice!',
         prompt: 'Grace\'s best reply?',
         options: [
           { text: 'Click quickly before it expires.', why: 'Urgency + authority: check first.' },
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Femi\'s fake refund was for how many pounds?',
-        answers: ['326', '£326'],
+        prompt: 'Finn\'s fake refund was for how many dollars?',
+        answers: ['326', '$326'],
         placeholder: 'A number',
       },
       {
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'Number spoofing',
     summary: 'Scammers can make a call or text appear to come from a real organisation\'s number. That\'s why "it came from the bank\'s number" isn\'t proof. Hang up and call back on a number you trust.',
   },
-  notes: 'Impersonation categories per UK Finance / Action Fraud guidance. Line-held-open advice: UK Finance guidance. Femi per CAST. No organisations named.',
+  notes: 'Impersonation categories per UK Finance / Action Fraud guidance. Line-held-open advice: UK Finance guidance. Finn per CAST. No organisations named.',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'When two explanations disagree',
-  summary: "The AI says one thing, Mrs Asante's notes say another. Who's right? Usually you can find out in five minutes, and learn more than either one taught you.",
+  summary: "The AI says one thing, Mrs Keller's notes say another. Who's right? Usually you can find out in five minutes, and learn more than either one taught you.",
   minutes: 12,
   outcomes: [
     'Notice when two explanations disagree',
@@ -16,12 +16,12 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Two answers',
       beats: [
-        { speaker: 'narrator', text: 'Saturday. Kofi works out the mass of water from 10 g of hydrogen. He gets 90 g. The AI also gets 90 g.' },
-        { speaker: 'narrator', text: 'Then he checks Mrs Asante\'s worked answer in his notes: 89.4 g.' },
-        { speaker: 'kofi', text: "Now what? The AI and I agree. Is Mrs Asante wrong?" },
+        { speaker: 'narrator', text: 'Saturday. Niko works out the mass of water from 10 g of hydrogen. He gets 90 g. The AI also gets 90 g.' },
+        { speaker: 'narrator', text: 'Then he checks Mrs Keller\'s worked answer in his notes: 89.4 g.' },
+        { speaker: 'kofi', text: "Now what? The AI and I agree. Is Mrs Keller wrong?" },
         { speaker: 'tey', text: "Disagreement is a gift. Something is different between the two, and finding it will teach you something. Don't pick a side yet. Look for the difference." },
-        { speaker: 'narrator', text: 'Kofi asks the AI: "My teacher got 89.4 g, I got 90 g. What could explain the difference?" It suggests one possibility: more precise molar masses. H is 1.008, not 1, and O is 16.00.' },
-        { speaker: 'narrator', text: "He checks the top of Mrs Asante's notes: \"Use H = 1.008\". Both answers were right, at different precisions. Now he knows which one the exam wants." },
+        { speaker: 'narrator', text: 'Niko asks the AI: "My teacher got 89.4 g, I got 90 g. What could explain the difference?" It suggests one possibility: more precise molar masses. H is 1.008, not 1, and O is 16.00.' },
+        { speaker: 'narrator', text: "He checks the top of Mrs Keller's notes: \"Use H = 1.008\". Both answers were right, at different precisions. Now he knows which one the exam wants." },
       ],
       choice: {
         prompt: 'What was the best move when the answers disagreed?',
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
             best: true,
           },
           { text: 'Trust the AI, because it agreed with him', outcome: 'He would have used rounded values in the test and lost marks for precision.' },
-          { text: 'Trust Mrs Asante without understanding why', outcome: 'He\'d get this one right, then make the same mistake on the next question.' },
+          { text: 'Trust Mrs Keller without understanding why', outcome: 'He\'d get this one right, then make the same mistake on the next question.' },
         ],
       },
     },
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi sorts out disagreements.',
+    scenario: 'Niko sorts out disagreements.',
     items: [
       {
         kind: 'orderLines',
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which question helps Kofi most?',
+        prompt: 'Which question helps Niko most?',
         options: [
           { text: 'Is my teacher wrong?', why: 'Picks a side before finding the difference.' },
           { text: 'My teacher got 89.4 g and I got 90 g for this question: [question]. What could explain the difference?' },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'The AI and my teacher disagree on a Physics answer. AI is newer, so it must be right.',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Newer is not righter. Find what is different between the two, check your textbook, and ask your teacher if it is still unclear.' },
           { text: 'Yes, trust the AI.', why: 'Being new says nothing about being right.' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Everything is a box',
-  summary: 'Mensah Beats is live and people keep opening it. But the beats are one long list, and Efua has sketched something better: a card for every beat. Kofi tries it, and the text is jammed against the edges. Time to learn the secret of every layout: boxes.',
+  summary: 'Mendes Beats is live and people keep opening it. But the beats are one long list, and Emma has sketched something better: a card for every beat. Niko tries it, and the text is jammed against the edges. Time to learn the secret of every layout: boxes.',
   minutes: 11,
   outcomes: ['Explain that every element on a page is a box', 'Make a box visible with a border', 'Group a beat\'s details inside one article'],
   learn: [
@@ -12,13 +12,13 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Seven weeks to uni',
       beats: [
-        { speaker: 'narrator', text: 'Seven weeks to uni. The poster worked: people at Sound Up Saturdays opened Kofi\'s link all night. Now the organiser wants him back every month.' },
+        { speaker: 'narrator', text: 'Seven weeks to uni. The poster worked: people at Sound Up Saturdays opened Niko\'s link all night. Now the organiser wants him back every month.' },
         { speaker: 'efua', text: 'Your site works. But the beats are a plain list. I drew you something: one card per beat. Cover, name, play button.' },
         { speaker: 'kofi', text: 'I tried it. The words are squashed against the border, and the cards touch each other.' },
         { speaker: 'miracle', text: 'That\'s the moment every web developer meets the box model. On a call tonight?' },
       ],
       choice: {
-        prompt: 'How should Kofi give the text some room?',
+        prompt: 'How should Niko give the text some room?',
         options: [
           {
             text: 'Learn how boxes work: space inside the border, space outside it, and the border itself.',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'See the boxes',
       caption: 'A border makes a box visible. Each beat sits in its own article: one self-contained card.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; }\n</style>\n<h1>Mensah Beats</h1>\n<article>\n  <h2>Sunrise in Osu</h2>\n  <p>Slow, warm, made at 5am.</p>\n</article>\n<article>\n  <h2>Jollof Bounce</h2>\n  <p>Fast, loud, for dancing.</p>\n</article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; }\n</style>\n<h1>Mendes Beats</h1>\n<article>\n  <h2>Sunrise in Rio</h2>\n  <p>Slow, warm, made at 5am.</p>\n</article>\n<article>\n  <h2>Jelly Bounce</h2>\n  <p>Fast, loud, for dancing.</p>\n</article>\n',
       challenge: 'Add h1 { border: 2px solid #F0438A; }. The heading is a box too, as wide as the page.',
     },
     {
@@ -54,11 +54,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>In this course:</strong> boxes, classes, Flexbox, Grid and phones first. By the end, Mensah Beats rearranges itself for every screen in the house. <strong>This chapter:</strong> padding, borders, margins and widths, until the beat cards finally have room to breathe.</p>',
+      html: '<p><strong>In this course:</strong> boxes, classes, Flexbox, Grid and phones first. By the end, Mendes Beats rearranges itself for every screen in the house. <strong>This chapter:</strong> padding, borders, margins and widths, until the beat cards finally have room to breathe.</p>',
     },
   ],
   apply: {
-    scenario: 'Efua\'s card sketch.',
+    scenario: 'Emma\'s card sketch.',
     items: [
       {
         kind: 'mcq',
@@ -73,12 +73,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make each beat card visible: give every article a 2px solid #FF9600 border',
-        starter: '<style>\n\n</style>\n<article>\n  <h2>Sunrise in Osu</h2>\n</article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; }\n</style>\n<article>\n  <h2>Sunrise in Osu</h2>\n</article>\n',
+        starter: '<style>\n\n</style>\n<article>\n  <h2>Sunrise in Rio</h2>\n</article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; }\n</style>\n<article>\n  <h2>Sunrise in Rio</h2>\n</article>\n',
         hint: 'article { border: 2px solid #FF9600; }',
         checks: [
           { message: 'The card has a border', dom: { selector: 'article', style: 'border-style', styleValue: 'solid' } },
-          { message: 'In Kofi\'s orange', dom: { selector: 'article', style: 'border-color', styleValue: '#FF9600' } },
+          { message: 'In Niko\'s orange', dom: { selector: 'article', style: 'border-color', styleValue: '#FF9600' } },
         ],
       },
       {
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'How wide is the h1\'s box?',
-        code: 'h1 { border: 2px solid #F0438A; }\n\n<h1>Mensah Beats</h1>',
+        code: 'h1 { border: 2px solid #F0438A; }\n\n<h1>Mendes Beats</h1>',
         language: 'html',
         options: [
           { text: 'Exactly as wide as the words', why: 'Headings and paragraphs stretch across the page.' },
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the card.',
         language: 'html',
-        template: '<[[1]]>\n  <h2>Jollof Bounce</h2>\n  <p>Fast, loud, for dancing.</p>\n</[[2]]>',
+        template: '<[[1]]>\n  <h2>Jelly Bounce</h2>\n  <p>Fast, loud, for dancing.</p>\n</[[2]]>',
         blanks: [['article'], ['article']],
         distractors: ['card', 'box', 'beat'],
       },
@@ -151,12 +151,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Wrap the beat in an article so it can become a card',
-        starter: '<h2>Jollof Bounce</h2>\n<p>Fast, loud, for dancing.</p>\n',
-        solution: '<article>\n  <h2>Jollof Bounce</h2>\n  <p>Fast, loud, for dancing.</p>\n</article>\n',
+        starter: '<h2>Jelly Bounce</h2>\n<p>Fast, loud, for dancing.</p>\n',
+        solution: '<article>\n  <h2>Jelly Bounce</h2>\n  <p>Fast, loud, for dancing.</p>\n</article>\n',
         hint: '<article> before the h2, </article> after the p.',
         checks: [
           { message: 'One card', dom: { selector: 'article', count: 1 } },
-          { message: 'The name is inside it', dom: { selector: 'article h2', text: 'Jollof Bounce' } },
+          { message: 'The name is inside it', dom: { selector: 'article h2', text: 'Jelly Bounce' } },
           { message: 'So is the text', dom: { selector: 'article p', count: 1 } },
         ],
       },

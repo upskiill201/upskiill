@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Why your own material beats a blank question',
-      html: `<p>On Tuesday, Kofi asks the AI how to find molar mass. It explains a method that is correct but uses a different symbol from his textbook, and a different way of setting out the working. Mrs Asante marks that layout down in the test.</p>
+      html: `<p>On Tuesday, Niko asks the AI how to find molar mass. It explains a method that is correct but uses a different symbol from his textbook, and a different way of setting out the working. Mrs Keller marks that layout down in the test.</p>
 <p><strong>The AI didn't know which textbook he uses.</strong> When you ask a blank question, it explains the topic the most common way it has seen. That might not be the way your course does it.</p>
 <h3>Start from your material</h3>
 <p>So flip it around. Start with <em>your</em> material, and ask the AI to explain that:</p>
@@ -36,18 +36,18 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Why did Kofi lose marks after his blank question?',
+      question: 'Why did Niko lose marks after his blank question?',
       options: ['The method was wrong', "It used a different method from his course, and he didn't notice", 'He used too many words'],
       answer: 1,
     },
   ],
   apply: {
-    scenario: 'Kofi brings his textbook into the chat.',
+    scenario: 'Niko brings his textbook into the chat.',
     items: [
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi is stuck on a textbook paragraph about molar mass. Which question is best?',
+        prompt: 'Niko is stuck on a textbook paragraph about molar mass. Which question is best?',
         options: [
           { text: 'Explain molar mass.', why: 'A blank question: the AI uses its own method, not his course\'s.' },
           { text: '[pastes the paragraph] Explain this in simpler words. Use the same symbols and method as the text.' },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of the AI\'s answer should Kofi question?',
+        prompt: 'Which line of the AI\'s answer should Niko question?',
         lines: [
           'The paragraph says molar mass is the mass of one mole.',
           'It shows water as 18 g/mol, from H = 1 and O = 16.',
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'Before you ask the AI anything, what does your textbook say?',
-        prompt: 'Miracle asks this on every call. What does she want Kofi to do?',
+        prompt: 'Miracle asks this on every call. What does she want Niko to do?',
         options: [
           { text: 'Stop using AI', why: 'She uses AI too. She wants it grounded in his course.' },
           { text: 'Start from his own course material, then ask the AI to explain it' },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build the instruction that keeps the AI on Kofi\'s method.',
+        prompt: 'Build the instruction that keeps the AI on Niko\'s method.',
         tiles: ['Use', 'the', 'same', 'symbols', 'and', 'method', 'as', 'the', 'text'],
         distractors: ['your', 'favourite'],
       },
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: "Complete Kofi's question.",
+        prompt: "Complete Niko's question.",
         template: 'Here is a paragraph from my [[1]]: [paragraph]. Explain it in [[2]] words, using the same method as the [[3]].',
         blanks: [['textbook'], ['simpler', 'simple', 'plain'], ['text', 'textbook', 'paragraph']],
         distractors: ['harder', 'internet'],

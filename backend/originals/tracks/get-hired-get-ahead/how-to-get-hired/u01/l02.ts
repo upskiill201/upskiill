@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
         '<p>In 1973, the sociologist <strong>Mark Granovetter</strong> published a paper called <em>The Strength of Weak Ties</em>. He asked people how they\'d found their jobs, and noticed something odd: they often heard about them not from close friends, but from <strong>acquaintances</strong>, people they knew only a little.</p>' +
         '<p>The reason is simple. Your close friends mostly know the same people and hear the same news as you. Acquaintances move in different circles, so they hear about things you\'d never hear about.</p>' +
         '<p>In 2022, researchers tested this at enormous scale. In a study published in the journal <strong>Science</strong>, a team led by Karthik Rajkumar ran experiments on LinkedIn\'s "People You May Know" feature for more than <strong>20 million people</strong> over five years. They found that <strong>moderately weak ties</strong>, people you share a few connections with but don\'t know well, led to the most job moves. Very close ties helped less. The effect was strongest in digital industries like tech.</p>' +
-        '<p>For Clinton, that means the meet-up speaker he met once, the developer he connected with last week, and Mrs Ewane\'s former students may matter more for his job search than his best friend David.</p>',
+        '<p>For Clinton, that means the meet-up speaker he met once, the developer he connected with last week, and Mrs Evans\'s former students may matter more for his job search than his best friend David.</p>',
     },
     {
       kind: 'callout',
@@ -63,8 +63,8 @@ const lesson: OriginalLesson = {
           { text: 'David, his best friend', group: 0 },
           { text: 'A speaker he met once at the meet-up', group: 1 },
           { text: 'His mum', group: 0 },
-          { text: 'A Njangi Pay developer he connected with last week', group: 1 },
-          { text: 'A former student of Mrs Ewane\'s', group: 1 },
+          { text: 'A Penny Pay developer he connected with last week', group: 1 },
+          { text: 'A former student of Mrs Evans\'s', group: 1 },
         ],
       },
       {
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
         prompt: 'Who should Clinton message first?',
         options: [
           { text: 'Only his best friends', why: 'They matter, but weak ties hear different news.' },
-          { text: 'Tchami, the fintech developer who spoke at his meet-up last term' },
+          { text: 'Chandler, the fintech developer who spoke at his meet-up last term' },
           { text: 'A random CEO with no connection to him', why: 'Too weak. Start with people he has some link to.' },
         ],
         answer: 1,

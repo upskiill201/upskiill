@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'STAR stories',
-  summary: 'David asks, "Tell me about a time you solved a difficult problem." Clinton has the perfect story, the old phones at Kmer, and tells it backwards, sideways and with no ending. Miracle teaches him STAR.',
+  summary: 'David asks, "Tell me about a time you solved a difficult problem." Clinton has the perfect story, the old phones at Cascade, and tells it backwards, sideways and with no ending. Miracle teaches him STAR.',
   minutes: 12,
   outcomes: ['Use STAR to tell a clear story', 'Spend most of the time on your actions', 'End with a result, ideally a number'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Situation, Task, Action, Result',
       steps: [
-        { title: 'S: Situation (one or two sentences)', body: '"At my internship, Kmer\'s drivers couldn\'t confirm deliveries in areas with no mobile data."' },
+        { title: 'S: Situation (one or two sentences)', body: '"At my internship, Cascade\'s drivers couldn\'t confirm deliveries in areas with no mobile data."' },
         { title: 'T: Task (one sentence)', body: '"My job was to make confirmations work offline, on basic phones."' },
         { title: 'A: Action (most of the answer)', body: '"I saved confirmations on the phone, synced them when data came back, and tested in airplane mode. When two drivers had very old phones, I flagged it early and we added a text-message fallback." Say "I", and be specific about what you did.' },
         { title: 'R: Result (with a number)', body: '"Eleven drivers now use it, with zero lost confirmations, and customers get updates by 2pm instead of evening."' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The furious draft',
-  summary: 'Day 9. Lucía\'s internet company charges her MX$1,850 to cancel, though her contract says moving somewhere they can\'t serve is free. She asks AI to "destroy them". It does. Too well.',
+  summary: 'Day 9. Lucía\'s internet company charges her $185 to cancel, though her contract says moving somewhere they can\'t serve is free. She asks AI to "destroy them". It does. Too well.',
   minutes: 12,
   outcomes: [
     'Use AI for a first draft, and keep control of the tone',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Day 9, 11:20 p.m.',
       beats: [
-        { speaker: 'narrator', text: 'The email from her internet company: "Early-exit fee: MX$1,850." Their own coverage map says they can\'t serve Flat 5. Her contract, clause 11, says that means no fee.' },
+        { speaker: 'narrator', text: 'The email from her internet company: "Early-exit fee: $185." Their own coverage map says they can\'t serve Flat 5. Her contract, clause 11, says that means no fee.' },
         { speaker: 'narrator', text: 'Lucía types: "Write a furious email destroying my internet company."' },
         { speaker: 'narrator', text: 'The AI obliges: "This is OUTRAGEOUS and ILLEGAL under Article 47 of the Consumer Code. I will be contacting my lawyers and the national press unless..."' },
         { speaker: 'lucia', text: 'Article 47? I don\'t have lawyers. I barely have internet.' },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The MX$1,850 fee.',
+    scenario: 'The $185 fee.',
     items: [
       {
         kind: 'mcq',
@@ -108,15 +108,15 @@ const lesson: OriginalLesson = {
         prompt: 'Which prompt gets Lucía the email she needs?',
         options: [
           { text: 'Write a furious email destroying them.', why: 'Angry, and invites invented threats.' },
-          { text: 'Write a calm, firm complaint: I\'m moving to an address they can\'t serve, clause 11 says no fee, I want the MX$1,850 removed within 10 days. Don\'t mention any laws.' },
+          { text: 'Write a calm, firm complaint: I\'m moving to an address they can\'t serve, clause 11 says no fee, I want the $185 removed within 10 days. Don\'t mention any laws.' },
           { text: 'Write a nice email.', why: 'Nice how? About what?' },
         ],
         answer: 1,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much is the fee she\'s fighting, in pesos? (A number.)',
-        answers: ['1850', '1,850', 'MX$1,850', 'MX$1850'],
+        prompt: 'How much is the fee she\'s fighting, in dollars? (A number.)',
+        answers: ['185', '$185'],
         placeholder: 'A number',
       },
       {

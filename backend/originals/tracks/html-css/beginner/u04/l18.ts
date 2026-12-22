@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'One per heading', why: 'One accent, used everywhere, looks like a brand.' },
           { text: 'One' },
-          { text: 'As many as possible', why: 'Remember Kofi\'s rainbow page.' },
+          { text: 'As many as possible', why: 'Remember Niko\'s rainbow page.' },
         ],
         answer: 1,
       },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         message: 'Does your page look like you yet?',
         options: [
           { text: 'Getting there. My colours feel like me, and the text is easy to read.' },
-          { text: 'I copied Kofi\'s exactly.', why: 'Make it yours: your colours, your fonts.' },
+          { text: 'I copied Niko\'s exactly.', why: 'Make it yours: your colours, your fonts.' },
           { text: 'I added every colour.', why: 'Three colours, one accent.' },
         ],
         answer: 0,

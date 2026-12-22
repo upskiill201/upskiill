@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 7 — Top-k search: the k closest products, best first. */
 
 const BUILD =
-  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]), occasion=r["occasion"])\n';
+  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]), occasion=r["occasion"])\n';
 
 const lesson: OriginalLesson = {
   key: 'l07',

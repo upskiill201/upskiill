@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: the other chair',
-  summary: 'A year and a bit since his first day. Clinton sits on the hiring side of the table for the first time. The student from Buea walks in, nervous, and says: "I don\'t have much experience yet..." Clinton smiles. Everything from this chapter, and the end of Get Hired, Get Ahead.',
+  summary: 'A year and a bit since his first day. Clinton sits on the hiring side of the table for the first time. The student from Eugene walks in, nervous, and says: "I don\'t have much experience yet..." Clinton smiles. Everything from this chapter, and the end of Get Hired, Get Ahead.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use the whole change toolkit together', 'See the full journey from both sides', 'Finish your career-growth kit'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The other chair',
       beats: [
-        { speaker: 'narrator', text: 'One year in, and a bit. A meeting room. Clinton and Aïcha on one side. On the other, the Economics student from Buea, gripping a printed CV.' },
+        { speaker: 'narrator', text: 'One year in, and a bit. A meeting room. Clinton and Aïcha on one side. On the other, the Economics student from Eugene, gripping a printed CV.' },
         { speaker: 'narrator', text: '"Thank you for having me. I... I don\'t have much experience yet, but..."' },
         { speaker: 'clinton', text: 'Can I stop you there? You built a WhatsApp group that 30 traders use every day. You\'ve looked after money for 120 students. That\'s experience. Tell me about the traders.' },
         { speaker: 'narrator', text: 'She blinks, then starts talking, and doesn\'t stop for ten minutes.' },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
           { text: 'Quitting for a bootcamp', group: 1 },
           { text: 'A "towards" change story', group: 0 },
           { text: 'Claiming a title early', group: 1 },
-          { text: 'A clean handover to Kemi', group: 0 },
+          { text: 'A clean handover to Kira', group: 0 },
         ],
       },
       {
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What did Clinton say at his very first careers fair?',
         options: [
-          { text: '"I\'m the best developer in Cameroon."', why: 'He said he had no experience.' },
+          { text: '"I\'m the best developer in Oregon."', why: 'He said he had no experience.' },
           { text: '"I want to be a PM."', why: 'He said he had no experience.' },
           { text: '"I don\'t have any experience yet."' },
         ],

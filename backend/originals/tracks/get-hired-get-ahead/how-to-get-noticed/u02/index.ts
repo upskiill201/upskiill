@@ -22,7 +22,7 @@ import l20 from './l20';
 
 /**
  * Level 1 · Chapter 2 — Proof without experience. Brenda: "Show me something
- * you built." Clinton builds the Njangi Tracker for his mum's savings group and
+ * you built." Clinton builds the Club Tracker for his mum's savings group and
  * writes it up as a case study. Outline: docs/originals/get-hired-get-ahead-outline.md.
  */
 const unit: OriginalUnit = {

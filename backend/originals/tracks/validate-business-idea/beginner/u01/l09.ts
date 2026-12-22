@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'CampusEats: evidence board v1',
-      text: 'Students will pay 500 FCFA for delivery: untested, risk 25. Students struggle to get food at night: untested, risk 16. Restaurants will give a discount: untested, risk 9. The group chats will bring customers: untested, risk 8. I can deliver in 30 minutes: untested, risk 2. Next test: ask ten hostel students to pay for one Friday delivery.',
+      text: 'Students will pay $5 for delivery: untested, risk 25. Students struggle to get food at night: untested, risk 16. Restaurants will give a discount: untested, risk 9. The group chats will bring customers: untested, risk 8. I can deliver in 30 minutes: untested, risk 2. Next test: ask ten hostel students to pay for one Friday delivery.',
       hotspots: [
-        { phrase: 'Students will pay 500 FCFA for delivery', note: 'The riskiest card. Forty emojis don\'t count; three doubts point the other way. Untested until someone pays.' },
+        { phrase: 'Students will pay $5 for delivery', note: 'The riskiest card. Forty emojis don\'t count; three doubts point the other way. Untested until someone pays.' },
         { phrase: 'Students struggle to get food at night', note: 'Clinton believes it because he does. One person is not evidence. Chapter 2 tests it with real conversations.' },
         { phrase: 'The group chats will bring customers', note: 'Forty reactions from 900 members, zero order requests. Hints, not evidence.' },
         { phrase: 'I can deliver in 30 minutes', note: 'Low risk: he\'s fairly sure, and if it takes 40 minutes the business survives.' },
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"I\'m sure students will pay"', group: 0 },
           { text: 'Eight of ten students paid for a Friday delivery', group: 1 },
-          { text: 'None of ten students paid, even at 200 FCFA', group: 2 },
+          { text: 'None of ten students paid, even at $2', group: 2 },
           { text: 'Forty fire emojis', group: 0 },
         ],
       },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Deliver in 30 minutes (risk 2)', why: 'Lowest risk; it can wait.' },
           { text: 'The app\'s colours', why: 'Not even on the board.' },
-          { text: 'Students will pay 500 FCFA for delivery (risk 25)' },
+          { text: 'Students will pay $5 for delivery (risk 25)' },
         ],
         answer: 2,
       },

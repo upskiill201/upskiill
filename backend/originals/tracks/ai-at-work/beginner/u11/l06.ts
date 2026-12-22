@@ -95,12 +95,12 @@ const lesson: OriginalLesson = {
           { text: 'Sorting a busy inbox', group: 0 },
           { text: 'Sketching a new design idea', group: 1 },
           { text: 'Drafting follow-ups', group: 0 },
-          { text: 'A one-to-one conversation with Tolu', group: 1 },
+          { text: 'A one-to-one conversation with Toni', group: 1 },
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Which part of Tolu\'s routine is a problem?',
+        prompt: 'Which part of Toni\'s routine is a problem?',
         lines: [
           '8:30 inbox sort',
           '9:00 plan the day',

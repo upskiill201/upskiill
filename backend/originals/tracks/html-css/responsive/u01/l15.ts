@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Course 2 · Chapter 1 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14 (borders and radius, the full card, display, debugging). */
 const lesson: OriginalLesson = {
   key: 'l15',
-  title: 'Checkpoint: Efua\'s one word',
-  summary: 'The neon is gone. Thin orange borders, soft corners, a real Play button in every card. Kofi sends a screenshot to Efua. Three dots, then one word: "Better." From Efua, that\'s huge. Quick checkpoint.',
+  title: 'Checkpoint: Emma\'s one word',
+  summary: 'The neon is gone. Thin orange borders, soft corners, a real Play button in every card. Niko sends a screenshot to Emma. Three dots, then one word: "Better." From Emma, that\'s huge. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Style calm borders with rounded corners', 'Make a link into a button with inline-block', 'Find which box owns a gap'],
@@ -26,8 +26,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the Play link a button: inline-block, padding 12px 20px, border-radius 8px',
-        starter: '<style>\n  a { background-color: #FF9600; color: #14213D; }\n</style>\n<article><h2>Jollof Bounce</h2><a href="#play">Play</a></article>\n',
-        solution: '<style>\n  a { background-color: #FF9600; color: #14213D; display: inline-block; padding: 12px 20px; border-radius: 8px; }\n</style>\n<article><h2>Jollof Bounce</h2><a href="#play">Play</a></article>\n',
+        starter: '<style>\n  a { background-color: #FF9600; color: #14213D; }\n</style>\n<article><h2>Jelly Bounce</h2><a href="#play">Play</a></article>\n',
+        solution: '<style>\n  a { background-color: #FF9600; color: #14213D; display: inline-block; padding: 12px 20px; border-radius: 8px; }\n</style>\n<article><h2>Jelly Bounce</h2><a href="#play">Play</a></article>\n',
         hint: 'display: inline-block; padding: 12px 20px; border-radius: 8px;',
         checks: [
           { message: 'A proper box', dom: { selector: 'a', style: 'display', styleValue: 'inline-block' } },
@@ -116,8 +116,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give the card a calm border: 2px solid #FF9600 with 12px rounded corners',
-        starter: '<style>\n  article { padding: 16px; }\n</style>\n<article><h2>Night Bus to Kumasi</h2></article>\n',
-        solution: '<style>\n  article { padding: 16px; border: 2px solid #FF9600; border-radius: 12px; }\n</style>\n<article><h2>Night Bus to Kumasi</h2></article>\n',
+        starter: '<style>\n  article { padding: 16px; }\n</style>\n<article><h2>Night Bus to Boulder</h2></article>\n',
+        solution: '<style>\n  article { padding: 16px; border: 2px solid #FF9600; border-radius: 12px; }\n</style>\n<article><h2>Night Bus to Boulder</h2></article>\n',
         hint: 'border: 2px solid #FF9600; border-radius: 12px;',
         checks: [
           { message: 'Orange border', dom: { selector: 'article', style: 'border-top-color', styleValue: '#FF9600' } },

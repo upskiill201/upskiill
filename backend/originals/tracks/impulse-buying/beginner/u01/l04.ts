@@ -17,10 +17,10 @@ const lesson: OriginalLesson = {
       title: 'Logging an urge',
       steps: [
         { title: '1. Notice the pull', body: 'The moment you feel "I want that, now", that\'s an urge. You don\'t have to resist it yet. Just notice it.' },
-        { title: '2. Open the log', body: 'A note on your phone called "Urges". One line per urge. Kofi pins it to his home screen.' },
+        { title: '2. Open the log', body: 'A note on your phone called "Urges". One line per urge. Niko pins it to his home screen.' },
         { title: '3. Write five things', body: 'Time. Where you were (in person or which app). What you wanted and the price. How you felt (one word). Who you were with.' },
         { title: '4. Write what you did', body: 'Bought it, waited, or let it go. All three are fine to write. The log is information, not a test.' },
-        { title: '5. One line, 20 seconds', body: 'Kofi\'s example: "Wed 11:40 p.m. · scrolling in bed · jersey GH₵250 · bored · alone · waited."' },
+        { title: '5. One line, 20 seconds', body: 'Niko\'s example: "Wed 11:40 p.m. · scrolling in bed · jersey $250 · bored · alone · waited."' },
         { title: '6. Read it on Sunday', body: 'At the weekly money check, read the week\'s urges. Look for repeats: times, feelings, apps, people.' },
       ],
     },
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s first week of logging.',
+    scenario: 'Niko\'s first week of logging.',
     items: [
       {
         kind: 'orderLines',
@@ -51,11 +51,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each part of Kofi\'s line to its detail.',
+        prompt: 'Match each part of Niko\'s line to its detail.',
         pairs: [
           ['Wed 11:40 p.m.', 'Time'],
           ['Scrolling in bed', 'Where'],
-          ['Jersey GH₵250', 'Item and price'],
+          ['Jersey $250', 'Item and price'],
           ['Bored', 'Feeling'],
           ['Waited', 'What he did'],
         ],
@@ -93,12 +93,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which log line is missing the most useful detail?',
         lines: [
-          'Fri 1:10 a.m. · in bed · sneakers GH₵400 · sad · alone · bought.',
-          'Sat 2 p.m. · Kejetia · bag GH₵90 · excited · with Yaw · waited.',
+          'Fri 1:10 a.m. · in bed · sneakers $400 · sad · alone · bought.',
+          'Sat 2 p.m. · Central Market · bag $90 · excited · with Max · waited.',
           'Sun · phone case · bought.',
         ],
         bug: 2,
-        fix: 'Sun 11 p.m. · scrolling · phone case GH₵60 · bored · alone · bought.',
+        fix: 'Sun 11 p.m. · scrolling · phone case $60 · bored · alone · bought.',
         explanation: 'Without time, place, price and feeling, there\'s no pattern to find.',
       },
       {
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'When should Kofi read the log?',
+        prompt: 'When should Niko read the log?',
         options: [
           { text: 'Never; writing is enough', why: 'Reading it is where the patterns appear.' },
           { text: 'Every hour', why: 'Too often. Weekly is enough.' },

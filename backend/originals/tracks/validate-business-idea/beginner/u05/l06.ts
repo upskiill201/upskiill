@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Sunk costs',
-  summary: 'Clinton confesses something: he spent 15,000 FCFA on CampusEats flyers and a logo back in week one, and part of him still wants to "make it worth it". Fact or myth: should past spending decide what you do next?',
+  summary: 'Clinton confesses something: he spent $150 on CampusEats flyers and a logo back in week one, and part of him still wants to "make it worth it". Fact or myth: should past spending decide what you do next?',
   minutes: 11,
   outcomes: [
     'Recognise the sunk-cost trap',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'myth',
       statements: [
         {
-          text: 'Clinton should keep CampusEats going so the 15,000 FCFA isn\'t wasted.',
+          text: 'Clinton should keep CampusEats going so the $150 isn\'t wasted.',
           isFact: false,
           explain: 'Myth. That money is spent either way. The only question is what happens next: more money into an idea that failed its test, or into one that\'s passing.',
         },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Stopping an idea means you failed.',
           isFact: false,
-          explain: 'Myth. Stopping CampusEats after one cheap test saved Clinton\'s savings and led him to WashDay. Failing would have been spending 350,000 FCFA on the wrong app.',
+          explain: 'Myth. Stopping CampusEats after one cheap test saved Clinton\'s savings and led him to WashDay. Failing would have been spending $3,500 on the wrong app.',
         },
         {
           text: 'Good decisions only look at what\'s ahead: future costs and future benefits.',
@@ -61,8 +61,8 @@ const lesson: OriginalLesson = {
         prompt: 'Sunk cost or future cost?',
         groups: ['Sunk', 'Future'],
         items: [
-          { text: '15,000 FCFA already spent on flyers', group: 0 },
-          { text: 'The 350,000 FCFA app, if he orders it', group: 1 },
+          { text: '$150 already spent on flyers', group: 0 },
+          { text: 'The $3,500 app, if he orders it', group: 1 },
           { text: 'Hours already spent on interviews', group: 0 },
           { text: 'Paying a second washer next month', group: 1 },
         ],
@@ -100,15 +100,15 @@ const lesson: OriginalLesson = {
         prompt: 'Which choice saved Clinton the most money?',
         options: [
           { text: 'Buying CampusEats flyers', why: 'That was spent and gone.' },
-          { text: 'Testing by hand instead of paying 350,000 FCFA for an app first' },
+          { text: 'Testing by hand instead of paying $3,500 for an app first' },
           { text: 'Running both ideas', why: 'He didn\'t; that would have split his time.' },
         ],
         answer: 1,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Clinton had paid for the app (350,000 FCFA) instead of the flyers (15,000 FCFA), how much more would he have spent, in FCFA?',
-        answers: ['335000', '335,000'],
+        prompt: 'If Clinton had paid for the app ($3,500) instead of the flyers ($150), how much more would he have spent, in dollars?',
+        answers: ['3350', '3,350'],
         placeholder: 'A number',
       },
       {
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
         lines: [
           'CampusEats: 1 of 10 paid.',
           'WashDay: 54 paid bags, two-thirds return.',
-          'Keep CampusEats because I spent 15,000 FCFA on it.',
+          'Keep CampusEats because I spent $150 on it.',
           'Put next month\'s time into WashDay.',
         ],
         bug: 2,
@@ -150,7 +150,7 @@ const lesson: OriginalLesson = {
     title: 'The classic study',
     summary: 'In Arkes and Blumer\'s experiments, people who\'d paid more for a ticket were more likely to use it, even when they preferred another option. Money spent pulls on future choices.',
   },
-  notes: 'Sunk-cost effect: Arkes & Blumer (1985), Organizational Behavior and Human Decision Processes 35. Fictional: 15,000 FCFA CampusEats flyers and logo; 350,000 FCFA app quote not paid.',
+  notes: 'Sunk-cost effect: Arkes & Blumer (1985), Organizational Behavior and Human Decision Processes 35. Fictional: $150 CampusEats flyers and logo; $3,500 app quote not paid.',
 };
 
 export default lesson;

@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: 'What\'s in it for them?',
   marker: 'Week 2',
-  story: 'Wanjiku says no: if audit finds one wrong refund, it\'s her name. Felix is busy, Emeka is far away, and Pauline hasn\'t replied.',
+  story: 'Ingrid says no: if audit finds one wrong refund, it\'s her name. Felix is busy, Enzo is far away, and Pauline hasn\'t replied.',
   goal: 'Win real help by finding what each person values, and offering it honestly.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

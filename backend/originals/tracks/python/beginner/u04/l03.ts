@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Indexing: the first letter',
-  summary: 'Ada wants initials on the member cards: T for Tunde, B for Bisi. Every character in a string has a position number, and Python starts counting at zero.',
+  summary: 'Ada wants initials on the member cards: T for Timur, B for Beth. Every character in a string has a position number, and Python starts counting at zero.',
   minutes: 11,
   outcomes: [
     'Get one character with [index]',
@@ -14,12 +14,12 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'steps',
-      title: 'Positions in "Tunde"',
+      title: 'Positions in "Timur"',
       steps: [
         {
           title: '1. Every character has a position',
           body: 'T is at 0, u at 1, n at 2, d at 3, e at 4. Python counts from 0, so the last position is one less than the length.',
-          code: 'name = "Tunde"\n#        01234',
+          code: 'name = "Timur"\n#        01234',
           language: 'python',
         },
         {
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         },
         {
           title: '4. Too far is an error',
-          body: '"Tunde" has positions 0 to 4. name[5] is an IndexError: string index out of range.',
+          body: '"Timur" has positions 0 to 4. name[5] is an IndexError: string index out of range.',
           code: 'print(name[5])  # IndexError',
           language: 'python',
         },
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Initials',
       caption: 'First and last letters of two names.',
-      code: 'first = "Tunde"\nsecond = "Bisi"\n\nprint(first[0], second[0])\nprint(first[-1], second[-1])\nprint(f"Initials: {first[0]}{second[0]}")\n',
+      code: 'first = "Timur"\nsecond = "Beth"\n\nprint(first[0], second[0])\nprint(first[-1], second[-1])\nprint(f"Initials: {first[0]}{second[0]}")\n',
       challenge: 'Print the third letter of each name.',
     },
   ],
@@ -57,20 +57,20 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'name = "Kemi"\nprint(name[1])',
+        code: 'name = "Kira"\nprint(name[1])',
         language: 'python',
         options: [
           { text: 'K', why: 'K is at 0. [1] is the second character.' },
-          { text: 'i', why: 'That\'s [-1].' },
-          { text: 'e' },
+          { text: 'a', why: 'That\'s [-1].' },
+          { text: 'i' },
         ],
         answer: 2,
       },
       {
         kind: 'writeCode',
         prompt: "Print the first letter of the member's name",
-        starter: 'name = "Ngozi"\n',
-        solution: 'name = "Ngozi"\nprint(name[0])\n',
+        starter: 'name = "Naomi"\n',
+        solution: 'name = "Naomi"\nprint(name[0])\n',
         hint: 'print(name[0])',
         checks: [
           { message: 'Print N', outputEquals: 'N' },
@@ -90,8 +90,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the last letter of the name with [-1]',
-        starter: 'name = "Ifeoma"\n',
-        solution: 'name = "Ifeoma"\nprint(name[-1])\n',
+        starter: 'name = "Ivanna"\n',
+        solution: 'name = "Ivanna"\nprint(name[-1])\n',
         hint: 'print(name[-1])',
         checks: [
           { message: 'Print a', outputEquals: 'a' },
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'name = "Segun" (5 letters). Works, or IndexError?',
+        prompt: 'name = "Soren" (5 letters). Works, or IndexError?',
         groups: ['Works', 'IndexError'],
         items: [
           { text: 'name[4]', group: 0 },
@@ -129,8 +129,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the initials TB from two variables',
-        starter: 'first = "Tunde"\nsecond = "Bisi"\n',
-        solution: 'first = "Tunde"\nsecond = "Bisi"\nprint(first[0] + second[0])\n',
+        starter: 'first = "Timur"\nsecond = "Beth"\n',
+        solution: 'first = "Timur"\nsecond = "Beth"\nprint(first[0] + second[0])\n',
         hint: 'first[0] + second[0]',
         checks: [{ message: 'Print TB', outputEquals: 'TB' }],
       },
@@ -148,8 +148,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'name = "Amaka". What does print(name[-2]) show?',
-        answers: ['k'],
+        prompt: 'name = "Alina". What does print(name[-2]) show?',
+        answers: ['n'],
         placeholder: 'One character',
       },
     ],

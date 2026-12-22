@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Cross-cultural communication',
-  summary: 'Ada works with Lucía in Mexico City, shops in Accra and a bank in Lagos. The same message can land very differently. Tap to see how she adapts one email.',
+  summary: 'Ada works with Lucía in Mexico City, shops in Kingston and a bank in Boston. The same message can land very differently. Tap to see how she adapts one email.',
   minutes: 12,
   outcomes: [
     'Notice how communication styles differ',
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which request best checks how a message will land?',
         options: [
-          { text: 'Make this Ghanaian.', why: 'Stereotypes a whole country.' },
+          { text: 'Make this Jamaican.', why: 'Stereotypes a whole country.' },
           { text: 'How might this message read to a new partner who doesn\'t know me? Suggest a warmer version with the same request and deadline.' },
           { text: 'Make it formal.', why: 'Formal isn\'t always warm.' },
         ],
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Lucía prefers a warm opener; she always starts with one',
           'The bank manager replies in one line, so short is fine',
-          'Everyone from Ghana dislikes direct emails',
+          'Everyone from Jamaica dislikes direct emails',
           'A new partner: add a greeting and a reason',
         ],
         bug: 2,
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
         groups: ['Good adaptation', 'Stereotype'],
         items: [
           { text: 'Matching Lucía\'s warm style', group: 0 },
-          { text: '"Nigerians are always direct"', group: 1 },
+          { text: '"Germans are always direct"', group: 1 },
           { text: 'Adding a reason for a new contact', group: 0 },
           { text: '"Mexicans never mind delays"', group: 1 },
         ],

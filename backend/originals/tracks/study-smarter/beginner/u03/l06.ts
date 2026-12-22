@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Cornell notes with AI',
-  summary: "Efua's secret isn't talent. It's a page layout from the 1950s, with a question column that turns every page of notes into a quiz.",
+  summary: "Emma's secret isn't talent. It's a page layout from the 1950s, with a question column that turns every page of notes into a quiz.",
   minutes: 13,
   outcomes: [
     'Set up a page in the Cornell layout',
@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'reading',
-      title: "Efua's page layout",
-      html: `<p>Efua slides a page across the desk. It's split into three parts. "My cousin at university showed me. It's called Cornell notes."</p>
+      title: "Emma's page layout",
+      html: `<p>Emma slides a page across the desk. It's split into three parts. "My cousin at university showed me. It's called Cornell notes."</p>
 <p>The <strong>Cornell note-taking system</strong> was developed by Walter Pauk, an education professor at Cornell University in the United States. Generations of students have used it, because it builds testing straight into your notes.</p>
 <h3>The three parts of the page</h3>
 <ul>
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi tries Efua\'s layout.',
+    scenario: 'Niko tries Emma\'s layout.',
     items: [
       {
         kind: 'matchPairs',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi has written his notes and cues. Which request is best?',
+        prompt: 'Niko has written his notes and cues. Which request is best?',
         options: [
           { text: 'Write cue questions for my notes.', why: 'Write your own first. That is part of the learning.' },
           { text: 'Here are my notes and cue questions. Are any key points missing a question? Are any of my questions too easy?' },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: 'I tried Cornell notes. Took notes on the right, then never wrote the questions on the left.',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'That is fine, the layout is what matters.', why: 'The layout is useless without the cues.' },
           { text: 'The questions are what make it work. Without them it is just normal notes with an empty column.' },

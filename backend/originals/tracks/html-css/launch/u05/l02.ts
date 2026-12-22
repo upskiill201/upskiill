@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'From one line to v2.0',
-  summary: 'Before the launch, Efua digs out the very first version of Mensah Beats from twelve weeks ago. Kofi laughs, then goes quiet. Here they are side by side.',
+  summary: 'Before the launch, Emma digs out the very first version of Mendes Beats from twelve weeks ago. Niko laughs, then goes quiet. Here they are side by side.',
   minutes: 11,
   outcomes: ['Describe how a site grows from a first page to a full site', 'Name what each course added', 'Recognise how much you have learned'],
   learn: [
     {
       kind: 'compare',
       title: 'v0.1 vs v2.0',
-      before: { label: 'v0.1, twelve weeks ago', text: '<h1>Mensah Beats</h1>\n<p>I make beats.</p>\n\nOne heading, one line. No colours, no links, no pictures, not online. It only opened on Kofi\'s phone.' },
+      before: { label: 'v0.1, twelve weeks ago', text: '<h1>Mendes Beats</h1>\n<p>I make beats.</p>\n\nOne heading, one line. No colours, no links, no pictures, not online. It only opened on Niko\'s phone.' },
       after: { label: 'v2.0, tonight', text: '<a class="skip-link" href="#main">Skip to main content</a>\n<header class="site-header"><nav>...</nav></header>\n<main id="main">\n  <section class="gallery">...</section>\n  <form action="/thanks" method="post">...</form>\n</main>\n<footer>...</footer>\n\nA live site with his own colours, a gallery that fits every screen, a booking form, kind motion, access for everyone, and a preview card. Found on search.' },
       notes: [
         'Course 1: a real page, words, links, media, CSS, colour and type, then live.',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Where it started',
       caption: 'This is all v0.1 was. Run it, then remember everything you know now.',
-      code: '<h1>Mensah Beats</h1>\n<p>I make beats.</p>\n',
+      code: '<h1>Mendes Beats</h1>\n<p>I make beats.</p>\n',
       challenge: 'Add one thing from each course: a colour (Course 1), a card with padding (Course 2), and a label and box (Course 3).',
     },
     {
@@ -47,9 +47,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Upgrade v0.1 a little: give the h1 Kofi\'s orange (#FF9600) and the page his night blue (#14213D)',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n<p>I make beats.</p>\n',
-        solution: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  h1 { color: #FF9600; }\n</style>\n<h1>Mensah Beats</h1>\n<p>I make beats.</p>\n',
+        prompt: 'Upgrade v0.1 a little: give the h1 Niko\'s orange (#FF9600) and the page his night blue (#14213D)',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n<p>I make beats.</p>\n',
+        solution: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  h1 { color: #FF9600; }\n</style>\n<h1>Mendes Beats</h1>\n<p>I make beats.</p>\n',
         hint: 'body { background-color: #14213D; } h1 { color: #FF9600; }',
         checks: [
           { message: 'Night blue page', dom: { selector: 'body', style: 'background-color', styleValue: '#14213D' } },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the statement that\'s wrong.',
-        lines: ['v0.1 only opened on Kofi\'s phone.', 'v2.0 was built in one night.', 'Each version added one layer.'],
+        lines: ['v0.1 only opened on Niko\'s phone.', 'v2.0 was built in one night.', 'Each version added one layer.'],
         bug: 1,
         explanation: 'It took twelve weeks, one version at a time.',
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does v0.1 look like?',
-        code: '<h1>Mensah Beats</h1>\n<p>I make beats.</p>',
+        code: '<h1>Mendes Beats</h1>\n<p>I make beats.</p>',
         language: 'html',
         options: [
           { text: 'A full music site', why: 'It\'s just two lines.' },
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What\'s the main lesson of Kofi\'s twelve weeks?',
+        prompt: 'What\'s the main lesson of Niko\'s twelve weeks?',
         options: [
           { text: 'You need to know everything before you start', why: 'He started with one line.' },
           { text: 'Websites are built in a day', why: 'It took twelve weeks.' },

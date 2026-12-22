@@ -4,13 +4,13 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Addresses that make sense',
-  summary: 'Kofi\'s pages are called page2.html, new-final.html and test3.html. Even he forgets which is which. Tey explains why names and links matter, to people and to search engines.',
+  summary: 'Niko\'s pages are called page2.html, new-final.html and test3.html. Even he forgets which is which. Tey explains why names and links matter, to people and to search engines.',
   minutes: 11,
   outcomes: ['Name pages and images descriptively', 'Write link text that says where it goes', 'Explain why links from other sites help, and why buying them doesn\'t'],
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>File names become addresses.</strong> mensahbeats.example.app/gigs.html tells everyone, before they click, what\'s there. page2.html tells nobody anything. Use short, lowercase words with hyphens: gigs.html, book.html, rain-on-zinc.jpg.</p>',
+      html: '<p><strong>File names become addresses.</strong> mendesbeats.example.app/gigs.html tells everyone, before they click, what\'s there. page2.html tells nobody anything. Use short, lowercase words with hyphens: gigs.html, book.html, rain-on-zinc.jpg.</p>',
     },
     {
       kind: 'text',
@@ -25,13 +25,13 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Links from other sites</strong> are like recommendations. When the Sound Up Saturdays site links to Mensah Beats, that helps. Ask people you work with to link to you. Never buy links: search engines treat paid link schemes as spam.</p>',
+      html: '<p><strong>Links from other sites</strong> are like recommendations. When the Sound Up Saturdays site links to Mendes Beats, that helps. Ask people you work with to link to you. Never buy links: search engines treat paid link schemes as spam.</p>',
     },
     {
       kind: 'tryIt',
       title: 'Clear names, clear links',
       caption: 'Every address and every link text says what\'s there.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  a { color: #FFC83D; }\n</style>\n<nav>\n  <a href="gigs.html">See upcoming gigs</a> |\n  <a href="book.html">Book Kofi for your event</a> |\n  <a href="beats/rain-on-zinc.html">Listen to Rain on Zinc</a>\n</nav>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  a { color: #FFC83D; }\n</style>\n<nav>\n  <a href="gigs.html">See upcoming gigs</a> |\n  <a href="book.html">Book Niko for your event</a> |\n  <a href="beats/rain-on-zinc.html">Listen to Rain on Zinc</a>\n</nav>\n',
       challenge: 'Add a link to "about.html" whose text says what\'s on that page.',
     },
     {
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each to what it tells people.',
         pairs: [
           ['/gigs.html', 'The gigs page'],
-          ['"Book Kofi for your event"', 'The booking page'],
+          ['"Book Niko for your event"', 'The booking page'],
           ['rain-on-zinc.jpg', 'The Rain on Zinc cover'],
         ],
       },
@@ -103,26 +103,26 @@ const lesson: OriginalLesson = {
         lines: ['<a href="gigs.html">See upcoming gigs</a>', '<a href="book.html">here</a>', '<a href="beats.html">All beats</a>'],
         bug: 1,
         explanation: '"here" says nothing about the page.',
-        fix: '<a href="book.html">Book Kofi for your event</a>',
+        fix: '<a href="book.html">Book Niko for your event</a>',
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'Someone sees this address in a search result. What do they expect?',
-        code: 'https://mensahbeats.example.app/book.html',
+        code: 'https://mendesbeats.example.app/book.html',
         language: 'html',
         options: [
           { text: 'A page of books', why: 'In context, book means booking.' },
-          { text: 'A page about booking Kofi' },
+          { text: 'A page about booking Niko' },
           { text: 'They can\'t tell', why: 'The name says it.' },
         ],
         answer: 1,
       },
       {
         kind: 'fillBlank',
-        prompt: 'A good name for the Jollof Bounce cover.',
+        prompt: 'A good name for the Jelly Bounce cover.',
         template: '[[1]]-[[2]].jpg',
-        blanks: [['jollof'], ['bounce']],
+        blanks: [['jelly'], ['bounce']],
         distractors: ['IMG', 'final', 'Copy'],
       },
       {
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'An offer: "1,000 links to your site for GHS 100". Good idea?',
+        prompt: 'An offer: "1,000 links to your site for $100". Good idea?',
         options: [
           { text: 'Yes, more links is always better', why: 'Bought links break the rules.' },
           { text: 'Only if they\'re cheap', why: 'Price doesn\'t matter; it\'s the scheme.' },
@@ -151,7 +151,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Rename any unclear pages or images on your site, then update every link and src that points to them. Test every link afterwards.',
   },
-  notes: 'Google Search Central URL structure guidance (simple, descriptive URLs, hyphens). Link schemes are listed in spam policies. mensahbeats.example.app is a placeholder address.',
+  notes: 'Google Search Central URL structure guidance (simple, descriptive URLs, hyphens). Link schemes are listed in spam policies. mendesbeats.example.app is a placeholder address.',
 };
 
 export default lesson;

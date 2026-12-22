@@ -55,13 +55,13 @@ const lesson: OriginalLesson = {
           { text: 'What\'s the pay range for Developer?', group: 0 },
           { text: 'How much does Paul earn?', group: 1 },
           { text: 'When would my pay change if promoted?', group: 0 },
-          { text: 'Can you pay me more than Ngozi?', group: 1 },
+          { text: 'Can you pay me more than Naomi?', group: 1 },
           { text: 'How are pay reviews decided?', group: 0 },
         ],
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best question for Ngozi.',
+        prompt: 'Pick the best question for Naomi.',
         from: 'clinton',
         message: 'How do I ask about pay for the Developer level?',
         options: [

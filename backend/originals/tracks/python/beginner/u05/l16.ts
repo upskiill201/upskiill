@@ -70,9 +70,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which branch can never run?',
         language: 'python',
-        lines: ['if paid > 0:', '    print("Something paid")', 'elif paid >= 30000:', '    print("Paid in full")', 'else:', '    print("Nothing")'],
+        lines: ['if paid > 0:', '    print("Something paid")', 'elif paid >= 300:', '    print("Paid in full")', 'else:', '    print("Nothing")'],
         bug: 2,
-        explanation: 'Any amount >= 30000 is also > 0, so the first branch always catches it first.',
+        explanation: 'Any amount >= 300 is also > 0, so the first branch always catches it first.',
       },
       {
         kind: 'mcq',

@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         message: '(heated) Nobody here understands how much pressure I\'m under!',
         prompt: "Grace's best reply?",
         options: [
-          { text: '"We\'re all under pressure, Femi."', why: 'True, but it dismisses him.' },
+          { text: '"We\'re all under pressure, Finn."', why: 'True, but it dismisses him.' },
           { text: '"You need to calm down."', why: 'The one line never to use.' },
           { text: '"Help me understand. What\'s worrying you most right now?"' },
         ],

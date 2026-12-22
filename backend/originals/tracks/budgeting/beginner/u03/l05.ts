@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the 1st',
-  summary: 'The 1st. GH₵1,500 lands, and for the first time Kofi knows exactly where every cedi is going. Check what you know: realistic plans, zero-based budgets, 50/30/20 and weekly money.',
+  summary: 'The 1st. $1,500 lands, and for the first time Niko knows exactly where every dollar is going. Check what you know: realistic plans, zero-based budgets, 50/30/20 and weekly money.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Build and check a zero-based budget', 'Split monthly money into weeks'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Payday',
       beats: [
-        { speaker: 'narrator', text: 'The 1st, 7 a.m. "You have received GH₵1,500.00 from A. MENSAH."' },
-        { speaker: 'kofi', text: 'GH₵205 to my spending money. The rest stays put. Week 1, go.' },
+        { speaker: 'narrator', text: 'The 1st, 7 a.m. "You have received $1,500 from A. MENDES."' },
+        { speaker: 'kofi', text: '$205 to my spending money. The rest stays put. Week 1, go.' },
       ],
     },
   ],
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which plan is most likely to last a month?',
         options: [
-          { text: 'Save GH₵1,000, food GH₵300, no fun', why: 'Too tight. It breaks in week one.' },
+          { text: 'Save $1,000, food $300, no fun', why: 'Too tight. It breaks in week one.' },
           { text: '"I\'ll be careful"', why: 'No numbers to check against.' },
           { text: 'Every line believable, room for fun and surprises, adds up to the income' },
         ],
@@ -49,8 +49,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵820 of flexible money over 4 weeks. Per week?',
-        answers: ['205', 'GH₵205', '205 cedis'],
+        prompt: '$820 of flexible money over 4 weeks. Per week?',
+        answers: ['205', '$205'],
         placeholder: 'A number',
       },
       {
@@ -80,13 +80,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in this budget breaks zero-based budgeting?',
         lines: [
-          'Income GH₵1,500.',
-          'Fixed GH₵130, savings GH₵200, surprises GH₵150.',
-          'Flexible GH₵820, school and personal GH₵200.',
-          'Left without a job: GH₵100.',
+          'Income $1,500.',
+          'Fixed $130, savings $200, surprises $150.',
+          'Flexible $820, school and personal $200.',
+          'Left without a job: $100.',
         ],
         bug: 3,
-        fix: 'Give the GH₵100 a job, or check the sums.',
+        fix: 'Give the $100 a job, or check the sums.',
         explanation: '130 + 200 + 150 + 820 + 200 = 1,500, so nothing should be left. If there is, something\'s missing or wrong.',
       },
       {
@@ -101,11 +101,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Review, Chapter 1: GH₵10 a day is how much a month (30 days)?',
+        prompt: 'Review, Chapter 1: $10 a day is how much a month (30 days)?',
         options: [
-          { text: 'GH₵30', why: '10 × 30 = 300.' },
-          { text: 'GH₵100', why: 'That\'s 10 days.' },
-          { text: 'GH₵300' },
+          { text: '$30', why: '10 × 30 = 300.' },
+          { text: '$100', why: 'That\'s 10 days.' },
+          { text: '$300' },
         ],
         answer: 2,
       },

@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'One week to Mrs Asante\'s test. Since the last checkpoint, Kofi learned four new moves. Name one?', replies: ['Ask why', 'Textbook first', 'Show me, now me'] },
+        { tey: 'One week to Mrs Keller\'s test. Since the last checkpoint, Niko learned four new moves. Name one?', replies: ['Ask why', 'Textbook first', 'Show me, now me'] },
         { tey: 'Yes! And the fourth: when it doesn\'t click, change the angle, not the volume.' },
         { tey: "Some of these questions have two answers that look right. Read carefully. Let's go." },
       ],
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi wants to practise after a worked example. Which request is best?',
+        prompt: 'Niko wants to practise after a worked example. Which request is best?',
         options: [
           { text: 'Give me 5 questions and their answers.', why: 'Answers visible means he will peek.' },
           { text: 'One similar question with different numbers, answer hidden until I try.' },
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'I asked about electrolysis three times, each time "in more detail". Now it\'s 2 pages and I understand nothing.',
-        prompt: 'What should Kofi tell Clinton?',
+        prompt: 'What should Niko tell Clinton?',
         options: [
           { text: "Change the angle, not the volume. Ask for an analogy, or say what you think it means and ask where you're wrong." },
           { text: 'Ask for 3 pages.', why: 'More volume. Same problem.' },
@@ -65,14 +65,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of the AI\'s answer should Kofi question first?',
+        prompt: 'Which line of the AI\'s answer should Niko question first?',
         lines: [
           'Your textbook says moles = mass ÷ molar mass.',
           'Molar mass of water is 18 g/mol.',
           'Your teacher will ask about this in Question 3.',
         ],
         bug: 2,
-        fix: "Ignore it. The AI can't know what Mrs Asante will ask.",
+        fix: "Ignore it. The AI can't know what Mrs Keller will ask.",
         explanation: 'It has no way of knowing his teacher or his test.',
       },
       {
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Kofi\'s full study routine in order.',
+        prompt: 'Put Niko\'s full study routine in order.',
         lines: [
           'Paste the part of the textbook he is stuck on',
           'Ask for a simpler explanation using the same method',
@@ -111,11 +111,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'After three different angles, Kofi still doesn\'t get it. Best next move?',
+        prompt: 'After three different angles, Niko still doesn\'t get it. Best next move?',
         options: [
           { text: 'Ask the same question again', why: 'Same angle, same result.' },
           { text: 'Skip the topic', why: 'It is in the test.' },
-          { text: 'Ask a person: Efua, Mrs Asante, or Miracle on Thursday' },
+          { text: 'Ask a person: Emma, Mrs Keller, or Miracle on Thursday' },
         ],
         answer: 2,
       },

@@ -11,7 +11,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Tap each part of Clinton\'s About',
-      text: 'I build small tools that solve real problems for real people.\nMy mum\'s savings group used to argue every month about who had paid. I built them a one-page tracker in JavaScript; the arguments stopped, and a second group of 30 now uses it too.\nI also run a 40-member campus tech meet-up and fix phones at my aunt\'s stall on Saturdays, so I\'m used to explaining technical things in plain words.\nI\'m graduating in Computer Science from the University of Buea in June and looking for a graduate developer role, ideally in fintech.\nMy projects are on GitHub (link in Featured), and I\'d love to hear from people building for savings groups.',
+      text: 'I build small tools that solve real problems for real people.\nMy mum\'s savings group used to argue every month about who had paid. I built them a one-page tracker in JavaScript; the arguments stopped, and a second group of 30 now uses it too.\nI also run a 40-member campus tech meet-up and fix phones at my aunt\'s stall on Saturdays, so I\'m used to explaining technical things in plain words.\nI\'m graduating in Computer Science from the University of Eugene in June and looking for a graduate developer role, ideally in fintech.\nMy projects are on GitHub (link in Featured), and I\'d love to hear from people building for savings groups.',
       hotspots: [
         { phrase: 'I build small tools that solve real problems for real people.', note: 'The hook. LinkedIn shows only the first lines before "see more", so the opening has to earn the click.' },
         { phrase: 'the arguments stopped, and a second group of 30 now uses it too', note: 'Proof with a result, in the first person. About sections are written as "I", not like a CV.' },
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that wastes the About.',
-        lines: ['I build small tools that solve real problems.', 'I am a passionate, dynamic, results-driven individual.', 'My tracker ended my mum\'s njangi\'s monthly arguments.'],
+        lines: ['I build small tools that solve real problems.', 'I am a passionate, dynamic, results-driven individual.', 'My tracker ended my mum\'s savings club\'s monthly arguments.'],
         bug: 1,
         explanation: 'Adjectives where a story should be.',
       },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which About opening is best for Ngum?',
+        prompt: 'Which About opening is best for Nina?',
         options: [
           { text: '"I keep money organised and honest, for clubs, families and soon, businesses."' },
           { text: '"Welcome to my profile!"', why: 'Wastes the first line.' },

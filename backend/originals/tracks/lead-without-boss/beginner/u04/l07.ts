@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Small wins keep it alive',
-  summary: 'Week 5, Friday. The team is tired. Twenty-one days to eleven is huge, but it doesn\'t feel huge, because the goal is five. Njeri: "Are we winning or losing?" Remi realises nobody knows. Tey shows him how to make progress visible.',
+  summary: 'Week 5, Friday. The team is tired. Twenty-one days to eleven is huge, but it doesn\'t feel huge, because the goal is five. Irena: "Are we winning or losing?" Remi realises nobody knows. Tey shows him how to make progress visible.',
   minutes: 12,
   outcomes: [
     'Know why small wins matter in long projects',
@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       title: 'Small wins in five steps',
       steps: [
         { title: '1. Break the big goal into steps', body: 'Organisational psychologist Karl Weick argued in 1984 that huge problems feel impossible, which freezes people. Small, concrete wins feel doable. 21 to 5 is huge. 11 to 9 by Saturday is doable.' },
-        { title: '2. Pick one number everyone watches', body: 'Average days to refund, updated every Friday. One number, the same chart, every week. Zanele\'s spreadsheet becomes a single line going down.' },
-        { title: '3. Show it where people work', body: 'On the Finance door, the warehouse board, Emeka\'s screen in Lagos. Remember the progress principle (Amabile and Kramer): seeing progress on meaningful work is one of the biggest boosts to motivation.' },
+        { title: '2. Pick one number everyone watches', body: 'Average days to refund, updated every Friday. One number, the same chart, every week. Yuna\'s spreadsheet becomes a single line going down.' },
+        { title: '3. Show it where people work', body: 'On the Finance door, the warehouse board, Enzo\'s screen in Denver. Remember the progress principle (Amabile and Kramer): seeing progress on meaningful work is one of the biggest boosts to motivation.' },
         { title: '4. Connect each win to a person', body: '"Down two days: Felix\'s Saturday change." Every step on the chart has a name next to it.' },
         { title: '5. Celebrate the step, not the finish', body: 'Kotter warns against declaring victory too soon. So celebrate "11 to 9" as a step: "Halfway there, and the hardest half is done." Keep the goal in view.' },
       ],
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Friday\'s update, two ways',
       before: { label: 'No progress shown', text: '"Still working on it. Lots happening. Thanks all for your hard work."' },
-      after: { label: 'Small win', text: '"21 days to 11 in four weeks. Felix\'s Saturday change should get us to 9. Halfway there. Next: Emeka\'s reference field."' },
+      after: { label: 'Small win', text: '"21 days to 11 in four weeks. Felix\'s Saturday change should get us to 9. Halfway there. Next: Enzo\'s reference field."' },
       notes: ['The first gives nothing to feel good about.', 'The second shows the line going down, and who moved it.', 'It celebrates the step and names the next one.'],
     },
   ],
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Celebrations are bad', why: 'Celebrate. Just keep the goal in view.' },
           { text: 'Declaring victory too early lets energy drop before the goal' },
-          { text: 'Kamau hasn\'t approved it', why: 'It\'s about momentum.' },
+          { text: 'Berg hasn\'t approved it', why: 'It\'s about momentum.' },
         ],
         answer: 1,
       },
@@ -92,12 +92,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s Friday chart. Which label breaks step 4?',
         lines: [
-          'Week 3: down 5 days (Njeri\'s form)',
+          'Week 3: down 5 days (Irena\'s form)',
           'Week 4: down 3 days (various)',
-          'Week 5: down 2 days (Emeka\'s first Lagos fix)',
+          'Week 5: down 2 days (Enzo\'s first Denver fix)',
         ],
         bug: 1,
-        fix: 'Week 4: down 3 days (Wanjiku\'s sample-check)',
+        fix: 'Week 4: down 3 days (Ingrid\'s sample-check)',
         explanation: '"Various" hides the person who moved the line.',
       },
       {

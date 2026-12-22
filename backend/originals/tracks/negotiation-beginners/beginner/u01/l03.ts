@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Ada earns <strong>₦350,000 a month</strong>. Lucía asks: "What if you\'d asked for 7% more when you joined?"</p><table><tr><th></th><th>Didn\'t ask</th><th>Asked for 7% more</th></tr><tr><td>Monthly pay</td><td>₦350,000</td><td>₦374,500</td></tr><tr><td>Difference a month</td><td>-</td><td>₦24,500</td></tr><tr><td>Difference a year</td><td>-</td><td>₦294,000</td></tr><tr><td>Over 5 years (no extra raises)</td><td>-</td><td>₦1,470,000</td></tr></table><p>And it grows. Raises are usually a percentage of your pay. A 10% raise on ₦374,500 is bigger than a 10% raise on ₦350,000, so the gap gets wider every year.</p><p>What did asking risk? A polite "no". That\'s the trade: a few awkward seconds, against more than a million naira.</p>',
+      html: '<p>Ada earns <strong>$3,500 a month</strong>. Lucía asks: "What if you\'d asked for 7% more when you joined?"</p><table><tr><th></th><th>Didn\'t ask</th><th>Asked for 7% more</th></tr><tr><td>Monthly pay</td><td>$3,500</td><td>$3,745</td></tr><tr><td>Difference a month</td><td>-</td><td>$245</td></tr><tr><td>Difference a year</td><td>-</td><td>$2,940</td></tr><tr><td>Over 5 years (no extra raises)</td><td>-</td><td>$14,700</td></tr></table><p>And it grows. Raises are usually a percentage of your pay. A 10% raise on $3,745 is bigger than a 10% raise on $3,500, so the gap gets wider every year.</p><p>What did asking risk? A polite "no". That\'s the trade: a few awkward seconds, against more than ten thousand dollars.</p>',
     },
     {
       kind: 'callout',
@@ -27,14 +27,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '7% of ₦350,000. How much is that a month, in naira?',
-        answers: ['24500', '24,500'],
+        prompt: '7% of $3,500. How much is that a month, in dollars?',
+        answers: ['245'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦24,500 a month for 12 months. How much a year, in naira?',
-        answers: ['294000', '294,000'],
+        prompt: '$245 a month for 12 months. How much a year, in dollars?',
+        answers: ['2940', '2,940'],
         placeholder: 'A number',
       },
       {
@@ -51,9 +51,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the number to what it means.',
         pairs: [
-          ['₦24,500', 'The gap each month'],
-          ['₦294,000', 'The gap each year'],
-          ['₦1,470,000', 'The gap over five years'],
+          ['$245', 'The gap each month'],
+          ['$2,940', 'The gap each year'],
+          ['$14,700', 'The gap over five years'],
         ],
       },
       {
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         groups: ['Cost of asking', 'Cost of not asking'],
         items: [
           { text: 'A few awkward seconds', group: 0 },
-          { text: '₦294,000 a year less', group: 1 },
+          { text: '$2,940 a year less', group: 1 },
           { text: 'Maybe hearing "no"', group: 0 },
           { text: 'Smaller raises for years', group: 1 },
         ],
@@ -88,10 +88,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A 10% raise on ₦374,500, compared with a 10% raise on ₦350,000. Which is bigger, and by how much?',
+        prompt: 'A 10% raise on $3,745, compared with a 10% raise on $3,500. Which is bigger, and by how much?',
         options: [
           { text: 'They\'re the same', why: '10% of a bigger number is bigger.' },
-          { text: 'The first, by ₦2,450 a month' },
+          { text: 'The first, by $24.50 a month' },
           { text: 'The second', why: 'The second starts lower.' },
         ],
         answer: 1,
@@ -100,19 +100,19 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Ada\'s thinking is the mistake?',
         lines: [
-          'I earn ₦350,000 a month.',
-          'Asking could have meant ₦24,500 more a month.',
+          'I earn $3,500 a month.',
+          'Asking could have meant $245 more a month.',
           'Not asking costs nothing.',
           'Next time, I\'ll ask politely, with a reason.',
         ],
         bug: 2,
-        fix: 'Not asking cost about ₦294,000 a year.',
+        fix: 'Not asking cost about $2,940 a year.',
         explanation: 'Silence has a price too.',
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦294,000 a year for five years, with no other raises. Total, in naira?',
-        answers: ['1470000', '1,470,000'],
+        prompt: '$2,940 a year for five years, with no other raises. Total, in dollars?',
+        answers: ['14700', '14,700'],
         placeholder: 'A number',
       },
     ],
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
     title: 'Small gaps, big careers',
     summary: 'Researchers who study pay find that differences at the start of a job tend to follow people for years, because future raises and offers are often based on current pay.',
   },
-  notes: 'Fictional salary ₦350,000/month. 7% chosen to echo the ~7.4% starting-pay gain from negotiating reported in Babcock & Laschever, Women Don\'t Ask (2003). 7% = 24,500/month = 294,000/yr = 1,470,000 over 5 years without compounding.',
+  notes: 'Fictional salary $3,500/month. 7% chosen to echo the ~7.4% starting-pay gain from negotiating reported in Babcock & Laschever, Women Don\'t Ask (2003). 7% = 24,500/month = 294,000/yr = 1,470,000 over 5 years without compounding.',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'The bus breaks down',
-  summary: 'Interview morning. Clinton took the early bus, exactly as planned. Forty minutes outside Douala, it stops with smoke coming from the engine. His interview is at 10am. It\'s 8:50.',
+  summary: 'Interview morning. Clinton took the early bus, exactly as planned. Forty minutes outside Portland, it stops with smoke coming from the engine. His interview is at 10am. It\'s 8:50.',
   minutes: 11,
   outcomes: ['Handle a problem on the day calmly', 'Contact the employer early', 'Recover your focus afterwards'],
   learn: [
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Call Brenda now, explain briefly, give a realistic arrival time, and find another way there.',
-            outcome: 'Brenda: "Thanks for letting me know so early. Take a moto-taxi if you can; we\'ll start at 10:20." He arrives at 10:12, a little dusty and completely calm.',
+            outcome: 'Brenda: "Thanks for letting me know so early. Take a taxi if you can; we\'ll start at 10:20." He arrives at 10:12, a little dusty and completely calm.',
             best: true,
           },
           {
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Bus broke, idk when I\'ll come lol"', why: 'Clear, polite and with a time.' },
           { text: 'Nothing.', why: 'Always let them know.' },
-          { text: '"Hi Brenda, my bus broke down outside Douala. I\'m on my way by moto-taxi and expect to arrive about 10:15. Very sorry."' },
+          { text: '"Hi Brenda, my bus broke down outside Portland. I\'m on my way by taxi and expect to arrive about 10:15. Very sorry."' },
         ],
         answer: 2,
       },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Save your next interviewer\'s or recruiter\'s phone number in your contacts before the day. Write a short "running late" text in advance.',
   },
-  notes: 'Moto-taxis ("bend-skin") are common in Cameroonian cities. Brenda (CastId brenda) is shown via Clinton\'s narration here; she speaks in l20.',
+  notes: 'Brenda (CastId brenda) is shown via Clinton\'s narration here; she speaks in l20.',
 };
 
 export default lesson;

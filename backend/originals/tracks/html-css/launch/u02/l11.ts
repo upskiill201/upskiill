@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Noticed, not shouted',
       caption: 'A gold banner that gently grows and settles twice when the page opens, then stays still and readable.',
-      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .countdown { background-color: #FFC83D; color: #14213D; text-align: center; padding: 12px; font-weight: bold; animation: nudge 1.5s ease-in-out 2; }\n  @keyframes nudge { 50% { transform: scale(1.03); } }\n</style>\n<p class="countdown">3 days to the end-of-year show: Sat 20 Dec, Accra</p>\n',
+      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .countdown { background-color: #FFC83D; color: #14213D; text-align: center; padding: 12px; font-weight: bold; animation: nudge 1.5s ease-in-out 2; }\n  @keyframes nudge { 50% { transform: scale(1.03); } }\n</style>\n<p class="countdown">3 days to the end-of-year show: Sat 20 Dec, Denver</p>\n',
       challenge: 'Change the count from 2 to 1. Still noticeable?',
     },
     {
@@ -165,7 +165,7 @@ const lesson: OriginalLesson = {
     title: 'Read more',
     summary: 'Search "WCAG three flashes or below threshold" and read the short explanation of why flashing is dangerous.',
   },
-  notes: 'WCAG 2.3.1 Three Flashes or Below Threshold (A); 2.3.2 Three Flashes (AAA). Photosensitive epilepsy risk from flashing is well documented. The countdown text is updated by Kofi by hand; live counting needs JavaScript, which this track doesn\'t teach.',
+  notes: 'WCAG 2.3.1 Three Flashes or Below Threshold (A); 2.3.2 Three Flashes (AAA). Photosensitive epilepsy risk from flashing is well documented. The countdown text is updated by Niko by hand; live counting needs JavaScript, which this track doesn\'t teach.',
 };
 
 export default lesson;

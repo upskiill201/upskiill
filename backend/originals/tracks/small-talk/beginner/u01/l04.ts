@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Openers that work anywhere',
-  summary: 'Grace has been rehearsing clever first lines in the shower. Femi\'s advice: "Stop. Look around. Say what you see, then ask a question." The simplest opener in the world.',
+  summary: 'Grace has been rehearsing clever first lines in the shower. Finn\'s advice: "Stop. Look around. Say what you see, then ask a question." The simplest opener in the world.',
   minutes: 12,
   outcomes: [
     'Use the "notice, then ask" opener in any setting',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: "<p>Wednesday. Grace shows Femi her list of rehearsed opening lines. Number one is a fact about octopuses.</p><p>Femi reads it twice. \"Grace. Bin it. The best opener is whatever is right in front of you both. Notice something you share, say it, then ask a question.\"</p><p>That's the formula: <strong>notice + ask</strong>.</p>",
+      html: "<p>Wednesday. Grace shows Finn her list of rehearsed opening lines. Number one is a fact about octopuses.</p><p>Finn reads it twice. \"Grace. Bin it. The best opener is whatever is right in front of you both. Notice something you share, say it, then ask a question.\"</p><p>That's the formula: <strong>notice + ask</strong>.</p>",
     },
     {
       kind: 'text',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Wednesday. Femi\'s opener masterclass.',
+    scenario: 'Wednesday. Finn\'s opener masterclass.',
     items: [
       {
         kind: 'sortGroups',
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What\'s Femi\'s opener formula?',
+        prompt: 'What\'s Finn\'s opener formula?',
         options: [
           { text: 'Tell a joke, then a fact', why: 'Clever lines add pressure. Simple works better.' },
           { text: 'Notice something you share, then ask a question' },
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why does Femi say "bin" the rehearsed lines?',
+        prompt: 'Why does Finn say "bin" the rehearsed lines?',
         options: [
           { text: 'Because octopuses are boring', why: 'Octopuses are fascinating. That\'s not the point.' },
           { text: 'Rehearsed lines feel forced; what\'s right in front of you feels natural' },

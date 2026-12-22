@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Tell a 30-second story',
-  summary: 'Someone asks Grace why she left nursing. Her answer lasts eleven minutes and covers 2007. Femi teaches her the 30-second story: the shape that makes people lean in instead of drifting off.',
+  summary: 'Someone asks Grace why she left nursing. Her answer lasts eleven minutes and covers 2007. Finn teaches her the 30-second story: the shape that makes people lean in instead of drifting off.',
   minutes: 12,
   outcomes: [
     'Tell a short story with a clear shape: moment, problem, turn, point',
@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'reading',
-      title: 'Femi\'s 30-second story',
-      html: "<p>Wednesday. Grace has just told Tomasz why she left nursing. It took eleven minutes. It started in 2007. Tomasz now knows the name of every ward manager she ever had.</p><p>Femi, afterwards: \"Grace. Lovely story. Way too long. Small talk stories are thirty seconds. They have a shape.\"</p><h3>The shape</h3><ol><li><strong>The moment:</strong> start in a specific place and time. Not \"So I was a nurse for eighteen years...\" but \"It was 3 a.m. on a night shift...\"</li><li><strong>The problem:</strong> what went wrong, or what was at stake. \"...and the booking system crashed, again, and forty patients' appointments vanished.\"</li><li><strong>The turn:</strong> what changed. \"I spent the rest of the night rebooking them by hand, and I thought: someone has to fix this.\"</li><li><strong>The point:</strong> one line that lands it. \"So now I fix the systems instead of the patients.\"</li></ol><p>That's it. Twenty-five seconds.</p><h3>What to cut</h3><p>Dates, names of people they'll never meet, side stories, \"or was it Tuesday?\". If a detail doesn't help the moment, the problem or the turn, it goes.</p><h3>Hand it back</h3><p>End by inviting them in: \"Have you ever had a moment like that, where you knew you had to change something?\" A story that ends with a question becomes a conversation.</p><h3>Keep a few ready</h3><p>Everyone gets asked the same things: why this job, where you're from, what you did at the weekend. Have a 30-second story ready for each. It's not fake. It's just tidy.</p>",
+      title: 'Finn\'s 30-second story',
+      html: "<p>Wednesday. Grace has just told Tomasz why she left nursing. It took eleven minutes. It started in 2007. Tomasz now knows the name of every ward manager she ever had.</p><p>Finn, afterwards: \"Grace. Lovely story. Way too long. Small talk stories are thirty seconds. They have a shape.\"</p><h3>The shape</h3><ol><li><strong>The moment:</strong> start in a specific place and time. Not \"So I was a nurse for eighteen years...\" but \"It was 3 a.m. on a night shift...\"</li><li><strong>The problem:</strong> what went wrong, or what was at stake. \"...and the booking system crashed, again, and forty patients' appointments vanished.\"</li><li><strong>The turn:</strong> what changed. \"I spent the rest of the night rebooking them by hand, and I thought: someone has to fix this.\"</li><li><strong>The point:</strong> one line that lands it. \"So now I fix the systems instead of the patients.\"</li></ol><p>That's it. Twenty-five seconds.</p><h3>What to cut</h3><p>Dates, names of people they'll never meet, side stories, \"or was it Tuesday?\". If a detail doesn't help the moment, the problem or the turn, it goes.</p><h3>Hand it back</h3><p>End by inviting them in: \"Have you ever had a moment like that, where you knew you had to change something?\" A story that ends with a question becomes a conversation.</p><h3>Keep a few ready</h3><p>Everyone gets asked the same things: why this job, where you're from, what you did at the weekend. Have a 30-second story ready for each. It's not fake. It's just tidy.</p>",
     },
     {
       kind: 'check',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Wednesday. Femi\'s story lesson.',
+    scenario: 'Wednesday. Finn\'s story lesson.',
     items: [
       {
         kind: 'orderLines',

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Room to run, safely',
-  summary: 'Miracle wants to give everyone what Bisi got: room to try things. But Afiya handles medical results, and some things really can\'t be improvised. Tey shows her how to give real freedom inside clear guardrails.',
+  summary: 'Miracle wants to give everyone what Beth got: room to try things. But Afiya handles medical results, and some things really can\'t be improvised. Tey shows her how to give real freedom inside clear guardrails.',
   minutes: 12,
   outcomes: [
     'Separate what\'s fixed from what\'s free',
@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Autonomy in five steps',
       steps: [
-        { title: '1. Say what\'s fixed, and why', body: '"Fixed: patient data rules, medical wording checked by Halima, and the goal: clinics live within a day." Few, clear and explained. Guardrails people understand feel like safety, not control.' },
+        { title: '1. Say what\'s fixed, and why', body: '"Fixed: patient data rules, medical wording checked by Yasmin, and the goal: clinics live within a day." Few, clear and explained. Guardrails people understand feel like safety, not control.' },
         { title: '2. Say what\'s free', body: '"Free: how you onboard, what you say, which language, your call order." Out loud. People often don\'t take freedom unless they\'re told they have it.' },
-        { title: '3. Offer more than one kind', body: 'Writer Daniel Pink describes four kinds of autonomy at work: over the task (what you do), time (when), technique (how) and team (who with). Chidi wants task. Halima wants technique. Bisi wants all four.' },
-        { title: '4. Match it to experience', body: 'Bisi, four years in: wide freedom. Halima, new to tech: freedom on technique, with a buddy for the first month. More room as confidence grows.' },
+        { title: '3. Offer more than one kind', body: 'Writer Daniel Pink describes four kinds of autonomy at work: over the task (what you do), time (when), technique (how) and team (who with). Cyrus wants task. Yasmin wants technique. Beth wants all four.' },
+        { title: '4. Match it to experience', body: 'Beth, four years in: wide freedom. Yasmin, new to tech: freedom on technique, with a buddy for the first month. More room as confidence grows.' },
         { title: '5. Agree how you\'ll stay in touch', body: '"Tell me if a clinic is stuck for more than a day. Otherwise, it\'s yours." A light check-in, agreed up front, isn\'t micromanaging.' },
       ],
     },
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why does "Feel free to try new things!" often fail?',
         options: [
-          { text: 'People don\'t want freedom', why: 'Bisi wanted it badly.' },
+          { text: 'People don\'t want freedom', why: 'Beth wanted it badly.' },
           { text: 'It\'s too short', why: 'It\'s missing the limits.' },
           { text: 'Without clear limits, freedom feels risky, so people freeze' },
         ],
@@ -63,11 +63,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'halima',
-        message: 'Can I really onboard Kano clinics my own way? In Hausa?',
+        message: 'Can I really onboard Iowa clinics my own way? In Spanish?',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Better stick to the script for now.', why: 'Takes away the autonomy she\'s ready for.' },
-          { text: 'Yes. Your way, your language. Keep patient data rules and get medical terms checked. Bisi can buddy you for the first month.' },
+          { text: 'Yes. Your way, your language. Keep patient data rules and get medical terms checked. Beth can buddy you for the first month.' },
           { text: 'Do whatever you want.', why: 'No guardrails on medical data isn\'t safe.' },
         ],
         answer: 1,
@@ -82,18 +82,18 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to the autonomy they want most.',
         pairs: [
-          ['Chidi', 'Task: his own problem'],
-          ['Halima', 'Technique: her own way'],
-          ['Bisi', 'All four'],
+          ['Cyrus', 'Task: his own problem'],
+          ['Yasmin', 'Technique: her own way'],
+          ['Beth', 'All four'],
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why give Halima less freedom than Bisi at first?',
+        prompt: 'Why give Yasmin less freedom than Beth at first?',
         options: [
           { text: 'She\'s newer to tech; freedom grows with confidence' },
-          { text: 'Miracle trusts Bisi more as a person', why: 'It\'s about experience, not trust in character.' },
-          { text: 'Halima doesn\'t want it', why: 'She does. On technique, she gets it.' },
+          { text: 'Miracle trusts Beth more as a person', why: 'It\'s about experience, not trust in character.' },
+          { text: 'Yasmin doesn\'t want it', why: 'She does. On technique, she gets it.' },
         ],
         answer: 0,
       },

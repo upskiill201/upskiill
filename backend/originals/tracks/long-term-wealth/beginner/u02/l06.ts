@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'A year of saving, two ways',
       before: {
         label: 'Old system: by hand',
-        text: 'Plan: 13% (₦120,000) "when I remember"\nMonths she remembered: 8 of 12\nMonths she moved less "just this once": 3\nSaved in the year: about ₦850,000\nWhere: one savings account, mixed with emergency money\nLong-term investing: none',
+        text: 'Plan: 13% ($1,200) "when I remember"\nMonths she remembered: 8 of 12\nMonths she moved less "just this once": 3\nSaved in the year: about $8,500\nWhere: one savings account, mixed with emergency money\nLong-term investing: none',
       },
       after: {
         label: 'New system: automatic',
-        text: 'Plan: 20% (₦180,000) on payday, every month\nMonths missed: 0\nSplit: ₦50,000 extra pension, ₦130,000 long-term pot\nSaved in the year: ₦2,160,000\nEmergency fund: separate, full at 3 months\nDecisions needed each month: none',
+        text: 'Plan: 20% ($1,800) on payday, every month\nMonths missed: 0\nSplit: $500 extra pension, $1,300 long-term pot\nSaved in the year: $21,600\nEmergency fund: separate, full at 3 months\nDecisions needed each month: none',
       },
       notes: [
         'The amount went up, but the bigger change is reliability: 12 months out of 12.',
         'By hand, every month is a vote that "now" can win. Automatic means no vote.',
         'Separate pots stop long-term money being used for emergencies.',
-        'Over a year, the gap is more than ₦1.3 million, before any growth.',
+        'Over a year, the gap is more than $13,000, before any growth.',
       ],
     },
     {
@@ -41,17 +41,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₦180,000 a month for 12 months. How much saved?',
-        answers: ['2160000', '2,160,000', '₦2,160,000', '₦2160000'],
+        prompt: '$1,800 a month for 12 months. How much saved?',
+        answers: ['21600', '21,600', '$21,600', '$21600'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Old system: about ₦850,000. New: ₦2,160,000. What\'s the gap?',
+        prompt: 'Old system: about $8,500. New: $21,600. What\'s the gap?',
         options: [
-          { text: 'About ₦1,310,000' },
-          { text: 'About ₦850,000', why: 'That\'s the old total.' },
-          { text: 'About ₦2,160,000', why: 'That\'s the new total.' },
+          { text: 'About $13,100' },
+          { text: 'About $8,500', why: 'That\'s the old total.' },
+          { text: 'About $21,600', why: 'That\'s the new total.' },
         ],
         answer: 0,
       },
@@ -68,11 +68,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each part of the new ₦180,000 to its pot.',
+        prompt: 'Match each part of the new $1,800 to its pot.',
         pairs: [
-          ['₦50,000', 'Extra pension contribution'],
-          ['₦130,000', 'Long-term pot'],
-          ['₦0 a month (already full)', 'Emergency fund'],
+          ['$500', 'Extra pension contribution'],
+          ['$1,300', 'Long-term pot'],
+          ['$0 a month (already full)', 'Emergency fund'],
         ],
       },
       {
@@ -108,8 +108,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Old plan ₦120,000 × 12 would be ₦1,440,000. She actually saved about ₦850,000. How much did forgetting and "just this once" cost?',
-        answers: ['590000', '590,000', '₦590,000', '₦590000'],
+        prompt: 'Old plan $1,200 × 12 would be $14,400. She actually saved about $8,500. How much did forgetting and "just this once" cost?',
+        answers: ['5900', '5,900', '$5,900', '$5900'],
         placeholder: 'A number',
       },
       {

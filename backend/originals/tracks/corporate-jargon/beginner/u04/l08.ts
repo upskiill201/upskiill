@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: '"I don\'t know" → "Let me find out"',
-  summary: 'A visiting manager from the Johannesburg office asks Remi three questions in the corridor. His answers: "I don\'t know." "That\'s not my job." "I can\'t." All true. All wrong.',
+  summary: 'A visiting manager from the Seoul office asks Remi three questions in the corridor. His answers: "I don\'t know." "That\'s not my job." "I can\'t." All true. All wrong.',
   minutes: 12,
   outcomes: [
     'Turn "I don\'t know" into a next step',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         {
           title: 'The corridor',
-          body: 'Wednesday morning. A manager visiting from Synergix Johannesburg stops Remi. "Are you on the delivery project? When will the Mombasa numbers be ready? Can you send me last month\'s too?" Remi\'s answers: "I don\'t know." "That\'s not my job." "I can\'t." She nods and walks away. Everything he said was true.',
+          body: 'Wednesday morning. A manager visiting from Synergix Seoul stops Remi. "Are you on the delivery project? When will the Sudbury numbers be ready? Can you send me last month\'s too?" Remi\'s answers: "I don\'t know." "That\'s not my job." "I can\'t." She nods and walks away. Everything he said was true.',
         },
         {
           title: '"I don\'t know" → "Let me find out"',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         },
         {
           title: '"That\'s not my job" → "Let me find who can help"',
-          body: 'It may not be your job, but you can be the person who connects. "That\'s Wanjiku in Finance. I\'ll introduce you by email." You\'ve helped without taking on the work.',
+          body: 'It may not be your job, but you can be the person who connects. "That\'s Ingrid in Finance. I\'ll introduce you by email." You\'ve helped without taking on the work.',
         },
         {
           title: '"I can\'t" → "What I can do is..."',
@@ -58,9 +58,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: '"When will the Mombasa numbers be ready?" Remi doesn\'t know. Best answer?',
+        prompt: '"When will the Sudbury numbers be ready?" Remi doesn\'t know. Best answer?',
         options: [
-          { text: '"I\'m not sure. Let me check with Emeka and come back to you by this afternoon."' },
+          { text: '"I\'m not sure. Let me check with Enzo and come back to you by this afternoon."' },
           { text: '"I don\'t know."', why: 'Honest, but it ends the conversation.' },
           { text: '"Soon!"', why: 'Sounds like a guess, because it is one.' },
         ],
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Build the pattern in order.',
-        lines: ['Be honest: "I\'m not sure."', 'Give a next step: "Let me check with Emeka."', 'Give a time: "I\'ll come back to you by 3."'],
+        lines: ['Be honest: "I\'m not sure."', 'Give a next step: "Let me check with Enzo."', 'Give a time: "I\'ll come back to you by 3."'],
       },
       {
         kind: 'chatReply',
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         prompt: 'What does Remi suggest?',
         options: [
           { text: 'Tell them it\'s not your job.', why: 'True, but the person is still stuck.' },
-          { text: 'Say: "That\'s Finance. I\'ll introduce you to Wanjiku."' },
+          { text: 'Say: "That\'s Finance. I\'ll introduce you to Ingrid."' },
           { text: 'Make up a number.', why: 'Never.' },
         ],
         answer: 1,
@@ -94,11 +94,11 @@ const lesson: OriginalLesson = {
         prompt: 'Remi\'s reply to the visiting manager. Which line is still a dead end?',
         lines: [
           'Thanks for asking!',
-          'The Mombasa numbers aren\'t my job, so I can\'t help.',
+          'The Sudbury numbers aren\'t my job, so I can\'t help.',
           'Brian will be in at 2 if that helps.',
         ],
         bug: 1,
-        fix: 'Emeka owns the Mombasa numbers. I\'ll ask him for a date and let you know today.',
+        fix: 'Enzo owns the Sudbury numbers. I\'ll ask him for a date and let you know today.',
         explanation: 'Point to who can help, and add a next step.',
       },
       {

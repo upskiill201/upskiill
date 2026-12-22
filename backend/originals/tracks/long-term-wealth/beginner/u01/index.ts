@@ -12,8 +12,8 @@ import l10 from './l10';
 
 /**
  * Chapter 1 — Time is the secret. Dad's phone call, income vs wealth, wealth
- * myths, net worth in 20 minutes, start at 25 vs 35, Folake's boring habits,
- * why "next year" happens, and the 40-year map v1. Challenge: Halima's net
+ * myths, net worth in 20 minutes, start at 25 vs 35, Freya's boring habits,
+ * why "next year" happens, and the 40-year map v1. Challenge: Yasmin's net
  * worth. Cliffhanger: four months of missing pension contributions.
  */
 const unit: OriginalUnit = {

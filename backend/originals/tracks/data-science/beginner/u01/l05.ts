@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: 400 rows',
-  summary: '5 weeks to Kamau. Wednesday. Zanele shows Remi her first program: it loads the file, counts the rows and checks Kamau\'s number. Remi reads it twice. "I can actually follow this." Quick check before the columns.',
+  summary: '5 weeks to Berg. Wednesday. Yuna shows Remi her first program: it loads the file, counts the rows and checks Berg\'s number. Remi reads it twice. "I can actually follow this." Quick check before the columns.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use print, variables and lists without notes', 'Load a CSV with pandas and check its size'],
@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint: Zanele\'s first program.',
+    scenario: 'Checkpoint: Yuna\'s first program.',
     items: [
       {
         kind: 'mcq',
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'A clear question' },
           { text: 'A chart', why: 'Charts come much later.' },
-          { text: 'A theory about who to blame', why: 'That\'s how Emeka started.' },
+          { text: 'A theory about who to blame', why: 'That\'s how Enzo started.' },
         ],
         answer: 0,
       },
@@ -131,8 +131,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'drivers = ["Auma", "Juma", "Baraka"]. What does drivers[-1] give?',
-        answers: ['Baraka', '"Baraka"'],
+        prompt: 'drivers = ["Anna", "Juan", "Benito"]. What does drivers[-1] give?',
+        answers: ['Benito', '"Benito"'],
         placeholder: 'A name',
       },
     ],

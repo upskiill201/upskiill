@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: '"Building on that": following the thread',
-  summary: 'Emeka makes a point. Wanjiku says "to piggyback on that". Brian says "building on what Emeka said". Remi wants to join in, but every time he speaks, the conversation goes sideways.',
+  summary: 'Enzo makes a point. Ingrid says "to piggyback on that". Brian says "building on what Enzo said". Remi wants to join in, but every time he speaks, the conversation goes sideways.',
   minutes: 12,
   outcomes: [
     'Decode "building on that", "to piggyback", "going back to", "+1"',
@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
       steps: [
         {
           title: 'Listen for the thread',
-          body: 'A meeting discussion is a thread: each point connects to the one before. Emeka says: "Swift Freight is late because their trucks leave Mombasa a day late." That\'s the thread right now: WHY deliveries are late.',
+          body: 'A meeting discussion is a thread: each point connects to the one before. Enzo says: "Swift Freight is late because their trucks leave Sudbury a day late." That\'s the thread right now: WHY deliveries are late.',
         },
         {
           title: 'Connect to the person',
-          body: 'Start by linking to what was just said: "Building on Emeka\'s point...", "To piggyback on that...", "Following on from that...". All three mean: I\'m adding to this, not changing the subject.',
+          body: 'Start by linking to what was just said: "Building on Enzo\'s point...", "To piggyback on that...", "Following on from that...". All three mean: I\'m adding to this, not changing the subject.',
         },
         {
           title: 'Add ONE new thing',
@@ -30,17 +30,17 @@ const lesson: OriginalLesson = {
         },
         {
           title: 'Hand it back',
-          body: 'Finish with a question or a link that keeps the thread going: "Emeka, is Monday a problem at the port?" Now the conversation moves forward, together.',
+          body: 'Finish with a question or a link that keeps the thread going: "Enzo, is Monday a problem at the port?" Now the conversation moves forward, together.',
         },
       ],
     },
     {
       kind: 'text',
-      html: "<p>More thread phrases you'll hear:</p><ul><li><strong>\"Going back to what Wanjiku said...\"</strong> returning to an earlier point.</li><li><strong>\"+1\" or \"plus one to that\"</strong> I agree with that (very informal, mostly in chat).</li><li><strong>\"Just to add to that...\"</strong> a small extra point.</li><li><strong>\"On a slightly different note...\"</strong> a polite warning that you're changing the topic.</li><li><strong>\"That's a great segue into...\"</strong> (say \"seg-way\") a smooth move to the next topic.</li></ul>",
+      html: "<p>More thread phrases you'll hear:</p><ul><li><strong>\"Going back to what Ingrid said...\"</strong> returning to an earlier point.</li><li><strong>\"+1\" or \"plus one to that\"</strong> I agree with that (very informal, mostly in chat).</li><li><strong>\"Just to add to that...\"</strong> a small extra point.</li><li><strong>\"On a slightly different note...\"</strong> a polite warning that you're changing the topic.</li><li><strong>\"That's a great segue into...\"</strong> (say \"seg-way\") a smooth move to the next topic.</li></ul>",
     },
     {
       kind: 'check',
-      question: 'Wanjiku says, "To piggyback on that..." What is she about to do?',
+      question: 'Ingrid says, "To piggyback on that..." What is she about to do?',
       options: ['Change the subject', 'Add to the point just made', 'Disagree strongly'],
       answer: 1,
       explanation: 'Piggyback: picture riding on someone\'s back. She\'s adding to their point.',
@@ -62,13 +62,13 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Remi\'s contribution in order.',
-        lines: ['Building on Emeka\'s point,', 'the invoices show 9 of 12 late deliveries started on a Monday.', 'Emeka, is Monday a problem at the port?'],
+        lines: ['Building on Enzo\'s point,', 'the invoices show 9 of 12 late deliveries started on a Monday.', 'Enzo, is Monday a problem at the port?'],
       },
       {
         kind: 'mcq',
         prompt: 'The thread is "why are deliveries late?" Which contribution fits best?',
         options: [
-          { text: '"Has anyone tried the new canteen chapati?"', why: 'Completely off the thread. Parking lot, at best.' },
+          { text: '"Has anyone tried the new canteen tacos?"', why: 'Completely off the thread. Parking lot, at best.' },
           { text: '"To add to that, late deliveries cost us two refunds last week."' },
           { text: '"I have three unrelated points and a story."', why: 'One point, connected to the thread.' },
         ],
@@ -77,11 +77,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'zanele',
-        message: '(in the meeting chat) +1 to Emeka',
-        prompt: 'What is Zanele saying?',
+        message: '(in the meeting chat) +1 to Enzo',
+        prompt: 'What is Yuna saying?',
         options: [
-          { text: 'She agrees with Emeka' },
-          { text: 'She\'s giving Emeka one point in a game', why: 'It\'s chat shorthand for agreement.' },
+          { text: 'She agrees with Enzo' },
+          { text: 'She\'s giving Enzo one point in a game', why: 'It\'s chat shorthand for agreement.' },
           { text: 'She wants to speak next', why: 'That would be "I\'d like to add something".' },
         ],
         answer: 0,
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s contribution. Which part breaks the thread?',
         lines: [
-          'Building on what Wanjiku said about costs,',
+          'Building on what Ingrid said about costs,',
           'the late deliveries led to two refunds last week.',
           'Also, I think the office printer needs replacing.',
         ],
@@ -111,17 +111,17 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Building on that...', group: 0 },
           { text: 'On a slightly different note...', group: 1 },
-          { text: 'To piggyback on Emeka\'s point...', group: 0 },
+          { text: 'To piggyback on Enzo\'s point...', group: 0 },
           { text: 'That\'s a great segue into...', group: 1 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Ten minutes ago, Wanjiku mentioned refunds and nobody answered. Remi wants to return to it. Best phrase?',
+        prompt: 'Ten minutes ago, Ingrid mentioned refunds and nobody answered. Remi wants to return to it. Best phrase?',
         options: [
-          { text: '"Nobody listened to Wanjiku."', why: 'True, perhaps, but it embarrasses people. Bring it back kindly.' },
+          { text: '"Nobody listened to Ingrid."', why: 'True, perhaps, but it embarrasses people. Bring it back kindly.' },
           { text: '"Refunds!"', why: 'Too abrupt.' },
-          { text: '"Going back to what Wanjiku said about refunds..."' },
+          { text: '"Going back to what Ingrid said about refunds..."' },
         ],
         answer: 2,
       },

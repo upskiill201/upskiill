@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Why "now" always wins',
-  summary: 'GH₵30 for suya tonight, or GH₵30 toward a laptop in 16 weeks? Tonight wins almost every time, for everyone. Here\'s why our brains favour now, and three ways to give "later" a fair fight.',
+  summary: '$30 for kebab tonight, or $30 toward a laptop in 16 weeks? Tonight wins almost every time, for everyone. Here\'s why our brains favour now, and three ways to give "later" a fair fight.',
   minutes: 12,
   outcomes: [
     'Explain present bias in plain words',
@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Present bias',
-      html: '<p>Ask people: "GH₵100 today, or GH₵110 in a week?" Many take GH₵100 today. Ask: "GH₵100 in a year, or GH₵110 in a year and a week?" Most wait the extra week for GH₵110.</p><p>It\'s the same one-week wait for the same GH₵10. But when one option is <em>now</em>, it pulls much harder. Economists call this <strong>present bias</strong>: we value things today far more than the same things later (Laibson, 1997; O\'Donoghue and Rabin, 1999).</p><p><strong>Why it makes saving hard:</strong> spending gives you something <em>now</em>: suya, a jersey, a night out. Saving gives you something <em>later</em>: a laptop in 16 weeks. In the moment, later loses.</p><p>It also explains Yaw\'s laptop deal. "Take it home today" wins over "save for 16 weeks", even at GH₵2,260 extra.</p><p><strong>Three tricks to give later a fair fight:</strong></p><ol><li><strong>Decide in advance.</strong> Choose the saving amount on Sunday, not at the suya stand. In advance, both options are "later", so you choose more wisely.</li><li><strong>Make later visible.</strong> A photo of the laptop as your phone background. A progress number you see every day. Later feels more real when you can see it.</li><li><strong>Move it before you see it.</strong> Saving that happens automatically on payday never has to win a fight against suya. (Chapter 3 builds this.)</li></ol>',
+      html: '<p>Ask people: "$100 today, or $110 in a week?" Many take $100 today. Ask: "$100 in a year, or $110 in a year and a week?" Most wait the extra week for $110.</p><p>It\'s the same one-week wait for the same $10. But when one option is <em>now</em>, it pulls much harder. Economists call this <strong>present bias</strong>: we value things today far more than the same things later (Laibson, 1997; O\'Donoghue and Rabin, 1999).</p><p><strong>Why it makes saving hard:</strong> spending gives you something <em>now</em>: kebab, a jersey, a night out. Saving gives you something <em>later</em>: a laptop in 16 weeks. In the moment, later loses.</p><p>It also explains Max\'s laptop deal. "Take it home today" wins over "save for 16 weeks", even at $2,260 extra.</p><p><strong>Three tricks to give later a fair fight:</strong></p><ol><li><strong>Decide in advance.</strong> Choose the saving amount on Sunday, not at the kebab stand. In advance, both options are "later", so you choose more wisely.</li><li><strong>Make later visible.</strong> A photo of the laptop as your phone background. A progress number you see every day. Later feels more real when you can see it.</li><li><strong>Move it before you see it.</strong> Saving that happens automatically on payday never has to win a fight against kebab. (Chapter 3 builds this.)</li></ol>',
     },
     {
       kind: 'check',
-      question: 'Why does "GH₵100 today" beat "GH₵110 in a week", but not when both are a year away?',
-      options: ['Because "now" pulls much harder than any later time', 'Because people can\'t count', 'Because GH₵10 doesn\'t matter'],
+      question: 'Why does "$100 today" beat "$110 in a week", but not when both are a year away?',
+      options: ['Because "now" pulls much harder than any later time', 'Because people can\'t count', 'Because $10 doesn\'t matter'],
       answer: 0,
       explanation: 'That extra pull of "now" is present bias.',
     },
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Valuing things now much more than the same things later' },
           { text: 'Liking presents', why: 'A fun guess, but no.' },
-          { text: 'Preferring cash to mobile money', why: 'That\'s a different idea (pain of paying).' },
+          { text: 'Preferring cash to paying by phone', why: 'That\'s a different idea (pain of paying).' },
         ],
         answer: 0,
       },
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         groups: ['Helps later', 'Helps now'],
         items: [
           { text: 'Deciding savings on Sunday', group: 0 },
-          { text: 'Deciding at the suya stand', group: 1 },
+          { text: 'Deciding at the kebab stand', group: 1 },
           { text: 'A laptop photo as phone background', group: 0 },
           { text: '"Take it home today!"', group: 1 },
         ],
@@ -66,12 +66,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'I know I should save the GH₵30, but suya tonight feels SO much better.',
+        message: 'I know I should save the $30, but kebab tonight feels SO much better.',
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'That\'s just weak willpower.', why: 'Everyone\'s brain does this. It\'s present bias, not weakness.' },
-          { text: 'Of course it does: that\'s present bias. Did Sunday-you plan suya this week? If yes, enjoy it. If not, the laptop gets it.' },
-          { text: 'Never buy suya again.', why: 'A ban breaks. A plan decided in advance holds.' },
+          { text: 'Of course it does: that\'s present bias. Did Sunday-you plan kebab this week? If yes, enjoy it. If not, the laptop gets it.' },
+          { text: 'Never buy kebab again.', why: 'A ban breaks. A plan decided in advance holds.' },
         ],
         answer: 1,
       },
@@ -96,9 +96,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'How does present bias explain Yaw\'s laptop deal?',
+        prompt: 'How does present bias explain Max\'s laptop deal?',
         options: [
-          { text: '"Today" feels worth paying a lot extra for, even GH₵2,260' },
+          { text: '"Today" feels worth paying a lot extra for, even $2,260' },
           { text: 'It doesn\'t; the deal is fair', why: 'The total is 65% higher. "Today" is what sells it.' },
           { text: 'Laptops lose value', why: 'True, but not what present bias explains.' },
         ],
@@ -106,13 +106,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵30 of suya, three times a week, for 16 weeks. How much is that?',
-        answers: ['1440', '1,440', 'GH₵1,440', 'GH₵1440'],
+        prompt: '$30 of kebab, three times a week, for 16 weeks. How much is that?',
+        answers: ['1440', '1,440', '$1,440', '$1440'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s new Sunday routine.',
+        prompt: 'Order Niko\'s new Sunday routine.',
         lines: ['Check the week', 'Move the saving first', 'Update the laptop number on his lock screen', 'Spend from what\'s left'],
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'A slide outline in minutes',
-  summary: 'Month 6. Ada has ten minutes in front of the founders, Seun and Amaka, in two weeks. She starts where most people don\'t: an outline, not slides.',
+  summary: 'Month 6. Ada has ten minutes in front of the founders, Sean and Alina, in two weeks. She starts where most people don\'t: an outline, not slides.',
   minutes: 12,
   outcomes: [
     'Ask AI for a slide outline from your material',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Ten minutes with the founders',
       beats: [
-        { speaker: 'narrator', text: 'Month 6. Tobi: "Seun and Amaka want the pilot story. Ten minutes, Thursday after next."' },
+        { speaker: 'narrator', text: 'Month 6. Toby: "Sean and Alina want the pilot story. Ten minutes, Thursday after next."' },
         { speaker: 'ada', text: 'I\'ll open slides and start designing.' },
         { speaker: 'tey', text: 'Wait. Paste your one-page report into the AI and ask for an outline first: one line per slide. Design comes last.' },
         { speaker: 'narrator', text: 'The AI suggests 14 slides. Ada cuts it to 7: ten minutes is about one slide every minute and a half.' },
@@ -158,7 +158,7 @@ const lesson: OriginalLesson = {
     starters: ['Audience:', 'Goal:'],
   },
   deepen: { title: 'Try it today', summary: 'Ask AI for a one-line-per-slide outline of your next talk. Cut it by a third.' },
-  notes: 'Seun and Amaka are the founders of Ada\'s startup (narrated). Content fictional.',
+  notes: 'Sean and Alina are the founders of Ada\'s startup (narrated). Content fictional.',
 };
 
 export default lesson;

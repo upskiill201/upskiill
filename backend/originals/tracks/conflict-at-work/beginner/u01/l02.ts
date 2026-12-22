@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
         groups: ['Competing', 'Collaborating', 'Avoiding'],
         items: [
           { text: 'A fire alarm; everyone must leave now', group: 0 },
-          { text: 'Fixing step 3 with Femi', group: 1 },
+          { text: 'Fixing step 3 with Finn', group: 1 },
           { text: 'Which mugs go in which cupboard', group: 2 },
         ],
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'When data is private',
-  summary: 'Tolu wants AI to find which shops are going quiet. The sheet has owners\' names and phone numbers. Here\'s how to get the analysis without leaking anyone\'s details.',
+  summary: 'Toni wants AI to find which shops are going quiet. The sheet has owners\' names and phone numbers. Here\'s how to get the analysis without leaking anyone\'s details.',
   minutes: 12,
   outcomes: [
     'Spot personal data in a spreadsheet',
@@ -16,14 +16,14 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The phone-number column',
       beats: [
-        { speaker: 'narrator', text: 'Tolu is about to paste 50 rows into a free AI chat: owner names, phone numbers, ID numbers and weekly payments.' },
+        { speaker: 'narrator', text: 'Toni is about to paste 50 rows into a free AI chat: owner names, phone numbers, ID numbers and weekly payments.' },
         { speaker: 'ada', text: 'Stop. Those are real people\'s details. Delete the names, phones and IDs. Keep the Shop ID and the weekly numbers.' },
-        { speaker: 'narrator', text: 'Tolu pastes the cleaned rows. The AI spots 6 shops whose payments fell three weeks in a row.' },
+        { speaker: 'narrator', text: 'Toni pastes the cleaned rows. The AI spots 6 shops whose payments fell three weeks in a row.' },
         { speaker: 'ada', text: 'Now look up those 6 Shop IDs in our own sheet to see who to call. The AI never needed to know who they are.' },
         { speaker: 'tey', text: 'The analysis needed the pattern, not the people. Strip the personal details first, every time.' },
       ],
       choice: {
-        prompt: 'What should Tolu paste?',
+        prompt: 'What should Toni paste?',
         options: [
           { text: 'Shop ID and weekly payments only', outcome: 'Yes. Enough for the analysis, nothing personal.', best: true },
           { text: 'Everything; the AI needs context', outcome: 'It needs the pattern, not names and phone numbers.' },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu prepares data for AI analysis.',
+    scenario: 'Toni prepares data for AI analysis.',
     items: [
       {
         kind: 'sortGroups',
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Tolu\'s safe process.',
+        prompt: 'Order Toni\'s safe process.',
         lines: ['Copy the sheet', 'Delete personal columns', 'Paste IDs and numbers only', 'Look up results in your own sheet'],
       },
       {
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tolu\'s rule.',
+        prompt: 'Build Toni\'s rule.',
         tiles: ['Strip', 'personal', 'details', 'first'],
         distractors: ['later'],
       },
@@ -154,7 +154,7 @@ const lesson: OriginalLesson = {
     starters: ['The sheet:', 'I\'d remove...'],
   },
   deepen: { title: 'Try it today', summary: 'Before your next AI data task, make a copy with all personal columns deleted, and use that.' },
-  notes: 'Data-protection laws in Ghana (Data Protection Act, 2012) and Nigeria (NDPA, 2023) cover personal data; follow employer policy. Unit 10 covers this in depth. Content fictional.',
+  notes: 'Data-protection laws in Jamaica (Data Protection Act, 2012) and Nigeria (NDPA, 2023) cover personal data; follow employer policy. Unit 10 covers this in depth. Content fictional.',
 };
 
 export default lesson;

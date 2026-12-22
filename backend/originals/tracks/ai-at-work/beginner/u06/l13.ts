@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Tolu\'s goal, before and after',
+      title: 'Toni\'s goal, before and after',
       before: {
         label: 'Goal only',
         text: '"Keep shops active during the pilot."',
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu turns his goal into steps.',
+    scenario: 'Toni turns his goal into steps.',
     items: [
       {
         kind: 'mcq',
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build one of Tolu\'s when-then steps.',
+        prompt: 'Build one of Toni\'s when-then steps.',
         tiles: ['When', 'a', 'shop', 'is', 'silent', 'for', '7', 'days,', 'then', 'I', 'call'],
         distractors: ['maybe'],
       },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'What\'s Tolu\'s plan if shops stop using the app?',
+        message: 'What\'s Toni\'s plan if shops stop using the app?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'He\'ll try his best.', why: 'Give the concrete plan.' },
@@ -110,13 +110,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Tolu\'s goal: at least how many of 50 shops pay every week?',
+        prompt: 'Toni\'s goal: at least how many of 50 shops pay every week?',
         answers: ['40', 'forty'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the situation to Tolu\'s action.',
+        prompt: 'Match the situation to Toni\'s action.',
         pairs: [
           ['Monday 9am', 'Check the dashboard'],
           ['Shop silent 7 days', 'Call them'],

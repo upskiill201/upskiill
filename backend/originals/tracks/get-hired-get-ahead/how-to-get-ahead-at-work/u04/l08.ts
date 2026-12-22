@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Four steps to explore a direction',
       steps: [
-        { title: '1. Talk to three people who do it', body: 'Aïcha, Njangi Pay\'s product manager; a product person Tchami knows; someone who moved from engineering to product. Same four-question chat as Level 2.' },
+        { title: '1. Talk to three people who do it', body: 'Aïcha, Penny Pay\'s product manager; a product person Chandler knows; someone who moved from engineering to product. Same four-question chat as Level 2.' },
         { title: '2. Ask what the work is really like', body: '"What does a hard week look like?" "What do people misunderstand about the job?" Aïcha: "Half my time is saying no to good ideas."' },
         { title: '3. Try a small piece of the work', body: 'Clinton offers to write the user-research summary for the sync-service split. Two days of interviews with support and drivers.' },
         { title: '4. Notice how it feels', body: 'Energy audit again. The interviews: energy up. Writing the summary: up. Saying no to support\'s wish list: hard, but interesting.' },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Book one conversation with someone in a role you\'re curious about. Ask: "What does a hard week look like?"',
   },
-  notes: 'Aïcha is a named extra (product manager at Njangi Pay). Informational interviews reuse L2 Ch1. Small experiments foreshadow Ch5 (Ibarra, Working Identity, 2003).',
+  notes: 'Aïcha is a named extra (product manager at Penny Pay). Informational interviews reuse L2 Ch1. Small experiments foreshadow Ch5 (Ibarra, Working Identity, 2003).',
 };
 
 export default lesson;

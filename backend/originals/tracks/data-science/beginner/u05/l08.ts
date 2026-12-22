@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'What we don\'t know',
-  summary: 'Kamau week. Zanele adds a slide Remi wants to delete: "What we don\'t know." One month of data. An estimate built on an "if". Long routes still late on weekdays. Remi thinks it makes them look weak. Brian thinks it\'s the strongest slide.',
+  summary: 'Berg week. Yuna adds a slide Remi wants to delete: "What we don\'t know." One month of data. An estimate built on an "if". Long routes still late on weekdays. Remi thinks it makes them look weak. Brian thinks it\'s the strongest slide.',
   minutes: 11,
   outcomes: [
     'List the limits of an analysis honestly',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Every analysis has limits. Saying them out loud doesn\'t weaken your answer: it shows you know exactly how far it goes, and it stops someone else finding them for you in the meeting. Zanele\'s list: <strong>one month</strong> of data (2 to 28 March, 24 working days). The 19% is an <strong>estimate</strong> that assumes weekend orders are otherwise like the rest. And <strong>long routes</strong> are still late 47% of the time on weekdays: a second, smaller problem.</p>',
+      html: '<p>Every analysis has limits. Saying them out loud doesn\'t weaken your answer: it shows you know exactly how far it goes, and it stops someone else finding them for you in the meeting. Yuna\'s list: <strong>one month</strong> of data (2 to 28 March, 24 working days). The 19% is an <strong>estimate</strong> that assumes weekend orders are otherwise like the rest. And <strong>long routes</strong> are still late 47% of the time on weekdays: a second, smaller problem.</p>',
     },
     {
       kind: 'text',
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why keep the "What we don\'t know" slide?',
         options: [
           { text: 'To fill time', why: 'Every slide should earn its place. This one does.' },
-          { text: 'It doesn\'t help, remove it', why: 'Brian, who knows Kamau, says it\'s the strongest slide.' },
+          { text: 'It doesn\'t help, remove it', why: 'Brian, who knows Berg, says it\'s the strongest slide.' },
           { text: 'It shows how far the answer goes, before anyone else has to find the gaps' },
         ],
         answer: 2,
@@ -105,9 +105,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'He\'ll think we didn\'t finish.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
-          { text: 'You\'re right, I\'ll delete it.', why: 'Kamau will ask anyway. Better to answer first.' },
+          { text: 'You\'re right, I\'ll delete it.', why: 'Berg will ask anyway. Better to answer first.' },
           { text: 'We finished the question we were asked. This slide says what we\'d check next, so he can decide what to fund.' },
           { text: 'I don\'t care what he thinks.', why: 'She does, and it\'s her best slide.' },
         ],

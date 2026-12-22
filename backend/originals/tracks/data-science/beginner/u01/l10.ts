@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the question on the wall',
-  summary: '5 weeks to Kamau. Friday. Zanele writes her question on the whiteboard under the countdown and runs the whole week\'s code in one go. Then Felix sends a message: "Small thing. The file I sent was one I tidied. Want the real export?"',
+  summary: '5 weeks to Berg. Friday. Yuna writes her question on the whiteboard under the countdown and runs the whole week\'s code in one go. Then Felix sends a message: "Small thing. The file I sent was one I tidied. Want the real export?"',
   minutes: 13,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Load, size up and count a dataset from scratch', 'Write a specific, measurable, useful data question'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 5:30 p.m.',
       beats: [
-        { speaker: 'narrator', text: 'Under 5 WEEKS TO KAMAU, Zanele writes: "In March, which kinds of deliveries were late most often, and what do they have in common?"' },
+        { speaker: 'narrator', text: 'Under 5 WEEKS TO BERG, Yuna writes: "In March, which kinds of deliveries were late most often, and what do they have in common?"' },
         { speaker: 'remi', text: 'Best whiteboard in the building.' },
         { speaker: 'felix', text: '(message) Small thing. The file I sent was one I tidied. Want the real export? It\'s a bit of a mess.' },
         { speaker: 'zanele', text: 'Felix. Define "a bit".' },
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'In March, which kinds of deliveries were late most often, and what do they share?' },
           { text: 'Why are we so bad at deliveries?', why: 'Not specific or measurable, and it assumes a lot.' },
-          { text: 'Is Baraka the problem?', why: 'It only tests one guess.' },
+          { text: 'Is Benito the problem?', why: 'It only tests one guess.' },
         ],
         answer: 0,
       },
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Zanele\'s week in order.',
-        lines: ['Write the question', 'Check Kamau\'s number', 'Load the file', 'Learn the columns', 'Count the values', 'Sharpen the question'],
+        prompt: 'Put Yuna\'s week in order.',
+        lines: ['Write the question', 'Check Berg\'s number', 'Load the file', 'Learn the columns', 'Count the values', 'Sharpen the question'],
       },
       {
         kind: 'matchPairs',
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'The file I sent was one I tidied. Want the real export? It\'s a bit of a mess.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'No thanks, the tidy one is easier.', why: 'She\'d never know what "tidied" changed.' },
           { text: 'Yes please. I need to see what you changed, so I can do it in code and show my working.' },

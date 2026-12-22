@@ -14,11 +14,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>2. Meetings.</strong> Do people arrive on time or five minutes late? Are cameras on? Does anyone speak before the most senior person? Clinton notices Ngozi always asks the newest person first. That\'s a signal she wants to hear from him.</p>',
+      html: '<p><strong>2. Meetings.</strong> Do people arrive on time or five minutes late? Are cameras on? Does anyone speak before the most senior person? Clinton notices Naomi always asks the newest person first. That\'s a signal she wants to hear from him.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>3. How decisions get made.</strong> Who really decides, who needs to be consulted, and what "let me think about it" means. At Njangi Pay, anything touching payments needs Paul\'s review, even if that\'s not written anywhere.</p>',
+      html: '<p><strong>3. How decisions get made.</strong> Who really decides, who needs to be consulted, and what "let me think about it" means. At Penny Pay, anything touching payments needs Paul\'s review, even if that\'s not written anywhere.</p>',
     },
     {
       kind: 'check',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
           { text: '"Quick call?" means now', group: 0 },
           { text: 'Payments changes need Paul\'s review', group: 1 },
           { text: 'Email for decisions, chat for quick things', group: 0 },
-          { text: 'Ngozi decides priorities on Mondays', group: 1 },
+          { text: 'Naomi decides priorities on Mondays', group: 1 },
           { text: 'Reply to chat the same morning', group: 0 },
         ],
       },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each rule to what Clinton noticed.',
         pairs: [
-          ['Ngozi asks the newest first', 'She wants to hear from him'],
+          ['Naomi asks the newest first', 'She wants to hear from him'],
           ['Friday deploys frowned on', 'Ask before deploying late in the week'],
           ['Support lead hates cc', 'Message her directly instead'],
         ],
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
         groups: ['Written', 'Unwritten'],
         items: [
           { text: 'The leave policy document', group: 0 },
-          { text: 'Nobody speaks before Ngozi in planning', group: 1 },
+          { text: 'Nobody speaks before Naomi in planning', group: 1 },
           { text: 'The security policy', group: 0 },
           { text: 'Cameras usually on in team calls', group: 1 },
         ],

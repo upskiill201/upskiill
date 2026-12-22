@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Grace asks Femi what all the fuss is about.',
+    scenario: 'Grace asks Finn what all the fuss is about.',
     items: [
       {
         kind: 'mcq',

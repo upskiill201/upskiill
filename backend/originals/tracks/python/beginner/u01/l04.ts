@@ -31,8 +31,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A tiny welcome screen',
       caption: 'Text, an empty line, and more text. Press Run.',
-      code: 'print("Welcome to the office ajo!")\nprint()\nprint("Members: 10")\n',
-      challenge: 'Add a fourth line that prints Monthly share: 20000, and run it.',
+      code: 'print("Welcome to the office club!")\nprint()\nprint("Members: 10")\n',
+      challenge: 'Add a fourth line that prints Monthly share: 200, and run it.',
     },
   ],
   apply: {
@@ -51,18 +51,18 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line that will cause an error.',
         language: 'python',
-        lines: ['print("Welcome")', 'Print("Members: 10")', 'print(20000)'],
+        lines: ['print("Welcome")', 'Print("Members: 10")', 'print(200)'],
         bug: 1,
         fix: 'print("Members: 10")',
         explanation: 'Print with a capital P is a different name, and Python doesn\'t know it.',
       },
       {
         kind: 'writeCode',
-        prompt: 'Print Welcome to the office ajo!',
+        prompt: 'Print Welcome to the office club!',
         starter: '',
-        solution: 'print("Welcome to the office ajo!")\n',
+        solution: 'print("Welcome to the office club!")\n',
         hint: 'print, then brackets, then your text inside quotes.',
-        checks: [{ message: 'Print Welcome to the office ajo!', outputIncludes: 'Welcome to the office ajo!' }],
+        checks: [{ message: 'Print Welcome to the office club!', outputIncludes: 'Welcome to the office club!' }],
       },
       {
         kind: 'mcq',
@@ -113,11 +113,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print this welcome screen exactly',
-        starter: '# OFFICE AJO\n# (an empty line)\n# Pay day is the 25th\n',
-        solution: 'print("OFFICE AJO")\nprint()\nprint("Pay day is the 25th")\n',
+        starter: '# OFFICE CLUB\n# (an empty line)\n# Pay day is the 25th\n',
+        solution: 'print("OFFICE CLUB")\nprint()\nprint("Pay day is the 25th")\n',
         hint: 'Three lines: print the title, print() for the empty line, then the pay day line.',
         checks: [
-          { message: 'OFFICE AJO, an empty line, then Pay day is the 25th', outputEquals: 'OFFICE AJO\n\nPay day is the 25th' },
+          { message: 'OFFICE CLUB, an empty line, then Pay day is the 25th', outputEquals: 'OFFICE CLUB\n\nPay day is the 25th' },
         ],
       },
       {

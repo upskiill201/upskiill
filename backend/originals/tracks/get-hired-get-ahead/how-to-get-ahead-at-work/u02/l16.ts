@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'myth',
       statements: [
         { text: 'Good work always speaks for itself.', isFact: false, explain: 'Often it doesn\'t. Clinton\'s crash fix helped nobody else until he shared it. Results need to be visible to be useful.' },
-        { text: 'Helping teammates is a distraction from real work.', isFact: false, explain: 'Making others better is one of the four kinds of value. Onboarding Kemi sped up the whole team.' },
+        { text: 'Helping teammates is a distraction from real work.', isFact: false, explain: 'Making others better is one of the four kinds of value. Onboarding Kira sped up the whole team.' },
         { text: 'Work tied to the team\'s goals tends to get noticed.', isFact: true, explain: 'It\'s what managers report on. "Calls down by a third" travels further than "lots of tasks".' },
         { text: 'You need a manager title to lead.', isFact: false, explain: 'Clinton led the payout fix across two teams with no title. Owning a problem is leadership.' },
         { text: 'Saying "not now" can make you more valuable.', isFact: true, explain: 'It protects time for work that matters, as long as it\'s kind and offers an alternative.' },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the myth.',
-        lines: ['Onboarding Kemi sped up the team.', 'Helping her wasted my time.', 'Goal-tied work gets noticed.'],
+        lines: ['Onboarding Kira sped up the team.', 'Helping her wasted my time.', 'Goal-tied work gets noticed.'],
         bug: 1,
         explanation: 'Making others better is real value.',
       },

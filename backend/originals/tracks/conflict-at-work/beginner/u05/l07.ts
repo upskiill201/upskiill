@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Boundary myths',
-  summary: 'Grace worries boundaries make her selfish. Femi thinks you can\'t have them with a boss. Priya, the manager, has a view. Fact or myth?',
+  summary: 'Grace worries boundaries make her selfish. Finn thinks you can\'t have them with a boss. Priya, the manager, has a view. Fact or myth?',
   minutes: 11,
   outcomes: [
     'Drop beliefs that stop you setting boundaries',

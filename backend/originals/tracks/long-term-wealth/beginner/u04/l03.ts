@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Your savings rate',
-      html: '<p>Your <strong>savings rate</strong> is the share of your take-home pay you keep for the future:</p><p><strong>savings rate = amount saved ÷ take-home pay</strong></p><p>Folake tells Miracle about two friends from her first job.</p><ul><li><strong>Tobi</strong> earned ₦2,000,000 a month and spent ₦1,900,000. Savings rate: 5%. He saved ₦100,000 a month.</li><li><strong>Ifeoma</strong> earned ₦1,000,000 a month and spent ₦700,000. Savings rate: 30%. She saved ₦300,000 a month, three times as much.</li></ul><p>Twenty years later, Ifeoma had far more. And she had something just as valuable: she was used to living on ₦700,000. If she lost her job, her savings would last much longer, because her life cost less to run.</p><p><strong>Why the rate matters twice:</strong> a higher savings rate means you put more away <em>and</em> you need less to live on. Both make you secure sooner.</p><p><strong>The good news:</strong> you don\'t have to cut your life to the bone. Saving half of each raise pushes your rate up a little every time your income grows, without ever feeling like a cut.</p><p>(Tobi and Ifeoma are composites: Folake changed their names.)</p>',
+      html: '<p>Your <strong>savings rate</strong> is the share of your take-home pay you keep for the future:</p><p><strong>savings rate = amount saved ÷ take-home pay</strong></p><p>Freya tells Miracle about two friends from her first job.</p><ul><li><strong>Toby</strong> earned $20,000 a month and spent $19,000. Savings rate: 5%. He saved $1,000 a month.</li><li><strong>Ivanna</strong> earned $10,000 a month and spent $7,000. Savings rate: 30%. She saved $3,000 a month, three times as much.</li></ul><p>Twenty years later, Ivanna had far more. And she had something just as valuable: she was used to living on $7,000. If she lost her job, her savings would last much longer, because her life cost less to run.</p><p><strong>Why the rate matters twice:</strong> a higher savings rate means you put more away <em>and</em> you need less to live on. Both make you secure sooner.</p><p><strong>The good news:</strong> you don\'t have to cut your life to the bone. Saving half of each raise pushes your rate up a little every time your income grows, without ever feeling like a cut.</p><p>(Toby and Ivanna are composites: Freya changed their names.)</p>',
     },
     {
       kind: 'check',
-      question: 'Take-home ₦800,000; saves ₦160,000. Savings rate?',
+      question: 'Take-home $8,000; saves $1,600. Savings rate?',
       options: ['16%', '5%', '20%'],
       answer: 2,
-      explanation: '160,000 ÷ 800,000 = 0.2 = 20%.',
+      explanation: '1,600 ÷ 8,000 = 0.2 = 20%.',
     },
     {
       kind: 'callout',
@@ -31,23 +31,23 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tobi and Ifeoma.',
+    scenario: 'Toby and Ivanna.',
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Tobi earns ₦2,000,000 and saves ₦100,000. Savings rate, in percent?',
+        prompt: 'Toby earns $20,000 and saves $1,000. Savings rate, in percent?',
         answers: ['5', '5%'],
         placeholder: 'A percent',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ifeoma earns ₦1,000,000 and saves ₦300,000. Savings rate, in percent?',
+        prompt: 'Ivanna earns $10,000 and saves $3,000. Savings rate, in percent?',
         answers: ['30', '30%'],
         placeholder: 'A percent',
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Ifeoma end up with more, earning half as much?',
+        prompt: 'Why did Ivanna end up with more, earning half as much?',
         options: [
           { text: 'Luck', why: 'It was the gap, every month, for years.' },
           { text: 'She kept a bigger gap: she saved three times as much each month' },
@@ -59,16 +59,16 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each person to their numbers.',
         pairs: [
-          ['Tobi', 'Earns ₦2m, saves 5%'],
-          ['Ifeoma', 'Earns ₦1m, saves 30%'],
-          ['Miracle now', 'Earns ₦1.25m, saves about 28%'],
+          ['Toby', 'Earns $20,000, saves 5%'],
+          ['Ivanna', 'Earns $10,000, saves 30%'],
+          ['Miracle now', 'Earns $12,500, saves about 28%'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'miracle',
-        message: 'Why does it matter that Ifeoma got used to living on ₦700,000?',
-        prompt: 'Folake\'s best reply?',
+        message: 'Why does it matter that Ivanna got used to living on $7,000?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'It doesn\'t.', why: 'Lower costs make savings last longer.' },
           { text: 'Because she was stingy.', why: 'She just chose a gap.' },
@@ -104,11 +104,11 @@ const lesson: OriginalLesson = {
         ],
         bug: 2,
         fix: 'Anyone with a gap can build wealth over time.',
-        explanation: 'Ifeoma earned half as much and built more.',
+        explanation: 'Ivanna earned half as much and built more.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Miracle: take-home ₦1,250,000; saves ₦355,000. Savings rate, to the nearest whole percent?',
+        prompt: 'Miracle: take-home $12,500; saves $3,550. Savings rate, to the nearest whole percent?',
         answers: ['28', '28%'],
         placeholder: 'A percent',
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'The 15-minute call',
-  summary: 'Saturday, 9:40am. Twenty minutes until Clinton\'s call with Tchami, and he has no idea what to say. Tey walks him through an informational interview: what it is, what to ask, and what never to ask.',
+  summary: 'Saturday, 9:40am. Twenty minutes until Clinton\'s call with Chandler, and he has no idea what to say. Tey walks him through an informational interview: what it is, what to ask, and what never to ask.',
   minutes: 11,
   outcomes: ['Explain what an informational interview is', 'Prepare four good questions', 'Respect the other person\'s time'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'An informational interview is a short conversation where you ask someone about their work. You\'re not applying for anything. You\'re learning. What do you think Tchami expects from the call?',
+          tey: 'An informational interview is a short conversation where you ask someone about their work. You\'re not applying for anything. You\'re learning. What do you think Chandler expects from the call?',
           replies: ['Questions about fintech', 'Me asking for a job'],
         },
         {
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton prepares for his call with Tchami.',
+    scenario: 'Clinton prepares for his call with Chandler.',
     items: [
       {
         kind: 'mcq',
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Good question for Tchami, or not?',
+        prompt: 'Good question for Chandler, or not?',
         groups: ['Good', 'Avoid'],
         items: [
           { text: 'How did you get into fintech?', group: 0 },
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick Clinton\'s best line.',
         from: 'clinton',
-        message: 'Tchami just said "Anyway, that\'s how I ended up in payments!" and it\'s minute 15. What do I say?',
+        message: 'Chandler just said "Anyway, that\'s how I ended up in payments!" and it\'s minute 15. What do I say?',
         options: [
           { text: 'Great. So, can you get me a job?', why: 'He agreed to advice. Ask for a name instead.' },
           { text: 'Cool, I have 20 more questions.', why: 'Keep to the time you promised.' },
@@ -120,10 +120,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Tchami says, "Actually, a friend of mine needs a part-time developer. Interested?" What do I say?',
+        message: 'Chandler says, "Actually, a friend of mine needs a part-time developer. Interested?" What do I say?',
         options: [
           { text: 'Finally! Send me the contract.', why: 'Stay calm and curious. Learn about it first.' },
-          { text: 'No, I only want Njangi Pay.', why: 'A second door is worth opening.' },
+          { text: 'No, I only want Penny Pay.', why: 'A second door is worth opening.' },
           { text: 'Yes, I\'d love to hear more. Could you tell me a bit about the role?' },
         ],
         answer: 2,
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write your four questions for an informational interview, plus the closing question. Keep them on your phone for when someone says yes.',
   },
-  notes: 'Informational interviews are standard careers-service guidance. Tchami is a named extra (not a CastId), so Clinton relays his lines in the chatReply exercises. Salary questions are avoided in first conversations; norms vary by country.',
+  notes: 'Informational interviews are standard careers-service guidance. Chandler is a named extra (not a CastId), so Clinton relays his lines in the chatReply exercises. Salary questions are avoided in first conversations; norms vary by country.',
 };
 
 export default lesson;

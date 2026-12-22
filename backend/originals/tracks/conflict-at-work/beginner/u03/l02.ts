@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Tone in writing',
-  summary: 'Grace is sure she\'d have read Femi\'s tone in person. Priya sends her a study about email and sarcasm. People are far worse at reading tone in writing than they think, and far worse at writing it.',
+  summary: 'Grace is sure she\'d have read Finn\'s tone in person. Priya sends her a study about email and sarcasm. People are far worse at reading tone in writing than they think, and far worse at writing it.',
   minutes: 12,
   outcomes: [
     'Know how often tone gets lost in writing',

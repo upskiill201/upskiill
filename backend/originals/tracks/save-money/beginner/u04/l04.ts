@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'If you have to borrow',
-  summary: 'Kofi had a fund. His hallmate Kwame didn\'t, and got the same fever the same week. Two ways Kwame could have found GH₵280: a 5-minute loan, or a calmer route. Side by side.',
+  summary: 'Niko had a fund. His hallmate Karim didn\'t, and got the same fever the same week. Two ways Karim could have found $280: a 5-minute loan, or a calmer route. Side by side.',
   minutes: 11,
   outcomes: [
     'Compare ways to borrow in an emergency',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Kwame\'s GH₵280',
+      title: 'Karim\'s $280',
       before: {
         label: 'The 5-minute loan',
-        text: 'Taps the ad at 7 a.m. from the clinic queue\nGets GH₵300 in minutes\nRepays GH₵360 in 30 days\nGives the app access to his contacts\nMisses the date by a week: late fees, and messages to his contacts',
+        text: 'Taps the ad at 7 a.m. from the clinic queue\nGets $300 in minutes\nRepays $360 in 30 days\nGives the app access to his contacts\nMisses the date by a week: late fees, and messages to his contacts',
       },
       after: {
         label: 'The calmer route',
-        text: 'Asks the clinic if the bill can be paid in two parts: yes\nCalls his older sister: GH₵200, to repay GH₵50 a month, no fee\nAsks the school\'s student support office: a small hardship grant for medical costs\nWrites down who he owes and when\nStarts a GH₵20-a-week emergency fund once he\'s well',
+        text: 'Asks the clinic if the bill can be paid in two parts: yes\nCalls his older sister: $200, to repay $50 a month, no fee\nAsks the school\'s student support office: a small hardship grant for medical costs\nWrites down who he owes and when\nStarts a $20-a-week emergency fund once he\'s well',
       },
       notes: [
         'Many clinics, landlords and schools will agree a payment plan if you ask early and honestly.',
@@ -37,12 +37,12 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kwame\'s choices.',
+    scenario: 'Karim\'s choices.',
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Borrow GH₵300, repay GH₵360. What\'s the cost?',
-        answers: ['60', 'GH₵60', '60 cedis'],
+        prompt: 'Borrow $300, repay $360. What\'s the cost?',
+        answers: ['60', '$60'],
         placeholder: 'A number',
       },
       {
@@ -64,11 +64,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'Kwame says asking his sister is embarrassing. The app is easier.',
-        prompt: 'Efua\'s best reply?',
+        message: 'Karim says asking his sister is embarrassing. The app is easier.',
+        prompt: 'Emma\'s best reply?',
         options: [
           { text: 'He\'s right, family is complicated.', why: 'Sometimes. But a clear, honest ask usually goes better than people fear.' },
-          { text: 'Easier for five minutes. Then GH₵60 in fees and messages to his contacts if he\'s late. His sister would rather be asked.' },
+          { text: 'Easier for five minutes. Then $60 in fees and messages to his contacts if he\'s late. His sister would rather be asked.' },
           { text: 'He should just suffer.', why: 'He needs treatment. There are better ways to pay.' },
         ],
         answer: 1,
@@ -101,29 +101,29 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which part of Kwame\'s family loan could damage the relationship?',
+        prompt: 'Which part of Karim\'s family loan could damage the relationship?',
         lines: [
-          'GH₵200 from his sister.',
-          'Repay GH₵50 a month.',
+          '$200 from his sister.',
+          'Repay $50 a month.',
           'No dates agreed: "I\'ll pay when I can."',
         ],
         bug: 2,
-        fix: 'Repay GH₵50 on the 5th of each month for 4 months.',
+        fix: 'Repay $50 on the 5th of each month for 4 months.',
         explanation: 'Vague family loans cause most of the hurt. Clear dates protect both of you.',
       },
       {
         kind: 'mcq',
-        prompt: 'What\'s the lesson for Kwame after he recovers?',
+        prompt: 'What\'s the lesson for Karim after he recovers?',
         options: [
           { text: 'Never get ill', why: 'Not in anyone\'s control.' },
-          { text: 'Start a small emergency fund, even GH₵20 a week' },
+          { text: 'Start a small emergency fund, even $20 a week' },
           { text: 'Keep the loan app for next time', why: 'Better to need it never.' },
         ],
         answer: 1,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kwame saves GH₵20 a week. How long to reach GH₵300? (Weeks.)',
+        prompt: 'Karim saves $20 a week. How long to reach $300? (Weeks.)',
         answers: ['15', 'fifteen', '15 weeks'],
         placeholder: 'A number',
       },

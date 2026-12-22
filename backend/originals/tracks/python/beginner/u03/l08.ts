@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Computers count in twos',
-      html: '<p>Try writing one third as a decimal: 0.3333... It never ends, so you stop somewhere and accept a tiny error. Computers have the same problem, but in <strong>binary</strong> (base 2) instead of base 10. In binary, even 0.1 never ends.</p><p>So a float stores the nearest value it can, using a standard called <strong>IEEE 754</strong> that almost every computer and language shares. Usually the difference is invisible. Sometimes it shows: <code>0.1 + 0.2</code> is <code>0.30000000000000004</code>, and <code>0.1 + 0.2 == 0.3</code> is <code>False</code>.</p><p>For most things (a distance, a temperature) the error is far too small to matter. For <strong>money</strong> it\'s different: thousands of tiny errors can add up, and an amount that is "almost" 0.30 can fail a check that it equals 0.30. That\'s why accounting systems often store money as <strong>whole numbers of the smallest unit</strong>, like kobo. Next lesson, Ada does exactly that.</p>',
+      html: '<p>Try writing one third as a decimal: 0.3333... It never ends, so you stop somewhere and accept a tiny error. Computers have the same problem, but in <strong>binary</strong> (base 2) instead of base 10. In binary, even 0.1 never ends.</p><p>So a float stores the nearest value it can, using a standard called <strong>IEEE 754</strong> that almost every computer and language shares. Usually the difference is invisible. Sometimes it shows: <code>0.1 + 0.2</code> is <code>0.30000000000000004</code>, and <code>0.1 + 0.2 == 0.3</code> is <code>False</code>.</p><p>For most things (a distance, a temperature) the error is far too small to matter. For <strong>money</strong> it\'s different: thousands of tiny errors can add up, and an amount that is "almost" 0.30 can fail a check that it equals 0.30. That\'s why accounting systems often store money as <strong>whole numbers of the smallest unit</strong>, like cents. Next lesson, Ada does exactly that.</p>',
     },
     {
       kind: 'tryIt',
       title: 'See it for yourself',
       caption: 'Run it. The last line shows the safer way to compare.',
-      code: 'print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(round(0.1 + 0.2, 2) == 0.3)\n\n# In kobo, there is no problem:\nprint(10 + 20 == 30)\n',
+      code: 'print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\nprint(round(0.1 + 0.2, 2) == 0.3)\n\n# In cents, there is no problem:\nprint(10 + 20 == 30)\n',
       challenge: 'Try print(1.1 * 3). Is it exactly 3.3?',
     },
   ],
@@ -67,17 +67,17 @@ const lesson: OriginalLesson = {
         prompt: 'Exact, or might be slightly off?',
         groups: ['Exact', 'Might be slightly off'],
         items: [
-          { text: '10 + 20 (kobo, ints)', group: 0 },
+          { text: '10 + 20 (cents, ints)', group: 0 },
           { text: '0.1 + 0.2 (floats)', group: 1 },
-          { text: '330000 // 7', group: 0 },
+          { text: '3300 // 7', group: 0 },
           { text: '1.1 * 3', group: 1 },
         ],
       },
       {
         kind: 'writeCode',
-        prompt: 'Add the two fees in kobo (10 and 20) and print whether they equal 30',
-        starter: 'fee_a = 10  # kobo\nfee_b = 20  # kobo\n',
-        solution: 'fee_a = 10  # kobo\nfee_b = 20  # kobo\nprint(fee_a + fee_b == 30)\n',
+        prompt: 'Add the two fees in cents (10 and 20) and print whether they equal 30',
+        starter: 'fee_a = 10  # cents\nfee_b = 20  # cents\n',
+        solution: 'fee_a = 10  # cents\nfee_b = 20  # cents\nprint(fee_a + fee_b == 30)\n',
         hint: 'print(fee_a + fee_b == 30)',
         checks: [{ message: 'Print True', outputEquals: 'True' }],
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['IEEE 754', 'The standard for storing floats'],
           ['Binary', 'Counting in base 2'],
-          ['Kobo', 'Money as whole numbers'],
+          ['Cents', 'Money as whole numbers'],
         ],
       },
       {
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Never use floats.', why: 'They\'re fine for most things.' },
           { text: 'It doesn\'t matter.', why: 'For money it can.' },
-          { text: 'Use them for measurements. For money that must add up exactly, use whole kobo, or round carefully.' },
+          { text: 'Use them for measurements. For money that must add up exactly, use whole cents, or round carefully.' },
         ],
         answer: 2,
       },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Have you ever seen a total that was off by a kobo or a cent (a bill, a bank statement)? What might have caused it?',
+    prompt: 'Have you ever seen a total that was off by a cent or two (a bill, a bank statement)? What might have caused it?',
     starters: ['I saw...', 'It might have been...'],
   },
   deepen: {

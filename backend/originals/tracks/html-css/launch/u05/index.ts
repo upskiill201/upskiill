@@ -33,8 +33,8 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: 'Launch night',
   marker: 'Launch night',
-  story: 'The end-of-year show is tonight, and tomorrow Kofi leaves for uni. He wants to relaunch the whole site at midnight, from the stage.',
-  goal: 'Check, tidy, back up and launch Mensah Beats v2.0 calmly, fix a live bug, keep it alive, and write up how you built it.',
+  story: 'The end-of-year show is tonight, and tomorrow Niko leaves for uni. He wants to relaunch the whole site at midnight, from the stage.',
+  goal: 'Check, tidy, back up and launch Mendes Beats v2.0 calmly, fix a live bug, keep it alive, and write up how you built it.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };
 

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Extreme anchors and the flinch',
-  summary: '£28,000 and a sharp intake of breath. Both are designed to make £48,000 feel ridiculous. Grace sends Arjun the research on extreme first offers, and how to stop one from setting the deal.',
+  summary: '$28,000 and a sharp intake of breath. Both are designed to make $48,000 feel ridiculous. Grace sends Arjun the research on extreme first offers, and how to stop one from setting the deal.',
   minutes: 12,
   outcomes: [
     'Recognise an extreme anchor and a flinch',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Why extreme numbers work, and how to stop them',
-      html: '<p>First offers pull the final deal towards them. That\'s anchoring, and it works even when the first number is extreme. In Galinsky and Mussweiler\'s research, first offers strongly predicted final prices.</p><p>The <strong>flinch</strong> is the anchor\'s partner: a gasp, a "wow", a long silence when you name your price. It\'s designed to make you doubt yourself and drop the price before they\'ve even countered.</p><p><strong>Three answers:</strong></p><ul><li><strong>Don\'t move after a flinch.</strong> Stay quiet or say, "It reflects 16 weeks of work for three people." Then stop.</li><li><strong>Counter-anchor quickly.</strong> Put your number and reasons back on the table, so theirs isn\'t the only one.</li><li><strong>Don\'t negotiate from their number.</strong> Don\'t say "£28,000 is too low, how about £40,000?". Say "Let\'s look at what the app needs to do, and what that costs."</li></ul><p>Galinsky also found that thinking about <em>your own</em> goal and the other side\'s <em>alternatives</em> weakens an anchor\'s pull. Harlow &amp; Finch\'s alternative: find another agency and miss the spring sale.</p>',
+      html: '<p>First offers pull the final deal towards them. That\'s anchoring, and it works even when the first number is extreme. In Galinsky and Mussweiler\'s research, first offers strongly predicted final prices.</p><p>The <strong>flinch</strong> is the anchor\'s partner: a gasp, a "wow", a long silence when you name your price. It\'s designed to make you doubt yourself and drop the price before they\'ve even countered.</p><p><strong>Three answers:</strong></p><ul><li><strong>Don\'t move after a flinch.</strong> Stay quiet or say, "It reflects 16 weeks of work for three people." Then stop.</li><li><strong>Counter-anchor quickly.</strong> Put your number and reasons back on the table, so theirs isn\'t the only one.</li><li><strong>Don\'t negotiate from their number.</strong> Don\'t say "$28,000 is too low, how about $40,000?". Say "Let\'s look at what the app needs to do, and what that costs."</li></ul><p>Galinsky also found that thinking about <em>your own</em> goal and the other side\'s <em>alternatives</em> weakens an anchor\'s pull. Harlow &amp; Finch\'s alternative: find another agency and miss the spring sale.</p>',
     },
     {
       kind: 'callout',
@@ -42,15 +42,15 @@ const lesson: OriginalLesson = {
         groups: ['Good', 'Not'],
         items: [
           { text: '"Let\'s look at what the app needs and what that costs."', group: 0 },
-          { text: '"£28,000 is low. How about £40,000?"', group: 1 },
+          { text: '"$28,000 is low. How about $40,000?"', group: 1 },
           { text: '"Our quote reflects 16 weeks for three people."', group: 0 },
-          { text: '"OK, let\'s meet in the middle at £38,000."', group: 1 },
+          { text: '"OK, let\'s meet in the middle at $38,000."', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'joel',
-        message: 'He gasped at £48,000! Should we drop it?',
+        message: 'He gasped at $48,000! Should we drop it?',
         prompt: "Grace's best reply?",
         options: [
           { text: 'A gasp isn\'t a reason. Did he say what was wrong with the scope? No. So nothing has changed.' },
@@ -70,8 +70,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The middle of £28,000 and £48,000, in pounds?',
-        answers: ['38000', '38,000', '£38,000'],
+        prompt: 'The middle of $28,000 and $48,000, in dollars?',
+        answers: ['38000', '38,000', '$38,000'],
         placeholder: 'A number',
       },
       {
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is "meeting in the middle" at £38,000 a problem here?',
+        prompt: 'Why is "meeting in the middle" at $38,000 a problem here?',
         options: [
           { text: 'The middle is always unfair', why: 'It\'s unfair here because their start was extreme.' },
           { text: 'It isn\'t a problem', why: 'An extreme anchor drags the middle down.' },
@@ -97,12 +97,12 @@ const lesson: OriginalLesson = {
         lines: [
           'Stay quiet if he flinches again.',
           'Explain the 16 weeks and three people once.',
-          'Offer £33,000 as a step up from £28,000.',
+          'Offer $33,000 as a step up from $28,000.',
           'Ask what the app must do for the spring sale.',
         ],
         bug: 2,
         fix: 'Talk about scope and price together.',
-        explanation: '"A step up from £28,000" accepts their anchor.',
+        explanation: '"A step up from $28,000" accepts their anchor.',
       },
       {
         kind: 'typeAnswer',

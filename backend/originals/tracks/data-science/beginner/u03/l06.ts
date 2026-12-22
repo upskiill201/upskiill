@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'A rate in one line',
-  summary: '3 weeks to Kamau. To compare groups, Zanele needs a late rate she can compute for any slice of the data. Tey shows her a trick data people use every day: the average of True and False is a percentage.',
+  summary: '3 weeks to Berg. To compare groups, Yuna needs a late rate she can compute for any slice of the data. Tey shows her a trick data people use every day: the average of True and False is a percentage.',
   minutes: 11,
   outcomes: [
     'Turn yes/no into True/False with ==',
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'Why turn yes/no into True/False? It already says yes.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Because yes is wrong.', why: 'Nothing\'s wrong with yes. True/False just does maths.' },
           { text: 'It looks nicer.', why: 'It\'s about maths, not looks.' },

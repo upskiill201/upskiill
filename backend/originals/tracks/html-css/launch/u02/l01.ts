@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Make it feel alive',
-  summary: 'Efua says the site is clean but "still, like a poster on a wall". Kofi\'s answer: make everything spin, bounce and slide. Miracle has a different idea: motion that tells people something.',
+  summary: 'Emma says the site is clean but "still, like a poster on a wall". Niko\'s answer: make everything spin, bounce and slide. Miracle has a different idea: motion that tells people something.',
   minutes: 11,
   outcomes: ['Explain what motion on a website is for', 'Change a link\'s look when the pointer is over it with :hover', 'Keep motion small and purposeful'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'One week to uni',
       beats: [
-        { speaker: 'narrator', text: 'One week to uni. The booking form works. Efua scrolls the site: "It\'s good. It\'s just... still. Like a poster on a wall."' },
+        { speaker: 'narrator', text: 'One week to uni. The booking form works. Emma scrolls the site: "It\'s good. It\'s just... still. Like a poster on a wall."' },
         { speaker: 'kofi', text: 'Spinning covers! Bouncing buttons! The logo flies in from the side!' },
         { speaker: 'miracle', text: 'Or: when you point at something you can press, it reacts. Motion should tell people something, not just shout.' },
       ],
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>In this chapter:</strong> hover and focus, smooth transitions, moving and scaling with transform, keyframe animations, a gig countdown that pulses (gently), and respecting people who turn motion off. The climax: Mensah Beats v1.7, a site that feels alive without making anyone dizzy.</p>',
+      html: '<p><strong>In this chapter:</strong> hover and focus, smooth transitions, moving and scaling with transform, keyframe animations, a gig countdown that pulses (gently), and respecting people who turn motion off. The climax: Mendes Beats v1.7, a site that feels alive without making anyone dizzy.</p>',
     },
   ],
   apply: {

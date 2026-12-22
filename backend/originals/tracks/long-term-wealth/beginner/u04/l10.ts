@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'A bad week',
       beats: [
-        { speaker: 'emmanuel', text: 'Raise! ₦450,000 to ₦600,000. And look, I\'m pre-approved for a car.' },
-        { speaker: 'miracle', text: 'Congratulations. Before anything else: where does the ₦150,000 go?' },
+        { speaker: 'emmanuel', text: 'Raise! $4,500 to $6,000. And look, I\'m pre-approved for a car.' },
+        { speaker: 'miracle', text: 'Congratulations. Before anything else: where does the $1,500 go?' },
         { speaker: 'narrator', text: 'Thursday. Markets fall hard. Miracle\'s long-term pot is down 15% in a month. Her screen is red.' },
         { speaker: 'narrator', text: 'Friday. A photo from Dad on WhatsApp: his retirement letter. The monthly pension is much smaller than he was told, and the first payment may be late.' },
         { speaker: 'miracle', text: 'My investments are falling, Dad\'s pension is shrinking, and my uncle has just asked to borrow money. What do I do first?' },
@@ -23,27 +23,27 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter 4 challenge: Emmanuel, 26. Take-home up from ₦450,000 to ₦600,000. Saves ₦30,000 now. Must-haves ₦280,000. A ₦9 million car loan offer at 28%. He also earns about ₦120,000 a month from design.',
+    scenario: 'Chapter 4 challenge: Emmanuel, 26. Take-home up from $4,500 to $6,000. Saves $300 now. Must-haves $2,800. A $90,000 car loan offer at 28%. He also earns about $1,200 a month from design.',
     items: [
       {
         kind: 'typeAnswer',
         prompt: 'How big is Emmanuel\'s raise?',
-        answers: ['150000', '150,000', '₦150,000', '₦150000'],
+        answers: ['1500', '1,500', '$1,500', '$1500'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
         prompt: 'Using Miracle\'s rule, how much of the raise goes to future Emmanuel?',
-        answers: ['75000', '75,000', '₦75,000', '₦75000'],
+        answers: ['750', '$750'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'With the raise rule and half his design income, how much does Emmanuel save a month? (₦30,000 + ₦75,000 + ₦60,000)',
+        prompt: 'With the raise rule and half his design income, how much does Emmanuel save a month? ($300 + $750 + $600)',
         options: [
-          { text: '₦105,000', why: 'Add the ₦60,000 from design too.' },
-          { text: '₦30,000', why: 'That\'s his old amount.' },
-          { text: '₦165,000' },
+          { text: '$1,050', why: 'Add the $600 from design too.' },
+          { text: '$300', why: 'That\'s his old amount.' },
+          { text: '$1,650' },
         ],
         answer: 2,
       },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         groups: ['Grows the gap', 'Shrinks it'],
         items: [
           { text: 'Half the raise saved on payday', group: 0 },
-          { text: 'The ₦9 million car loan', group: 1 },
+          { text: 'The $90,000 car loan', group: 1 },
           { text: 'Half the design income saved', group: 0 },
         ],
       },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each Chapter 4 idea to Emmanuel\'s situation.',
         pairs: [
-          ['Half the raise', '₦75,000 to future him'],
+          ['Half the raise', '$750 to future him'],
           ['Status debt', 'The car loan'],
           ['Growing the top line', 'His design work'],
           ['Savings rate', 'Saved ÷ take-home'],
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A ₦2,000,000 pot falls 15%. What\'s it worth now?',
-        answers: ['1700000', '1,700,000', '₦1,700,000', '₦1700000'],
+        prompt: 'A $20,000 pot falls 15%. What\'s it worth now?',
+        answers: ['17000', '17,000', '$17,000', '$17000'],
         placeholder: 'A number',
       },
       {

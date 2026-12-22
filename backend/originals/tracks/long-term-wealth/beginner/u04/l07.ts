@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         { tey: 'The gap has two sides. Spending less helps, but there\'s a floor. Earning more has much more room. For most people, the biggest driver of income is skills. Want the three ways income grows?', replies: ['Yes.'] },
         { tey: 'One: get better at your main work. A skill that makes you more valuable can raise your pay for the rest of your career. Miracle\'s evening course in data analysis is exactly that.', replies: ['And two?'] },
         { tey: 'Two: a side income that uses a skill you already have. Emmanuel is good at design; a few small paid projects a month is real money. Keep it legal, declare it for tax, and don\'t let it hurt your main job.', replies: ['And three?'] },
-        { tey: 'Three: move to where your skills are paid more, a better-paying role, team or company, when the time is right. Like Miracle\'s honest talk with Folake.', replies: ['What about side hustles online?'] },
+        { tey: 'Three: move to where your skills are paid more, a better-paying role, team or company, when the time is right. Like Miracle\'s honest talk with Freya.', replies: ['What about side hustles online?'] },
         { tey: 'Careful. Anything that asks you to pay to join, recruit others, or promises big money for little work is usually a scam or a pyramid scheme. Real side income comes from doing work people pay for.', replies: ['And the extra money?'] },
         { tey: 'Same rule as a raise: half to future you, automatically. Otherwise more income just becomes more spending.' },
       ],
@@ -47,9 +47,9 @@ const lesson: OriginalLesson = {
         groups: ['Real side income', 'Warning sign'],
         items: [
           { text: 'Paid design projects for small businesses', group: 0 },
-          { text: '"Pay ₦50,000 to join, then recruit two friends"', group: 1 },
+          { text: '"Pay $500 to join, then recruit two friends"', group: 1 },
           { text: 'Weekend tutoring', group: 0 },
-          { text: '"Earn ₦500,000 a week from your phone, no skills needed"', group: 1 },
+          { text: '"Earn $5,000 a week from your phone, no skills needed"', group: 1 },
         ],
       },
       {
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emmanuel',
-        message: 'A guy online says pay ₦50,000 for his course and I\'ll make ₦1 million a month recruiting people.',
+        message: 'A guy online says pay $500 for his course and I\'ll make $10,000 a month recruiting people.',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Try it, you might get lucky.', why: 'Most people in these schemes lose money.' },
@@ -95,8 +95,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Emmanuel earns ₦120,000 a month from design and saves half. How much does he save in a year?',
-        answers: ['720000', '720,000', '₦720,000', '₦720000'],
+        prompt: 'Emmanuel earns $1,200 a month from design and saves half. How much does he save in a year?',
+        answers: ['7200', '7,200', '$7,200', '$7200'],
         placeholder: 'A number',
       },
       {

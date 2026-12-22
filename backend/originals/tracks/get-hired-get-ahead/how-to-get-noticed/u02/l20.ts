@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 1 · Chapter 2 · Lesson 20 — Chapter Challenge: the Njangi Tracker case study. */
+/** Level 1 · Chapter 2 · Lesson 20 — Chapter Challenge: the Club Tracker case study. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: the Njangi Tracker',
-  summary: 'The tracker works for two groups now: 12 women in his mum\'s njangi and 30 at church. Tonight Clinton writes the case study that goes at the top of his portfolio, the one Brenda will see. Everything from this chapter, in one piece.',
+  title: 'Chapter Challenge: the Club Tracker',
+  summary: 'The tracker works for two groups now: 12 women in his mum\'s savings club and 30 at church. Tonight Clinton writes the case study that goes at the top of his portfolio, the one Brenda will see. Everything from this chapter, in one piece.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Write a complete, honest case study', 'Lead with the problem and a measurable result', 'Protect people\'s privacy and credit help honestly'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Top of the portfolio',
       beats: [
-        { speaker: 'narrator', text: 'Friday night. Six months to graduation next week. The Njangi Tracker is used by two groups: his mum\'s njangi (12 members) and the church women\'s group (30).' },
-        { speaker: 'narrator', text: 'His mum walks past his desk. "Do you know, now even Mama Bih pays on time?"' },
+        { speaker: 'narrator', text: 'Friday night. Six months to graduation next week. The Club Tracker is used by two groups: his mum\'s savings club (12 members) and the church women\'s group (30).' },
+        { speaker: 'narrator', text: 'His mum walks past his desk. "Do you know, now even Mama Bea pays on time?"' },
         { speaker: 'miracle', text: 'That\'s your result. Now write it like a professional. Problem first, numbers, no names, what you learned. One minute to read.' },
         { speaker: 'tey', text: 'Everything from this chapter in one write-up. Let\'s build the case study.' },
       ],
@@ -24,13 +24,13 @@ const lesson: OriginalLesson = {
       title: 'The kit so far',
       steps: [
         { title: 'Piece 1 (Chapter 1)', body: 'A skills inventory: every skill with proof, and a two-sentence answer to "What can you do?"' },
-        { title: 'Piece 2 (tonight)', body: 'The Njangi Tracker case study: proof you can see, with real users and a result.' },
+        { title: 'Piece 2 (tonight)', body: 'The Club Tracker case study: proof you can see, with real users and a result.' },
         { title: 'Next chapter', body: 'The CV that gets read. Miracle gives Clinton\'s first CV seven seconds, and he learns why that\'s all it gets.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: write the Njangi Tracker case study.',
+    scenario: 'Chapter Challenge: write the Club Tracker case study.',
     items: [
       {
         kind: 'mcq',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
         prompt: 'Step 1: pick the title.',
         options: [
           { text: '"Project 1"', why: 'Says nothing.' },
-          { text: '"Njangi Tracker: no more \'I already paid\'"' },
+          { text: '"Club Tracker: no more \'I already paid\'"' },
           { text: '"React and PostgreSQL App"', why: 'Tools, not the benefit.' },
         ],
         answer: 1,
@@ -46,12 +46,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Step 2: put the case study in order.',
-        lines: ['Title: Njangi Tracker: no more "I already paid"', 'Problem: a 12-member savings group argued monthly about payments', 'What I did: asked three members, built a one-page tracker', 'Result: zero disputes at the first meeting; now used by a second group of 30', 'What I learned: build the useful part first; ask users sooner', 'Built with: React, a simple database'],
+        lines: ['Title: Club Tracker: no more "I already paid"', 'Problem: a 12-member savings group argued monthly about payments', 'What I did: asked three members, built a one-page tracker', 'Result: zero disputes at the first meeting; now used by a second group of 30', 'What I learned: build the useful part first; ask users sooner', 'Built with: React, a simple database'],
       },
       {
         kind: 'findBug',
         prompt: 'Step 3: tap the line that breaks privacy.',
-        lines: ['A 12-member savings group in Buea.', 'Screenshot: Members 1 to 12, amounts changed.', 'Mama Bih (677 123 456) was always late.'],
+        lines: ['A 12-member savings group in Eugene.', 'Screenshot: Members 1 to 12, amounts changed.', 'Mama Bea (541 555 0142) was always late.'],
         bug: 2,
         explanation: 'A real person\'s name, phone number and a judgement about her. Keep members anonymous.',
       },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Step 10: Brenda sees it.',
         from: 'brenda',
-        message: 'I saw your Njangi Tracker on LinkedIn. Our whole company exists because njangi books get lost. Applications open in three months. Please apply.',
+        message: 'I saw your Club Tracker on LinkedIn. Our whole company exists because savings club books get lost. Applications open in three months. Please apply.',
         options: [
           { text: 'Thank you! I will. Could I ask what you\'d want to see on a graduate CV?' },
           { text: 'Can I skip the application?', why: 'Everyone applies. Ask what helps instead.' },
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Your career kit, piece 2',
     summary: 'Build the smallest version of your piece, measure the result, and write the case study: title, problem, what you did, result, what you learned, tools. Chapter 3 turns your inventory and this piece into a CV.',
   },
-  notes: 'Unit Challenge (playbook §8a.3). Climax per the outline: the Njangi Tracker case study; "now even Mama Bih pays on time". The LinkedIn mention is a forward hook to Chapter 5 (posting work on LinkedIn); Brenda\'s line is the fictional company\'s story. 42 users = 12 + 30. These exercises double as Jump ahead / placement questions.',
+  notes: 'Unit Challenge (playbook §8a.3). Climax per the outline: the Club Tracker case study; "now even Mama Bea pays on time". The LinkedIn mention is a forward hook to Chapter 5 (posting work on LinkedIn); Brenda\'s line is the fictional company\'s story. 42 users = 12 + 30. These exercises double as Jump ahead / placement questions.',
 };
 
 export default lesson;

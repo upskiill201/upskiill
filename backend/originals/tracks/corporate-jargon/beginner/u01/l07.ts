@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Zanele\'s update: "My spreadsheet work added significant value across the workstream." What should she add?',
+        prompt: 'Yuna\'s update: "My spreadsheet work added significant value across the workstream." What should she add?',
         options: [
           { text: 'More adjectives, like "hugely significant"', why: 'More promises, still no facts.' },
           { text: 'Nothing, it\'s perfect', why: 'Brian will ask "what does that mean?" Better to answer before he asks.' },

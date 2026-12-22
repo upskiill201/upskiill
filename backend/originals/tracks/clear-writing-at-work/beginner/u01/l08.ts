@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'One message, one purpose',
-  summary: 'Zanele\'s week-3 draft does four jobs: the result, a question for Emeka, a data problem for Felix, and a lunch invitation. Mrs Achieng shows her how to split it.',
+  summary: 'Yuna\'s week-3 draft does four jobs: the result, a question for Enzo, a data problem for Felix, and a lunch invitation. Mrs Petrova shows her how to split it.',
   minutes: 12,
   outcomes: [
     'Give each message one main purpose',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Zanele\'s week-3 draft, sent to everyone, does four jobs. Mrs Achieng splits it:</p><table><tr><th>Purpose</th><th>Reader</th><th>Subject line</th></tr><tr><td>Week-3 result</td><td>Mr Kamau</td><td>Saturday pilot, week 3: late deliveries at 21%</td></tr><tr><td>Request for Lagos data</td><td>Emeka</td><td>Lagos delivery data needed by Thursday</td></tr><tr><td>A data error to fix</td><td>Felix</td><td>Export bug: 14 orders missing dates</td></tr><tr><td>Team lunch</td><td>The team chat</td><td>(no email needed)</td></tr></table><p>Why split?</p><ul><li><strong>Readers act on the part about them.</strong> Mixed messages make everyone hunt for their bit.</li><li><strong>Requests get lost</strong> in a message about something else.</li><li><strong>Subject lines can only promise one thing.</strong></li></ul><p>One message, one purpose, one clear subject. Fewer readers, too: only the people who need it.</p>',
+      html: '<p>Yuna\'s week-3 draft, sent to everyone, does four jobs. Mrs Petrova splits it:</p><table><tr><th>Purpose</th><th>Reader</th><th>Subject line</th></tr><tr><td>Week-3 result</td><td>Mr Berg</td><td>Saturday pilot, week 3: late deliveries at 21%</td></tr><tr><td>Request for Denver data</td><td>Enzo</td><td>Denver delivery data needed by Thursday</td></tr><tr><td>A data error to fix</td><td>Felix</td><td>Export bug: 14 orders missing dates</td></tr><tr><td>Team lunch</td><td>The team chat</td><td>(no email needed)</td></tr></table><p>Why split?</p><ul><li><strong>Readers act on the part about them.</strong> Mixed messages make everyone hunt for their bit.</li><li><strong>Requests get lost</strong> in a message about something else.</li><li><strong>Subject lines can only promise one thing.</strong></li></ul><p>One message, one purpose, one clear subject. Fewer readers, too: only the people who need it.</p>',
     },
     {
       kind: 'callout',
@@ -29,8 +29,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the purpose to the reader.',
         pairs: [
-          ['Week-3 result', 'Mr Kamau'],
-          ['Lagos data request', 'Emeka'],
+          ['Week-3 result', 'Mr Berg'],
+          ['Denver data request', 'Enzo'],
           ['Export bug', 'Felix'],
           ['Team lunch', 'The team chat'],
         ],
@@ -56,9 +56,9 @@ const lesson: OriginalLesson = {
         prompt: 'One purpose, or mixed?',
         groups: ['One purpose', 'Mixed'],
         items: [
-          { text: 'Result for Mr Kamau only', group: 0 },
+          { text: 'Result for Mr Berg only', group: 0 },
           { text: 'Result + bug + lunch, to everyone', group: 1 },
-          { text: 'A data request for Emeka', group: 0 },
+          { text: 'A data request for Enzo', group: 0 },
           { text: 'An update with five unrelated asks', group: 1 },
         ],
       },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'Four emails instead of one? That feels like spamming people.',
-        prompt: "Mrs Achieng's best reply?",
+        prompt: "Mrs Petrova's best reply?",
         options: [
           { text: 'Each person gets one short email about them, instead of one long email mostly about others. That\'s less noise, not more.' },
           { text: 'Yes, send one long one.', why: 'Each reader hunts for their part.' },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of the email to Mr Kamau doesn\'t belong?',
+        prompt: 'Which line of the email to Mr Berg doesn\'t belong?',
         lines: [
           'Week 3: late deliveries at 21%.',
           'No decision needed this week.',

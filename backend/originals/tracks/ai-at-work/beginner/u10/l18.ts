@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which item in Tolu\'s version is wrong?',
+        prompt: 'Which item in Toni\'s version is wrong?',
         lines: [
           'Check whose data it is',
           'Scan for never-paste items',
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What should happen with an urgent request for money that seems to come from Tobi?',
+        prompt: 'What should happen with an urgent request for money that seems to come from Toby?',
         options: [
           { text: 'Pay if it sounds like him', why: 'Voices can be faked.' },
           { text: 'Reply to the message', why: 'Use a known channel.' },

@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
         groups: ['Good', 'Not good'],
         items: [
           { text: 'The team channel', group: 0 },
-          { text: 'A 1:1 with Ngozi', group: 0 },
+          { text: 'A 1:1 with Naomi', group: 0 },
           { text: 'A rant on public social media about colleagues', group: 1 },
           { text: 'The team demo', group: 0 },
         ],

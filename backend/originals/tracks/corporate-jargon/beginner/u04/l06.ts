@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Softeners that don\'t make you sound weak',
-  summary: 'After Mrs Achieng\'s lesson, Remi overcorrects. His next email says "I just wanted to perhaps possibly ask if maybe..." Professional English is not the same as complicated English.',
+  summary: 'After Mrs Petrova\'s lesson, Remi overcorrects. His next email says "I just wanted to perhaps possibly ask if maybe..." Professional English is not the same as complicated English.',
   minutes: 11,
   outcomes: [
     'Bust the myths about what sounds professional',

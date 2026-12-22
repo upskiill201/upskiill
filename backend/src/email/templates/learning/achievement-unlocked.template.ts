@@ -1,11 +1,5 @@
 import { BaseEmailData, RenderedEmail } from '../../types';
-import {
-  ctaButton,
-  escapeHtml,
-  paragraph,
-  renderLayout,
-  safeName,
-} from '../shared';
+import { ctaButton, escapeHtml, lessonCard, paragraph, renderEmail, safeName } from '../shared';
 
 export interface AchievementUnlockedData extends BaseEmailData {
   achievementName: string;
@@ -13,25 +7,23 @@ export interface AchievementUnlockedData extends BaseEmailData {
   profileUrl: string;
 }
 
-export function renderAchievementUnlockedEmail(
-  data: AchievementUnlockedData,
-): RenderedEmail {
-  const name = safeName(data.firstName);
-  const achievement = escapeHtml(data.achievementName);
-  const bodyHtml = `
-    ${paragraph(`Okay, look at you, ${name}.`)}
-    ${paragraph(`You just unlocked <strong>${achievement}</strong>.`)}
-    ${paragraph(escapeHtml(data.achievementDescription))}
-    ${ctaButton('View your achievement', data.profileUrl)}
-  `;
-
-  return {
-    subject: `You unlocked ${data.achievementName} 🎉`,
-    html: renderLayout({
-      bodyHtml,
-      preheader: `New achievement: ${data.achievementName}`,
-      unsubscribeUrl: data.unsubscribeUrl,
-      preferencesUrl: data.preferencesUrl,
-    }),
-  };
+export function renderAchievementUnlockedEmail(data: AchievementUnlockedData): RenderedEmail {
+  return renderEmail({
+    subject: `You unlocked ${data.achievementName}`,
+    preheader: 'It’s on your profile. Go and look at it.',
+    scene: 'award',
+    headline: `Okay, look at you, ${safeName(data.firstName)}`,
+    unsubscribeUrl: data.unsubscribeUrl,
+    preferencesUrl: data.preferencesUrl,
+    bodyHtml: `
+      ${lessonCard({
+        label: 'New achievement',
+        title: escapeHtml(data.achievementName),
+        sub: escapeHtml(data.achievementDescription),
+        icon: 'trophy',
+      })}
+      ${paragraph('You earned this one. It’s on your profile now, where everybody can see it. I made sure.')}
+      ${ctaButton('See my achievement', data.profileUrl)}
+    `,
+  });
 }

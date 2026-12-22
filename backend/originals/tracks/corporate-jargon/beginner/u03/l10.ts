@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thursday, 11:00 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'Finance\'s meeting room. Wanjiku, two people from the CFO\'s team, Emeka on the screen, and Remi, holding his KPI slide like a shield.' },
+        { speaker: 'narrator', text: 'Finance\'s meeting room. Ingrid, two people from the CFO\'s team, Enzo on the screen, and Remi, holding his KPI slide like a shield.' },
         { speaker: 'wanjiku', text: 'Headline: revenue is up 8% YoY, but courier costs are 20% over budget, so the delivery P&L is in the red this quarter. Thin margins. The question is ROI on the new courier.' },
         { speaker: 'emeka', text: 'And our OKR says 85% on-time by Q4. Financial Q4, before anyone asks.' },
         { speaker: 'narrator', text: 'Everyone turns to Remi. "You built the KPI slide. What does on-time delivery look like now?"' },
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Decode Wanjiku\'s headline.',
+        prompt: 'Decode Ingrid\'s headline.',
         pairs: [
           ['Over budget', 'Spent more than planned'],
           ['P&L', 'Profit and loss'],
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Emeka says "Financial Q4". Synergix\'s year runs July to June. Which months?',
+        prompt: 'Enzo says "Financial Q4". Synergix\'s year runs July to June. Which months?',
         options: [
           { text: 'October to December', why: 'That\'s calendar Q4.' },
           { text: 'January to March', why: 'That\'s Synergix\'s Q3.' },
@@ -116,14 +116,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Remi explains the meeting to Zanele in plain words.',
+        prompt: 'Remi explains the meeting to Yuna in plain words.',
         template: 'We\'re earning [[1]] than last year, but spending too much on [[2]], so the delivery team is [[3]] money.',
         blanks: [['more'], ['couriers'], ['losing']],
         distractors: ['less', 'making'],
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Wanjiku\'s money story in order.',
+        prompt: 'Put Ingrid\'s money story in order.',
         lines: ['Revenue went up.', 'Courier costs went up faster.', 'So profit went down.', 'So: was the new courier worth it? (ROI)'],
       },
       {

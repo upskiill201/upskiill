@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>It can mean spending more.</strong> Ada\'s number-two value is growth. She spends ₦15,000 on it. Lucía\'s question: "If design matters this much, should you spend more on it, and less on things that don\'t matter at all?"</p><p>After Mexico, Ada plans to add a ₦10,000-a-month online design course. Paid for by cutting things that score 2.</p>',
+      html: '<p><strong>It can mean spending more.</strong> Ada\'s number-two value is growth. She spends $150 on it. Lucía\'s question: "If design matters this much, should you spend more on it, and less on things that don\'t matter at all?"</p><p>After Mexico, Ada plans to add a $100-a-month online design course. Paid for by cutting things that score 2.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Ruthless where it doesn\'t matter.</strong> Ada doesn\'t care about brand-name toiletries, the latest phone or random online "finds". So those get the cheapest version that works. No guilt, no debate.</p><p><strong>Everyone\'s list is different.</strong> Ngozi spends lavishly on fabric and good scissors, and nothing on rides. Lucía spends on food and flights, and wears the same three jackets.</p>',
+      html: '<p><strong>Ruthless where it doesn\'t matter.</strong> Ada doesn\'t care about brand-name toiletries, the latest phone or random online "finds". So those get the cheapest version that works. No guilt, no debate.</p><p><strong>Everyone\'s list is different.</strong> Naomi spends lavishly on fabric and good scissors, and nothing on rides. Lucía spends on food and flights, and wears the same three jackets.</p>',
     },
     {
       kind: 'check',
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each person to where they spend lavishly.',
         pairs: [
-          ['Ngozi', 'Fabric and good scissors'],
+          ['Naomi', 'Fabric and good scissors'],
           ['Lucía', 'Food and flights'],
           ['Ada', 'Family, design and travel'],
         ],
@@ -92,8 +92,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada adds a ₦10,000 design course and cuts ₦25,000 of online shopping. Net change in spending?',
-        answers: ['15000', '15,000', '₦15,000', '₦15000', '-15000', '−15000'],
+        prompt: 'Ada adds a $100 design course and cuts $250 of online shopping. Net change in spending?',
+        answers: ['150', '$150', '-150', '−150'],
         placeholder: 'A number (how much less)',
       },
       {
@@ -110,9 +110,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is Ngozi\'s list different from Ada\'s?',
+        prompt: 'Why is Naomi\'s list different from Ada\'s?',
         options: [
-          { text: 'Ngozi is wrong', why: 'Her values fit her life.' },
+          { text: 'Naomi is wrong', why: 'Her values fit her life.' },
           { text: 'Everyone values different things' },
           { text: 'They earn different amounts', why: 'Values, not income, shape the list.' },
         ],
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
     title: 'A conscious spending plan',
     summary: 'Sethi\'s "conscious spending plan" splits money into fixed costs, investments, savings and guilt-free spending, and asks you to spend the guilt-free part on what you love. The details differ from Teyro\'s approach; the idea is the same.',
   },
-  notes: 'Sethi, R. (2009/2019). I Will Teach You to Be Rich. Paraphrased, not quoted. Ada plans a ₦10,000/month online course after Mexico (not counted in the 6-month numbers).',
+  notes: 'Sethi, R. (2009/2019). I Will Teach You to Be Rich. Paraphrased, not quoted. Ada plans a $100/month online course after Mexico (not counted in the 6-month numbers).',
 };
 
 export default lesson;

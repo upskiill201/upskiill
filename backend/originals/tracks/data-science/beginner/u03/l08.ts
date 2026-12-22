@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 8. Story: the Nairobi depot manager is upset. Counts vs rates; agg(["sum", "count", "mean"]). */
+/** Chapter 3 · Lesson 8. Story: the Toronto depot manager is upset. Counts vs rates; agg(["sum", "count", "mean"]). */
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Most late isn\'t worst',
-  summary: '3 weeks to Kamau. A draft slide leaks: "Nairobi depot: 74 late deliveries, more than Mombasa and Kisumu combined!" The Nairobi depot manager calls Emeka, furious. Nairobi also does almost as many deliveries as the other two put together.',
+  summary: '3 weeks to Berg. A draft slide leaks: "Toronto depot: 74 late deliveries, more than Sudbury and Kingston combined!" The Toronto depot manager calls Enzo, furious. Toronto also does almost as many deliveries as the other two put together.',
   minutes: 11,
   outcomes: [
     'Tell a count from a rate',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'The leaked slide, and the fair one',
       before: {
         label: 'Count only',
-        text: 'Nairobi: 74 late. Mombasa: 39. Kisumu: 22. "Nairobi is the problem depot."',
+        text: 'Toronto: 74 late. Sudbury: 39. Kingston: 22. "Toronto is the problem depot."',
       },
       after: {
         label: 'Count and rate',
-        text: 'Nairobi: 74 late of 198 (37%). Mombasa: 39 of 131 (30%). Kisumu: 22 of 71 (31%). Nairobi is a little worse, not dramatically. It\'s mostly just bigger.',
+        text: 'Toronto: 74 late of 198 (37%). Sudbury: 39 of 131 (30%). Kingston: 22 of 71 (31%). Toronto is a little worse, not dramatically. It\'s mostly just bigger.',
       },
       notes: [
         'A count grows with the size of the group. A rate (late divided by total) lets you compare groups of different sizes fairly.',
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'story',
       beats: [
-        { speaker: 'emeka', text: 'The Nairobi manager says, and I quote, "Who made this slide? Tell them we do half the company\'s deliveries."' },
+        { speaker: 'emeka', text: 'The Toronto manager says, and I quote, "Who made this slide? Tell them we do half the company\'s deliveries."' },
         { speaker: 'zanele', text: 'He\'s right. I made it, it was a draft, and it was unfair. The rate is 37%. I\'ll send him the fixed one.' },
       ],
     },
@@ -49,11 +49,11 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Nairobi has 74 late deliveries, Kisumu 22. Why can\'t you say Nairobi is three times worse?',
+        prompt: 'Toronto has 74 late deliveries, Kingston 22. Why can\'t you say Toronto is three times worse?',
         options: [
-          { text: 'Nairobi does almost three times as many deliveries' },
+          { text: 'Toronto does almost three times as many deliveries' },
           { text: 'The counts are wrong', why: 'The counts are right. They just aren\'t comparable.' },
-          { text: 'Kisumu is smaller, so it doesn\'t matter', why: 'It matters: you need rates to compare.' },
+          { text: 'Kingston is smaller, so it doesn\'t matter', why: 'It matters: you need rates to compare.' },
         ],
         answer: 0,
       },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nprint(df.groupby("depot")["is_late"].agg(["sum", "count", "mean"]))\n',
         hint: 'df.groupby("depot")["is_late"].agg(["sum", "count", "mean"])',
         checks: [
-          { message: 'Show Nairobi\'s 74 late of 198', outputIncludes: 'Nairobi 74 198' },
+          { message: 'Show Toronto\'s 74 late of 198', outputIncludes: 'Toronto 74 198' },
           { message: 'Use agg()', codeIncludes: 'agg(' },
         ],
       },
@@ -90,11 +90,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emeka',
-        message: 'The Nairobi manager is furious about the slide. What do I tell him?',
-        prompt: 'Zanele\'s best reply?',
+        message: 'The Toronto manager is furious about the slide. What do I tell him?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Tell him numbers don\'t lie.', why: 'These numbers misled. That\'s the problem.' },
-          { text: 'Tell him it was Felix.', why: 'Zanele made it. Owning it builds trust.' },
+          { text: 'Tell him it was Felix.', why: 'Yuna made it. Owning it builds trust.' },
           { text: 'Tell him he\'s right: the draft compared counts, which was unfair. Here\'s the fair one: 37%, a little above the others.' },
         ],
         answer: 2,
@@ -113,9 +113,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which headline is unfair?',
-        lines: ['Saturday: 87% of deliveries late.', 'Wednesday has the most deliveries: 84.', 'Nairobi has the most late deliveries, so it\'s the worst depot.'],
+        lines: ['Saturday: 87% of deliveries late.', 'Wednesday has the most deliveries: 84.', 'Toronto has the most late deliveries, so it\'s the worst depot.'],
         bug: 2,
-        fix: 'Nairobi\'s late rate is 37%, a little above Mombasa (30%) and Kisumu (31%).',
+        fix: 'Toronto\'s late rate is 37%, a little above Sudbury (30%) and Kingston (31%).',
         explanation: 'The most late deliveries can just mean the most deliveries.',
       },
       {
@@ -153,7 +153,7 @@ const lesson: OriginalLesson = {
     title: 'Out of how many?',
     summary: 'For one day, every time you hear a count in the news, ask "out of how many?" How often is the total missing?',
   },
-  notes: 'deliveries_clean.csv by depot: Nairobi 74/198 (0.374), Mombasa 39/131 (0.298), Kisumu 22/71 (0.310); Mombasa + Kisumu late = 61 < 74; their deliveries = 202 vs Nairobi 198 (Emeka\'s "half the company\'s deliveries" is 49.5%). By day: Sat 54/62 (0.87), Wed 13/84 (0.15).',
+  notes: 'deliveries_clean.csv by depot: Nairobi 74/198 (0.374), Mombasa 39/131 (0.298), Kisumu 22/71 (0.310); Mombasa + Kisumu late = 61 < 74; their deliveries = 202 vs Nairobi 198 (Enzo\'s "half the company\'s deliveries" is 49.5%). By day: Sat 54/62 (0.87), Wed 13/84 (0.15).',
 };
 
 export default lesson;

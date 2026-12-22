@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Six successors to the elevator pitch',
-      html: "<p>In his 2012 book <em>To Sell Is Human</em>, Daniel Pink argues that the classic elevator pitch is just one tool. He suggests six others, each useful for a different moment. Ada reads them on the bus.</p><h3>1. The one-word pitch</h3><p>Boil your idea down to one word people associate with you. Pink's method: write a 50-word pitch, cut it to 25, then to 6. One of those six words is your word. Ada's: <strong>\"Peace.\"</strong> (No more money arguments.)</p><h3>2. The question pitch</h3><p>Instead of a statement, ask a question that makes people think of their own reasons. \"Have you ever been in a group where someone swore they'd paid?\" Pink's advice: use it when your argument is strong, because people will think it through themselves.</p><h3>3. The rhyming pitch</h3><p>Rhymes are easier to process and remember, and they can even seem more true (more on that in lesson 4). \"No more fights about who's paid. Every naira, every trade.\"</p><h3>4. The subject-line pitch</h3><p>Written like an email subject line people want to open. Pink says the good ones appeal to <strong>usefulness</strong> or <strong>curiosity</strong>. \"Ending the monthly ajo argument, for good.\"</p><h3>5. The Twitter pitch</h3><p>A pitch short enough for a single post: one idea, one sentence, room to share. \"Built an app that ended the monthly 'I already paid!' fight in my office's savings group. 3 groups, 110 members so far.\"</p><h3>6. The Pixar pitch</h3><p>A tiny story in six sentences: <em>Once upon a time... Every day... One day... Because of that... Because of that... Until finally...</em> Lesson 3 is all about this one.</p>",
+      html: "<p>In his 2012 book <em>To Sell Is Human</em>, Daniel Pink argues that the classic elevator pitch is just one tool. He suggests six others, each useful for a different moment. Ada reads them on the bus.</p><h3>1. The one-word pitch</h3><p>Boil your idea down to one word people associate with you. Pink's method: write a 50-word pitch, cut it to 25, then to 6. One of those six words is your word. Ada's: <strong>\"Peace.\"</strong> (No more money arguments.)</p><h3>2. The question pitch</h3><p>Instead of a statement, ask a question that makes people think of their own reasons. \"Have you ever been in a group where someone swore they'd paid?\" Pink's advice: use it when your argument is strong, because people will think it through themselves.</p><h3>3. The rhyming pitch</h3><p>Rhymes are easier to process and remember, and they can even seem more true (more on that in lesson 4). \"No more fights about who's paid. Every dollar, every trade.\"</p><h3>4. The subject-line pitch</h3><p>Written like an email subject line people want to open. Pink says the good ones appeal to <strong>usefulness</strong> or <strong>curiosity</strong>. \"Ending the monthly club argument, for good.\"</p><h3>5. The Twitter pitch</h3><p>A pitch short enough for a single post: one idea, one sentence, room to share. \"Built an app that ended the monthly 'I already paid!' fight in my office's savings group. 3 groups, 110 members so far.\"</p><h3>6. The Pixar pitch</h3><p>A tiny story in six sentences: <em>Once upon a time... Every day... One day... Because of that... Because of that... Until finally...</em> Lesson 3 is all about this one.</p>",
     },
     {
       kind: 'check',
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['One-word', '"Peace."'],
           ['Question', '"Ever had someone swear they\'d paid?"'],
-          ['Subject line', '"Ending the monthly ajo argument, for good"'],
+          ['Subject line', '"Ending the monthly club argument, for good"'],
         ],
       },
       {
@@ -99,8 +99,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada\'s subject-line pitch drafts. Which one fails Pink\'s test?',
         lines: [
-          'Ending the monthly ajo argument, for good',
-          'Ajo Tracker v2.3 release notes and database migration details',
+          'Ending the monthly club argument, for good',
+          'Club Tracker v2.3 release notes and database migration details',
           'Why your savings group needs a referee',
         ],
         bug: 1,
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'tapBuild',
         prompt: 'Build Ada\'s subject-line pitch.',
-        tiles: ['Ending', 'the', 'monthly', 'ajo', 'argument,', 'for', 'good'],
+        tiles: ['Ending', 'the', 'monthly', 'club', 'argument,', 'for', 'good'],
         distractors: ['database'],
       },
     ],

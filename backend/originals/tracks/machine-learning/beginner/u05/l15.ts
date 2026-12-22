@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The holiday coefficient is -7.48. What should Folake take from it?',
+        prompt: 'The holiday coefficient is -7.48. What should Freya take from it?',
         options: [
           { text: 'Close clinics on holidays', why: 'It shows fewer bookings, not zero.' },
           { text: 'Plan for about 7 fewer bookings in holiday weeks' },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'We beat the average baseline. Done?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'We also beat each clinic\'s own average (4.08), the harder baseline. That\'s the one that matters.' },
           { text: 'Yes, done.', why: 'Check the stronger baseline too.' },

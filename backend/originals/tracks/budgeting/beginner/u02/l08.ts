@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Is cheap always better?',
-  summary: 'Kofi buys GH₵1 sachets of washing powder every few days. Efua buys one bag a month. Who pays more? Five money myths about "cheap", tested.',
+  summary: 'Niko buys $1 sachets of washing powder every few days. Emma buys one bag a month. Who pays more? Five money myths about "cheap", tested.',
   minutes: 11,
   outcomes: [
     'Compare prices per unit, not per pack',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         {
           text: 'The cheapest price on the shelf always saves you the most money.',
           isFact: false,
-          explain: 'Myth. Small packs often cost more per gram or per use. GH₵1 sachets can cost far more per wash than one bigger bag.',
+          explain: 'Myth. Small packs often cost more per gram or per use. $1 sachets can cost far more per wash than one bigger bag.',
         },
         {
           text: 'Buying bigger packs is usually cheaper per unit.',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Comparing price per unit takes a calculator and lots of time.',
           isFact: false,
-          explain: 'Myth. Divide the price by the amount: GH₵1 for 30 g is about 3.3 pesewas a gram; GH₵18 for 1 kg is 1.8 pesewas a gram. Ten seconds, phone calculator.',
+          explain: 'Myth. Divide the price by the amount: $1 for 30 g is about 3.3 cents a gram; $18 for 1 kg is 1.8 cents a gram. Ten seconds, phone calculator.',
         },
       ],
     },
@@ -47,8 +47,8 @@ const lesson: OriginalLesson = {
       title: 'The washing powder audit',
       beats: [
         { speaker: 'efua', text: 'How many sachets did you buy this month?' },
-        { speaker: 'kofi', text: 'About twenty. GH₵1 each. Cheap!' },
-        { speaker: 'efua', text: 'Twenty sachets is 600 grams for GH₵20. My 1 kg bag is GH₵18 and lasts me a month and a half.' },
+        { speaker: 'kofi', text: 'About twenty. $1 each. Cheap!' },
+        { speaker: 'efua', text: 'Twenty sachets is 600 grams for $20. My 1 kg bag is $18 and lasts me a month and a half.' },
       ],
     },
     {
@@ -73,11 +73,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi\'s sachets: 20 × 30 g for GH₵20. Efua\'s bag: 1,000 g for GH₵18. Which is cheaper per gram?',
+        prompt: 'Niko\'s sachets: 20 × 30 g for $20. Emma\'s bag: 1,000 g for $18. Which is cheaper per gram?',
         options: [
-          { text: 'Kofi\'s sachets', why: 'GH₵20 for 600 g is about 3.3 pesewas a gram. The bag is about 1.8.' },
-          { text: 'Efua\'s bag' },
-          { text: 'They\'re the same', why: 'Kofi pays almost twice as much per gram.' },
+          { text: 'Niko\'s sachets', why: '$20 for 600 g is about 3.3 cents a gram. The bag is about 1.8.' },
+          { text: 'Emma\'s bag' },
+          { text: 'They\'re the same', why: 'Niko pays almost twice as much per gram.' },
         ],
         answer: 1,
       },
@@ -100,21 +100,21 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'But I can\'t afford GH₵18 at once. That\'s why I buy sachets.',
-        prompt: 'Efua\'s best reply?',
+        message: 'But I can\'t afford $18 at once. That\'s why I buy sachets.',
+        prompt: 'Emma\'s best reply?',
         options: [
           { text: 'Then keep buying sachets forever.', why: 'That keeps him paying the premium.' },
-          { text: 'Just find GH₵18 somehow.', why: 'Easier said than done on GH₵63.' },
-          { text: 'Split it with me and Yaw. GH₵6 each, and we all pay the bag price.' },
+          { text: 'Just find $18 somehow.', why: 'Easier said than done on $63.' },
+          { text: 'Split it with me and Max. $6 each, and we all pay the bag price.' },
         ],
         answer: 2,
       },
       {
         kind: 'mcq',
-        prompt: 'Shoes: GH₵60 pair lasts 2 months. GH₵150 pair lasts 10 months. Which costs less per month?',
+        prompt: 'Shoes: $60 pair lasts 2 months. $150 pair lasts 10 months. Which costs less per month?',
         options: [
-          { text: 'The GH₵150 pair, at GH₵15 a month' },
-          { text: 'The GH₵60 pair, at GH₵30 a month', why: '60 ÷ 2 = 30 a month. That\'s double.' },
+          { text: 'The $150 pair, at $15 a month' },
+          { text: 'The $60 pair, at $30 a month', why: '60 ÷ 2 = 30 a month. That\'s double.' },
           { text: 'Same', why: '30 vs 15 a month.' },
         ],
         answer: 0,
@@ -140,8 +140,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A 1 kg bag split three ways costs GH₵18. What does each person pay?',
-        answers: ['6', 'GH₵6', '6 cedis'],
+        prompt: 'A 1 kg bag split three ways costs $18. What does each person pay?',
+        answers: ['6', '$6'],
         placeholder: 'A number',
       },
       {
@@ -164,7 +164,7 @@ const lesson: OriginalLesson = {
     title: 'The poverty premium',
     summary: 'Researchers and charities in many countries have shown that lower-income households pay more for the same essentials: through small pack sizes, fees, higher-cost credit and less access to bulk prices. Sharing, planning and avoiding fast loans are the main ways round it.',
   },
-  notes: 'Illustrative prices (fictional): sachet GH₵1 / 30 g; 1 kg bag GH₵18. 20 × 30 = 600 g → 3.33 p/g; bag 1.8 p/g. Poverty premium: e.g. UK research by Bristol University Personal Finance Research Centre (Davies, Finney & Hartfree, 2016); concept widely documented; stated qualitatively.',
+  notes: 'Illustrative prices (fictional): sachet $1 / 30 g; 1 kg bag $18. 20 × 30 = 600 g → 3.33 p/g; bag 1.8 p/g. Poverty premium: e.g. UK research by Bristol University Personal Finance Research Centre (Davies, Finney & Hartfree, 2016); concept widely documented; stated qualitatively.',
 };
 
 export default lesson;

@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Cost-plus vs value-based',
       before: {
         label: 'Cost-plus (what Clinton did)',
-        text: 'Start from your cost: 1,000 to Mama Rose.\nAdd a bit: +500.\nPrice: 1,500.\nSimple, but it ignores what customers pay elsewhere and what they gain.',
+        text: 'Start from your cost: 10 to Mama Rose.\nAdd a bit: +5.\nPrice: 15.\nSimple, but it ignores what customers pay elsewhere and what they gain.',
       },
       after: {
         label: 'Value-based',
-        text: 'Start from what the customer gets: no carrying, no lost Saturday, back to the door.\nCompare with their next-best option: Mama Rose, 2,400, carry it yourself.\nPrice below that, above your floor: about 1,800 to 2,000.\nIt captures more of the value you create.',
+        text: 'Start from what the customer gets: no carrying, no lost Saturday, back to the door.\nCompare with their next-best option: Mama Rose, 24, carry it yourself.\nPrice below that, above your floor: about 18 to 20.\nIt captures more of the value you create.',
       },
       notes: [
         'Competitor-based is the third way: copy or undercut a rival\'s price. It\'s better than guessing, but assumes the rival priced well.',
@@ -49,11 +49,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which method did Clinton use for 1,500 FCFA?',
+        prompt: 'Which method did Clinton use for $15?',
         options: [
-          { text: 'Cost-plus: 1,000 cost plus 500' },
+          { text: 'Cost-plus: 10 cost plus 5' },
           { text: 'Value-based', why: 'He never looked at value.' },
-          { text: 'Competitor-based', why: 'He didn\'t look at Mama Rose\'s 2,400.' },
+          { text: 'Competitor-based', why: 'He didn\'t look at Mama Rose\'s 24.' },
         ],
         answer: 0,
       },
@@ -62,21 +62,21 @@ const lesson: OriginalLesson = {
         prompt: 'Which method is this reasoning?',
         groups: ['Cost-plus', 'Competitor', 'Value'],
         items: [
-          { text: '"My cost is 1,125, so charge 1,425"', group: 0 },
-          { text: '"Mama Rose charges 2,400, so charge 2,300"', group: 1 },
+          { text: '"My cost is $11.25, so charge $14.25"', group: 0 },
+          { text: '"Mama Rose charges 24, so charge 23"', group: 1 },
           { text: '"Students save 3 hours and the hill climb"', group: 2 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Cost-plus with a 30% markup on a 1,125 cost. What is the price, in FCFA? (1,125 × 1.3, to the nearest franc)',
-        answers: ['1463', '1,463', '1462.5', '1462'],
+        prompt: 'Cost-plus with a 30% markup on a 11.25 cost. What is the price, in dollars? (11.25 × 1.3, to the nearest cent)',
+        answers: ['14.63', '14.62', '$14.63', '$14.62'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'Why not just copy Mama Rose\'s 2,400 then?',
+        message: 'Why not just copy Mama Rose\'s 24 then?',
         prompt: "David's best reply?",
         options: [
           { text: 'Yes, copy her exactly.', why: 'Different service, different value.' },
@@ -107,18 +107,18 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Clinton\'s new plan forgets the floor?',
         lines: [
           'Value: students save hours and the hill.',
-          'Competitor: Mama Rose is 2,400.',
-          'Saver option at 1,000 to win more students.',
-          'Standard around 1,800 to 2,000.',
+          'Competitor: Mama Rose is 24.',
+          'Saver option at 10 to win more students.',
+          'Standard around 18 to 20.',
         ],
         bug: 2,
-        fix: 'Saver must stay above the 1,125 cost.',
-        explanation: '1,000 is below cost: every Saver bag would lose money.',
+        fix: 'Saver must stay above the $11.25 cost.',
+        explanation: '10 is below cost: every Saver bag would lose money.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At 1,900 FCFA, with a cost of 1,125, what is the margin per bag?',
-        answers: ['775'],
+        prompt: 'At $19, with a cost of $11.25, what is the margin per bag?',
+        answers: ['7.75', '$7.75'],
         placeholder: 'A number',
       },
       {

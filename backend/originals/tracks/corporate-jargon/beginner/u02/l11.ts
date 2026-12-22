@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 11. Before/After: asking a question in a meeting — the all-hands Q&A with Mr Kamau. */
+/** Chapter 2 · Lesson 11. Before/After: asking a question in a meeting — the all-hands Q&A with Mr Berg. */
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Asking a question in a meeting',
-  summary: 'Thursday\'s all-hands. Two hundred people, and Mr Kamau, the CEO, says: "Any questions?" Remi has one. His hand goes up before his brain can stop it.',
+  summary: 'Thursday\'s all-hands. Two hundred people, and Mr Berg, the CEO, says: "Any questions?" Remi has one. His hand goes up before his brain can stop it.',
   minutes: 12,
   outcomes: [
     'Ask a short, clear question in front of a group',
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
       },
       notes: [
         'Name and team: one short line, no apology.',
-        'Context: he links to something Mr Kamau actually said.',
+        'Context: he links to something Mr Berg actually said.',
         'The question is specific: couriers or warehouse? Easy to answer.',
         'Two sentences instead of seven. Two hundred people thank him silently.',
       ],
@@ -83,11 +83,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'zanele',
-        message: 'I want to ask Mr Kamau why my spreadsheet macro keeps crashing. In the all-hands. Good idea?',
+        message: 'I want to ask Mr Berg why my spreadsheet macro keeps crashing. In the all-hands. Good idea?',
         prompt: 'What does Remi say?',
         options: [
           { text: 'Yes! Ask in front of everyone.', why: 'Two hundred people don\'t need the macro.' },
-          { text: 'Ask Mr Kamau privately in the lift.', why: 'The CEO isn\'t IT support.' },
+          { text: 'Ask Mr Berg privately in the lift.', why: 'The CEO isn\'t IT support.' },
           { text: 'Ask Felix in IT after. It only matters to you, and Felix fixes everything.' },
         ],
         answer: 2,
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Mr Kamau\'s answer show Remi?',
+        prompt: 'What did Mr Berg\'s answer show Remi?',
         options: [
           { text: 'The CEO doesn\'t like questions', why: 'He thanked Remi and answered clearly.' },
           { text: 'You need lots of jargon to be senior', why: 'The opposite.' },
@@ -150,7 +150,7 @@ const lesson: OriginalLesson = {
     title: 'Write it before you say it',
     summary: 'In your next meeting, when a question comes to you, write it down in under 20 words before you raise your hand. You\'ll ask it twice as clearly.',
   },
-  notes: '"Clarifying question" (standard meeting/teaching term), "all-hands" (company-wide meeting). Mr Kamau\'s plain speech sets up Chapter 11 (Plain words win).',
+  notes: '"Clarifying question" (standard meeting/teaching term), "all-hands" (company-wide meeting). Mr Berg\'s plain speech sets up Chapter 11 (Plain words win).',
 };
 
 export default lesson;

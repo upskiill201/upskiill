@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Myth or Mic Drop: why pushing makes people push back',
-  summary: 'Miracle has a new plan: a PowerPoint for her parents. Twenty slides. Slide one: "Why You Should Let Me Go to Lagos". Tey: "Producer... we need to talk about reactance."',
+  summary: 'Miracle has a new plan: a PowerPoint for her parents. Twenty slides. Slide one: "Why You Should Let Me Go to Boston". Tey: "Producer... we need to talk about reactance."',
   minutes: 11,
   outcomes: [
     'Know what psychological reactance is',
@@ -107,11 +107,11 @@ const lesson: OriginalLesson = {
         prompt: 'Miracle\'s opener draft. Which line will trigger reactance?',
         lines: [
           'Mama, Papa, can we talk about the job offers?',
-          'You need to accept that I\'m going to Lagos and that\'s final.',
+          'You need to accept that I\'m going to Boston and that\'s final.',
           'I want to hear what worries you most.',
         ],
         bug: 1,
-        fix: 'I\'d love you to understand why Lagos matters to me.',
+        fix: 'I\'d love you to understand why Boston matters to me.',
         explanation: '"You need to accept... that\'s final" removes their voice. Expect pushback.',
       },
       {

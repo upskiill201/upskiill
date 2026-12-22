@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'From two patients to one number',
       steps: [
-        { title: '1. Two features, two directions', body: 'Tolu: waited 21 days, lives 9 km away. Amina: 3 days, 2 km. Each patient is a point.' },
+        { title: '1. Two features, two directions', body: 'Toni: waited 21 days, lives 9 km away. Amina: 3 days, 2 km. Each patient is a point.' },
         { title: '2. The gaps', body: 'Wait gap: 21 - 3 = 18. Distance gap: 9 - 2 = 7.', code: 'gap_wait = 21 - 3   # 18\ngap_km = 9 - 2      # 7', language: 'python' },
         { title: '3. Square, add, square root', body: 'The straight line between them (Pythagoras): square each gap, add, take the square root. ** 2 squares; ** 0.5 is the square root.', code: 'd = (gap_wait ** 2 + gap_km ** 2) ** 0.5\nprint(round(d, 2))   # 19.31', language: 'python' },
-        { title: '4. Read it', body: '19.31 is big: Tolu and Amina are very different patients. Kunle and Ireti come out at 2.24: very similar.' },
+        { title: '4. Read it', body: '19.31 is big: Toni and Amina are very different patients. Kenji and Irina come out at 2.24: very similar.' },
         { title: '5. Why squares?', body: 'Squaring makes every gap positive, and a big gap in one feature counts for a lot. More features? Add more squared gaps before the square root.' },
       ],
     },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
       title: 'How far apart?',
       caption: 'Change the patients\' numbers.',
       code: 'tolu_wait, tolu_km = 21, 9\namina_wait, amina_km = 3, 2\n\nd = ((tolu_wait - amina_wait) ** 2 + (tolu_km - amina_km) ** 2) ** 0.5\nprint(round(d, 2))\n',
-      challenge: 'Work out the distance between Kunle (19 days, 4 km) and Ireti (18, 6).',
+      challenge: 'Work out the distance between Kenji (19 days, 4 km) and Irina (18, 6).',
     },
   ],
   apply: {
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Print the distance between Kunle (19 days, 4 km) and Ireti (18 days, 6 km), rounded to 2 places',
+        prompt: 'Print the distance between Kenji (19 days, 4 km) and Irina (18 days, 6 km), rounded to 2 places',
         starter: 'kunle_wait, kunle_km = 19, 4\nireti_wait, ireti_km = 18, 6\n',
         solution: 'kunle_wait, kunle_km = 19, 4\nireti_wait, ireti_km = 18, 6\nd = ((kunle_wait - ireti_wait) ** 2 + (kunle_km - ireti_km) ** 2) ** 0.5\nprint(round(d, 2))\n',
         hint: '((19 - 18) ** 2 + (4 - 6) ** 2) ** 0.5',
@@ -60,17 +60,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Two distances: Kunle to Ireti 2.24, Kunle to Amina 16.12. Who is more similar to Kunle?',
+        prompt: 'Two distances: Kenji to Irina 2.24, Kenji to Amina 16.12. Who is more similar to Kenji?',
         options: [
           { text: 'Amina', why: 'A bigger distance means LESS similar.' },
-          { text: 'Ireti' },
+          { text: 'Irina' },
           { text: 'Neither', why: 'The smaller distance is the more similar patient.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
-        prompt: 'Print the distance between Rita (6 days, 16 km) and Obi (9 days, 14 km), rounded to 2 places',
+        prompt: 'Print the distance between Rita (6 days, 16 km) and Oli (9 days, 14 km), rounded to 2 places',
         starter: 'rita_wait, rita_km = 6, 16\nobi_wait, obi_km = 9, 14\n',
         solution: 'rita_wait, rita_km = 6, 16\nobi_wait, obi_km = 9, 14\nd = ((rita_wait - obi_wait) ** 2 + (rita_km - obi_km) ** 2) ** 0.5\nprint(round(d, 2))\n',
         hint: 'Square both gaps, add, then ** 0.5',
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'halima',
-        message: 'Does the order matter? Tolu to Amina, or Amina to Tolu?',
+        message: 'Does the order matter? Toni to Amina, or Amina to Toni?',
         prompt: "Tey's best reply?",
         options: [
           { text: 'No. The gaps are squared, so 21 - 3 and 3 - 21 give the same 324. The distance is the same both ways.' },

@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Pitch v3 (about 120 words)',
-      text: 'Ten colleagues. Two hundred thousand naira a month. One notebook. What could possibly go wrong? One day, Tunde swore he\'d paid in March. The notebook said he hadn\'t. The office split into two teams. So I learned Python and built Ajo Tracker: it records every payment and reminds everyone before payday. Now a church treasurer in Surulere checks forty members in two seconds, instead of chasing them on WhatsApp. One group in June, three groups and 110 members today. And Tunde has paid on time every month since. I\'m looking for a mentor to take it to a hundred offices. No more fights about who\'s paid.',
+      text: 'Ten colleagues. Two thousand dollars a month. One notebook. What could possibly go wrong? One day, Timur swore he\'d paid in March. The notebook said he hadn\'t. The office split into two teams. So I learned Python and built Club Tracker: it records every payment and reminds everyone before payday. Now a church treasurer in Stamford checks forty members in two seconds, instead of chasing them on WhatsApp. One group in June, three groups and 110 members today. And Timur has paid on time every month since. I\'m looking for a mentor to take it to a hundred offices. No more fights about who\'s paid.',
       hotspots: [
-        { phrase: 'Ten colleagues. Two hundred thousand naira a month. One notebook. What could possibly go wrong?', note: 'The hook: concrete numbers and a question that opens a curiosity gap in the first five seconds.' },
-        { phrase: 'One day, Tunde swore he\'d paid in March.', note: 'The Pixar "one day": a real person and a moment of conflict. This is what Arjun remembered.' },
+        { phrase: 'Ten colleagues. Two thousand dollars a month. One notebook. What could possibly go wrong?', note: 'The hook: concrete numbers and a question that opens a curiosity gap in the first five seconds.' },
+        { phrase: 'One day, Timur swore he\'d paid in March.', note: 'The Pixar "one day": a real person and a moment of conflict. This is what Arjun remembered.' },
         { phrase: 'it records every payment and reminds everyone before payday', note: 'What the app does, as the answer to the story. Features appear only as the reason it works.' },
         { phrase: 'checks forty members in two seconds, instead of chasing them on WhatsApp', note: 'Vivid, not vague. You could photograph it.' },
         { phrase: 'One group in June, three groups and 110 members today.', note: 'Honest numbers that show growth.' },
-        { phrase: 'And Tunde has paid on time every month since.', note: 'The "until finally", with a laugh. Tunde approved it.' },
+        { phrase: 'And Timur has paid on time every month since.', note: 'The "until finally", with a laugh. Timur approved it.' },
         { phrase: 'No more fights about who\'s paid.', note: 'A rhyme to finish: the line people repeat afterwards.' },
       ],
     },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
         groups: ['Hook', 'Story', 'Rhyme'],
         items: [
           { text: 'What could possibly go wrong?', group: 0 },
-          { text: 'Tunde swore he\'d paid in March', group: 1 },
+          { text: 'Timur swore he\'d paid in March', group: 1 },
           { text: 'No more fights about who\'s paid', group: 2 },
           { text: 'The office split into two teams', group: 1 },
         ],
@@ -83,8 +83,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'An earlier draft of v3. Which line didn\'t survive, and why?',
         lines: [
-          'One day, Tunde swore he\'d paid in March.',
-          'Ajo Tracker is a seamless, innovative solution for community finance.',
+          'One day, Timur swore he\'d paid in March.',
+          'Club Tracker is a seamless, innovative solution for community finance.',
           'One group in June, three groups and 110 members today.',
         ],
         bug: 1,
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'The v3 hook.',
-        template: 'Ten [[1]]. Two hundred thousand naira a month. One [[2]]. What could possibly go [[3]]?',
+        template: 'Ten [[1]]. Two thousand dollars a month. One [[2]]. What could possibly go [[3]]?',
         blanks: [['colleagues'], ['notebook'], ['wrong']],
         distractors: ['database', 'right'],
       },

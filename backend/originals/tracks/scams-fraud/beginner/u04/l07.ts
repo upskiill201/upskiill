@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'jayden',
-        message: 'What if I\'d already done the £500 thing? Would you kill me?',
+        message: 'What if I\'d already done the $500 thing? Would you kill me?',
         prompt: 'Grace\'s best answer?',
         options: [
           { text: 'Yes.', why: 'Fear keeps young people quiet.' },

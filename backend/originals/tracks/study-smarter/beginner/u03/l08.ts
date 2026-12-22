@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi makes flashcards for the mocks.',
+    scenario: 'Niko makes flashcards for the mocks.',
     items: [
       {
         kind: 'sortGroups',
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'The AI made these cards. Which one must Kofi fix before studying?',
+        prompt: 'The AI made these cards. Which one must Niko fix before studying?',
         lines: ['Q: Does osmosis need energy? A: No, it is passive.', 'Q: What moves in osmosis? A: Water.', 'Q: Which way does water move? A: Concentrated to dilute.'],
         bug: 2,
         fix: 'A: Dilute to concentrated.',
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "The AI made me 200 flashcards in one go. I'll just start studying them.",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Great, start now.', why: 'Some may be wrong, and he would learn them.' },
           { text: 'Ask for 400.', why: 'More cards are not better.' },

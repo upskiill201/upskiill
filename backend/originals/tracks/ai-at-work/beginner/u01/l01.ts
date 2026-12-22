@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: "Ada's first AI email",
       beats: [
-        { speaker: 'narrator', text: 'Monday, 9:12, Lagos. Ada started her first job as a junior product designer three weeks ago.' },
+        { speaker: 'narrator', text: 'Monday, 9:12, Boston. Ada started her first job as a junior product designer three weeks ago.' },
         { speaker: 'narrator', text: 'Her manager pings her: "Can you send Lucía the project update before ten?" Lucía runs marketing at their biggest client.' },
         { speaker: 'ada', text: 'Easy. I will ask the AI to "write a project update email".' },
         { speaker: 'narrator', text: 'Four seconds later: 300 polite words about "exciting progress across key workstreams". Nothing about her actual project.' },

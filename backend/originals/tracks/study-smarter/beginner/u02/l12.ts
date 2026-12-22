@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi builds his stoichiometry glossary.',
+    scenario: 'Niko builds his stoichiometry glossary.',
     items: [
       {
         kind: 'matchPairs',
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "I copied all 8 AI definitions into my notes. Done!",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Perfect, you are done.', why: 'Copying is not the same as knowing.' },
           { text: 'Now close the chat and rewrite each one in your own words. Then ask it to check yours.' },

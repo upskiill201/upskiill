@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The Pixar pitch',
-  summary: 'Tey: "Ada, Arjun remembered one thing from all your pitches: Tunde swearing he paid. That\'s a story. Let\'s build your whole pitch around one, Pixar-style."',
+  summary: 'Tey: "Ada, Arjun remembered one thing from all your pitches: Timur swearing he paid. That\'s a story. Let\'s build your whole pitch around one, Pixar-style."',
   minutes: 12,
   outcomes: [
     'Use the six-sentence Pixar story structure',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       turns: [
         {
           tey: "Pixar's storytellers use a simple six-sentence pattern. It starts: \"Once upon a time...\" Who's the hero, and where?",
-          replies: ['Once upon a time, there was an office in Lagos with a savings group of ten people.'],
+          replies: ['Once upon a time, there was an office in Boston with a savings group of ten people.'],
         },
         {
           tey: "\"Every day...\" What normally happens?",
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
         },
         {
           tey: "\"One day...\" What went wrong?",
-          replies: ['One day, Tunde swore he\'d paid in March. The notebook said he hadn\'t. The office split into two teams.'],
+          replies: ['One day, Timur swore he\'d paid in March. The notebook said he hadn\'t. The office split into two teams.'],
         },
         {
           tey: "Ha! Drama. \"Because of that...\"",
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
           replies: ['Until finally... 110 people trust it with their money, and I want to reach a hundred offices.'],
         },
         {
-          tey: "That's a pitch people will repeat at dinner. Same facts as before. But now there's a hero, a villain (sorry, Tunde), a turning point and a happy ending. Stories give facts somewhere to live.",
+          tey: "That's a pitch people will repeat at dinner. Same facts as before. But now there's a hero, a villain (sorry, Timur), a turning point and a happy ending. Stories give facts somewhere to live.",
         },
       ],
     },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Pixar',
-        text: 'One day, Tunde swore he\'d paid in March. The notebook said he hadn\'t. The office split into two teams. So I learned Python and built an app that records every payment.',
+        text: 'One day, Timur swore he\'d paid in March. The notebook said he hadn\'t. The office split into two teams. So I learned Python and built an app that records every payment.',
       },
       notes: [
         'A real person and a real moment.',
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the Pixar line to Ada\'s story.',
         pairs: [
           ['Every day...', 'They paid in, and Ada wrote it in a notebook'],
-          ['One day...', 'Tunde swore he\'d paid in March'],
+          ['One day...', 'Timur swore he\'d paid in March'],
           ['Until finally...', '110 people trust it with their money'],
         ],
       },
@@ -92,11 +92,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Is it okay to make Tunde the "villain"? He\'s my friend.',
+        message: 'Is it okay to make Timur the "villain"? He\'s my friend.',
         prompt: 'What does Tey say?',
         options: [
           { text: 'Make him sound terrible.', why: 'Light and kind. Never mean.' },
-          { text: 'Keep it light and kind, and ask him first. Tunde entered you into the competition; he\'ll probably love it.' },
+          { text: 'Keep it light and kind, and ask him first. Timur entered you into the competition; he\'ll probably love it.' },
           { text: 'Invent a fake villain.', why: 'The real story is better, and true.' },
         ],
         answer: 1,
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'The office split into two teams', group: 0 },
           { text: 'The app has a payment log', group: 1 },
-          { text: 'Tunde swore he\'d paid in March', group: 0 },
+          { text: 'Timur swore he\'d paid in March', group: 0 },
           { text: 'It supports monthly exports', group: 1 },
         ],
       },
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada\'s Pixar draft. Which line breaks the story?',
         lines: [
-          'One day, Tunde swore he\'d paid in March.',
+          'One day, Timur swore he\'d paid in March.',
           'Because of that, I built a SQLite schema with normalised tables.',
           'Because of that, the arguments stopped.',
         ],
@@ -143,14 +143,14 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Ada\'s "one day".',
-        template: 'One day, Tunde [[1]] he\'d paid in [[2]]. The notebook said he [[3]].',
+        template: 'One day, Timur [[1]] he\'d paid in [[2]]. The notebook said he [[3]].',
         blanks: [['swore'], ['March'], ['hadn\'t']],
         distractors: ['database', 'June'],
       },
       {
         kind: 'tapBuild',
         prompt: 'Build the opening.',
-        tiles: ['Once', 'upon', 'a', 'time,', 'in', 'a', 'Lagos', 'office...'],
+        tiles: ['Once', 'upon', 'a', 'time,', 'in', 'a', 'Boston', 'office...'],
         distractors: ['database'],
       },
     ],

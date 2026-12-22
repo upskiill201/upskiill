@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'One option nobody picks',
-      html: '<p>Dan Ariely describes a magazine\'s subscription offer:</p><ul><li>Web only: $59</li><li>Print only: $125</li><li>Print and web: $125</li></ul><p>Nobody wants "print only" when "print and web" costs the same. But its presence matters. In Ariely\'s classroom test, with all three options most students chose print and web. When "print only" was removed, most switched to the cheaper web-only option. The useless option, the <strong>decoy</strong>, made print and web look like a bargain.</p><p>A related effect: when there are three options, people often choose the <strong>middle</strong> one. It feels like the safe choice.</p><p>For WashDay:</p><ul><li>Express: 2,500</li><li>Express with ironing: 2,700</li></ul><p>Next to Express, "only 200 more for ironing" feels like great value, and it really is (it costs Clinton just 100). That\'s the honest version: every option is real and worth buying, and the layout helps customers see the value.</p><p>The dishonest version is an option designed to trick, or one you\'d never actually sell. Don\'t do that.</p>',
+      html: '<p>Dan Ariely describes a magazine\'s subscription offer:</p><ul><li>Web only: $59</li><li>Print only: $125</li><li>Print and web: $125</li></ul><p>Nobody wants "print only" when "print and web" costs the same. But its presence matters. In Ariely\'s classroom test, with all three options most students chose print and web. When "print only" was removed, most switched to the cheaper web-only option. The useless option, the <strong>decoy</strong>, made print and web look like a bargain.</p><p>A related effect: when there are three options, people often choose the <strong>middle</strong> one. It feels like the safe choice.</p><p>For WashDay:</p><ul><li>Express: 25</li><li>Express with ironing: 27</li></ul><p>Next to Express, "only 2 more for ironing" feels like great value, and it really is (it costs Clinton just 1). That\'s the honest version: every option is real and worth buying, and the layout helps customers see the value.</p><p>The dishonest version is an option designed to trick, or one you\'d never actually sell. Don\'t do that.</p>',
     },
     {
       kind: 'callout',
@@ -47,8 +47,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Express is 2,500 and Express with ironing is 2,700. How much more is ironing, in FCFA?',
-        answers: ['200'],
+        prompt: 'Express is 25 and Express with ironing is 27. How much more is ironing, in dollars?',
+        answers: ['2'],
         placeholder: 'A number',
       },
       {
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'Can I add a fake "Platinum, 5,000" option so 2,500 looks cheap?',
+        message: 'Can I add a fake "Platinum, 50" option so 25 looks cheap?',
         prompt: "Miracle's best reply?",
         options: [
           { text: 'Only if it\'s a real service you\'d deliver and someone might want. A fake option is a trick, and students talk.' },
@@ -95,10 +95,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Clinton\'s price-card draft crosses the line into trickery?',
         lines: [
-          'Saver: 1,400.',
-          'Standard: 1,800.',
-          'Express: 2,500.',
-          'Mega Express (always "sold out"): 4,000.',
+          'Saver: 14.',
+          'Standard: 18.',
+          'Express: 25.',
+          'Mega Express (always "sold out"): 40.',
         ],
         bug: 3,
         fix: 'Delete it: it isn\'t a real option.',
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ironing costs Clinton 100 and sells for 200. What margin does it add, in FCFA?',
-        answers: ['100'],
+        prompt: 'Ironing costs Clinton 1 and sells for 2. What margin does it add, in dollars?',
+        answers: ['1'],
         placeholder: 'A number',
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The question mark',
-  summary: 'Zanele found why 1 in 3 Synergix deliveries was late. Now she runs the Saturday pilot and writes Mr Kamau a weekly update: 900 careful words. His reply is one character: "?"',
+  summary: 'Yuna found why 1 in 3 Synergix deliveries was late. Now she runs the Saturday pilot and writes Mr Berg a weekly update: 900 careful words. His reply is one character: "?"',
   minutes: 11,
   outcomes: [
     'See why long work messages often go unread',
@@ -16,17 +16,17 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week one of the pilot',
       beats: [
-        { speaker: 'narrator', text: 'April. The Saturday dispatch pilot is running at the Nairobi depot. Zanele owns the numbers.' },
-        { speaker: 'narrator', text: 'Friday evening she sends Mr Kamau her first update: 900 words, six paragraphs, the result in paragraph five.' },
+        { speaker: 'narrator', text: 'April. The Saturday dispatch pilot is running at the Toronto depot. Yuna owns the numbers.' },
+        { speaker: 'narrator', text: 'Friday evening she sends Mr Berg her first update: 900 words, six paragraphs, the result in paragraph five.' },
         { speaker: 'narrator', text: 'Monday, 7:02 a.m., his reply: "?"' },
-        { speaker: 'achieng', text: '(dryly) He reads the first two lines of everything. Your first two lines were about the weather in Nairobi.' },
+        { speaker: 'achieng', text: '(dryly) He reads the first two lines of everything. Your first two lines were about the weather in Toronto.' },
         { speaker: 'zanele', text: 'I wanted it to look thorough. English is my third language. Long sounds more professional.' },
         { speaker: 'tey', text: 'This course: write less, use plain words, put the point first, make documents skimmable, and handle hard messages.' },
       ],
       choice: {
-        prompt: 'What should Zanele\'s first two lines have said?',
+        prompt: 'What should Yuna\'s first two lines have said?',
         options: [
-          { text: '"Week 1: late deliveries at Nairobi fell from 34% to 23%. No action needed from you yet."', outcome: 'Right. The result and what he needs to do, in two lines.', best: true },
+          { text: '"Week 1: late deliveries at Toronto fell from 34% to 23%. No action needed from you yet."', outcome: 'Right. The result and what he needs to do, in two lines.', best: true },
           { text: '"I hope this email finds you well. It has been a busy week at the depot."', outcome: 'Polite, but he stops reading before the point.' },
           { text: '"Please see the attached 12-page report."', outcome: 'He won\'t open it before he knows why.' },
         ],
@@ -43,13 +43,13 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'How many words was Zanele\'s first update?',
+        prompt: 'How many words was Yuna\'s first update?',
         answers: ['900'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Where was the result in Zanele\'s email?',
+        prompt: 'Where was the result in Yuna\'s email?',
         options: [
           { text: 'In the subject line', why: 'That\'s where it should have been.' },
           { text: 'In paragraph five' },
@@ -63,8 +63,8 @@ const lesson: OriginalLesson = {
         groups: ['First two lines', 'Later or not at all'],
         items: [
           { text: 'Late deliveries fell from 34% to 23%', group: 0 },
-          { text: 'The weather in Nairobi', group: 1 },
-          { text: 'What Mr Kamau needs to do', group: 0 },
+          { text: 'The weather in Toronto', group: 1 },
+          { text: 'What Mr Berg needs to do', group: 0 },
           { text: 'How she cleaned the data', group: 1 },
         ],
       },
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'If I write less, won\'t he think I didn\'t work hard?',
-        prompt: "Mrs Achieng's best reply?",
+        prompt: "Mrs Petrova's best reply?",
         options: [
           { text: 'Yes, so write more.', why: 'He didn\'t read the 900.' },
           { text: 'Don\'t send updates at all.', why: 'He needs them, short.' },
@@ -84,8 +84,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the reader to what they need first.',
         pairs: [
-          ['Mr Kamau (CEO)', 'The result and any decision'],
-          ['Emeka (logistics)', 'What he must do and by when'],
+          ['Mr Berg (CEO)', 'The result and any decision'],
+          ['Enzo (logistics)', 'What he must do and by when'],
           ['Felix (IT)', 'Exactly what data is wrong'],
         ],
       },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did "?" from Mr Kamau most likely mean?',
+        prompt: 'What did "?" from Mr Berg most likely mean?',
         options: [
           { text: '"What\'s the point? What do you need from me?"' },
           { text: '"Great work!"', why: 'He couldn\'t find the point.' },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Zanele\'s first draft should go first?',
+        prompt: 'Which line of Yuna\'s first draft should go first?',
         lines: [
           'I hope you had a good week.',
           'It has been a busy few days at the depot.',
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At what time did Mr Kamau reply? (e.g. 7:02)',
+        prompt: 'At what time did Mr Berg reply? (e.g. 7:02)',
         answers: ['7:02', '7.02', '702', '7:02 am', '7:02 a.m.'],
         placeholder: 'A time',
       },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Busy readers',
     summary: 'Most people at work skim. Researchers who study busy readers find that shorter, clearer messages get more replies and faster action.',
   },
-  notes: 'Continues Data Science for Beginners: March late rate 34% (0.3375); Saturday dispatch pilot at Nairobi in April (Kamau). Fictional week-1 result 23%.',
+  notes: 'Continues Data Science for Beginners: March late rate 34% (0.3375); Saturday dispatch pilot at Nairobi in April (Berg). Fictional week-1 result 23%.',
 };
 
 export default lesson;

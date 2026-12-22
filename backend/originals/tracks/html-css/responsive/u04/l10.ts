@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: Grandma\'s gallery',
-  summary: 'Grandma scrolls the gallery on her phone: two covers per row, each big enough to see properly, and the newest beat wide across the top. "This one is my favourite," she says, pointing at Night Bus to Kumasi. Quick checkpoint.',
+  summary: 'Grandma scrolls the gallery on her phone: two covers per row, each big enough to see properly, and the newest beat wide across the top. "This one is my favourite," she says, pointing at Night Bus to Boulder. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Let a grid choose its columns', 'Make one item span cells', 'Control row heights'],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the gallery count its own columns: repeat(auto-fill, minmax(150px, 1fr)) with an 8px gap',
-        starter: '<style>\n  .gallery { display: grid; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"></section>\n',
+        starter: '<style>\n  .gallery { display: grid; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"></section>\n',
         hint: 'grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px;',
         checks: [
           { message: 'Columns that fit', dom: { selector: '.gallery', style: 'grid-template-columns' } },
@@ -114,8 +114,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the .feature cover a big square: span 2 columns and 2 rows',
-        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Kumasi cover"></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n  .feature { grid-column: span 2; grid-row: span 2; }\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Kumasi cover"></section>\n',
+        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Boulder cover"></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n  .feature { grid-column: span 2; grid-row: span 2; }\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Boulder cover"></section>\n',
         hint: '.feature { grid-column: span 2; grid-row: span 2; }',
         checks: [
           { message: 'Wide', dom: { selector: '.feature', style: 'grid-column' } },

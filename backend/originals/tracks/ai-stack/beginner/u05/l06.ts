@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 6 — Embedding a product list: 120 products into a vector store. */
 
 const BUILD =
-  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]), occasion=r["occasion"])\n';
+  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]), occasion=r["occasion"])\n';
 
 const lesson: OriginalLesson = {
   key: 'l06',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Search by meaning works in two halves:</p><ol><li><strong>Once, ahead of time</strong>: embed every product and keep the vectors.</li><li><strong>On every question</strong>: embed the question and find the closest products.</li></ol><p>For each product Joel embeds its <strong>name and description</strong> together:</p><pre><code>Teal silk saree. Teal silk saree for women, for weddings and receptions</code></pre><p>That\'s the text that carries meaning. Price and stock aren\'t meaning, so they\'re stored <strong>beside</strong> the vector as <strong>metadata</strong>, ready for filters later.</p><p>Each stored item holds:</p><ul><li><strong>id</strong>: P103</li><li><strong>text</strong>: the line above</li><li><strong>vector</strong>: 24 numbers</li><li><strong>metadata</strong>: price 3299, in_stock 1, occasion "wedding"</li></ul><p>Embedding happens once per product, not once per search. Change a description, and you embed that one product again.</p>',
+      html: '<p>Search by meaning works in two halves:</p><ol><li><strong>Once, ahead of time</strong>: embed every product and keep the vectors.</li><li><strong>On every question</strong>: embed the question and find the closest products.</li></ol><p>For each product Joel embeds its <strong>name and description</strong> together:</p><pre><code>Teal silk saree. Teal silk saree for women, for weddings and receptions</code></pre><p>That\'s the text that carries meaning. Price and stock aren\'t meaning, so they\'re stored <strong>beside</strong> the vector as <strong>metadata</strong>, ready for filters later.</p><p>Each stored item holds:</p><ul><li><strong>id</strong>: P103</li><li><strong>text</strong>: the line above</li><li><strong>vector</strong>: 24 numbers</li><li><strong>metadata</strong>: price 98, in_stock 1, occasion "wedding"</li></ul><p>Embedding happens once per product, not once per search. Change a description, and you embed that one product again.</p>',
     },
     {
       kind: 'tryIt',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why store price as metadata instead of embedding it?',
         options: [
           { text: 'Embeddings can\'t hold numbers', why: 'They\'re all numbers; price just doesn\'t belong in the meaning.' },
-          { text: 'Price isn\'t meaning; it\'s used for exact filters like "under ₹3,000"' },
+          { text: 'Price isn\'t meaning; it\'s used for exact filters like "under $90"' },
           { text: 'To save money', why: 'It\'s about getting the right results.' },
         ],
         answer: 1,
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         groups: ['Embed', 'Metadata'],
         items: [
           { text: 'Product name', group: 0 },
-          { text: 'Price in rupees', group: 1 },
+          { text: 'Price in dollars', group: 1 },
           { text: 'Description', group: 0 },
           { text: 'In stock: 1 or 0', group: 1 },
         ],
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['id', 'P103'],
           ['vector', '24 numbers'],
-          ['price', '3299'],
+          ['price', '98'],
           ['occasion', 'wedding'],
         ],
       },
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Adding a product.',
         language: 'python',
-        template: 'store.[[1]](r["product_id"], text, [[2]]=int(r["price_rupees"]))',
+        template: 'store.[[1]](r["product_id"], text, [[2]]=int(r["price_usd"]))',
         blanks: [['add'], ['price']],
         distractors: ['search', 'vector'],
       },
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
     title: 'Batch embedding',
     summary: 'Real embedding APIs take many texts per request, and cost per token like models do, but far less. Embedding a 120-product shop costs a fraction of a cent.',
   },
-  notes: 'Measured: store built from rao_products.csv holds 120 items; items[0] is P101 "Maroon linen kurta. Maroon linen kurta for men, comfortable for everyday wear", vector length 24. P103 Teal silk saree price 3299, occasion wedding, in stock. Embedding APIs are priced per token, typically far below chat model prices.',
+  notes: 'Measured: store built from rao_products.csv holds 120 items; items[0] is P101 "Maroon linen kurta. Maroon linen kurta for men, comfortable for everyday wear", vector length 24. P103 Teal silk saree price 98, occasion wedding, in stock. Embedding APIs are priced per token, typically far below chat model prices.',
 };
 
 export default lesson;

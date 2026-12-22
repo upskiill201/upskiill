@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 1 · Lesson 5. Checkpoint 1: lessons 1–4. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Efua\'s old laptop',
-  summary: 'Efua drops off her old laptop: slow, loud, missing the letter Q, and it\'ll do for this semester. Check what you know: the goal, the myths, weekly targets and "small payments".',
+  title: 'Checkpoint: Emma\'s old laptop',
+  summary: 'Emma drops off her old laptop: slow, loud, missing the letter Q, and it\'ll do for this semester. Check what you know: the goal, the myths, weekly targets and "small payments".',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Set a goal with a weekly target', 'Rewrite an instalment offer as a total'],
@@ -23,8 +23,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Goal GH₵2,000, have GH₵400, 8 weeks. Weekly target?',
-        answers: ['200', 'GH₵200', '200 cedis'],
+        prompt: 'Goal $2,000, have $400, 8 weeks. Weekly target?',
+        answers: ['200', '$200'],
         placeholder: 'A number',
       },
       {
@@ -39,11 +39,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'GH₵300 a month for 10 months is offered for a GH₵2,500 item. What\'s the extra?',
+        prompt: '$300 a month for 10 months is offered for a $2,500 item. What\'s the extra?',
         options: [
-          { text: 'GH₵300', why: '300 × 10 = 3,000. 3,000 − 2,500 = 500.' },
-          { text: 'GH₵500' },
-          { text: 'Nothing', why: 'GH₵500 more than cash.' },
+          { text: '$300', why: '300 × 10 = 3,000. 3,000 − 2,500 = 500.' },
+          { text: '$500' },
+          { text: 'Nothing', why: '$500 more than cash.' },
         ],
         answer: 1,
       },
@@ -55,8 +55,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'Only GH₵480 a month, chale!',
-        prompt: 'Kofi\'s best reply?',
+        message: 'Only $480 a month, chale!',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Deal!', why: 'He hasn\'t checked the total.' },
           { text: 'For how many months, and what\'s the total?' },
@@ -75,9 +75,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each wish to its goal version.',
         pairs: [
-          ['"A laptop"', 'GH₵3,500 in 16 weeks'],
-          ['"Some savings"', 'GH₵300 emergency fund'],
-          ['"Go home sometime"', 'GH₵150 bus fare by mid-semester'],
+          ['"A laptop"', '$3,500 in 16 weeks'],
+          ['"Some savings"', '$300 emergency fund'],
+          ['"Go home sometime"', '$150 bus fare by mid-semester'],
         ],
       },
       {
@@ -94,18 +94,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi\'s target is GH₵188 a week and he saves GH₵55. What does this chapter need to find?',
+        prompt: 'Niko\'s target is $188 a week and he saves $55. What does this chapter need to find?',
         options: [
           { text: 'A loan', why: 'The whole point is to avoid one.' },
-          { text: 'Nothing; GH₵55 is enough', why: '16 × 55 = 880, nowhere near 3,010.' },
-          { text: 'About GH₵133 a week more, or a cheaper goal, or both' },
+          { text: 'Nothing; $55 is enough', why: '16 × 55 = 880, nowhere near 3,010.' },
+          { text: 'About $133 a week more, or a cheaper goal, or both' },
         ],
         answer: 2,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵55 a week for 16 weeks. How much?',
-        answers: ['880', 'GH₵880', '880 cedis'],
+        prompt: '$55 a week for 16 weeks. How much?',
+        answers: ['880', '$880'],
         placeholder: 'A number',
       },
       {
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
     prompt: 'What\'s your weekly target, and how far is it from what you save now?',
     starters: ['My weekly target is...', 'I save now...', 'My gap is...'],
   },
-  notes: 'Checkpoint for Chapter 1 lessons 1–4 with one Budgeting review item. Efua\'s old laptop (missing Q key) is Kofi\'s stopgap until week 16.',
+  notes: 'Checkpoint for Chapter 1 lessons 1–4 with one Budgeting review item. Emma\'s old laptop (missing Q key) is Niko\'s stopgap until week 16.',
 };
 
 export default lesson;

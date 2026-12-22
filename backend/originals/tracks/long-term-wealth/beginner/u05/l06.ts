@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'A plan for Dad',
-  summary: 'Miracle flies to Buea for a weekend. With Dad at the kitchen table, they turn a scary letter into a plan. Before and after.',
+  summary: 'Miracle flies to Eugene for a weekend. With Dad at the kitchen table, they turn a scary letter into a plan. Before and after.',
   minutes: 11,
   outcomes: [
     'Turn a retirement shock into a plan',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Dad\'s retirement: before and after the weekend',
       before: {
         label: 'Friday: the letter',
-        text: 'Pension: smaller than he was told; first payment may be late\nSavings: about 400,000 FCFA in a drawer\nNo budget: "I\'ll manage"\nHealth: no cover after he leaves the school\nPlan for Miracle\'s help: "Send whatever, when you can"\nFeeling: ashamed and frightened',
+        text: 'Pension: smaller than he was told; first payment may be late\nSavings: about $4,000 in a drawer\nNo budget: "I\'ll manage"\nHealth: no cover after he leaves the school\nPlan for Miracle\'s help: "Send whatever, when you can"\nFeeling: ashamed and frightened',
       },
       after: {
         label: 'Sunday: the plan',
-        text: 'Budget built around his actual monthly pension\n400,000 FCFA moved to a savings account as his emergency buffer, for a late pension or a bill\nMiracle: a fixed monthly amount from her family pot, on the same day each month\nHealth: they look into the cover options available where he lives and set aside a small health fund\nSmall income: Saturday maths tutoring for exam students, his idea\nFeeling: "For the first time, I know what next year looks like."',
+        text: 'Budget built around his actual monthly pension\n$4,000 moved to a savings account as his emergency buffer, for a late pension or a bill\nMiracle: a fixed monthly amount from her family pot, on the same day each month\nHealth: they look into the cover options available where he lives and set aside a small health fund\nSmall income: Saturday maths tutoring for exam students, his idea\nFeeling: "For the first time, I know what next year looks like."',
       },
       notes: [
         'They started from his real pension, not the one he was promised.',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The kitchen table in Buea.',
+    scenario: 'The kitchen table in Eugene.',
     items: [
       {
         kind: 'mcq',
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each part of the plan to its job.',
         pairs: [
-          ['400,000 FCFA buffer', 'Covers a late pension or a bill'],
+          ['$4,000 buffer', 'Covers a late pension or a bill'],
           ['Miracle\'s fixed amount', 'Predictable support'],
           ['Saturday tutoring', 'A little income and purpose'],
           ['Small health fund', 'Covers medical costs'],
@@ -147,7 +147,7 @@ const lesson: OriginalLesson = {
     title: 'Retirement budgets',
     summary: 'In retirement, income is usually fixed while some costs (especially health) tend to rise. A good retirement budget starts from the real income, keeps a buffer, and plans for health costs early.',
   },
-  notes: 'Dad: narrated (not a CastId). FCFA for Cameroon. No products or insurers named. Miracle\'s family pot ₦100,000/month (L04).',
+  notes: 'Dad: narrated (not a CastId). dollars for Cameroon. No products or insurers named. Miracle\'s family pot $1,000/month (L04).',
 };
 
 export default lesson;

@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Over the sambar',
       beats: [
-        { speaker: 'narrator', text: 'His uncle: "Land never falls." Vikram: "Options made me ₹2 lakh last month." Appa, quietly: "And the month before?"' },
+        { speaker: 'narrator', text: 'His uncle: "Land never falls." Vikram: "Options made me $2,000 last month." Appa, quietly: "And the month before?"' },
         { speaker: 'arjun', text: 'Vikram goes very quiet. Arjun makes a note.' },
       ],
     },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which conclusion is wrong?',
         lines: [
-          'Vikram made ₹2 lakh last month.',
+          'Vikram made $2,000 last month.',
           'One month doesn\'t show his overall results.',
           'So options trading is a reliable income.',
         ],
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What\'s the risk of doing nothing with ₹12 lakh for years?',
+        prompt: 'What\'s the risk of doing nothing with $12,000 for years?',
         options: [
           { text: 'None at all', why: 'Inflation is a risk.' },
           { text: 'It will vanish', why: 'It\'s buying power that shrinks.' },

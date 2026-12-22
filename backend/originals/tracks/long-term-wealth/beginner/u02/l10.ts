@@ -1,6 +1,6 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 10. Unit Challenge: pay future Emmanuel first. Cliffhanger: the shrinking naira. */
+/** Chapter 2 · Lesson 10. Unit Challenge: pay future Emmanuel first. Cliffhanger: the shrinking dollars. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: pay future Emmanuel first',
@@ -13,17 +13,17 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The headline',
       beats: [
-        { speaker: 'emmanuel', text: 'Okay. I have ₦0 saved, ₦90,000 on a loan app, and a chin chin habit. Do the thing you did.' },
+        { speaker: 'emmanuel', text: 'Okay. I have $0 saved, $900 on a loan app, and a pretzels habit. Do the thing you did.' },
         { speaker: 'miracle', text: 'First question: what does your payslip say about your pension?' },
-        { speaker: 'narrator', text: 'That evening, Miracle reads a headline: prices in Nigeria rose sharply again this year.' },
+        { speaker: 'narrator', text: 'That evening, Miracle reads a headline: prices rose sharply again this year.' },
         { speaker: 'narrator', text: 'She checks her long-term pot. It sits in the same basic account as her emergency fund, paying a few percent a year. Prices are rising several times faster than that.' },
-        { speaker: 'miracle', text: 'So my ₦390,000 is growing... and shrinking at the same time?' },
+        { speaker: 'miracle', text: 'So my $3,900 is growing... and shrinking at the same time?' },
         { speaker: 'tey', text: 'That\'s Chapter 2: check your pension, the order of saving, automatic beats by hand, a share of every raise, and the emergency fund that protects everything. But saving isn\'t the same as growing. Chapter 3: make time work for you. First, Emmanuel.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter 2 challenge: Emmanuel, 28, take-home ₦420,000. Pension 8% + 10% (unchecked). Savings ₦0. Loan app ₦90,000 at a high rate. Must-haves ₦280,000 a month.',
+    scenario: 'Chapter 2 challenge: Emmanuel, 28, take-home $4,200. Pension 8% + 10% (unchecked). Savings $0. Loan app $900 at a high rate. Must-haves $2,800 a month.',
     items: [
       {
         kind: 'orderLines',
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Emmanuel\'s must-haves are ₦280,000 a month. Three months of emergency fund?',
-        answers: ['840000', '840,000', '₦840,000', '₦840000'],
+        prompt: 'Emmanuel\'s must-haves are $2,800 a month. Three months of emergency fund?',
+        answers: ['8400', '8,400', '$8,400', '$8400'],
         placeholder: 'A number',
       },
       {
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Emmanuel puts ₦45,000 a month toward the ₦90,000 loan. How many months to clear it (ignoring interest)?',
+        prompt: 'Emmanuel puts $450 a month toward the $900 loan. How many months to clear it (ignoring interest)?',
         answers: ['2', 'two'],
         placeholder: 'A number',
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         prompt: 'Emmanuel\'s draft. Which line breaks the plan?',
         lines: [
           'Check pension statement this week.',
-          'Starter emergency fund: ₦100,000.',
+          'Starter emergency fund: $1,000.',
           'Take another loan to start investing faster.',
           'Automatic transfer on payday.',
         ],
@@ -107,11 +107,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Emmanuel gets a ₦60,000 raise next year. What should he decide now?',
+        prompt: 'Emmanuel gets a $600 raise next year. What should he decide now?',
         options: [
           { text: 'Nothing; see how he feels', why: 'That\'s how raises disappear.' },
-          { text: 'That half, ₦30,000, goes to long-term saving the week it lands' },
-          { text: 'Spend it all on chin chin', why: 'Tempting. No.' },
+          { text: 'That half, $300, goes to long-term saving the week it lands' },
+          { text: 'Spend it all on pretzels', why: 'Tempting. No.' },
         ],
         answer: 1,
       },

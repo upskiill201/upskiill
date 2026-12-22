@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: the swap',
-  summary: 'Efua now quizzes herself with AI; Kofi now writes Cornell notes. Cornell, mind maps, flashcards and long chapters, all mixed.',
+  summary: 'Emma now quizzes herself with AI; Niko now writes Cornell notes. Cornell, mind maps, flashcards and long chapters, all mixed.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Show you can use four note formats well', 'Pick the right format for the job'],
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which link in Kofi's mind map is wrong?",
+        prompt: "Which link in Niko's mind map is wrong?",
         lines: ['Osmosis → diffusion: "diffusion of water".', 'Active transport → diffusion: "opposite direction, needs energy".', 'Osmosis → active transport: "both need energy".'],
         bug: 2,
         fix: 'Osmosis → active transport: "osmosis needs no energy; active transport does".',
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi has 25 History pages tonight. Which first step is best?',
+        prompt: 'Niko has 25 History pages tonight. Which first step is best?',
         options: [
           { text: 'Paste it all into the AI for a summary.', why: 'Replaces the reading.' },
           { text: 'Skim the headings and summary, then turn the headings into questions.' },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'efua',
         message: 'Should I use the AI to write my cue questions? It\'s faster.',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Yes, always let it write them.', why: 'Writing them is part of the learning.' },
           { text: 'Never use AI for notes.', why: 'It is useful for checking.' },

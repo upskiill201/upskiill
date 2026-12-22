@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9 with earlier material. Story beat: Mrs Asante's pop question. */
+/** Chapter 2 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9 with earlier material. Story beat: Mrs Keller's pop question. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: the pop question',
-  summary: 'Mrs Asante points at Kofi: "Explain the mole ratio to the class." Explaining back, misconceptions, diagrams and look-alikes, all mixed.',
+  summary: 'Mrs Keller points at Niko: "Explain the mole ratio to the class." Explaining back, misconceptions, diagrams and look-alikes, all mixed.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Show you can explain, avoid the classic mistakes and use the bridge', 'Tell look-alike ideas apart under pressure'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Wednesday, period 3',
       beats: [
-        { speaker: 'asante', text: 'Kofi. You looked confident last week. Explain the mole ratio to the class.' },
-        { speaker: 'narrator', text: 'A week ago this would have been a disaster. Kofi stands up, draws two boxes and three arrows on the board.' },
+        { speaker: 'asante', text: 'Niko. You looked confident last week. Explain the mole ratio to the class.' },
+        { speaker: 'narrator', text: 'A week ago this would have been a disaster. Niko stands up, draws two boxes and three arrows on the board.' },
         { speaker: 'kofi', text: 'Down, across, up. You can only cross between substances in moles, and the coefficients tell you the ratio...' },
         { speaker: 'asante', text: '...Good. Sit down before I faint.' },
       ],
@@ -72,12 +72,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'miracle',
-        message: 'Kofi, what did the AI ask you last night that you couldn\'t answer?',
+        message: 'Niko, what did the AI ask you last night that you couldn\'t answer?',
         prompt: 'Why does Miracle ask this?',
         options: [
-          { text: 'She wants to check the AI is working', why: "It's about Kofi's understanding, not the AI." },
+          { text: 'She wants to check the AI is working', why: "It's about Niko's understanding, not the AI." },
           { text: 'To make him feel bad', why: 'Mentors ask this to help, not to embarrass.' },
-          { text: "Those questions are exactly where Kofi's holes are, so they are what he should study next" },
+          { text: "Those questions are exactly where Niko's holes are, so they are what he should study next" },
         ],
         answer: 2,
       },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi finds stoichiometry confusing again after a week off. What is his best first move?',
+        prompt: 'Niko finds stoichiometry confusing again after a week off. What is his best first move?',
         options: [
           { text: 'Explain it back to the AI as a classmate, and see where he gets stuck' },
           { text: 'Reread the whole chapter', why: 'Rereading, again.' },
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: "Build Kofi's line from the board.",
+        prompt: "Build Niko's line from the board.",
         tiles: ['You', 'can', 'only', 'cross', 'between', 'substances', 'in', 'moles'],
         distractors: ['grams', 'never'],
       },

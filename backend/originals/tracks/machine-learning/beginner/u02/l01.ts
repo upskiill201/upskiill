@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Why Python for ML',
-  summary: 'Emmanuel sends the booking export: 2,412 rows. Halima opens it in a spreadsheet and starts scrolling. Miracle stops her: "We\'ll do this in Python. Every step written down, so we can run it again next month."',
+  summary: 'Emmanuel sends the booking export: 2,412 rows. Yasmin opens it in a spreadsheet and starts scrolling. Miracle stops her: "We\'ll do this in Python. Every step written down, so we can run it again next month."',
   minutes: 10,
   outcomes: [
     'Explain why ML work is done in code, not by hand',
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
         { speaker: 'tey', text: 'The tool for tables in Python is called pandas. Think of it as a spreadsheet you control with short commands.' },
       ],
       choice: {
-        prompt: 'How should Halima clean the export?',
+        prompt: 'How should Yasmin clean the export?',
         options: [
           { text: 'Write the steps in Python with pandas, so they can be checked and run again.', outcome: 'Repeatable, checkable, and ready for next month\'s data. This chapter teaches exactly those steps.', best: true },
           { text: 'Fix it by hand in a spreadsheet.', outcome: 'It works once. Next month she starts again, and nobody can see what she changed.' },
@@ -81,10 +81,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Can\'t the model just learn from the messy file?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, models ignore mistakes.', why: 'Models learn from everything they\'re given, mistakes included.' },
-          { text: 'It would learn the mess too: "YABA" and "Yaba" as two clinics, a 400-day wait as real. Clean first.' },
+          { text: 'It would learn the mess too: "YORK" and "York" as two clinics, a 400-day wait as real. Clean first.' },
           { text: 'Models can\'t read files.', why: 'They can. The problem is what\'s in the file.' },
         ],
         answer: 1,
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which step in Halima\'s first plan is the problem?',
+        prompt: 'Which step in Yasmin\'s first plan is the problem?',
         lines: [
           'Open the export in Python.',
           'Fix the mistakes by hand in a spreadsheet, without noting what changed.',
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'How many rows did Emmanuel send?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'About a thousand.', why: 'It was 2,412.' },
           { text: '2,412. I\'ll check that number in Python too, so we know nothing went missing.' },

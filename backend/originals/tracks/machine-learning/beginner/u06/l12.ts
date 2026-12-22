@@ -7,7 +7,7 @@ const VAL_LR = IMPORTS + DATA + VAL_SPLIT;
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Comparing two models fairly',
-  summary: 'Logistic regression or the depth-8 tree? Chidi wants a bake-off on week 12. Miracle wants rules first. Five beliefs about comparing models, tested, and the comparison done properly on the validation weeks.',
+  summary: 'Logistic regression or the depth-8 tree? Cyrus wants a bake-off on week 12. Miracle wants rules first. Five beliefs about comparing models, tested, and the comparison done properly on the validation weeks.',
   minutes: 12,
   outcomes: [
     'Compare models on the same data with the same measure',

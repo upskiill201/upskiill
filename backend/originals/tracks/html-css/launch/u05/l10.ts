@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: packed and backed up',
-  summary: 'Six o\'clock. The folder is tidy, the backup is on a USB stick in Kofi\'s suitcase, and the 404 page makes Ama laugh. Quick checkpoint before the upload.',
+  summary: 'Six o\'clock. The folder is tidy, the backup is on a USB stick in Niko\'s suitcase, and the 404 page makes Zoe laugh. Quick checkpoint before the upload.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain domains, registrars and renewal', 'Write a helpful 404 page', 'Keep a tidy folder and a backup'],
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'The image moved to covers/. What happens with this line?',
-        code: '<img src="labadi-waves.webp" alt="Labadi Waves cover">',
+        code: '<img src="lakeside-waves.webp" alt="Lakeside Waves cover">',
         language: 'html',
         options: [
           { text: 'It finds it in covers/ anyway', why: 'Browsers don\'t search folders.' },

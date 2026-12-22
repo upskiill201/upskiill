@@ -115,9 +115,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which top risk has no owner or step?',
-        lines: ['Shops stop: weekly visits (Tolu)', 'Slow settlement: written agreement (Ada)', 'Fraud: we\'ll deal with it if it happens', 'Support gaps: named person daily (Tolu)'],
+        lines: ['Shops stop: weekly visits (Toni)', 'Slow settlement: written agreement (Ada)', 'Fraud: we\'ll deal with it if it happens', 'Support gaps: named person daily (Toni)'],
         bug: 2,
-        fix: 'Fraud: ID check at sign-up (Tolu).',
+        fix: 'Fraud: ID check at sign-up (Toni).',
         explanation: 'Top risks need an owner and a prevention step.',
       },
       {
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
         groups: ['Problems', 'Help needed'],
         items: [
           { text: 'Two shops dropped out', group: 0 },
-          { text: 'Tobi to join the bank call', group: 1 },
+          { text: 'Toby to join the bank call', group: 1 },
           { text: 'Settlement takes 2 days', group: 0 },
           { text: 'Ada to review the refund guide', group: 1 },
         ],

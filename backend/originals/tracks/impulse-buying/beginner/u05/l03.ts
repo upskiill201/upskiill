@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Price in hours, cost per use',
-  summary: 'Two numbers that make any price honest: how many hours of your life it costs, and what it costs each time you use it. Kofi runs both on his Black Friday list.',
+  summary: 'Two numbers that make any price honest: how many hours of your life it costs, and what it costs each time you use it. Niko runs both on his Black Friday list.',
   minutes: 10,
   outcomes: [
     'Turn a price into hours of work',
@@ -14,20 +14,20 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Price in hours.</strong> Price ÷ your hourly rate. Kofi earns about GH₵37.50 an hour from beats. The GH₵720 interface is about <strong>19 hours</strong>. The GH₵480 boots were about 13. Hours make the "ouch" of paying come back, which is exactly what sales try to remove.</p>',
+      html: '<p><strong>Price in hours.</strong> Price ÷ your hourly rate. Niko earns about $37.50 an hour from beats. The $720 interface is about <strong>19 hours</strong>. The $480 boots were about 13. Hours make the "ouch" of paying come back, which is exactly what sales try to remove.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Cost per use.</strong> Price ÷ how many times you\'ll really use it. The interface: Kofi records about 4 times a week. Over two years, that\'s about 400 uses. GH₵720 ÷ 400 ≈ <strong>GH₵1.80 per use</strong>.</p><p>The 2:14 a.m. boots: GH₵480 ÷ 0 uses (wrong size) = <strong>infinite</strong>. Even if they\'d fitted and he\'d worn them 40 times: GH₵12 per use.</p>',
+      html: '<p><strong>Cost per use.</strong> Price ÷ how many times you\'ll really use it. The interface: Niko records about 4 times a week. Over two years, that\'s about 400 uses. $720 ÷ 400 ≈ <strong>$1.80 per use</strong>.</p><p>The 2:14 a.m. boots: $480 ÷ 0 uses (wrong size) = <strong>infinite</strong>. Even if they\'d fitted and he\'d worn them 40 times: $12 per use.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Using them together.</strong> Something expensive can be great value if you use it constantly. Something cheap can be terrible value if you barely use it. A GH₵60 shirt worn twice is GH₵30 per wear; a GH₵150 pair of trainers worn 300 times is 50 pesewas.</p><p>Be honest about uses. We all overestimate how often we\'ll use the exciting thing.</p>',
+      html: '<p><strong>Using them together.</strong> Something expensive can be great value if you use it constantly. Something cheap can be terrible value if you barely use it. A $60 shirt worn twice is $30 per wear; a $150 pair of trainers worn 300 times is 50 cents.</p><p>Be honest about uses. We all overestimate how often we\'ll use the exciting thing.</p>',
     },
     {
       kind: 'check',
-      question: 'A GH₵200 jacket you\'ll wear 100 times. Cost per use?',
-      options: ['GH₵20', 'GH₵2', 'GH₵200'],
+      question: 'A $200 jacket you\'ll wear 100 times. Cost per use?',
+      options: ['$20', '$2', '$200'],
       answer: 1,
       explanation: '200 ÷ 100 = 2.',
     },
@@ -42,23 +42,23 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'At GH₵37.50 an hour, how many hours is GH₵300?',
+        prompt: 'At $37.50 an hour, how many hours is $300?',
         answers: ['8', 'eight', '8 hours'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A GH₵90 football used 60 times. Cost per use, in cedis?',
-        answers: ['1.5', '1.50', 'GH₵1.50', 'GH₵1.5'],
+        prompt: 'A $90 football used 60 times. Cost per use, in dollars?',
+        answers: ['1.5', '1.50', '$1.50'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
         prompt: 'Which is better value?',
         options: [
-          { text: 'A GH₵60 shirt worn twice', why: 'GH₵30 per wear vs 50 pesewas.' },
+          { text: 'A $60 shirt worn twice', why: '$30 per wear vs 50 cents.' },
           { text: 'They\'re the same', why: 'Very different cost per use.' },
-          { text: 'GH₵150 trainers worn 300 times' },
+          { text: '$150 trainers worn 300 times' },
         ],
         answer: 2,
       },
@@ -66,16 +66,16 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each item to its cost per use.',
         pairs: [
-          ['GH₵720 interface, 400 uses', 'About GH₵1.80'],
-          ['GH₵60 shirt, 2 wears', 'GH₵30'],
-          ['GH₵150 trainers, 300 wears', 'GH₵0.50'],
+          ['$720 interface, 400 uses', 'About $1.80'],
+          ['$60 shirt, 2 wears', '$30'],
+          ['$150 trainers, 300 wears', '$0.50'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'This GH₵400 watch, I\'ll wear it every day forever!',
-        prompt: 'Kofi\'s best reply?',
+        message: 'This $400 watch, I\'ll wear it every day forever!',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Every day forever? Then buy it.', why: 'We all overestimate uses of exciting things.' },
           { text: 'Be honest: how many watches have you bought this year, and how often do you wear each one?' },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The GH₵720 interface at GH₵37.50 an hour. How many hours? (Round to the nearest hour.)',
+        prompt: 'The $720 interface at $37.50 an hour. How many hours? (Round to the nearest hour.)',
         answers: ['19', 'nineteen', '19.2'],
         placeholder: 'A number',
       },
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
     title: 'Cost per use and the planet',
     summary: 'Buying fewer, longer-lasting things is often better for your money and for the environment. Clothes and electronics that last, repaired when they break, have the lowest cost per use of all.',
   },
-  notes: 'Kofi rate GH₵37.50/hour (Course 2). 720 / 37.5 = 19.2 h. Interface 4 uses/week × ~100 weeks ≈ 400 → 1.80/use. Fictional examples.',
+  notes: 'Niko rate $37.50/hour (Course 2). 720 / 37.5 = 19.2 h. Interface 4 uses/week × ~100 weeks ≈ 400 → 1.80/use. Fictional examples.',
 };
 
 export default lesson;

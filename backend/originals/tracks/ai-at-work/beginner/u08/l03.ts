@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Situation, problem, answer, ask',
       steps: [
-        { title: '1. Situation', body: 'What everyone agrees on. "Small shops in Accra take payments in cash and three different apps."' },
+        { title: '1. Situation', body: 'What everyone agrees on. "Small shops in Kingston take payments in cash and three different apps."' },
         { title: '2. Problem', body: 'Why that\'s a problem, or an opportunity. "Shops told us it\'s slow and fees are confusing."' },
         { title: '3. Answer', body: 'What you did and what happened. "We piloted with 50 shops. Payments grew by half in four weeks."' },
         { title: '4. Ask', body: 'What you want them to decide. "Approve a second market in month 2."' },

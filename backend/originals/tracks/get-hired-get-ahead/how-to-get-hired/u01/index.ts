@@ -24,7 +24,7 @@ import l20 from './l20';
  * Level 2 · Chapter 1 — The hidden job market. Clinton stops refreshing job
  * boards and starts talking to people: weak ties, advice requests,
  * informational calls, speculative pitches. Ends with a part-time role at
- * Kmer Logistics that was never advertised. Opens How to Get Hired.
+ * Cascade Logistics that was never advertised. Opens How to Get Hired.
  * Outline: docs/originals/get-hired-get-ahead-outline.md.
  */
 const unit: OriginalUnit = {

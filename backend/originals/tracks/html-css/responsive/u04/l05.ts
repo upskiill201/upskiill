@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the wall is up',
-  summary: 'Twelve covers, four columns, three tidy rows. Kofi deletes one beat to test it: the last row just has an empty cell. Efua: "Record shop wall. Finally." Quick checkpoint.',
+  summary: 'Twelve covers, four columns, three tidy rows. Niko deletes one beat to test it: the last row just has an empty cell. Emma: "Record shop wall. Finally." Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Build a grid with display: grid', 'Size columns with fr and repeat()', 'Space a grid with gaps'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Record shop wall',
       beats: [
-        { speaker: 'narrator', text: 'Kofi deletes a beat. Eleven covers. Nothing stretches; one cell sits empty.' },
+        { speaker: 'narrator', text: 'Niko deletes a beat. Eleven covers. Nothing stretches; one cell sits empty.' },
         { speaker: 'efua', text: 'Record shop wall. Finally.' },
         { speaker: 'tey', text: 'Lock it in, and then we\'ll make one cover bigger than the rest.' },
       ],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Build the wall: .gallery as a grid of four equal columns (repeat(4, 1fr)) with a 16px gap',
-        starter: '<style>\n\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"></section>\n',
+        starter: '<style>\n\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"></section>\n',
         hint: '.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }',
         checks: [
           { message: 'A grid', dom: { selector: '.gallery', style: 'display', styleValue: 'grid' } },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Eleven covers and four columns leaves a hole. Should Kofi make another cover just to fill it?',
+        message: 'Eleven covers and four columns leaves a hole. Should Niko make another cover just to fill it?',
         options: [
           { text: 'Yes, grids must be full.', why: 'Grids can end with empty cells.' },
           { text: 'Switch to Flexbox.', why: 'Then the last row stretches.' },

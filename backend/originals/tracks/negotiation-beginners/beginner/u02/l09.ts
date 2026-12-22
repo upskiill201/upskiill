@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s ask card v2: the rent',
-      text: 'Goal: ₦1,300,000 a year. Evidence: similar flats rent for ₦1,300,000 to ₦1,450,000. My interests: stay near work, a stable budget, no moving costs. My BATNA: the flat near work, about ₦1,450,000 a year with fees. Walk-away (private): ₦1,450,000. His interests: cover rising costs, no empty months, rent on time. What I can offer: a two-year lease, rent on the 1st. First line: "I\'d like to stay. Can we find a rent that works for both of us?"',
+      text: 'Goal: $13,000 a year. Evidence: similar flats rent for $13,000 to $14,500. My interests: stay near work, a stable budget, no moving costs. My BATNA: the flat near work, about $14,500 a year with fees. Walk-away (private): $14,500. His interests: cover rising costs, no empty months, rent on time. What I can offer: a two-year lease, rent on the 1st. First line: "I\'d like to stay. Can we find a rent that works for both of us?"',
       hotspots: [
-        { phrase: 'Goal: ₦1,300,000 a year', note: 'Lesson 6: ambitious, but at the bottom of a real range.' },
+        { phrase: 'Goal: $13,000 a year', note: 'Lesson 6: ambitious, but at the bottom of a real range.' },
         { phrase: 'My BATNA', note: 'Lesson 4: costed honestly over two years, fees included.' },
         { phrase: 'Walk-away (private)', note: 'Lesson 8: shared with nobody, decided before Saturday.' },
-        { phrase: 'no empty months', note: 'Lesson 7: empty months could cost him about ₦350,000.' },
+        { phrase: 'no empty months', note: 'Lesson 7: empty months could cost him about $3,500.' },
         { phrase: 'a two-year lease', note: 'Lesson 3: an option that fits his interests, not just a lower number.' },
       ],
     },
@@ -59,15 +59,15 @@ const lesson: OriginalLesson = {
         groups: ['Say', 'Private'],
         items: [
           { text: 'Her wish to stay', group: 0 },
-          { text: 'Her ₦1,450,000 walk-away', group: 1 },
+          { text: 'Her $14,500 walk-away', group: 1 },
           { text: 'The two-year lease idea', group: 0 },
           { text: 'How much his empty months would cost him', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What is the bottom of the market range on the card, in naira?',
-        answers: ['1300000', '1,300,000'],
+        prompt: 'What is the bottom of the market range on the card, in dollars?',
+        answers: ['13000', '13,000'],
         placeholder: 'A number',
       },
       {
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         message: 'My first line doesn\'t mention a number. Is that weak?',
         prompt: "Lucía's best reply?",
         options: [
-          { text: 'Yes, open with ₦1,000,000.', why: 'An unbacked low number damages trust.' },
+          { text: 'Yes, open with $10,000.', why: 'An unbacked low number damages trust.' },
           { text: 'Never mention a number.', why: 'She will, after the opening.' },
           { text: 'No. It starts on the same side of the table. The number comes next, with your evidence. That\'s Chapter 3.' },
         ],
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of this ask card copy is wrong?',
         lines: [
-          'Goal: ₦1,300,000.',
+          'Goal: $13,000.',
           'BATNA: the flat near work.',
           'Walk-away: tell him at the start.',
           'Offer: a two-year lease.',
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     prompt: 'Write version 2 of your own ask card for one real negotiation.',
     starters: ['Goal:...', 'What I can offer:...'],
   },
-  notes: 'Ask card v2 (fictional). Figures from Chapter 2: range ₦1,300,000–₦1,450,000; BATNA ≈ ₦1,450,000/yr; landlord vacancy cost ≈ ₦350,000.',
+  notes: 'Ask card v2 (fictional). Figures from Chapter 2: range $13,000–$14,500; BATNA ≈ $14,500/yr; landlord vacancy cost ≈ $3,500.',
 };
 
 export default lesson;

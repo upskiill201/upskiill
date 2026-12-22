@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Top left, but last in the code',
-  summary: 'The newest beat is the last figure in Kofi\'s HTML, because he adds each new one at the bottom. Efua wants it big in the top-left corner. Kofi learns he can place it there with grid line numbers. Should he?',
+  summary: 'The newest beat is the last figure in Niko\'s HTML, because he adds each new one at the bottom. Emma wants it big in the top-left corner. Niko learns he can place it there with grid line numbers. Should he?',
   minutes: 11,
   outcomes: ['Place an item with grid line numbers', 'Explain how placement can split screen order from reading order', 'Choose to fix order in the HTML'],
   learn: [
@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
         { speaker: 'narrator', text: 'Twelve figures in the HTML, oldest first. The newest, Rain on Zinc, is at the very bottom.' },
         { speaker: 'efua', text: 'Newest should be big, top left. That\'s where eyes go first.' },
         { speaker: 'kofi', text: 'Miracle says I can put it anywhere with grid-column: 1 / 3 and grid-row: 1 / 3. Easy.' },
-        { speaker: 'tey', text: 'Easy on screen. Now think about Ama\'s friend who uses a keyboard, and Grandma\'s screen reader.' },
+        { speaker: 'tey', text: 'Easy on screen. Now think about Zoe\'s friend who uses a keyboard, and Grandma\'s screen reader.' },
       ],
       choice: {
         prompt: 'How should the newest beat end up top left?',
         options: [
           {
             text: 'Move its figure to the top of the HTML, then give it the feature class to span two by two.',
-            outcome: 'It\'s first on screen AND first for keyboard and screen reader users. From now on, Kofi adds new beats at the top of the HTML.',
+            outcome: 'It\'s first on screen AND first for keyboard and screen reader users. From now on, Niko adds new beats at the top of the HTML.',
             best: true,
           },
           {
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Line numbers',
       caption: 'The feature is placed from line 1 to line 3 in both directions: the top-left two-by-two block.',
-      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }\n  .gallery img { width: 100%; border-radius: 6px; }\n  .feature { grid-column: 1 / 3; grid-row: 1 / 3; }\n</style>\n<section class="gallery">\n  <img class="feature" src="cover-1.png" alt="Rain on Zinc cover, the newest beat">\n  <img src="cover-2.png" alt="Jollof Bounce cover"><img src="cover-3.png" alt="Night Bus to Kumasi cover">\n  <img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Harmattan Morning cover">\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }\n  .gallery img { width: 100%; border-radius: 6px; }\n  .feature { grid-column: 1 / 3; grid-row: 1 / 3; }\n</style>\n<section class="gallery">\n  <img class="feature" src="cover-1.png" alt="Rain on Zinc cover, the newest beat">\n  <img src="cover-2.png" alt="Jelly Bounce cover"><img src="cover-3.png" alt="Night Bus to Boulder cover">\n  <img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Misty Morning cover">\n</section>\n',
       challenge: 'Change grid-column to 3 / 5. The feature moves to the right half.',
     },
     {

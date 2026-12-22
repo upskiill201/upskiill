@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'The final check',
-  summary: 'Zanele is about to send a tense reply to Brian at 10 p.m. Tey stops her for two minutes: the final check before anything hard goes out.',
+  summary: 'Yuna is about to send a tense reply to Brian at 10 p.m. Tey stops her for two minutes: the final check before anything hard goes out.',
   minutes: 11,
   outcomes: [
     'Do a quick final check before sending',
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A line would sting. What should Zanele change?',
+        prompt: 'A line would sting. What should Yuna change?',
         options: [
           { text: 'Delete the whole message', why: 'Just fix the line.' },
           { text: 'Nothing', why: 'Change the line.' },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Zanele\'s draft would sting Brian?',
+        prompt: 'Which line in Yuna\'s draft would sting Brian?',
         lines: [
           'Thanks for the note on the summary.',
           '14 July still works for the first one.',
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What time was Zanele about to send? (e.g. 9 p.m.)',
+        prompt: 'What time was Yuna about to send? (e.g. 9 p.m.)',
         answers: ['10 p.m.', '10pm', '10 pm', '10', '22:00', '10 p.m'],
         placeholder: 'A time',
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Splitting and joining',
-  summary: 'Someone pastes the whole group into the chat as one line: "Ada, Tunde, Bisi, Kemi". Ada needs the names separately, and later back together with a different separator.',
+  summary: 'Someone pastes the whole group into the chat as one line: "Ada, Timur, Beth, Kira". Ada needs the names separately, and later back together with a different separator.',
   minutes: 12,
   outcomes: [
     'Break text into pieces with .split()',
@@ -16,14 +16,14 @@ const lesson: OriginalLesson = {
       kind: 'myth',
       statements: [
         {
-          text: '"Ada,Tunde,Bisi".split(",") gives three separate strings, in a list.',
+          text: '"Ada,Timur,Beth".split(",") gives three separate strings, in a list.',
           isFact: true,
-          explain: 'Fact. It gives [\'Ada\', \'Tunde\', \'Bisi\']: a list, which holds many values in order. Lists get a whole chapter soon (Chapter 6).',
+          explain: 'Fact. It gives [\'Ada\', \'Timur\', \'Beth\']: a list, which holds many values in order. Lists get a whole chapter soon (Chapter 6).',
         },
         {
           text: '.split() with nothing in the brackets splits on commas.',
           isFact: false,
-          explain: 'Myth. With no argument, .split() splits on any run of spaces (and new lines). "Ngozi  Okafor".split() is [\'Ngozi\', \'Okafor\'].',
+          explain: 'Myth. With no argument, .split() splits on any run of spaces (and new lines). "Naomi  Osborne".split() is [\'Naomi\', \'Osborne\'].',
         },
         {
           text: 'To join a list back into one string, you write ", ".join(names).',
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Splitting the group',
       caption: 'One line in, a list out, then back to one line.',
-      code: 'pasted = "Ada, Tunde, Bisi, Kemi"\n\nnames = pasted.split(", ")\nprint(names)\nprint(len(names))\nprint(" | ".join(names))\n',
+      code: 'pasted = "Ada, Timur, Beth, Kira"\n\nnames = pasted.split(", ")\nprint(names)\nprint(len(names))\nprint(" | ".join(names))\n',
       challenge: 'Join the names with " and " instead.',
     },
   ],
@@ -52,20 +52,20 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print("Ada,Tunde,Bisi".split(","))',
+        code: 'print("Ada,Timur,Beth".split(","))',
         language: 'python',
         options: [
-          { text: 'Ada Tunde Bisi', why: '.split() gives a list, printed with brackets and quotes.' },
-          { text: "['Ada', 'Tunde', 'Bisi']" },
-          { text: "['Ada,Tunde,Bisi']", why: 'It split at each comma.' },
+          { text: 'Ada Timur Beth', why: '.split() gives a list, printed with brackets and quotes.' },
+          { text: "['Ada', 'Timur', 'Beth']" },
+          { text: "['Ada,Timur,Beth']", why: 'It split at each comma.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
         prompt: 'Split the pasted names on ", " and print how many there are',
-        starter: 'pasted = "Ada, Tunde, Bisi, Kemi, Ngozi"\n',
-        solution: 'pasted = "Ada, Tunde, Bisi, Kemi, Ngozi"\nnames = pasted.split(", ")\nprint(len(names))\n',
+        starter: 'pasted = "Ada, Timur, Beth, Kira, Naomi"\n',
+        solution: 'pasted = "Ada, Timur, Beth, Kira, Naomi"\nnames = pasted.split(", ")\nprint(len(names))\n',
         hint: 'names = pasted.split(", "), then len(names).',
         checks: [
           { message: 'Print 5', outputEquals: '5' },
@@ -75,11 +75,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Join the names with " | " and print them',
-        starter: 'names = ["Ada", "Tunde", "Bisi"]\n',
-        solution: 'names = ["Ada", "Tunde", "Bisi"]\nprint(" | ".join(names))\n',
+        starter: 'names = ["Ada", "Timur", "Beth"]\n',
+        solution: 'names = ["Ada", "Timur", "Beth"]\nprint(" | ".join(names))\n',
         hint: '" | ".join(names)',
         checks: [
-          { message: 'Print Ada | Tunde | Bisi', outputEquals: 'Ada | Tunde | Bisi' },
+          { message: 'Print Ada | Timur | Beth', outputEquals: 'Ada | Timur | Beth' },
           { message: 'Use .join()', codeIncludes: '.join(' },
         ],
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line is backwards?',
         language: 'python',
-        lines: ['names = ["Ada", "Tunde"]', 'print(", ".join(names))', 'print(names.join(", "))'],
+        lines: ['names = ["Ada", "Timur"]', 'print(", ".join(names))', 'print(names.join(", "))'],
         bug: 2,
         fix: 'print(", ".join(names))',
         explanation: 'The separator comes first: ", ".join(names). Lists have no .join().',
@@ -124,10 +124,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Tidy a name with extra spaces: split it, then join it with one space',
-        starter: 'raw = "Ngozi    Okafor"\n',
-        solution: 'raw = "Ngozi    Okafor"\nprint(" ".join(raw.split()))\n',
+        starter: 'raw = "Naomi    Osborne"\n',
+        solution: 'raw = "Naomi    Osborne"\nprint(" ".join(raw.split()))\n',
         hint: '" ".join(raw.split())',
-        checks: [{ message: 'Print Ngozi Okafor', outputEquals: 'Ngozi Okafor' }],
+        checks: [{ message: 'Print Naomi Osborne', outputEquals: 'Naomi Osborne' }],
       },
       {
         kind: 'chatReply',

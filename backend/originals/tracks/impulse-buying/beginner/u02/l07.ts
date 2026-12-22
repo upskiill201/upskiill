@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Swap the habit, not the feeling',
-  summary: 'Kofi can\'t stop feeling bored or stressed. Nobody can. But he can change what he does next. Tey explains the habit loop, and how to swap the middle part.',
+  summary: 'Niko can\'t stop feeling bored or stressed. Nobody can. But he can change what he does next. Tey explains the habit loop, and how to swap the middle part.',
   minutes: 11,
   outcomes: [
     'Describe the habit loop: cue, routine, reward',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Habits have three parts. A cue: something that sets it off. A routine: what you do. A reward: what you get. Kofi\'s: cue, bored in bed after 10. Routine, scroll shops and buy. Reward, a little lift.', replies: ['So remove the cue?'] },
+        { tey: 'Habits have three parts. A cue: something that sets it off. A routine: what you do. A reward: what you get. Niko\'s: cue, bored in bed after 10. Routine, scroll shops and buy. Reward, a little lift.', replies: ['So remove the cue?'] },
         { tey: 'Sometimes you can: phone across the room removes part of it. But boredom will still come. Feelings aren\'t the enemy. So the trick is to keep the cue and the reward, and swap the routine.', replies: ['Swap it for what?'] },
         { tey: 'Something that gives a similar reward. Bored wants stimulation: make a beat, read a manga chapter, message someone funny. Stressed wants relief: a short walk, ten minutes of the task, a shower. Lonely wants connection: a person, not a shop.', replies: ['What if I forget in the moment?'] },
-        { tey: 'Make the new routine easier than the old one. Speaker and headphones on the pillow. A book by the bed. Efua\'s chat pinned to the top. The old routine needs your phone across the room, so it\'s harder.', replies: ['Will it work straight away?'] },
-        { tey: 'Not perfectly. Some nights the old routine will win. Count the wins: Kofi\'s log shows late-night urges falling from 7 to 2 a week. That\'s the swap working.', replies: ['Can I write it as a rule?'] },
+        { tey: 'Make the new routine easier than the old one. Speaker and headphones on the pillow. A book by the bed. Emma\'s chat pinned to the top. The old routine needs your phone across the room, so it\'s harder.', replies: ['Will it work straight away?'] },
+        { tey: 'Not perfectly. Some nights the old routine will win. Count the wins: Niko\'s log shows late-night urges falling from 7 to 2 a week. That\'s the swap working.', replies: ['Can I write it as a rule?'] },
         { tey: 'Yes, as an if-then: "If I\'m bored in bed after 10, then I make a beat for 20 minutes." Plans written like that are much more likely to happen (Gollwitzer, 1999).' },
       ],
     },
@@ -30,11 +30,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Swapping Kofi\'s routine.',
+    scenario: 'Swapping Niko\'s routine.',
     items: [
       {
         kind: 'matchPairs',
-        prompt: 'Match each part of the habit loop to Kofi\'s example.',
+        prompt: 'Match each part of the habit loop to Niko\'s example.',
         pairs: [
           ['Cue', 'Bored in bed after 10'],
           ['Routine', 'Scroll shops and buy'],
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Phone charging by the door after 10.',
           'Speaker and headphones in a box under the bed.',
-          'Efua\'s chat pinned to the top.',
+          'Emma\'s chat pinned to the top.',
         ],
         bug: 1,
         fix: 'Speaker and headphones on the pillow, ready.',
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Habits and context',
-    summary: 'Research by Wendy Wood and others suggests that most habits are triggered by context: a place, a time, a feeling. Changing the context, as Kofi did with his phone, is one of the most reliable ways to change a habit.',
+    summary: 'Research by Wendy Wood and others suggests that most habits are triggered by context: a place, a time, a feeling. Changing the context, as Niko did with his phone, is one of the most reliable ways to change a habit.',
   },
   notes: 'Habit loop (cue–routine–reward): popularised by Duhigg (2012), grounded in habit research (Wood & Neal 2007; Wood 2019 Good Habits, Bad Habits). Gollwitzer, P. M. (1999). Implementation intentions. American Psychologist, 54(7), 493–503.',
 };

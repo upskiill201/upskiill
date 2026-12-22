@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Publishing: myth or fact?',
-  summary: 'Clinton has heard a lot about putting websites online. Most of it is wrong. Sort myth from fact before Kofi clicks upload.',
+  summary: 'Clinton has heard a lot about putting websites online. Most of it is wrong. Sort myth from fact before Niko clicks upload.',
   minutes: 11,
   outcomes: ['Separate publishing myths from facts', 'Explain what free hosting covers', 'Know that a live site can always be changed'],
   learn: [
     {
       kind: 'myth',
       statements: [
-        { text: 'Putting a website online always costs money.', isFact: false, explain: 'Several hosts have free plans for simple sites made of HTML, CSS and images. A custom name like mensahbeats.com usually costs a yearly fee, but it\'s optional.' },
+        { text: 'Putting a website online always costs money.', isFact: false, explain: 'Several hosts have free plans for simple sites made of HTML, CSS and images. A custom name like mendesbeats.com usually costs a yearly fee, but it\'s optional.' },
         { text: 'You need to run your own server.', isFact: false, explain: 'Hosting companies run the servers. You upload a folder.' },
         { text: 'Once it\'s live, you can\'t change it.', isFact: false, explain: 'Upload new files and the live site updates. Sites change all the time.' },
         { text: 'A free host gives you a web address you can share.', isFact: true, explain: 'Usually something like your-name.a-host-name.app. It works on any phone.' },
@@ -21,8 +21,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Version 1.0, not version perfect',
-      caption: 'Kofi\'s footer says which version is live. Changing it later is one edit and one upload.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  small { font-size: 0.875rem; }\n</style>\n<h1>Mensah Beats</h1>\n<footer><p><small>Mensah Beats v1.0 &copy; 2026</small></p></footer>\n',
+      caption: 'Niko\'s footer says which version is live. Changing it later is one edit and one upload.',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  small { font-size: 0.875rem; }\n</style>\n<h1>Mendes Beats</h1>\n<footer><p><small>Mendes Beats v1.0 &copy; 2026</small></p></footer>\n',
       challenge: 'Change v1.0 to v1.1. That\'s what an update looks like.',
     },
   ],
@@ -45,17 +45,17 @@ const lesson: OriginalLesson = {
         prompt: 'What usually costs money when you publish?',
         options: [
           { text: 'Uploading every file', why: 'Free plans cover simple sites.' },
-          { text: 'A custom name like mensahbeats.com, and it\'s optional' },
+          { text: 'A custom name like mendesbeats.com, and it\'s optional' },
           { text: 'Every visitor', why: 'Free plans have limits, but simple sites rarely hit them.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
-        prompt: 'Add a footer with the small print "Mensah Beats v1.0"',
-        starter: '<h1>Mensah Beats</h1>\n\n',
-        solution: '<h1>Mensah Beats</h1>\n<footer><p><small>Mensah Beats v1.0</small></p></footer>\n',
-        hint: '<footer><p><small>Mensah Beats v1.0</small></p></footer>',
+        prompt: 'Add a footer with the small print "Mendes Beats v1.0"',
+        starter: '<h1>Mendes Beats</h1>\n\n',
+        solution: '<h1>Mendes Beats</h1>\n<footer><p><small>Mendes Beats v1.0</small></p></footer>\n',
+        hint: '<footer><p><small>Mendes Beats v1.0</small></p></footer>',
         checks: [
           { message: 'A footer', dom: { selector: 'footer', count: 1 } },
           { message: 'Version in small print', dom: { selector: 'footer small', text: 'v1.0' } },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the footer.',
         language: 'html',
-        template: '<footer><p><small>Mensah Beats v1.0 [[1]] 2026</small></p></footer>',
+        template: '<footer><p><small>Mendes Beats v1.0 [[1]] 2026</small></p></footer>',
         blanks: [['&copy;']],
         distractors: ['&amp;', '&lt;', '&nbsp;'],
       },

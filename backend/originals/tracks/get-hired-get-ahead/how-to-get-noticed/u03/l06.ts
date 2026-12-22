@@ -11,11 +11,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Tap each line of Clinton\'s top third',
-      text: 'CLINTON NDI\nBuea, Cameroon · clinton.ndi@email.com · +237 6XX XXX XXX · github.com/clintonndi\nFinal-year Computer Science student who builds tools people actually use. Built a savings-group tracker now used by 42 members, and grew a campus tech meet-up from 6 to 40 regulars.\nEDUCATION\nBSc Computer Science, University of Buea · expected June',
+      text: 'CLINTON NASH\nEugene, Oregon · clinton.nash@email.com · +1 541 555 0XXX · github.com/clintonnash\nFinal-year Computer Science student who builds tools people actually use. Built a savings-group tracker now used by 42 members, and grew a campus tech meet-up from 6 to 40 regulars.\nEDUCATION\nBSc Computer Science, University of Eugene · expected June',
       hotspots: [
-        { phrase: 'CLINTON NDI', note: 'Your name is the biggest thing on the page. No "Curriculum Vitae" title: everyone knows what it is.' },
-        { phrase: 'clinton.ndi@email.com', note: 'A plain email with your name. It\'s free, and it\'s the first thing a recruiter copies.' },
-        { phrase: 'github.com/clintonndi', note: 'One link to your proof. For non-developers, a portfolio folder or LinkedIn link does the same job.' },
+        { phrase: 'CLINTON NASH', note: 'Your name is the biggest thing on the page. No "Curriculum Vitae" title: everyone knows what it is.' },
+        { phrase: 'clinton.nash@email.com', note: 'A plain email with your name. It\'s free, and it\'s the first thing a recruiter copies.' },
+        { phrase: 'github.com/clintonnash', note: 'One link to your proof. For non-developers, a portfolio folder or LinkedIn link does the same job.' },
         { phrase: 'who builds tools people actually use', note: 'The profile opens with who he is, in plain words. No adjectives like "dynamic" or "passionate".' },
         { phrase: 'now used by 42 members', note: 'Proof with a number in the first two lines. If the recruiter stops reading here, they still remember this.' },
         { phrase: 'EDUCATION', note: 'Plain headings in capitals or bold. The eye finds them instantly, exactly what the eye-tracking study found.' },
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each top-third line to its job.',
         pairs: [
-          ['CLINTON NDI', 'The biggest thing on the page'],
-          ['github.com/clintonndi', 'One link to his proof'],
+          ['CLINTON NASH', 'The biggest thing on the page'],
+          ['github.com/clintonnash', 'One link to his proof'],
           ['Built a tracker used by 42 members', 'Proof in the first two lines'],
         ],
       },
@@ -83,9 +83,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which two-line profile is best for Ngum (accounting)?',
+        prompt: 'Which two-line profile is best for Nina (accounting)?',
         options: [
-          { text: '"Final-year Accounting student. Ran the netball club\'s accounts for a season and closed with a 40,000-franc surplus."' },
+          { text: '"Final-year Accounting student. Ran the netball club\'s accounts for a season and closed with a $400 surplus."' },
           { text: '"Hardworking and detail-oriented accounting enthusiast."', why: 'Claims, no proof.' },
           { text: '"Seeking an accounting position."', why: 'An objective: what she wants, not what she offers.' },
         ],
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good or bad contact detail?',
         groups: ['Good', 'Bad'],
         items: [
-          { text: 'clinton.ndi@email.com', group: 0 },
+          { text: 'clinton.nash@email.com', group: 0 },
           { text: 'coolboy_clint99@email.com', group: 1 },
           { text: 'City and country only', group: 0 },
           { text: 'Full home address and ID number', group: 1 },

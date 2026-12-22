@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         prompt: 'Spot the risk in this request.',
         lines: [
           'Here is an email I liked:',
-          '"Hi Tunde, your salary review is on Friday, your new number is..."',
+          '"Hi Timur, your salary review is on Friday, your new number is..."',
           'Write my update to Lucía in the same tone.',
         ],
         bug: 1,

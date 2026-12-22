@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Launch night',
-  summary: 'Tonight is the end-of-year show, and tomorrow Kofi leaves for university. He wants to relaunch the whole site as Mensah Beats v2.0 at midnight, live from the stage. "It\'s fine, just upload it," he says. Choose how launch night goes.',
+  summary: 'Tonight is the end-of-year show, and tomorrow Niko leaves for university. He wants to relaunch the whole site as Mendes Beats v2.0 at midnight, live from the stage. "It\'s fine, just upload it," he says. Choose how launch night goes.',
   minutes: 11,
   outcomes: ['Explain why a launch needs a checklist', 'Name the main things to check before going live', 'Plan a calm launch'],
   learn: [
@@ -22,12 +22,12 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Run a launch checklist this afternoon, fix what it finds, upload early, then announce at midnight.',
-            outcome: 'When the crowd opens the site, everything works. Kofi enjoys his show instead of fixing things backstage.',
+            outcome: 'When the crowd opens the site, everything works. Niko enjoys his show instead of fixing things backstage.',
             best: true,
           },
           {
             text: 'Upload at 11:59 without checking. Fix anything later.',
-            outcome: 'A broken link and a form that won\'t send, found by 300 people at once, while Kofi is on stage.',
+            outcome: 'A broken link and a form that won\'t send, found by 300 people at once, while Niko is on stage.',
           },
           {
             text: 'Don\'t launch until it\'s perfect.',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'The checklist, as a page',
-      caption: 'Kofi\'s launch checklist. Each item is a whole chapter you\'ve done.',
+      caption: 'Niko\'s launch checklist. Each item is a whole chapter you\'ve done.',
       code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  h1 { color: #FF9600; }\n</style>\n<h1>Launch checklist</h1>\n<ol>\n  <li>Every link and button works</li>\n  <li>The booking form works, with a fallback email</li>\n  <li>It works on a small phone and a laptop</li>\n  <li>Keyboard, zoom and screen reader checks pass</li>\n  <li>Titles, descriptions and previews are right</li>\n  <li>Images are fast</li>\n</ol>\n',
       challenge: 'Add one more item you think matters for launch night.',
     },
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>In this chapter:</strong> the launch checklist, a friendly 404 page, your own web address, a proper footer, a tidy folder with backups, the launch post, fixing a launch-night bug calmly, keeping it alive afterwards, and your own "how I built it" page. The finale: Mensah Beats v2.0, and the whole HTML and CSS track complete.</p>',
+      html: '<p><strong>In this chapter:</strong> the launch checklist, a friendly 404 page, your own web address, a proper footer, a tidy folder with backups, the launch post, fixing a launch-night bug calmly, keeping it alive afterwards, and your own "how I built it" page. The finale: Mendes Beats v2.0, and the whole HTML and CSS track complete.</p>',
     },
   ],
   apply: {
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the launch plan that\'s most likely to go wrong.',
-        lines: ['Check this afternoon, upload at 6pm, announce at midnight.', 'Upload during the show without checking.', 'Upload early and ask Ama to test on her phone.'],
+        lines: ['Check this afternoon, upload at 6pm, announce at midnight.', 'Upload during the show without checking.', 'Upload early and ask Zoe to test on her phone.'],
         bug: 1,
         explanation: 'No checking, and no time to fix anything before the crowd arrives.',
       },

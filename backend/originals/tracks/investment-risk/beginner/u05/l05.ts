@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'Filed',
       beats: [
         { speaker: 'joel', text: 'She reported it. She told my uncle. She cried, and then she said she felt lighter.' },
-        { speaker: 'arjun', text: 'And she didn\'t pay the recovery people. That alone saved ₹25,000.' },
+        { speaker: 'arjun', text: 'And she didn\'t pay the recovery people. That alone saved $250.' },
       ],
     },
   ],
@@ -100,8 +100,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 4: a 2% fee on ₹3,00,000. First year\'s fee?',
-        answers: ['6000', '6,000', '₹6,000', '₹6000'],
+        prompt: 'Review, Chapter 4: a 2% fee on $3,000. First year\'s fee?',
+        answers: ['60', '$60'],
         placeholder: 'A number',
       },
       {

@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         {
           title: '1. Who it\'s for',
-          body: 'Name a specific group of people. Not "everyone". Ada: "Office savings groups, the ajo that millions of Nigerians run at work."',
+          body: 'Name a specific group of people. Not "everyone". Ada: "Office savings groups, the savings club that millions of people run at work."',
         },
         {
           title: '2. The problem',
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Everyone who has money"', why: 'Too broad to picture.' },
           { text: '"Users"', why: 'Says nothing.' },
-          { text: '"Office savings groups that run an ajo"' },
+          { text: '"Office savings groups that run a savings club"' },
         ],
         answer: 2,
       },

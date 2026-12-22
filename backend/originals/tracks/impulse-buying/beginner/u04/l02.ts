@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'How "pay later" really works',
-  summary: 'Yaw thought pay later was free. Sometimes it is, until it isn\'t. Step by step, here\'s how these plans work, how they make money, and how three small plans become one big problem.',
+  summary: 'Max thought pay later was free. Sometimes it is, until it isn\'t. Step by step, here\'s how these plans work, how they make money, and how three small plans become one big problem.',
   minutes: 12,
   outcomes: [
     'Explain how buy-now-pay-later plans work',
@@ -16,12 +16,12 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Pay later, step by step',
       steps: [
-        { title: '1. The offer', body: 'At checkout: "Pay in 4 interest-free payments!" GH₵600 sneakers become 4 × GH₵150, the first one today.' },
+        { title: '1. The offer', body: 'At checkout: "Pay in 4 interest-free payments!" $600 sneakers become 4 × $150, the first one today.' },
         { title: '2. How the provider earns', body: 'Often the shop pays the provider a fee, because shoppers using pay later tend to buy more and spend bigger. Some plans also charge interest, and many charge late fees.' },
         { title: '3. The approval is easy', body: 'Approval can take seconds, sometimes with little checking of whether you can afford it. That\'s convenient, and it\'s how people end up with more than they can pay.' },
         { title: '4. The payments come out automatically', body: 'From your card or wallet, on set dates. If the money isn\'t there, the payment fails.' },
         { title: '5. Missed payments cost', body: 'Late fees, the account frozen, debts passed to collectors, and with some lenders, messages to your contacts or damage to your credit record.' },
-        { title: '6. Stacking', body: 'Each plan looks small. Three apps with four plans each is twelve payments a month, all on different dates. Yaw had nine. That\'s when "small small" becomes GH₵2,900.' },
+        { title: '6. Stacking', body: 'Each plan looks small. Three apps with four plans each is twelve payments a month, all on different dates. Max had nine. That\'s when "small small" becomes $2,900.' },
       ],
     },
     {
@@ -40,8 +40,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Sneakers GH₵600 in 4 payments. How much is each payment?',
-        answers: ['150', 'GH₵150', '150 cedis'],
+        prompt: 'Sneakers $600 in 4 payments. How much is each payment?',
+        answers: ['150', '$150'],
         placeholder: 'A number',
       },
       {
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'But it\'s interest-free! How is it borrowing?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'You get the thing now and pay later. That\'s borrowing. Interest-free just means it\'s cheap borrowing, until you miss one.' },
           { text: 'You\'re right, it isn\'t.', why: 'It\'s a debt with conditions.' },
@@ -92,9 +92,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which belief led Yaw into stacking?',
+        prompt: 'Which belief led Max into stacking?',
         lines: [
-          'Each plan is only GH₵150 a month.',
+          'Each plan is only $150 a month.',
           'I can always add one more.',
           'I keep track of every payment date.',
         ],
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Regulators are watching',
     summary: 'Consumer regulators in several countries have studied buy-now-pay-later and raised concerns about easy approval, late fees and people stacking several plans. Rules are changing. Wherever you are, read the terms and keep to one plan at most.',
   },
-  notes: 'BNPL business model (merchant fees, late fees) and stacking concerns: e.g. US CFPB (2022) BNPL market report; UK FCA Woolard Review (2021); stated generally. Yaw had nine payments outstanding (fictional).',
+  notes: 'BNPL business model (merchant fees, late fees) and stacking concerns: e.g. US CFPB (2022) BNPL market report; UK FCA Woolard Review (2021); stated generally. Max had nine payments outstanding (fictional).',
 };
 
 export default lesson;

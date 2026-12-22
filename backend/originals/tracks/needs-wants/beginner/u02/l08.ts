@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Warning signs</strong> that a want is dressed as a need:</p><ul><li>You\'re explaining to yourself why you need it.</li><li>It\'s "on sale" and you weren\'t looking for it.</li><li>You\'d be embarrassed telling Ngozi (or your own Ngozi) what it cost.</li><li>You feel a rush, not relief.</li></ul>',
+      html: '<p><strong>Warning signs</strong> that a want is dressed as a need:</p><ul><li>You\'re explaining to yourself why you need it.</li><li>It\'s "on sale" and you weren\'t looking for it.</li><li>You\'d be embarrassed telling Naomi (or your own Naomi) what it cost.</li><li>You feel a rush, not relief.</li></ul>',
     },
     {
       kind: 'text',
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'check',
       question: 'Ada wants a third pair of sandals. She has two that are fine. First question of the check?',
-      options: ['Is it on sale?', 'Do I already have something that does this? Yes.', 'Will Ngozi like it?'],
+      options: ['Is it on sale?', 'Do I already have something that does this? Yes.', 'Will Naomi like it?'],
       answer: 1,
       explanation: 'She already has two pairs that work. It\'s a want.',
     },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Explaining why you need it', '"I deserve it, and also..."'],
           ['On sale, not looking for it', '40% off a dress'],
-          ['Embarrassed to say the price', 'Hiding the receipt from Ngozi'],
+          ['Embarrassed to say the price', 'Hiding the receipt from Naomi'],
         ],
       },
       {
@@ -118,8 +118,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A ₦40,000 dress at 40% off costs how much?',
-        answers: ['24000', '24,000', '₦24,000', '₦24000'],
+        prompt: 'A $400 dress at 40% off costs how much?',
+        answers: ['240', '$240'],
         placeholder: 'A number',
       },
       {

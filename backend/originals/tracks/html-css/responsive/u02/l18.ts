@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Your page gets classes',
-  summary: 'While Kofi tidies his site, it\'s your turn. Four steps to give your own page a class plan, ending with Miracle\'s favourite test: change one line and watch the whole page follow.',
+  summary: 'While Niko tidies his site, it\'s your turn. Four steps to give your own page a class plan, ending with Miracle\'s favourite test: change one line and watch the whole page follow.',
   minutes: 12,
   outcomes: ['Plan base and extra classes for your own page', 'Add a tag with span', 'Run the one-line test'],
   learn: [

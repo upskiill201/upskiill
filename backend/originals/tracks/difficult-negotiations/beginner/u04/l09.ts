@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Arjun\'s deal sheet v4',
-      text: 'Phase one cost: £25,000. Our BATNA: Kinwell extension, keeps £12,000; two proposals sent. Walk-away (private): £37,000. Their alternatives: a new agency, weeks of setup, risk of missing spring; the board saw our demo. Test: do the other quotes include till integration and 12 weeks? If £35,000 stays: decline politely, open door at around £40,000. Never: bluff, insult, go silent.',
+      text: 'Phase one cost: $25,000. Our BATNA: Kinwell extension, keeps $12,000; two proposals sent. Walk-away (private): $37,000. Their alternatives: a new agency, weeks of setup, risk of missing spring; the board saw our demo. Test: do the other quotes include till integration and 12 weeks? If $35,000 stays: decline politely, open door at around $40,000. Never: bluff, insult, go silent.',
       hotspots: [
-        { phrase: 'Kinwell extension, keeps £12,000', note: 'Lesson 3: made real with one phone call.' },
-        { phrase: 'Walk-away (private): £37,000', note: '£25,000 costs plus the £12,000 he\'d keep at Kinwell.' },
+        { phrase: 'Kinwell extension, keeps $12,000', note: 'Lesson 3: made real with one phone call.' },
+        { phrase: 'Walk-away (private): $37,000', note: '$25,000 costs plus the $12,000 he\'d keep at Kinwell.' },
         { phrase: 'risk of missing spring', note: 'Lesson 4: switching isn\'t free for them.' },
         { phrase: 'do the other quotes include till integration and 12 weeks?', note: 'Lesson 4: test claims like for like.' },
-        { phrase: 'decline politely, open door at around £40,000', note: 'Lesson 8: a walk-away that leaves a path back.' },
+        { phrase: 'decline politely, open door at around $40,000', note: 'Lesson 8: a walk-away that leaves a path back.' },
         { phrase: 'Never: bluff, insult, go silent', note: 'Lesson 7: credibility is power.' },
       ],
     },
@@ -46,15 +46,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '£25,000 costs plus £12,000 BATNA value. Walk-away, in pounds?',
-        answers: ['37000', '37,000', '£37,000'],
+        prompt: '$25,000 costs plus $12,000 BATNA value. Walk-away, in dollars?',
+        answers: ['37000', '37,000', '$37,000'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'What will Arjun do if Friday stays at £35,000?',
+        prompt: 'What will Arjun do if Friday stays at $35,000?',
         options: [
-          { text: 'Decline politely, with an open door at around £40,000' },
+          { text: 'Decline politely, with an open door at around $40,000' },
           { text: 'Accept', why: 'It\'s below his walk-away.' },
           { text: 'Go silent', why: 'That\'s on the "never" list.' },
         ],
@@ -74,11 +74,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'joel',
-        message: 'Could we lower the walk-away to £35,000, just this once?',
+        message: 'Could we lower the walk-away to $35,000, just this once?',
         prompt: "Arjun's best reply?",
         options: [
           { text: 'Sure, why not.', why: 'Then the walk-away means nothing.' },
-          { text: 'Raise it to £48,000.', why: 'It should match the BATNA, not a wish.' },
+          { text: 'Raise it to $48,000.', why: 'It should match the BATNA, not a wish.' },
           { text: 'Only if something real changes, like Kinwell falling through. The walk-away comes from the BATNA, not from wanting the deal.' },
         ],
         answer: 2,
@@ -104,13 +104,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of this deal sheet copy is wrong?',
         lines: [
-          'BATNA: Kinwell, keeps £12,000.',
-          'Walk-away: £37,000, private.',
-          'If £35,000 stays: say Amazon wants us.',
-          'Open door at around £40,000.',
+          'BATNA: Kinwell, keeps $12,000.',
+          'Walk-away: $37,000, private.',
+          'If $35,000 stays: say Amazon wants us.',
+          'Open door at around $40,000.',
         ],
         bug: 2,
-        fix: 'If £35,000 stays: decline politely.',
+        fix: 'If $35,000 stays: decline politely.',
         explanation: 'A bluff breaks the "never" list.',
       },
       {
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     prompt: 'Add BATNA, walk-away and a walk-away plan to your own deal sheet.',
     starters: ['BATNA:...', 'If they don\'t move, I will...'],
   },
-  notes: 'Deal sheet v4 (fictional): costs £25,000; Kinwell BATNA £12,000; walk-away £37,000; open door at ~£40,000.',
+  notes: 'Deal sheet v4 (fictional): costs $25,000; Kinwell BATNA $12,000; walk-away $37,000; open door at ~$40,000.',
 };
 
 export default lesson;

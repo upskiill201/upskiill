@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"Hi Mum"',
-  summary: 'A text from an unknown number: "Hi Mum, I\'ve dropped my phone, this is my new number." It asks for £480, urgently. Grace\'s thumb is already on her banking app. What should she do?',
+  summary: 'A text from an unknown number: "Hi Mum, I\'ve dropped my phone, this is my new number." It asks for $480, urgently. Grace\'s thumb is already on her banking app. What should she do?',
   minutes: 12,
   outcomes: [
     'Recognise an impersonation text',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: '11:42 a.m., Kinwell',
       beats: [
         { speaker: 'narrator', text: 'Grace is between two research sessions when her phone buzzes. Unknown number.' },
-        { speaker: 'narrator', text: '"Hi Mum, I\'ve dropped my phone down the toilet lol, this is my new number. Can you do me a massive favour? I need to pay my phone bill and some stuff for college today, £480, I\'ll pay you back Friday. Can\'t call, mic\'s broken x"' },
+        { speaker: 'narrator', text: '"Hi Mum, I\'ve dropped my phone down the toilet lol, this is my new number. Can you do me a massive favour? I need to pay my phone bill and some stuff for college today, $480, I\'ll pay you back Friday. Can\'t call, mic\'s broken x"' },
         { speaker: 'grace', text: '(under her breath) Oh, Jayden. Of course he has.' },
         { speaker: 'narrator', text: 'A second message, before she\'s replied: "Mum? It has to be before 12 or they cut me off. Here are the details..."' },
         { speaker: 'tey', text: 'Grace loves her son, she\'s busy, and there\'s a deadline. That\'s exactly the moment scammers aim for. What should she do?' },
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
       choice: {
         prompt: 'What should Grace do?',
         options: [
-          { text: 'Pay it quickly; it\'s only £480 and she can sort it out with Jayden later.', outcome: 'If it\'s a scammer, the £480 is gone, often within minutes. And paying once tells them she\'s a good target for "one more thing".' },
+          { text: 'Pay it quickly; it\'s only $480 and she can sort it out with Jayden later.', outcome: 'If it\'s a scammer, the $480 is gone, often within minutes. And paying once tells them she\'s a good target for "one more thing".' },
           { text: 'Reply to the new number and ask a question only Jayden would know.', outcome: 'Better than paying, but scammers can be good at dodging questions ("Mum, stop, I\'m panicking!"), and some details are on social media. Don\'t verify through the channel that contacted you.' },
           { text: 'Stop, and call Jayden on his usual number, the one already saved in her phone.', outcome: 'Yes. Jayden answers from the college canteen with his phone in his hand: "Mum, I haven\'t dropped anything. That\'s a scam." She\'s lost nothing but a minute.', best: true },
         ],
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why might paying once make things worse, beyond losing £480?',
+        prompt: 'Why might paying once make things worse, beyond losing $480?',
         options: [
           { text: 'It marks her as a target for more requests' },
           { text: 'It doesn\'t', why: 'Scammers often come back for more.' },
@@ -119,8 +119,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much did the text ask for, in pounds? (A number.)',
-        answers: ['480', '£480'],
+        prompt: 'How much did the text ask for, in dollars? (A number.)',
+        answers: ['480', '$480'],
         placeholder: 'A number',
       },
       {

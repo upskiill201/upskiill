@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u04',
   title: 'The beat grid',
   marker: '4 weeks to uni',
-  story: 'Twelve beats, twelve covers. Kofi wants a record shop wall, but with Flexbox the last row stretches and nothing lines up.',
+  story: 'Twelve beats, twelve covers. Niko wants a record shop wall, but with Flexbox the last row stretches and nothing lines up.',
   goal: 'Lay out galleries and pages with CSS Grid, and use a real table for data.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

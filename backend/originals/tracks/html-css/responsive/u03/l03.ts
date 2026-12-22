@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Parents and children',
-  summary: 'Kofi puts display: flex on the header and expects the links to spread out. Instead the whole nav moves as one block. Miracle draws a family tree: "Flex only talks to its children. Not its grandchildren."',
+  summary: 'Niko puts display: flex on the header and expects the links to spread out. Instead the whole nav moves as one block. Miracle draws a family tree: "Flex only talks to its children. Not its grandchildren."',
   minutes: 12,
   outcomes: ['Find the direct children of a flex container', 'Explain why grandchildren aren\'t flex items', 'Nest one flex container inside another'],
   learn: [
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Four steps to read a flex layout',
       steps: [
         { title: '1. Find the container', body: 'The element with display: flex. Here, the header.', code: 'header { display: flex; }', language: 'css' },
-        { title: '2. Find its direct children', body: 'Only the elements directly inside it become flex items: the p with the name, and the nav. Not the ul or the links deeper down.', code: '<header>\n  <p>Mensah Beats</p>\n  <nav>...</nav>\n</header>', language: 'html' },
+        { title: '2. Find its direct children', body: 'Only the elements directly inside it become flex items: the p with the name, and the nav. Not the ul or the links deeper down.', code: '<header>\n  <p>Mendes Beats</p>\n  <nav>...</nav>\n</header>', language: 'html' },
         { title: '3. Grandchildren behave normally', body: 'The ul inside the nav is still an ordinary block. Its links stack like before, unless...', code: '<nav>\n  <ul>\n    <li>...</li>\n  </ul>\n</nav>', language: 'html' },
         { title: '4. Make another container', body: 'Give the ul its own display: flex. Now the li elements are its items. A flex item can be a flex container too.', code: 'header { display: flex; }\nnav ul { display: flex; gap: 16px; }', language: 'css' },
       ],
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Two containers, one inside the other',
       caption: 'The header lines up the name and the nav. The ul lines up the links.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  header { display: flex; gap: 32px; background-color: #1F2E52; padding: 0 16px; }\n  nav ul { display: flex; gap: 16px; list-style: none; padding: 0; }\n  a { color: #FF9600; }\n</style>\n<header>\n  <p><strong>Mensah Beats</strong></p>\n  <nav>\n    <ul>\n      <li><a href="#beats">Beats</a></li>\n      <li><a href="#gigs">Gigs</a></li>\n      <li><a href="#book">Book me</a></li>\n    </ul>\n  </nav>\n</header>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  header { display: flex; gap: 32px; background-color: #1F2E52; padding: 0 16px; }\n  nav ul { display: flex; gap: 16px; list-style: none; padding: 0; }\n  a { color: #FF9600; }\n</style>\n<header>\n  <p><strong>Mendes Beats</strong></p>\n  <nav>\n    <ul>\n      <li><a href="#beats">Beats</a></li>\n      <li><a href="#gigs">Gigs</a></li>\n      <li><a href="#book">Book me</a></li>\n    </ul>\n  </nav>\n</header>\n',
       challenge: 'Delete the nav ul rule. The links stack again inside the nav, even though the header is still flex.',
     },
     {
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Line up the links too: give nav ul display flex and gap 16px',
-        starter: '<style>\n  header { display: flex; }\n\n</style>\n<header>\n  <p>Mensah Beats</p>\n  <nav><ul><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
-        solution: '<style>\n  header { display: flex; }\n  nav ul { display: flex; gap: 16px; }\n</style>\n<header>\n  <p>Mensah Beats</p>\n  <nav><ul><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
+        starter: '<style>\n  header { display: flex; }\n\n</style>\n<header>\n  <p>Mendes Beats</p>\n  <nav><ul><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
+        solution: '<style>\n  header { display: flex; }\n  nav ul { display: flex; gap: 16px; }\n</style>\n<header>\n  <p>Mendes Beats</p>\n  <nav><ul><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
         hint: 'nav ul { display: flex; gap: 16px; }',
         checks: [
           { message: 'The list is a container', dom: { selector: 'nav ul', style: 'display', styleValue: 'flex' } },

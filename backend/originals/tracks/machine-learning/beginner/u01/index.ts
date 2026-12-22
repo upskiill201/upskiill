@@ -32,7 +32,7 @@ const unit: OriginalUnit = {
   key: 'u01',
   title: 'What is machine learning?',
   marker: 'v0.1',
-  story: 'Folake says "AI will fix no-shows." Halima, a nurse until last month, has no idea what that means. Yet.',
+  story: 'Freya says "AI will fix no-shows." Yasmin, a nurse until last month, has no idea what that means. Yet.',
   goal: 'Explain what machine learning is, and make a first prediction from examples.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

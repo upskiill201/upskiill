@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the bell',
-  summary: 'Week 8, Thursday, 5 p.m. The board says 284. Bisi\'s bell has rung 43 times since Monday. Everyone went home by 7 every night. Emmanuel did 16 clinics today, his best day ever. Quick check before Friday.',
+  summary: 'Week 8, Thursday, 5 p.m. The board says 284. Beth\'s bell has rung 43 times since Monday. Everyone went home by 7 every night. Emmanuel did 16 clinics today, his best day ever. Quick check before Friday.',
   minutes: 11,
   milestone: 'CHECKPOINT',
   outcomes: ['Use pressure, team-confidence and hard-week tools without notes', 'Connect them to Chapters 1 to 4'],
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why did Emmanuel have his best day ever in the hardest week?',
         options: [
-          { text: 'Fear of Folake', why: 'Nobody used fear.' },
+          { text: 'Fear of Freya', why: 'Nobody used fear.' },
           { text: 'Clear targets, shared hard work, visible progress and a team that believed it could' },
           { text: 'Working until midnight', why: 'Everyone went home by 7.' },
         ],
@@ -45,8 +45,8 @@ const lesson: OriginalLesson = {
           { text: '"We did 15 last Thursday."', group: 0 },
           { text: 'Home by 7 every night', group: 1 },
           { text: 'Frame it as a challenge', group: 2 },
-          { text: 'Chidi\'s 40 northern clinics', group: 0 },
-          { text: 'Bisi\'s bell', group: 1 },
+          { text: 'Cyrus\'s 40 northern clinics', group: 0 },
+          { text: 'Beth\'s bell', group: 1 },
           { text: 'No midnight shifts', group: 2 },
         ],
       },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Bisi\'s order.',
+        prompt: 'Build Beth\'s order.',
         tiles: ['Go', 'home,', 'all', 'of', 'you!'],
         distractors: ['stay'],
       },

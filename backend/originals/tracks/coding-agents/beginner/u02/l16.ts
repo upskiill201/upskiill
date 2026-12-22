@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Day-first dates like 06/03/2026 were a silly guess.',
           isFact: false,
-          explain: 'Myth. Kenya, like much of the world, writes dates day first. For a Nairobi company it was a sensible guess. Sensible guesses are the dangerous ones: they look right.',
+          explain: 'Myth. Much of the world, including Australia and the UK, writes dates day first, so it was a sensible guess. Sensible guesses are the dangerous ones: they look right.',
         },
         {
           text: 'The answer was in the project all along.',
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'The brief had no example date', group: 0 },
           { text: 'The agent is dumb', group: 1 },
-          { text: 'Day-first is common in Kenya', group: 0 },
+          { text: 'Day-first is common in Australia', group: 0 },
           { text: 'Remi should have known', group: 1 },
         ],
       },
@@ -160,7 +160,7 @@ const lesson: OriginalLesson = {
     title: 'ISO 8601',
     summary: '2026-03-06 15:00 follows ISO 8601, the international standard for dates: year, month, day. It sorts correctly as text and can\'t be confused, which is why data files use it.',
   },
-  notes: 'Practice agent without an example date: strptime(..., "%d/%m/%Y %H:%M"). Kenya commonly writes dates day-first. data/sample.csv first row placed_at 2026-03-02 09:15. ISO 8601 date format.',
+  notes: 'Practice agent without an example date: strptime(..., "%d/%m/%Y %H:%M"). Australia commonly writes dates day-first. data/sample.csv first row placed_at 2026-03-02 09:15. ISO 8601 date format.',
 };
 
 export default lesson;

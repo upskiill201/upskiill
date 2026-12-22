@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: no more spaghetti',
-  summary: 'Ama scrolls the beat cards on her phone: one per line, full words, Play buttons that fit. On Kofi\'s laptop, the same cards sit three in a row. Same CSS. Quick checkpoint.',
+  summary: 'Zoe scrolls the beat cards on her phone: one per line, full words, Play buttons that fit. On Niko\'s laptop, the same cards sit three in a row. Same CSS. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Centre items with align-items and justify-content', 'Build a card as a flex column', 'Let a row of cards wrap'],
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the card a column whose items keep their own width: flex-direction column, align-items flex-start',
-        starter: '<style>\n  .card { display: flex; }\n</style>\n<article class="card"><h2>Sunrise in Osu</h2><a href="#play">Play</a></article>\n',
-        solution: '<style>\n  .card { display: flex; flex-direction: column; align-items: flex-start; }\n</style>\n<article class="card"><h2>Sunrise in Osu</h2><a href="#play">Play</a></article>\n',
+        starter: '<style>\n  .card { display: flex; }\n</style>\n<article class="card"><h2>Sunrise in Rio</h2><a href="#play">Play</a></article>\n',
+        solution: '<style>\n  .card { display: flex; flex-direction: column; align-items: flex-start; }\n</style>\n<article class="card"><h2>Sunrise in Rio</h2><a href="#play">Play</a></article>\n',
         hint: 'flex-direction: column; align-items: flex-start;',
         checks: [
           { message: 'A column', dom: { selector: '.card', style: 'flex-direction', styleValue: 'column' } },

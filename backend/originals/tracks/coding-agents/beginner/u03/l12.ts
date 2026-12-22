@@ -2,7 +2,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 
 /** Chapter 3 · Lesson 12 — Keeping a task list. */
 
-const TASKS = '# Delivery Board tasks\\n- [x] 1. Rule: is_at_risk in board/rules.py\\n- [x] 2. Morning list: morning_list in board/morning.py\\n- [ ] 3. Morning message: morning_message in board/message.py\\n- [ ] 4. Show Zanele and Brian\\n- [ ] 5. Review with Felix\\n';
+const TASKS = '# Delivery Board tasks\\n- [x] 1. Rule: is_at_risk in board/rules.py\\n- [x] 2. Morning list: morning_list in board/morning.py\\n- [ ] 3. Morning message: morning_message in board/message.py\\n- [ ] 4. Show Yuna and Brian\\n- [ ] 5. Review with Felix\\n';
 const START = `from teyro_agent import Project\n\nproject = Project()\nproject.write("TASKS.md", "${TASKS}")\n`;
 
 const lesson: OriginalLesson = {
@@ -128,10 +128,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of TASKS.md is ticked too early?',
         lines: [
-          '- [x] 1. Rule (tests pass, Zanele checked)',
+          '- [x] 1. Rule (tests pass, Yuna checked)',
           '- [x] 2. Morning list (checked on the sample)',
           '- [x] 3. Morning message (the agent said done)',
-          '- [ ] 4. Show Zanele and Brian',
+          '- [ ] 4. Show Yuna and Brian',
         ],
         bug: 2,
         fix: '- [ ] 3. Morning message (until you\'ve checked it)',

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Twelve pages',
-  summary: 'Brian wants a 12-page pilot report for the board. Zanele writes it: careful, complete, solid text. Mrs Achieng flicks through it in nine seconds and puts it down.',
+  summary: 'Brian wants a 12-page pilot report for the board. Yuna writes it: careful, complete, solid text. Mrs Petrova flicks through it in nine seconds and puts it down.',
   minutes: 11,
   outcomes: [
     'See why long documents go unread',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'The board pack',
       beats: [
         { speaker: 'brian', text: 'The board needs to see real depth. Twelve pages minimum.' },
-        { speaker: 'narrator', text: 'Zanele writes twelve pages: method, data, results, risks, all in paragraphs. The recommendation is on page 11.' },
+        { speaker: 'narrator', text: 'Yuna writes twelve pages: method, data, results, risks, all in paragraphs. The recommendation is on page 11.' },
         { speaker: 'achieng', text: 'The board pack has 40 documents. They read each one on a tablet the night before. Yours gets about 90 seconds.' },
         { speaker: 'zanele', text: 'So they\'ll never reach page 11.' },
         { speaker: 'achieng', text: 'They\'ll read page one, the headings, and anything in a box. Build for that.' },
@@ -49,10 +49,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'About how long will each board member spend on Zanele\'s paper?',
+        prompt: 'About how long will each board member spend on Yuna\'s paper?',
         options: [
           { text: 'About an hour', why: 'They have 40 documents.' },
-          { text: 'About ten minutes', why: 'Mrs Achieng says about 90 seconds.' },
+          { text: 'About ten minutes', why: 'Mrs Petrova says about 90 seconds.' },
           { text: 'About 90 seconds' },
         ],
         answer: 2,
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'If it\'s short, the board will think we didn\'t do the work.',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'A one-page summary up front, with the full detail in an appendix. They see the depth if they want it, and the decision either way.' },
           { text: 'You\'re right, make it longer.', why: 'They won\'t read it.' },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Where was the recommendation in Zanele\'s first draft?',
+        prompt: 'Where was the recommendation in Yuna\'s first draft?',
         options: [
           { text: 'Page 1', why: 'That\'s where it should be.' },
           { text: 'Missing', why: 'It was there, on page 11.' },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Board papers',
     summary: 'Board members often read large packs quickly. Many organisations ask for a one-page summary with every board paper for exactly this reason.',
   },
-  notes: 'Fictional: 40-document board pack; ~90 seconds per paper (Mrs Achieng\'s estimate, not research).',
+  notes: 'Fictional: 40-document board pack; ~90 seconds per paper (Mrs Petrova\'s estimate, not research).',
 };
 
 export default lesson;

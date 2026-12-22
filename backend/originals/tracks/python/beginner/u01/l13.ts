@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>2. Files ending in .py</strong></p><p>Real programs live in files like <code>main.py</code> or <code>ajo.py</code>. You run one with a command such as <code>python3 ajo.py</code> (on some computers just <code>python</code>). The whole file runs top to bottom, then stops. Look at the top of every code box in this course: <code>main.py</code>.</p>',
+      html: '<p><strong>2. Files ending in .py</strong></p><p>Real programs live in files like <code>main.py</code> or <code>club.py</code>. You run one with a command such as <code>python3 club.py</code> (on some computers just <code>python</code>). The whole file runs top to bottom, then stops. Look at the top of every code box in this course: <code>main.py</code>.</p>',
     },
     {
       kind: 'text',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each place to what it is.',
         pairs: [
           ['Interpreter', 'Reads and runs Python code'],
-          ['ajo.py', 'A file holding a whole program'],
+          ['club.py', 'A file holding a whole program'],
           ['>>>', 'The interactive prompt for quick tries'],
           ['Your browser', 'Where this course runs your code'],
         ],
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         groups: ['Quick experiment', 'Real program'],
         items: [
           { text: 'Checking what 7 / 2 gives', group: 0 },
-          { text: 'The Ajo Tracker', group: 1 },
+          { text: 'The Club Tracker', group: 1 },
           { text: 'Trying one print() line', group: 0 },
           { text: 'Code you want to run every month', group: 1 },
         ],
@@ -97,15 +97,15 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print a mini about-screen',
-        starter: '# Line 1: File: ajo.py\n# Line 2: Language: Python 3\n',
-        solution: 'print("File: ajo.py")\nprint("Language: Python 3")\n',
+        starter: '# Line 1: File: club.py\n# Line 2: Language: Python 3\n',
+        solution: 'print("File: club.py")\nprint("Language: Python 3")\n',
         hint: 'Two print( ) lines.',
-        checks: [{ message: 'Print the two lines exactly', outputEquals: 'File: ajo.py\nLanguage: Python 3' }],
+        checks: [{ message: 'Print the two lines exactly', outputEquals: 'File: club.py\nLanguage: Python 3' }],
       },
       {
         kind: 'fillBlank',
         prompt: 'Complete the command that runs a file on a computer.',
-        template: '[[1]] ajo.[[2]]',
+        template: '[[1]] club.[[2]]',
         blanks: [['python3', 'python'], ['py']],
         distractors: ['run', 'exe'],
       },

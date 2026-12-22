@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 5 · Lesson 9. Tap to explore: the pause list v5, Kofi's rules. */
+/** Chapter 5 · Lesson 9. Tap to explore: the pause list v5, Niko's rules. */
 const lesson: OriginalLesson = {
   key: 'l09',
-  title: 'The pause list v5: Kofi\'s rules',
-  summary: 'From 11 urges and a wrong-size box to a one-page set of rules. Tap through Kofi\'s final pause list, the version he keeps pinned to his phone.',
+  title: 'The pause list v5: Niko\'s rules',
+  summary: 'From 11 urges and a wrong-size box to a one-page set of rules. Tap through Niko\'s final pause list, the version he keeps pinned to his phone.',
   minutes: 11,
   outcomes: [
     'Read a complete personal spending rule set',
@@ -14,16 +14,16 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Kofi\'s pause list v5',
-      text: 'BEFORE ANY BUY: HALT + BS. Am I hungry, angry, lonely, tired, bored or stressed? Fix that first. THE PAUSE: unplanned under GH₵200, 24 hours. Over GH₵200, 30 days. Screenshot to the wishlist. THREE QUESTIONS: still want it? Fits a planned line? Fair against the usual price? MY TRIGGERS: in bed after 10 (phone by the door), after a loss (practice, voice note), Kejetia with Yaw (list and cash limit). TRICKS: ignore "was" prices, test countdowns, untick boxes, close the app after buying. PEOPLE: pay later only if I could pay in full, and never more than one. Suggest the cheaper plan early. My savings aren\'t a friend\'s emergency fund. FUN: GH₵25 a week, no guilt. THE TEST: will I still be glad in a year?',
+      title: 'Niko\'s pause list v5',
+      text: 'BEFORE ANY BUY: HALT + BS. Am I hungry, angry, lonely, tired, bored or stressed? Fix that first. THE PAUSE: unplanned under $200, 24 hours. Over $200, 30 days. Screenshot to the wishlist. THREE QUESTIONS: still want it? Fits a planned line? Fair against the usual price? MY TRIGGERS: in bed after 10 (phone by the door), after a loss (practice, voice note), Central Market with Max (list and cash limit). TRICKS: ignore "was" prices, test countdowns, untick boxes, close the app after buying. PEOPLE: pay later only if I could pay in full, and never more than one. Suggest the cheaper plan early. My savings aren\'t a friend\'s emergency fund. FUN: $25 a week, no guilt. THE TEST: will I still be glad in a year?',
       hotspots: [
         { phrase: 'HALT + BS', note: 'Chapter 2. The feeling first, the purchase second.' },
-        { phrase: 'Over GH₵200, 30 days.', note: 'Chapter 5. The pause rule: most urges fade; the real wants survive.' },
+        { phrase: 'Over $200, 30 days.', note: 'Chapter 5. The pause rule: most urges fade; the real wants survive.' },
         { phrase: 'Fair against the usual price?', note: 'Chapter 3. His own anchor, not the seller\'s.' },
         { phrase: 'in bed after 10 (phone by the door)', note: 'Chapter 2. His biggest trigger, with its swap.' },
         { phrase: 'close the app after buying', note: 'Chapter 5. The list, not the scroll.' },
-        { phrase: 'never more than one', note: 'Chapter 4. Yaw\'s nine payments across three apps.' },
-        { phrase: 'FUN: GH₵25 a week, no guilt.', note: 'Chapter 5. Spending on purpose includes joy.' },
+        { phrase: 'never more than one', note: 'Chapter 4. Max\'s nine payments across three apps.' },
+        { phrase: 'FUN: $25 a week, no guilt.', note: 'Chapter 5. Spending on purpose includes joy.' },
         { phrase: 'will I still be glad in a year?', note: 'Things vs experiences. The last question before any big buy.' },
       ],
     },
@@ -49,11 +49,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order the pause list versions.',
-        lines: ['v1: count the urges', 'v2: map the triggers', 'v3: spot the tricks', 'v4: the pressure rules', 'v5: Kofi\'s rules'],
+        lines: ['v1: count the urges', 'v2: map the triggers', 'v3: spot the tricks', 'v4: the pressure rules', 'v5: Niko\'s rules'],
       },
       {
         kind: 'sortGroups',
-        prompt: 'In Kofi\'s rules, or not?',
+        prompt: 'In Niko\'s rules, or not?',
         groups: ['In his rules', 'Not in his rules'],
         items: [
           { text: 'Phone by the door after 10', group: 0 },
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Is there a countdown?', why: 'Countdowns are tested, not obeyed.' },
           { text: 'Will I still be glad in a year?' },
-          { text: 'Does Yaw have one?', why: 'That\'s comparison.' },
+          { text: 'Does Max have one?', why: 'That\'s comparison.' },
         ],
         answer: 1,
       },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'efua',
         message: 'Your list is long. Will you really remember all of it?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'No, I\'ll delete it.', why: 'It\'s his guide; it doesn\'t need memorising.' },
           { text: 'I\'ll make it longer.', why: 'It should fit on one screen.' },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'The pause.',
-        template: 'Unplanned under GH₵200: [[1]] hours. Over: [[2]] days.',
+        template: 'Unplanned under $200: [[1]] hours. Over: [[2]] days.',
         blanks: [['24'], ['30']],
         distractors: ['2', '3'],
       },
@@ -105,8 +105,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s fun line is GH₵25 a week. How much over a year?',
-        answers: ['1300', '1,300', 'GH₵1,300', 'GH₵1300'],
+        prompt: 'Niko\'s fun line is $25 a week. How much over a year?',
+        answers: ['1300', '1,300', '$1,300', '$1300'],
         placeholder: 'A number',
       },
       {
@@ -121,10 +121,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What is the one thing Kofi remembers in the moment?',
+        prompt: 'What is the one thing Niko remembers in the moment?',
         options: [
           { text: 'Buy fast before it\'s gone', why: 'The opposite.' },
-          { text: 'Ask Yaw', why: 'He has his own rules now.' },
+          { text: 'Ask Max', why: 'He has his own rules now.' },
           { text: 'HALT, then pause' },
         ],
         answer: 2,

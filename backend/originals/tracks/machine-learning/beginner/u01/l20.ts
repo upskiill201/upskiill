@@ -13,9 +13,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Four new patients',
       beats: [
-        { speaker: 'narrator', text: 'Next week\'s page. Kunle: 19 days, no reminder, 4 km, missed. Rita: 6 days, reminder, 16 km, came. Sade: 22 days, reminder, 3 km, came. Yemi: 11 days, no reminder, 7 km, missed.' },
-        { speaker: 'halima', text: 'The first rule gets Kunle, Rita and Sade right. 3 of 4. The rule with the distance clue gets Rita wrong too: 2 of 4.' },
-        { speaker: 'miracle', text: 'The distance clue made the old page perfect, and the new page worse. You bent the rule to fit Obi. That\'s the most important lesson in machine learning, and you found it in week one.' },
+        { speaker: 'narrator', text: 'Next week\'s page. Kenji: 19 days, no reminder, 4 km, missed. Rita: 6 days, reminder, 16 km, came. Sara: 22 days, reminder, 3 km, came. Yuri: 11 days, no reminder, 7 km, missed.' },
+        { speaker: 'halima', text: 'The first rule gets Kenji, Rita and Sara right. 3 of 4. The rule with the distance clue gets Rita wrong too: 2 of 4.' },
+        { speaker: 'miracle', text: 'The distance clue made the old page perfect, and the new page worse. You bent the rule to fit Oli. That\'s the most important lesson in machine learning, and you found it in week one.' },
         { speaker: 'tey', text: 'Your turn: test Predictor v0.1.' },
       ],
       choice: {
@@ -43,12 +43,12 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Write Predictor v0.1 for Kunle: print "Likely to miss" if wait_days > 14 and no reminder, otherwise "Likely to come"',
+        prompt: 'Write Predictor v0.1 for Kenji: print "Likely to miss" if wait_days > 14 and no reminder, otherwise "Likely to come"',
         starter: 'wait_days = 19\nreminder = False\n# Write the rule here\n',
         solution: 'wait_days = 19\nreminder = False\nif wait_days > 14 and not reminder:\n    print("Likely to miss")\nelse:\n    print("Likely to come")\n',
         hint: 'if wait_days > 14 and not reminder:',
         checks: [
-          { message: 'Print Likely to miss for Kunle', outputEquals: 'Likely to miss' },
+          { message: 'Print Likely to miss for Kenji', outputEquals: 'Likely to miss' },
           { message: 'Use if', codeIncludes: 'if ' },
           { message: 'Use else', codeIncludes: 'else' },
         ],
@@ -58,10 +58,10 @@ const lesson: OriginalLesson = {
         prompt: 'The first rule (wait > 14 and no reminder) on the new patients: right or wrong?',
         groups: ['Right', 'Wrong'],
         items: [
-          { text: 'Kunle: 19 days, no reminder, missed', group: 0 },
+          { text: 'Kenji: 19 days, no reminder, missed', group: 0 },
           { text: 'Rita: 6 days, reminder, came', group: 0 },
-          { text: 'Sade: 22 days, reminder, came', group: 0 },
-          { text: 'Yemi: 11 days, no reminder, missed', group: 1 },
+          { text: 'Sara: 22 days, reminder, came', group: 0 },
+          { text: 'Yuri: 11 days, no reminder, missed', group: 1 },
         ],
       },
       {
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why did the distance rule do worse on the new page?',
         options: [
           { text: 'Distance never matters', why: 'It may matter. One example wasn\'t enough to learn the right rule.' },
-          { text: 'It was bent to fit one patient (Obi) on the old page' },
+          { text: 'It was bent to fit one patient (Oli) on the old page' },
           { text: 'The new patients lied', why: 'The rule was fit too closely to the old page.' },
         ],
         answer: 1,
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Spot the wrong sentence in Halima\'s report.',
+        prompt: 'Spot the wrong sentence in Yasmin\'s report.',
         lines: [
           'Predictor v0.1 is a hand-made rule.',
           'On four new patients it was right 3 times.',
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which kind of problem?',
         groups: ['Regression', 'Classification', 'Clustering'],
         items: [
-          { text: 'Will Kunle miss?', group: 1 },
+          { text: 'Will Kenji miss?', group: 1 },
           { text: 'How many patients on Monday?', group: 0 },
           { text: 'Which clinics are alike?', group: 2 },
         ],
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So, can I tell the board it\'s 75%?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes: 75%, guaranteed.', why: 'Four patients can\'t guarantee anything.' },
           { text: 'Tell them it\'s 100%.', why: 'That was the old page, and the distance rule.' },
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order the steps Halima followed this chapter.',
+        prompt: 'Order the steps Yasmin followed this chapter.',
         lines: ['Ask a clear question', 'Find a rule from examples', 'Write it in Python', 'Measure its accuracy', 'Test it on new patients'],
       },
       {

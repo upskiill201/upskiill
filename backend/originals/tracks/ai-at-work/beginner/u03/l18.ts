@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday after the holiday',
       beats: [
-        { speaker: 'narrator', text: 'Ada is back from a week in Accra with her family. 140 unread emails. Five chat channels full of red dots.' },
+        { speaker: 'narrator', text: 'Ada is back from a week in Kingston with her family. 140 unread emails. Five chat channels full of red dots.' },
         { speaker: 'ada', text: "Do I just... start at the top? That's my whole morning gone." },
         { speaker: 'tey', text: "Don't read 140 messages in order. Triage first: what needs you, what changed, and what is just FYI." },
         { speaker: 'narrator', text: 'Ada pastes the email subjects and senders (no bodies yet) and asks the AI to sort them into those three groups, flagging anything with a deadline this week.' },

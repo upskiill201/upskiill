@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Shortening a long deck',
-  summary: 'Tobi says the founders\' slot is now five minutes, not ten. Ada has to cut her deck in half, fast, without losing the story.',
+  summary: 'Toby says the founders\' slot is now five minutes, not ten. Ada has to cut her deck in half, fast, without losing the story.',
   minutes: 12,
   outcomes: [
     'Cut a deck without losing the story',

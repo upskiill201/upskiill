@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Writing for busy readers',
-  summary: 'Mrs Achieng hands Zanele a book she keeps on her desk: Writing for Busy Readers. Its authors tested what makes people actually read and respond. Six principles.',
+  summary: 'Mrs Petrova hands Yuna a book she keeps on her desk: Writing for Busy Readers. Its authors tested what makes people actually read and respond. Six principles.',
   minutes: 12,
   outcomes: [
     'Know the six principles for busy readers',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Six principles',
-      html: '<p>Todd Rogers and Jessica Lasky-Fink study how people read real messages, from school notices to government letters, using experiments with thousands of readers. In <em>Writing for Busy Readers</em> (2023) they distil six principles:</p><ol><li><strong>Less is more:</strong> fewer words, fewer ideas, fewer requests.</li><li><strong>Make reading easy:</strong> short, common words and short sentences.</li><li><strong>Design for easy navigation:</strong> put key information first; use headings.</li><li><strong>Use enough formatting, but no more:</strong> bold or bullets for what matters, not everything.</li><li><strong>Tell readers why they should care:</strong> what\'s in it for them.</li><li><strong>Make responding easy:</strong> say exactly what you need, and make it simple to do.</li></ol><p>Their core finding: busy readers are not lazy; they\'re busy. Messages that respect their time are read more, and acted on more.</p><p>Zanele\'s 900 words broke all six. The rest of this course is about fixing that.</p>',
+      html: '<p>Todd Rogers and Jessica Lasky-Fink study how people read real messages, from school notices to government letters, using experiments with thousands of readers. In <em>Writing for Busy Readers</em> (2023) they distil six principles:</p><ol><li><strong>Less is more:</strong> fewer words, fewer ideas, fewer requests.</li><li><strong>Make reading easy:</strong> short, common words and short sentences.</li><li><strong>Design for easy navigation:</strong> put key information first; use headings.</li><li><strong>Use enough formatting, but no more:</strong> bold or bullets for what matters, not everything.</li><li><strong>Tell readers why they should care:</strong> what\'s in it for them.</li><li><strong>Make responding easy:</strong> say exactly what you need, and make it simple to do.</li></ol><p>Their core finding: busy readers are not lazy; they\'re busy. Messages that respect their time are read more, and acted on more.</p><p>Yuna\'s 900 words broke all six. The rest of this course is about fixing that.</p>',
     },
     {
       kind: 'callout',
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'Six principles is a lot to remember.',
-        prompt: "Mrs Achieng's best reply?",
+        prompt: "Mrs Petrova's best reply?",
         options: [
           { text: 'Memorise all six tonight.', why: 'Start with one.' },
           { text: 'Start with one: less is more. Most of the others follow once you cut.' },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Zanele\'s new rules misreads the book?',
+        prompt: 'Which line of Yuna\'s new rules misreads the book?',
         lines: [
           'Fewer words, fewer ideas.',
           'Key information first.',

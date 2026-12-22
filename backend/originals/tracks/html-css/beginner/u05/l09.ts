@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Seven sizes vs four',
-  summary: 'Kofi\'s stylesheet has seven different text sizes, chosen one at a time by feel: 13px, 15px, 17px, 22px... Efua says the page "wobbles". Here\'s the same page with a planned scale of four.',
+  summary: 'Niko\'s stylesheet has seven different text sizes, chosen one at a time by feel: 13px, 15px, 17px, 22px... Emma says the page "wobbles". Here\'s the same page with a planned scale of four.',
   minutes: 11,
   outcomes: ['Spot a messy set of text sizes', 'Replace them with a small rem scale', 'Make headings and text look planned'],
   learn: [
     {
       kind: 'compare',
       title: 'Picked by feel vs planned',
-      before: { label: 'Seven sizes, by feel', text: 'h1 { font-size: 38px; }\nh2 { font-size: 22px; }\nh3 { font-size: 21px; }\np { font-size: 15px; }\nli { font-size: 17px; }\nfigcaption { font-size: 13px; }\nsmall { font-size: 12px; }\n\nh2 and h3 are almost the same. Lists don\'t match paragraphs. Nothing grows for readers. Efua: "It wobbles."' },
+      before: { label: 'Seven sizes, by feel', text: 'h1 { font-size: 38px; }\nh2 { font-size: 22px; }\nh3 { font-size: 21px; }\np { font-size: 15px; }\nli { font-size: 17px; }\nfigcaption { font-size: 13px; }\nsmall { font-size: 12px; }\n\nh2 and h3 are almost the same. Lists don\'t match paragraphs. Nothing grows for readers. Emma: "It wobbles."' },
       after: { label: 'Four sizes, planned', text: 'body { font-size: 1rem; }\nh1 { font-size: 2.5rem; }\nh2 { font-size: 1.5rem; }\nsmall, figcaption { font-size: 0.875rem; }\n\nEach size has a job and they\'re clearly different. Paragraphs and lists share 1rem from body. Everything follows the reader\'s setting.' },
       notes: [
         'Sizes should be clearly different, or they look like mistakes.',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The planned scale',
       caption: 'Four sizes: the body size, two heading sizes and one small size.',
-      code: '<style>\n  body { font-size: 1rem; line-height: 1.6; }\n  h1 { font-size: 2.5rem; }\n  h2 { font-size: 1.5rem; }\n  small, figcaption { font-size: 0.875rem; }\n</style>\n<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n<ul><li>Sunrise in Osu</li><li>Jollof Bounce</li></ul>\n<p>New every Friday. <small>Free to listen.</small></p>\n',
+      code: '<style>\n  body { font-size: 1rem; line-height: 1.6; }\n  h1 { font-size: 2.5rem; }\n  h2 { font-size: 1.5rem; }\n  small, figcaption { font-size: 0.875rem; }\n</style>\n<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n<ul><li>Sunrise in Rio</li><li>Jelly Bounce</li></ul>\n<p>New every Friday. <small>Free to listen.</small></p>\n',
       challenge: 'Add h3 { font-size: 1.25rem; } and an h3. Is it clearly different from h2?',
     },
     {
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Efua says the page wobbles.',
+    scenario: 'Emma says the page wobbles.',
     items: [
       {
         kind: 'mcq',
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Set the page\'s body text to 1rem and the h1 to 2.5rem',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n<p>New every Friday.</p>\n',
-        solution: '<style>\n  body { font-size: 1rem; }\n  h1 { font-size: 2.5rem; }\n</style>\n<h1>Mensah Beats</h1>\n<p>New every Friday.</p>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n<p>New every Friday.</p>\n',
+        solution: '<style>\n  body { font-size: 1rem; }\n  h1 { font-size: 2.5rem; }\n</style>\n<h1>Mendes Beats</h1>\n<p>New every Friday.</p>\n',
         hint: 'body { font-size: 1rem; } and h1 { font-size: 2.5rem; }',
         checks: [
           { message: 'Body text at 1rem', dom: { selector: 'body', style: 'font-size', styleValue: '1rem' } },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What size are the list items?',
-        code: 'body { font-size: 1rem; }\nh1 { font-size: 2.5rem; }\n\n<ul><li>Jollof Bounce</li></ul>',
+        code: 'body { font-size: 1rem; }\nh1 { font-size: 2.5rem; }\n\n<ul><li>Jelly Bounce</li></ul>',
         language: 'html',
         options: [
           { text: '2.5rem', why: 'That\'s only for h1.' },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many sizes are in Kofi\'s planned scale? (a number)',
+        prompt: 'How many sizes are in Niko\'s planned scale? (a number)',
         answers: ['4', 'four'],
         placeholder: 'A number',
       },

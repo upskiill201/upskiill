@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele explains the big five to Remi. Which line is wrong?',
+        prompt: 'Yuna explains the big five to Remi. Which line is wrong?',
         lines: [
           'Circle back means we\'ll return to it later.',
           'A deep dive means looking at something in detail.',

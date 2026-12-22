@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: no more half-empty bookings',
-  summary: 'The test bookings now all arrive with a name, an email and a date. The form wears Kofi\'s colours, and the "anything else" box has room for directions. Quick checkpoint.',
+  summary: 'The test bookings now all arrive with a name, an email and a date. The form wears Niko\'s colours, and the "anything else" box has room for directions. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Mark the right fields required', 'Use textarea and select', 'Style a form to match the site'],
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Forms in HTML 2.0', '1995'],
           ['HTML5 input types', '2014'],
-          ['Kofi\'s booking form', '2026'],
+          ['Niko\'s booking form', '2026'],
         ],
       },
       {

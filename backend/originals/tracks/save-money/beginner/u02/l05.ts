@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: Miracle pays up',
-  summary: 'Miracle sends GH₵50 with a voice note: "Fine, you win. Well, I win. You found it." Check what you know: leaks vs choices, subscriptions, fees and big-line cuts.',
+  summary: 'Miracle sends $50 with a voice note: "Fine, you win. Well, I win. You found it." Check what you know: leaks vs choices, subscriptions, fees and big-line cuts.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Sort leaks from choices', 'Find savings in subscriptions, fees and big lines'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The bet, settled',
       beats: [
-        { speaker: 'miracle', text: 'GH₵50 sent. It goes straight in the jar, yes?' },
-        { speaker: 'kofi', text: 'Split rule. GH₵25 to the jar, GH₵25 to... the jar. I\'m serious about this laptop.' },
+        { speaker: 'miracle', text: '$50 sent. It goes straight in the jar, yes?' },
+        { speaker: 'kofi', text: 'Split rule. $25 to the jar, $25 to... the jar. I\'m serious about this laptop.' },
       ],
     },
   ],
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '10 cash-outs at GH₵3 each. Total fees?',
-        answers: ['30', 'GH₵30', '30 cedis'],
+        prompt: '10 cash-outs at $3 each. Total fees?',
+        answers: ['30', '$30'],
         placeholder: 'A number',
       },
       {
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'My three streaming apps might be useful someday.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Keep them all.', why: '"Someday" costs every month.' },
           { text: 'Keep the one you used this month. Cancel the rest; you can rejoin any day.' },
@@ -100,11 +100,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Review, Chapter 1: what\'s the weekly target for GH₵1,600 in 8 weeks, starting from GH₵0?',
+        prompt: 'Review, Chapter 1: what\'s the weekly target for $1,600 in 8 weeks, starting from $0?',
         options: [
-          { text: 'GH₵200' },
-          { text: 'GH₵160', why: '1,600 ÷ 8 = 200.' },
-          { text: 'GH₵800', why: 'That\'s for 2 weeks.' },
+          { text: '$200' },
+          { text: '$160', why: '1,600 ÷ 8 = 200.' },
+          { text: '$800', why: 'That\'s for 2 weeks.' },
         ],
         answer: 0,
       },
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     prompt: 'What\'s the biggest leak you\'ve found so far? Have you plugged it yet?',
     starters: ['My biggest leak is...', 'I plugged it / I\'ll plug it by...'],
   },
-  notes: 'Checkpoint for Chapter 2 lessons 1–4 with two Chapter 1 review items. Miracle\'s GH₵50 goes into the jar (included in "about GH₵850" by week 4).',
+  notes: 'Checkpoint for Chapter 2 lessons 1–4 with two Chapter 1 review items. Miracle\'s $50 goes into the jar (included in "about $850" by week 4).',
 };
 
 export default lesson;

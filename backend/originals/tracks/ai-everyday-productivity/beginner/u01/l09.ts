@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Fill in the card for the gift question.',
         template: 'Help me plan [[1]] for my parents. Budget [[2]].',
-        blanks: [['a gift', 'an anniversary gift', 'a present'], ['MX$3,000', 'MX$3000', '3000', '3,000']],
+        blanks: [['a gift', 'an anniversary gift', 'a present'], ['$300', '$300', '300', '300']],
         distractors: ['a party', 'everything'],
       },
       {

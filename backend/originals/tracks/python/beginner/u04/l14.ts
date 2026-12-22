@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Escape characters and new lines',
-  summary: 'Ada wants a member card in one print: three lines, neatly lined up, and a quote from Tunde inside the text. Some characters need a backslash to get into a string.',
+  summary: 'Ada wants a member card in one print: three lines, neatly lined up, and a quote from Timur inside the text. Some characters need a backslash to get into a string.',
   minutes: 11,
   outcomes: [
     'Start a new line inside a string with \\n',
@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Inside a string, a backslash \\ starts an escape: two characters that stand for one special one. The most useful is \\n, a new line. print("Name: Tunde\\nPaid: Yes") prints two lines.', replies: ['Any others?'] },
+        { tey: 'Inside a string, a backslash \\ starts an escape: two characters that stand for one special one. The most useful is \\n, a new line. print("Name: Timur\\nPaid: Yes") prints two lines.', replies: ['Any others?'] },
         { tey: '\\t is a tab, a jump to the next column, handy for lining things up. \\" is a double quote that doesn\'t end the string. And \\\\ is one real backslash.', replies: ['Quotes are confusing'] },
-        { tey: 'The easy way: if the text contains double quotes, wrap it in single quotes. \'Tunde said "I paid!"\' needs no escapes at all.', replies: ['How long is "\\n"?'] },
+        { tey: 'The easy way: if the text contains double quotes, wrap it in single quotes. \'Timur said "I paid!"\' needs no escapes at all.', replies: ['How long is "\\n"?'] },
         { tey: 'One character. len("\\n") is 1. The backslash and the n together make a single new-line character.' },
       ],
     },
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A card in one print',
       caption: 'Two escapes, one line of code, three lines of output.',
-      code: 'print("Name:\\tTunde\\nPaid:\\tYes\\nMonth:\\tMarch")\nprint(\'Tunde said "I paid!"\')\n',
+      code: 'print("Name:\\tTimur\\nPaid:\\tYes\\nMonth:\\tMarch")\nprint(\'Timur said "I paid!"\')\n',
       challenge: 'Add a fourth line, Fee:\\t1500, to the card.',
     },
   ],
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'How many lines does this print?',
-        code: 'print("Ada\\nTunde\\nBisi")',
+        code: 'print("Ada\\nTimur\\nBeth")',
         language: 'python',
         options: [
           { text: '1', why: 'Each \\n starts a new line.' },
@@ -47,12 +47,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print Name: Tunde and Paid: Yes on two lines, with one print and \\n',
+        prompt: 'Print Name: Timur and Paid: Yes on two lines, with one print and \\n',
         starter: '',
-        solution: 'print("Name: Tunde\\nPaid: Yes")\n',
+        solution: 'print("Name: Timur\\nPaid: Yes")\n',
         hint: 'Put \\n between the two parts, inside one string.',
         checks: [
-          { message: 'Print the two lines', outputEquals: 'Name: Tunde\nPaid: Yes' },
+          { message: 'Print the two lines', outputEquals: 'Name: Timur\nPaid: Yes' },
           { message: 'Use \\n in one print', codeIncludes: '\\n' },
         ],
       },
@@ -68,19 +68,19 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print: Tunde said "I paid!" (with the double quotes)',
+        prompt: 'Print: Timur said "I paid!" (with the double quotes)',
         starter: '',
-        solution: 'print(\'Tunde said "I paid!"\')\n',
+        solution: 'print(\'Timur said "I paid!"\')\n',
         hint: 'Wrap it in single quotes, or use \\" inside double quotes.',
-        checks: [{ message: 'Print Tunde said "I paid!"', outputEquals: 'Tunde said "I paid!"' }],
+        checks: [{ message: 'Print Timur said "I paid!"', outputEquals: 'Timur said "I paid!"' }],
       },
       {
         kind: 'findBug',
         prompt: 'Which line is a SyntaxError?',
         language: 'python',
-        lines: ['print(\'Bisi said "Thanks"\')', 'print("Bisi said "Thanks"")', 'print("Bisi said \\"Thanks\\"")'],
+        lines: ['print(\'Beth said "Thanks"\')', 'print("Beth said "Thanks"")', 'print("Beth said \\"Thanks\\"")'],
         bug: 1,
-        fix: 'print(\'Bisi said "Thanks"\')',
+        fix: 'print(\'Beth said "Thanks"\')',
         explanation: 'The second " ends the string early. Use single quotes outside, or escape the inner quotes.',
       },
       {
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Two lines in one string.',
         language: 'python',
-        template: 'print("Paid: Yes[[1]]Fee: 1500")',
+        template: 'print("Paid: Yes[[1]]Fee: 15")',
         blanks: [['\\n']],
         distractors: ['/n', '\\t'],
       },

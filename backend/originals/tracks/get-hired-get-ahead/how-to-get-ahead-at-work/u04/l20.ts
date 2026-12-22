@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Three months later. Same table. Clinton slides one page across to Paul.' },
         { speaker: 'clinton', text: 'You asked where I want to be in three years. Here\'s my best answer: probably product. Here\'s why.' },
-        { speaker: 'paul', text: '(reading, slowly) Energy audit. Bafoussam. Two specs. Hm. You\'ll be a better product person because you\'ve written the code. Most of them haven\'t.' },
+        { speaker: 'paul', text: '(reading, slowly) Energy audit. Bend. Two specs. Hm. You\'ll be a better product person because you\'ve written the code. Most of them haven\'t.' },
         { speaker: 'paul', text: 'Aïcha needs an associate product manager next quarter. I\'ll tell her you\'re worth talking to.' },
         { speaker: 'tey', text: 'A plan, evidence, and now a sponsor. Let\'s put the chapter together.' },
       ],
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Talking to Aïcha', group: 0 },
           { text: 'Choosing a title to impress', group: 1 },
-          { text: 'Telling Ngozi early', group: 0 },
+          { text: 'Telling Naomi early', group: 0 },
           { text: 'Ignoring his mum\'s worry', group: 1 },
           { text: 'Planning both the workshop and the milestone', group: 0 },
         ],
@@ -76,9 +76,9 @@ const lesson: OriginalLesson = {
         from: 'paul',
         message: 'Aïcha needs an associate PM next quarter. I\'ll tell her you\'re worth talking to.',
         options: [
-          { text: '"Great, I\'m quitting engineering tomorrow."', why: 'Talk to Ngozi; plan the move.' },
+          { text: '"Great, I\'m quitting engineering tomorrow."', why: 'Talk to Naomi; plan the move.' },
           { text: '"No thanks."', why: 'It fits his plan; explore it.' },
-          { text: '"Thank you, Paul. That means a lot. I\'ll talk to Ngozi first so there are no surprises."' },
+          { text: '"Thank you, Paul. That means a lot. I\'ll talk to Naomi first so there are no surprises."' },
         ],
         answer: 2,
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Paul\'s first question', 'Admit it and explore'],
           ['Mum\'s bank job', 'Address the real concern'],
-          ['The Bafoussam workshop', 'Agree both before saying yes'],
+          ['The Bend workshop', 'Agree both before saying yes'],
         ],
       },
       {
@@ -157,7 +157,7 @@ const lesson: OriginalLesson = {
     title: 'Your kit, piece 4',
     summary: 'Finish your career plan. Show it to someone you trust and ask: "Does this sound like me?"',
   },
-  notes: 'Chapter Challenge. Paul (CastId paul) speaks and sponsors Clinton towards the APM role. Sets up Ch5 (outline choice: quit to "go into product" with no plan, or test it inside Njangi Pay first).',
+  notes: 'Chapter Challenge. Paul (CastId paul) speaks and sponsors Clinton towards the APM role. Sets up Ch5 (outline choice: quit to "go into product" with no plan, or test it inside Penny Pay first).',
 };
 
 export default lesson;

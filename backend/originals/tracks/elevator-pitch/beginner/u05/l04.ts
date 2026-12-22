@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Tough questions',
-  summary: 'Fifteen minutes to go. Tey plays Mrs Adeyemi and fires the toughest questions she can think of. Ada has to answer each in under 20 seconds.',
+  summary: 'Fifteen minutes to go. Tey plays Mrs Romano and fires the toughest questions she can think of. Ada has to answer each in under 20 seconds.',
   minutes: 12,
   outcomes: [
     'Answer the classic tough questions calmly',
@@ -16,12 +16,12 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: "(as Mrs Adeyemi) \"What if a big bank copies your app next year?\"",
+          tey: "(as Mrs Romano) \"What if a big bank copies your app next year?\"",
           replies: ['Um, they won\'t?', 'They might. But...'],
         },
         {
           tey: "\"They won't\" sounds naive. \"They might\" is honest. Finish it: what do you have that a bank doesn't?",
-          replies: ['They might. But ajo groups don\'t trust banks with this, they trust each other. My app is built for the group, not the bank. And 110 people already use it.'],
+          replies: ['They might. But savings clubs don\'t trust banks with this, they trust each other. My app is built for the group, not the bank. And 110 people already use it.'],
         },
         {
           tey: "Strong. Honest, then your advantage, then proof. Next: \"You're a junior designer. Why should we believe you can grow this?\"",
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
         },
         {
           tey: "Beautiful. You turned the weakness into a reason for your ask. Last one: \"Isn't this just a spreadsheet?\"",
-          replies: ['"A spreadsheet doesn\'t remind Tunde to pay." (smile) "And a church treasurer can\'t check forty members in two seconds on one."'],
+          replies: ['"A spreadsheet doesn\'t remind Timur to pay." (smile) "And a church treasurer can\'t check forty members in two seconds on one."'],
         },
         {
           tey: "Ha! A callback to your story, a vivid detail, and a smile. Notice the pattern? Acknowledge the question, answer honestly, then bridge back to your strongest point. That's how you handle almost anything.",
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tey plays Mrs Adeyemi.',
+    scenario: 'Tey plays Mrs Romano.',
     items: [
       {
         kind: 'orderLines',
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada\'s answer to "Isn\'t this just a spreadsheet?" Which line hurts it?',
         lines: [
-          'A spreadsheet doesn\'t remind Tunde to pay.',
+          'A spreadsheet doesn\'t remind Timur to pay.',
           'Ugh, people always ask that, it\'s honestly such a silly question.',
           'And a treasurer can\'t check forty members in two seconds on one.',
         ],
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"A bank could copy you"', '110 people already trust it'],
           ['"You\'re only junior"', 'That\'s why I\'m asking for a mentor'],
-          ['"Isn\'t it a spreadsheet?"', 'It reminds Tunde to pay'],
+          ['"Isn\'t it a spreadsheet?"', 'It reminds Timur to pay'],
         ],
       },
       {
@@ -147,7 +147,7 @@ const lesson: OriginalLesson = {
     title: 'Find your weakness first',
     summary: 'Write down the biggest weakness in your pitch: the thing you hope nobody asks about. Prepare an honest answer that bridges to your strength. It stops being scary once you\'ve answered it.',
   },
-  notes: 'Acknowledge–answer–bridge is a common media-training and pitch Q&A technique. Answers callback earlier chapters (Tunde, the treasurer, traction).',
+  notes: 'Acknowledge–answer–bridge is a common media-training and pitch Q&A technique. Answers callback earlier chapters (Timur, the treasurer, traction).',
 };
 
 export default lesson;

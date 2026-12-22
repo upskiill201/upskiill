@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: one neighbour',
-  summary: 'Halima can measure how similar two patients are, find the closest one, and copy their answer. It gets just one of the four new patients right. Quick check before asking more neighbours.',
+  summary: 'Yasmin can measure how similar two patients are, find the closest one, and copy their answer. It gets just one of the four new patients right. Quick check before asking more neighbours.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Work out distances and find the nearest without notes', 'Predict from one neighbour'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '1 out of 4',
       beats: [
-        { speaker: 'narrator', text: 'One neighbour each: Kunle wrong, Rita wrong, Sade right, Yemi wrong. One out of four.' },
+        { speaker: 'narrator', text: 'One neighbour each: Kenji wrong, Rita wrong, Sara right, Yuri wrong. One out of four.' },
         { speaker: 'miracle', text: 'Worse than your sticky note. Don\'t worry: one neighbour is the weakest version. Watch what happens with three.' },
       ],
     },
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Print the distance between Sade (22 days, 3 km) and Ireti (18 days, 6 km), rounded to 2 places',
+        prompt: 'Print the distance between Sara (22 days, 3 km) and Irina (18 days, 6 km), rounded to 2 places',
         starter: 'sade_wait, sade_km = 22, 3\nireti_wait, ireti_km = 18, 6\n',
         solution: 'sade_wait, sade_km = 22, 3\nireti_wait, ireti_km = 18, 6\nd = ((sade_wait - ireti_wait) ** 2 + (sade_km - ireti_km) ** 2) ** 0.5\nprint(round(d, 2))\n',
         hint: 'Gaps 4 and 3: square, add, square root',
@@ -31,23 +31,23 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Distances from Yemi: Kelechi 4.47, Hauwa 5.1, Musa 6.71. Who is the nearest neighbour?',
+        prompt: 'Distances from Yuri: Kelsey 4.47, Heidi 5.1, Milo 6.71. Who is the nearest neighbour?',
         options: [
-          { text: 'Kelechi' },
-          { text: 'Musa', why: 'Musa is the farthest of the three.' },
-          { text: 'Hauwa', why: 'Kelechi is closer (4.47 < 5.1).' },
+          { text: 'Kelsey' },
+          { text: 'Milo', why: 'Milo is the farthest of the three.' },
+          { text: 'Heidi', why: 'Kelsey is closer (4.47 < 5.1).' },
         ],
         answer: 0,
       },
       {
         kind: 'writeCode',
-        prompt: 'Find Yemi\'s nearest neighbour (11 days, 7 km) and print the prediction from their answer',
-        starter: 'notebook = [\n    ["Amina", 3, 2, 0], ["Tolu", 21, 9, 1], ["Musa", 5, 4, 0], ["Chioma", 30, 12, 1],\n    ["Bello", 2, 3, 0], ["Ireti", 18, 6, 0], ["Sani", 25, 15, 1], ["Kelechi", 7, 5, 0],\n    ["Hauwa", 16, 8, 1], ["Dapo", 4, 1, 0], ["Zainab", 20, 10, 0], ["Obi", 9, 14, 1],\n]\nbest_d = 1000\nbest = None\n',
-        solution: 'notebook = [\n    ["Amina", 3, 2, 0], ["Tolu", 21, 9, 1], ["Musa", 5, 4, 0], ["Chioma", 30, 12, 1],\n    ["Bello", 2, 3, 0], ["Ireti", 18, 6, 0], ["Sani", 25, 15, 1], ["Kelechi", 7, 5, 0],\n    ["Hauwa", 16, 8, 1], ["Dapo", 4, 1, 0], ["Zainab", 20, 10, 0], ["Obi", 9, 14, 1],\n]\nbest_d = 1000\nbest = None\nfor p in notebook:\n    d = ((p[1] - 11) ** 2 + (p[2] - 7) ** 2) ** 0.5\n    if d < best_d:\n        best_d = d\n        best = p\nif best[3] == 1:\n    print("Likely to miss")\nelse:\n    print("Likely to come")\n',
+        prompt: 'Find Yuri\'s nearest neighbour (11 days, 7 km) and print the prediction from their answer',
+        starter: 'notebook = [\n    ["Amina", 3, 2, 0], ["Toni", 21, 9, 1], ["Milo", 5, 4, 0], ["Camila", 30, 12, 1],\n    ["Bruno", 2, 3, 0], ["Irina", 18, 6, 0], ["Saul", 25, 15, 1], ["Kelsey", 7, 5, 0],\n    ["Heidi", 16, 8, 1], ["Dino", 4, 1, 0], ["Zainab", 20, 10, 0], ["Oli", 9, 14, 1],\n]\nbest_d = 1000\nbest = None\n',
+        solution: 'notebook = [\n    ["Amina", 3, 2, 0], ["Toni", 21, 9, 1], ["Milo", 5, 4, 0], ["Camila", 30, 12, 1],\n    ["Bruno", 2, 3, 0], ["Irina", 18, 6, 0], ["Saul", 25, 15, 1], ["Kelsey", 7, 5, 0],\n    ["Heidi", 16, 8, 1], ["Dino", 4, 1, 0], ["Zainab", 20, 10, 0], ["Oli", 9, 14, 1],\n]\nbest_d = 1000\nbest = None\nfor p in notebook:\n    d = ((p[1] - 11) ** 2 + (p[2] - 7) ** 2) ** 0.5\n    if d < best_d:\n        best_d = d\n        best = p\nif best[3] == 1:\n    print("Likely to miss")\nelse:\n    print("Likely to come")\n',
         hint: 'Keep the whole patient (best = p), then check best[3]',
         checks: [
           { message: 'Print Likely to come', outputEquals: 'Likely to come' },
-          { message: 'Find Kelechi', expr: 'best[0] == "Kelechi"' },
+          { message: 'Find Kelsey', expr: 'best[0] == "Kelsey"' },
         ],
       },
       {
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: '1 out of 4? Your sticky note got 3. Why bother?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'You\'re right, give up.', why: 'This is the first step, not the last.' },
           { text: 'One neighbour is the weakest version. With several neighbours and more features, it can catch patterns my note can\'t.' },

@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         groups: ['Value', 'Constraint'],
         items: [
           { text: 'Building things people rely on', group: 0 },
-          { text: 'Staying in Cameroon', group: 1 },
+          { text: 'Staying in Oregon', group: 1 },
           { text: 'Learning from better people', group: 0 },
           { text: 'Supporting his mum', group: 1 },
         ],
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each idea to an example.',
         pairs: [
-          ['Value clash', 'Lagos role vs staying near family'],
+          ['Value clash', 'Boston role vs staying near family'],
           ['Small experiment', 'User-research summary'],
           ['Honest ranking', 'Title ranked last'],
         ],
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
           { text: 'Write one spec', group: 0 },
           { text: 'Resign to go into product', group: 1 },
           { text: 'Sit in on planning', group: 0 },
-          { text: 'Move to Lagos tomorrow', group: 1 },
+          { text: 'Move to Boston tomorrow', group: 1 },
         ],
       },
       {

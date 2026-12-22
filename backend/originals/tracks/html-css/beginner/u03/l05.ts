@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: Clinton\'s link test',
-  summary: 'Clinton, still Head of Quality (unpaid), taps every single link on Kofi\'s page and reports back. Three are broken and one says "click here". Links, addresses, email and call links, mixed together.',
+  summary: 'Clinton, still Head of Quality (unpaid), taps every single link on Niko\'s page and reports back. Three are broken and one says "click here". Links, addresses, email and call links, mixed together.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Write links with clear text', 'Choose full addresses or file names', 'Make email and call links'],
@@ -25,9 +25,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Bug 1: the Instagram link has no https://. Fix it so it goes to https://instagram.com/mensahbeats',
-        starter: '<p><a href="instagram.com/mensahbeats">Follow Mensah Beats on Instagram</a></p>\n',
-        solution: '<p><a href="https://instagram.com/mensahbeats">Follow Mensah Beats on Instagram</a></p>\n',
+        prompt: 'Bug 1: the Instagram link has no https://. Fix it so it goes to https://instagram.com/mendesbeats',
+        starter: '<p><a href="instagram.com/mendesbeats">Follow Mendes Beats on Instagram</a></p>\n',
+        solution: '<p><a href="https://instagram.com/mendesbeats">Follow Mendes Beats on Instagram</a></p>\n',
         hint: 'Add https:// to the start of the href.',
         checks: [{ message: 'A full address to Instagram', dom: { selector: 'a[href^="https://instagram.com"]', count: 1 } }],
       },
@@ -35,18 +35,18 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Bug 2: tap the link that opens "some weird page" instead of an email.',
         language: 'html',
-        lines: ['<a href="gigs.html">All my gigs</a>', '<a href="book@mensahbeats.com">Book me</a>', '<a href="https://instagram.com/mensahbeats">Instagram</a>'],
+        lines: ['<a href="gigs.html">All my gigs</a>', '<a href="book@mendesbeats.com">Book me</a>', '<a href="https://instagram.com/mendesbeats">Instagram</a>'],
         bug: 1,
-        fix: '<a href="mailto:book@mensahbeats.com">Book me</a>',
+        fix: '<a href="mailto:book@mendesbeats.com">Book me</a>',
         explanation: 'It needs mailto: in front, or the browser treats the email as a file name.',
       },
       {
         kind: 'writeCode',
         prompt: 'Bug 3: the call link uses phone: instead of tel:. Fix it',
-        starter: '<p><a href="phone:+233201234567">Call me</a></p>\n',
-        solution: '<p><a href="tel:+233201234567">Call me</a></p>\n',
+        starter: '<p><a href="phone:+13035550147">Call me</a></p>\n',
+        solution: '<p><a href="tel:+13035550147">Call me</a></p>\n',
         hint: 'Change phone: to tel:.',
-        checks: [{ message: 'A working call link', dom: { selector: 'a[href="tel:+233201234567"]', count: 1 } }],
+        checks: [{ message: 'A working call link', dom: { selector: 'a[href="tel:+13035550147"]', count: 1 } }],
       },
       {
         kind: 'writeCode',
@@ -63,10 +63,10 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each href to where it goes.',
         pairs: [
-          ['https://instagram.com/mensahbeats', 'Another website'],
-          ['gigs.html', 'Kofi\'s own gigs page'],
-          ['mailto:book@mensahbeats.com', 'An email'],
-          ['tel:+233201234567', 'A phone call'],
+          ['https://instagram.com/mendesbeats', 'Another website'],
+          ['gigs.html', 'Niko\'s own gigs page'],
+          ['mailto:book@mendesbeats.com', 'An email'],
+          ['tel:+13035550147', 'A phone call'],
         ],
       },
       {
@@ -84,9 +84,9 @@ const lesson: OriginalLesson = {
         prompt: 'Good link text, or vague?',
         groups: ['Good', 'Vague'],
         items: [
-          { text: 'Email book@mensahbeats.com', group: 0 },
+          { text: 'Email book@mendesbeats.com', group: 0 },
           { text: 'Here', group: 1 },
-          { text: 'Listen to Night Bus to Kumasi', group: 0 },
+          { text: 'Listen to Night Bus to Boulder', group: 0 },
           { text: 'Click this', group: 1 },
         ],
       },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does the visitor tap?',
-        code: '<p>Questions? <a href="mailto:book@mensahbeats.com">Email me</a> any time.</p>',
+        code: '<p>Questions? <a href="mailto:book@mendesbeats.com">Email me</a> any time.</p>',
         language: 'html',
         options: [
           { text: 'Questions?', why: 'That\'s plain text, outside the link.' },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         from: 'clinton',
         message: 'All fixed? Prove it. What\'s the difference between gigs.html and https://instagram.com?',
         options: [
-          { text: 'They\'re the same.', why: 'One stays on Kofi\'s site, the other leaves it.' },
+          { text: 'They\'re the same.', why: 'One stays on Niko\'s site, the other leaves it.' },
           { text: 'gigs.html is a page on my site; the full address goes to another site.' },
           { text: 'One is newer.', why: 'Age has nothing to do with it. It\'s inside vs. outside the site.' },
         ],
@@ -125,9 +125,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Rebuild Find me: an h2 Find me and a list with a link to https://instagram.com/mensahbeats and an email link to book@mensahbeats.com, both with clear text',
+        prompt: 'Rebuild Find me: an h2 Find me and a list with a link to https://instagram.com/mendesbeats and an email link to book@mendesbeats.com, both with clear text',
         starter: '',
-        solution: '<h2>Find me</h2>\n<ul>\n  <li><a href="https://instagram.com/mensahbeats">Mensah Beats on Instagram</a></li>\n  <li><a href="mailto:book@mensahbeats.com">Email book@mensahbeats.com</a></li>\n</ul>\n',
+        solution: '<h2>Find me</h2>\n<ul>\n  <li><a href="https://instagram.com/mendesbeats">Mendes Beats on Instagram</a></li>\n  <li><a href="mailto:book@mendesbeats.com">Email book@mendesbeats.com</a></li>\n</ul>\n',
         hint: 'h2, then a ul with two li, each holding an a.',
         checks: [
           { message: 'A heading Find me', dom: { selector: 'h2', text: 'Find me' } },

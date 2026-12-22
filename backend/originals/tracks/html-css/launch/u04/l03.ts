@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'How search actually works',
-  summary: 'Kofi imagines someone at a search company reading his site and deciding where it goes. Miracle explains what really happens, in four steps, and which ones Kofi can help with.',
+  summary: 'Niko imagines someone at a search company reading his site and deciding where it goes. Miracle explains what really happens, in four steps, and which ones Niko can help with.',
   minutes: 12,
   outcomes: ['Describe the four stages: crawl, index, rank, show', 'Explain what you can and can\'t control', 'Help search engines find every page with links'],
   learn: [
@@ -22,8 +22,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Pages that link to each other',
       caption: 'Every page links to the others with clear words, so crawlers (and people) can find them all.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  a { color: #FFC83D; }\n</style>\n<nav>\n  <a href="index.html">Home</a> |\n  <a href="beats.html">All beats</a> |\n  <a href="gigs.html">Upcoming gigs</a> |\n  <a href="book.html">Book Kofi</a>\n</nav>\n<main><h1>Mensah Beats</h1><p>Beats from Accra.</p></main>\n',
-      challenge: 'Add a link to an "about.html" page with the text "About Kofi".',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  a { color: #FFC83D; }\n</style>\n<nav>\n  <a href="index.html">Home</a> |\n  <a href="beats.html">All beats</a> |\n  <a href="gigs.html">Upcoming gigs</a> |\n  <a href="book.html">Book Niko</a>\n</nav>\n<main><h1>Mendes Beats</h1><p>Beats from Denver.</p></main>\n',
+      challenge: 'Add a link to an "about.html" page with the text "About Niko".',
     },
     {
       kind: 'callout',
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Can Kofi control it, or not?',
+        prompt: 'Can Niko control it, or not?',
         groups: ['He can control it', 'He can\'t control it'],
         items: [
           { text: 'Clear titles and headings', group: 0 },

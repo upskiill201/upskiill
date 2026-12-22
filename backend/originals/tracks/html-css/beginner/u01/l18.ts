@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Your own page begins',
-  summary: 'Miracle has a challenge for you, not just Kofi: start your OWN page. Your name, a line about you, the things you love. It grows every chapter, and in the last one you put it on the internet.',
+  summary: 'Miracle has a challenge for you, not just Niko: start your OWN page. Your name, a line about you, the things you love. It grows every chapter, and in the last one you put it on the internet.',
   minutes: 12,
   outcomes: ['Start a personal page with your name', 'Write a few true lines about yourself in HTML', 'Plan what your page will grow into'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Two pages, one course',
       steps: [
-        { title: 'Kofi\'s page', body: 'Kofi\'s site is for his music: beats, gigs, bookings. You\'ve been helping him build it, and you\'ll keep going.', code: '<h1>Mensah Beats</h1>\n<p>Beats made on a phone in Accra.</p>', language: 'html' },
+        { title: 'Niko\'s page', body: 'Niko\'s site is for his music: beats, gigs, bookings. You\'ve been helping him build it, and you\'ll keep going.', code: '<h1>Mendes Beats</h1>\n<p>Beats made on a phone in Denver.</p>', language: 'html' },
         { title: 'Your page', body: 'From today, you build your own page too, about whatever you like: your work, a hobby, your city, your dog. It\'s yours.', code: '<h1>Your name</h1>\n<p>One true line about you.</p>', language: 'html' },
         { title: 'It grows every chapter', body: 'Every Chapter Challenge adds something to your page: lists, links, pictures, colours, layout. By the end of this course it\'s a real website, and you publish it on the internet with a link to share.' },
         { title: 'Keep it safe', body: 'Use your first name, a nickname or a made-up one. Never put your address, phone number or anything private on a public page.' },
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         kind: 'writeCode',
         prompt: 'Add a paragraph under your name with one true line about you',
         starter: '<h1>Your name</h1>\n',
-        solution: '<h1>Your name</h1>\n<p>I love football and jollof.</p>\n',
+        solution: '<h1>Your name</h1>\n<p>I love football and jelly.</p>\n',
         hint: 'A <p> with any sentence about you, under the h1.',
         checks: [
           { message: 'Your main heading', dom: { selector: 'h1', count: 1 } },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Something I actually care about, so I want to keep building it.' },
           { text: 'Whatever is easiest.', why: 'Easy pages are boring to build. Pick something you care about and you\'ll keep going.' },
-          { text: 'A copy of Kofi\'s page.', why: 'Kofi\'s page is about Kofi. Yours should be about you.' },
+          { text: 'A copy of Niko\'s page.', why: 'Niko\'s page is about Niko. Yours should be about you.' },
         ],
         answer: 0,
       },

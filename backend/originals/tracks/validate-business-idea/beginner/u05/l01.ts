@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         { speaker: 'narrator', text: 'Three weekends: 12 bags, then 19, then 23. Thirty different students have tried WashDay. Ten have booked at least twice.' },
         { speaker: 'clinton', text: 'Thirty customers! Let\'s get thirty more.' },
         { speaker: 'david', text: 'Twenty of them tried it once. Ten came back. Who do you think tells you more?' },
-        { speaker: 'narrator', text: 'Clinton calls the ten regulars. Brenda: "I don\'t carry anything up that hill now." Ama: "I got my Saturday back. I went to the football." Esther: "I stopped buying extra clothes."' },
+        { speaker: 'narrator', text: 'Clinton calls the ten regulars. Brenda: "I don\'t carry anything up that hill now." Zoe: "I got my Saturday back. I went to the football." Esther: "I stopped buying extra clothes."' },
         { speaker: 'miracle', text: 'Those are the reasons WashDay exists. Ask the twenty who didn\'t return why not, too. Both lists decide what happens next.' },
         { speaker: 'tey', text: 'This last chapter is about decisions: go ahead, change, or stop. Regulars are the best evidence you\'ll get.' },
       ],
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the regular to why she stays.',
         pairs: [
           ['Brenda', 'No carrying up the hill'],
-          ['Ama', 'Got her Saturday back'],
+          ['Zoe', 'Got her Saturday back'],
           ['Esther', 'Stopped buying extra clothes'],
         ],
       },

@@ -11,7 +11,7 @@ const BANDS =
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'More than two classes',
-  summary: 'Folake\'s staffing team doesn\'t need an exact number; they need "quiet", "normal" or "busy". Three classes instead of two. Three cards on how the same classifiers handle it.',
+  summary: 'Freya\'s staffing team doesn\'t need an exact number; they need "quiet", "normal" or "busy". Three classes instead of two. Three cards on how the same classifiers handle it.',
   minutes: 11,
   outcomes: [
     'Turn a number into classes',
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Quiet, normal or busy',
       caption: 'Three classes from clinic_weeks.csv.',
-      code: BANDS + '\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(train[feats], train["band"])\nprint("Classes:", model.classes_)\nprint("Accuracy:", round(model.score(test[feats], test["band"]), 3))\nweek = pd.DataFrame({"open_hours": [50], "nurses": [4], "holiday": [0], "rain_days": [1]})\nprint("Yaba next week:", model.predict(week)[0])\n',
-      challenge: 'Make Yaba\'s week a holiday. Does the band change?',
+      code: BANDS + '\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(train[feats], train["band"])\nprint("Classes:", model.classes_)\nprint("Accuracy:", round(model.score(test[feats], test["band"]), 3))\nweek = pd.DataFrame({"open_hours": [50], "nurses": [4], "holiday": [0], "rain_days": [1]})\nprint("York next week:", model.predict(week)[0])\n',
+      challenge: 'Make York\'s week a holiday. Does the band change?',
     },
   ],
   apply: {
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Why bands instead of the number? You had MAE 2.76.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Bands are more accurate.', why: 'They answer a simpler question, not a more accurate one.' },
           { text: 'Staffing decisions come in steps: quiet, normal, busy. A band answers the question they actually ask. The number is still there if they want it.' },
@@ -132,9 +132,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does the model predict for Yaba next week (50 hours, 4 nurses, no holiday, 1 rainy day)?',
+        prompt: 'What does the model predict for York next week (50 hours, 4 nurses, no holiday, 1 rainy day)?',
         options: [
-          { text: 'Quiet', why: 'Yaba with long hours is usually busy.' },
+          { text: 'Quiet', why: 'York with long hours is usually busy.' },
           { text: 'It can\'t predict words', why: 'Classifiers can predict text labels.' },
           { text: 'Busy' },
         ],

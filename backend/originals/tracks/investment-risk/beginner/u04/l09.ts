@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Arjun\'s risk map v4',
-      text: 'POTS 1 to 3: unchanged, all safe or steadier. POT 4, LONG TERM, ₹4,40,000: SPREAD: broad funds holding hundreds of companies across industries; some bonds; some exposure beyond India. NOT: one stock, one sector, one coin. CRYPTO: at most a small slice I could lose completely, if any. FEES: low; every fee checked in rupees per year. PROVIDERS: on the regulator\'s own list, checked by me. GOING IN: ₹4,40,000 spread over six months, then ₹15,000 a month. REBALANCE: once a year, every January. RISK: a fall of a third in a bad year would hurt, but I wouldn\'t sell.',
+      text: 'POTS 1 to 3: unchanged, all safe or steadier. POT 4, LONG TERM, $4,400: SPREAD: broad funds holding hundreds of companies across industries; some bonds; some exposure beyond India. NOT: one stock, one sector, one coin. CRYPTO: at most a small slice I could lose completely, if any. FEES: low; every fee checked in dollars per year. PROVIDERS: on the regulator\'s own list, checked by me. GOING IN: $4,400 spread over six months, then $150 a month. REBALANCE: once a year, every January. RISK: a fall of a third in a bad year would hurt, but I wouldn\'t sell.',
       hotspots: [
         { phrase: 'broad funds holding hundreds of companies across industries', note: 'Layers 1 and 2: many companies, many industries.' },
         { phrase: 'some exposure beyond India', note: 'Layer 4: not everything tied to one economy, or to Bengaluru tech.' },
         { phrase: 'at most a small slice I could lose completely, if any', note: 'Kavya\'s influence, limited by Chapter 3\'s capacity rule.' },
-        { phrase: 'every fee checked in rupees per year', note: 'The ₹4.6 lakh lesson from fees.' },
-        { phrase: 'spread over six months, then ₹15,000 a month', note: 'Layer 5: spreading over time, not betting on one day.' },
+        { phrase: 'every fee checked in dollars per year', note: 'The $4,600 lesson from fees.' },
+        { phrase: 'spread over six months, then $150 a month', note: 'Layer 5: spreading over time, not betting on one day.' },
         { phrase: 'once a year, every January', note: 'Keeps the pot at the risk he chose.' },
         { phrase: 'I wouldn\'t sell', note: 'The test from Chapter 1: can he stay in it? He thinks so.' },
       ],
@@ -41,14 +41,14 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Hundreds of companies', 'Diversification'],
           ['Beyond India', 'Less correlation'],
-          ['₹15,000 a month', 'Spreading over time'],
+          ['$150 a month', 'Spreading over time'],
           ['Every January', 'Rebalancing'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: '₹4,40,000 spread evenly over six months. About how much goes in each month? (Nearest thousand.)',
-        answers: ['73000', '73,000', '₹73,000', '73333', '73,333'],
+        prompt: '$4,400 spread evenly over six months. About how much goes in each month? (Nearest ten.)',
+        answers: ['730', '$730', '733.33'],
         placeholder: 'A number',
       },
       {
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line on a copy of v4 breaks the plan?',
         lines: [
           'Providers checked on the regulator\'s own list.',
-          'Fees checked in rupees per year.',
+          'Fees checked in dollars per year.',
           'Rebalance whenever Vikram sends a screenshot.',
         ],
         bug: 2,
@@ -105,8 +105,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₹15,000 a month for a year. How much goes in?',
-        answers: ['180000', '1,80,000', '180,000', '₹1,80,000'],
+        prompt: '$150 a month for a year. How much goes in?',
+        answers: ['1800', '1,800', '$1,800'],
         placeholder: 'A number',
       },
       {

@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Nine files',
-      html: '<p>The Delivery Board, file by file:</p><ul><li><strong>README.md</strong>: what the project is, who owns it, and a warning: "ask Zanele before changing" the report.</li><li><strong>board/rules.py</strong>: the at-risk rule. Empty for now: <code>is_at_risk</code> always returns <code>False</code>. This is Remi\'s job.</li><li><strong>board/report.py</strong>: Zanele\'s weekly report, <code>deliveries_by_city</code>. Not Remi\'s to change.</li><li><strong>board/data.py</strong>: loads deliveries from a CSV file.</li><li><strong>data/sample.csv</strong>: 12 sample deliveries from the first week of March 2026: order, time placed, city, distance and driver.</li><li><strong>tests/test_rules.py</strong>: 6 tests describing the rule, such as <code>test_friday_afternoon_is_at_risk</code>.</li><li><strong>tests/test_report.py</strong>: 1 test for Zanele\'s report.</li><li>Two empty <strong>__init__.py</strong> files that make <code>board</code> and <code>tests</code> Python packages.</li></ul><p>Notice what the tests already tell you. Their names spell out the rule: Friday afternoon is at risk, Friday morning is fine, Saturday is at risk, long routes are at risk, medium ones are fine. <strong>Reading the tests is the fastest way to learn what code should do.</strong></p><p>And notice what an agent would miss if it didn\'t read README.md: Zanele owns the report.</p>',
+      html: '<p>The Delivery Board, file by file:</p><ul><li><strong>README.md</strong>: what the project is, who owns it, and a warning: "ask Yuna before changing" the report.</li><li><strong>board/rules.py</strong>: the at-risk rule. Empty for now: <code>is_at_risk</code> always returns <code>False</code>. This is Remi\'s job.</li><li><strong>board/report.py</strong>: Yuna\'s weekly report, <code>deliveries_by_city</code>. Not Remi\'s to change.</li><li><strong>board/data.py</strong>: loads deliveries from a CSV file.</li><li><strong>data/sample.csv</strong>: 12 sample deliveries from the first week of March 2026: order, time placed, city, distance and driver.</li><li><strong>tests/test_rules.py</strong>: 6 tests describing the rule, such as <code>test_friday_afternoon_is_at_risk</code>.</li><li><strong>tests/test_report.py</strong>: 1 test for Yuna\'s report.</li><li>Two empty <strong>__init__.py</strong> files that make <code>board</code> and <code>tests</code> Python packages.</li></ul><p>Notice what the tests already tell you. Their names spell out the rule: Friday afternoon is at risk, Friday morning is fine, Saturday is at risk, long routes are at risk, medium ones are fine. <strong>Reading the tests is the fastest way to learn what code should do.</strong></p><p>And notice what an agent would miss if it didn\'t read README.md: Yuna owns the report.</p>',
     },
     {
       kind: 'tryIt',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which file should Remi NOT change without asking?',
         options: [
           { text: 'board/rules.py', why: 'That\'s Remi\'s job.' },
-          { text: 'board/report.py, Zanele\'s weekly report' },
+          { text: 'board/report.py, Yuna\'s weekly report' },
           { text: 'README.md', why: 'The README is where the warning is written.' },
         ],
         answer: 1,
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the file to its job.',
         pairs: [
           ['board/rules.py', 'The at-risk rule'],
-          ['board/report.py', 'Zanele\'s weekly report'],
+          ['board/report.py', 'Yuna\'s weekly report'],
           ['board/data.py', 'Loads deliveries'],
           ['tests/test_rules.py', 'Describes the rule in tests'],
         ],
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'You don\'t need to.', why: 'You can\'t review what you don\'t know.' },
           { text: 'Only read the tests.', why: 'The README holds the ownership rules.' },
-          { text: 'Because you can\'t judge a change to files you\'ve never seen. And the agent might skip README.md, where Zanele\'s warning lives.' },
+          { text: 'Because you can\'t judge a change to files you\'ve never seen. And the agent might skip README.md, where Yuna\'s warning lives.' },
         ],
         answer: 2,
       },
@@ -94,10 +94,10 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'line = "D-1001,2026-03-02 09:15,Nairobi,12,Amina"\nprint(line.split(",")[2])',
+        code: 'line = "D-1001,2026-03-02 09:15,Toronto,12,Amina"\nprint(line.split(",")[2])',
         language: 'python',
         options: [
-          { text: 'Nairobi' },
+          { text: 'Toronto' },
           { text: '2026-03-02 09:15', why: 'That\'s index 1.' },
           { text: '12', why: 'That\'s index 3.' },
         ],
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Remi\'s tour notes is wrong?',
         lines: [
           'rules.py: is_at_risk always returns False for now.',
-          'report.py: Zanele\'s, ask before changing.',
+          'report.py: Yuna\'s, ask before changing.',
           'sample.csv: 12 deliveries from March 2026.',
           'tests: 3 tests in total.',
         ],

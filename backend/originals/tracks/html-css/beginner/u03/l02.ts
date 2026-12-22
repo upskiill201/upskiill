@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Links people can read',
-  summary: 'Kofi\'s page now has three links that all say "click here". Ama\'s screen reader lists them: "click here, click here, click here". Good link text tells you where you\'re going before you tap.',
+  summary: 'Niko\'s page now has three links that all say "click here". Zoe\'s screen reader lists them: "click here, click here, click here". Good link text tells you where you\'re going before you tap.',
   minutes: 11,
   outcomes: ['Write link text that says where the link goes', 'Explain why "click here" fails', 'Fix vague links'],
   learn: [
@@ -12,10 +12,10 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Click here vs. saying where',
       before: { label: '"Click here"', text: '<p>For my Instagram, <a href="...">click here</a>.</p>\n<p>To book me, <a href="...">click here</a>.</p>\n\nScreen readers can list every link on a page. This one hears "click here, click here". Scanners skip it too: "click here" says nothing about where it goes.' },
-      after: { label: 'Says where it goes', text: '<p><a href="...">Follow Mensah Beats on Instagram</a></p>\n<p><a href="...">Book Mensah Beats for your event</a></p>\n\nThe link text makes sense on its own. Read out in a list, scanned, or tapped: you always know where you\'re going.' },
+      after: { label: 'Says where it goes', text: '<p><a href="...">Follow Mendes Beats on Instagram</a></p>\n<p><a href="...">Book Mendes Beats for your event</a></p>\n\nThe link text makes sense on its own. Read out in a list, scanned, or tapped: you always know where you\'re going.' },
       notes: [
         'Link text should make sense on its own, out of the sentence.',
-        'Put the destination in the words: "Book Mensah Beats", not "click here".',
+        'Put the destination in the words: "Book Mendes Beats", not "click here".',
         'On phones, people tap, they don\'t click. "Click here" is wrong twice.',
       ],
     },
@@ -23,12 +23,12 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Fix the vague link',
       caption: 'The first link says "here". The second says where it goes. Rewrite the first one.',
-      code: '<p>My new beat is <a href="https://instagram.com/mensahbeats">here</a>.</p>\n<p><a href="https://instagram.com/mensahbeats">Hear Night Bus to Kumasi on Instagram</a></p>\n',
+      code: '<p>My new beat is <a href="https://instagram.com/mendesbeats">here</a>.</p>\n<p><a href="https://instagram.com/mendesbeats">Hear Night Bus to Boulder on Instagram</a></p>\n',
       challenge: 'Change the first link\'s text to Hear my new beat on Instagram.',
     },
   ],
   apply: {
-    scenario: 'Kofi fixes his "click here" links.',
+    scenario: 'Niko fixes his "click here" links.',
     items: [
       {
         kind: 'mcq',
@@ -37,18 +37,18 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Click here', why: 'Says nothing about where it goes, and phone users tap, not click.' },
           { text: 'Here', why: 'Even vaguer. Out of the sentence, "here" means nothing.' },
-          { text: 'Book Mensah Beats for your event' },
+          { text: 'Book Mendes Beats for your event' },
         ],
         answer: 2,
       },
       {
         kind: 'writeCode',
-        prompt: 'Fix the vague link: change click here to Follow Mensah Beats on Instagram',
-        starter: '<p>For my Instagram, <a href="https://instagram.com/mensahbeats">click here</a>.</p>\n',
-        solution: '<p><a href="https://instagram.com/mensahbeats">Follow Mensah Beats on Instagram</a></p>\n',
+        prompt: 'Fix the vague link: change click here to Follow Mendes Beats on Instagram',
+        starter: '<p>For my Instagram, <a href="https://instagram.com/mendesbeats">click here</a>.</p>\n',
+        solution: '<p><a href="https://instagram.com/mendesbeats">Follow Mendes Beats on Instagram</a></p>\n',
         hint: 'Change the words between <a ...> and </a>.',
         checks: [
-          { message: 'The link says where it goes', dom: { selector: 'a', text: 'Follow Mensah Beats on Instagram' } },
+          { message: 'The link says where it goes', dom: { selector: 'a', text: 'Follow Mendes Beats on Instagram' } },
           { message: 'It still goes to Instagram', dom: { selector: 'a[href*="instagram.com"]', count: 1 } },
         ],
       },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good link text, or vague?',
         groups: ['Good', 'Vague'],
         items: [
-          { text: 'Listen to Jollof Bounce', group: 0 },
+          { text: 'Listen to Jelly Bounce', group: 0 },
           { text: 'Click here', group: 1 },
           { text: 'See all my gigs', group: 0 },
           { text: 'More', group: 1 },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         from: 'ama',
         message: 'My phone just said "link, click here. Link, click here. Link, click here." Which one do I tap?',
         options: [
-          { text: 'Tap the middle one.', why: 'Ama can\'t see which is which from "click here". Fix the text.' },
+          { text: 'Tap the middle one.', why: 'Zoe can\'t see which is which from "click here". Fix the text.' },
           { text: 'Turn your phone off.', why: 'The phone is doing its job. The links need better words.' },
           { text: 'Good question. I\'ll make each link say where it goes.' },
         ],
@@ -106,9 +106,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each vague link to a better one.',
         pairs: [
-          ['Click here', 'Book Mensah Beats'],
+          ['Click here', 'Book Mendes Beats'],
           ['More', 'See all my gigs'],
-          ['This', 'Listen to Jollof Bounce'],
+          ['This', 'Listen to Jelly Bounce'],
         ],
       },
       {
@@ -119,9 +119,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Write a paragraph with a link to https://instagram.com/mensahbeats whose text says Hear my beats on Instagram',
+        prompt: 'Write a paragraph with a link to https://instagram.com/mendesbeats whose text says Hear my beats on Instagram',
         starter: '',
-        solution: '<p><a href="https://instagram.com/mensahbeats">Hear my beats on Instagram</a></p>\n',
+        solution: '<p><a href="https://instagram.com/mendesbeats">Hear my beats on Instagram</a></p>\n',
         hint: '<p><a href="...">Hear my beats on Instagram</a></p>',
         checks: [
           { message: 'A link to Instagram', dom: { selector: 'a[href*="instagram.com"]', count: 1 } },

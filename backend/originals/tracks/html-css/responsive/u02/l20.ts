@@ -1,9 +1,9 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Course 2 · Chapter 2 · Lesson 20 — Chapter Challenge: Mensah Beats v1.2; restyle every card by changing one line. */
+/** Course 2 · Chapter 2 · Lesson 20 — Chapter Challenge: Mendes Beats v1.2; restyle every card by changing one line. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: Mensah Beats v1.2',
+  title: 'Chapter Challenge: Mendes Beats v1.2',
   summary: 'An hour before the poster goes to print, the organiser asks: "Can your cards match the poster\'s gold?" Last month that would have meant editing every card. Tonight it\'s one line. Build v1.2 from memory.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
@@ -32,13 +32,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: Mensah Beats v1.2.',
+    scenario: 'Chapter Challenge: Mendes Beats v1.2.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Step 1: the base. Give both cards class="card", and write .card with 16px padding and a 2px solid #FF9600 border',
-        starter: '<style>\n\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
-        solution: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article class="card"><h2>Sunrise in Osu</h2></article>\n<article class="card"><h2>Jollof Bounce</h2></article>\n',
+        starter: '<style>\n\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
+        solution: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article class="card"><h2>Sunrise in Rio</h2></article>\n<article class="card"><h2>Jelly Bounce</h2></article>\n',
         hint: 'class="card" on both, then a .card rule.',
         checks: [
           { message: 'Two cards', dom: { selector: 'article.card', count: 2 } },
@@ -48,13 +48,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Step 2: the extra. Make Sunrise in Osu featured, with a .featured rule setting border-color #F0438A',
-        starter: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n\n</style>\n<article class="card"><h2>Sunrise in Osu</h2></article>\n<article class="card"><h2>Jollof Bounce</h2></article>\n',
-        solution: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card featured"><h2>Sunrise in Osu</h2></article>\n<article class="card"><h2>Jollof Bounce</h2></article>\n',
+        prompt: 'Step 2: the extra. Make Sunrise in Rio featured, with a .featured rule setting border-color #F0438A',
+        starter: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n\n</style>\n<article class="card"><h2>Sunrise in Rio</h2></article>\n<article class="card"><h2>Jelly Bounce</h2></article>\n',
+        solution: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card featured"><h2>Sunrise in Rio</h2></article>\n<article class="card"><h2>Jelly Bounce</h2></article>\n',
         hint: 'class="card featured", then .featured { border-color: #F0438A; }',
         checks: [
           { message: 'One featured card', dom: { selector: '.card.featured', count: 1 } },
-          { message: 'It\'s Sunrise in Osu', dom: { selector: '.featured h2', text: 'Sunrise in Osu' } },
+          { message: 'It\'s Sunrise in Rio', dom: { selector: '.featured h2', text: 'Sunrise in Rio' } },
           { message: 'It\'s pink', dom: { selector: '.featured', style: 'border-top-color', styleValue: '#F0438A' } },
         ],
       },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'Which colour wins on the heading?',
-        code: 'article h2 { color: #FF9600; }\n.card h2 { color: #FFF6E5; }\n\n<article class="card"><h2>Jollof Bounce</h2></article>',
+        code: 'article h2 { color: #FF9600; }\n.card h2 { color: #FFF6E5; }\n\n<article class="card"><h2>Jelly Bounce</h2></article>',
         language: 'html',
         options: [
           { text: 'Orange: it\'s first', why: 'The class rule is more specific.' },
@@ -85,8 +85,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Step 3: the one line. Turn every card\'s border gold by changing .card\'s border colour to #FFC83D',
-        starter: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card featured"><h2>Sunrise in Osu</h2></article>\n<article class="card"><h2>Jollof Bounce</h2></article>\n<article class="card"><h2>Night Bus to Kumasi</h2></article>\n',
-        solution: '<style>\n  .card { padding: 16px; border: 2px solid #FFC83D; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card featured"><h2>Sunrise in Osu</h2></article>\n<article class="card"><h2>Jollof Bounce</h2></article>\n<article class="card"><h2>Night Bus to Kumasi</h2></article>\n',
+        starter: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card featured"><h2>Sunrise in Rio</h2></article>\n<article class="card"><h2>Jelly Bounce</h2></article>\n<article class="card"><h2>Night Bus to Boulder</h2></article>\n',
+        solution: '<style>\n  .card { padding: 16px; border: 2px solid #FFC83D; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card featured"><h2>Sunrise in Rio</h2></article>\n<article class="card"><h2>Jelly Bounce</h2></article>\n<article class="card"><h2>Night Bus to Boulder</h2></article>\n',
         hint: 'Change #FF9600 to #FFC83D inside .card.',
         checks: [
           { message: 'Every plain card is gold', dom: { selector: '.card:not(.featured)', style: 'border-top-color', styleValue: '#FFC83D' } },
@@ -97,10 +97,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'After the change, one card stays orange. Tap why.',
         language: 'html',
-        lines: ['<article class="card">Jollof Bounce</article>', '<article class="card featured">Sunrise in Osu</article>', '<article style="border-color: #FF9600;" class="card">Night Bus to Kumasi</article>'],
+        lines: ['<article class="card">Jelly Bounce</article>', '<article class="card featured">Sunrise in Rio</article>', '<article style="border-color: #FF9600;" class="card">Night Bus to Boulder</article>'],
         bug: 2,
         explanation: 'A leftover style attribute beats .card. Remove it and the card follows the class.',
-        fix: '<article class="card">Night Bus to Kumasi</article>',
+        fix: '<article class="card">Night Bus to Boulder</article>',
       },
       {
         kind: 'chatReply',
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats uses classes? (e.g. v1.1)',
+        prompt: 'What version of Mendes Beats uses classes? (e.g. v1.1)',
         answers: ['v1.2', '1.2'],
         placeholder: 'A version',
       },

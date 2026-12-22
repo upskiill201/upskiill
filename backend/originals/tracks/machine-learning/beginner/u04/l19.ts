@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'Same score as last week. Why does it deserve a new version number?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'It doesn\'t.', why: 'The process changed. That\'s what the version records.' },
           { text: 'Because the code is longer.', why: 'Length isn\'t progress. Trust is.' },

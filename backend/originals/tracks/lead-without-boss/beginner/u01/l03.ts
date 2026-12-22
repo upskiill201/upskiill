@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Credibility comes first',
-  summary: 'Zanele has a theory: "People follow confident people. Just act like you know everything." Remi isn\'t sure. Tey: "Let\'s check that against forty years of research."',
+  summary: 'Yuna has a theory: "People follow confident people. Just act like you know everything." Remi isn\'t sure. Tey: "Let\'s check that against forty years of research."',
   minutes: 11,
   outcomes: [
     'Know what people look for before they follow someone',
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Myth or fact, with Zanele.',
+    scenario: 'Myth or fact, with Yuna.',
     items: [
       {
         kind: 'mcq',
@@ -94,11 +94,11 @@ const lesson: OriginalLesson = {
         prompt: 'Remi\'s week. Which line costs credibility?',
         lines: [
           'Tell Felix I\'ll send the refund data by Wednesday, and do it.',
-          'Tell Wanjiku the fix will "definitely" take two weeks, without checking.',
-          'Tell Njeri I don\'t know warehouse returns yet, and ask her.',
+          'Tell Ingrid the fix will "definitely" take two weeks, without checking.',
+          'Tell Irena I don\'t know warehouse returns yet, and ask her.',
         ],
         bug: 1,
-        fix: 'Tell Wanjiku I\'ll have a real estimate by Friday.',
+        fix: 'Tell Ingrid I\'ll have a real estimate by Friday.',
         explanation: 'A confident guess that\'s wrong costs more than an honest "not yet".',
       },
       {

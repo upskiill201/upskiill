@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each advert line to Clinton\'s evidence.',
         pairs: [
-          ['Talk to drivers weekly', 'Bafoussam workshop'],
+          ['Talk to drivers weekly', 'Bend workshop'],
           ['Priorities and specs', 'Two specs and a priority draft'],
           ['Low-connectivity users', 'A year of offline sync'],
         ],

@@ -7,7 +7,7 @@ const T = LR_FIT + 't = test.assign(p=model.predict_proba(test[feats])[:, 1])\n'
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Reading a classifier\'s output',
-  summary: 'Folake wants one page she can take to the clinic managers. What should it say, and what must it never claim? A short reading on how to report a classifier honestly.',
+  summary: 'Freya wants one page she can take to the clinic managers. What should it say, and what must it never claim? A short reading on how to report a classifier honestly.',
   minutes: 11,
   outcomes: [
     'Report a classifier\'s results in plain words',
@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'One honest page',
-      html: '<p>Halima drafts the page for Folake. Every line has to survive a sceptical clinic manager.</p><p><strong>What the model does.</strong> "For each booking, the model gives a chance of not turning up, from four things we know when the booking is made: how long they waited, how far they live, how often they missed before, and whether they got a reminder."</p><p><strong>How well, in the clinic\'s terms.</strong> "On a week the model had never seen, the 20 bookings it ranked riskiest included 12 who really missed. Picking 20 at random would have found about 4."</p><p><strong>What a chance means.</strong> "A chance of 0.7 means: of bookings that look like this, about 7 in 10 miss. It does not mean this person will miss. Three in ten will come."</p><p><strong>What it can\'t do.</strong> "It catches about a third of no-shows with 20 calls. It knows nothing about illness, transport strikes or the weather. It was tested on one week."</p><p><strong>Where it\'s weakest.</strong> "Gumel has the most risky bookings: 8 of the 44 above 0.3 in week 12."</p><p><strong>What it must never say.</strong> Halima deletes one line from her draft: "The model is 82% accurate." True, and almost useless, for a reason the next lessons make painful.</p>',
+      html: '<p>Yasmin drafts the page for Freya. Every line has to survive a sceptical clinic manager.</p><p><strong>What the model does.</strong> "For each booking, the model gives a chance of not turning up, from four things we know when the booking is made: how long they waited, how far they live, how often they missed before, and whether they got a reminder."</p><p><strong>How well, in the clinic\'s terms.</strong> "On a week the model had never seen, the 20 bookings it ranked riskiest included 12 who really missed. Picking 20 at random would have found about 4."</p><p><strong>What a chance means.</strong> "A chance of 0.7 means: of bookings that look like this, about 7 in 10 miss. It does not mean this person will miss. Three in ten will come."</p><p><strong>What it can\'t do.</strong> "It catches about a third of no-shows with 20 calls. It knows nothing about illness, transport strikes or the weather. It was tested on one week."</p><p><strong>Where it\'s weakest.</strong> "Dover has the most risky bookings: 8 of the 44 above 0.3 in week 12."</p><p><strong>What it must never say.</strong> Yasmin deletes one line from her draft: "The model is 82% accurate." True, and almost useless, for a reason the next lessons make painful.</p>',
     },
     {
       kind: 'check',
-      question: 'Which line belongs on Folake\'s page?',
+      question: 'Which line belongs on Freya\'s page?',
       options: ['The model knows who will miss', 'Accuracy: 82%, so it\'s nearly perfect', 'Of 20 calls, 12 reached people who would have missed'],
       answer: 2,
       explanation: 'It\'s in the clinic\'s terms and it\'s honest.',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'The numbers for the page',
-      caption: 'Everything Halima quotes, from one run.',
+      caption: 'Everything Yasmin quotes, from one run.',
       code: T + '\nprint("Top 20 catches:", t.nlargest(20, "p")["no_show"].sum())\nprint("Random 20 would get about:", round(20 * t["no_show"].mean(), 1))\nprint("Above 0.3 by clinic:")\nprint(t[t["p"] >= 0.3].groupby("clinic").size().sort_values(ascending=False))\n',
       challenge: 'Add the share of all week-12 no-shows that the top 20 reaches.',
     },
@@ -58,10 +58,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print how many week-12 bookings at Gumel have a chance of 0.3 or more',
+        prompt: 'Print how many week-12 bookings at Dover have a chance of 0.3 or more',
         starter: T + 'risky = t[t["p"] >= 0.3]\n',
-        solution: T + 'risky = t[t["p"] >= 0.3]\nprint((risky["clinic"] == "Gumel").sum())\n',
-        hint: '(risky["clinic"] == "Gumel").sum()',
+        solution: T + 'risky = t[t["p"] >= 0.3]\nprint((risky["clinic"] == "Dover").sum())\n',
+        hint: '(risky["clinic"] == "Dover").sum()',
         checks: [{ message: 'Print 8', outputEquals: '8' }],
       },
       {
@@ -79,9 +79,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Can I tell the managers it\'s 82% accurate? That sounds great.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
-          { text: 'Yes, say 82%.', why: 'Halima has a reason to drop it.' },
+          { text: 'Yes, say 82%.', why: 'Yasmin has a reason to drop it.' },
           { text: 'Say 100%.', why: 'That\'s false.' },
           { text: 'I\'d rather not. It\'s true, but it hides something. "12 of the riskiest 20 really missed" tells them what it does for their mornings.' },
         ],
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
           ['What it does', 'Gives each booking a chance of not coming'],
           ['How well', '12 of the riskiest 20 missed'],
           ['What it can\'t do', 'Knows nothing about strikes or illness'],
-          ['Where it\'s weakest', 'Gumel has the most risky bookings'],
+          ['Where it\'s weakest', 'Dover has the most risky bookings'],
         ],
       },
       {

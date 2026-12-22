@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Sunday',
       beats: [
-        { speaker: 'ada', text: 'I said my rent ask to Remi ten times. I can say ₦1,300,000 now without blinking.' },
+        { speaker: 'ada', text: 'I said my rent ask to Remi ten times. I can say $13,000 now without blinking.' },
         { speaker: 'remi', text: 'And you didn\'t fill the silence once. Big progress.' },
       ],
     },
@@ -41,9 +41,9 @@ const lesson: OriginalLesson = {
         prompt: 'Good ask or weak ask?',
         groups: ['Good', 'Weak'],
         items: [
-          { text: '"I\'d like to propose ₦150,000, which includes two revisions."', group: 0 },
+          { text: '"I\'d like to propose $1,500, which includes two revisions."', group: 0 },
           { text: '"Whatever you think."', group: 1 },
-          { text: '"Similar roles pay ₦480,000."', group: 0 },
+          { text: '"Similar roles pay $4,800."', group: 0 },
           { text: '"Maybe a bit more, if possible?"', group: 1 },
         ],
       },
@@ -53,16 +53,16 @@ const lesson: OriginalLesson = {
         message: 'A client asks my price but I have no idea what this kind of job is worth.',
         prompt: "Tey's best reply?",
         options: [
-          { text: 'Say ₦5,000 to be safe.', why: 'A guess too low is hard to raise.' },
-          { text: 'Say ₦5,000,000 to be safe.', why: 'An extreme guess damages trust.' },
+          { text: 'Say $50 to be safe.', why: 'A guess too low is hard to raise.' },
+          { text: 'Say $50,000 to be safe.', why: 'An extreme guess damages trust.' },
           { text: 'Ask questions first: what they need, by when, their budget. Then send a quote by a set time.' },
         ],
         answer: 2,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A first offer of ₦100,000 and a counter of ₦60,000. What\'s the midpoint, in naira?',
-        answers: ['80000', '80,000'],
+        prompt: 'A first offer of $1,000 and a counter of $600. What\'s the midpoint, in dollars?',
+        answers: ['800'],
         placeholder: 'A number',
       },
       {
@@ -86,8 +86,8 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of this ask is the mistake?',
         lines: [
           'I\'d like this to work for both of us.',
-          'I\'d like to propose ₦480,000 a month.',
-          'Similar roles in Lagos pay ₦400,000 to ₦550,000.',
+          'I\'d like to propose $4,800 a month.',
+          'Similar roles in Boston pay $4,000 to $5,500.',
           'Sorry, I know that\'s probably too much.',
         ],
         bug: 3,

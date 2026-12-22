@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Miracle\'s 40-year map v5',
-      text: 'AGE 26. NET WORTH: ₦6,400,000, after a fall. HABITS: ₦355,000 (28%) to future me on payday. Half of every raise or bonus. PROTECTION: emergency fund, three months. Work health cover; checked what it excludes. RULES: "When it falls" page, signed. No tips, no status debt, quarterly review. FAMILY: ₦100,000 family pot, fixed, gifts not loans. Dad\'s plan agreed, check-in every quarter. SKILLS: data course done; next, a certificate. NEXT REVIEW: first Saturday of the quarter. AGE 60: on track, if I keep the habits.',
+      text: 'AGE 26. NET WORTH: $64,000, after a fall. HABITS: $3,550 (28%) to future me on payday. Half of every raise or bonus. PROTECTION: emergency fund, three months. Work health cover; checked what it excludes. RULES: "When it falls" page, signed. No tips, no status debt, quarterly review. FAMILY: $1,000 family pot, fixed, gifts not loans. Dad\'s plan agreed, check-in every quarter. SKILLS: data course done; next, a certificate. NEXT REVIEW: first Saturday of the quarter. AGE 60: on track, if I keep the habits.',
       hotspots: [
-        { phrase: 'NET WORTH: ₦6,400,000, after a fall', note: 'Even after a 15% fall in the long-term pot, still up. The gap kept filling it.' },
+        { phrase: 'NET WORTH: $64,000, after a fall', note: 'Even after a 15% fall in the long-term pot, still up. The gap kept filling it.' },
         { phrase: 'Half of every raise or bonus', note: 'The rule that grew her savings rate from 13% to 28% without a single cut.' },
         { phrase: 'checked what it excludes', note: 'Protection only works if you know its limits.' },
         { phrase: '"When it falls" page, signed', note: 'Calm-Miracle\'s instructions for scared-Miracle.' },
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
           ['Habits', '28% on payday, half of every raise'],
           ['Protection', 'Emergency fund and health cover'],
           ['Rules', '"When it falls" page, quarterly review'],
-          ['Family', '₦100,000 pot, gifts not loans'],
+          ['Family', '$1,000 pot, gifts not loans'],
         ],
       },
       {
@@ -60,9 +60,9 @@ const lesson: OriginalLesson = {
         prompt: 'Money on the map, or habit on the map?',
         groups: ['Money', 'Habit or rule'],
         items: [
-          { text: 'Net worth ₦6,400,000', group: 0 },
+          { text: 'Net worth $64,000', group: 0 },
           { text: 'Quarterly review', group: 1 },
-          { text: 'Family pot ₦100,000', group: 0 },
+          { text: 'Family pot $1,000', group: 0 },
           { text: 'Half of every raise', group: 1 },
         ],
       },
@@ -87,8 +87,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Net worth went from ₦2,250,000 (map v1) to ₦6,400,000 (map v5). How much did it grow?',
-        answers: ['4150000', '4,150,000', '₦4,150,000', '₦4150000'],
+        prompt: 'Net worth went from $22,500 (map v1) to $64,000 (map v5). How much did it grow?',
+        answers: ['41500', '41,500', '$41,500', '$41500'],
         placeholder: 'A number',
       },
       {
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     title: 'The map is a habit too',
     summary: 'The map itself is a habit: one Saturday a quarter, update the numbers and check the rules. People who look at their money regularly, calmly and on a schedule tend to make fewer panic decisions.',
   },
-  notes: 'Map v5 (fictional): net worth 6,400,000 after a quarter of saving (~₦1.07m incl. employer pension) and a fall in the long-term pot. 6,400,000 − 2,250,000 = 4,150,000. 60 − 26 = 34.',
+  notes: 'Map v5 (fictional): net worth 6,400,000 after a quarter of saving (~$10,700 incl. employer pension) and a fall in the long-term pot. 6,400,000 − 2,250,000 = 4,150,000. 60 − 26 = 34.',
 };
 
 export default lesson;

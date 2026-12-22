@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Asking without backlash',
-  summary: 'Ngozi asks: "Didn\'t you worry Tobi would think you were pushy?" Ada did. Lucía sends her the research on why some askers get pushback, and how the way you frame an ask changes it.',
+  summary: 'Naomi asks: "Didn\'t you worry Toby would think you were pushy?" Ada did. Lucía sends her the research on why some askers get pushback, and how the way you frame an ask changes it.',
   minutes: 12,
   outcomes: [
     'Know what the research says about backlash for asking',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Why some asks land badly',
-      html: '<p>In a set of experiments, Hannah Riley Bowles, Linda Babcock and Lei Lai (2007) asked people to watch or read job candidates negotiating pay. Evaluators were often <strong>less willing to work with women who asked for more</strong>, even when the ask was identical to a man\'s. That\'s the backlash Ada was afraid of, and it\'s real.</p><p>Later research by Bowles and Babcock (2013) tested ways to ask that reduced it. What helped was a <strong>"relational account"</strong>: explaining why the ask is good for the relationship or the team, not just for you. It also helped to show you care about the organisation\'s concerns.</p><p>Ada\'s ask did both:</p><ul><li><em>"I want to keep doing the work the team relies on, and lead the design system properly."</em> (the team)</li><li><em>"I know budgets are set by quarter. Could we find something that works this quarter?"</em> (his concerns)</li></ul><p>This isn\'t asking for less. Ada still said ₦480,000. It\'s about framing. The unfairness belongs to the evaluators, not the askers, but until it changes, framing helps everyone.</p>',
+      html: '<p>In a set of experiments, Hannah Riley Bowles, Linda Babcock and Lei Lai (2007) asked people to watch or read job candidates negotiating pay. Evaluators were often <strong>less willing to work with women who asked for more</strong>, even when the ask was identical to a man\'s. That\'s the backlash Ada was afraid of, and it\'s real.</p><p>Later research by Bowles and Babcock (2013) tested ways to ask that reduced it. What helped was a <strong>"relational account"</strong>: explaining why the ask is good for the relationship or the team, not just for you. It also helped to show you care about the organisation\'s concerns.</p><p>Ada\'s ask did both:</p><ul><li><em>"I want to keep doing the work the team relies on, and lead the design system properly."</em> (the team)</li><li><em>"I know budgets are set by quarter. Could we find something that works this quarter?"</em> (his concerns)</li></ul><p>This isn\'t asking for less. Ada still said $4,800. It\'s about framing. The unfairness belongs to the evaluators, not the askers, but until it changes, framing helps everyone.</p>',
     },
     {
       kind: 'callout',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, ask for less.', why: 'The research is about framing, not lowering.' },
           { text: 'Don\'t ask at all.', why: 'Not asking costs far more.' },
-          { text: 'No. Ask for the same ₦480,000. Change the framing, not the number.' },
+          { text: 'No. Ask for the same $4,800. Change the framing, not the number.' },
         ],
         answer: 2,
       },

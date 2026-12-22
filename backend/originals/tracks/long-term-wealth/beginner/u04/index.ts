@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u04',
   title: 'Grow the gap',
   marker: 'Grow the gap',
-  story: 'A bank offers Miracle ₦1.5 million a month, and her friends have already spent it on a Lekki flat and a car.',
+  story: 'A bank offers Miracle $15,000 a month, and her friends have already spent it on a Logan flat and a car.',
   goal: 'Keep a growing gap between what you earn and spend: split every raise, avoid creep and status debt, and grow your income through skills.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

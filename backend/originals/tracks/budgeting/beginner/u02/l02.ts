@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Need or want?',
-  summary: 'Efua\'s first question for Kofi: "What do you actually need for the next 18 days?" It\'s harder to answer than it sounds. Here\'s a three-question test that works every time.',
+  summary: 'Emma\'s first question for Niko: "What do you actually need for the next 18 days?" It\'s harder to answer than it sounds. Here\'s a three-question test that works every time.',
   minutes: 11,
   outcomes: [
     'Tell a need from a want with three questions',
@@ -17,14 +17,14 @@ const lesson: OriginalLesson = {
       title: 'The three-question test',
       steps: [
         { title: '1. What happens if I go without it for a month?', body: 'If the honest answer is "I\'d be hungry, ill, or fail my course", it\'s probably a need. If it\'s "I\'d be a bit bored" or "I\'d miss it", it\'s a want.' },
-        { title: '2. Is there a cheaper way to meet the same need?', body: 'Food is a need. Waakye from the seller three times a day is one way to meet it, and not the cheapest. Rice and stew cooked in the hall meets the same need. The need is "eat"; the GH₵25 lunch is a want on top.' },
+        { title: '2. Is there a cheaper way to meet the same need?', body: 'Food is a need. Burrito from the seller three times a day is one way to meet it, and not the cheapest. Rice and stew cooked in the hall meets the same need. The need is "eat"; the $25 lunch is a want on top.' },
         { title: '3. Is it a need right now, or later?', body: 'A new laptop charger is a need when the old one breaks. Until then it\'s a "later". When money is short, needs for today come first.' },
         { title: 'Put it together', body: 'Write each item down. Mark it NEED (only the basic version), WANT, or LATER. Most items split: the need part, and the want part on top.' },
       ],
     },
     {
       kind: 'story',
-      title: 'Efua\'s red pen',
+      title: 'Emma\'s red pen',
       beats: [
         { speaker: 'kofi', text: 'Data is a need. I need it for school.' },
         { speaker: 'efua', text: 'Some data, yes. Your notes are on the class portal. Does school need you watching football clips at 1 a.m.?' },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s list for the next 18 days.',
+    scenario: 'Niko\'s list for the next 18 days.',
     items: [
       {
         kind: 'sortGroups',
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
           { text: 'New football boots', group: 1 },
           { text: 'Malaria medicine if he gets ill', group: 0 },
           { text: 'A new charger before the old one breaks', group: 2 },
-          { text: 'Kelewele every night', group: 1 },
+          { text: 'Loaded fries every night', group: 1 },
         ],
       },
       {
@@ -76,11 +76,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'kofi',
         message: 'Data is a need, so I\'ll keep buying daily bundles.',
-        prompt: 'Efua\'s best reply?',
+        prompt: 'Emma\'s best reply?',
         options: [
           { text: 'Data is a want. Delete your apps.', why: 'He needs some data for school. Calling it a want just gets ignored.' },
           { text: 'Some data is a need. The basic version is a small plan plus campus Wi-Fi. The rest is a want.' },
-          { text: 'Fine, data is a need, buy whatever.', why: 'That\'s how GH₵120 went on data in 12 days.' },
+          { text: 'Fine, data is a need, buy whatever.', why: 'That\'s how $120 went on data in 12 days.' },
         ],
         answer: 1,
       },
@@ -93,9 +93,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Lunch from the canteen at GH₵25. Need or want?',
+        prompt: 'Lunch from the canteen at $25. Need or want?',
         options: [
-          { text: 'Lunch is a need; the GH₵25 version is a want on top of it' },
+          { text: 'Lunch is a need; the $25 version is a want on top of it' },
           { text: 'Pure need: everyone eats', why: 'Eating is the need. This particular lunch is one (pricey) way to meet it.' },
           { text: 'Pure want: he should skip lunch', why: 'Skipping food isn\'t the answer. The cheaper version is.' },
         ],
@@ -108,9 +108,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which item on Kofi\'s "needs" list is really a want?',
+        prompt: 'Which item on Niko\'s "needs" list is really a want?',
         lines: [
-          'Rice, beans and gari.',
+          'Rice, beans and cereal.',
           'Soap.',
           'Tickets to the hall\'s Friday party.',
           'A small data plan for the class portal.',
@@ -132,8 +132,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s lunch: GH₵25 from the canteen, or about GH₵8 cooked in the hall. How much is the "want on top"?',
-        answers: ['17', 'GH₵17', '17 cedis'],
+        prompt: 'Niko\'s lunch: $25 from the canteen, or about $8 cooked in the hall. How much is the "want on top"?',
+        answers: ['17', '$17'],
         placeholder: 'A number',
       },
     ],
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
     title: 'Needs differ by life',
     summary: 'A phone might be a want for one person and a need for another whose job runs through it. The test isn\'t a list from someone else; it\'s honest answers to the three questions about your own life.',
   },
-  notes: 'Fictional prices: canteen lunch GH₵25; cooked-in-hall portion about GH₵8 (from bulk staples). Values are illustrative for Kumasi students and stated as "about".',
+  notes: 'Fictional prices: canteen lunch $25; cooked-in-hall portion about $8 (from bulk staples). Values are illustrative for Kumasi students and stated as "about".',
 };
 
 export default lesson;

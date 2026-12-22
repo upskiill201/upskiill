@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Miracle\'s opening (Sunday, after lunch)',
-      text: 'Mama, Papa, thank you for making time for this. I know you both want me safe, and I want that too. Before I say anything about Lagos, I want to hear what worries you most. Papa, after what you told me about your first job, I understand why security matters so much. Whatever we decide, I want it to be a decision you understand, and I\'d love us to keep talking.',
+      text: 'Mama, Papa, thank you for making time for this. I know you both want me safe, and I want that too. Before I say anything about Boston, I want to hear what worries you most. Papa, after what you told me about your first job, I understand why security matters so much. Whatever we decide, I want it to be a decision you understand, and I\'d love us to keep talking.',
       hotspots: [
         { phrase: 'thank you for making time for this', note: 'She booked the conversation (Producer\'s Notes on timing) and thanks them for it. Respect first.' },
         { phrase: 'I know you both want me safe, and I want that too', note: 'A shared interest, named first. Under the positions, they want the same thing.' },
-        { phrase: 'Before I say anything about Lagos, I want to hear what worries you most', note: 'Listening first, with an open question. Their voice comes before her case.' },
+        { phrase: 'Before I say anything about Boston, I want to hear what worries you most', note: 'Listening first, with an open question. Their voice comes before her case.' },
         { phrase: 'after what you told me about your first job, I understand why security matters so much', note: 'Proof she listened on Wednesday. Papa hears his own story taken seriously.' },
         { phrase: 'a decision you understand', note: 'Not "a decision you agree with". Heard, not necessarily agreed.' },
         { phrase: 'I\'d love us to keep talking', note: 'No ultimatum. The door stays open, which lowers the pressure, and the reactance.' },
@@ -36,9 +36,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why does Miracle ask about their worries before mentioning Lagos?',
+        prompt: 'Why does Miracle ask about their worries before mentioning Boston?',
         options: [
-          { text: 'To avoid ever talking about Lagos', why: 'She\'ll get there, after listening.' },
+          { text: 'To avoid ever talking about Boston', why: 'She\'ll get there, after listening.' },
           { text: 'To trick them', why: 'It\'s genuine. She wants to know.' },
           { text: 'People who feel heard first are usually more open to listening' },
         ],
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'miracle',
-        message: 'Should I end the opening with "...and I\'m going to Lagos either way"?',
+        message: 'Should I end the opening with "...and I\'m going to Boston either way"?',
         prompt: 'What does Tey say?',
         options: [
           { text: 'No. That\'s an ultimatum, and it triggers reactance before they\'ve spoken.' },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
           'What worries you most?',
         ],
         bug: 2,
-        fix: 'Before I say anything about Lagos, I want to hear you.',
+        fix: 'Before I say anything about Boston, I want to hear you.',
         explanation: '"Why you\'re wrong" is pushing. Listening first, case later.',
       },
       {
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Miracle\'s key line.',
         template: 'Before I say anything about [[1]], I want to [[2]] what worries you [[3]].',
-        blanks: [['Lagos'], ['hear', 'know'], ['most']],
+        blanks: [['Boston'], ['hear', 'know'], ['most']],
         distractors: ['least', 'argue'],
       },
       {

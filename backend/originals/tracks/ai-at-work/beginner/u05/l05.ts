@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint: day one of the Ghana research.',
+    scenario: 'Checkpoint: day one of the Jamaica research.',
     items: [
       {
         kind: 'sortGroups',
@@ -143,11 +143,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'The AI said Kenya is "clearly best". Should we just go with that?',
+        message: 'The AI said the Philippines is "clearly best". Should we just go with that?',
         prompt: 'Best reply?',
         options: [
           { text: 'Yes, it\'s clearly best.', why: 'It decided without your criteria.' },
-          { text: 'No, Kenya is bad.', why: 'The point is who decides and how.' },
+          { text: 'No, the Philippines is bad.', why: 'The point is who decides and how.' },
           { text: 'It didn\'t know our priorities. Let\'s agree what matters most to us, then look at the table together.' },
         ],
         answer: 2,

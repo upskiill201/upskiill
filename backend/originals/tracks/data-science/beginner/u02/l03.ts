@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Saved twice',
-  summary: '4 weeks to Kamau. Eight deliveries were saved twice by a system hiccup. In a spreadsheet you\'d sort and squint. In pandas, one line finds them, and one more removes them, leaving the raw file untouched.',
+  summary: '4 weeks to Berg. Eight deliveries were saved twice by a system hiccup. In a spreadsheet you\'d sort and squint. In pandas, one line finds them, and one more removes them, leaving the raw file untouched.',
   minutes: 11,
   outcomes: [
     'Count duplicate rows with duplicated().sum()',
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'Could two different deliveries look exactly the same? Then you\'d delete a real one.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Impossible.', why: 'It can happen in some data. Here the delivery_id settles it.' },
           { text: 'Then I\'ll keep the duplicates.', why: 'They\'d count 8 deliveries twice.' },

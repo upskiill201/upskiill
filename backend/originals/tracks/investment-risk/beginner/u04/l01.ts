@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Up 60%',
-  summary: 'Vikram\'s one stock is up 60% and he won\'t stop sending screenshots. Arjun\'s long-term pot, ₹4.4 lakh, is ready to take risk. But which kind of risk: one company, or many?',
+  summary: 'Vikram\'s one stock is up 60% and he won\'t stop sending screenshots. Arjun\'s long-term pot, $4,400, is ready to take risk. But which kind of risk: one company, or many?',
   minutes: 12,
   outcomes: [
     'Tell a concentrated bet from a spread',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Screenshots',
       beats: [
-        { speaker: 'narrator', text: 'Vikram, at 1 a.m.: "Up 60%. Told you. Put your ₹4.4 lakh in before it goes higher."' },
+        { speaker: 'narrator', text: 'Vikram, at 1 a.m.: "Up 60%. Told you. Put your $4,400 in before it goes higher."' },
         { speaker: 'kavya', text: 'Even I think that\'s a lot in one place. And I\'m the crypto one.' },
         { speaker: 'grace', text: 'You\'re a developer. Would you run a whole system on one server with no backup?' },
         { speaker: 'arjun', text: 'Never. One failure and everything\'s down.' },
@@ -91,8 +91,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₹4,40,000 in one stock that halves. Value after?',
-        answers: ['220000', '2,20,000', '220,000', '₹2,20,000'],
+        prompt: '$4,400 in one stock that halves. Value after?',
+        answers: ['2200', '2,200', '$2,200'],
         placeholder: 'A number',
       },
       {

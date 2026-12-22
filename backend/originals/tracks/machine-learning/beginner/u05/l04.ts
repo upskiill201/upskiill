@@ -5,7 +5,7 @@ import { BASE } from './code';
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'How wrong is a line?',
-  summary: 'Yaba, last week of the year: the line said 32, the clinic got 29. Gumel, week 41: the line said 19.4, Gumel got 16. Every prediction has an error. Tey shows how to measure it, week by week.',
+  summary: 'York, last week of the year: the line said 32, the clinic got 29. Dover, week 41: the line said 19.4, Dover got 16. Every prediction has an error. Tey shows how to measure it, week by week.',
   minutes: 12,
   outcomes: [
     'Work out the error for one prediction',
@@ -17,9 +17,9 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'Every prediction misses by something. The miss is called the error. Want to work one out?', replies: ['Yes.'] },
-        { tey: 'Yaba, week 52: open 50 hours, so the line says 0.7 x 50 - 3 = 32. Yaba really got 29. Error = actual minus predicted = 29 - 32 = -3.', replies: ['Why minus?'] },
-        { tey: 'Negative means the line guessed too high. Positive means too low. Week 52 was a holiday week; the line knows nothing about holidays, so it over-guessed.', replies: ['And Gumel?'] },
-        { tey: 'Gumel, week 41: 32 hours, line says 19.4, Gumel got 16. Error -3.4. Too high again: Gumel is quieter than its hours suggest.', replies: ['Can I do every week?'] },
+        { tey: 'York, week 52: open 50 hours, so the line says 0.7 x 50 - 3 = 32. York really got 29. Error = actual minus predicted = 29 - 32 = -3.', replies: ['Why minus?'] },
+        { tey: 'Negative means the line guessed too high. Positive means too low. Week 52 was a holiday week; the line knows nothing about holidays, so it over-guessed.', replies: ['And Dover?'] },
+        { tey: 'Dover, week 41: 32 hours, line says 19.4, Dover got 16. Error -3.4. Too high again: Dover is quieter than its hours suggest.', replies: ['Can I do every week?'] },
         { tey: 'One line of pandas: actual minus prediction, for every row. Then you can look for patterns in the errors: which clinics, which weeks the line always misses.', replies: ['What do I do with them?'] },
         { tey: 'Next lesson: boil them down to one number that says "on average, the line is off by this much". That number is how you compare one line with another.' },
       ],
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'For Yaba in week 52 (50 hours, 29 bookings), print the error of the line: actual minus 0.7 x 50 - 3',
+        prompt: 'For York in week 52 (50 hours, 29 bookings), print the error of the line: actual minus 0.7 x 50 - 3',
         starter: 'actual = 29\nhours = 50\n',
         solution: 'actual = 29\nhours = 50\nprint(actual - (0.7 * hours - 3))\n',
         hint: 'actual - (0.7 * hours - 3)',
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         solution: BASE + 'test = test.assign(pred=0.7 * test["open_hours"] - 3)\ntest = test.assign(error=test["bookings"] - test["pred"])\nprint(round(test["error"].iloc[0], 1))\n',
         hint: 'error = bookings - pred',
         checks: [
-          { message: 'Print 0.0 (Yaba, week 41: the line was spot on)', outputEquals: '0.0' },
+          { message: 'Print 0.0 (York, week 41: the line was spot on)', outputEquals: '0.0' },
           { message: 'test has an error column', expr: '"error" in test.columns' },
         ],
       },
@@ -78,10 +78,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emmanuel',
-        message: 'Why did the line over-guess Yaba in week 52?',
-        prompt: 'Halima\'s best reply?',
+        message: 'Why did the line over-guess York in week 52?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
-          { text: 'Yaba\'s data is wrong.', why: 'The data is fine. The line is missing a clue.' },
+          { text: 'York\'s data is wrong.', why: 'The data is fine. The line is missing a clue.' },
           { text: 'Lines always over-guess.', why: 'Some weeks it guesses too low.' },
           { text: 'Week 52 was a holiday week. The line only knows opening hours, so it can\'t know bookings dip on holidays.' },
         ],
@@ -91,8 +91,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the week to its error.',
         pairs: [
-          ['Yaba, week 52 (line 32, actual 29)', '-3'],
-          ['Gumel, week 41 (line 19.4, actual 16)', '-3.4'],
+          ['York, week 52 (line 32, actual 29)', '-3'],
+          ['Dover, week 41 (line 19.4, actual 16)', '-3.4'],
           ['Line 25, actual 28', '+3'],
         ],
       },

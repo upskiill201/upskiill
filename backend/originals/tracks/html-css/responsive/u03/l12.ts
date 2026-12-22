@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Cards that pick their own row',
-  summary: 'Miracle shows Kofi her favourite line of Flexbox. With it, his beat cards decide for themselves how many fit in a row, on any screen, and always fill it. Tap each part.',
+  summary: 'Miracle shows Niko her favourite line of Flexbox. With it, his beat cards decide for themselves how many fit in a row, on any screen, and always fill it. Tap each part.',
   minutes: 11,
   outcomes: ['Set an item\'s starting size with flex-basis', 'Read the flex shorthand: grow, shrink, basis', 'Build a card row that adapts to any screen'],
   learn: [
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The self-arranging row',
       caption: 'Change the preview between phone and laptop. The cards choose how many fit, and every row is full.',
-      code: '<style>\n  * { box-sizing: border-box; }\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; }\n  .beat-list .card { flex: 1 1 220px; background-color: #1F2E52; border: 2px solid #FF9600; border-radius: 12px; padding: 16px; }\n</style>\n<section class="beat-list">\n  <article class="card">Sunrise in Osu</article>\n  <article class="card">Jollof Bounce</article>\n  <article class="card">Night Bus to Kumasi</article>\n  <article class="card">Accra Sunrise Mix</article>\n  <article class="card">Harmattan Morning</article>\n</section>\n',
+      code: '<style>\n  * { box-sizing: border-box; }\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; }\n  .beat-list .card { flex: 1 1 220px; background-color: #1F2E52; border: 2px solid #FF9600; border-radius: 12px; padding: 16px; }\n</style>\n<section class="beat-list">\n  <article class="card">Sunrise in Rio</article>\n  <article class="card">Jelly Bounce</article>\n  <article class="card">Night Bus to Boulder</article>\n  <article class="card">Denver Sunrise Mix</article>\n  <article class="card">Misty Morning</article>\n</section>\n',
       challenge: 'Change 220px to 300px. Fewer cards fit in each row.',
     },
     {
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Give your card list flex-wrap: wrap and your cards flex: 1 1 220px. Try a few basis sizes on a phone and a laptop.',
   },
-  notes: 'flex shorthand <grow> <shrink> <basis> (CSS Flexbox §7.1). Last-row stretch is a known trait of this pattern; Grid (Chapter 4) keeps columns even. "Harmattan Morning" is a new title in Kofi\'s catalogue.',
+  notes: 'flex shorthand <grow> <shrink> <basis> (CSS Flexbox §7.1). Last-row stretch is a known trait of this pattern; Grid (Chapter 4) keeps columns even. "Misty Morning" is a new title in Niko\'s catalogue.',
 };
 
 export default lesson;

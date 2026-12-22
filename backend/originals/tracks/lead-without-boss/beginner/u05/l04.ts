@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Make them shine',
-  summary: 'Wednesday. Njeri has never presented to a CEO. Emeka will be on video from Lagos. Wanjiku is terrified of saying one number wrong. Remi\'s new job this week: make five people look as good as they deserve to. Tey deals the cards.',
+  summary: 'Wednesday. Irena has never presented to a CEO. Enzo will be on video from Denver. Ingrid is terrified of saying one number wrong. Remi\'s new job this week: make five people look as good as they deserve to. Tey deals the cards.',
   minutes: 11,
   outcomes: [
     'Help others present their work with confidence',
@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 1: Ask what they want to say</h3><p>Not \"here's your script\". Instead: \"What's the one thing you want Kamau to know about your fix?\" Njeri: \"That the warehouse knew all along.\"</p><h3>Card 2: Give them one slide, one number</h3><p>Two minutes, one slide, one number. Easy to prepare, hard to get wrong.</p><h3>Card 3: Rehearse, privately</h3><p>A ten-minute run-through, just the two of them. Not to correct, but to build confidence. \"That bit about the boxes. Say it exactly like that.\"</p>",
+      html: "<h3>Card 1: Ask what they want to say</h3><p>Not \"here's your script\". Instead: \"What's the one thing you want Berg to know about your fix?\" Irena: \"That the warehouse knew all along.\"</p><h3>Card 2: Give them one slide, one number</h3><p>Two minutes, one slide, one number. Easy to prepare, hard to get wrong.</p><h3>Card 3: Rehearse, privately</h3><p>A ten-minute run-through, just the two of them. Not to correct, but to build confidence. \"That bit about the boxes. Say it exactly like that.\"</p>",
     },
     {
       kind: 'text',
-      html: "<h3>Card 4: Handle the hard questions for them</h3><p>Agree in advance: \"If Kamau asks something you don't know, look at me and I'll take it.\" A safety net makes people braver.</p><h3>Card 5: Fix the remote person's setup</h3><p>Test Emeka's video the day before. Make sure he's unmuted. Introduce him properly: \"Emeka joins from Lagos, where six of the 21 days were.\"</p><h3>Card 6: Introduce them with credit</h3><p>Your handover is a gift: \"Njeri found a third of the problem, and nobody in head office knew it. Njeri.\" Then step aside.</p>",
+      html: "<h3>Card 4: Handle the hard questions for them</h3><p>Agree in advance: \"If Berg asks something you don't know, look at me and I'll take it.\" A safety net makes people braver.</p><h3>Card 5: Fix the remote person's setup</h3><p>Test Enzo's video the day before. Make sure he's unmuted. Introduce him properly: \"Enzo joins from Denver, where six of the 21 days were.\"</p><h3>Card 6: Introduce them with credit</h3><p>Your handover is a gift: \"Irena found a third of the problem, and nobody in head office knew it. Irena.\" Then step aside.</p>",
     },
     {
       kind: 'check',
@@ -83,14 +83,14 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to Remi\'s support.',
         pairs: [
-          ['Njeri', 'A private rehearsal'],
-          ['Emeka', 'A video test the day before'],
-          ['Wanjiku', 'One slide, one checked number'],
+          ['Irena', 'A private rehearsal'],
+          ['Enzo', 'A video test the day before'],
+          ['Ingrid', 'One slide, one checked number'],
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why ask "What do you want Kamau to know?" instead of writing a script?',
+        prompt: 'Why ask "What do you want Berg to know?" instead of writing a script?',
         options: [
           { text: 'They\'ll speak more naturally and own it' },
           { text: 'Remi is too busy', why: 'It\'s about ownership.' },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'tapBuild',
         prompt: 'Build Remi\'s handover line.',
-        tiles: ['Njeri', 'found', 'a', 'third', 'of', 'it.'],
+        tiles: ['Irena', 'found', 'a', 'third', 'of', 'it.'],
         distractors: ['I'],
       },
     ],

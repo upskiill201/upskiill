@@ -14,7 +14,7 @@ import l10 from './l10';
  * Chapter 3 — The plan. Three drafts for Mum, zero-based budgeting, 50/30/20
  * and how to bend it, weekly money, too-tight vs believable plans, the
  * planning fallacy, guilt-free fun money, and money sheet v3. Challenge:
- * build Abena's budget. Cliffhanger: Yaw's GH₵250 birthday trip to Cape Coast.
+ * build Anika's budget. Cliffhanger: Max's $250 birthday trip to Fort Collins.
  */
 const unit: OriginalUnit = {
   key: 'u03',

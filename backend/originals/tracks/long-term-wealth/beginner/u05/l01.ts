@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The red screen',
-  summary: 'Miracle\'s long-term pot is down 15% in a month. Emmanuel says sell before it gets worse. Bisi says stop investing. Folake has seen this many times. What does Miracle do?',
+  summary: 'Miracle\'s long-term pot is down 15% in a month. Emmanuel says sell before it gets worse. Beth says stop investing. Freya has seen this many times. What does Miracle do?',
   minutes: 12,
   outcomes: [
     'Respond calmly to a fall in long-term investments',
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A ₦100,000 monthly amount buys units at ₦1,000 each. After a fall, units cost ₦850. About how many units does ₦100,000 buy now? (Round down.)',
+        prompt: 'A $1,000 monthly amount buys units at $10 each. After a fall, units cost $8.50. About how many units does $1,000 buy now? (Round down.)',
         answers: ['117', 'one hundred and seventeen'],
         placeholder: 'A number',
       },
@@ -91,8 +91,8 @@ const lesson: OriginalLesson = {
         prompt: 'Match each person to their advice.',
         pairs: [
           ['Emmanuel', 'Sell before it gets worse'],
-          ['Bisi', 'Stop investing until it recovers'],
-          ['Folake', 'Stay the course; I sold once and regretted it'],
+          ['Beth', 'Stop investing until it recovers'],
+          ['Freya', 'Stay the course; I sold once and regretted it'],
         ],
       },
       {
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Folake regret most?',
+        prompt: 'What did Freya regret most?',
         options: [
           { text: 'Investing at all', why: 'Her investing worked; selling didn\'t.' },
           { text: 'Not checking more often', why: 'Checking more makes panic worse.' },

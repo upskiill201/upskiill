@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'True and False',
-  summary: 'Tunde messages Ada at 11 p.m.: "Have I paid?" The tracker can print names and receipts, but it can\'t answer a yes/no question. Every decision starts with two special values.',
+  summary: 'Timur messages Ada at 11 p.m.: "Have I paid?" The tracker can print names and receipts, but it can\'t answer a yes/no question. Every decision starts with two special values.',
   minutes: 10,
   outcomes: [
     'Know Python\'s two truth values, True and False',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: '11 p.m., a message from Tunde',
+      title: '11 p.m., a message from Timur',
       beats: [
-        { speaker: 'narrator', text: 'Tunde: "Have I paid for April? Yes or no." Ada opens the tracker. It shows his receipt, but she still has to read it and decide.' },
+        { speaker: 'narrator', text: 'Timur: "Have I paid for April? Yes or no." Ada opens the tracker. It shows his receipt, but she still has to read it and decide.' },
         { speaker: 'ada', text: 'I want the tracker to answer that itself.' },
         { speaker: 'arjun', text: '(next morning) Then it needs to work with yes and no. Python calls them True and False, with capitals, no quotes. Every comparison you\'ve written already gives one.' },
       ],
       choice: {
-        prompt: 'What should "has Tunde paid?" be stored as?',
+        prompt: 'What should "has Timur paid?" be stored as?',
         options: [
           {
             text: 'True or False: tunde_paid = True.',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'The text "yes".',
-            outcome: '"yes", "Yes", "YES", "y"... the three-Tundes problem all over again.',
+            outcome: '"yes", "Yes", "YES", "y"... the three-Timurs problem all over again.',
           },
           {
             text: 'The number 1.',
@@ -41,27 +41,27 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><code>True</code> and <code>False</code> are the two values of the <strong>bool</strong> type (named after the mathematician George Boole). They\'re written with a capital letter and no quotes.</p><p>You\'ve been making them already: <code>30000 == 30000</code> is <code>True</code>, and <code>"Tunde" == "tunde"</code> is <code>False</code>. A comparison is a question, and its answer is a bool.</p>',
+      html: '<p><code>True</code> and <code>False</code> are the two values of the <strong>bool</strong> type (named after the mathematician George Boole). They\'re written with a capital letter and no quotes.</p><p>You\'ve been making them already: <code>300 == 300</code> is <code>True</code>, and <code>"Timur" == "timur"</code> is <code>False</code>. A comparison is a question, and its answer is a bool.</p>',
     },
     {
       kind: 'tryIt',
       title: 'Yes/no values',
       caption: 'A stored bool and a worked-out one.',
-      code: 'tunde_paid = True\nprint(tunde_paid)\nprint(type(tunde_paid))\n\npaid = 30000\nprint(paid == 30000)\n',
+      code: 'tunde_paid = True\nprint(tunde_paid)\nprint(type(tunde_paid))\n\npaid = 300\nprint(paid == 300)\n',
       challenge: 'Try typing true with a small t. Read the error.',
     },
   ],
   apply: {
-    scenario: 'Answering Tunde\'s question.',
+    scenario: 'Answering Timur\'s question.',
     items: [
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print(30000 == 30000)',
+        code: 'print(300 == 300)',
         language: 'python',
         options: [
-          { text: '30000', why: '== asks a question; the answer is True or False.' },
+          { text: '300', why: '== asks a question; the answer is True or False.' },
           { text: 'True' },
           { text: 'Yes', why: 'Python says True, not Yes.' },
         ],
@@ -104,9 +104,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print whether Bisi paid the full share: paid == SHARE',
-        starter: 'SHARE = 30000\npaid = 30000\n',
-        solution: 'SHARE = 30000\npaid = 30000\nprint(paid == SHARE)\n',
+        prompt: 'Print whether Beth paid the full share: paid == SHARE',
+        starter: 'SHARE = 300\npaid = 300\n',
+        solution: 'SHARE = 300\npaid = 300\nprint(paid == SHARE)\n',
         hint: 'print(paid == SHARE)',
         checks: [{ message: 'Print True', outputEquals: 'True' }],
       },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the comparison to its answer.',
         pairs: [
-          ['30000 == 30000', 'True'],
+          ['300 == 300', 'True'],
           ['"Ada" == "ada"', 'False'],
           ['len("Ada") == 3', 'True, length 3'],
         ],
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Text can be typed a hundred ways. True and False are exactly two values, and if can use them directly (lesson 3).' },
           { text: 'Text is slower.', why: 'It\'s about clarity and correctness, not speed.' },
-          { text: 'Either is fine.', why: 'Remember the three Tundes.' },
+          { text: 'Either is fine.', why: 'Remember the three Timurs.' },
         ],
         answer: 0,
       },

@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 3: why bother?</strong> Reports help police connect cases and catch gangs, help banks freeze mule accounts, help networks block numbers, and help platforms take down ads. Your £50 report might be the piece that stops someone else losing £50,000. And in the UK, reporting quickly to your bank matters for any reimbursement claim.</p>',
+      html: '<p><strong>Card 3: why bother?</strong> Reports help police connect cases and catch gangs, help banks freeze mule accounts, help networks block numbers, and help platforms take down ads. Your $50 report might be the piece that stops someone else losing $50,000. And in the UK, reporting quickly to your bank matters for any reimbursement claim.</p>',
     },
     {
       kind: 'check',
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         groups: ['Report it', 'No point'],
         items: [
           { text: 'A scam text you ignored', group: 0 },
-          { text: 'A £50 shopping scam', group: 0 },
+          { text: 'A $50 shopping scam', group: 0 },
           { text: 'A fake celebrity ad', group: 0 },
           { text: 'A real message from your gran', group: 1 },
         ],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Reports help police connect cases.',
           'My report might protect someone else.',
-          'It was only £50, so nobody will care.',
+          'It was only $50, so nobody will care.',
         ],
         bug: 2,
         fix: 'Small reports help build the bigger picture.',

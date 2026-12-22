@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
       text: 'Open: present, past, future in about a minute. Research: product, ad, company, interviewer, then why us. Stories: six in STAR, real numbers, "I" for my actions. Hard questions: think out loud, a real weakness, a salary range, calm redirects. Final round: "I\'m excited", help the group, clarify jargon, ask about success. After: thank-you the same day, check offers in writing, ask for feedback on a no.',
       hotspots: [
         { phrase: 'present, past, future', note: 'Chapter 1: from four minutes to one.' },
-        { phrase: 'then why us', note: 'Chapter 2: Wanjiru\'s smile.' },
+        { phrase: 'then why us', note: 'Chapter 2: Whitney\'s smile.' },
         { phrase: 'six in STAR', note: 'Chapter 3: the story bank.' },
         { phrase: 'think out loud', note: 'Chapter 4: the duplicate-orders problem.' },
-        { phrase: 'help the group', note: 'Chapter 5: bringing Zanele in.' },
-        { phrase: 'ask for feedback on a no', note: 'Savanna Bank\'s feedback fixed his next interview.' },
+        { phrase: 'help the group', note: 'Chapter 5: bringing Yuna in.' },
+        { phrase: 'ask for feedback on a no', note: 'Harbour Bank\'s feedback fixed his next interview.' },
       ],
     },
     {
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which section would have saved the Savanna Bank interview?',
+        prompt: 'Which section would have saved the Harbour Bank interview?',
         options: [
           { text: 'Open: present, past, future in a minute' },
           { text: 'Final round', why: 'It was a phone screen.' },

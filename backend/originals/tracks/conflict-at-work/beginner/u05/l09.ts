@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Grace\'s ward rules v5',
       text: 'Conflict: silence is not peace; triage first; argue about the work. Heat: lower and slower; acknowledge before you solve; name it to tame it; twenty minutes, then come back. Meaning: writing has no voice; only the bottom rung is a fact; ask lightly. Criticism: name the trigger; ask what might be right; draft, then respond. Boundaries: about my actions; which should move; observation, feeling, need, request; same calm words.',
       hotspots: [
-        { phrase: 'silence is not peace', note: 'Chapter 1: three days of avoiding Femi.' },
+        { phrase: 'silence is not peace', note: 'Chapter 1: three days of avoiding Finn.' },
         { phrase: 'lower and slower', note: 'Chapter 2: the design review and the night-shift voice.' },
         { phrase: 'writing has no voice', note: 'Chapter 3: "Fine." from a hospital car park.' },
         { phrase: 'ask what might be right', note: 'Chapter 4: "just opinions" became a meeting with data.' },

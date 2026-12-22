@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'The company that said no',
-  summary: 'Many people never speak to a company again after it says no. Miracle says that\'s a waste: several of her best hires were people she\'d turned down before. Here\'s how Clinton stays on Njangi Pay\'s radar without being annoying.',
+  summary: 'Many people never speak to a company again after it says no. Miracle says that\'s a waste: several of her best hires were people she\'d turned down before. Here\'s how Clinton stays on Penny Pay\'s radar without being annoying.',
   minutes: 12,
   outcomes: ['Stay in touch after a rejection', 'Share progress without pressure', 'Know when to apply again'],
   learn: [
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Staying on the radar',
       steps: [
         { title: '1. Connect, politely', body: 'Connect with Brenda and the developer who interviewed him, with a short note: "Thanks again for the interview. I\'d love to stay in touch."' },
-        { title: '2. Follow the company', body: 'Follow Njangi Pay\'s page and blog. Notice new products, new cities, new roles. Set a reminder to check every couple of weeks.' },
+        { title: '2. Follow the company', body: 'Follow Penny Pay\'s page and blog. Notice new products, new cities, new roles. Set a reminder to check every couple of weeks.' },
         { title: '3. Share progress, once', body: 'In a month or two, a short update: "You mentioned testing. I\'ve added automated tests to my sync work, and they caught two bugs. Thanks for the push." One message, no ask.' },
         { title: '4. Apply again when it fits', body: 'When a role appears that fits, apply, and mention the earlier interview and what you\'ve improved. Many companies are happy to see a candidate come back stronger.' },
       ],
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton stays in touch with Njangi Pay.',
+    scenario: 'Clinton stays in touch with Penny Pay.',
     items: [
       {
         kind: 'orderLines',
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Worth noticing about Njangi Pay, or not?',
+        prompt: 'Worth noticing about Penny Pay, or not?',
         groups: ['Worth noticing', 'Not useful'],
         items: [
           { text: 'A new graduate role posted', group: 0 },

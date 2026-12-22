@@ -3,11 +3,11 @@ import { CV_BASE, DATA, F6, IMPORTS, MINUTES, SPLIT } from './code';
 
 const TEST = IMPORTS + DATA + F6 + SPLIT + MINUTES;
 
-/** Chapter 9 · Lesson 16 — Chidi's shortcut. */
+/** Chapter 9 · Lesson 16 — Cyrus's shortcut. */
 const lesson: OriginalLesson = {
   key: 'l16',
-  title: 'Chidi\'s shortcut',
-  summary: 'Chidi tunes his tree\'s depth directly on week 12 and finds depth 6 nearly matches v0.8. It looks like a comeback. It\'s a story about why the shortcut always looks good, and what it costs.',
+  title: 'Cyrus\'s shortcut',
+  summary: 'Cyrus tunes his tree\'s depth directly on week 12 and finds depth 6 nearly matches v0.8. It looks like a comeback. It\'s a story about why the shortcut always looks good, and what it costs.',
   minutes: 12,
   outcomes: [
     'Recognise tuning on the test week',
@@ -32,17 +32,17 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Seven peeks',
-      caption: 'Chidi\'s shortcut, reproduced. Don\'t do this for real.',
+      caption: 'Cyrus\'s shortcut, reproduced. Don\'t do this for real.',
       code: TEST + '\nfor depth in [2, 4, 5, 6, 8, None]:\n    tree = DecisionTreeClassifier(max_depth=depth, random_state=42).fit(train[feats], train["no_show"])\n    flags = (tree.predict_proba(test[feats])[:, 1] >= 0.2).astype(int)\n    print(depth, minutes(flags, test["no_show"]))\n',
       challenge: 'Which depth would cross-validation have chosen? Compare its week-12 result.',
     },
   ],
   apply: {
-    scenario: 'Chidi\'s shortcut.',
+    scenario: 'Cyrus\'s shortcut.',
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Reproduce Chidi\'s best: print a depth-6 tree\'s minutes lost on week 12',
+        prompt: 'Reproduce Cyrus\'s best: print a depth-6 tree\'s minutes lost on week 12',
         starter: TEST + 'tree = DecisionTreeClassifier(max_depth=6, random_state=42).fit(train[feats], train["no_show"])\n',
         solution: TEST + 'tree = DecisionTreeClassifier(max_depth=6, random_state=42).fit(train[feats], train["no_show"])\nflags = (tree.predict_proba(test[feats])[:, 1] >= 0.2).astype(int)\nprint(minutes(flags, test["no_show"]))\n',
         hint: 'Flags at 0.2 on test, then minutes',
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the depth to its week-12 minutes (Chidi\'s peeks).',
+        prompt: 'Match the depth to its week-12 minutes (Cyrus\'s peeks).',
         pairs: [
           ['2', '625'],
           ['5', '590'],
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which sentence in Chidi\'s report is the problem?',
+        prompt: 'Which sentence in Cyrus\'s report is the problem?',
         lines: ['I tried depths 2 to unlimited.', 'I scored each on week 12.', 'Depth 6 is as good as v0.8.'],
         bug: 2,
         fix: 'Depth 6 did well on week 12, which I used to choose it; cross-validation says 623 vs 578.',
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many depths did Chidi try on week 12?',
+        prompt: 'How many depths did Cyrus try on week 12?',
         answers: ['7', 'seven'],
         placeholder: 'A number',
       },

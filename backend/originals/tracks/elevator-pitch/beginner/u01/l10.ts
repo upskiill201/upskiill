@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 10 — Unit Challenge: the second lift ride, 30 seconds with Mrs Adeyemi. */
+/** Chapter 1 · Lesson 10 — Unit Challenge: the second lift ride, 30 seconds with Mrs Romano. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the second lift ride',
-  summary: 'Friday evening, at the Tech Fest finalists\' welcome drinks. Ada steps into the lift. The doors are closing. A hand stops them. It\'s Mrs Adeyemi. She presses 32 and says: "Ah. The database girl."',
+  summary: 'Friday evening, at the Tech Fest finalists\' welcome drinks. Ada steps into the lift. The doors are closing. A hand stops them. It\'s Mrs Romano. She presses 32 and says: "Ah. The database girl."',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 7:40 p.m. The lift, again.',
       beats: [
-        { speaker: 'narrator', text: 'Mrs Adeyemi: "Ah. The database girl. Floor 32 again. Shall we try that again?"' },
+        { speaker: 'narrator', text: 'Mrs Romano: "Ah. The database girl. Floor 32 again. Shall we try that again?"' },
         { speaker: 'ada', text: '(inside her head) Breathe. Smile. One sentence. No tables. NO TABLES.' },
         { speaker: 'narrator', text: 'The lift starts moving. Thirty floors, about thirty seconds. Ada has done the work all week. This time, you\'re in the lift with her.' },
       ],
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Mrs Adeyemi raises an eyebrow: "Why does that need an app?" Best reply?',
+        prompt: 'Mrs Romano raises an eyebrow: "Why does that need an app?" Best reply?',
         options: [
           { text: '"It\'s built in Python."', why: 'Not what she asked.' },
           { text: '"Apps are the future."', why: 'Vague, and not about her question.' },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         prompt: 'Ada\'s full 30 seconds. Which line should she cut?',
         lines: [
           'I help office savings groups track who\'s paid, so nobody argues about money.',
-          'Most ajo groups use a notebook, and every month someone swears they paid.',
+          'Most savings clubs use a notebook, and every month someone swears they paid.',
           'Also, fun fact, the dates were really hard to store because of formats.',
           'My office has used it for four months: ten people, zero arguments.',
         ],
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Mrs Adeyemi\'s reply.',
+        prompt: 'Build Mrs Romano\'s reply.',
         tiles: ['Much', 'better.', 'Send', 'me', 'the', 'demo.'],
         distractors: ['Hmm.'],
       },

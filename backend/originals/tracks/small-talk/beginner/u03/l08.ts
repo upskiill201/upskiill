@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Weak ties: why the receptionist matters',
-  summary: 'Grace notices Femi knows everyone: the cleaner, the security guard, the man who fixes the lift. "They\'re my people," he says. It turns out the research agrees with him.',
+  summary: 'Grace notices Finn knows everyone: the cleaner, the security guard, the man who fixes the lift. "They\'re my people," he says. It turns out the research agrees with him.',
   minutes: 11,
   outcomes: [
     'Know what research says about daily small talk at work',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: "<p>Monday, week five. Femi walks Grace to the lift and says hello to six people on the way: the receptionist (Joy), the cleaner (Mr Okonkwo), a security guard, two people from Sales, and the man fixing the vending machine.</p><p>Grace: \"How do you know all these people?\"</p><p>Femi: \"I say hello. Every day. Same people. After a while, they're my people.\"</p>",
+      html: "<p>Monday, week five. Finn walks Grace to the lift and says hello to six people on the way: the receptionist (Joy), the cleaner (Mr Olsson), a security guard, two people from Sales, and the man fixing the vending machine.</p><p>Grace: \"How do you know all these people?\"</p><p>Finn: \"I say hello. Every day. Same people. After a while, they're my people.\"</p>",
     },
     {
       kind: 'text',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Monday, week five. Femi\'s people.',
+    scenario: 'Monday, week five. Finn\'s people.',
     items: [
       {
         kind: 'sortGroups',
@@ -76,9 +76,9 @@ const lesson: OriginalLesson = {
         message: 'Why do I say hello to everyone? Honestly? It makes my day better. And Joy at reception saves me the good meeting room.',
         prompt: 'Grace\'s reply?',
         options: [
-          { text: 'So you\'re just using them.', why: 'Femi\'s hellos are genuine; the help is a side effect.' },
+          { text: 'So you\'re just using them.', why: 'Finn\'s hellos are genuine; the help is a side effect.' },
           { text: 'I don\'t have time for that.', why: 'It takes ten seconds a day.' },
-          { text: 'That\'s lovely. I\'m going to start with Joy and Mr Okonkwo.' },
+          { text: 'That\'s lovely. I\'m going to start with Joy and Mr Olsson.' },
         ],
         answer: 2,
       },
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         prompt: 'Grace\'s weak-tie plan. Which line misses the point?',
         lines: [
           'Say hello to Joy at reception every morning, by name.',
-          'Ask Mr Okonkwo how his daughter\'s exams went.',
+          'Ask Mr Olsson how his daughter\'s exams went.',
           'Only be friendly to people who are useful to my career.',
         ],
         bug: 2,
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Femi\'s secret.',
+        prompt: 'Finn\'s secret.',
         template: 'I say [[1]]. Every [[2]]. Same people.',
         blanks: [['hello', 'hi'], ['day']],
         distractors: ['goodbye', 'year'],

@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the outdated line on Uncle Pius\'s sample CV.',
-        lines: ['Profile: final-year CS student; built a tracker used by 42 people.', 'References available on request.', 'Projects: Njangi Tracker (link)'],
+        lines: ['Profile: final-year CS student; built a tracker used by 42 people.', 'References available on request.', 'Projects: Club Tracker (link)'],
         bug: 1,
         explanation: 'Employers assume it. Use the line for proof instead.',
       },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Uncle Pius', why: 'Family usually aren\'t accepted as referees. Pick people who\'ve seen his work.' },
           { text: 'Someone famous he\'s never met', why: 'They can\'t speak about his work.' },
-          { text: 'People who\'ve seen his work: Mrs Ewane and the meet-up\'s sponsor' },
+          { text: 'People who\'ve seen his work: Mrs Evans and the meet-up\'s sponsor' },
         ],
         answer: 2,
       },

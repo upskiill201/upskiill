@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: five minutes to go',
-  summary: 'Speaker 6 is on stage. A volunteer clips a microphone to Ada\'s collar. Tunde texts: "You\'ve got this. Also I\'m in row 3 with a sign." Five minutes. One last check.',
+  summary: 'Speaker 6 is on stage. A volunteer clips a microphone to Ada\'s collar. Timur texts: "You\'ve got this. Also I\'m in row 3 with a sign." Five minutes. One last check.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use the ask and Q&A tools without notes', 'Review the whole course in one quick check'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The side of the stage, 7:42 p.m.',
       beats: [
-        { speaker: 'narrator', text: 'Tunde\'s text: "You\'ve got this. Also, I\'m in row 3 with a sign. It says NO HOSTAGES."' },
-        { speaker: 'ada', text: '(laughing, then breathing out slowly) I\'m excited. Hook. Tunde. App. Treasurer. Numbers. Ask. Rhyme. Stop.' },
+        { speaker: 'narrator', text: 'Timur\'s text: "You\'ve got this. Also, I\'m in row 3 with a sign. It says NO HOSTAGES."' },
+        { speaker: 'ada', text: '(laughing, then breathing out slowly) I\'m excited. Hook. Timur. App. Treasurer. Numbers. Ask. Rhyme. Stop.' },
         { speaker: 'narrator', text: 'Five minutes. Let\'s run the checklist with her.' },
       ],
     },
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Ada\'s beats in order.',
-        lines: ['Hook', 'Tunde', 'App', 'Treasurer', 'Numbers', 'Ask', 'Rhyme'],
+        lines: ['Hook', 'Timur', 'App', 'Treasurer', 'Numbers', 'Ask', 'Rhyme'],
       },
       {
         kind: 'sortGroups',
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tunde\'s sign.',
+        prompt: 'Build Timur\'s sign.',
         tiles: ['NO', 'HOSTAGES'],
         distractors: ['DATABASE'],
       },

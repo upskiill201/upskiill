@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Read code before you write it',
-  summary: 'Femi\'s secret: good programmers read far more code than they write. Before you press Run, guess what will happen. Then check.',
+  summary: 'Finn\'s secret: good programmers read far more code than they write. Before you press Run, guess what will happen. Then check.',
   minutes: 12,
   outcomes: ['Predict what a short program shows', 'Read a program top to bottom, line by line', 'Spot what changes a program\'s output'],
   learn: [
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Reading Femi\'s code before touching it.',
+    scenario: 'Reading Finn\'s code before touching it.',
     items: [
       {
         kind: 'mcq',

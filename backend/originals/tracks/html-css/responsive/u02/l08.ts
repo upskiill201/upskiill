@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Score the rules',
       caption: '.beat-card h2 scores 0-1-1. article h2 scores 0-0-2. Classes are compared first, so the class rule wins.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-card h2 { color: #F0438A; }\n  article h2 { color: #FF9600; }\n</style>\n<article class="beat-card"><h2>Sunrise in Osu</h2></article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-card h2 { color: #F0438A; }\n  article h2 { color: #FF9600; }\n</style>\n<article class="beat-card"><h2>Sunrise in Rio</h2></article>\n',
       challenge: 'Change article h2 to article.beat-card h2 (0-1-2). Who wins now?',
     },
     {
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'Which colour wins on the h2?',
-        code: 'article h2 { color: #FF9600; }\n.beat-card h2 { color: #F0438A; }\narticle h2 { color: #FFF6E5; }\n\n<article class="beat-card"><h2>Jollof Bounce</h2></article>',
+        code: 'article h2 { color: #FF9600; }\n.beat-card h2 { color: #F0438A; }\narticle h2 { color: #FFF6E5; }\n\n<article class="beat-card"><h2>Jelly Bounce</h2></article>',
         language: 'html',
         options: [
           { text: 'Cream: it\'s last', why: 'The class rule is more specific.' },
@@ -69,8 +69,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the featured card\'s heading pink, beating article h2: write .featured h2 with color #F0438A',
-        starter: '<style>\n  article h2 { color: #FF9600; }\n\n</style>\n<article class="featured"><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  article h2 { color: #FF9600; }\n  .featured h2 { color: #F0438A; }\n</style>\n<article class="featured"><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n  article h2 { color: #FF9600; }\n\n</style>\n<article class="featured"><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  article h2 { color: #FF9600; }\n  .featured h2 { color: #F0438A; }\n</style>\n<article class="featured"><h2>Sunrise in Rio</h2></article>\n',
         hint: '.featured h2 { color: #F0438A; }',
         checks: [
           { message: 'The heading is pink', dom: { selector: '.featured h2', style: 'color', styleValue: '#F0438A' } },

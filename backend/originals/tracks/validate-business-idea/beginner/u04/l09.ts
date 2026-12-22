@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Evidence board v4',
-      text: 'They would pay me for pickup: supported, 12 paid at 1,500 FCFA. Mama Rose would partner with me: supported for one weekend, at 1,000 FCFA a bag. We can return bags on time: supported, 11 of 12. They will come back every week: untested, risk 25. The price leaves enough for me: doubtful, 500 FCFA a bag.',
+      text: 'They would pay me for pickup: supported, 12 paid at $15. Mama Rose would partner with me: supported for one weekend, at $10 a bag. We can return bags on time: supported, 11 of 12. They will come back every week: untested, risk 25. The price leaves enough for me: doubtful, $5 a bag.',
       hotspots: [
         { phrase: 'They would pay me for pickup: supported', note: '12 paid, 9 of them strangers, against a pass mark set before the test. The card that started as risk 25 has finally moved.' },
-        { phrase: 'Mama Rose would partner with me', note: 'She washed 12 bags at 1,000 FCFA each and can handle about 25 a Saturday. Supported, for now.' },
+        { phrase: 'Mama Rose would partner with me', note: 'She washed 12 bags at $10 each and can handle about 25 a Saturday. Supported, for now.' },
         { phrase: 'return bags on time', note: '11 of 12 on time; one was a day late after heavy rain.' },
         { phrase: 'They will come back every week: untested, risk 25', note: 'The new riskiest card. Paying once could be curiosity. Paying again means WashDay really solves the problem.' },
-        { phrase: 'The price leaves enough for me: doubtful', note: '500 FCFA a bag for a weekend of hills. A new card, and the starting point of the pricing course.' },
+        { phrase: 'The price leaves enough for me: doubtful', note: '$5 a bag for a weekend of hills. A new card, and the starting point of the pricing course.' },
       ],
     },
     {
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
           ['Pay for pickup', '12 paid, 9 strangers'],
           ['On-time returns', '11 of 12'],
           ['Partnership', 'Mama Rose washed 12 bags'],
-          ['Price is enough', 'Only 500 FCFA a bag kept'],
+          ['Price is enough', 'Only $5 a bag kept'],
         ],
       },
       {
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
     title: 'The next riskiest card',
     summary: 'Most early businesses don\'t fail at the first test. They fail at "will people come back?" or "does the money work?" Testing those next is what Chapter 5 and the pricing course are for.',
   },
-  notes: 'Board v4 (fictional): pay-for-pickup supported (12 paid at 1,500 FCFA, 9 strangers); partnership supported for one weekend (1,000 FCFA a bag, capacity ~25/Saturday); on time 11/12; repeat weekly untested (risk 25); price leaves enough doubtful (500 FCFA kept per bag).',
+  notes: 'Board v4 (fictional): pay-for-pickup supported (12 paid at $15, 9 strangers); partnership supported for one weekend ($10 a bag, capacity ~25/Saturday); on time 11/12; repeat weekly untested (risk 25); price leaves enough doubtful ($5 kept per bag).',
 };
 
 export default lesson;

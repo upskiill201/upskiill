@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         lines: [
           'My heart is racing. That\'s energy.',
           'I must be totally calm or I\'ll fail.',
-          'I\'m excited to tell them about Tunde.',
+          'I\'m excited to tell them about Timur.',
         ],
         bug: 1,
         fix: 'Nerves are normal. I\'ll use them.',

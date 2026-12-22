@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 4 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: Mrs Ewane hears the news. */
+/** Level 2 · Chapter 4 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: Mrs Evans hears the news. */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Checkpoint: Mrs Ewane hears the news',
-  summary: 'Clinton tells Mrs Ewane about Njangi Pay. She doesn\'t say sorry. She says, "Show me the feedback." Then she quizzes him. Reading feedback, self-talk, feedback to plan, and "not yet".',
+  title: 'Checkpoint: Mrs Evans hears the news',
+  summary: 'Clinton tells Mrs Evans about Penny Pay. She doesn\'t say sorry. She says, "Show me the feedback." Then she quizzes him. Reading feedback, self-talk, feedback to plan, and "not yet".',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Find the useful part of feedback', 'Answer harsh self-talk with facts', 'Turn feedback into a plan and a story'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The careers office',
       beats: [
-        { speaker: 'narrator', text: 'The careers office. Clinton tells Mrs Ewane the news.' },
+        { speaker: 'narrator', text: 'The careers office. Clinton tells Mrs Evans the news.' },
         { speaker: 'ewane', text: 'I am not going to say sorry, Mr Clinton. I am going to say: show me the feedback.' },
         { speaker: 'narrator', text: 'She reads Brenda\'s email, nods once, and picks up her pen.' },
         { speaker: 'ewane', text: '"Very close" and "light on testing". Good. That is a plan, not a funeral. Quiz.' },
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint 2: Mrs Ewane\'s quiz.',
+    scenario: 'Checkpoint 2: Mrs Evans\'s quiz.',
     items: [
       {
         kind: 'mcq',
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best answer to Mrs Ewane.',
+        prompt: 'Pick the best answer to Mrs Evans.',
         from: 'ewane',
         message: 'Tell me about a piece of feedback you received, as you would in an interview.',
         options: [
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Mrs Ewane\'s line.',
+        prompt: 'Complete Mrs Evans\'s line.',
         template: 'That is a [[1]], not a [[2]].',
         blanks: [['plan'], ['funeral']],
         distractors: ['party', 'verdict', 'joke'],
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
           { text: 'Adding tests', group: 0 },
           { text: 'The other candidate\'s experience', group: 1 },
           { text: 'Checking back later', group: 0 },
-          { text: 'Njangi Pay\'s budget', group: 1 },
+          { text: 'Penny Pay\'s budget', group: 1 },
         ],
       },
       {
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Try it now',
-    summary: 'Show your feedback (any kind) to someone like Mrs Ewane: a careers adviser, mentor or teacher. Ask them: "What\'s the plan here?"',
+    summary: 'Show your feedback (any kind) to someone like Mrs Evans: a careers adviser, mentor or teacher. Ask them: "What\'s the plan here?"',
   },
   notes: 'Checkpoint 2. Reviews l06–l09.',
 };

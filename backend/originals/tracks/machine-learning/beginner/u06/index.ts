@@ -27,14 +27,14 @@ import l20 from './l20';
  * validation, comparing models fairly under a rule agreed first,
  * explainability, three classes, classifier bugs and honest reporting.
  * Data: appointments.csv (and clinic_weeks.csv for the bands).
- * Challenge: Bisi's Monday call list. Cliffhanger: "everyone comes" scores
+ * Challenge: Beth's Monday call list. Cliffhanger: "everyone comes" scores
  * 81.5%, so accuracy is a trap (Chapter 7).
  */
 const unit: OriginalUnit = {
   key: 'u06',
   title: 'Predicting yes or no',
   marker: 'v0.6',
-  story: 'Folake asks for the no-show predictor, built with scikit-learn. Chidi wants the deepest tree; Miracle wants the rule written first.',
+  story: 'Freya asks for the no-show predictor, built with scikit-learn. Cyrus wants the deepest tree; Miracle wants the rule written first.',
   goal: 'Train, compare and explain classifiers with scikit-learn, and turn their chances into a call list.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

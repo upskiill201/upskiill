@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Send David\'s template to 200 people tonight.',
-            outcome: 'Three replies. Two say "please don\'t message me again". One is Tchami, who saw the template and wonders why Clinton sent him "Dear Sir/Madam" after their call.',
+            outcome: 'Three replies. Two say "please don\'t message me again". One is Chandler, who saw the template and wonders why Clinton sent him "Dear Sir/Madam" after their call.',
           },
           {
             text: 'Do both: 200 templates and 10 real messages.',
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What happened when Tchami got the template?',
+        prompt: 'What happened when Chandler got the template?',
         options: [
           { text: 'He offered a job', why: 'The template hurt the relationship.' },
           { text: 'Nothing, he didn\'t notice', why: 'He noticed. People do.' },

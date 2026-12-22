@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 1 · Lesson 5 — Checkpoint 1, the last free lesson. Reviews lessons 1–4. Story beat: Tchami replies. */
+/** Level 2 · Chapter 1 · Lesson 5 — Checkpoint 1, the last free lesson. Reviews lessons 1–4. Story beat: Chandler replies. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Tchami replies',
-  summary: 'Clinton sends his new message to Tchami at 8pm. At 8:47pm, a reply: "Hey Clinton! Of course I remember. Happy to help. Call on Saturday?" Before the call, Miracle quizzes him. The hidden market, weak ties, advice requests and network maps, mixed together.',
+  title: 'Checkpoint: Chandler replies',
+  summary: 'Clinton sends his new message to Chandler at 8pm. At 8:47pm, a reply: "Hey Clinton! Of course I remember. Happy to help. Call on Saturday?" Before the call, Miracle quizzes him. The hidden market, weak ties, advice requests and network maps, mixed together.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain how the hidden job market works', 'Choose weak ties to contact', 'Write an advice request that gets a reply'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '8:47pm',
       beats: [
-        { speaker: 'narrator', text: 'Tuesday, 8:47pm. Clinton\'s phone lights up. Tchami: "Hey Clinton! Of course I remember. Happy to help. Call on Saturday at 10?"' },
+        { speaker: 'narrator', text: 'Tuesday, 8:47pm. Clinton\'s phone lights up. Chandler: "Hey Clinton! Of course I remember. Happy to help. Call on Saturday at 10?"' },
         { speaker: 'clinton', text: 'HE REPLIED. Miracle, he replied! The old message got nothing and this one got a reply in 47 minutes!' },
         { speaker: 'miracle', text: 'Told you. Now let\'s make sure you understand why, before Saturday.' },
         { speaker: 'tey', text: 'Let\'s check the first week of this course stuck.' },
@@ -21,14 +21,14 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint 1: before the call with Tchami.',
+    scenario: 'Checkpoint 1: before the call with Chandler.',
     items: [
       {
         kind: 'mcq',
         prompt: 'Why did the new message get a reply when the old one didn\'t?',
         options: [
           { text: 'It was sent at a better time', why: 'Timing helps a little. The ask made the difference.' },
-          { text: 'It reminded Tchami who Clinton was and asked for small, easy advice' },
+          { text: 'It reminded Chandler who Clinton was and asked for small, easy advice' },
           { text: 'It used more emojis', why: 'No. The connection and the small ask did it.' },
         ],
         answer: 1,
@@ -38,9 +38,9 @@ const lesson: OriginalLesson = {
         prompt: 'Close tie or weak tie?',
         groups: ['Close', 'Weak'],
         items: [
-          { text: 'Tchami, met once at the meet-up', group: 1 },
+          { text: 'Chandler, met once at the meet-up', group: 1 },
           { text: 'David, best friend', group: 0 },
-          { text: 'A former student of Mrs Ewane\'s', group: 1 },
+          { text: 'A former student of Mrs Evans\'s', group: 1 },
           { text: 'His mum', group: 0 },
         ],
       },
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that would get the message ignored.',
-        lines: ['Hi Tchami, I\'m Clinton from the UB meet-up.', 'Can you give me a job at your company? Pls reply fast.', 'Could I ask you three quick questions?'],
+        lines: ['Hi Chandler, I\'m Clinton from the UB meet-up.', 'Can you give me a job at your company? Pls reply fast.', 'Could I ask you three quick questions?'],
         bug: 1,
         explanation: 'A big ask with pressure. Advice first.',
       },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'miracle',
-        message: 'On Saturday, are you going to ask Tchami for a job?',
+        message: 'On Saturday, are you going to ask Chandler for a job?',
         options: [
           { text: 'No: I\'ll ask my three questions and listen. If there\'s an opening, he\'ll probably mention it.' },
           { text: 'Yes, first thing.', why: 'He agreed to advice. Respect that.' },
@@ -117,16 +117,16 @@ const lesson: OriginalLesson = {
         prompt: 'Which of Clinton\'s five should he contact next?',
         options: [
           { text: 'A CEO he\'s never met', why: 'Too weak a link. Start with people he has some connection to.' },
-          { text: 'Nobody, Tchami is enough', why: 'More conversations, more chances.' },
-          { text: 'Mrs Ewane\'s former student at a Douala start-up, mentioning Mrs Ewane' },
+          { text: 'Nobody, Chandler is enough', why: 'More conversations, more chances.' },
+          { text: 'Mrs Evans\'s former student at a Portland start-up, mentioning Mrs Evans' },
         ],
         answer: 2,
       },
     ],
   },
   reflect: {
-    prompt: 'Who is your "Tchami": someone you know a little who could give you useful advice? What would you ask them?',
-    starters: ['My Tchami is...', 'I\'d ask...'],
+    prompt: 'Who is your "Chandler": someone you know a little who could give you useful advice? What would you ask them?',
+    starters: ['My Chandler is...', 'I\'d ask...'],
   },
   deepen: {
     title: 'Try it now',

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The lift',
-  summary: 'Ada\'s ajo app has been shortlisted for "60 Seconds", the pitch night at the Lagos Tech Fest. On day one she steps into a lift with the head judge, Mrs Funke Adeyemi. "So, what\'s your app?" Thirty floors later, the doors open.',
+  summary: 'Ada\'s club app has been shortlisted for "60 Seconds", the pitch night at the Boston Tech Fest. On day one she steps into a lift with the head judge, Mrs Fiona Romano. "So, what\'s your app?" Thirty floors later, the doors open.',
   minutes: 12,
   outcomes: [
     'See what goes wrong when a pitch has no plan',
@@ -14,16 +14,16 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Lagos Tech Fest, Monday, 9:02 a.m.',
+      title: 'Boston Tech Fest, Monday, 9:02 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'Four months ago, Ada built a little app to run her office ajo, the savings group where ten colleagues each pay ₦20,000 a month and one person takes the pot. No more notebook. No more arguments about who paid.' },
-        { speaker: 'narrator', text: 'Last week, her colleague Tunde secretly entered it into "60 Seconds", a pitch night for young builders. This morning, an email: SHORTLISTED. Pitch night is in five weeks. One minute on stage. Three judges. Three hundred people.' },
-        { speaker: 'ada', text: '(in the lift, reading the email for the ninth time) One minute. ONE minute. I can\'t even order jollof in one minute.' },
-        { speaker: 'narrator', text: 'The doors open on floor 2. In walks a tall woman with a lanyard: MRS FUNKE ADEYEMI, HEAD JUDGE. She presses 32. She looks at Ada\'s finalist badge.' },
-        { speaker: 'narrator', text: 'Mrs Adeyemi: "Oh, a finalist. So, what\'s your app?"' },
+        { speaker: 'narrator', text: 'Four months ago, Ada built a little app to run her office savings club, the savings group where ten colleagues each pay $200 a month and one person takes the pot. No more notebook. No more arguments about who paid.' },
+        { speaker: 'narrator', text: 'Last week, her colleague Timur secretly entered it into "60 Seconds", a pitch night for young builders. This morning, an email: SHORTLISTED. Pitch night is in five weeks. One minute on stage. Three judges. Three hundred people.' },
+        { speaker: 'ada', text: '(in the lift, reading the email for the ninth time) One minute. ONE minute. I can\'t even order fried rice in one minute.' },
+        { speaker: 'narrator', text: 'The doors open on floor 2. In walks a tall woman with a lanyard: MRS FIONA ROMANO, HEAD JUDGE. She presses 32. She looks at Ada\'s finalist badge.' },
+        { speaker: 'narrator', text: 'Mrs Romano: "Oh, a finalist. So, what\'s your app?"' },
         { speaker: 'ada', text: 'Oh! Um. Hi. So, it\'s built in Python, and I started with a list, then a dictionary, and there\'s a SQLite database now, with a members table and a payments table, and the dates were really hard because...' },
-        { speaker: 'narrator', text: 'Floor 15. Ada is explaining date formats. Floor 24. Ada is explaining why Tunde\'s name was stored three different ways. Floor 32. Ding.' },
-        { speaker: 'narrator', text: 'Mrs Adeyemi: "Hmm." She smiles politely, and walks out.' },
+        { speaker: 'narrator', text: 'Floor 15. Ada is explaining date formats. Floor 24. Ada is explaining why Timur\'s name was stored three different ways. Floor 32. Ding.' },
+        { speaker: 'narrator', text: 'Mrs Romano: "Hmm." She smiles politely, and walks out.' },
         { speaker: 'ada', text: '(to the empty lift) ...it helps people save money. That\'s what it does. I forgot to say what it does.' },
       ],
       choice: {
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: '"Don\'t worry, judges never remember lift chats."',
-            outcome: 'Comforting, maybe. But Mrs Adeyemi will be on the panel in five weeks, and her first impression was "the database girl".',
+            outcome: 'Comforting, maybe. But Mrs Romano will be on the panel in five weeks, and her first impression was "the database girl".',
           },
         ],
       },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Lagos Tech Fest. The lift.',
+    scenario: 'Boston Tech Fest. The lift.',
     items: [
       {
         kind: 'mcq',
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
           { text: 'SQLite tables', group: 1 },
           { text: 'What problem it solves', group: 0 },
           { text: 'Date formats', group: 1 },
-          { text: 'Tunde\'s name stored three ways', group: 1 },
+          { text: 'Timur\'s name stored three ways', group: 1 },
         ],
       },
       {
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Ada\'s morning in order.',
-        lines: ['Tunde enters her app without telling her.', 'The SHORTLISTED email arrives.', 'The head judge gets in the lift.', 'Ada talks about databases for 30 floors.', 'The judge says "Hmm" and leaves.'],
+        lines: ['Timur enters her app without telling her.', 'The SHORTLISTED email arrives.', 'The head judge gets in the lift.', 'Ada talks about databases for 30 floors.', 'The judge says "Hmm" and leaves.'],
       },
       {
         kind: 'mcq',
@@ -124,16 +124,16 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Who\'s who?',
         pairs: [
-          ['Ada', 'Built the ajo app'],
-          ['Tunde', 'Entered it without telling her'],
-          ['Mrs Adeyemi', 'Head judge'],
+          ['Ada', 'Built the club app'],
+          ['Timur', 'Entered it without telling her'],
+          ['Mrs Romano', 'Head judge'],
         ],
       },
       {
         kind: 'fillBlank',
         prompt: 'What Ada should have said.',
         template: 'It\'s for office [[1]] groups. It tracks who\'s [[2]], so nobody argues about [[3]].',
-        blanks: [['savings', 'ajo'], ['paid'], ['money']],
+        blanks: [['savings', 'club'], ['paid'], ['money']],
         distractors: ['SQLite', 'tables'],
       },
       {
@@ -152,7 +152,7 @@ const lesson: OriginalLesson = {
     title: 'Ask a friend the lift question',
     summary: 'Ask a friend: "If I had 30 seconds in a lift with you, what would you want to know about what I do?" Their answer is a clue to what your pitch should lead with.',
   },
-  notes: 'Story setup. Ada (24, Lagos) and the ajo app continue Python for Beginners; Tunde is the ajo member from that course (named extra). Mrs Funke Adeyemi, the competition and the prize are fictional.',
+  notes: 'Story setup. Ada (24, Lagos) and the ajo app continue Python for Beginners; Timur is the ajo member from that course (named extra). Mrs Funke Adeyemi, the competition and the prize are fictional.',
 };
 
 export default lesson;

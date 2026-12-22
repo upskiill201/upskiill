@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Your 1:1',
-  summary: 'Every Tuesday, Clinton has 30 minutes with Ngozi. For three weeks he turned up with nothing, and they talked about the weather. Tey shows him how to make the 1:1 the most useful half hour of his week.',
+  summary: 'Every Tuesday, Clinton has 30 minutes with Naomi. For three weeks he turned up with nothing, and they talked about the weather. Tey shows him how to make the 1:1 the most useful half hour of his week.',
   minutes: 11,
   outcomes: ['Bring an agenda to your 1:1s', 'Use them for progress, problems and growth', 'Keep simple notes'],
   learn: [
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       turns: [
         {
           tey: 'Whose meeting is a 1:1?',
-          replies: ['Ngozi\'s', 'Mine?'],
+          replies: ['Naomi\'s', 'Mine?'],
         },
         {
           tey: 'Mostly yours. Many managers expect you to bring the agenda. Without one, the time drifts. A simple shape: progress since last week, anything stuck, one bigger topic, and feedback.',
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why keep 1:1 notes in one running doc?',
         options: [
           { text: 'They show progress over months and help later conversations' },
-          { text: 'To catch Ngozi out', why: 'It\'s for his progress.' },
+          { text: 'To catch Naomi out', why: 'It\'s for his progress.' },
           { text: 'No reason', why: 'They help a lot later.' },
         ],
         answer: 0,

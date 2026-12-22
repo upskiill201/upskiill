@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'grace',
-        message: 'What if the branch asks why I\'m moving £8,000?',
+        message: 'What if the branch asks why I\'m moving $8,000?',
         prompt: 'What does the bank\'s fraud adviser say?',
         options: [
           { text: 'Tell them the truth. If anyone told you to lie to us, that\'s the scam. We ask because we\'re trying to protect you.' },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Police impersonation',
     summary: 'A variant: callers pretend to be police investigating your bank, and ask you to move money or withdraw cash to "help the investigation". Real police will never ask you to move money or hand over cash or cards.',
   },
-  notes: 'Safe-account scams: UK Finance / Take Five; "no genuine organisation will ask you to move money to a safe account". £8,000 illustrative.',
+  notes: 'Safe-account scams: UK Finance / Take Five; "no genuine organisation will ask you to move money to a safe account". $8,000 illustrative.',
 };
 
 export default lesson;

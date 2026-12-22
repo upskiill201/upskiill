@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'The pause list v3: trick spotter',
-  summary: 'Back in Kumasi, Kofi screenshots a flash-sale page and annotates it like Mum would. Tap every trick on the page.',
+  summary: 'Back in Boulder, Niko screenshots a flash-sale page and annotates it like Mum would. Tap every trick on the page.',
   minutes: 11,
   outcomes: [
     'Find every persuasion trick on a real-looking sales page',
@@ -15,22 +15,22 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'A flash-sale page, annotated',
-      text: 'MEGA FLASH SALE. Studio headphones. Was GH₵1,500, now GH₵599 (60% OFF). Ends in 09:59. Only 2 left in stock! 23 people are viewing this right now. Ama in Kumasi just bought this! Bestseller. Choose: Basic GH₵599. Pro GH₵899. Pro Max GH₵949. Free delivery on orders over GH₵700. Pay later: 4 x GH₵150. Add protection plan (pre-selected): GH₵49. No thanks, I don\'t care about my music.',
+      text: 'MEGA FLASH SALE. Studio headphones. Was $1,500, now $599 (60% OFF). Ends in 09:59. Only 2 left in stock! 23 people are viewing this right now. Zoe in Boulder just bought this! Bestseller. Choose: Basic $599. Pro $899. Pro Max $949. Free delivery on orders over $700. Pay later: 4 x $150. Add protection plan (pre-selected): $49. No thanks, I don\'t care about my music.',
       hotspots: [
-        { phrase: 'Was GH₵1,500, now GH₵599 (60% OFF)', note: 'Anchor. Ask: says who? Check two other shops before believing GH₵599 is a bargain.' },
+        { phrase: 'Was $1,500, now $599 (60% OFF)', note: 'Anchor. Ask: says who? Check two other shops before believing $599 is a bargain.' },
         { phrase: 'Ends in 09:59', note: 'Fake urgency, if it restarts on refresh. Test it.' },
         { phrase: 'Only 2 left in stock!', note: 'Scarcity claim you can\'t check. Wait a day and look again.' },
         { phrase: '23 people are viewing this right now', note: 'Unverifiable social proof, designed to make you hurry.' },
-        { phrase: 'Pro GH₵899. Pro Max GH₵949.', note: 'Decoy. Pro is there to make Pro Max look like a bargain. Start from what you need.' },
-        { phrase: 'Free delivery on orders over GH₵700', note: 'Threshold. Designed to make you upgrade or add items to "save".' },
-        { phrase: 'Pay later: 4 x GH₵150', note: 'Turns down the "ouch". GH₵600 total, paid later. Chapter 4 looks at this closely.' },
+        { phrase: 'Pro $899. Pro Max $949.', note: 'Decoy. Pro is there to make Pro Max look like a bargain. Start from what you need.' },
+        { phrase: 'Free delivery on orders over $700', note: 'Threshold. Designed to make you upgrade or add items to "save".' },
+        { phrase: 'Pay later: 4 x $150', note: 'Turns down the "ouch". $600 total, paid later. Chapter 4 looks at this closely.' },
         { phrase: 'No thanks, I don\'t care about my music.', note: 'Confirmshaming plus a pre-selected add-on: sneaking. Untick it, click "no", feel nothing.' },
       ],
     },
     {
       kind: 'callout',
       tone: 'tip',
-      text: 'Annotate one sales page a week, like Kofi. Once you\'ve named the tricks, they lose most of their power.',
+      text: 'Annotate one sales page a week, like Niko. Once you\'ve named the tricks, they lose most of their power.',
     },
   ],
   apply: {
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each part of the page to its trick.',
         pairs: [
-          ['"Was GH₵1,500"', 'Anchor'],
+          ['"Was $1,500"', 'Anchor'],
           ['"Ends in 09:59"', 'Fake urgency'],
           ['"23 people viewing"', 'Social proof'],
           ['Pro and Pro Max', 'Decoy'],
@@ -49,17 +49,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Pay later: 4 x GH₵150. What\'s the total?',
-        answers: ['600', 'GH₵600', '600 cedis'],
+        prompt: 'Pay later: 4 x $150. What\'s the total?',
+        answers: ['600', '$600'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Basic is GH₵599. If Kofi takes "pay later", how much more does he pay in total?',
+        prompt: 'Basic is $599. If Niko takes "pay later", how much more does he pay in total?',
         options: [
           { text: 'Nothing; it\'s the same', why: '600 vs 599, and it adds a debt.' },
-          { text: 'GH₵150 more', why: 'The total is 4 × 150 = 600.' },
-          { text: 'GH₵1 more, but it pushes the "ouch" into the future' },
+          { text: '$150 more', why: 'The total is 4 × 150 = 600.' },
+          { text: '$1 more, but it pushes the "ouch" into the future' },
         ],
         answer: 2,
       },
@@ -71,14 +71,14 @@ const lesson: OriginalLesson = {
           { text: 'The price at two other shops', group: 0 },
           { text: '"23 people viewing"', group: 1 },
           { text: 'Whether the timer restarts', group: 0 },
-          { text: '"Ama in Kumasi just bought this!"', group: 1 },
+          { text: '"Zoe in Boulder just bought this!"', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'Pro Max is only GH₵50 more than Pro! That\'s a steal!',
-        prompt: 'Kofi\'s best reply?',
+        message: 'Pro Max is only $50 more than Pro! That\'s a steal!',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'That\'s the decoy working. Compare with Basic and with what you need. Do you need Pro Max at all?' },
           { text: 'True, get Pro Max.', why: 'He\'s comparing with the decoy, not his needs.' },
@@ -99,11 +99,11 @@ const lesson: OriginalLesson = {
         lines: [
           'I untick the protection plan.',
           'I check two other shops for the real price.',
-          'I\'ll add a GH₵110 cable to get free delivery.',
+          'I\'ll add a $110 cable to get free delivery.',
         ],
         bug: 2,
         fix: 'Pay delivery if needed, or skip it; don\'t add items to reach a threshold.',
-        explanation: 'Adding GH₵110 to "save" on delivery spends more, unless he needed the cable anyway.',
+        explanation: 'Adding $110 to "save" on delivery spends more, unless he needed the cable anyway.',
       },
       {
         kind: 'typeAnswer',

@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Values-based spending only works for people with lots of money.',
           isFact: false,
-          explain: 'Myth. It matters more on a small income: every naira counts, so putting it where it matters counts even more.',
+          explain: 'Myth. It matters more on a small income: every dollar counts, so putting it where it matters counts even more.',
         },
         {
           text: 'Looking after others and yourself can both be values.',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
         {
           text: 'If you love something, you should spend unlimited money on it.',
           isFact: false,
-          explain: 'Myth. "Generous" still has a size. Ada\'s art class is ₦15,000, not ₦150,000. Values guide where money goes, not whether limits exist.',
+          explain: 'Myth. "Generous" still has a size. Ada\'s art class is $150, not $1,500. Values guide where money goes, not whether limits exist.',
         },
       ],
     },
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Guilt',
       beats: [
-        { speaker: 'ada', text: 'Mum sells provisions twelve hours a day. And I spend ₦15,000 on a painting class.' },
+        { speaker: 'ada', text: 'Mum sells provisions twelve hours a day. And I spend $150 on a painting class.' },
         { speaker: 'narrator', text: 'On a call, her mum laughs. "Ada, I worked twelve hours so that you could take painting classes. Don\'t you dare stop."' },
       ],
     },
@@ -103,9 +103,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each value to how Ada funds it.',
         pairs: [
-          ['Family', '₦40,000 support'],
-          ['Growth', '₦15,000 art class'],
-          ['Connection', '₦32,000 Friday dinners'],
+          ['Family', '$400 support'],
+          ['Growth', '$150 art class'],
+          ['Connection', '$320 Friday dinners'],
         ],
       },
       {
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         lines: [
           'My art class is sized and planned.',
           'Family support is protected.',
-          'Every naira spent on me is stolen from my family.',
+          'Every dollar spent on me is stolen from my family.',
         ],
         bug: 2,
         fix: 'Money for my growth helps me keep supporting my family.',
@@ -125,15 +125,15 @@ const lesson: OriginalLesson = {
         prompt: 'Why does values-based spending matter more on a small income?',
         options: [
           { text: 'It doesn\'t', why: 'It matters more when there\'s less.' },
-          { text: 'Every naira counts, so where it goes matters more' },
+          { text: 'Every dollar counts, so where it goes matters more' },
           { text: 'Because small incomes have no needs', why: 'Small incomes have the same needs.' },
         ],
         answer: 1,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s growth spending is ₦15,000 a month. How much over a year?',
-        answers: ['180000', '180,000', '₦180,000', '₦180000'],
+        prompt: 'Ada\'s growth spending is $150 a month. How much over a year?',
+        answers: ['1800', '1,800', '$1,800', '$1800'],
         placeholder: 'A number',
       },
       {
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'If Ada loves design, should she spend ₦150,000 a month on courses?',
+        prompt: 'If Ada loves design, should she spend $1,500 a month on courses?',
         options: [
           { text: 'Yes, unlimited', why: 'That would break her plan.' },
           { text: 'Nothing at all', why: 'Growth is a top value.' },

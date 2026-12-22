@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Commitments',
-        text: 'Time: "Let\'s meet tomorrow so you can show me."\nReputation: "I\'ll introduce you to my hostel\'s WhatsApp admin."\nMoney: "Here\'s 500 FCFA, deliver my dinner on Friday."\nEach one costs them something.',
+        text: 'Time: "Let\'s meet tomorrow so you can show me."\nReputation: "I\'ll introduce you to my hostel\'s WhatsApp admin."\nMoney: "Here\'s $5, deliver my dinner on Friday."\nEach one costs them something.',
       },
       notes: [
         'People are kind. A compliment is often just politeness.',
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'callout',
       tone: 'tip',
-      text: 'When someone loves your idea, ask for something small: "Can I deliver your dinner on Friday? It\'s 500 FCFA." Their answer is your evidence.',
+      text: 'When someone loves your idea, ask for something small: "Can I deliver your dinner on Friday? It\'s $5." Their answer is your evidence.',
     },
   ],
   apply: {
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         groups: ['Compliment', 'Commitment'],
         items: [
           { text: '"Best idea ever!"', group: 0 },
-          { text: 'Pays 500 FCFA for Friday\'s delivery', group: 1 },
+          { text: 'Pays $5 for Friday\'s delivery', group: 1 },
           { text: '"I\'d definitely use it"', group: 0 },
           { text: 'Introduces you to her hostel group admin', group: 1 },
           { text: 'Books a time to try it', group: 1 },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, count her.', why: 'An opinion isn\'t a purchase.' },
           { text: 'Family don\'t count at all.', why: 'They can still give real commitments; ask for one.' },
-          { text: 'Ask her to pay 500 FCFA for a delivery this Friday. If she does, that\'s a customer. If she hesitates, that\'s useful too.' },
+          { text: 'Ask her to pay $5 for a delivery this Friday. If she does, that\'s a customer. If she hesitates, that\'s useful too.' },
         ],
         answer: 2,
       },
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Clinton\'s evidence log isn\'t evidence?',
         lines: [
-          'Ama paid 500 FCFA for Friday.',
+          'Zoe paid $5 for Friday.',
           'Joseph booked a time to try it.',
           'My cousin says it\'s the best idea ever.',
           'Brenda introduced me to her hostel admin.',
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
         groups: ['Opinion', 'Commitment'],
         items: [
           { text: '"Do you like the idea?"', group: 0 },
-          { text: '"Can I deliver your dinner on Friday for 500 FCFA?"', group: 1 },
+          { text: '"Can I deliver your dinner on Friday for $5?"', group: 1 },
           { text: '"Would you use something like this?"', group: 0 },
           { text: '"Could you add me to your hostel group?"', group: 1 },
         ],

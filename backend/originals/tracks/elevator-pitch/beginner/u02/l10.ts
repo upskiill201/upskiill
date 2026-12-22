@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Wednesday, 6:30 p.m. The second mixer.',
       beats: [
-        { speaker: 'narrator', text: 'The bank recruiter, Mrs Bassey, is by the small chops. She doesn\'t remember Ada. That\'s fine: a fresh first impression.' },
+        { speaker: 'narrator', text: 'The bank recruiter, Mrs Barton, is by the small chops. She doesn\'t remember Ada. That\'s fine: a fresh first impression.' },
         { speaker: 'ada', text: '(to herself) Ask first. Present, past, future. Drop the "just". Follow up. Next step. Go.' },
         { speaker: 'narrator', text: 'Across the room, a quiet man in a suit is standing alone, holding a drink he isn\'t drinking. Ada will meet him too.' },
       ],
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Mrs Bassey: "Hi! So, what do you do?" What\'s Ada\'s best opening?',
+        prompt: 'Mrs Barton: "Hi! So, what do you do?" What\'s Ada\'s best opening?',
         options: [
           { text: '"I make money apps simple enough that people actually use them. What about you?"' },
           { text: '"Oh, I\'m just a junior designer."', why: 'Last week\'s ending.' },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Mrs Bassey: "I hire designers for our banking app." Which door should Ada open?',
+        prompt: 'Mrs Barton: "I hire designers for our banking app." Which door should Ada open?',
         options: [
           { text: 'The investor door: market size', why: 'She\'s a recruiter.' },
           { text: 'The journalist door: a long story', why: 'Not tonight\'s listener.' },
@@ -53,19 +53,19 @@ const lesson: OriginalLesson = {
         prompt: 'Your advice?',
         options: [
           { text: '"Mine isn\'t confusing!"', why: 'A bit smug, and no question.' },
-          { text: 'Change the subject to Lagos traffic.', why: 'You just found the best hook.' },
+          { text: 'Change the subject to Boston traffic.', why: 'You just found the best hook.' },
           { text: 'A follow-up: "What do customers find most confusing?" Then connect it to what you do.' },
         ],
         answer: 2,
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Ada\'s chat with Mrs Bassey in order.',
+        prompt: 'Put Ada\'s chat with Mrs Barton in order.',
         lines: ['A short intro and a question back', 'Follow up on "confusing"', 'Connect: "That\'s exactly what I work on"', 'A next step: connect on LinkedIn', 'Leave warmly'],
       },
       {
         kind: 'sortGroups',
-        prompt: 'With Mrs Bassey: say it, or skip it?',
+        prompt: 'With Mrs Barton: say it, or skip it?',
         groups: ['Say it', 'Skip it'],
         items: [
           { text: 'I built an app ten colleagues use every month', group: 0 },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada and Mrs Bassey agree to connect on LinkedIn. That\'s the next ___. (one word)',
+        prompt: 'Ada and Mrs Barton agree to connect on LinkedIn. That\'s the next ___. (one word)',
         answers: ['step'],
         placeholder: 'One word',
       },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada\'s goodbye to the pastor. Which line is a mistake?',
         lines: [
-          'It was lovely to meet you, Pastor Edet.',
+          'It was lovely to meet you, Pastor Eder.',
           'Could I send you a two-minute demo tomorrow?',
           'Anyway, it\'s just a small app, probably not good enough for you.',
         ],
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: '(texting Arjun at 9 p.m.) Mrs Bassey wants to interview me for a senior role. Pastor Edet wants the app for 60 young people. And nobody walked away. NOBODY.',
+        message: '(texting Arjun at 9 p.m.) Mrs Barton wants to interview me for a senior role. Pastor Eder wants the app for 60 young people. And nobody walked away. NOBODY.',
         prompt: 'What does Arjun reply?',
         options: [
           { text: 'Take the bank job and quit the competition.', why: 'One step at a time!' },

@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 10 — Chapter Challenge: Folake wants a public ticket leaderboard. */
+/** Chapter 2 · Lesson 10 — Chapter Challenge: Freya wants a public ticket leaderboard. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the leaderboard',
-  summary: 'Week 3, Monday. Folake is excited. "I\'ve built a leaderboard! Every agent\'s tickets closed, ranked, on the big screen by the kitchen. Healthy competition!" Chidi will top it. Halima, who spends an hour on each Kano clinic, will be last. Miracle has until Wednesday.',
+  summary: 'Week 3, Monday. Freya is excited. "I\'ve built a leaderboard! Every agent\'s tickets closed, ranked, on the big screen by the kitchen. Healthy competition!" Cyrus will top it. Yasmin, who spends an hour on each Iowa clinic, will be last. Miracle has until Wednesday.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -18,9 +18,9 @@ const lesson: OriginalLesson = {
       title: 'Week 3, Monday, 9:40 a.m.',
       beats: [
         { speaker: 'folake', text: 'Healthy competition! Tickets closed, ranked, on the big screen. People love to win.' },
-        { speaker: 'narrator', text: 'Miracle pictures it. Chidi first, as always. Halima last: she spends an hour on each Kano clinic because they\'re new to smartphones. Bisi somewhere in the middle, quietly furious. And everyone suddenly closing easy tickets fast.' },
+        { speaker: 'narrator', text: 'Miracle pictures it. Cyrus first, as always. Yasmin last: she spends an hour on each Iowa clinic because they\'re new to smartphones. Beth somewhere in the middle, quietly furious. And everyone suddenly closing easy tickets fast.' },
         { speaker: 'halima', text: '(later, privately) Will I be at the bottom of that screen?' },
-        { speaker: 'narrator', text: 'Folake means well, and she\'s the COO. You\'re with Miracle.' },
+        { speaker: 'narrator', text: 'Freya means well, and she\'s the COO. You\'re with Miracle.' },
       ],
     },
   ],
@@ -44,9 +44,9 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Show clinics live, not tickets closed', group: 0 },
           { text: 'Put the Monday story on the big screen', group: 1 },
-          { text: 'Tell Folake the truth about Halima\'s work', group: 2 },
+          { text: 'Tell Freya the truth about Yasmin\'s work', group: 2 },
           { text: 'Results sent within a day', group: 0 },
-          { text: 'Dr Bello\'s 60 patients', group: 1 },
+          { text: 'Dr Bruno\'s 60 patients', group: 1 },
           { text: 'No exaggeration, no guilt', group: 2 },
         ],
       },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Probably, sorry.', why: 'Leaves her feeling like the problem.' },
           { text: 'Just close easier tickets this week.', why: 'Exactly the bad behaviour a ranking creates.' },
-          { text: 'Your Kano clinics are the hardest on the team, and they\'re working. I\'m going to suggest we show that instead. Leave it with me.' },
+          { text: 'Your Iowa clinics are the hardest on the team, and they\'re working. I\'m going to suggest we show that instead. Leave it with me.' },
         ],
         answer: 2,
       },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Miracle\'s response to Folake in order.',
+        prompt: 'Put Miracle\'s response to Freya in order.',
         lines: ['Thank her for wanting visible progress', 'Name the risk with a real example', 'Offer a better screen', 'Suggest a two-week trial'],
       },
       {
@@ -85,14 +85,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Miracle\'s message to Folake. Which line weakens her case?',
+        prompt: 'Miracle\'s message to Freya. Which line weakens her case?',
         lines: [
           'Love that you want progress on the big screen.',
           'Honestly, leaderboards are a stupid idea.',
           'Could we show clinics live and this week\'s story for two weeks, and compare?',
         ],
         bug: 1,
-        fix: 'A ticket ranking would put Halima\'s hardest clinics at the bottom.',
+        fix: 'A ticket ranking would put Yasmin\'s hardest clinics at the bottom.',
         explanation: 'Insulting the boss\'s idea loses the argument. A real example wins it.',
       },
       {
@@ -106,11 +106,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Folake says: "Fine. Two weeks. But I want to see numbers." What should Miracle do?',
+        prompt: 'Freya says: "Fine. Two weeks. But I want to see numbers." What should Miracle do?',
         options: [
-          { text: 'Refuse to show any numbers', why: 'Folake deserves evidence.' },
+          { text: 'Refuse to show any numbers', why: 'Freya deserves evidence.' },
           { text: 'Agree, and report clinics live and results sent every Friday' },
-          { text: 'Secretly keep a ticket ranking too', why: 'That breaks trust with both Folake and the team.' },
+          { text: 'Secretly keep a ticket ranking too', why: 'That breaks trust with both Freya and the team.' },
         ],
         answer: 1,
       },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Next: Week 4',
-    summary: 'The big screen shows clinics, not tickets. Then Bisi rewrites the whole onboarding script over a weekend, without asking anyone. It\'s brilliant. It\'s also not approved. Miracle\'s first instinct is to control it. Chapter 3: Let them run with it.',
+    summary: 'The big screen shows clinics, not tickets. Then Beth rewrites the whole onboarding script over a weekend, without asking anyone. It\'s brilliant. It\'s also not approved. Miracle\'s first instinct is to control it. Chapter 3: Let them run with it.',
   },
   notes: 'Chapter 2 challenge. Risks of public activity rankings (gaming, discouraging complex work; e.g. Kerr 1975, "On the folly of rewarding A while hoping for B"); outcome-based visible progress; managing up with evidence and a trial. Fictional events.',
 };

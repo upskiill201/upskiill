@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       turns: [
         { tey: 'Not all guesses matter the same. Ask two questions about each: if this is wrong, how bad is it? And how sure am I really?', replies: ['How bad is "bad"?'] },
         { tey: '"I can deliver in 30 minutes" being wrong means you deliver in 40. Annoying, fixable. "Students will pay for delivery" being wrong means there\'s no business at all.', replies: ['And "how sure"?'] },
-        { tey: 'Be honest. Clinton knows he can ride a bike. He has no idea if students will pay 500 FCFA when the food stalls are a five-minute walk from the hostels.', replies: ['So that one goes first?'] },
+        { tey: 'Be honest. Clinton knows he can ride a bike. He has no idea if students will pay $5 when the food stalls are a five-minute walk from the hostels.', replies: ['So that one goes first?'] },
         { tey: 'Yes: deadly if wrong AND very unsure. That\'s the riskiest assumption. Test it first, because if it\'s wrong, nothing else matters. Testing the easy ones first just feels like progress.' },
       ],
     },
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Clinton can ride a bike', why: 'He\'s sure, and it\'s fixable if wrong.' },
           { text: 'The group chats exist', why: 'He already knows that.' },
-          { text: 'Students will pay 500 FCFA for delivery when food is a five-minute walk away' },
+          { text: 'Students will pay $5 for delivery when food is a five-minute walk away' },
         ],
         answer: 2,
       },
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the assumption to its risk.',
         pairs: [
           ['Students will pay for delivery', 'Deadly and unsure: test first'],
-          ['I can ride a bike to Molyko', 'Fixable and sure: test last'],
+          ['I can ride a bike to Campus Hill', 'Fixable and sure: test last'],
           ['Restaurants give a discount', 'Hurts, but can work around it'],
         ],
       },

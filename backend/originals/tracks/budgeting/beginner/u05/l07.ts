@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Talking money at home',
-  summary: 'Two calls in one week. Mum wants an update. A cousin in Accra asks Kofi to "help small" with GH₵200. Money talk with family can be the hardest part of any budget. Here\'s how to make it easier.',
+  summary: 'Two calls in one week. Mum wants an update. A cousin in Denver asks Niko to "help small" with $200. Money talk with family can be the hardest part of any budget. Here\'s how to make it easier.',
   minutes: 11,
   outcomes: [
     'Share your money plans with family calmly',
@@ -14,20 +14,20 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Why it\'s hard.</strong> In many families, money is tied up with love, respect and duty. Asking for help can feel like failure. Saying no can feel like betrayal. That\'s why Kofi said "everything\'s fine" in Chapter 1.</p><p>But hiding money problems from people who support you usually makes them bigger.</p>',
+      html: '<p><strong>Why it\'s hard.</strong> In many families, money is tied up with love, respect and duty. Asking for help can feel like failure. Saying no can feel like betrayal. That\'s why Niko said "everything\'s fine" in Chapter 1.</p><p>But hiding money problems from people who support you usually makes them bigger.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Talking to someone who supports you</strong> (like Kofi and Mum):</p><ul><li><strong>Bring the sheet, not just the problem.</strong> "Here\'s my plan, here\'s what happened, here\'s what I\'m changing."</li><li><strong>Ask for advice as well as money.</strong> Mum has managed a stall\'s money for 20 years. Her ideas are worth more than an extra GH₵100.</li><li><strong>Share wins too.</strong> If the only money calls are emergencies, money talk always feels bad.</li></ul>',
+      html: '<p><strong>Talking to someone who supports you</strong> (like Niko and Mum):</p><ul><li><strong>Bring the sheet, not just the problem.</strong> "Here\'s my plan, here\'s what happened, here\'s what I\'m changing."</li><li><strong>Ask for advice as well as money.</strong> Mum has managed a stall\'s money for 20 years. Her ideas are worth more than an extra $100.</li><li><strong>Share wins too.</strong> If the only money calls are emergencies, money talk always feels bad.</li></ul>',
     },
     {
       kind: 'text',
-      html: '<p><strong>When family asks you for money:</strong></p><ul><li><strong>Decide in advance.</strong> Some people keep a small "family" line in their budget. Help comes from there, so it never comes from food or savings.</li><li><strong>Give what fits, warmly.</strong> "I can send GH₵30 this month. I wish it were more." That\'s generous and honest.</li><li><strong>Don\'t borrow to give.</strong> Taking a loan to send money passes the problem to your future self.</li></ul>',
+      html: '<p><strong>When family asks you for money:</strong></p><ul><li><strong>Decide in advance.</strong> Some people keep a small "family" line in their budget. Help comes from there, so it never comes from food or savings.</li><li><strong>Give what fits, warmly.</strong> "I can send $30 this month. I wish it were more." That\'s generous and honest.</li><li><strong>Don\'t borrow to give.</strong> Taking a loan to send money passes the problem to your future self.</li></ul>',
     },
     {
       kind: 'check',
-      question: 'A cousin asks for GH₵200. Kofi has no family line and GH₵200 is in savings. What\'s a good response?',
-      options: ['Send all GH₵200 from savings', 'Ignore the message', 'Send what fits from a flexible line, warmly, and consider a small family line in future'],
+      question: 'A cousin asks for $200. Niko has no family line and $200 is in savings. What\'s a good response?',
+      options: ['Send all $200 from savings', 'Ignore the message', 'Send what fits from a flexible line, warmly, and consider a small family line in future'],
       answer: 2,
       explanation: 'Giving what you can, without draining savings or ignoring family, keeps both your budget and the relationship healthy.',
     },
@@ -42,9 +42,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did Kofi tell Mum "everything\'s fine" in Chapter 1?',
+        prompt: 'Why did Niko tell Mum "everything\'s fine" in Chapter 1?',
         options: [
-          { text: 'Because everything was fine', why: 'He had GH₵63 for 18 days.' },
+          { text: 'Because everything was fine', why: 'He had $63 for 18 days.' },
           { text: 'Because money talk felt tied to pride and respect' },
           { text: 'Because Mum doesn\'t care', why: 'She asked twice. She cares a lot.' },
         ],
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'Mum, quick update: month 3 is on track. GH₵200 saved again. Can I ask you something? How do you plan for slow months at the stall?',
+        message: 'Mum, quick update: month 3 is on track. $200 saved again. Can I ask you something? How do you plan for slow months at the stall?',
         prompt: 'Why is this a strong message?',
         options: [
           { text: 'It shares a win and asks for her advice, not just money' },
@@ -75,8 +75,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A family line of GH₵30 a month. How much is that over a 9-month academic year?',
-        answers: ['270', 'GH₵270', '270 cedis'],
+        prompt: 'A family line of $30 a month. How much is that over a 9-month academic year?',
+        answers: ['270', '$270'],
         placeholder: 'A number',
       },
       {
@@ -89,26 +89,26 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'My cousin wants GH₵200. I have it in savings, but that\'s for future me.',
+        message: 'My cousin wants $200. I have it in savings, but that\'s for future me.',
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Send it all; family comes first.', why: 'Family matters. So does not draining the one safety net you\'ve built.' },
-          { text: 'Send what fits warmly, like GH₵30 from fun or clothes this month, and add a small family line from next month.' },
+          { text: 'Send what fits warmly, like $30 from fun or clothes this month, and add a small family line from next month.' },
           { text: 'Pretend you didn\'t see the message.', why: 'Silence hurts more than a small, kind amount.' },
         ],
         answer: 1,
       },
       {
         kind: 'findBug',
-        prompt: 'Which response passes the problem to Kofi\'s future self?',
+        prompt: 'Which response passes the problem to Niko\'s future self?',
         lines: [
-          'Send GH₵30 from this month\'s flexible lines.',
-          'Take a GH₵200 loan to send the full amount.',
+          'Send $30 from this month\'s flexible lines.',
+          'Take a $200 loan to send the full amount.',
           'Offer to help with the cousin\'s budget.',
         ],
         bug: 1,
         fix: 'Give what fits from the budget, not from borrowing.',
-        explanation: 'Borrowing to give means paying back GH₵240 later for a GH₵200 gift.',
+        explanation: 'Borrowing to give means paying back $240 later for a $200 gift.',
       },
       {
         kind: 'matchPairs',
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Different families, different rules',
     summary: 'In many cultures, sending money to family is a duty and an honour, and it can be a large part of a young person\'s budget. There\'s no single right amount. What helps everywhere is making it a planned line, not an unplanned drain.',
   },
-  notes: 'Fictional: cousin\'s request GH₵200; family line GH₵30/month × 9 = 270. Borrow-to-give example uses Ch2 L6 20%/month (200 → 240). Remittance/family obligation norms vary widely; stated respectfully, no judgement.',
+  notes: 'Fictional: cousin\'s request $200; family line $30/month × 9 = 270. Borrow-to-give example uses Ch2 L6 20%/month (200 → 240). Remittance/family obligation norms vary widely; stated respectfully, no judgement.',
 };
 
 export default lesson;

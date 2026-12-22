@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 3. Story: Emeka names the six drivers. Text, lists, len() and indexes. */
+/** Chapter 1 · Lesson 3. Story: Enzo names the six drivers. Text, lists, len() and indexes. */
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Six drivers',
-  summary: '5 weeks to Kamau. Emeka joins by video from Lagos and lists the six drivers on the March routes. "It\'s one of them," he says. "I know which." Zanele writes them down, in Python this time.',
+  summary: '5 weeks to Berg. Enzo joins by video from Denver and lists the six drivers on the March routes. "It\'s one of them," he says. "I know which." Yuna writes them down, in Python this time.',
   minutes: 11,
   outcomes: [
     'Store text in a variable',
@@ -19,13 +19,13 @@ const lesson: OriginalLesson = {
         {
           title: 'Text is a string',
           body: 'Text in quotes is called a string. Store it like a number.',
-          code: 'depot = "Nairobi"\nprint(depot)',
+          code: 'depot = "Toronto"\nprint(depot)',
           language: 'python',
         },
         {
           title: 'A list holds many values',
           body: 'Square brackets, commas between items. One name for the whole group.',
-          code: 'drivers = ["Wanjiru", "Kiprop", "Mwangi", "Auma", "Juma", "Baraka"]',
+          code: 'drivers = ["Whitney", "Kieran", "Martin", "Anna", "Juan", "Benito"]',
           language: 'python',
         },
         {
@@ -45,44 +45,44 @@ const lesson: OriginalLesson = {
     {
       kind: 'story',
       beats: [
-        { speaker: 'emeka', text: 'Six drivers on the March routes. Wanjiru, Kiprop, Mwangi, Auma, Juma and Baraka. It\'s Baraka. Everyone knows it\'s Baraka.' },
+        { speaker: 'emeka', text: 'Six drivers on the March routes. Whitney, Kieran, Martin, Anna, Juan and Benito. It\'s Benito. Everyone knows it\'s Benito.' },
         { speaker: 'zanele', text: 'Everyone knows, or the data knows?' },
-        { speaker: 'narrator', text: 'Emeka unmutes to answer, then mutes again by mistake. Zanele writes a note: "Check Baraka. Don\'t assume."' },
+        { speaker: 'narrator', text: 'Enzo unmutes to answer, then mutes again by mistake. Yuna writes a note: "Check Benito. Don\'t assume."' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'The driver list',
-      code: 'drivers = ["Wanjiru", "Kiprop", "Mwangi", "Auma", "Juma", "Baraka"]\n\nprint(len(drivers))\nprint(drivers[0])\nprint(drivers[-1])\n',
+      code: 'drivers = ["Whitney", "Kieran", "Martin", "Anna", "Juan", "Benito"]\n\nprint(len(drivers))\nprint(drivers[0])\nprint(drivers[-1])\n',
       caption: 'Press Run: 6 drivers, the first, and the last.',
       challenge: 'Print drivers[2]. Who is third?',
     },
   ],
   apply: {
-    scenario: 'Writing down Emeka\'s six drivers.',
+    scenario: 'Writing down Enzo\'s six drivers.',
     items: [
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'drivers = ["Wanjiru", "Kiprop", "Mwangi"]\nprint(drivers[0])',
+        code: 'drivers = ["Whitney", "Kieran", "Martin"]\nprint(drivers[0])',
         language: 'python',
         options: [
-          { text: 'Kiprop', why: 'Python counts from 0, so [0] is the first item.' },
+          { text: 'Kieran', why: 'Python counts from 0, so [0] is the first item.' },
           { text: '0', why: '[0] picks the item at position 0, it doesn\'t print 0.' },
-          { text: 'Wanjiru' },
+          { text: 'Whitney' },
         ],
         answer: 2,
       },
       {
         kind: 'writeCode',
-        prompt: 'Make a list called depots with "Nairobi", "Mombasa" and "Kisumu". Print how many there are with len().',
+        prompt: 'Make a list called depots with "Toronto", "Sudbury" and "Kingston". Print how many there are with len().',
         starter: 'depots = []\n',
-        solution: 'depots = ["Nairobi", "Mombasa", "Kisumu"]\nprint(len(depots))\n',
+        solution: 'depots = ["Toronto", "Sudbury", "Kingston"]\nprint(len(depots))\n',
         hint: 'Put the three names in the brackets, with commas. Then print(len(depots)).',
         checks: [
           { message: 'Print 3', outputIncludes: '3' },
-          { message: 'Put all three depots in the list', expr: 'depots == ["Nairobi", "Mombasa", "Kisumu"]' },
+          { message: 'Put all three depots in the list', expr: 'depots == ["Toronto", "Sudbury", "Kingston"]' },
         ],
       },
       {
@@ -90,10 +90,10 @@ const lesson: OriginalLesson = {
         prompt: 'String, number or list?',
         groups: ['String', 'Number', 'List'],
         items: [
-          { text: '"Baraka"', group: 0 },
+          { text: '"Benito"', group: 0 },
           { text: '495', group: 1 },
-          { text: '["Auma", "Juma"]', group: 2 },
-          { text: '"Mombasa"', group: 0 },
+          { text: '["Anna", "Juan"]', group: 2 },
+          { text: '"Sudbury"', group: 0 },
           { text: '6', group: 1 },
         ],
       },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which line has a mistake?',
-        lines: ['drivers = ["Auma", "Juma", "Baraka"]', 'print(len(drivers))', 'print(drivers[3])'],
+        lines: ['drivers = ["Anna", "Juan", "Benito"]', 'print(len(drivers))', 'print(drivers[3])'],
         bug: 2,
         fix: 'print(drivers[2])',
         explanation: 'Three items sit at positions 0, 1 and 2. There is no position 3, so Python stops with an IndexError.',
@@ -117,19 +117,19 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the last driver in the list using -1.',
-        starter: 'drivers = ["Wanjiru", "Kiprop", "Mwangi", "Auma", "Juma", "Baraka"]\n',
-        solution: 'drivers = ["Wanjiru", "Kiprop", "Mwangi", "Auma", "Juma", "Baraka"]\nprint(drivers[-1])\n',
+        starter: 'drivers = ["Whitney", "Kieran", "Martin", "Anna", "Juan", "Benito"]\n',
+        solution: 'drivers = ["Whitney", "Kieran", "Martin", "Anna", "Juan", "Benito"]\nprint(drivers[-1])\n',
         hint: 'print(drivers[-1])',
         checks: [
-          { message: 'Print Baraka', outputIncludes: 'Baraka' },
+          { message: 'Print Benito', outputIncludes: 'Benito' },
           { message: 'Use -1 for the last item', codeIncludes: '[-1]' },
         ],
       },
       {
         kind: 'chatReply',
         from: 'emeka',
-        message: "It's Baraka. Everyone knows it's Baraka.",
-        prompt: 'Zanele\'s best reply?',
+        message: "It's Benito. Everyone knows it's Benito.",
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Then we don\'t need data.', why: 'Sarcasm won\'t help, and he might be right.' },
           { text: 'Maybe! I\'ll check it in the data and show you what I find, either way.' },
@@ -140,17 +140,17 @@ const lesson: OriginalLesson = {
       {
         kind: 'tapBuild',
         prompt: 'Build a list of two depots.',
-        tiles: ['[', '"Nairobi"', ',', '"Kisumu"', ']'],
+        tiles: ['[', '"Toronto"', ',', '"Kingston"', ']'],
         distractors: ['('],
         language: 'python',
       },
       {
         kind: 'matchPairs',
-        prompt: 'drivers = ["Wanjiru", "Kiprop", "Mwangi"]. Match the code to what it gives.',
+        prompt: 'drivers = ["Whitney", "Kieran", "Martin"]. Match the code to what it gives.',
         pairs: [
-          ['drivers[0]', 'Wanjiru'],
-          ['drivers[1]', 'Kiprop'],
-          ['drivers[-1]', 'Mwangi'],
+          ['drivers[0]', 'Whitney'],
+          ['drivers[1]', 'Kieran'],
+          ['drivers[-1]', 'Martin'],
           ['len(drivers)', '3'],
         ],
       },
@@ -163,14 +163,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Emeka is sure it\'s Baraka. Have you ever been sure about something the facts later disagreed with?',
+    prompt: 'Enzo is sure it\'s Benito. Have you ever been sure about something the facts later disagreed with?',
     starters: ['I was sure that...', 'What changed my mind was...'],
   },
   deepen: {
     title: 'A list of your own',
     summary: 'In the Try it card, make a list of five things you used today and print how many there are.',
   },
-  notes: 'Six drivers as in deliveries_clean.csv. Emeka (Synergix logistics lead, Lagos, joins by video, forgets he\'s on mute) is from Corporate Jargon (docs/originals/CAST.md).',
+  notes: 'Six drivers as in deliveries_clean.csv. Enzo (Synergix logistics lead, Lagos, joins by video, forgets he\'s on mute) is from Corporate Jargon (docs/originals/CAST.md).',
 };
 
 export default lesson;

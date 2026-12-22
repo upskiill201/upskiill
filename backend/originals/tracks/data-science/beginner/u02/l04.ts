@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'The six blanks',
-  summary: '4 weeks to Kamau. Six deliveries have no arrival recorded: no actual_days, no late. Remi suggests "just put 0". Zanele works out what that would quietly do to the answer, and makes a better choice.',
+  summary: '4 weeks to Berg. Six deliveries have no arrival recorded: no actual_days, no late. Remi suggests "just put 0". Yuna works out what that would quietly do to the answer, and makes a better choice.',
   minutes: 12,
   outcomes: [
     'Remove rows with a blank in one column with dropna(subset=...)',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       beats: [
         { speaker: 'remi', text: 'Can\'t we just put 0 in the blanks?' },
-        { speaker: 'zanele', text: 'Then six deliveries arrive in zero days. Teleportation. Kamau would love it.' },
+        { speaker: 'zanele', text: 'Then six deliveries arrive in zero days. Teleportation. Berg would love it.' },
         { speaker: 'zanele', text: 'They\'re spread across depots, drivers and days. Nothing in common. So I\'ll drop them, and write it down: "6 rows, no arrival recorded, dropped. Asked Felix for the paper sheets."' },
       ],
     },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'Can\'t we just put 0 in the blanks?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Sure, it\'s quicker.', why: 'Quick, and wrong: six zero-day deliveries.' },
           { text: 'Then six deliveries arrive in zero days. I\'d rather drop them and say so.' },

@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         {
           title: 'Scope: what\'s in, what\'s out',
-          body: 'The SCOPE is the boundary of the project. Brian and Remi agree: IN = show each delivery\'s status for the Mombasa route. OUT = other routes, customer texts, drones. Writing down what\'s OUT is just as important.',
+          body: 'The SCOPE is the boundary of the project. Brian and Remi agree: IN = show each delivery\'s status for the Sudbury route. OUT = other routes, customer texts, drones. Writing down what\'s OUT is just as important.',
         },
         {
           title: 'PoC: does the idea even work?',
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
         },
         {
           title: 'Go-live, and the creep',
-          body: 'GO-LIVE is the day real users start using it. Two days before, Zanele asks, "Can it also text customers? And track drones?" That\'s SCOPE CREEP: the project quietly growing beyond what was agreed. Remi\'s answer: "Great idea for phase 2."',
+          body: 'GO-LIVE is the day real users start using it. Two days before, Yuna asks, "Can it also text customers? And track drones?" That\'s SCOPE CREEP: the project quietly growing beyond what was agreed. Remi\'s answer: "Great idea for phase 2."',
         },
       ],
     },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Zanele asks for customer texts two days before go-live. What is this?',
+        prompt: 'Yuna asks for customer texts two days before go-live. What is this?',
         options: [
           { text: 'A milestone', why: 'A milestone is a planned checkpoint.' },
           { text: 'Scope creep' },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Sure, I\'ll add it tonight.', why: 'That\'s scope creep, and it risks the go-live date.' },
           { text: 'Drones aren\'t real.', why: 'Harsh, and not the point.' },
-          { text: 'Love it for phase 2! For go-live we\'ve agreed Mombasa deliveries only. I\'ll add it to the list.' },
+          { text: 'Love it for phase 2! For go-live we\'ve agreed Sudbury deliveries only. I\'ll add it to the list.' },
         ],
         answer: 2,
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         prompt: 'In scope or out of scope for the first go-live?',
         groups: ['In scope', 'Out of scope'],
         items: [
-          { text: 'Mombasa route delivery status', group: 0 },
+          { text: 'Sudbury route delivery status', group: 0 },
           { text: 'Texting customers', group: 1 },
           { text: 'Expected vs actual delivery time', group: 0 },
           { text: 'Drone tracking', group: 1 },

@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'The Q4 catch-up, two versions',
       before: {
         label: 'No agenda',
-        text: 'Q4 catch-up. 2:00 to 3:00. (That\'s it. That\'s the whole invite.) Fifty minutes of talk: deliveries, the drone idea, the new printer, whether the canteen should do chapati on Fridays. Decisions made: none.',
+        text: 'Q4 catch-up. 2:00 to 3:00. (That\'s it. That\'s the whole invite.) Fifty minutes of talk: deliveries, the drone idea, the new printer, whether the canteen should do tacos on Fridays. Decisions made: none.',
       },
       after: {
         label: 'With an agenda',
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         'Each item has a time, so the meeting can\'t drift for fifty minutes.',
         'Each item has a name, so someone comes prepared.',
         'The meeting is 30 minutes, not 60. Agendas save time.',
-        'The parking lot catches the drones, the printer and the chapati without losing them.',
+        'The parking lot catches the drones, the printer and the tacos without losing them.',
       ],
     },
     {
@@ -73,12 +73,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s agenda for her spreadsheet review. Which item will cause trouble?',
+        prompt: 'Yuna\'s agenda for her spreadsheet review. Which item will cause trouble?',
         lines: [
           'Purpose: agree which courier costs to track.',
-          '1. Walk through the courier tab (10 min, Zanele)',
+          '1. Walk through the courier tab (10 min, Yuna)',
           '2. Discuss everything about couriers ever (no time limit, everyone)',
-          '3. Next steps and owners (5 min, Zanele)',
+          '3. Next steps and owners (5 min, Yuna)',
         ],
         bug: 2,
         fix: '2. Decide the three costs we track (10 min, all)',
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Zanele raises drones again. Build Brian\'s polite parking-lot line.',
+        prompt: 'Yuna raises drones again. Build Brian\'s polite parking-lot line.',
         tiles: ['Good', 'idea.', 'Let\'s', 'park', 'it', 'for', 'another', 'day.'],
         distractors: ['cancel', 'never'],
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'One bad week ruins it (and other myths)',
-  summary: 'Cape Coast, a cracked screen, a surprise lab manual. Kofi\'s month 2 has had three shocks. Is the budget broken? Five myths about bad weeks, tested.',
+  summary: 'Fort Collins, a cracked screen, a surprise lab manual. Niko\'s month 2 has had three shocks. Is the budget broken? Five myths about bad weeks, tested.',
   minutes: 10,
   outcomes: [
     'Recover from a bad week without quitting',
@@ -105,26 +105,26 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which thought turns a slip into a disaster?',
         lines: [
-          'I overspent GH₵40 this week.',
+          'I overspent $40 this week.',
           'I\'ll move it from clothes.',
           'Since I\'ve already blown it, I might as well spend freely till the 1st.',
         ],
         bug: 2,
         fix: 'One slip is fine. Back on the plan tomorrow.',
-        explanation: 'This "what-the-hell" thinking is what really ruins budgets, not the GH₵40.',
+        explanation: 'This "what-the-hell" thinking is what really ruins budgets, not the $40.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Food out was GH₵40 over in two months. Kofi resizes it from GH₵400 to how much to cover that?',
-        answers: ['440', 'GH₵440', '440 cedis'],
+        prompt: 'Food out was $40 over in two months. Niko resizes it from $400 to how much to cover that?',
+        answers: ['440', '$440'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'If food out grows by GH₵40, what else must happen?',
+        prompt: 'If food out grows by $40, what else must happen?',
         options: [
-          { text: 'Nothing; just spend more', why: 'Then the sheet no longer adds to GH₵1,500.' },
-          { text: 'Another line shrinks by GH₵40 so the budget still adds up' },
+          { text: 'Nothing; just spend more', why: 'Then the sheet no longer adds to $1,500.' },
+          { text: 'Another line shrinks by $40 so the budget still adds up' },
           { text: 'Savings go to zero', why: 'Take it from a flexible line first, not all of savings.' },
         ],
         answer: 1,

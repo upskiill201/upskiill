@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Upload, open, share',
-  summary: 'Thursday night, the day before the posters print. The folder is packed and private details are gone. Kofi follows four steps, and Mensah Beats has a real web address.',
+  summary: 'Thursday night, the day before the posters print. The folder is packed and private details are gone. Niko follows four steps, and Mendes Beats has a real web address.',
   minutes: 12,
   outcomes: ['Publish a folder on a free static host', 'Test a live page on a phone', 'Fix and re-upload when something is wrong'],
   learn: [
@@ -13,15 +13,15 @@ const lesson: OriginalLesson = {
       title: 'Four steps to live',
       steps: [
         { title: '1. Pick a free static host', body: 'Search "free static site hosting". Netlify and GitHub Pages are two that have had free plans for simple sites. Check their current terms. Make an account (with a parent or guardian if the host asks).' },
-        { title: '2. Upload the folder', body: 'Most hosts let you drag your whole folder onto their page, or connect it from GitHub. The folder, not just index.html, so style.css and the images come too.', code: 'mensah-beats/\n  index.html\n  style.css\n  sunrise-in-osu.jpg' },
+        { title: '2. Upload the folder', body: 'Most hosts let you drag your whole folder onto their page, or connect it from GitHub. The folder, not just index.html, so style.css and the images come too.', code: 'mendes-beats/\n  index.html\n  style.css\n  sunrise-in-rio.jpg' },
         { title: '3. Open the address on a phone', body: 'The host gives you a web address. Open it on your phone, with Wi-Fi off. Check the colours, the images, every link, and the Book me email.' },
-        { title: '4. Fix, re-upload, share', body: 'Something broken? Fix the file on your computer and upload again. When it all works, send the link: the organiser, Efua, Grandma.' },
+        { title: '4. Fix, re-upload, share', body: 'Something broken? Fix the file on your computer and upload again. When it all works, send the link: the organiser, Emma, Grandma.' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'The test list',
-      caption: 'Kofi\'s phone test, written as a page. Make a list like this for your own site.',
+      caption: 'Niko\'s phone test, written as a page. Make a list like this for your own site.',
       code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n</style>\n<h2>Phone test</h2>\n<ol>\n  <li>Colours and fonts load</li>\n  <li>Every image shows</li>\n  <li>Every link works</li>\n  <li>The Book me email opens</li>\n</ol>\n',
       challenge: 'Add a fifth item: "Text grows with Grandma\'s setting".',
     },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         from: 'efua',
         message: 'The Sunrise cover is missing on my phone!',
         options: [
-          { text: 'It shows on my laptop, so it\'s fine.', why: 'Efua\'s phone is the real test.' },
+          { text: 'It shows on my laptop, so it\'s fine.', why: 'Emma\'s phone is the real test.' },
           { text: 'I\'ll check the file name matches the src exactly, fix it, and upload again.' },
           { text: 'Delete the whole site.', why: 'Fix one file and re-upload.' },
         ],
@@ -84,12 +84,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the image that won\'t load live. The file is sunrise-in-osu.jpg.',
+        prompt: 'Tap the image that won\'t load live. The file is sunrise-in-rio.jpg.',
         language: 'html',
-        lines: ['<img src="sunrise-in-osu.jpg" alt="Sunrise in Osu cover">', '<img src="Sunrise-In-Osu.JPG" alt="Sunrise in Osu cover">', '<img src="jollof-bounce.jpg" alt="Jollof Bounce cover">'],
+        lines: ['<img src="sunrise-in-rio.jpg" alt="Sunrise in Rio cover">', '<img src="Sunrise-In-Baker.JPG" alt="Sunrise in Rio cover">', '<img src="jelly-bounce.jpg" alt="Jelly Bounce cover">'],
         bug: 1,
         explanation: 'Many hosts treat capital letters as different. The src must match the file name exactly.',
-        fix: '<img src="sunrise-in-osu.jpg" alt="Sunrise in Osu cover">',
+        fix: '<img src="sunrise-in-rio.jpg" alt="Sunrise in Rio cover">',
       },
       {
         kind: 'matchPairs',

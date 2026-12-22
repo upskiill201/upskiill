@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'One basket, ten baskets',
-  summary: 'Kavya\'s plan: all ₹12 lakh (well, her own ₹2 lakh) in one coin. Arjun runs the same bad day two ways: everything in one thing, and the same money spread across ten.',
+  summary: 'Kavya\'s plan: all $12,000 (well, her own $2,000) in one coin. Arjun runs the same bad day two ways: everything in one thing, and the same money spread across ten.',
   minutes: 11,
   outcomes: [
     'Explain concentration risk',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: '₹12 lakh, one bad result (example numbers)',
+      title: '$12,000, one bad result (example numbers)',
       before: {
         label: 'All in one thing',
-        text: '₹12,00,000 in a single company, coin or plot\nIt halves in a bad month\nValue after: ₹6,00,000\nLoss: ₹6,00,000, half of everything\nTo recover: needs to double',
+        text: '$12,000 in a single company, coin or plot\nIt halves in a bad month\nValue after: $6,000\nLoss: $6,000, half of everything\nTo recover: needs to double',
       },
       after: {
         label: 'Spread across ten different things',
-        text: '₹1,20,000 in each of ten\nOne of them halves in the same bad month\nThat one is now ₹60,000\nValue after: ₹11,40,000\nLoss: ₹60,000, one-twentieth of everything',
+        text: '$1,200 in each of ten\nOne of them halves in the same bad month\nThat one is now $600\nValue after: $11,400\nLoss: $600, one-twentieth of everything',
       },
       notes: [
         'Same bad result, ten times smaller damage.',
@@ -41,14 +41,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₹12,00,000 all in one thing halves. Value after?',
-        answers: ['600000', '6,00,000', '600,000', '₹6,00,000'],
+        prompt: '$12,000 all in one thing halves. Value after?',
+        answers: ['6000', '6,000', '$6,000'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Spread across ten: one ₹1,20,000 slice halves. Total value after?',
-        answers: ['1140000', '11,40,000', '1,140,000', '₹11,40,000'],
+        prompt: 'Spread across ten: one $1,200 slice halves. Total value after?',
+        answers: ['11400', '11,400', '$11,400'],
         placeholder: 'A number',
       },
       {
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Spread: loss of ₹60,000 out of ₹12,00,000. What fraction is that? (Write it like 1/20.)',
+        prompt: 'Spread: loss of $600 out of $12,000. What fraction is that? (Write it like 1/20.)',
         answers: ['1/20', 'one twentieth', 'one-twentieth', '5%', '0.05'],
         placeholder: 'A fraction',
       },

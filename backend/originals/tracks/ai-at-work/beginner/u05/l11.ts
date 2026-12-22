@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Checking a claim',
-  summary: 'A news article says "most traders in Accra now refuse cash". Before it goes in the brief, Ada traces it back to where it really came from.',
+  summary: 'A news article says "most traders in Kingston now refuse cash". Before it goes in the brief, Ada traces it back to where it really came from.',
   minutes: 12,
   outcomes: [
     'Trace a claim back to its original source',
@@ -17,16 +17,16 @@ const lesson: OriginalLesson = {
       title: 'The claim, then the original',
       before: {
         label: 'The claim, as Ada found it',
-        text: 'A blog: "Most traders in Accra now refuse cash, according to a new survey."',
+        text: 'A blog: "Most traders in Kingston now refuse cash, according to a new survey."',
       },
       after: {
         label: 'The original source',
-        text: 'The survey itself: "Of 300 traders surveyed in two Accra markets, 54% said they prefer mobile money to cash for payments over 100 cedis." Nothing about refusing cash, and only two markets.',
+        text: 'The survey itself: "Of 300 traders surveyed in two Kingston markets, 54% said they prefer mobile money to cash for payments over $100." Nothing about refusing cash, and only two markets.',
       },
       notes: [
         '"Prefer for bigger payments" became "refuse cash" as it was repeated.',
-        '"300 traders in two markets" became "traders in Accra".',
-        'Quote the original, with its limits: "In a survey of 300 traders in two Accra markets, 54% preferred mobile money for payments over 100 cedis."',
+        '"300 traders in two markets" became "traders in Kingston".',
+        'Quote the original, with its limits: "In a survey of 300 traders in two Kingston markets, 54% preferred mobile money for payments over $100."',
       ],
     },
     {
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         prompt: 'What changed as the claim travelled?',
         options: [
           { text: 'Nothing', why: 'The meaning changed a lot.' },
-          { text: '"Prefer for bigger payments" became "refuse cash", and two markets became all of Accra' },
+          { text: '"Prefer for bigger payments" became "refuse cash", and two markets became all of Kingston' },
           { text: 'Only the number', why: 'The meaning and scope changed.' },
         ],
         answer: 1,
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         groups: ['Keep this limit', 'Fine to drop'],
         items: [
           { text: 'Only two markets', group: 0 },
-          { text: 'Only payments over 100 cedis', group: 0 },
+          { text: 'Only payments over $100', group: 0 },
           { text: 'The survey\'s font', group: 1 },
           { text: '300 people asked', group: 0 },
         ],
@@ -93,14 +93,14 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which version overstates the survey?',
         lines: [
-          '54% of 300 traders in two Accra markets prefer mobile money for payments over 100 cedis.',
-          'In two Accra markets, a majority of traders surveyed preferred mobile money for larger payments.',
-          'Traders across Ghana have abandoned cash.',
+          '54% of 300 traders in two Kingston markets prefer mobile money for payments over $100.',
+          'In two Kingston markets, a majority of traders surveyed preferred mobile money for larger payments.',
+          'Traders across Jamaica have abandoned cash.',
           'A survey of 300 traders found mobile money preferred for bigger payments.',
         ],
         bug: 2,
         fix: 'Use one of the accurate versions.',
-        explanation: '"Across Ghana" and "abandoned cash" aren\'t in the source.',
+        explanation: '"Across Jamaica" and "abandoned cash" aren\'t in the source.',
       },
       {
         kind: 'matchPairs',
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Who?', 'Traders in two markets'],
           ['How many?', '300'],
-          ['What exactly?', 'Preference for payments over 100 cedis'],
+          ['What exactly?', 'Preference for payments over $100'],
         ],
       },
       {
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which AI request helps trace the claim?',
         options: [
           { text: 'Is this claim true?', why: 'It may just agree.' },
-          { text: 'This blog says "most traders in Accra refuse cash, according to a new survey". Help me find the original survey and the exact question it asked.' },
+          { text: 'This blog says "most traders in Kingston refuse cash, according to a new survey". Help me find the original survey and the exact question it asked.' },
           { text: 'Make the claim sound stronger.', why: 'The opposite of checking.' },
         ],
         answer: 1,
@@ -156,7 +156,7 @@ const lesson: OriginalLesson = {
     starters: ['The statistic:', 'The original source:'],
   },
   deepen: { title: 'Try it today', summary: 'Take one claim from a news article and follow it upstream to the first source. Note what changed.' },
-  notes: 'The blog and survey are fictional. 1 cedi = Ghana\'s currency unit (GHS).',
+  notes: 'The blog and survey are fictional. Amounts in US dollars.',
 };
 
 export default lesson;

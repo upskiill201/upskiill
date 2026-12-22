@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Looking at the data',
-  summary: 'Miracle\'s rule: "Look before you learn." Before any model, Halima takes a first look at the table: the first rows, its size, and what kind of values each column holds. One column is already wrong.',
+  summary: 'Miracle\'s rule: "Look before you learn." Before any model, Yasmin takes a first look at the table: the first rows, its size, and what kind of values each column holds. One column is already wrong.',
   minutes: 11,
   outcomes: [
     'Look at the first rows with head()',
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: '"Look before you learn." What would have gone wrong if Halima had trained a model without noticing the 400-day wait?',
+    prompt: '"Look before you learn." What would have gone wrong if Yasmin had trained a model without noticing the 400-day wait?',
     starters: ['The model would...', 'Looking first...'],
   },
   deepen: {

@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Course 2 · Chapter 1 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9 (default margins, width, max-width, box-sizing). */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Checkpoint: Ama stops scrolling',
-  summary: 'Ama scrolls down the beat cards on her old phone. Down, down, down. Never sideways. She gives the page a thumbs up without looking up. Quick checkpoint.',
+  title: 'Checkpoint: Zoe stops scrolling',
+  summary: 'Zoe scrolls down the beat cards on her old phone. Down, down, down. Never sideways. She gives the page a thumbs up without looking up. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Remove default margins', 'Size cards with max-width', 'Use border-box so widths mean what they say'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Never sideways',
       beats: [
-        { speaker: 'narrator', text: 'Ama\'s thumb moves up and down the screen. Every card fits. Every cover shrinks to fit its card.' },
+        { speaker: 'narrator', text: 'Zoe\'s thumb moves up and down the screen. Every card fits. Every cover shrinks to fit its card.' },
         { speaker: 'ama', text: 'It doesn\'t wobble sideways any more.' },
         { speaker: 'tey', text: 'max-width, border-box and img { max-width: 100%; }. Three lines that save every phone user. Let\'s check them.' },
       ],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the cards fit: every element border-box, and articles a max-width of 500px',
-        starter: '<style>\n\n  article { padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  * { box-sizing: border-box; }\n  article { padding: 16px; border: 2px solid #FF9600; max-width: 500px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n\n  article { padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  * { box-sizing: border-box; }\n  article { padding: 16px; border: 2px solid #FF9600; max-width: 500px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
         hint: 'A * rule at the top, and max-width: 500px; on article.',
         checks: [
           { message: 'Border-box everywhere', dom: { selector: 'h2', style: 'box-sizing', styleValue: 'border-box' } },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Kofi\'s stylesheet in a sensible order.',
+        prompt: 'Put Niko\'s stylesheet in a sensible order.',
         language: 'css',
         lines: ['* { box-sizing: border-box; }', 'body { margin: 0; }', 'article { max-width: 500px; padding: 16px; }', 'img { max-width: 100%; }'],
       },

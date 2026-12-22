@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Whole numbers and decimals',
-  summary: 'Kemi asks to pay her share in two halves this month. Ada works it out: 30000 / 2 is 15000.0. Where did the .0 come from, and does it matter?',
+  summary: 'Kira asks to pay her share in two halves this month. Ada works it out: 300 / 2 is 150.0. Where did the .0 come from, and does it matter?',
   minutes: 11,
   outcomes: [
     'Tell ints from floats in a sum\'s answer',
@@ -16,22 +16,22 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The first of the month',
       beats: [
-        { speaker: 'narrator', text: 'Kemi, from accounts, asks if she can pay her 30000 in two halves this month. Ada types print(30000 / 2).' },
-        { speaker: 'narrator', text: 'Output: 15000.0.' },
-        { speaker: 'ada', text: 'Arjun, why .0? Half of 30000 is 15000. It\'s not a decimal.' },
-        { speaker: 'arjun', text: 'Division in Python always gives a float, a number with a decimal point, even when it divides exactly. 15000.0 and 15000 are equal, but they\'re different types.' },
+        { speaker: 'narrator', text: 'Kira, from accounts, asks if she can pay her 300 in two halves this month. Ada types print(300 / 2).' },
+        { speaker: 'narrator', text: 'Output: 150.0.' },
+        { speaker: 'ada', text: 'Arjun, why .0? Half of 300 is 150. It\'s not a decimal.' },
+        { speaker: 'arjun', text: 'Division in Python always gives a float, a number with a decimal point, even when it divides exactly. 150.0 and 150 are equal, but they\'re different types.' },
       ],
       choice: {
-        prompt: 'Does the .0 matter for Kemi\'s half?',
+        prompt: 'Does the .0 matter for Kira\'s half?',
         options: [
           {
-            text: 'Not for the value: 15000.0 == 15000. But it\'s worth knowing which type you have.',
+            text: 'Not for the value: 150.0 == 150. But it\'s worth knowing which type you have.',
             outcome: 'Right. The value is the same. Later in the chapter, Ada learns when floats can go slightly wrong with money.',
             best: true,
           },
           {
-            text: 'It means Kemi owes 15000 and a bit.',
-            outcome: '.0 means zero decimals. Kemi owes exactly 15000.',
+            text: 'It means Kira owes 150 and a bit.',
+            outcome: '.0 means zero decimals. Kira owes exactly 150.',
           },
           {
             text: 'It\'s an error.',
@@ -42,40 +42,40 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>Python has two kinds of number:</p><ul><li><strong>int</strong>: whole numbers, like <code>30000</code> or <code>-5</code>.</li><li><strong>float</strong>: numbers with a decimal point, like <code>15000.0</code> or <code>2.5</code>.</li></ul><p>Rules for the answer\'s type: <code>/</code> always gives a float. <code>+ - *</code> on two ints give an int. Mix an int with a float and the answer is a float: <code>30000 + 0.5</code> is <code>30000.5</code>.</p>',
+      html: '<p>Python has two kinds of number:</p><ul><li><strong>int</strong>: whole numbers, like <code>300</code> or <code>-5</code>.</li><li><strong>float</strong>: numbers with a decimal point, like <code>150.0</code> or <code>2.5</code>.</li></ul><p>Rules for the answer\'s type: <code>/</code> always gives a float. <code>+ - *</code> on two ints give an int. Mix an int with a float and the answer is a float: <code>300 + 0.5</code> is <code>300.5</code>.</p>',
     },
     {
       kind: 'tryIt',
-      title: "Kemi's halves",
+      title: "Kira's halves",
       caption: 'Run it, and look at which answers have a .0.',
-      code: 'share = 30000\n\nprint(share / 2)\nprint(share * 2)\nprint(share + 0.5)\nprint(15000.0 == 15000)\n',
+      code: 'share = 300\n\nprint(share / 2)\nprint(share * 2)\nprint(share + 0.5)\nprint(150.0 == 150)\n',
       challenge: 'Print type(share / 2) and type(share * 2).',
     },
   ],
   apply: {
-    scenario: "Kemi pays in halves.",
+    scenario: "Kira pays in halves.",
     items: [
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print(30000 / 2)',
+        code: 'print(300 / 2)',
         language: 'python',
         options: [
-          { text: '15000', why: '/ always gives a float.' },
-          { text: '15000.0' },
-          { text: '15000.5', why: 'It divides exactly; the .0 just marks a float.' },
+          { text: '150', why: '/ always gives a float.' },
+          { text: '150.0' },
+          { text: '150.5', why: 'It divides exactly; the .0 just marks a float.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
-        prompt: "Print Kemi's half of the share",
-        starter: 'share = 30000\n',
-        solution: 'share = 30000\nprint(share / 2)\n',
+        prompt: "Print Kira's half of the share",
+        starter: 'share = 300\n',
+        solution: 'share = 300\nprint(share / 2)\n',
         hint: 'print(share / 2)',
         checks: [
-          { message: 'Print 15000.0', outputEquals: '15000.0' },
+          { message: 'Print 150.0', outputEquals: '150.0' },
           { message: 'Divide the variable', codeIncludes: 'share / 2' },
         ],
       },
@@ -84,17 +84,17 @@ const lesson: OriginalLesson = {
         prompt: 'int or float answer?',
         groups: ['int', 'float'],
         items: [
-          { text: '30000 * 2', group: 0 },
-          { text: '30000 / 2', group: 1 },
-          { text: '30000 + 0.5', group: 1 },
-          { text: '30000 - 5000', group: 0 },
+          { text: '300 * 2', group: 0 },
+          { text: '300 / 2', group: 1 },
+          { text: '300 + 0.5', group: 1 },
+          { text: '300 - 50', group: 0 },
         ],
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print(15000.0 == 15000)',
+        code: 'print(150.0 == 150)',
         language: 'python',
         options: [
           { text: 'False', why: 'Different types, but the same value. == compares values.' },
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the type of share / 2',
-        starter: 'share = 30000\n',
-        solution: 'share = 30000\nprint(type(share / 2))\n',
+        starter: 'share = 300\n',
+        solution: 'share = 300\nprint(type(share / 2))\n',
         hint: 'print(type(share / 2))',
         checks: [{ message: "Print <class 'float'>", outputEquals: "<class 'float'>" }],
       },
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the sum to its answer.',
         pairs: [
-          ['30000 / 3', '10000.0'],
-          ['30000 * 3', '90000'],
+          ['300 / 3', '100.0'],
+          ['300 * 3', '900'],
           ['2.5 + 2.5', '5.0'],
           ['7 - 2', '5'],
         ],
@@ -125,9 +125,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada expects every answer to be a whole int. Which line gives a float?',
         language: 'python',
-        lines: ['print(11 * 30000)', 'print(330000 / 11)', 'print(330000 - 50)'],
+        lines: ['print(11 * 300)', 'print(3300 / 11)', 'print(3300 - 5)'],
         bug: 1,
-        explanation: '/ always gives a float: 30000.0.',
+        explanation: '/ always gives a float: 300.0.',
       },
       {
         kind: 'fillBlank',
@@ -157,14 +157,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: '15000 and 15000.0 are the same value but different types. Where else does the same amount look different (₦15k, 15,000, fifteen thousand)?',
+    prompt: '150 and 150.0 are the same value but different types. Where else does the same amount look different ($150, 150.00, one hundred and fifty)?',
     starters: ['I\'ve seen it written as...', 'It matters when...'],
   },
   deepen: {
     title: 'Python 2 was different',
     summary: 'In Python 2, 7 / 2 gave 3. Python 3 changed / to always give a float (PEP 238). It\'s one reason Python 2 code sometimes breaks today.',
   },
-  notes: 'True division / always returns float in Python 3 (PEP 238 "Changing the Division Operator"; tutorial §3.1.1). Mixed int/float arithmetic returns float. 15000.0 == 15000 is True. Kemi is a named member of the office ajo (code name only).',
+  notes: 'True division / always returns float in Python 3 (PEP 238 "Changing the Division Operator"; tutorial §3.1.1). Mixed int/float arithmetic returns float. 15000.0 == 15000 is True. Kira is a named member of the office club (code name only).',
 };
 
 export default lesson;

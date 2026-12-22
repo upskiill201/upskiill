@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Small print and highlights',
-  summary: 'The organiser asks Kofi to add the fine print ("Under-16s with an adult") and to highlight that the date changed. Two small tags: small for side notes, mark for "look at this bit".',
+  summary: 'The organiser asks Niko to add the fine print ("Under-16s with an adult") and to highlight that the date changed. Two small tags: small for side notes, mark for "look at this bit".',
   minutes: 11,
   outcomes: ['Use small for side notes and fine print', 'Use mark to highlight what\'s relevant right now', 'Choose between mark, strong and small'],
   learn: [
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi adds the organiser\'s changes.',
+    scenario: 'Niko adds the organiser\'s changes.',
     items: [
       {
         kind: 'matchPairs',
@@ -72,8 +72,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add the fine print under the gig: a paragraph with Under-16s must come with an adult in small',
-        starter: '<p>Sound Up Saturdays, Osu.</p>\n',
-        solution: '<p>Sound Up Saturdays, Osu.</p>\n<p><small>Under-16s must come with an adult.</small></p>\n',
+        starter: '<p>Sound Up Saturdays, Baker.</p>\n',
+        solution: '<p>Sound Up Saturdays, Baker.</p>\n<p><small>Under-16s must come with an adult.</small></p>\n',
         hint: '<p><small>...</small></p> under the first paragraph.',
         checks: [
           { message: 'The fine print is in small', dom: { selector: 'small', text: 'Under-16s must come with an adult' } },

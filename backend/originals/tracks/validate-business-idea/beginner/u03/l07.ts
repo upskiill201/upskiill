@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'Competitors know the market better than anyone. Go as a customer first: bring a basket. Watch, and ask about her work, not your idea.', replies: ['What did he find?'] },
-        { tey: 'She charges 200 FCFA an item, so about 2,400 FCFA for a basket of twelve. Last Saturday she turned away about fifteen baskets: rainy season, nothing dries fast enough.', replies: ['So she\'s too busy?'] },
+        { tey: 'She charges $2 an item, so about $24 for a basket of twelve. Last Saturday she turned away about fifteen baskets: rainy season, nothing dries fast enough.', replies: ['So she\'s too busy?'] },
         { tey: 'Too busy, and stuck at the stand. She can\'t collect or deliver. Students who can\'t carry baskets up the hill just don\'t come. Brenda\'s complaint, from her side.', replies: ['So Clinton competes with her?'] },
         { tey: 'Maybe not. She washes; he could collect and deliver. A competitor that\'s overloaded and can\'t reach customers might be a partner. That\'s a new assumption to test: "Mama Rose would work with me."' },
       ],
@@ -32,8 +32,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Mama Rose charges 200 FCFA an item. What does a basket of 12 items cost?',
-        answers: ['2400', '2,400'],
+        prompt: 'Mama Rose charges $2 an item. What does a basket of 12 items cost?',
+        answers: ['24', '$24'],
         placeholder: 'A number',
       },
       {
@@ -87,11 +87,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'If she turned away 15 baskets at 2,400 FCFA each, how much business was lost that Saturday?',
+        prompt: 'If she turned away 15 baskets at $24 each, how much business was lost that Saturday?',
         options: [
-          { text: '3,600 FCFA', why: '15 × 2,400 = 36,000.' },
-          { text: '240,000 FCFA', why: 'That\'s 100 baskets.' },
-          { text: '36,000 FCFA' },
+          { text: '$36', why: '15 × 24 = 360.' },
+          { text: '$2,400', why: 'That\'s 100 baskets.' },
+          { text: '$360' },
         ],
         answer: 2,
       },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
         prompt: 'Competitor fact or new assumption?',
         groups: ['Fact', 'New assumption'],
         items: [
-          { text: 'She charges 200 FCFA an item', group: 0 },
+          { text: 'She charges $2 an item', group: 0 },
           { text: 'She would work with Clinton', group: 1 },
           { text: 'She turned away about 15 baskets', group: 0 },
           { text: 'She\'d give him a discount', group: 1 },
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     title: 'Co-opetition',
     summary: 'Businesses that compete in one way and cooperate in another is common enough to have a name: co-opetition. A delivery partner for an overloaded laundry is a classic example.',
   },
-  notes: 'Mama Rose (course-only, narrated): 200 FCFA per item, ~12 items per basket = 2,400 FCFA; turned away ~15 baskets on a rainy Saturday (36,000 FCFA). All fictional. "Co-opetition": Brandenburger & Nalebuff (1996).',
+  notes: 'Mama Rose (course-only, narrated): $2 per item, ~12 items per basket = $24; turned away ~15 baskets on a rainy Saturday ($360). All fictional. "Co-opetition": Brandenburger & Nalebuff (1996).',
 };
 
 export default lesson;

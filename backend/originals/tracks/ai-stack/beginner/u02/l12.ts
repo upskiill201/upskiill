@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'True, make them longer.', why: 'Longer is slower and costs more.' },
           { text: 'Friendliness doesn\'t matter.', why: 'It matters; it just doesn\'t need many words.' },
-          { text: 'Friendly can be short. "Yes! Free delivery over ₹999." is warm and takes half a second.' },
+          { text: 'Friendly can be short. "Yes! Free delivery over $100." is warm and takes half a second.' },
         ],
         answer: 2,
       },

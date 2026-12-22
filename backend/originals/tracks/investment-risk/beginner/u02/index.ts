@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: 'Kinds of risk',
   marker: 'Five kinds of risk',
-  story: 'His uncle drives Arjun to see a plot near Mysuru: ₹10 lakh, a great price, and a seller who wants a token advance today.',
+  story: 'His uncle drives Arjun to see a plot near Mysuru: $10,000, a great price, and a seller who wants a token advance today.',
   goal: 'Name market, inflation, liquidity, concentration and fraud risk in any idea, including the risk of doing nothing.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

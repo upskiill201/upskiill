@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Group averages with groupby',
-  summary: 'Bisi has always believed reminders help. Halima can finally check: split the bookings into "got a reminder" and "didn\'t", and compare the no-show rate of each group.',
+  summary: 'Beth has always believed reminders help. Yasmin can finally check: split the bookings into "got a reminder" and "didn\'t", and compare the no-show rate of each group.',
   minutes: 12,
   outcomes: [
     'Split a table into groups with groupby',
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'So reminders work! Can we tell the board they cut no-shows in half?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes: proven.', why: 'A difference between groups isn\'t proof that one causes the other.' },
           { text: 'They go WITH half the no-shows. Maybe the clinics that send reminders are different in other ways too. It\'s a strong hint, not proof.' },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Halima wanted rates, but got big numbers like 59 and 77. Which line?',
+        prompt: 'Yasmin wanted rates, but got big numbers like 59 and 77. Which line?',
         language: 'python',
         lines: ['import pandas as pd', 'df = pd.read_csv("appointments.csv")', 'print(df.groupby("clinic")["no_show"].sum())'],
         bug: 2,
@@ -133,12 +133,12 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Bisi was right about reminders, at least in the data. What belief from your work or life would you love to check with a groupby?',
+    prompt: 'Beth was right about reminders, at least in the data. What belief from your work or life would you love to check with a groupby?',
     starters: ['I believe that...', 'I\'d group by...'],
   },
   deepen: {
     title: 'Several numbers at once',
-    summary: 'df.groupby("clinic")["no_show"].agg(["count", "mean"]) shows the number of bookings and the rate side by side. That\'s useful when a group is small, like Gumel.',
+    summary: 'df.groupby("clinic")["no_show"].agg(["count", "mean"]) shows the number of bookings and the rate side by side. That\'s useful when a group is small, like Dover.',
   },
   notes: 'appointments.csv: no_show mean 0.18292 -> 18.3%; by sms_reminder 0: 0.262, 1: 0.124; by rain 0: 0.172, 1: 0.215. Made-up practice data with planted patterns.',
 };

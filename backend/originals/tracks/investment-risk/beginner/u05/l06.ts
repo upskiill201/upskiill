@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Regulators\' warning lists',
-    summary: 'Many regulators publish lists of entities they\'ve warned about. A quick search of the regulator\'s own site for the scheme\'s name can save lakhs.',
+    summary: 'Many regulators publish lists of entities they\'ve warned about. A quick search of the regulator\'s own site for the scheme\'s name can save thousands.',
   },
   notes: 'General comparison; no providers named.',
 };

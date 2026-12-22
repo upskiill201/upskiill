@@ -14,12 +14,12 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'steps',
-      title: 'From hostels to francs',
+      title: 'From hostels to dollars',
       steps: [
         { title: '1. Who can you reach?', body: '40 hostels × about 50 rooms = 2,000 students within 15 minutes of campus.' },
         { title: '2. Who has the problem?', body: '9 of 15 interviewees raised laundry: 60%. 60% of 2,000 = 1,200 students.' },
         { title: '3. Who already pays for help?', body: '6 of 15 had paid Mama Rose this semester: 40% of everyone. 40% of 2,000 = 800 likely customers.' },
-        { title: '4. How often, and for how much?', body: 'Those who pay do it about twice a month in rainy season. At a guessed 1,500 FCFA a bag: 800 × 2 × 1,500 = 2,400,000 FCFA a month.' },
+        { title: '4. How often, and for how much?', body: 'Those who pay do it about twice a month in rainy season. At a guessed $15 a bag: 800 × 2 × 15 = $24,000 a month.' },
         { title: 'Show your working', body: 'Write every step and its source. If David doubts the 40%, he can see where it came from and challenge it. That\'s the point.' },
       ],
     },
@@ -45,11 +45,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: '800 customers, twice a month, 1,500 FCFA a bag. How much a month?',
+        prompt: '800 customers, twice a month, $15 a bag. How much a month?',
         options: [
-          { text: '2,400,000 FCFA' },
-          { text: '1,200,000 FCFA', why: 'Twice a month doubles it: 800 × 2 × 1,500.' },
-          { text: '24,000 FCFA', why: '800 × 2 × 1,500 = 2,400,000.' },
+          { text: '$24,000' },
+          { text: '$12,000', why: 'Twice a month doubles it: 800 × 2 × 15.' },
+          { text: '$240', why: '800 × 2 × 15 = 24,000.' },
         ],
         answer: 0,
       },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: '2.4 million a month! I\'m rich!',
+        message: '$24,000 a month! I\'m rich!',
         prompt: "David's best reply?",
         options: [
           { text: 'Yes, start spending it.', why: 'It\'s the whole reachable market, not his share.' },
@@ -129,9 +129,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Ranges, not single numbers',
-    summary: 'Good estimates often show a low and a high: if 30% to 40% pay, the market is 1.8 to 2.4 million FCFA a month. A range is more honest than one precise-looking number.',
+    summary: 'Good estimates often show a low and a high: if 30% to 40% pay, the market is 1.8 to $24,000 a month. A range is more honest than one precise-looking number.',
   },
-  notes: 'Fictional sizing: 2,000 reachable × 60% = 1,200 with the problem; 40% of 2,000 = 800 already pay sometimes; 800 × 2 bags/month × 1,500 FCFA (guessed price) = 2,400,000 FCFA/month; 1,600 bags/month.',
+  notes: 'Fictional sizing: 2,000 reachable × 60% = 1,200 with the problem; 40% of 2,000 = 800 already pay sometimes; 800 × 2 bags/month × $15 (guessed price) = $24,000/month; 1,600 bags/month.',
 };
 
 export default lesson;

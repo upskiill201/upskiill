@@ -86,9 +86,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the sentence that doesn\'t build the bridge.',
-        lines: ['Njangi Pay is solving the problem my mum\'s group had.', 'I am a team player who works well under pressure.', 'The tracker I built is a small version of what you do.'],
+        lines: ['Penny Pay is solving the problem my mum\'s group had.', 'I am a team player who works well under pressure.', 'The tracker I built is a small version of what you do.'],
         bug: 1,
-        explanation: 'Could be in anyone\'s letter, for any job. The others connect Clinton to Njangi Pay.',
+        explanation: 'Could be in anyone\'s letter, for any job. The others connect Clinton to Penny Pay.',
       },
       {
         kind: 'mcq',

@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi lets the AI do the asking.',
+    scenario: 'Niko lets the AI do the asking.',
     items: [
       {
         kind: 'mcq',
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'I asked it to quiz me and it gave me 10 questions WITH the answers. I just read them. Easy 10/10.',
-        prompt: 'What should Kofi tell Clinton?',
+        prompt: 'What should Niko tell Clinton?',
         options: [
           { text: 'Nice, 10/10!', why: 'He read the answers. That is not a score.' },
           { text: 'Ask for 20 next time.', why: 'Same problem, twice as long.' },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: "Kofi keeps getting a limiting reagent question wrong. He wants to work it out, not be told. Which set-up?",
+        prompt: "Niko keeps getting a limiting reagent question wrong. He wants to work it out, not be told. Which set-up?",
         options: [
           { text: 'Tell me the answer to this question.', why: 'He said he wants to work it out.' },
           { text: "Don't give me the answer. Ask me questions that lead me to it. Hint only if I'm stuck twice." },

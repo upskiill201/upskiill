@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Five yeses, five plans',
-  summary: 'Week 3, Wednesday. For the first time, all five are in one room. Remi asks, "So, what are we fixing?" Felix says the system. Pauline says the emails. Njeri says the form. Everyone said yes to Remi, and everyone said yes to something different.',
+  summary: 'Week 3, Wednesday. For the first time, all five are in one room. Remi asks, "So, what are we fixing?" Felix says the system. Pauline says the emails. Irena says the form. Everyone said yes to Remi, and everyone said yes to something different.',
   minutes: 11,
   outcomes: [
     'See why one-to-one yeses don\'t add up to one plan',
@@ -21,14 +21,14 @@ const lesson: OriginalLesson = {
         { speaker: 'pauline', text: 'The refund emails. Customers don\'t know what\'s happening.' },
         { speaker: 'njeri', text: 'The signature form. Obviously.' },
         { speaker: 'emeka', text: '(unmuting) The reference numbers? Sorry, was I supposed to say that?' },
-        { speaker: 'narrator', text: 'Wanjiku says nothing and writes "sample check" on her pad. Five people, five fixes, and every one of them thinks they agreed with Remi. They did. Separately.' },
+        { speaker: 'narrator', text: 'Ingrid says nothing and writes "sample check" on her pad. Five people, five fixes, and every one of them thinks they agreed with Remi. They did. Separately.' },
       ],
       choice: {
         prompt: 'What should Remi do?',
         options: [
           {
             text: 'Go to the whiteboard: "You\'re all right. Let\'s write one goal that covers all five, together."',
-            outcome: 'Twenty minutes and three crossed-out drafts later, the board says: "Every business refund paid within 5 days, with no new audit errors." Njeri adds "and the warehouse gets told when it\'s done." Everyone laughs. Everyone agrees.',
+            outcome: 'Twenty minutes and three crossed-out drafts later, the board says: "Every business refund paid within 5 days, with no new audit errors." Irena adds "and the warehouse gets told when it\'s done." Everyone laughs. Everyone agrees.',
             best: true,
           },
           {
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Everyone can see it, say it, and check their work against it' },
           { text: 'It\'s longer', why: 'It\'s one sentence.' },
-          { text: 'It came from Kamau', why: 'It came from the room.' },
+          { text: 'It came from Berg', why: 'It came from the room.' },
         ],
         answer: 0,
       },
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
         prompt: 'The goal.',
         template: 'Turn [[1]] idea into one [[2]] owns.',
         blanks: [['your', 'my'], ['everyone', 'everybody']],
-        distractors: ['nobody', 'Kamau'],
+        distractors: ['nobody', 'Berg'],
       },
       {
         kind: 'tapBuild',

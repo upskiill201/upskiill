@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
       title: 'Two kinds of problem',
       before: {
         label: 'Memorising (wide gap)',
-        text: 'Chidi\'s tree: 99.5% training, 71.3% new weeks\nTry: less depth, more data',
+        text: 'Cyrus\'s tree: 99.5% training, 71.3% new weeks\nTry: less depth, more data',
       },
       after: {
         label: 'Plateau (close lines)',
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which plan ignores the evidence?',
-        lines: ['v0.8 plateaus: try new clues.', 'Chidi\'s tree memorises: limit it.', 'v0.8 plateaus: make it memorise more.'],
+        lines: ['v0.8 plateaus: try new clues.', 'Cyrus\'s tree memorises: limit it.', 'v0.8 plateaus: make it memorise more.'],
         bug: 2,
         fix: 'v0.8 plateaus: try a flexible model that doesn\'t memorise.',
         explanation: 'Memorising is the opposite of what a plateau needs.',

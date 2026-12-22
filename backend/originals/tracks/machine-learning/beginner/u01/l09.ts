@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Your first model: if-statements',
-  summary: 'Miracle: "Let\'s put your sticky note into code." Five lines of Python, and Halima\'s rule can check any patient in a blink. It\'s a model written by hand, and it\'s where every ML project should start.',
+  summary: 'Miracle: "Let\'s put your sticky note into code." Five lines of Python, and Yasmin\'s rule can check any patient in a blink. It\'s a model written by hand, and it\'s where every ML project should start.',
   minutes: 12,
   outcomes: [
     'Read a rule written as a Python if-statement',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Here is Halima\'s rule in Python. You don\'t need to know Python yet: read it out loud and it says what it does.</p><pre><code>wait_days = 21\nreminder = False\n\nif wait_days &gt; 14 and not reminder:\n    print("Likely to miss")\nelse:\n    print("Likely to come")</code></pre><ul><li><code>wait_days = 21</code> stores a feature in a <strong>variable</strong>, a named box.</li><li><code>reminder = False</code>: <code>True</code> means a reminder was sent, <code>False</code> means it wasn\'t.</li><li><code>if ... and not reminder:</code> checks both parts of the rule. The indented line runs only if both are true.</li><li><code>else:</code> covers every other patient.</li></ul><p>Change the numbers at the top and the prediction changes. That\'s the whole model. (Chapter 2 covers the Python you need properly.)</p>',
+      html: '<p>Here is Yasmin\'s rule in Python. You don\'t need to know Python yet: read it out loud and it says what it does.</p><pre><code>wait_days = 21\nreminder = False\n\nif wait_days &gt; 14 and not reminder:\n    print("Likely to miss")\nelse:\n    print("Likely to come")</code></pre><ul><li><code>wait_days = 21</code> stores a feature in a <strong>variable</strong>, a named box.</li><li><code>reminder = False</code>: <code>True</code> means a reminder was sent, <code>False</code> means it wasn\'t.</li><li><code>if ... and not reminder:</code> checks both parts of the rule. The indented line runs only if both are true.</li><li><code>else:</code> covers every other patient.</li></ul><p>Change the numbers at the top and the prediction changes. That\'s the whole model. (Chapter 2 covers the Python you need properly.)</p>',
     },
     {
       kind: 'tryIt',
-      title: 'Halima\'s model',
+      title: 'Yasmin\'s model',
       caption: 'Change wait_days and reminder, then run it again.',
       code: 'wait_days = 21\nreminder = False\n\nif wait_days > 14 and not reminder:\n    print("Likely to miss")\nelse:\n    print("Likely to come")\n',
-      challenge: 'Try Ireti: wait_days = 18, reminder = True. What does it predict?',
+      challenge: 'Try Irina: wait_days = 18, reminder = True. What does it predict?',
     },
   ],
   apply: {
@@ -84,12 +84,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Obi: 9 days, no reminder, 14 km. He missed. Add "or distance_km > 12" to the rule so it predicts a miss for him',
+        prompt: 'Oli: 9 days, no reminder, 14 km. He missed. Add "or distance_km > 12" to the rule so it predicts a miss for him',
         starter: 'wait_days = 9\nreminder = False\ndistance_km = 14\n\nif wait_days > 14 and not reminder:\n    print("Likely to miss")\nelse:\n    print("Likely to come")\n',
         solution: 'wait_days = 9\nreminder = False\ndistance_km = 14\n\nif (wait_days > 14 and not reminder) or distance_km > 12:\n    print("Likely to miss")\nelse:\n    print("Likely to come")\n',
         hint: 'if (wait_days > 14 and not reminder) or distance_km > 12:',
         checks: [
-          { message: 'Print Likely to miss for Obi', outputEquals: 'Likely to miss' },
+          { message: 'Print Likely to miss for Oli', outputEquals: 'Likely to miss' },
           { message: 'Use the distance clue', codeIncludes: 'distance_km >' },
         ],
       },
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
         message: 'This is just if-statements. That\'s not machine learning.',
         prompt: "Miracle's best reply?",
         options: [
-          { text: 'Right: it\'s a rule Halima found by hand. It\'s our starting point. Every learned model has to beat it, or it isn\'t worth using.' },
+          { text: 'Right: it\'s a rule Yasmin found by hand. It\'s our starting point. Every learned model has to beat it, or it isn\'t worth using.' },
           { text: 'It is machine learning.', why: 'The rule was written by a person, so the computer didn\'t learn it.' },
           { text: 'Then let\'s delete it.', why: 'A simple hand-made rule is the yardstick for everything that comes next.' },
         ],
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'The rule was written by Halima, not learned. Why might it still be worth keeping, even when we have a "real" model later?',
+    prompt: 'The rule was written by Yasmin, not learned. Why might it still be worth keeping, even when we have a "real" model later?',
     starters: ['It\'s worth keeping because...', 'A real model should...'],
   },
   deepen: {

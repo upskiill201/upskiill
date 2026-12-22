@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton builds relationships across Njangi Pay.',
+    scenario: 'Clinton builds relationships across Penny Pay.',
     items: [
       {
         kind: 'orderLines',

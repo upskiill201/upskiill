@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 6 — One neighbour is fragile: Rita and Obi, and why asking three is safer. */
+/** Chapter 3 · Lesson 6 — One neighbour is fragile: Rita and Oli, and why asking three is safer. */
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'One neighbour is fragile',
-  summary: 'Rita\'s nearest neighbour is Obi, the one patient in the notebook who missed for an unusual reason. So the predictor said Rita would miss. She came. Halima looks at Rita\'s next two neighbours and sees a different story.',
+  summary: 'Rita\'s nearest neighbour is Oli, the one patient in the notebook who missed for an unusual reason. So the predictor said Rita would miss. She came. Yasmin looks at Rita\'s next two neighbours and sees a different story.',
   minutes: 11,
   outcomes: [
     'Explain why one neighbour can mislead',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Rita: one neighbour vs three',
       before: {
         label: 'Ask 1 neighbour',
-        text: 'Nearest: Obi (3.61 away), missed.\nPrediction: "likely to miss".\nRita came. Wrong.\nObi was the notebook\'s odd one out: a short wait, but he lives far away.',
+        text: 'Nearest: Oli (3.61 away), missed.\nPrediction: "likely to miss".\nRita came. Wrong.\nOli was the notebook\'s odd one out: a short wait, but he lives far away.',
       },
       after: {
         label: 'Ask 3 neighbours',
-        text: 'Obi (3.61): missed.\nKelechi (11.05): came.\nMusa (12.04): came.\n1 of 3 missed, so "likely to come".\nRita came. Right.',
+        text: 'Oli (3.61): missed.\nKelsey (11.05): came.\nMilo (12.04): came.\n1 of 3 missed, so "likely to come".\nRita came. Right.',
       },
       notes: [
         'One neighbour copies whatever that one patient did, odd reasons and all.',
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Count the right ones',
-      caption: 'Predictions (1 = miss) against what really happened, for Kunle, Rita, Sade and Yemi.',
+      caption: 'Predictions (1 = miss) against what really happened, for Kenji, Rita, Sara and Yuri.',
       code: 'predicted = [0, 1, 0, 0]   # one neighbour each\nactual = [1, 0, 0, 1]\n\nright = 0\nfor i in range(4):\n    if predicted[i] == actual[i]:\n        right = right + 1\nprint(right, "of 4")\n',
       challenge: 'With three neighbours the predictions are [1, 0, 0, 0]. How many are right?',
     },
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why did the one-neighbour predictor get Rita wrong?',
         options: [
-          { text: 'The distance formula failed', why: 'Obi really was her most similar patient. He just wasn\'t typical.' },
-          { text: 'Her single nearest neighbour, Obi, was unusual' },
+          { text: 'The distance formula failed', why: 'Oli really was her most similar patient. He just wasn\'t typical.' },
+          { text: 'Her single nearest neighbour, Oli, was unusual' },
           { text: 'Rita has no neighbours', why: 'She has twelve; the nearest happened to be the odd one.' },
         ],
         answer: 1,
@@ -66,9 +66,9 @@ const lesson: OriginalLesson = {
         prompt: 'Rita\'s 3 nearest neighbours: who missed and who came?',
         groups: ['Missed', 'Came'],
         items: [
-          { text: 'Obi', group: 0 },
-          { text: 'Kelechi', group: 1 },
-          { text: 'Musa', group: 1 },
+          { text: 'Oli', group: 0 },
+          { text: 'Kelsey', group: 1 },
+          { text: 'Milo', group: 1 },
         ],
       },
       {
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'If 3 is better than 1, isn\'t 12 better than 3?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Not necessarily. With all 12, everyone gets the same answer: whatever most of the notebook did. Lesson 8.' },
           { text: 'Yes, always ask everyone.', why: 'Then the prediction never changes from patient to patient.' },
@@ -141,12 +141,12 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Obi was the odd one out who misled the predictor. Is there an "Obi" in your experience: one memorable case that shaped what you expect of everyone?',
+    prompt: 'Oli was the odd one out who misled the predictor. Is there an "Oli" in your experience: one memorable case that shaped what you expect of everyone?',
     starters: ['One case that stuck with me...', 'It made me expect...'],
   },
   deepen: {
     title: 'Noise',
-    summary: 'Unusual examples like Obi are called noise: real, but not typical. Asking more neighbours smooths noise out. Asking too many smooths out the real patterns too.',
+    summary: 'Unusual examples like Oli are called noise: real, but not typical. Asking more neighbours smooths noise out. Asking too many smooths out the real patterns too.',
   },
   notes: 'Rita (6, 16) nearest: Obi 3.61 (missed), Kelechi 11.05 (came), Musa 12.04 (came). 1-NN predictions [0,1,0,0] vs actual [1,0,0,1]: 1 right. 3-NN [1,0,0,0]: 3 right.',
 };

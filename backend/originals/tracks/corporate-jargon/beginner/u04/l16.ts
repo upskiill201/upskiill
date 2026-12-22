@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s email to Felix. Which phrase will sting?',
+        prompt: 'Yuna\'s email to Felix. Which phrase will sting?',
         lines: [
           'Hi Felix,',
           'As per my last three emails, the printer is still broken.',

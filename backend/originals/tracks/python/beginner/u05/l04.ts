@@ -32,8 +32,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Who gets thanked?',
-      caption: 'paid is 15000. Move the thank-you line in and out and watch what changes.',
-      code: 'SHARE = 30000\npaid = 15000\n\nif paid >= SHARE:\n    print("Paid in full")\nprint("Thank you!")\n',
+      caption: 'paid is 150. Move the thank-you line in and out and watch what changes.',
+      code: 'SHARE = 300\npaid = 150\n\nif paid >= SHARE:\n    print("Paid in full")\nprint("Thank you!")\n',
       challenge: 'Indent print("Thank you!") by 4 spaces and run it again.',
     },
   ],
@@ -43,8 +43,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'paid = 15000. What does this print?',
-        code: 'if paid >= 30000:\n    print("Paid")\n    print("Thanks")',
+        prompt: 'paid = 150. What does this print?',
+        code: 'if paid >= 300:\n    print("Paid")\n    print("Thanks")',
         language: 'python',
         options: [
           { text: 'Thanks', why: 'Both lines are indented: both are skipped.' },
@@ -55,9 +55,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Fix the indentation so only people who paid get thanked. paid is 15000, so only Checked should print',
-        starter: 'SHARE = 30000\npaid = 15000\nif paid >= SHARE:\n    print("Paid in full")\nprint("Thank you!")\nprint("Checked")\n',
-        solution: 'SHARE = 30000\npaid = 15000\nif paid >= SHARE:\n    print("Paid in full")\n    print("Thank you!")\nprint("Checked")\n',
+        prompt: 'Fix the indentation so only people who paid get thanked. paid is 150, so only Checked should print',
+        starter: 'SHARE = 300\npaid = 150\nif paid >= SHARE:\n    print("Paid in full")\nprint("Thank you!")\nprint("Checked")\n',
+        solution: 'SHARE = 300\npaid = 150\nif paid >= SHARE:\n    print("Paid in full")\n    print("Thank you!")\nprint("Checked")\n',
         hint: 'Indent the thank-you line by 4 spaces.',
         checks: [
           { message: 'Print only Checked for a short payment', outputEquals: 'Checked' },
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line is an IndentationError?',
         language: 'python',
-        lines: ['if paid >= 30000:', '    print("Paid")', '   print("Thanks")'],
+        lines: ['if paid >= 300:', '    print("Paid")', '   print("Thanks")'],
         bug: 2,
         fix: '    print("Thanks")',
         explanation: 'Three spaces doesn\'t match the block\'s four.',
@@ -87,8 +87,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print "Checked" for everyone, after the if',
-        starter: 'paid = 15000\nif paid >= 30000:\n    print("Paid in full")\n',
-        solution: 'paid = 15000\nif paid >= 30000:\n    print("Paid in full")\nprint("Checked")\n',
+        starter: 'paid = 150\nif paid >= 300:\n    print("Paid in full")\n',
+        solution: 'paid = 150\nif paid >= 300:\n    print("Paid in full")\nprint("Checked")\n',
         hint: 'An unindented print after the block.',
         checks: [{ message: 'Print Checked', outputEquals: 'Checked' }],
       },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Order it so only payers are thanked, and everyone is checked.',
         language: 'python',
-        lines: ['if paid >= 30000:', '    print("Paid in full")', '    print("Thank you!")', 'print("Checked")'],
+        lines: ['if paid >= 300:', '    print("Paid in full")', '    print("Thank you!")', 'print("Checked")'],
       },
       {
         kind: 'matchPairs',

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Running a room you don\'t own',
-  summary: 'Sunday night. Tomorrow Remi runs a workshop with five people from five teams, plus Brian, who is senior to everyone. Remi is the most junior person in the room, and he\'s in charge of it. Tey sends him something to read on the matatu.',
+  summary: 'Sunday night. Tomorrow Remi runs a workshop with five people from five teams, plus Brian, who is senior to everyone. Remi is the most junior person in the room, and he\'s in charge of it. Tey sends him something to read on the bus.',
   minutes: 12,
   outcomes: [
     'Run a meeting where you\'re not the most senior person',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The matatu, reading about meetings.',
+    scenario: 'The bus, reading about meetings.',
     items: [
       {
         kind: 'mcq',

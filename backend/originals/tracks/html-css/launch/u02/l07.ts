@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Blinking text and Flash',
-  summary: 'Miracle shows Kofi a screenshot of a 1990s website: blinking words, scrolling banners, a spinning envelope. "We\'ve always wanted the web to move," she says. "We just got better at it."',
+  summary: 'Miracle shows Niko a screenshot of a 1990s website: blinking words, scrolling banners, a spinning envelope. "We\'ve always wanted the web to move," she says. "We just got better at it."',
   minutes: 12,
   outcomes: ['Describe how early websites added motion', 'Explain why Flash disappeared', 'Explain where CSS transitions and animations came from'],
   learn: [

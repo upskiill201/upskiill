@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 5 · Lesson 1. Story: Emeka wants new trucks. Trucks are the long routes. Correlation isn't causation. */
+/** Chapter 5 · Lesson 1. Story: Enzo wants new trucks. Trucks are the long routes. Correlation isn't causation. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The truck theory',
-  summary: 'Kamau week. Monday. Emeka has a quote for six new trucks: "Trucks are late 57% of the time. New trucks, problem solved." Zanele checks one thing first: which deliveries go by truck?',
+  summary: 'Berg week. Monday. Enzo has a quote for six new trucks: "Trucks are late 57% of the time. New trucks, problem solved." Yuna checks one thing first: which deliveries go by truck?',
   minutes: 12,
   outcomes: [
     'Explain why correlation isn\'t causation',
@@ -19,10 +19,10 @@ const lesson: OriginalLesson = {
         { speaker: 'emeka', text: 'I\'ve got a quote for six new trucks. Trucks are late 57% of the time, vans 26%. New trucks, problem solved.' },
         { speaker: 'zanele', text: 'Which deliveries go by truck?' },
         { speaker: 'emeka', text: 'The long ones. Anything over 250 km. Vans can\'t do those.' },
-        { speaker: 'zanele', text: 'So "truck" and "long route" are the same 108 deliveries. A brand-new truck still has to drive 488 km to Nairobi.' },
+        { speaker: 'zanele', text: 'So "truck" and "long route" are the same 108 deliveries. A brand-new truck still has to drive 488 km to Toronto.' },
       ],
       choice: {
-        prompt: 'How should Zanele test the truck theory?',
+        prompt: 'How should Yuna test the truck theory?',
         options: [
           {
             text: 'Check whether trucks and long routes are exactly the same deliveries.',
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Ice cream and drownings', 'Hot weather'],
           ['Trucks and late deliveries', 'Distance'],
-          ['Baraka and late deliveries', 'Long routes'],
+          ['Benito and late deliveries', 'Long routes'],
         ],
       },
       {
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emeka',
         message: 'So the trucks are fine?',
-        prompt: 'Zanele\'s most honest reply?',
+        prompt: 'Yuna\'s most honest reply?',
         options: [
           { text: 'They\'re perfect.', why: 'The data can\'t say that either.' },
           { text: 'They\'re the worst vehicle.', why: 'That\'s the correlation talking, not the cause.' },
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which step in Emeka\'s reasoning is wrong?',
+        prompt: 'Which step in Enzo\'s reasoning is wrong?',
         lines: ['Trucks are late 57% of the time.', 'Vans are late 26% of the time.', 'So trucks cause late deliveries.'],
         bug: 2,
         fix: 'Trucks do the long routes, and long routes are late more often.',
@@ -163,7 +163,7 @@ const lesson: OriginalLesson = {
     title: 'Crosstab',
     summary: 'pd.crosstab(a, b) counts every combination of two columns. Try pd.crosstab(df["depot"], df["day"]) in the Try it card.',
   },
-  notes: 'deliveries_clean.csv: Truck 108 trips, late 0.565; vehicle == Truck exactly when distance_km > 250 (teyro_datasets.py rule), so (truck == long).all() is True. Short routes: Van 0.26 (213), Motorbike 0.24 (79). Ice cream and drownings: standard confounding example (hot weather). Emeka\'s quote is a story beat.',
+  notes: 'deliveries_clean.csv: Truck 108 trips, late 0.565; vehicle == Truck exactly when distance_km > 250 (teyro_datasets.py rule), so (truck == long).all() is True. Short routes: Van 0.26 (213), Motorbike 0.24 (79). Ice cream and drownings: standard confounding example (hot weather). Enzo\'s quote is a story beat.',
 };
 
 export default lesson;

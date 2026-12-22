@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Which rule wins?',
-  summary: 'Kofi has two rules for the same heading: one says orange, one says white. The heading is white, and he has no idea why. Tey explains the "cascade" in CSS\'s name, in three simple rules.',
+  summary: 'Niko has two rules for the same heading: one says orange, one says white. The heading is white, and he has no idea why. Tey explains the "cascade" in CSS\'s name, in three simple rules.',
   minutes: 11,
   outcomes: ['Predict which of two rules wins', 'Explain why a more specific rule beats a general one', 'Explain inheritance from body'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'When two rules disagree about the same thing, CSS needs a way to pick. Rule one: if they\'re equally specific, the later one wins. Kofi has h1 { color: orange; } at the top and h1 { color: white; } further down. Which wins?',
+          tey: 'When two rules disagree about the same thing, CSS needs a way to pick. Rule one: if they\'re equally specific, the later one wins. Niko has h1 { color: orange; } at the top and h1 { color: white; } further down. Which wins?',
           replies: ['The white one', 'The orange one'],
         },
         {
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The later rule wins',
       caption: 'Two rules for h1. Run it, then swap their order and run again.',
-      code: '<style>\n  h1 { color: orange; }\n  h1 { color: white; background-color: black; }\n</style>\n<h1>Mensah Beats</h1>\n',
+      code: '<style>\n  h1 { color: orange; }\n  h1 { color: white; background-color: black; }\n</style>\n<h1>Mendes Beats</h1>\n',
       challenge: 'Move the orange rule below the white one. What colour is the heading now?',
     },
     {
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s heading won\'t turn orange.',
+    scenario: 'Niko\'s heading won\'t turn orange.',
     items: [
       {
         kind: 'mcq',
@@ -59,9 +59,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Fix Kofi\'s heading: it should be orange. Move or remove the rule that wins',
-        starter: '<style>\n  h1 { color: orange; }\n  h1 { color: white; }\n</style>\n<h1>Mensah Beats</h1>\n',
-        solution: '<style>\n  h1 { color: orange; }\n</style>\n<h1>Mensah Beats</h1>\n',
+        prompt: 'Fix Niko\'s heading: it should be orange. Move or remove the rule that wins',
+        starter: '<style>\n  h1 { color: orange; }\n  h1 { color: white; }\n</style>\n<h1>Mendes Beats</h1>\n',
+        solution: '<style>\n  h1 { color: orange; }\n</style>\n<h1>Mendes Beats</h1>\n',
         hint: 'The later white rule wins. Delete it, or move the orange rule below it.',
         checks: [
           { message: 'The heading is orange', dom: { selector: 'h1', style: 'color', styleValue: 'orange' } },

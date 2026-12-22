@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Next time you ask someone senior for help, say what you tried first, and ask one specific question. Then show them you used the answer.',
   },
-  notes: 'Paul Tabi (CastId paul) is course-only cast. Common workplace advice.',
+  notes: 'Paul Tate (CastId paul) is course-only cast. Common workplace advice.',
 };
 
 export default lesson;

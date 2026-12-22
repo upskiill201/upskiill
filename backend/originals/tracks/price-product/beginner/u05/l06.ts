@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'September against November',
-      html: '<p>David\'s two columns:</p><table><tr><th></th><th>September (old prices)</th><th>November (card v4)</th></tr><tr><td>Bags</td><td>80</td><td>92</td></tr><tr><td>Margin</td><td>30,000 FCFA</td><td>about 60,000 FCFA</td></tr><tr><td>Hours Clinton worked</td><td>48</td><td>52</td></tr><tr><td>Margin per hour</td><td>625 FCFA</td><td>about 1,154 FCFA</td></tr><tr><td>Regulars still using WashDay</td><td>10 of 10</td><td>9 of 10</td></tr><tr><td>Saturday Plan members</td><td>0</td><td>6</td></tr><tr><td>Complaints</td><td>several, about late bags</td><td>3, all about price</td></tr></table><p>Three things to notice:</p><ul><li><strong>Margin almost doubled</strong>, with only 4 more hours of work. Margin per hour is the number that tells Clinton if his week is worth it.</li><li><strong>He lost one regular</strong>, and kept nine. The loyalty offer worked.</li><li><strong>The complaints changed.</strong> Nobody complains about late bags any more, because Auntie Bih takes the overflow. Three people said the price is high. That\'s expected, and worth watching, not panicking over.</li></ul><p>A price change "worked" when the business earns more for the effort, keeps most of its customers, and the people who stay are happy with what they get.</p>',
+      html: '<p>David\'s two columns:</p><table><tr><th></th><th>September (old prices)</th><th>November (card v4)</th></tr><tr><td>Bags</td><td>80</td><td>92</td></tr><tr><td>Margin</td><td>$300</td><td>about $600</td></tr><tr><td>Hours Clinton worked</td><td>48</td><td>52</td></tr><tr><td>Margin per hour</td><td>$6.25</td><td>about $11.54</td></tr><tr><td>Regulars still using WashDay</td><td>10 of 10</td><td>9 of 10</td></tr><tr><td>Saturday Plan members</td><td>0</td><td>6</td></tr><tr><td>Complaints</td><td>several, about late bags</td><td>3, all about price</td></tr></table><p>Three things to notice:</p><ul><li><strong>Margin almost doubled</strong>, with only 4 more hours of work. Margin per hour is the number that tells Clinton if his week is worth it.</li><li><strong>He lost one regular</strong>, and kept nine. The loyalty offer worked.</li><li><strong>The complaints changed.</strong> Nobody complains about late bags any more, because Aunt Bea takes the overflow. Three people said the price is high. That\'s expected, and worth watching, not panicking over.</li></ul><p>A price change "worked" when the business earns more for the effort, keeps most of its customers, and the people who stay are happy with what they get.</p>',
     },
     {
       kind: 'callout',
@@ -28,17 +28,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'September: 30,000 FCFA margin for 48 hours. What was the margin per hour, in FCFA?',
-        answers: ['625'],
+        prompt: 'September: $300 margin for 48 hours. What was the margin per hour, in dollars?',
+        answers: ['6.25', '$6.25'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'November: about 60,000 for 52 hours. Roughly what is the margin per hour now?',
+        prompt: 'November: about $600 for 52 hours. Roughly what is the margin per hour now?',
         options: [
-          { text: 'About 650 FCFA', why: 'Margin doubled; hours only rose by 4.' },
-          { text: 'About 2,000 FCFA', why: '60,000 ÷ 52 is about 1,154.' },
-          { text: 'About 1,150 FCFA' },
+          { text: 'About $6.50', why: 'Margin doubled; hours only rose by 4.' },
+          { text: 'About $20', why: '600 ÷ 52 is about 11.54.' },
+          { text: 'About $11.50' },
         ],
         answer: 2,
       },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Customers stopped caring', why: 'The service actually got better.' },
           { text: 'Clinton hid the messages', why: 'The cause was a real fix.' },
-          { text: 'Auntie Bih now takes the overflow, so no bag waits' },
+          { text: 'Aunt Bea now takes the overflow, so no bag waits' },
         ],
         answer: 2,
       },
@@ -102,8 +102,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Clinton\'s monthly review is the wrong conclusion?',
         lines: [
-          'Margin: about 60,000, up from 30,000.',
-          'Margin per hour: about 1,154, up from 625.',
+          'Margin: about $600, up from $300.',
+          'Margin per hour: about $11.54, up from $6.25.',
           '3 price complaints, so the new prices failed.',
           '9 of 10 regulars stayed; 6 joined the Plan.',
         ],

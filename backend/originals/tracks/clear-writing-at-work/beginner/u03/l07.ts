@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'One ask per message',
-  summary: 'Brian sends Zanele an email with seven questions. She answers three; he\'s annoyed about the other four. Tey explains why multiple asks get partial answers, and what to do when you really need several.',
+  summary: 'Brian sends Yuna an email with seven questions. She answers three; he\'s annoyed about the other four. Tey explains why multiple asks get partial answers, and what to do when you really need several.',
   minutes: 12,
   outcomes: [
     'Keep to one main ask per message',
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'You only answered three of my seven questions!',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: '"Your email was too long."', why: 'True, but answer him first.' },
           { text: '"Sorry, they were in different paragraphs. Here are all seven, numbered: 1. Yes. 2. Friday..."' },

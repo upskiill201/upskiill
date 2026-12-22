@@ -16,12 +16,12 @@ const lesson: OriginalLesson = {
           replies: ['One is towards, one is away'],
         },
         {
-          tey: 'Exactly. Interviewers trust stories about moving towards something. Clinton\'s could start with his mum\'s njangi: "I\'ve always cared most about who uses what I build."',
+          tey: 'Exactly. Interviewers trust stories about moving towards something. Clinton\'s could start with his mum\'s savings club: "I\'ve always cared most about who uses what I build."',
           replies: ['Then what?'],
         },
         {
-          tey: 'Then evidence: "This year I ran user research, wrote two specs, joined the Bafoussam workshop and drafted our offline priorities. Each time, that was the part of my week I looked forward to most." That\'s the energy audit, in one sentence.',
-          replies: ['And why stay at Njangi Pay?'],
+          tey: 'Then evidence: "This year I ran user research, wrote two specs, joined the Bend workshop and drafted our offline priorities. Each time, that was the part of my week I looked forward to most." That\'s the energy audit, in one sentence.',
+          replies: ['And why stay at Penny Pay?'],
         },
         {
           tey: 'End with why here: "I know our drivers and our system. I can start contributing in week one." And thank engineering: "I\'ll be a better PM because I\'ve built it." Never run down the role you\'re leaving.',
@@ -87,8 +87,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each story part to Clinton\'s line.',
         pairs: [
-          ['Thread from the past', 'Mum\'s njangi tracker'],
-          ['Evidence', 'Research, specs, Bafoussam'],
+          ['Thread from the past', 'Mum\'s club tracker'],
+          ['Evidence', 'Research, specs, Bend'],
           ['Why here', 'Contributing from week one'],
         ],
       },
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'What was Clinton\'s first project for his mum? A tracker for her ___. (one word)',
-        answers: ['njangi'],
+        answers: ['savings club'],
         placeholder: 'One word',
       },
       {

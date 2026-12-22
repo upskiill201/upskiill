@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"What did that change?"',
-  summary: 'Month three. Clinton is busy from 8am to 6pm: reviews, small fixes, three meetings a day. In his 1:1, he lists eleven things he did. Ngozi listens, then asks one question: "Which of those changed something for our drivers?" He can\'t answer.',
+  summary: 'Month three. Clinton is busy from 8am to 6pm: reviews, small fixes, three meetings a day. In his 1:1, he lists eleven things he did. Naomi listens, then asks one question: "Which of those changed something for our drivers?" He can\'t answer.',
   minutes: 11,
   outcomes: ['Tell being busy apart from being valuable', 'Connect your work to what your team is trying to achieve', 'Choose where to spend your time'],
   learn: [
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ngozi\'s question.',
+    scenario: 'Naomi\'s question.',
     items: [
       {
         kind: 'mcq',
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick Clinton\'s best follow-up question.',
         from: 'clinton',
-        message: 'What should I ask Ngozi after her question?',
+        message: 'What should I ask Naomi after her question?',
         options: [
           { text: '"So should I do more things?"', why: 'Ask about goals instead.' },
           { text: '"Was my list bad?"', why: 'Ask what matters most.' },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Ngozi\'s point.',
+        prompt: 'Complete Naomi\'s point.',
         template: 'Being [[1]] is easy. Being [[2]] means knowing what we\'re trying to change.',
         blanks: [['busy'], ['useful', 'valuable']],
         distractors: ['late', 'quiet', 'loud'],

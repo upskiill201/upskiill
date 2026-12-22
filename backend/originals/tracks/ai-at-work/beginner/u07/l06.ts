@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s summary table',
-      text: 'Weekly payments by market. Rows: Week 1 to Week 4. Columns: Makola, Kaneshie, Total. Week 4: Makola 412, Kaneshie 188, Total 600. Each number counts completed payments only.',
+      text: 'Weekly payments by market. Rows: Week 1 to Week 4. Columns: Union Market, Harbour Street, Total. Week 4: Union Market 412, Harbour Street 188, Total 600. Each number counts completed payments only.',
       hotspots: [
         { phrase: 'Weekly payments by market', note: 'The title says exactly what the table shows. Write it first.' },
         { phrase: 'Rows: Week 1 to Week 4', note: 'Time down the side makes trends easy to read.' },
-        { phrase: 'Columns: Makola, Kaneshie, Total', note: 'The comparison you care about across the top.' },
+        { phrase: 'Columns: Union Market, Harbour Street, Total', note: 'The comparison you care about across the top.' },
         { phrase: 'Total 600', note: 'Totals let readers check the parts add up.' },
         { phrase: 'completed payments only', note: 'Say what\'s counted. Failed payments would change the story.' },
       ],
@@ -56,14 +56,14 @@ const lesson: OriginalLesson = {
         groups: ['Rows', 'Columns'],
         items: [
           { text: 'Week 1', group: 0 },
-          { text: 'Makola', group: 1 },
+          { text: 'Union Market', group: 1 },
           { text: 'Week 4', group: 0 },
           { text: 'Total', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Week 4: Makola 412, Kaneshie 188. What\'s the total?',
+        prompt: 'Week 4: Union Market 412, Harbour Street 188. What\'s the total?',
         answers: ['600'],
         placeholder: 'A number',
       },
@@ -102,8 +102,8 @@ const lesson: OriginalLesson = {
         prompt: 'Which part of the table is a problem?',
         lines: [
           'Title: Weekly completed payments by market',
-          'Week 3: Makola 380, Kaneshie 170, Total 600',
-          'Week 4: Makola 412, Kaneshie 188, Total 600',
+          'Week 3: Union Market 380, Harbour Street 170, Total 600',
+          'Week 4: Union Market 412, Harbour Street 188, Total 600',
           'Note: completed payments only',
         ],
         bug: 1,
@@ -158,7 +158,7 @@ const lesson: OriginalLesson = {
     starters: ['The question:', 'Rows:', 'Columns:'],
   },
   deepen: { title: 'Try it today', summary: 'Ask AI how to build a pivot table for one question about your data. Check one cell.' },
-  notes: 'Kaneshie is a real market in Accra; figures fictional.',
+  notes: 'Markets and figures fictional.',
 };
 
 export default lesson;

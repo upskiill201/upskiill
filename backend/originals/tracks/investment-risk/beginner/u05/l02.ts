@@ -103,8 +103,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₹1,00,000 at 3% a month. How much is one month\'s promised payout?',
-        answers: ['3000', '3,000', '₹3,000', '₹3000'],
+        prompt: '$1,000 at 3% a month. How much is one month\'s promised payout?',
+        answers: ['30', '$30'],
         placeholder: 'A number',
       },
       {

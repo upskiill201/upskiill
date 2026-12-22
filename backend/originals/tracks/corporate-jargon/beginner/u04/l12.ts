@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 12. Chat with Tey: small talk at work — Mr Kamau sits at Remi's lunch table. */
+/** Chapter 4 · Lesson 12. Chat with Tey: small talk at work — Mr Berg sits at Remi's lunch table. */
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Small talk at work',
-  summary: 'Thursday, 1:00. The canteen is full. Mr Kamau, the CEO, sits down at the only free seat: opposite Remi. The last time they were alone, Remi said "Yo."',
+  summary: 'Thursday, 1:00. The canteen is full. Mr Berg, the CEO, sits down at the only free seat: opposite Remi. The last time they were alone, Remi said "Yo."',
   minutes: 12,
   outcomes: [
     'Start and keep up small talk with anyone, including senior people',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: "1:02 p.m. Mr Kamau puts down a plate of pilau. \"Mind if I join you?\" Remi's brain offers him two options: \"Yo\" and silence. Neither is great. What do you think he should say first?",
+          tey: "1:02 p.m. Mr Berg puts down a plate of pilau. \"Mind if I join you?\" Remi's brain offers him two options: \"Yo\" and silence. Neither is great. What do you think he should say first?",
           replies: ['"Of course, please."', '"Yo, sure."'],
         },
         {
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Mr Kamau asks, "What do you think of Brian?" What\'s the safe, honest answer?',
+        prompt: 'Mr Berg asks, "What do you think of Brian?" What\'s the safe, honest answer?',
         options: [
           { text: '"He\'s a great teacher. Though I needed a dictionary for the first week!"' },
           { text: '"He talks in jargon all day, it\'s exhausting."', why: 'Complaining about your manager to his boss, at lunch. No.' },
@@ -107,14 +107,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s small talk with Mr Kamau. Which line was a mistake?',
+        prompt: 'Yuna\'s small talk with Mr Berg. Which line was a mistake?',
         lines: [
-          'Did you have a good weekend, Mr Kamau?',
+          'Did you have a good weekend, Mr Berg?',
           'How much does a CEO earn, actually?',
-          'I went to Naivasha. It was beautiful.',
+          'I went to Barrie. It was beautiful.',
         ],
         bug: 1,
-        fix: 'Have you been to Naivasha?',
+        fix: 'Have you been to Barrie?',
         explanation: 'Salary is off the small-talk menu, especially with the CEO.',
       },
       {
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['My pleasure', 'Warm answer to thanks'],
           ['Let me find out', 'Upgrade of "I don\'t know"'],
-          ['Good morning, Mr Kamau', 'Formal greeting'],
+          ['Good morning, Mr Berg', 'Formal greeting'],
         ],
       },
       {
@@ -152,7 +152,7 @@ const lesson: OriginalLesson = {
     title: 'Three open questions',
     summary: 'Keep three open questions ready for any small talk: "How was your weekend?", "What are you working on at the moment?", "How did you get into this job?" They work with almost anyone.',
   },
-  notes: 'Small-talk guidance (safe vs sensitive topics, open questions) is general workplace etiquette; sensitive topics vary by culture but salary, politics, religion and gossip are widely advised against with senior colleagues. Mr Kamau\'s warehouse backstory feeds Chapter 12.',
+  notes: 'Small-talk guidance (safe vs sensitive topics, open questions) is general workplace etiquette; sensitive topics vary by culture but salary, politics, religion and gossip are widely advised against with senior colleagues. Mr Berg\'s warehouse backstory feeds Chapter 12.',
 };
 
 export default lesson;

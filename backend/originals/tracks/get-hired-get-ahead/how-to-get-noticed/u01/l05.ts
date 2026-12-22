@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 1 · Chapter 1 · Lesson 5 — Checkpoint 1, the last free lesson. Reviews lessons 1–4. Story beat: Mrs Ewane's quiz. */
+/** Level 1 · Chapter 1 · Lesson 5 — Checkpoint 1, the last free lesson. Reviews lessons 1–4. Story beat: Mrs Evans's quiz. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Mrs Ewane\'s quiz',
-  summary: 'Clinton books his first ever appointment at the careers office. Mrs Ewane, Head of Careers, doesn\'t say hello. She says, "Before we look at anything, five questions." Everything from your first four lessons, mixed together.',
+  title: 'Checkpoint: Mrs Evans\'s quiz',
+  summary: 'Clinton books his first ever appointment at the careers office. Mrs Evans, Head of Careers, doesn\'t say hello. She says, "Before we look at anything, five questions." Everything from your first four lessons, mixed together.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain what employers look for first', 'Sort technical, transferable and personal skills', 'Turn an everyday activity into a skill with a story'],
@@ -17,12 +17,12 @@ const lesson: OriginalLesson = {
         { speaker: 'ewane', text: 'Sit. Most students come here in their last week with a CV they wrote that morning. You\'re eight months early. I like you already. Now: five questions.' },
         { speaker: 'clinton', text: 'A quiz? I came for help with my CV.' },
         { speaker: 'ewane', text: 'A CV is just your skills, written down well. If you don\'t know your skills, I can\'t help your CV. Begin.' },
-        { speaker: 'tey', text: 'Mrs Ewane runs a tight ship. Let\'s see what stuck.' },
+        { speaker: 'tey', text: 'Mrs Evans runs a tight ship. Let\'s see what stuck.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Checkpoint 1: Mrs Ewane\'s five questions (and a few more).',
+    scenario: 'Checkpoint 1: Mrs Evans\'s five questions (and a few more).',
     items: [
       {
         kind: 'mcq',
@@ -52,9 +52,9 @@ const lesson: OriginalLesson = {
         from: 'ewane',
         message: 'Question three. A student tells me, "I have no experience." What do I say?',
         options: [
-          { text: '"Then come back when you do."', why: 'That\'s the "no experience" loop. Mrs Ewane breaks it.' },
+          { text: '"Then come back when you do."', why: 'That\'s the "no experience" loop. Mrs Evans breaks it.' },
           { text: '"Tell me where you spend your week, and what you do there."' },
-          { text: '"Make some up."', why: 'Mrs Ewane would throw you out of the office.' },
+          { text: '"Make some up."', why: 'Mrs Evans would throw you out of the office.' },
         ],
         answer: 1,
       },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Mrs Ewane asks, "What can you do?" Which answer gets a nod?',
+        prompt: 'Mrs Evans asks, "What can you do?" Which answer gets a nod?',
         options: [
           { text: '"I\'m a fast learner and very passionate."', why: 'Every student says it. No proof.' },
           { text: '"I don\'t really know yet."', why: 'You do know. You listed it last lesson.' },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Mrs Ewane\'s rule.',
+        prompt: 'Complete Mrs Evans\'s rule.',
         template: 'A CV is just your [[1]], written down [[2]].',
         blanks: [['skills'], ['well', 'clearly']],
         distractors: ['grades', 'quickly', 'hobbies'],
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write your answer to "So, what can you do?" in two sentences, with one real example. Say it out loud three times.',
   },
-  notes: 'Checkpoint 1 = last free lesson (playbook §3). Reviews l01–l04. Mrs Ewane (Head of Careers, University of Buea) is new and course-only. These Checkpoint questions double as Jump ahead / placement questions, so they cover the whole first quarter of the chapter.',
+  notes: 'Checkpoint 1 = last free lesson (playbook §3). Reviews l01–l04. Mrs Evans (Head of Careers, University of Eugene) is new and course-only. These Checkpoint questions double as Jump ahead / placement questions, so they cover the whole first quarter of the chapter.',
 };
 
 export default lesson;

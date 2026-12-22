@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Asking good questions',
-  summary: 'Clinton is stuck on how to store confirmations offline. Should he ask Mr Tamba straight away, or spend two days stuck on his own? Tey has a rule for exactly this.',
+  summary: 'Clinton is stuck on how to store confirmations offline. Should he ask Mr Tanner straight away, or spend two days stuck on his own? Tey has a rule for exactly this.',
   minutes: 11,
   outcomes: ['Decide when to ask for help', 'Ask with what you\'ve already tried', 'Batch small questions'],
   learn: [
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'I\'ve been stuck for two days but didn\'t want to bother Mr Tamba. Was that right?',
+        message: 'I\'ve been stuck for two days but didn\'t want to bother Mr Tanner. Was that right?',
         options: [
           { text: 'Yes, never bother your supervisor.', why: 'Two days stuck costs far more than one question.' },
           { text: 'I\'ll keep going alone for a week.', why: 'Ask now.' },

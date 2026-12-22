@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: plain words',
-  summary: 'Know your reader, why plain works, the swap list and active voice. A quick check before Zanele rewrites Brian\'s notice.',
+  summary: 'Know your reader, why plain works, the swap list and active voice. A quick check before Yuna rewrites Brian\'s notice.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Swap jargon for plain words', 'Write active, short sentences'],
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         prompt: 'Active or passive?',
         groups: ['Active', 'Passive'],
         items: [
-          { text: '"Emeka sent the data."', group: 0 },
+          { text: '"Enzo sent the data."', group: 0 },
           { text: '"The data was sent."', group: 1 },
           { text: '"We decided to open Saturdays."', group: 0 },
           { text: '"It was decided."', group: 1 },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'Why rewrite my notice? It\'s very comprehensive.',
-        prompt: "Zanele's best reply?",
+        prompt: "Yuna's best reply?",
         options: [
           { text: 'It is. I\'d like the drivers to understand it on their phones in one read, so I\'ve put dates, pay and contacts first in plain words. Can I show you?' },
           { text: 'Because nobody understands you.', why: 'Kind and specific works better.' },
@@ -81,13 +81,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in this sentence list hides the doer?',
         lines: [
-          'Mrs Mwangi will send rotas.',
+          'Mrs Martin will send rotas.',
           'Drivers will be paid time and a half.',
           'It has been decided by stakeholders that this is optimal.',
-          'Call Mrs Mwangi with questions.',
+          'Call Mrs Martin with questions.',
         ],
         bug: 2,
-        fix: 'Mr Kamau decided to open on Saturdays.',
+        fix: 'Mr Berg decided to open on Saturdays.',
         explanation: 'Who are "stakeholders"? Name the decision-maker.',
       },
       {

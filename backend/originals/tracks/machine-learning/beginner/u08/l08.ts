@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Weekday can be a feature, because weekdays repeat.',
           isFact: true,
-          explain: 'Fact. Next Monday is still a Monday. Bisi said Mondays were bad before anyone looked: 20.5% of Monday bookings missed.',
+          explain: 'Fact. Next Monday is still a Monday. Beth said Mondays were bad before anyone looked: 20.5% of Monday bookings missed.',
         },
         {
           text: 'If Saturday has the highest no-show rate, add a Saturday flag.',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Add every day that looks bad.', why: 'That\'s data dredging.' },
           { text: 'Weekdays can\'t matter.', why: 'They can; the question is how we found it.' },
-          { text: 'You found Saturday by searching six days for the worst. One will always look worst. Bisi\'s Monday hunch came first; that\'s the one we test.' },
+          { text: 'You found Saturday by searching six days for the worst. One will always look worst. Beth\'s Monday hunch came first; that\'s the one we test.' },
         ],
         answer: 2,
       },
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Which weekday did Bisi say was bad, before anyone looked?',
+        prompt: 'Which weekday did Beth say was bad, before anyone looked?',
         answers: ['Monday', 'Mon', 'monday'],
         placeholder: 'A day',
       },

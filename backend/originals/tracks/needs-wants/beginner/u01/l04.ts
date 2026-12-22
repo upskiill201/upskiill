@@ -18,9 +18,9 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Pick two months', body: 'One before the change, one after. Ada: the month before her raise, and last month.' },
         { title: '2. Use the same categories for both', body: 'Transport, food, phone, fitness, subscriptions, clothes, savings, and so on. Same list, two columns.' },
-        { title: '3. Fill each column from your history', body: 'Bank and mobile money history, plus card statements. Round to the nearest ₦1,000.' },
-        { title: '4. Subtract', body: 'After minus before, for every line. Ada: transport +₦35,000, food +₦25,000, phone +₦20,000 (new), gym +₦12,000 (new), subscriptions +₦8,000, savings −₦40,000.' },
-        { title: '5. Check it adds up', body: 'The increases (₦100,000) should equal the raise (₦60,000) plus the drop in saving (₦40,000). If they don\'t, something is missing.' },
+        { title: '3. Fill each column from your history', body: 'Bank and payment app history, plus card statements. Round to the nearest $10.' },
+        { title: '4. Subtract', body: 'After minus before, for every line. Ada: transport +$350, food +$250, phone +$200 (new), gym +$120 (new), subscriptions +$80, savings −$400.' },
+        { title: '5. Check it adds up', body: 'The increases ($1,000) should equal the raise ($600) plus the drop in saving ($400). If they don\'t, something is missing.' },
         { title: '6. List the growers, biggest first', body: 'This is your creep list. Ada\'s: transport, food, phone, gym, subscriptions.' },
       ],
     },
@@ -40,23 +40,23 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Transport: ₦40,000 before, ₦75,000 after. How much did it grow?',
-        answers: ['35000', '35,000', '₦35,000', '₦35000'],
+        prompt: 'Transport: $400 before, $750 after. How much did it grow?',
+        answers: ['350', '$350'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Add the growers: 35,000 + 25,000 + 20,000 + 12,000 + 8,000.',
-        answers: ['100000', '100,000', '₦100,000', '₦100000'],
+        prompt: 'Add the growers: 350 + 250 + 200 + 120 + 80.',
+        answers: ['1000', '1,000', '$1,000', '$1000'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Increases ₦100,000 = raise ₦60,000 + ... what?',
+        prompt: 'Increases $1,000 = raise $600 + ... what?',
         options: [
           { text: 'A loan', why: 'Her numbers add up without one.' },
-          { text: 'Nothing; it doesn\'t add up', why: '60,000 + 40,000 = 100,000.' },
-          { text: 'The ₦40,000 drop in saving' },
+          { text: 'Nothing; it doesn\'t add up', why: '600 + 400 = 1,000.' },
+          { text: 'The $400 drop in saving' },
         ],
         answer: 2,
       },
@@ -95,9 +95,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which step will give Ada the wrong answer?',
         lines: [
-          'Use my real bank and mobile money history.',
+          'Use my real bank and payment app history.',
           'Use different categories for each month.',
-          'Round to the nearest ₦1,000.',
+          'Round to the nearest $10.',
         ],
         bug: 1,
         fix: 'Use the same categories for both months.',
@@ -107,10 +107,10 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each grower to how much it grew.',
         pairs: [
-          ['Transport', '+₦35,000'],
-          ['Food', '+₦25,000'],
-          ['Phone', '+₦20,000'],
-          ['Gym', '+₦12,000'],
+          ['Transport', '+$350'],
+          ['Food', '+$250'],
+          ['Phone', '+$200'],
+          ['Gym', '+$120'],
         ],
       },
       {
@@ -131,9 +131,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'The phone instalment',
-    summary: 'Monthly instalments count as spending every month until they end. Ada\'s ₦20,000 phone plan runs 12 months: ₦240,000 in total. Always write instalments as lines, not as one past purchase.',
+    summary: 'Monthly instalments count as spending every month until they end. Ada\'s $200 phone plan runs 12 months: $2,400 in total. Always write instalments as lines, not as one past purchase.',
   },
-  notes: 'Running numbers (needs-wants.ts): creep +100,000 = raise 60,000 + savings drop 40,000. Phone instalment ₦20,000 × 12 months = ₦240,000.',
+  notes: 'Running numbers (needs-wants.ts): creep +100,000 = raise 60,000 + savings drop 40,000. Phone instalment $200 × 12 months = $2,400.',
 };
 
 export default lesson;

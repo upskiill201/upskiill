@@ -11,7 +11,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Tap each line of Clinton\'s email',
-      text: 'Subject: Acceptance, Graduate Developer, Offline Team\nHi Brenda,\nThank you again. I\'m delighted to accept the Graduate Developer role on the offline team.\nTo confirm what we agreed: 315,000 XAF per month, a salary review after probation, and a start date two weeks after graduation.\nCould you let me know the next steps, and whether there\'s anything I should prepare before day one?\nI can\'t wait to start. Clinton',
+      text: 'Subject: Acceptance, Graduate Developer, Offline Team\nHi Brenda,\nThank you again. I\'m delighted to accept the Graduate Developer role on the offline team.\nTo confirm what we agreed: 3,150 per month, a salary review after probation, and a start date two weeks after graduation.\nCould you let me know the next steps, and whether there\'s anything I should prepare before day one?\nI can\'t wait to start. Clinton',
       hotspots: [
         { phrase: 'Subject: Acceptance, Graduate Developer, Offline Team', note: 'Clear and findable. HR and Brenda will both search for this.' },
         { phrase: 'I\'m delighted to accept', note: 'The yes, in writing. No room for confusion.' },
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         prompt: 'Confirm in the email, or not needed?',
         groups: ['Confirm', 'Not needed'],
         items: [
-          { text: 'Salary: 315,000', group: 0 },
+          { text: 'Salary: 3,150', group: 0 },
           { text: 'Review after probation', group: 0 },
           { text: 'Start date', group: 0 },
           { text: 'What he had for breakfast', group: 1 },
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the missing piece.',
-        lines: ['I\'m delighted to accept.', 'Salary: 315,000 and a start two weeks after graduation.', '(no mention of the review after probation)'],
+        lines: ['I\'m delighted to accept.', 'Salary: 3,150 and a start two weeks after graduation.', '(no mention of the review after probation)'],
         bug: 2,
         explanation: 'The part he negotiated must be written down too.',
       },

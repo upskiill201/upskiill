@@ -1,12 +1,5 @@
 import { RenderedEmail } from '../../types';
-import {
-  clip,
-  ctaButton,
-  escapeHtml,
-  paragraph,
-  renderLayout,
-  safeName,
-} from '../shared';
+import { clip, ctaButton, escapeHtml, lessonCard, paragraph, renderEmail, safeName } from '../shared';
 
 export interface NewStudentEmailData {
   firstName: string;
@@ -15,23 +8,21 @@ export interface NewStudentEmailData {
   studioUrl: string;
 }
 
-export function renderNewStudentEmail(
-  data: NewStudentEmailData,
-): RenderedEmail {
-  const name = safeName(data.firstName);
-  const courseName = escapeHtml(clip(data.courseName));
-
-  const bodyHtml = `
-    ${paragraph(`Someone just joined your course, ${name}.`)}
-    ${paragraph(`<strong>${courseName}</strong> now has <strong>${data.studentsCount}</strong> ${data.studentsCount === 1 ? 'learner' : 'learners'}.`)}
-    ${ctaButton('Open Creator Studio', data.studioUrl)}
-  `;
-
-  return {
+export function renderNewStudentEmail(data: NewStudentEmailData): RenderedEmail {
+  return renderEmail({
     subject: 'Someone just joined your course',
-    html: renderLayout({
-      bodyHtml,
-      preheader: `New student in ${data.courseName}`,
-    }),
-  };
+    preheader: `A new learner in ${data.courseName}`,
+    scene: 'studio',
+    headline: `Someone just joined your course, ${safeName(data.firstName)}`,
+    bodyHtml: `
+      ${lessonCard({
+        label: 'Your course',
+        title: escapeHtml(clip(data.courseName)),
+        sub: `${data.studentsCount} ${data.studentsCount === 1 ? 'learner' : 'learners'} so far`,
+        icon: 'friends',
+      })}
+      ${paragraph('A hello from you in the community goes a long way with somebody new.')}
+      ${ctaButton('Open Creator Studio', data.studioUrl)}
+    `,
+  });
 }

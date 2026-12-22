@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Who wrote The First 90 Days, and when?',
         options: [
-          { text: 'Ngozi Bate, 2020', why: 'She\'s Clinton\'s manager. It was Michael D. Watkins, 2003.' },
+          { text: 'Naomi Bates, 2020', why: 'She\'s Clinton\'s manager. It was Michael D. Watkins, 2003.' },
           { text: 'Michael D. Watkins, 2003' },
           { text: 'Nobody knows', why: 'Michael D. Watkins, 2003.' },
         ],

@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Arjun\'s risk map v5',
-      text: 'POTS: Appa\'s operation (paid). Emergency fund ₹3,60,000, safe. Home deposit ₹3,00,000, getting safer yearly. Long term ₹4,40,000 plus ₹15,000 a month, spread broadly, low fees, regulated, rebalanced every January. FIRST QUESTIONS: How far could it fall? Could it go to zero? How fast can I get out? RED FLAGS: guaranteed high returns. "No risk". Not on the official list. Recruitment bonuses. Lock-ins with vague exits. Urgency. MY BUGS: FOMO, so 24-hour rule. Loss aversion, so no chasing. Overconfidence, so check the base rate. FAMILY RULE: big decisions wait 24 hours and get a second opinion. IF SCAMMED: report to 1930, tell the bank, keep evidence, ignore recovery offers.',
+      text: 'POTS: Appa\'s operation (paid). Emergency fund $3,600, safe. Home deposit $3,000, getting safer yearly. Long term $4,400 plus $150 a month, spread broadly, low fees, regulated, rebalanced every January. FIRST QUESTIONS: How far could it fall? Could it go to zero? How fast can I get out? RED FLAGS: guaranteed high returns. "No risk". Not on the official list. Recruitment bonuses. Lock-ins with vague exits. Urgency. MY BUGS: FOMO, so 24-hour rule. Loss aversion, so no chasing. Overconfidence, so check the base rate. FAMILY RULE: big decisions wait 24 hours and get a second opinion. IF SCAMMED: report to 1930, tell the bank, keep evidence, ignore recovery offers.',
       hotspots: [
         { phrase: 'Appa\'s operation (paid)', note: 'Chapter 3\'s pots, working exactly as planned.' },
         { phrase: 'spread broadly, low fees, regulated, rebalanced every January', note: 'Chapter 4 in one line.' },
         { phrase: 'How far could it fall? Could it go to zero? How fast can I get out?', note: 'The sticky note from Chapter 1, still above his desk.' },
         { phrase: 'Recruitment bonuses', note: 'The sign that new money is what keeps it alive.' },
         { phrase: 'FOMO, so 24-hour rule', note: 'Debugging his own head, the way he debugs code.' },
-        { phrase: 'big decisions wait 24 hours and get a second opinion', note: 'Agreed with Amma and Appa after the temple-friend call.' },
+        { phrase: 'big decisions wait 24 hours and get a second opinion', note: 'Agreed with Anna and Appa after the temple-friend call.' },
         { phrase: 'report to 1930', note: 'India\'s national cyber-fraud helpline. Use your country\'s equivalent.' },
       ],
     },
@@ -87,8 +87,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Total in the emergency fund, home deposit and long-term pots: ₹3,60,000 + ₹3,00,000 + ₹4,40,000?',
-        answers: ['1100000', '11,00,000', '1,100,000', '₹11,00,000'],
+        prompt: 'Total in the emergency fund, home deposit and long-term pots: $3,600 + $3,000 + $4,400?',
+        answers: ['11000', '11,000', '$11,000'],
         placeholder: 'A number',
       },
       {

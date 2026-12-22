@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14: filters, hybrid search, blind spots, vector databases. */
 
 const BUILD =
-  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]), occasion=r["occasion"])\n';
+  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]), occasion=r["occasion"])\n';
 
 const lesson: OriginalLesson = {
   key: 'l15',
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         groups: ['Meaning', 'Filter', 'Lookup'],
         items: [
           { text: 'something for my sister\'s big day', group: 0 },
-          { text: 'under ₹3,000', group: 1 },
+          { text: 'under $90', group: 1 },
           { text: 'P205', group: 2 },
           { text: 'only things in stock', group: 1 },
         ],
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line filters too late?',
         language: 'python',
-        lines: ['hits = store.search(q, k=3)', 'hits = [h for h in hits if h["price"] <= 5000 and h["in_stock"] == 1]', 'print(hits)'],
+        lines: ['hits = store.search(q, k=3)', 'hits = [h for h in hits if h["price"] <= 150 and h["in_stock"] == 1]', 'print(hits)'],
         bug: 0,
         fix: 'hits = store.search(q, k=len(store), where={"in_stock": 1})',
         explanation: 'Taking only 3 first can leave nothing after filtering.',

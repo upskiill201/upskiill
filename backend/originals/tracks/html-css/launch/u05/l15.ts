@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: it\'s up',
-  summary: 'Eight thirty. v2.0 is live, the smoke test passed, and the launch post is ready to send at midnight. Kofi can finally think about his set. Quick checkpoint.',
+  summary: 'Eight thirty. v2.0 is live, the smoke test passed, and the launch post is ready to send at midnight. Niko can finally think about his set. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Upload and smoke test a new version', 'Write an honest launch post', 'Plan updates with a changelog'],
@@ -24,9 +24,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Write the "What\'s new" box: an aside with aria-label "What\'s new", an h2 "New: Mensah Beats v2.0", and a link to book.html',
+        prompt: 'Write the "What\'s new" box: an aside with aria-label "What\'s new", an h2 "New: Mendes Beats v2.0", and a link to book.html',
         starter: '\n',
-        solution: '<aside aria-label="What\'s new">\n  <h2>New: Mensah Beats v2.0</h2>\n  <p><a href="book.html">Book Kofi for your event</a></p>\n</aside>\n',
+        solution: '<aside aria-label="What\'s new">\n  <h2>New: Mendes Beats v2.0</h2>\n  <p><a href="book.html">Book Niko for your event</a></p>\n</aside>\n',
         hint: '<aside aria-label="What\'s new"> ... </aside>',
         checks: [
           { message: 'A labelled aside', dom: { selector: 'aside[aria-label]', count: 1 } },

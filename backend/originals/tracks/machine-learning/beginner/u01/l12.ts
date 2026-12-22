@@ -4,11 +4,11 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'ML, AI and chatbots',
-  summary: 'Folake keeps saying "AI". Chidi keeps saying "it\'s just statistics". Emmanuel asks if they\'re building a chatbot. Halima needs to sort out the words before the board meeting.',
+  summary: 'Freya keeps saying "AI". Cyrus keeps saying "it\'s just statistics". Emmanuel asks if they\'re building a chatbot. Yasmin needs to sort out the words before the board meeting.',
   minutes: 10,
   outcomes: [
     'Explain how AI, machine learning and chatbots relate',
-    'Know what makes Halima\'s model different from a chatbot',
+    'Know what makes Yasmin\'s model different from a chatbot',
     'Use the words correctly with a non-technical boss',
   ],
   learn: [
@@ -20,13 +20,13 @@ const lesson: OriginalLesson = {
         text: 'Learned from: a huge amount of text.\nGuesses: the next words of a reply.\nSize: enormous; nobody can read its patterns.\nKnows about Afiya\'s patients: nothing, unless you tell it.',
       },
       after: {
-        label: 'Halima\'s no-show model',
+        label: 'Yasmin\'s no-show model',
         text: 'Learned from: Afiya\'s past appointments.\nGuesses: will this booking be missed?\nSize: small; you can see what drives it.\nKnows about Afiya\'s patients: only the patterns in their bookings.',
       },
       notes: [
         'AI (artificial intelligence) is the big umbrella: computers doing tasks that seem to need intelligence.',
         'Machine learning is one way to build AI: learn from examples. Most AI you meet today is built this way.',
-        'Chat AIs are very large ML models trained on text. Halima\'s model is a small ML model trained on bookings. Same family, very different jobs.',
+        'Chat AIs are very large ML models trained on text. Yasmin\'s model is a small ML model trained on bookings. Same family, very different jobs.',
       ],
     },
     {
@@ -65,8 +65,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'True of Halima\'s model, or of a chat AI?',
-        groups: ['Halima\'s model', 'A chat AI'],
+        prompt: 'True of Yasmin\'s model, or of a chat AI?',
+        groups: ['Yasmin\'s model', 'A chat AI'],
         items: [
           { text: 'Learned from Afiya\'s bookings', group: 0 },
           { text: 'Learned from huge amounts of text', group: 1 },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'So we\'re building a chatbot?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, like the famous ones.', why: 'Different job, different data, much smaller.' },
           { text: 'No. A small model that looks at a booking and guesses if it\'ll be missed. No chatting.' },
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which sentence in Folake\'s board draft is wrong?',
+        prompt: 'Which sentence in Freya\'s board draft is wrong?',
         lines: [
           'We are building a machine learning model.',
           'It learns from our past appointments.',
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Halima\'s board sentence.',
+        prompt: 'Yasmin\'s board sentence.',
         template: 'We built a [[1]] that flags bookings [[2]] to be missed.',
         blanks: [['model'], ['likely']],
         distractors: ['robot', 'certain'],
@@ -146,8 +146,8 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'How would you explain the difference between a chat AI and Halima\'s model to someone in your family, in one sentence?',
-    starters: ['A chat AI...', 'Halima\'s model...'],
+    prompt: 'How would you explain the difference between a chat AI and Yasmin\'s model to someone in your family, in one sentence?',
+    starters: ['A chat AI...', 'Yasmin\'s model...'],
   },
   deepen: {
     title: 'Not all AI learns',

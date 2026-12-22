@@ -3,15 +3,14 @@ import {
   clip,
   ctaButton,
   escapeHtml,
+  lessonCard,
+  note,
   paragraph,
-  renderLayout,
+  renderEmail,
   safeName,
-  smallMuted,
-  teySays,
-  teySignOff,
+  type EmailScene,
 } from '../shared';
 
-/** Days away at which a win-back email goes out. The last one is a goodbye. */
 /** Days away an email goes out: thick early, then easing off, never "the last". */
 export const INACTIVE_EMAIL_DAYS: readonly number[] = [
   1, 3, 5, 7, 10, 14, 21, 30, 45, 60, 75, 90, 120, 150, 180, 240, 300, 365,
@@ -36,19 +35,32 @@ export interface InactiveData extends BaseEmailData {
 export function renderInactiveEmail(data: InactiveData): RenderedEmail {
   const name = safeName(data.firstName);
   const course = data.courseName ? escapeHtml(clip(data.courseName)) : null;
-  const where = course
-    ? `<strong>${course}</strong>${data.courseProgressPct ? ` is ${data.courseProgressPct}% done` : ' is right where you left it'}`
-    : 'Your lessons are right where you left them';
-  const layout = (subject: string, preheader: string, bodyHtml: string) => ({
-    subject,
-    html: renderLayout({
-      bodyHtml,
+  /** Where they stopped, as the course card in the app. */
+  const card = course
+    ? lessonCard({
+        label: 'Right where you left it',
+        title: course,
+        sub: data.courseProgressPct ? undefined : 'Your place is saved',
+        progress: data.courseProgressPct || undefined,
+      })
+    : lessonCard({ label: 'Right where you left it', title: 'Your next lesson', sub: 'Your place is saved' });
+  const best =
+    data.longestStreak >= 3
+      ? note('amber', `Your best streak: ${data.longestStreak} days`, 'That person is still in there.')
+      : '';
+  const layout = (subject: string, preheader: string, headline: string, bodyHtml: string, scene: EmailScene = 'missing') =>
+    renderEmail({
+      subject,
       preheader,
+      scene,
+      headline,
+      bodyHtml,
       unsubscribeUrl: data.unsubscribeUrl,
       preferencesUrl: data.preferencesUrl,
-    }),
-  });
+    });
 
+  /** Days 3 and 5 share an email, so it says the real number. */
+  const days = data.daysAway === 3 ? 'three' : data.daysAway === 5 ? 'five' : String(data.daysAway);
   const bucket =
     data.daysAway <= 1 ? 1 : data.daysAway <= 5 ? 3 : data.daysAway <= 10 ? 7 : data.daysAway <= 21 ? 14 : 30;
   switch (bucket) {
@@ -56,46 +68,46 @@ export function renderInactiveEmail(data: InactiveData): RenderedEmail {
       return layout(
         'You skipped yesterday. I noticed.',
         'One lesson today and nobody has to know.',
+        `${name}. Yesterday. No lesson. I’m not mad.`,
         `
-        ${teySays(`${name}. Yesterday. No lesson. I’m not mad.`)}
-        ${paragraph(`${where}. Do one today and we’ll pretend it never happened.`)}
+        ${card}
+        ${paragraph('Do one today and we’ll pretend it never happened.')}
         ${ctaButton('Do one lesson', data.continueUrl)}
-        ${teySignOff()}
       `,
+        'back',
       );
     case 3:
       return layout(
-        'Three days, huh? 👀',
-        'Three days. One lesson fixes it.',
+        `${days.charAt(0).toUpperCase()}${days.slice(1)} days, huh?`,
+        'One lesson fixes it.',
+        `Hey ${name}, it’s been ${days} days.`,
         `
-        ${teySays(`Hey ${name}, it’s been three days.`)}
-        ${paragraph(`${where}. One short lesson today and you’re back in rhythm.`)}
+        ${card}
+        ${paragraph('One short lesson today and you’re back in rhythm.')}
         ${ctaButton('Do a 5-minute lesson', data.continueUrl)}
-        ${teySignOff()}
       `,
       );
     case 7:
       return layout(
         'It’s been a week. I counted.',
-        'A week away — your progress is saved.',
+        'A week away, and your progress is saved.',
+        'It’s been a week. I counted.',
         `
-        ${teySays('It’s been a week. I counted.')}
-        ${paragraph(`${where}, and nothing is lost. The hardest lesson is the first one back — after that it’s easy again.`)}
-        ${data.longestStreak >= 3 ? paragraph(`You once kept a <strong>${data.longestStreak}-day streak</strong>. That person is still in there.`) : ''}
+        ${paragraph('Nothing is lost. The hardest lesson is the first one back. After that it’s easy again.')}
+        ${card}
+        ${best}
         ${ctaButton('Start a new streak', data.continueUrl)}
-        ${teySignOff()}
       `,
       );
     case 14:
       return layout(
         'I’m not saying I miss you. (I miss you.)',
-        'Two weeks. Come back for one lesson?',
+        'Come back for one lesson?',
+        'I’m not saying I miss you.',
         `
-        ${teySays('I’m not saying I miss you.')}
-        ${paragraph('(I miss you.)')}
-        ${paragraph(`${where}. Come back for one lesson — just to see if you still like it. No streak pressure, promise.`)}
+        ${paragraph('(I miss you.) Come back for one lesson, just to see if you still like it. No streak pressure, promise.')}
+        ${card}
         ${ctaButton('Just one lesson', data.continueUrl)}
-        ${teySignOff()}
       `,
       );
     case 30:
@@ -124,14 +136,14 @@ export function renderInactiveEmail(data: InactiveData): RenderedEmail {
       return layout(
         v.subject,
         v.pre,
+        v.head,
         `
-        ${teySays(v.head)}
         ${paragraph(v.body)}
-        ${paragraph(`${where}.`)}
-        ${data.longestStreak >= 3 ? paragraph(`You once kept a <strong>${data.longestStreak}-day streak</strong>. That person is still in there.`) : ''}
+        ${card}
+        ${best}
         ${ctaButton('Take me back', data.continueUrl)}
-        ${teySignOff()}
       `,
+        'back',
       );
     }
   }

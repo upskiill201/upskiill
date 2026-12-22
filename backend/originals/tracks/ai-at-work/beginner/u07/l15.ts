@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Pilot cost 20,000 GHS for 50 shops. Cost per shop?',
+        prompt: 'Pilot cost $20,000 for 50 shops. Cost per shop?',
         answers: ['400'],
         placeholder: 'A number',
       },

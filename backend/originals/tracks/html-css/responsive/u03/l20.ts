@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Course 2 · Chapter 3 · Lesson 20 — Chapter Challenge: Mensah Beats v1.3, a professional header and self-arranging cards. */
+/** Course 2 · Chapter 3 · Lesson 20 — Chapter Challenge: Mendes Beats v1.3, a professional header and self-arranging cards. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: Mensah Beats v1.3',
-  summary: 'A radio presenter in Accra mentions Mensah Beats on air and reads out the web address. Hundreds of people open it in the next hour, on every kind of screen. Build v1.3 from memory, the version they see.',
+  title: 'Chapter Challenge: Mendes Beats v1.3',
+  summary: 'A radio presenter in Denver mentions Mendes Beats on air and reads out the web address. Hundreds of people open it in the next hour, on every kind of screen. Build v1.3 from memory, the version they see.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build a header with Flexbox that works on any screen', 'Lay out cards that arrange themselves', 'Push one item away and centre others'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'On the radio',
       beats: [
-        { speaker: 'narrator', text: 'Saturday morning. Five weeks to uni. A presenter on an Accra station: "Check out a young producer called Mensah Beats," and reads out the address.' },
-        { speaker: 'kofi', text: 'Hundreds of visitors. Phones, laptops, a tablet in Kumasi.' },
+        { speaker: 'narrator', text: 'Saturday morning. Five weeks to uni. A presenter on an Denver station: "Check out a young producer called Mendes Beats," and reads out the address.' },
+        { speaker: 'kofi', text: 'Hundreds of visitors. Phones, laptops, a tablet in Boulder.' },
         { speaker: 'efua', text: 'And the header looks professional on every one of them.' },
         { speaker: 'ama', text: 'And I can find Book me.' },
         { speaker: 'tey', text: 'Let\'s build v1.3 one more time, from memory. Next chapter: a gallery that lines up in rows and columns at once.' },
@@ -32,13 +32,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: Mensah Beats v1.3.',
+    scenario: 'Chapter Challenge: Mendes Beats v1.3.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Step 1: the header. .site-header gets display flex, flex-wrap wrap, justify-content space-between, align-items center',
-        starter: '<style>\n\n</style>\n<header class="site-header"><a class="logo" href="#top">Mensah Beats</a><nav><a href="#gigs">Gigs</a></nav></header>\n',
-        solution: '<style>\n  .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }\n</style>\n<header class="site-header"><a class="logo" href="#top">Mensah Beats</a><nav><a href="#gigs">Gigs</a></nav></header>\n',
+        starter: '<style>\n\n</style>\n<header class="site-header"><a class="logo" href="#top">Mendes Beats</a><nav><a href="#gigs">Gigs</a></nav></header>\n',
+        solution: '<style>\n  .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }\n</style>\n<header class="site-header"><a class="logo" href="#top">Mendes Beats</a><nav><a href="#gigs">Gigs</a></nav></header>\n',
         hint: 'Four properties on .site-header.',
         checks: [
           { message: 'A flex bar', dom: { selector: '.site-header', style: 'display', styleValue: 'flex' } },
@@ -129,8 +129,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Final step: the cards. .beat-list .card gets flex-grow 1 and flex-basis 220px',
-        starter: '<style>\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; }\n\n</style>\n<section class="beat-list"><article class="card">Sunrise in Osu</article><article class="card">Jollof Bounce</article></section>\n',
-        solution: '<style>\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; }\n  .beat-list .card { flex-grow: 1; flex-basis: 220px; }\n</style>\n<section class="beat-list"><article class="card">Sunrise in Osu</article><article class="card">Jollof Bounce</article></section>\n',
+        starter: '<style>\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; }\n\n</style>\n<section class="beat-list"><article class="card">Sunrise in Rio</article><article class="card">Jelly Bounce</article></section>\n',
+        solution: '<style>\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; }\n  .beat-list .card { flex-grow: 1; flex-basis: 220px; }\n</style>\n<section class="beat-list"><article class="card">Sunrise in Rio</article><article class="card">Jelly Bounce</article></section>\n',
         hint: '.beat-list .card { flex: 1 1 220px; } works too.',
         checks: [
           { message: 'Cards grow', dom: { selector: '.card', style: 'flex-grow', styleValue: '1' } },
@@ -147,7 +147,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats was live when it was on the radio? (e.g. v1.2)',
+        prompt: 'What version of Mendes Beats was live when it was on the radio? (e.g. v1.2)',
         answers: ['v1.3', '1.3'],
         placeholder: 'A version',
       },

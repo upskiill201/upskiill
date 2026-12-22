@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Five prompts for every study session',
-  summary: "Kofi's phone notes hold five prompts. Between them they cover almost every study session he'll have this year.",
+  summary: "Niko's phone notes hold five prompts. Between them they cover almost every study session he'll have this year.",
   minutes: 12,
   outcomes: [
     'Save five prompts you can reuse in any subject',
@@ -39,13 +39,13 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Kofi finished a topic and wants to know what he has missed. Which prompt?',
+      question: 'Niko finished a topic and wants to know what he has missed. Which prompt?',
       options: ['Explain it', 'Find my gaps', 'Show me, now me'],
       answer: 1,
     },
   ],
   apply: {
-    scenario: 'Kofi picks the right prompt for the moment.',
+    scenario: 'Niko picks the right prompt for the moment.',
     items: [
       {
         kind: 'matchPairs',
@@ -81,9 +81,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: 'Can you send me your five prompts? I keep forgetting how to word things.',
-        prompt: 'What should Kofi send?',
+        prompt: 'What should Niko send?',
         options: [
-          { text: 'His own answers to the prompts', why: 'David needs the prompts, not Kofi\'s answers.' },
+          { text: 'His own answers to the prompts', why: 'David needs the prompts, not Niko\'s answers.' },
           { text: 'The five prompts with blanks in square brackets, so David can fill in his own topics' },
           { text: 'Just "ask the AI stuff"', why: 'Not much help.' },
         ],
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi needs to learn how to balance equations. Which prompt fits best?',
+        prompt: 'Niko needs to learn how to balance equations. Which prompt fits best?',
         options: [
           { text: 'Find my gaps', why: "He hasn't learned it yet, so there is nothing to compare." },
           { text: 'Show me, now me: one worked example, then a similar equation with the answer hidden' },

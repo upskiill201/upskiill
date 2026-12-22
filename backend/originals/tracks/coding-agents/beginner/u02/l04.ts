@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Examples of the output help as much as examples of the input.',
           isFact: true,
-          explain: 'Fact. "2026-03-06 15:00, 20 km -> True" shows the rule working. Zanele\'s test names are exactly this.',
+          explain: 'Fact. "2026-03-06 15:00, 20 km -> True" shows the rule working. Yuna\'s test names are exactly this.',
         },
       ],
     },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the date to where it\'s "usual".',
         pairs: [
-          ['06/03/2026', 'Day first, as in Kenya and the UK'],
+          ['06/03/2026', 'Day first, as in Australia and the UK'],
           ['03/06/2026', 'Month first, as in the US'],
           ['2026-03-06', 'Year first, as in the data'],
         ],
@@ -159,7 +159,7 @@ const lesson: OriginalLesson = {
     title: 'Few-shot prompting',
     summary: 'Giving an AI a few examples of what you want is called few-shot prompting. It works for agents, chatbots and almost every AI tool.',
   },
-  notes: 'Practice agent: "Dates are in the usual format." and "Dates are year first." -> example_date False, guessed format, 1 of 7 pass. "Dates look like 2026-03-06 15:00." -> example_date True, 7 passed. Date order conventions: day-first (Kenya, UK), month-first (US), ISO 8601 year-first.',
+  notes: 'Practice agent: "Dates are in the usual format." and "Dates are year first." -> example_date False, guessed format, 1 of 7 pass. "Dates look like 2026-03-06 15:00." -> example_date True, 7 passed. Date order conventions: day-first (Australia, UK), month-first (US), ISO 8601 year-first.',
 };
 
 export default lesson;

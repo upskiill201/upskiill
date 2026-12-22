@@ -21,17 +21,17 @@ import l19 from './l19';
 import l20 from './l20';
 
 /**
- * Level 2 · Chapter 5 — The offer. Njangi Pay offers 300,000 XAF; Kmer 280,000.
+ * Level 2 · Chapter 5 — The offer. Penny Pay offers $3,000 USD; Cascade $2,800.
  * Offer calls, reading the letter, comparing whole offers, researching a fair
  * range, the ask, asking together, the invented-offer temptation, beyond salary,
- * counter-offers, choosing, declining Kmer, accepting in writing. Finale:
+ * counter-offers, choosing, declining Cascade, accepting in writing. Finale:
  * graduation, "You're hired." Outline: docs/originals/get-hired-get-ahead-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u05',
   title: 'The offer',
   marker: 'Graduation',
-  story: '"The salary is 300,000 francs a month." Clinton hoped for 350,000, and Kmer’s offer is close.',
+  story: '"The salary is $3,000 a month." Clinton hoped for $3,500, and Cascade’s offer is close.',
   goal: 'Read, compare and negotiate a job offer honestly, then accept or decline it well.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

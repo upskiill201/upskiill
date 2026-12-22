@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 1. Story: the 500-franc problem. */
+/** Chapter 1 · Lesson 1. Story: the 500-dollar problem. */
 const lesson: OriginalLesson = {
   key: 'l01',
-  title: 'The 500-franc problem',
-  summary: 'WashDay works: students pay and come back. But Clinton guessed his price, 1,500 FCFA a bag, and after a long, rainy weekend David asks how much he actually earned. The answer is worse than either of them thought.',
+  title: 'The 5-dollar problem',
+  summary: 'WashDay works: students pay and come back. But Clinton guessed his price, $15 a bag, and after a long, rainy weekend David asks how much he actually earned. The answer is worse than either of them thought.',
   minutes: 11,
   outcomes: [
     'Meet WashDay and its guessed price',
@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Busy and broke',
       beats: [
-        { speaker: 'narrator', text: 'Buea, rainy season. WashDay picks up hostel students\' laundry on Saturday morning; Mama Rose washes it; Clinton brings it back on Sunday. 1,500 FCFA a bag. Students love it.' },
-        { speaker: 'narrator', text: 'This weekend: 20 bags, 12 hours on a borrowed bicycle, and two moto-taxis up the hill when the rain came down sideways.' },
-        { speaker: 'clinton', text: 'Mama Rose gets 1,000 a bag, so I keep 500. Twenty bags: 10,000 FCFA! Not bad.' },
-        { speaker: 'david', text: 'What about the bags and name tags? The Mobile Money fees? The bike chain you fixed? The moto-taxis?' },
+        { speaker: 'narrator', text: 'Eugene, rainy season. WashDay picks up hostel students\' laundry on Saturday morning; Mama Rose washes it; Clinton brings it back on Sunday. $15 a bag. Students love it.' },
+        { speaker: 'narrator', text: 'This weekend: 20 bags, 12 hours on a borrowed bicycle, and two rideshares up the hill when the rain came down sideways.' },
+        { speaker: 'clinton', text: 'Mama Rose gets 10 a bag, so I keep 5. Twenty bags: $100! Not bad.' },
+        { speaker: 'david', text: 'What about the bags and name tags? The mobile payment fees? The bike chain you fixed? The rideshares?' },
         { speaker: 'clinton', text: '...I didn\'t count those.' },
         { speaker: 'miracle', text: 'Then you don\'t know your price yet, Clinton. You know a number you guessed. This course turns that guess into a price that pays you.' },
         { speaker: 'tey', text: 'Busy isn\'t the same as profitable. Many new businesses discover they\'re working hard for almost nothing because they guessed the price. Let\'s find out what a bag really costs.' },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Clinton do first?',
         options: [
           { text: 'Add up everything one bag really costs him.', outcome: 'Right. You can\'t set a good price until you know your real cost. That\'s this chapter.', best: true },
-          { text: 'Raise the price to 3,000 FCFA straight away.', outcome: 'Maybe the price should rise, but by how much? Without the costs, it\'s another guess.' },
+          { text: 'Raise the price to $30 straight away.', outcome: 'Maybe the price should rise, but by how much? Without the costs, it\'s another guess.' },
           { text: 'Take more orders to earn more.', outcome: 'If some orders lose money, more of them makes it worse.' },
         ],
       },
@@ -44,16 +44,16 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Clinton charges 1,500 FCFA a bag and Mama Rose takes 1,000. How much does he keep per bag, before other costs?',
-        answers: ['500'],
+        prompt: 'Clinton charges $15 a bag and Mama Rose takes 10. How much does he keep per bag, before other costs?',
+        answers: ['5'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'What did Clinton forget when he said "20 bags = 10,000 FCFA for me"?',
+        prompt: 'What did Clinton forget when he said "20 bags = $100 for me"?',
         options: [
-          { text: 'Nothing; 10,000 is right', why: 'Those costs come out of his 500 a bag.' },
-          { text: 'The other costs: bags, tags, Mobile Money fees, repairs, moto-taxis' },
+          { text: 'Nothing; $100 is right', why: 'Those costs come out of his $5 a bag.' },
+          { text: 'The other costs: bags, tags, mobile payment fees, repairs, rideshares' },
           { text: 'Mama Rose\'s share', why: 'He took that off already.' },
         ],
         answer: 1,
@@ -63,9 +63,9 @@ const lesson: OriginalLesson = {
         prompt: 'A cost Clinton counted, or forgot?',
         groups: ['Counted', 'Forgot'],
         items: [
-          { text: 'Mama Rose\'s 1,000 FCFA a bag', group: 0 },
+          { text: 'Mama Rose\'s $10 a bag', group: 0 },
           { text: 'Plastic bags and name tags', group: 1 },
-          { text: 'Mobile Money fees', group: 1 },
+          { text: 'Mobile payment fees', group: 1 },
           { text: 'The bike chain repair', group: 1 },
         ],
       },
@@ -93,11 +93,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: '20 bags at 1,500 FCFA. How much did customers pay in total?',
+        prompt: '20 bags at $15. How much did customers pay in total?',
         options: [
-          { text: '30,000 FCFA' },
-          { text: '10,000 FCFA', why: 'That\'s what Clinton thought he kept.' },
-          { text: '20,000 FCFA', why: 'That\'s Mama Rose\'s share.' },
+          { text: '$300' },
+          { text: '$100', why: 'That\'s what Clinton thought he kept.' },
+          { text: '$200', why: 'That\'s Mama Rose\'s share.' },
         ],
         answer: 0,
       },
@@ -123,8 +123,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Clinton thought he earned 10,000 FCFA in 12 hours. How much an hour is that, to the nearest whole franc?',
-        answers: ['833'],
+        prompt: 'Clinton thought he earned $100 in 12 hours. How much an hour is that, to the nearest cent?',
+        answers: ['8.33', '$8.33'],
         placeholder: 'A number',
       },
       {
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
     title: 'Why price matters so much',
     summary: 'A classic study of large companies found that a 1% better price raised operating profit by about 11% on average, more than a 1% rise in sales. Small businesses feel the same effect, often even more.',
   },
-  notes: 'Marn & Rosiello (1992), "Managing Price, Gaining Profit", Harvard Business Review: 1% price improvement ≈ 11.1% operating-profit rise across a large sample of companies. WashDay numbers are fictional: 20 bags × 1,500 = 30,000 FCFA; Mama Rose 20,000; Clinton "thought" 10,000 for 12 hours (≈833 FCFA/hour).',
+  notes: 'Marn & Rosiello (1992), "Managing Price, Gaining Profit", Harvard Business Review: 1% price improvement ≈ 11.1% operating-profit rise across a large sample of companies. WashDay numbers are fictional: 20 bags × 1,500 = $300; Mama Rose 20,000; Clinton "thought" 10,000 for 12 hours (≈$8.33/hour).',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'What happens to my details?',
-  summary: 'Kofi wants to grow a fan list, so he plans to add the organiser\'s email to his newsletter automatically, "since they\'re already typing it". Efua asks him how he\'d feel if a site did that to him. Choose what the form does.',
+  summary: 'Niko wants to grow a fan list, so he plans to add the organiser\'s email to his newsletter automatically, "since they\'re already typing it". Emma asks him how he\'d feel if a site did that to him. Choose what the form does.',
   minutes: 11,
   outcomes: ['Explain what happens to the details people type into a form', 'Add a short, honest privacy line', 'Offer an opt-in that starts unticked'],
   learn: [
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Newsletters are illegal', why: 'They\'re fine when people choose them.' },
           { text: 'People didn\'t choose it, so the emails feel like spam and trust is lost' },
-          { text: 'It isn\'t a problem', why: 'Efua\'s shop story shows it is.' },
+          { text: 'It isn\'t a problem', why: 'Emma\'s shop story shows it is.' },
         ],
         answer: 1,
       },
@@ -143,11 +143,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Who is responsible for the details people send through Kofi\'s form?',
+        prompt: 'Who is responsible for the details people send through Niko\'s form?',
         options: [
           { text: 'Nobody', why: 'Whoever collects data is responsible for it.' },
-          { text: 'Only the host', why: 'Kofi collects it, so it\'s his job too.' },
-          { text: 'Kofi: he should keep them safe and use them only as he said' },
+          { text: 'Only the host', why: 'Niko collects it, so it\'s his job too.' },
+          { text: 'Niko: he should keep them safe and use them only as he said' },
         ],
         answer: 2,
       },
@@ -161,7 +161,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Add a one-sentence, honest privacy line to your form, and make any extras opt-in. Check your country\'s rules on collecting personal data (check locally).',
   },
-  notes: 'Opt-in consent and data minimisation reflect laws such as the GDPR and Ghana\'s Data Protection Act, 2012 (Act 843); kept general with "check locally". Unchecked checkboxes are omitted from form submission (HTML spec).',
+  notes: 'Opt-in consent and data minimisation reflect laws such as the GDPR and CAN-SPAM; kept general with "check locally". Unchecked checkboxes are omitted from form submission (HTML spec).',
 };
 
 export default lesson;

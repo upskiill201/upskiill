@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday',
       beats: [
-        { speaker: 'grace', text: 'Two days of dread over one word. Femi\'s daughter is fine, by the way.' },
+        { speaker: 'grace', text: 'Two days of dread over one word. Finn\'s daughter is fine, by the way.' },
         { speaker: 'priya', text: 'Good. Ladder check: what did you actually see?' },
       ],
     },

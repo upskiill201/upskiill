@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Planned vs impulse: the same boots',
-  summary: 'Kofi really does need new boots for next season. Here are two ways to buy the same pair: the 2:14 a.m. way, and the planned way. Same boots. Very different result.',
+  summary: 'Niko really does need new boots for next season. Here are two ways to buy the same pair: the 2:14 a.m. way, and the planned way. Same boots. Very different result.',
   minutes: 11,
   outcomes: [
     'Turn a want into a planned purchase',
@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'The same boots, bought two ways',
       before: {
         label: 'The 2:14 a.m. way',
-        text: 'Upset and tired after the final\nSees an ad with a countdown\nBuys in 40 seconds\nDoesn\'t check size, seller or returns\nPays GH₵480 from spending money\nWrong size, no returns: loses GH₵180',
+        text: 'Upset and tired after the final\nSees an ad with a countdown\nBuys in 40 seconds\nDoesn\'t check size, seller or returns\nPays $480 from spending money\nWrong size, no returns: loses $180',
       },
       after: {
         label: 'The planned way',
-        text: 'Adds "new boots before next season" to his list\nWaits a week; still wants them\nTries his size at a shop in Adum\nChecks three prices: GH₵420, GH₵450, GH₵520\nSaves GH₵30 a week from the fun line for 3 months\nBuys the right size at GH₵420, with returns allowed',
+        text: 'Adds "new boots before next season" to his list\nWaits a week; still wants them\nTries his size at a shop in Downtown\nChecks three prices: $420, $450, $520\nSaves $30 a week from the fun line for 3 months\nBuys the right size at $420, with returns allowed',
       },
       notes: [
         'Same need, same kind of boots. The only difference is the process.',
         'Waiting a week tests whether the want is real.',
         'Trying the size and checking returns removes the biggest risks.',
-        'Three prices show what a fair price really is. The "was GH₵1,600" was never real.',
+        'Three prices show what a fair price really is. The "was $1,600" was never real.',
         'Paying from a planned line means no regret and no hole in the budget.',
       ],
     },
@@ -47,8 +47,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Planned boots cost GH₵420. Impulse boots cost GH₵480 and didn\'t fit. How much more did the impulse way cost, before reselling?',
-        answers: ['60', 'GH₵60', '60 cedis'],
+        prompt: 'Planned boots cost $420. Impulse boots cost $480 and didn\'t fit. How much more did the impulse way cost, before reselling?',
+        answers: ['60', '$60'],
         placeholder: 'A number',
       },
       {
@@ -64,11 +64,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The ad said "was GH₵1,600". Three shops sold the same boots for GH₵420 to GH₵520. What does that tell Kofi?',
+        prompt: 'The ad said "was $1,600". Three shops sold the same boots for $420 to $520. What does that tell Niko?',
         options: [
-          { text: 'The "was" price was there to make GH₵480 feel cheap' },
-          { text: 'The shops are losing money', why: 'GH₵420 to GH₵520 is just the normal price.' },
-          { text: 'GH₵480 was an amazing deal', why: 'It was close to normal, and the wrong size.' },
+          { text: 'The "was" price was there to make $480 feel cheap' },
+          { text: 'The shops are losing money', why: '$420 to $520 is just the normal price.' },
+          { text: '$480 was an amazing deal', why: 'It was close to normal, and the wrong size.' },
         ],
         answer: 0,
       },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which step in Yaw\'s "planned" purchase is still an impulse?',
+        prompt: 'Which step in Max\'s "planned" purchase is still an impulse?',
         lines: [
           'Added sneakers to my list.',
           'Waited a week; still want them.',
@@ -105,8 +105,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Saving GH₵30 a week for 14 weeks. How much?',
-        answers: ['420', 'GH₵420', '420 cedis'],
+        prompt: 'Saving $30 a week for 14 weeks. How much?',
+        answers: ['420', '$420'],
         placeholder: 'A number',
       },
       {
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What changed between the two ways?',
         options: [
-          { text: 'Kofi\'s income', why: 'Same income.' },
+          { text: 'Niko\'s income', why: 'Same income.' },
           { text: 'Only the process; the need and the boots were the same' },
           { text: 'The boots', why: 'Same kind of boots.' },
         ],
@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
     title: 'Online returns',
     summary: 'Many countries give shoppers some rights to return online purchases within a set period, but rules vary, and sale items or overseas sellers may be excluded. Read the seller\'s policy before you buy, not after.',
   },
-  notes: 'Fictional prices (Adum shops GH₵420/450/520). Consumer return rights vary by jurisdiction; stated generally.',
+  notes: 'Fictional prices (Adum shops $420/450/520). Consumer return rights vary by jurisdiction; stated generally.',
 };
 
 export default lesson;

@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'When they look you up',
-      html: "<p>After a good chat, many people do the same thing: they look you up. Your online profile is your pitch when you're not in the room.</p><h3>1. The headline</h3><p>It's often the first line people see, next to your name. A job title alone is the online version of \"I'm just a junior designer.\"</p><ul><li><strong>Before:</strong> \"Junior Product Designer II at Fintech Co.\"</li><li><strong>After:</strong> \"Product designer making money apps people actually use · Built Ajo Tracker · Lagos\"</li></ul><h3>2. The bio (\"About\")</h3><p>Use present, past, future, in a few short lines. Lead with what you do for people. Add one piece of proof. End with what you're looking for, so people know how to help.</p><h3>3. The first message</h3><p>When you message someone you met, or someone you'd like to meet:</p><ul><li><strong>Remind them where you met</strong>: \"Lovely to meet you at the Tech Fest mixer.\"</li><li><strong>Say one specific thing</strong> from the conversation: \"I loved your point about hotel staff and savings groups.\"</li><li><strong>One clear next step</strong>: \"Could I send you a two-minute demo?\"</li><li><strong>Keep it short.</strong> Three or four lines. Nobody reads a wall of text from a stranger.</li></ul><h3>4. Cold messages</h3><p>Messaging someone you haven't met? Same rules, plus a reason why <em>them</em>: \"I saw your post about church savings groups, and I've built an app for exactly that.\"</p>",
+      html: "<p>After a good chat, many people do the same thing: they look you up. Your online profile is your pitch when you're not in the room.</p><h3>1. The headline</h3><p>It's often the first line people see, next to your name. A job title alone is the online version of \"I'm just a junior designer.\"</p><ul><li><strong>Before:</strong> \"Junior Product Designer II at Fintech Co.\"</li><li><strong>After:</strong> \"Product designer making money apps people actually use · Built Club Tracker · Boston\"</li></ul><h3>2. The bio (\"About\")</h3><p>Use present, past, future, in a few short lines. Lead with what you do for people. Add one piece of proof. End with what you're looking for, so people know how to help.</p><h3>3. The first message</h3><p>When you message someone you met, or someone you'd like to meet:</p><ul><li><strong>Remind them where you met</strong>: \"Lovely to meet you at the Tech Fest mixer.\"</li><li><strong>Say one specific thing</strong> from the conversation: \"I loved your point about hotel staff and savings groups.\"</li><li><strong>One clear next step</strong>: \"Could I send you a two-minute demo?\"</li><li><strong>Keep it short.</strong> Three or four lines. Nobody reads a wall of text from a stranger.</li></ul><h3>4. Cold messages</h3><p>Messaging someone you haven't met? Same rules, plus a reason why <em>them</em>: \"I saw your post about church savings groups, and I've built an app for exactly that.\"</p>",
     },
     {
       kind: 'check',
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Junior Product Designer II at Fintech Co."', why: 'The online "I\'m just a junior designer".' },
           { text: '"Designer. Dreamer. Coffee lover."', why: 'Fun, but says nothing about what she does for people.' },
-          { text: '"Product designer making money apps people actually use · Built Ajo Tracker"' },
+          { text: '"Product designer making money apps people actually use · Built Club Tracker"' },
         ],
         answer: 2,
       },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         prompt: 'Ada\'s first message. Which line breaks the rules?',
         lines: [
           'Lovely to meet you at the Tech Fest mixer!',
-          'Here is my full CV, my portfolio, my app\'s 14 features and my thoughts on fintech in Africa...',
+          'Here is my full CV, my portfolio, my app\'s 14 features and my thoughts on the future of fintech...',
           'Could I send you a two-minute demo?',
         ],
         bug: 1,

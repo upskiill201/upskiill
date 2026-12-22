@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Evidence board v2',
-      text: 'Students will pay 500 FCFA for food delivery: killed. Hostel students struggle with laundry in rainy season: supported. They already spend time and money on it: supported. They would pay for a pickup service: untested, risk 25. They can be reached outside Mama Rose\'s stand and in hostel washing areas: untested, risk 8.',
+      text: 'Students will pay $5 for food delivery: killed. Hostel students struggle with laundry in rainy season: supported. They already spend time and money on it: supported. They would pay for a pickup service: untested, risk 25. They can be reached outside Mama Rose\'s stand and in hostel washing areas: untested, risk 8.',
       hotspots: [
-        { phrase: 'Students will pay 500 FCFA for food delivery: killed', note: '1 of 10 paid in Chapter 1, and 7 said the stalls are close. Crossing it out isn\'t failure; it saved his savings.' },
+        { phrase: 'Students will pay $5 for food delivery: killed', note: '1 of 10 paid in Chapter 1, and 7 said the stalls are close. Crossing it out isn\'t failure; it saved his savings.' },
         { phrase: 'struggle with laundry in rainy season: supported', note: '9 of 15 raised it without being asked, with detailed stories about last Saturday.' },
         { phrase: 'already spend time and money on it: supported', note: 'About 3 hours every Saturday by hand; 6 of 15 have paid Mama Rose this semester.' },
         { phrase: 'would pay for a pickup service: untested, risk 25', note: 'The new riskiest card. Paying Mama Rose sometimes isn\'t the same as paying Clinton every week.' },
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Students struggle with laundry in rainy season', group: 0 },
           { text: 'They\'d pay Clinton for pickup', group: 1 },
-          { text: 'They\'d pay 500 FCFA for food delivery', group: 2 },
+          { text: 'They\'d pay $5 for food delivery', group: 2 },
           { text: 'They already spend time and money on laundry', group: 0 },
         ],
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Paying an existing stand sometimes is different from paying a new service every week' },
           { text: 'It is exactly the same', why: 'Different service, different trust, different price.' },
-          { text: 'Mama Rose is free', why: 'They paid her about 2,400 FCFA.' },
+          { text: 'Mama Rose is free', why: 'They paid her about $24.' },
         ],
         answer: 0,
       },

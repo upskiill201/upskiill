@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
           explain: 'Fact. A child, a new city, a car later: each changes what\'s a must-have. Redraw the line after big changes.',
         },
         {
-          text: 'You have to track every naira forever to stay on track.',
+          text: 'You have to track every dollar forever to stay on track.',
           isFact: false,
           explain: 'Myth. Once the plan is set up, a 15-minute monthly check of the line is usually enough.',
         },
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Normal',
       beats: [
-        { speaker: 'narrator', text: 'Ngozi, over breakfast: "You took the bus in the rain this morning and didn\'t even complain."' },
+        { speaker: 'narrator', text: 'Naomi, over breakfast: "You took the bus in the rain this morning and didn\'t even complain."' },
         { speaker: 'ada', text: 'I didn\'t notice. It\'s just how I get to work now.' },
       ],
     },
@@ -82,8 +82,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Next raise: ₦480,000 → ₦560,000. Half the increase to goals is how much?',
-        answers: ['40000', '40,000', '₦40,000', '₦40000'],
+        prompt: 'Next raise: $4,800 → $5,600. Half the increase to goals is how much?',
+        answers: ['400', '$400'],
         placeholder: 'A number',
       },
       {
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         message: 'Do I have to check my spending every day forever?',
         prompt: 'Tey\'s best reply?',
         options: [
-          { text: 'Yes, every naira, every day.', why: 'Too much; it would burn out.' },
+          { text: 'Yes, every dollar, every day.', why: 'Too much; it would burn out.' },
           { text: 'Never check again.', why: 'Creep is quiet. A monthly look catches it.' },
           { text: 'No. Fifteen minutes a month on your line, plus a redraw after big changes. The habits do the rest.' },
         ],

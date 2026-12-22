@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The morning after',
-  summary: 'Joel\'s aunt has lost ₹3 lakh. She\'s ashamed and wants to tell no one. Then a message arrives: a "recovery agent" can get her money back, for a fee. What should she do?',
+  summary: 'Joel\'s aunt has lost $3,000. She\'s ashamed and wants to tell no one. Then a message arrives: a "recovery agent" can get her money back, for a fee. What should she do?',
   minutes: 12,
   outcomes: [
     'Know the first steps after an investment fraud',
@@ -17,14 +17,14 @@ const lesson: OriginalLesson = {
       title: 'Kochi, 7 a.m.',
       beats: [
         { speaker: 'joel', text: 'My aunt hasn\'t slept. She says she\'s stupid and wants to tell nobody, not even my uncle.' },
-        { speaker: 'narrator', text: 'Then, on her phone: "We are a recovery agency. We can get your ₹3 lakh back from the scheme. Fee: ₹25,000 in advance."' },
+        { speaker: 'narrator', text: 'Then, on her phone: "We are a recovery agency. We can get your $3,000 back from the scheme. Fee: $250 in advance."' },
         { speaker: 'grace', text: 'That second message is often the same people, or people like them. Victims get targeted twice.' },
         { speaker: 'tey', text: 'The first hours after a fraud matter. What should Joel\'s aunt do?' },
       ],
       choice: {
         prompt: 'What should she do?',
         options: [
-          { text: 'Pay the recovery agency; ₹25,000 is worth it to get ₹3 lakh back.', outcome: 'Recovery scams target people who\'ve just been defrauded. Paying an advance fee usually means losing even more. Real police and banks don\'t charge victims upfront fees.' },
+          { text: 'Pay the recovery agency; $250 is worth it to get $3,000 back.', outcome: 'Recovery scams target people who\'ve just been defrauded. Paying an advance fee usually means losing even more. Real police and banks don\'t charge victims upfront fees.' },
           { text: 'Report it straight away to the official cyber-fraud helpline and portal, tell her bank, keep every message and payment record, and ignore any "recovery" offers.', outcome: 'Yes. In India, the national cyber-fraud helpline is 1930, and complaints can also be filed on the official cybercrime portal. Fast reporting sometimes lets accounts be frozen. And she should hear, clearly: "This was a crime done to you. You\'re not stupid."', best: true },
           { text: 'Say nothing, out of shame, and hope it goes away.', outcome: 'Silence helps the scammers: no report, no chance of frozen accounts, and other people keep joining. Shame is exactly what fraudsters count on.' },
         ],

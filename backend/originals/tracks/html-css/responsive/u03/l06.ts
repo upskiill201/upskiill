@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Centring, finally',
-  summary: 'The name is a bit lower than the links, and Kofi wants a big "New beat Friday" banner with the words exactly in the middle. Developers joked about CSS centring for years. Tey shows him how easy it is now.',
+  summary: 'The name is a bit lower than the links, and Niko wants a big "New beat Friday" banner with the words exactly in the middle. Developers joked about CSS centring for years. Tey shows him how easy it is now.',
   minutes: 11,
   outcomes: ['Line items up across the row with align-items', 'Centre something both ways with Flexbox', 'Tell justify-content and align-items apart'],
   learn: [
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Line up the middles of the name and the links: align-items center on the header',
-        starter: '<style>\n  header { display: flex; justify-content: space-between; }\n</style>\n<header>\n  <h1>Mensah Beats</h1>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
-        solution: '<style>\n  header { display: flex; justify-content: space-between; align-items: center; }\n</style>\n<header>\n  <h1>Mensah Beats</h1>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
+        starter: '<style>\n  header { display: flex; justify-content: space-between; }\n</style>\n<header>\n  <h1>Mendes Beats</h1>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
+        solution: '<style>\n  header { display: flex; justify-content: space-between; align-items: center; }\n</style>\n<header>\n  <h1>Mendes Beats</h1>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
         hint: 'align-items: center;',
         checks: [
           { message: 'Middles lined up', dom: { selector: 'header', style: 'align-items', styleValue: 'center' } },

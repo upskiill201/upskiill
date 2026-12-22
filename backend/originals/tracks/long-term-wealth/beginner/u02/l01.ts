@@ -16,17 +16,17 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday morning',
       beats: [
-        { speaker: 'narrator', text: 'Monday, 8:15 a.m. Miracle has the statement open: four months, employer contribution ₦0. At 10% of her pay, that\'s ₦90,000 a month. ₦360,000 missing.' },
+        { speaker: 'narrator', text: 'Monday, 8:15 a.m. Miracle has the statement open: four months, employer contribution $0. At 10% of her pay, that\'s $900 a month. $3,600 missing.' },
         { speaker: 'miracle', text: 'Maybe it\'s a mistake. Maybe it\'s on purpose. Maybe if I raise it I look ungrateful.' },
-        { speaker: 'narrator', text: 'Bisi, at the next desk, leans over: "Oh, mine too. I thought that was normal."' },
+        { speaker: 'narrator', text: 'Beth, at the next desk, leans over: "Oh, mine too. I thought that was normal."' },
         { speaker: 'tey', text: 'Pension money is your money, paid for your future. If some is missing, raising it isn\'t ungrateful; it\'s looking after future-you, and maybe your whole team. How should she do it?' },
       ],
       choice: {
         prompt: 'What should Miracle do?',
         options: [
           { text: 'Leave it. It\'s awkward, and it\'ll probably sort itself out.', outcome: 'It might not. Every month it stays missing is a month of growth lost, for her and possibly everyone at Afiya. Silence costs future-Miracle.' },
-          { text: 'Post an angry message in the company group chat.', outcome: 'It gets attention, and makes HR defensive and Folake embarrassed in public. A calm, private message with evidence works better and faster.' },
-          { text: 'Email HR with the statement attached, copy Folake, and ask calmly for it to be checked and fixed.', outcome: 'Yes. "Hi, my statement shows no employer contribution for the last four months. Could you check? Bisi has noticed the same." Two days later: a payroll error after a system change, now fixed for everyone, with back-payment.', best: true },
+          { text: 'Post an angry message in the company group chat.', outcome: 'It gets attention, and makes HR defensive and Freya embarrassed in public. A calm, private message with evidence works better and faster.' },
+          { text: 'Email HR with the statement attached, copy Freya, and ask calmly for it to be checked and fixed.', outcome: 'Yes. "Hi, my statement shows no employer contribution for the last four months. Could you check? Beth has noticed the same." Two days later: a payroll error after a system change, now fixed for everyone, with back-payment.', best: true },
         ],
       },
     },
@@ -41,14 +41,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '10% of ₦900,000 is how much a month?',
-        answers: ['90000', '90,000', '₦90,000', '₦90000'],
+        prompt: '10% of $9,000 is how much a month?',
+        answers: ['900', '$900'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦90,000 a month for 4 months. How much is missing?',
-        answers: ['360000', '360,000', '₦360,000', '₦360000'],
+        prompt: '$900 a month for 4 months. How much is missing?',
+        answers: ['3600', '3,600', '$3,600', '$3600'],
         placeholder: 'A number',
       },
       {
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'It is ungrateful', why: 'It\'s her money.' },
           { text: 'Pension money is part of her pay, for her future' },
-          { text: 'Because Folake is her friend', why: 'It\'s about her pay, not friendship.' },
+          { text: 'Because Freya is her friend', why: 'It\'s about her pay, not friendship.' },
         ],
         answer: 1,
       },
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
     title: 'If it isn\'t fixed',
     summary: 'In many countries, employers must pay pension contributions on time, and a pension regulator handles complaints when they don\'t. If raising it inside your company doesn\'t work, the regulator is the next step.',
   },
-  notes: 'Nigeria: employers must remit pension contributions (Pension Reform Act 2014, enforced by PenCom); stated generally. Bisi per CAST. Payroll error fictional.',
+  notes: 'Nigeria: employers must remit pension contributions (Pension Reform Act 2014, enforced by PenCom); stated generally. Beth per CAST. Payroll error fictional.',
 };
 
 export default lesson;

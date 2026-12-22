@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Picking columns and rows',
-  summary: 'Bisi asks a simple thing: "What\'s the longest anyone has waited?" Halima doesn\'t need all 14 columns for that, just one. Time to learn how to pick out the part of the table you want.',
+  summary: 'Beth asks a simple thing: "What\'s the longest anyone has waited?" Yasmin doesn\'t need all 14 columns for that, just one. Time to learn how to pick out the part of the table you want.',
   minutes: 11,
   outcomes: [
     'Pick one column with df["name"]',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
       notes: [
         'One name in single brackets gives a column. A list of names (double brackets) gives a table.',
         'df.iloc[0] is the first ROW, by position, just like a list: 0 is first.',
-        'df["clinic"].iloc[0] is one cell: the first row\'s clinic, "Lekki".',
+        'df["clinic"].iloc[0] is one cell: the first row\'s clinic, "Logan".',
       ],
     },
     {
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         starter: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\n',
         solution: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\nprint(df["clinic"].iloc[0])\n',
         hint: 'df["clinic"].iloc[0]',
-        checks: [{ message: 'Print Lekki', outputEquals: 'Lekki' }],
+        checks: [{ message: 'Print Logan', outputEquals: 'Logan' }],
       },
       {
         kind: 'matchPairs',
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'What\'s the longest anyone has waited for a slot?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: '45 days, in the clean data. In the raw export there\'s a 400, but that\'s a typo.' },
           { text: '400 days.', why: 'That was the typo in the raw export.' },
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Bisi asked a one-column question. What\'s a question you\'d ask this table that needs two columns at once?',
+    prompt: 'Beth asked a one-column question. What\'s a question you\'d ask this table that needs two columns at once?',
     starters: ['I\'d ask...', 'It needs... and...'],
   },
   deepen: {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Tea and late deliveries',
-  summary: 'Kamau week. As a joke, Remi logs how many cups of tea Zanele drank each day last week, and the late deliveries on the same days. The correlation: 0.99. "Zanele, your tea habit is destroying our logistics."',
+  summary: 'Berg week. As a joke, Remi logs how many cups of tea Yuna drank each day last week, and the late deliveries on the same days. The correlation: 0.99. "Yuna, your tea habit is destroying our logistics."',
   minutes: 11,
   outcomes: [
     'Know that unrelated things can correlate by chance',
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Zanele\'s tea, Remi\'s joke',
+      title: 'Yuna\'s tea, Remi\'s joke',
       code: 'import pandas as pd\n\ntea = pd.Series([3, 5, 4, 6, 8])\nlate = pd.Series([10, 14, 13, 15, 19])\nprint(round(tea.corr(late), 2))\n',
       caption: 'Press Run. pd.Series makes a single column from a list. Five days, correlation 0.99, zero causation.',
       challenge: 'Change one number in late to 5. How much does the correlation drop?',
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'story',
       beats: [
-        { speaker: 'remi', text: '0.99, Zanele. Your tea habit is destroying our logistics.' },
-        { speaker: 'zanele', text: 'Five days. And no way for my tea to reach a truck in Mombasa. Now ask the weekend hold the same question: is there a believable way it causes lateness?' },
+        { speaker: 'remi', text: '0.99, Yuna. Your tea habit is destroying our logistics.' },
+        { speaker: 'zanele', text: 'Five days. And no way for my tea to reach a truck in Sudbury. Now ask the weekend hold the same question: is there a believable way it causes lateness?' },
         { speaker: 'remi', text: 'The order sits in a closed depot on Sunday. Yes. Very believable.' },
       ],
     },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why should Zanele ignore the 0.99?',
+        prompt: 'Why should Yuna ignore the 0.99?',
         options: [
           { text: 'Correlations over 0.9 are always fake', why: 'Distance and promised days is 0.93, and real.' },
           { text: 'Only five points, and no believable way tea causes late trucks' },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         groups: ['Believable cause', 'Probably chance'],
         items: [
           { text: 'Orders wait in a closed depot on Sunday', group: 0 },
-          { text: 'Zanele\'s tea and late trucks', group: 1 },
+          { text: 'Yuna\'s tea and late trucks', group: 1 },
           { text: 'Longer trips take more days', group: 0 },
           { text: 'Cheese eaten and bedsheet accidents', group: 1 },
         ],
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'Your tea habit is destroying our logistics.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Five days, no mechanism. Ask the weekend hold the same question and it passes.' },
           { text: 'I\'ll stop drinking tea.', why: 'Please don\'t. It\'s chance.' },
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which reasoning is the weakest?',
-        lines: ['Orders after 2 p.m. on Friday miss the last truck, so they wait.', 'Long routes take more days, so they miss tight promises.', 'Late deliveries rose on days Zanele drank more tea.'],
+        lines: ['Orders after 2 p.m. on Friday miss the last truck, so they wait.', 'Long routes take more days, so they miss tight promises.', 'Late deliveries rose on days Yuna drank more tea.'],
         bug: 2,
         explanation: 'No believable mechanism, and only five days. The other two have a clear way one causes the other.',
       },

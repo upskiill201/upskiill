@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Formatting a receipt',
-  summary: 'Kemi wants every payment to end with a proper receipt: labels on the left, amounts lined up on the right. Spaces typed by hand never line up. f-string widths do.',
+  summary: 'Kira wants every payment to end with a proper receipt: labels on the left, amounts lined up on the right. Spaces typed by hand never line up. f-string widths do.',
   minutes: 12,
   outcomes: [
     'Pad text to a width with :<10',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Hand-typed vs formatted',
       before: {
         label: 'Spaces by hand',
-        text: 'Share 30000\nLate fee 1500\nTotal 31500\n\nThe numbers wander left and right.',
+        text: 'Share 300\nLate fee 15\nTotal 315\n\nThe numbers wander left and right.',
       },
       after: {
         label: 'f-string widths',
-        text: 'Share       30,000\nLate fee     1,500\nTotal       31,500\n\nLabels left, amounts right, always.',
+        text: 'Share          300\nLate fee        15\nTotal          315\n\nLabels left, amounts right, always.',
       },
       notes: [
         'After the colon in the braces, < means left-align and > means right-align. The number is the width in characters.',
@@ -31,10 +31,10 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: "Kemi's receipt",
+      title: "Kira's receipt",
       caption: 'Same layout for every line.',
-      code: 'share = 30000\nfee = 1500\n\nprint(f"{\'Share\':<10}{share:>8,}")\nprint(f"{\'Late fee\':<10}{fee:>8,}")\nprint("-" * 18)\nprint(f"{\'Total\':<10}{share + fee:>8,}")\n',
-      challenge: 'Add a line for the bank fee, 50, between the late fee and the dashes.',
+      code: 'share = 300\nfee = 15\n\nprint(f"{\'Share\':<10}{share:>8,}")\nprint(f"{\'Late fee\':<10}{fee:>8,}")\nprint("-" * 18)\nprint(f"{\'Total\':<10}{share + fee:>8,}")\n',
+      challenge: 'Add a line for the bank fee, 5, between the late fee and the dashes.',
     },
   ],
   apply: {
@@ -64,11 +64,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the amount right-aligned in 8 characters with commas, then a |',
-        starter: 'amount = 30000\n',
-        solution: 'amount = 30000\nprint(f"{amount:>8,}|")\n',
+        starter: 'amount = 1200\n',
+        solution: 'amount = 1200\nprint(f"{amount:>8,}|")\n',
         hint: 'f"{amount:>8,}|"',
         checks: [
-          { message: 'Print two spaces, 30,000, then |', outputEquals: '  30,000|' },
+          { message: 'Print three spaces, 1,200, then |', outputEquals: '   1,200|' },
           { message: 'Use :>8,', codeIncludes: ':>8,' },
         ],
       },
@@ -97,19 +97,19 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print one receipt line: Late fee padded to 10, then 1500 right-aligned in 8 with commas',
-        starter: 'fee = 1500\n',
-        solution: 'fee = 1500\nprint(f"{\'Late fee\':<10}{fee:>8,}")\n',
+        prompt: 'Print one receipt line: Late fee padded to 10, then 15 right-aligned in 8 with commas',
+        starter: 'fee = 15\n',
+        solution: 'fee = 15\nprint(f"{\'Late fee\':<10}{fee:>8,}")\n',
         hint: 'f"{\'Late fee\':<10}{fee:>8,}"',
-        checks: [{ message: 'Print Late fee     1,500', outputEquals: 'Late fee     1,500' }],
+        checks: [{ message: 'Print Late fee        15', outputEquals: 'Late fee        15' }],
       },
       {
         kind: 'findBug',
         prompt: 'Which line won\'t line up with the others?',
         language: 'python',
-        lines: ['print(f"{\'Share\':<10}{30000:>8,}")', 'print(f"{\'Late fee\':<10}{1500:>8,}")', 'print(f"Total {31500:,}")'],
+        lines: ['print(f"{\'Share\':<10}{300:>8,}")', 'print(f"{\'Late fee\':<10}{15:>8,}")', 'print(f"Total {315:,}")'],
         bug: 2,
-        fix: 'print(f"{\'Total\':<10}{31500:>8,}")',
+        fix: 'print(f"{\'Total\':<10}{315:>8,}")',
         explanation: 'No widths, so the amount lands wherever the label ends.',
       },
       {
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
         message: 'Why not just type the spaces?',
         prompt: "Arjun's best reply?",
         options: [
-          { text: 'Because the amounts change length: 1,500 vs 30,000. Widths keep the columns lined up whatever the numbers are.' },
+          { text: 'Because the amounts change length: 15 vs 1,200. Widths keep the columns lined up whatever the numbers are.' },
           { text: 'Typing spaces is a SyntaxError.', why: 'It works; it just doesn\'t stay lined up.' },
           { text: 'Spaces cost money.', why: 'It\'s about alignment, not cost.' },
         ],

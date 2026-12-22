@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'The right early win',
-  summary: 'Clinton wants an early win. Idea one: a beautiful new dashboard for the team. Idea two: fix the bug that makes drivers tap "Confirm" three times. Ngozi\'s face tells him which one matters.',
+  summary: 'Clinton wants an early win. Idea one: a beautiful new dashboard for the team. Idea two: fix the bug that makes drivers tap "Confirm" three times. Naomi\'s face tells him which one matters.',
   minutes: 11,
   outcomes: ['Choose an early win that matters to others', 'Prefer small and finished over big and impressive', 'Check the choice with your manager'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Two early wins',
       before: { label: 'Flashy', text: 'A new dashboard with charts and dark mode. Three weeks of work, nobody asked for it, and it touches code Clinton doesn\'t fully understand yet.\n\nImpressive in a demo. But it solves no one\'s problem, and it might not get finished.' },
-      after: { label: 'Useful', text: 'Fix the "tap Confirm three times" bug drivers complain about every week. Two days, clearly scoped, inside the sync service he\'s learning anyway.\n\nThe support team stops getting the same complaint. Ngozi mentions it in the team chat. Small, finished, and felt by real people.' },
+      after: { label: 'Useful', text: 'Fix the "tap Confirm three times" bug drivers complain about every week. Two days, clearly scoped, inside the sync service he\'s learning anyway.\n\nThe support team stops getting the same complaint. Naomi mentions it in the team chat. Small, finished, and felt by real people.' },
       notes: [
         'A good early win solves a real problem someone already has.',
         'Small and finished beats big and impressive.',
@@ -53,20 +53,20 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Clinton\'s steps in order.',
-        lines: ['List problems people already complain about', 'Pick a small, finishable one', 'Check it with Ngozi', 'Finish it and share the result'],
+        lines: ['List problems people already complain about', 'Pick a small, finishable one', 'Check it with Naomi', 'Finish it and share the result'],
       },
       {
         kind: 'findBug',
         prompt: 'Tap the risky choice.',
-        lines: ['Two days, clearly scoped.', 'Starts a big feature without telling Ngozi.', 'Inside the code he\'s learning anyway.'],
+        lines: ['Two days, clearly scoped.', 'Starts a big feature without telling Naomi.', 'Inside the code he\'s learning anyway.'],
         bug: 1,
         explanation: 'Check with your manager first. They know what matters.',
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best message to Ngozi.',
+        prompt: 'Pick the best message to Naomi.',
         from: 'clinton',
-        message: 'How do I check my early-win idea with Ngozi?',
+        message: 'How do I check my early-win idea with Naomi?',
         options: [
           { text: '"I\'m building a dashboard, OK?"', why: 'Ask, with the problem and the size.' },
           { text: 'Don\'t check, just do it.', why: 'Check first.' },
@@ -88,9 +88,9 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Who noticed the fix?',
         options: [
-          { text: 'The support team, and Ngozi mentioned it in the team chat' },
+          { text: 'The support team, and Naomi mentioned it in the team chat' },
           { text: 'Nobody', why: 'Support stopped getting the complaint.' },
-          { text: 'Only Clinton', why: 'Support and Ngozi noticed.' },
+          { text: 'Only Clinton', why: 'Support and Naomi noticed.' },
         ],
         answer: 0,
       },

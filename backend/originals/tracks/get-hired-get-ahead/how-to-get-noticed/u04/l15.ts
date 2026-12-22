@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '60 letters',
       beats: [
-        { speaker: 'narrator', text: 'Friday. Brenda Fon posts on LinkedIn: "Read 60 cover letters today. 40 sounded like the same AI. 6 had another company\'s name in. 3 I\'ll remember. Be one of the 3."' },
+        { speaker: 'narrator', text: 'Friday. Brenda Ford posts on LinkedIn: "Read 60 cover letters today. 40 sounded like the same AI. 6 had another company\'s name in. 3 I\'ll remember. Be one of the 3."' },
         { speaker: 'clinton', text: '(to Miracle) Is she talking about me?' },
         { speaker: 'miracle', text: 'Not if you\'ve done what we\'ve practised. Let\'s check.' },
         { speaker: 'tey', text: 'Let\'s make sure Clinton is one of Brenda\'s three.' },
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the reuse slip Brenda would spot.',
-        lines: ['Dear Ms Fon,', 'I\'d love to help Mbanga Bakeries grow.', 'Kind regards, Clinton Ndi'],
+        lines: ['Dear Ms Ford,', 'I\'d love to help Maple Bakeries grow.', 'Kind regards, Clinton Nash'],
         bug: 1,
         explanation: 'Another company\'s name. One of Brenda\'s six.',
       },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '(no subject)', why: 'Easy to miss and looks careless.' },
           { text: 'Please read!!', why: 'Says nothing and looks desperate.' },
-          { text: 'Graduate Developer application: Clinton Ndi' },
+          { text: 'Graduate Developer application: Clinton Nash' },
         ],
         answer: 2,
       },

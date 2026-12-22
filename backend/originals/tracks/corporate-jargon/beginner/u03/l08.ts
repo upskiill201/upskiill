@@ -14,11 +14,11 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: "<p>Wednesday afternoon. Remi needs to know who can approve his access to the invoice system. Mrs Achieng sends him the org chart: a diagram of who reports to whom. It's mostly letters.</p>",
+      html: "<p>Wednesday afternoon. Remi needs to know who can approve his access to the invoice system. Mrs Petrova sends him the org chart: a diagram of who reports to whom. It's mostly letters.</p>",
     },
     {
       kind: 'text',
-      html: "<h3>The C-suite</h3><p>The most senior leaders, whose titles start with \"Chief\".</p><ul><li><strong>CEO:</strong> chief executive officer. Runs the whole company. Mr Kamau.</li><li><strong>CFO:</strong> chief financial officer. Runs the money.</li><li><strong>COO:</strong> chief operating officer. Runs day-to-day operations: deliveries, warehouses.</li><li><strong>CTO:</strong> chief technology officer. Runs technology.</li><li><strong>CMO:</strong> chief marketing officer. Runs marketing.</li></ul>",
+      html: "<h3>The C-suite</h3><p>The most senior leaders, whose titles start with \"Chief\".</p><ul><li><strong>CEO:</strong> chief executive officer. Runs the whole company. Mr Berg.</li><li><strong>CFO:</strong> chief financial officer. Runs the money.</li><li><strong>COO:</strong> chief operating officer. Runs day-to-day operations: deliveries, warehouses.</li><li><strong>CTO:</strong> chief technology officer. Runs technology.</li><li><strong>CMO:</strong> chief marketing officer. Runs marketing.</li></ul>",
     },
     {
       kind: 'text',
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s org chart notes. Which line is wrong?',
         lines: [
-          'Mr Kamau: CEO.',
+          'Mr Berg: CEO.',
           'Brian: Head of Strategy & Operations; my line manager.',
           'Me: Brian\'s line manager.',
         ],
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Decode the org chart line.',
-        template: '"Wanjiku reports to the CFO" = Wanjiku\'s line manager runs the company\'s [[1]]. Wanjiku is the CFO\'s direct [[2]].',
+        template: '"Ingrid reports to the CFO" = Ingrid\'s line manager runs the company\'s [[1]]. Ingrid is the CFO\'s direct [[2]].',
         blanks: [['money', 'finances', 'finance'], ['report']],
         distractors: ['technology', 'manager'],
       },

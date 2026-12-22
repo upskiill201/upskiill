@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'k neighbours and a vote',
-  summary: 'Tey shows Halima how to ask several neighbours at once: work out every distance, sort them, take the nearest few, and let them vote. Kunle\'s three nearest get it right.',
+  summary: 'Tey shows Yasmin how to ask several neighbours at once: work out every distance, sort them, take the nearest few, and let them vote. Kenji\'s three nearest get it right.',
   minutes: 12,
   outcomes: [
     'Build a list of [distance, name, answer] and sort it',
@@ -17,16 +17,16 @@ const lesson: OriginalLesson = {
       turns: [
         { tey: 'Instead of keeping only the best, keep them all. For every notebook patient, add [d, name, missed] to a list called dists.', replies: ['Then what?'] },
         { tey: 'dists.sort(). Python sorts lists of lists by their first item, which is the distance. Now the nearest patient is first.', replies: ['And the nearest 3?'] },
-        { tey: 'A slice: dists[:3]. For Kunle: Ireti (2.24, came), Hauwa (5.0, missed), Tolu (5.39, missed).', replies: ['How do they vote?'] },
-        { tey: 'Add up their answers: 0 + 1 + 1 = 2 misses out of 3. More than half missed, so predict "likely to miss". Kunle missed. Right this time.' },
+        { tey: 'A slice: dists[:3]. For Kenji: Irina (2.24, came), Heidi (5.0, missed), Toni (5.39, missed).', replies: ['How do they vote?'] },
+        { tey: 'Add up their answers: 0 + 1 + 1 = 2 misses out of 3. More than half missed, so predict "likely to miss". Kenji missed. Right this time.' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'Three neighbours vote',
       caption: 'Change k to 1, 3 or 5.',
-      code: 'notebook = [\n    ["Amina", 3, 2, 0], ["Tolu", 21, 9, 1], ["Musa", 5, 4, 0], ["Chioma", 30, 12, 1],\n    ["Bello", 2, 3, 0], ["Ireti", 18, 6, 0], ["Sani", 25, 15, 1], ["Kelechi", 7, 5, 0],\n    ["Hauwa", 16, 8, 1], ["Dapo", 4, 1, 0], ["Zainab", 20, 10, 0], ["Obi", 9, 14, 1],\n]\nnew_wait, new_km = 19, 4\nk = 3\n\ndists = []\nfor p in notebook:\n    d = ((p[1] - new_wait) ** 2 + (p[2] - new_km) ** 2) ** 0.5\n    dists.append([d, p[0], p[3]])\ndists.sort()\n\nvotes = 0\nfor n in dists[:k]:\n    print(n[1], round(n[0], 2), n[2])\n    votes = votes + n[2]\n\nif votes > k / 2:\n    print("Likely to miss")\nelse:\n    print("Likely to come")\n',
-      challenge: 'Try Yemi: 11 days, 7 km. What do the 3 neighbours say?',
+      code: 'notebook = [\n    ["Amina", 3, 2, 0], ["Toni", 21, 9, 1], ["Milo", 5, 4, 0], ["Camila", 30, 12, 1],\n    ["Bruno", 2, 3, 0], ["Irina", 18, 6, 0], ["Saul", 25, 15, 1], ["Kelsey", 7, 5, 0],\n    ["Heidi", 16, 8, 1], ["Dino", 4, 1, 0], ["Zainab", 20, 10, 0], ["Oli", 9, 14, 1],\n]\nnew_wait, new_km = 19, 4\nk = 3\n\ndists = []\nfor p in notebook:\n    d = ((p[1] - new_wait) ** 2 + (p[2] - new_km) ** 2) ** 0.5\n    dists.append([d, p[0], p[3]])\ndists.sort()\n\nvotes = 0\nfor n in dists[:k]:\n    print(n[1], round(n[0], 2), n[2])\n    votes = votes + n[2]\n\nif votes > k / 2:\n    print("Likely to miss")\nelse:\n    print("Likely to come")\n',
+      challenge: 'Try Yuri: 11 days, 7 km. What do the 3 neighbours say?',
     },
   ],
   apply: {
@@ -44,9 +44,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Kunle\'s 3 nearest answers are given. Add up the votes and print the prediction',
-        starter: 'nearest3 = [0, 1, 1]   # Ireti came, Hauwa and Tolu missed\nk = 3\n',
-        solution: 'nearest3 = [0, 1, 1]   # Ireti came, Hauwa and Tolu missed\nk = 3\nvotes = sum(nearest3)\nif votes > k / 2:\n    print("Likely to miss")\nelse:\n    print("Likely to come")\n',
+        prompt: 'Kenji\'s 3 nearest answers are given. Add up the votes and print the prediction',
+        starter: 'nearest3 = [0, 1, 1]   # Irina came, Heidi and Toni missed\nk = 3\n',
+        solution: 'nearest3 = [0, 1, 1]   # Irina came, Heidi and Toni missed\nk = 3\nvotes = sum(nearest3)\nif votes > k / 2:\n    print("Likely to miss")\nelse:\n    print("Likely to come")\n',
         hint: 'votes = sum(nearest3), then if votes > k / 2:',
         checks: [
           { message: 'Print Likely to miss', outputEquals: 'Likely to miss' },
@@ -55,11 +55,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Build dists for Kunle (19 days, 4 km), sort it, and print the name of the 3rd nearest patient',
-        starter: 'notebook = [\n    ["Amina", 3, 2, 0], ["Tolu", 21, 9, 1], ["Musa", 5, 4, 0], ["Chioma", 30, 12, 1],\n    ["Bello", 2, 3, 0], ["Ireti", 18, 6, 0], ["Sani", 25, 15, 1], ["Kelechi", 7, 5, 0],\n    ["Hauwa", 16, 8, 1], ["Dapo", 4, 1, 0], ["Zainab", 20, 10, 0], ["Obi", 9, 14, 1],\n]\ndists = []\nfor p in notebook:\n    d = ((p[1] - 19) ** 2 + (p[2] - 4) ** 2) ** 0.5\n    dists.append([d, p[0], p[3]])\n',
-        solution: 'notebook = [\n    ["Amina", 3, 2, 0], ["Tolu", 21, 9, 1], ["Musa", 5, 4, 0], ["Chioma", 30, 12, 1],\n    ["Bello", 2, 3, 0], ["Ireti", 18, 6, 0], ["Sani", 25, 15, 1], ["Kelechi", 7, 5, 0],\n    ["Hauwa", 16, 8, 1], ["Dapo", 4, 1, 0], ["Zainab", 20, 10, 0], ["Obi", 9, 14, 1],\n]\ndists = []\nfor p in notebook:\n    d = ((p[1] - 19) ** 2 + (p[2] - 4) ** 2) ** 0.5\n    dists.append([d, p[0], p[3]])\ndists.sort()\nprint(dists[2][1])\n',
+        prompt: 'Build dists for Kenji (19 days, 4 km), sort it, and print the name of the 3rd nearest patient',
+        starter: 'notebook = [\n    ["Amina", 3, 2, 0], ["Toni", 21, 9, 1], ["Milo", 5, 4, 0], ["Camila", 30, 12, 1],\n    ["Bruno", 2, 3, 0], ["Irina", 18, 6, 0], ["Saul", 25, 15, 1], ["Kelsey", 7, 5, 0],\n    ["Heidi", 16, 8, 1], ["Dino", 4, 1, 0], ["Zainab", 20, 10, 0], ["Oli", 9, 14, 1],\n]\ndists = []\nfor p in notebook:\n    d = ((p[1] - 19) ** 2 + (p[2] - 4) ** 2) ** 0.5\n    dists.append([d, p[0], p[3]])\n',
+        solution: 'notebook = [\n    ["Amina", 3, 2, 0], ["Toni", 21, 9, 1], ["Milo", 5, 4, 0], ["Camila", 30, 12, 1],\n    ["Bruno", 2, 3, 0], ["Irina", 18, 6, 0], ["Saul", 25, 15, 1], ["Kelsey", 7, 5, 0],\n    ["Heidi", 16, 8, 1], ["Dino", 4, 1, 0], ["Zainab", 20, 10, 0], ["Oli", 9, 14, 1],\n]\ndists = []\nfor p in notebook:\n    d = ((p[1] - 19) ** 2 + (p[2] - 4) ** 2) ** 0.5\n    dists.append([d, p[0], p[3]])\ndists.sort()\nprint(dists[2][1])\n',
         hint: 'dists.sort(), then dists[2] is the 3rd nearest and [1] is its name',
-        checks: [{ message: 'Print Tolu', outputEquals: 'Tolu' }],
+        checks: [{ message: 'Print Toni', outputEquals: 'Toni' }],
       },
       {
         kind: 'matchPairs',
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kunle\'s 3 nearest answers are [0, 1, 1]. How many missed?',
+        prompt: 'Kenji\'s 3 nearest answers are [0, 1, 1]. How many missed?',
         answers: ['2', 'two'],
         placeholder: 'A number',
       },
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Weighted votes',
-    summary: 'Some versions give closer neighbours a bigger vote. Ireti at 2.24 would count more than Tolu at 5.39. It\'s a small tweak libraries offer as an option.',
+    summary: 'Some versions give closer neighbours a bigger vote. Irina at 2.24 would count more than Toni at 5.39. It\'s a small tweak libraries offer as an option.',
   },
   notes: 'Kunle 3-NN (2 features): Ireti 2.24 (0), Hauwa 5.0 (1), Tolu 5.39 (1): 2 of 3 missed -> "miss" (correct). Lists sort lexicographically by first element.',
 };

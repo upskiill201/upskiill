@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'When a peer goes first',
-  summary: 'Amadou, who joined Njangi Pay the same month as Clinton on the payments team, is promoted to Developer in February. The announcement gets 40 celebration reactions. Clinton\'s stomach twists. He\'s happy for Amadou. Mostly.',
+  summary: 'Amir, who joined Penny Pay the same month as Clinton on the payments team, is promoted to Developer in February. The announcement gets 40 celebration reactions. Clinton\'s stomach twists. He\'s happy for Amir. Mostly.',
   minutes: 11,
   outcomes: ['Handle a peer\'s promotion gracefully', 'Learn from others\' paths without comparing yourself to death', 'Keep your own plan'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The announcement',
       beats: [
-        { speaker: 'narrator', text: 'February. A company-wide post: "Congratulations to Amadou, now Developer on Payments!" Forty reactions. Clinton started the same month.' },
+        { speaker: 'narrator', text: 'February. A company-wide post: "Congratulations to Amir, now Developer on Payments!" Forty reactions. Clinton started the same month.' },
         { speaker: 'clinton', text: '(to himself) Why him first? Is my plan even real?' },
         { speaker: 'tey', text: 'Feeling a sting when a peer moves first is human. What you do with it matters: it can become resentment, or useful information.' },
       ],
@@ -20,17 +20,17 @@ const lesson: OriginalLesson = {
         prompt: 'What should Clinton do?',
         options: [
           {
-            text: 'Congratulate Amadou sincerely, then ask him over coffee what made the difference.',
-            outcome: 'Amadou: "I wrote three design docs and led the card-retry project. Same stuff you\'re doing, I just started earlier." Clinton\'s plan suddenly feels very real.',
+            text: 'Congratulate Amir sincerely, then ask him over coffee what made the difference.',
+            outcome: 'Amir: "I wrote three design docs and led the card-retry project. Same stuff you\'re doing, I just started earlier." Clinton\'s plan suddenly feels very real.',
             best: true,
           },
           {
-            text: 'Say nothing, and complain to Kemi that it\'s unfair.',
-            outcome: 'Kemi feels awkward. Word gets around that Clinton is bitter. Not the reputation you want a month before your own case.',
+            text: 'Say nothing, and complain to Kira that it\'s unfair.',
+            outcome: 'Kira feels awkward. Word gets around that Clinton is bitter. Not the reputation you want a month before your own case.',
           },
           {
-            text: 'Message Ngozi: "Why did Amadou get promoted and not me?"',
-            outcome: 'Ngozi: "Amadou\'s promotion isn\'t about you. Your plan is on track for 1 March." He feels foolish.',
+            text: 'Message Naomi: "Why did Amir get promoted and not me?"',
+            outcome: 'Naomi: "Amir\'s promotion isn\'t about you. Your plan is on track for 1 March." He feels foolish.',
           },
         ],
       },
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Amadou is promoted first.',
+    scenario: 'Amir is promoted first.',
     items: [
       {
         kind: 'mcq',
@@ -68,9 +68,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick Clinton\'s message to Amadou.',
+        prompt: 'Pick Clinton\'s message to Amir.',
         from: 'clinton',
-        message: 'What do I send Amadou?',
+        message: 'What do I send Amir?',
         options: [
           { text: '"Lucky you."', why: 'Sincere congratulations.' },
           { text: 'Nothing.', why: 'Congratulate him.' },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the response that hurts Clinton\'s reputation.',
-        lines: ['Congratulates Amadou.', 'Tells Kemi the promotion was unfair.', 'Asks Amadou over coffee.'],
+        lines: ['Congratulates Amir.', 'Tells Kira the promotion was unfair.', 'Asks Amir over coffee.'],
         bug: 1,
         explanation: 'Word gets around. Bitterness hurts your own case.',
       },
@@ -90,8 +90,8 @@ const lesson: OriginalLesson = {
         prompt: 'Match each choice to its result.',
         pairs: [
           ['Congratulate and ask', 'His plan feels real'],
-          ['Complain to Kemi', 'A bitter reputation'],
-          ['Ask Ngozi "why him?"', 'He feels foolish'],
+          ['Complain to Kira', 'A bitter reputation'],
+          ['Ask Naomi "why him?"', 'He feels foolish'],
         ],
       },
       {
@@ -102,11 +102,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What did Amadou\'s path show Clinton?',
+        prompt: 'What did Amir\'s path show Clinton?',
         options: [
           { text: 'The same steps he\'s taking, started earlier' },
           { text: 'That it\'s hopeless', why: 'It showed his plan works.' },
-          { text: 'That Amadou cheated', why: 'Same steps, earlier.' },
+          { text: 'That Amir cheated', why: 'Same steps, earlier.' },
         ],
         answer: 0,
       },
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many design docs did Amadou write? (a number)',
+        prompt: 'How many design docs did Amir write? (a number)',
         answers: ['3', 'three'],
         placeholder: 'A number',
       },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Congratulate someone on a recent win, sincerely. If it\'s relevant to you, ask what made the difference.',
   },
-  notes: 'Amadou is a named extra (developer on the payments team).',
+  notes: 'Amir is a named extra (developer on the payments team).',
 };
 
 export default lesson;

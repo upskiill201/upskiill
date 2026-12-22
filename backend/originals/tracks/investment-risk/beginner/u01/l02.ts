@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Climbing the ladder',
       steps: [
-        { title: 'Rung 1: cash in a bank account', body: 'Very unlikely to lose rupees. Usually grows slowly, sometimes slower than prices rise.' },
+        { title: 'Rung 1: cash in a bank account', body: 'Very unlikely to lose dollars. Usually grows slowly, sometimes slower than prices rise.' },
         { title: 'Rung 2: fixed deposits and government bonds', body: 'You lend for a set time at a set rate. Usually steady. The main risks: inflation, and needing the money early.' },
         { title: 'Rung 3: company bonds', body: 'Lending to companies. Usually pays more than government bonds, because a company is more likely to fail to pay back.' },
         { title: 'Rung 4: a wide spread of shares', body: 'Owning small parts of many businesses. Can grow more over decades. Can also fall a lot in a bad year.' },

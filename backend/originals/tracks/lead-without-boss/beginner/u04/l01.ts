@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week 5, Monday, 8:02 a.m.',
       beats: [
-        { speaker: 'felix', text: 'IT leadership just froze all system changes until next quarter. Some outage in Mombasa. Sorry. Nothing I can do.' },
-        { speaker: 'narrator', text: 'Remi reads it three times. Four of the remaining six days depended on that screen. The review with Kamau is in eleven days. His first instinct is to forward it to Brian with "HELP". His second is to message Kamau directly. His third is to go back to bed.' },
+        { speaker: 'felix', text: 'IT leadership just froze all system changes until next quarter. Some outage in Sudbury. Sorry. Nothing I can do.' },
+        { speaker: 'narrator', text: 'Remi reads it three times. Four of the remaining six days depended on that screen. The review with Berg is in eleven days. His first instinct is to forward it to Brian with "HELP". His second is to message Berg directly. His third is to go back to bed.' },
         { speaker: 'zanele', text: '(over his shoulder) Oh no. Okay. What CAN still move?' },
       ],
       choice: {
@@ -29,12 +29,12 @@ const lesson: OriginalLesson = {
             best: true,
           },
           {
-            text: 'Message Kamau: "IT has blocked the refund project."',
-            outcome: 'Kamau calls the Head of IT. The Head of IT calls Felix. Felix stops replying to Remi\'s messages.',
+            text: 'Message Berg: "IT has blocked the refund project."',
+            outcome: 'Berg calls the Head of IT. The Head of IT calls Felix. Felix stops replying to Remi\'s messages.',
           },
           {
             text: 'Tell the team the goal is impossible now.',
-            outcome: 'The energy leaves the room. Njeri says, "Like the other five projects." Two people stop coming to the stand-up.',
+            outcome: 'The energy leaves the room. Irena says, "Like the other five projects." Two people stop coming to the stand-up.',
           },
         ],
       },
@@ -49,9 +49,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What was Zanele\'s question?',
+        prompt: 'What was Yuna\'s question?',
         options: [
-          { text: '"Whose fault is this?"', why: 'Nobody\'s. An outage in Mombasa.' },
+          { text: '"Whose fault is this?"', why: 'Nobody\'s. An outage in Sudbury.' },
           { text: '"What CAN still move?"' },
           { text: '"Should we give up?"', why: 'The opposite.' },
         ],
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         groups: ['Keeps it moving', 'Stalls it more'],
         items: [
           { text: '"What exactly is frozen?"', group: 0 },
-          { text: 'Going over Felix\'s head to Kamau', group: 1 },
+          { text: 'Going over Felix\'s head to Berg', group: 1 },
           { text: 'Thanking Felix for telling him fast', group: 0 },
           { text: '"The goal is impossible now."', group: 1 },
         ],
@@ -93,10 +93,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is going straight to Kamau a mistake?',
+        prompt: 'Why is going straight to Berg a mistake?',
         options: [
           { text: 'It goes over Felix\'s head and makes him look bad, so he stops helping' },
-          { text: 'Kamau is too busy', why: 'It\'s about Felix, not Kamau\'s diary.' },
+          { text: 'Berg is too busy', why: 'It\'s about Felix, not Berg\'s diary.' },
           { text: 'It isn\'t a mistake', why: 'It costs Remi his best IT ally.' },
         ],
         answer: 0,
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Zanele\'s question.',
+        prompt: 'Build Yuna\'s question.',
         tiles: ['What', 'can', 'still', 'move?'],
         distractors: ['fail?'],
       },

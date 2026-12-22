@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the folder is packed',
-  summary: 'One folder. index.html, style.css, six cover images, all lowercase with hyphens. Kofi opens index.html on his laptop and every colour and font loads from the new file. Quick checkpoint before it goes online.',
+  summary: 'One folder. index.html, style.css, six cover images, all lowercase with hyphens. Niko opens index.html on his laptop and every colour and font loads from the new file. Quick checkpoint before it goes online.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use fonts with a clear plan', 'Link a stylesheet', 'Explain what going live means'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Ready to upload',
       beats: [
-        { speaker: 'narrator', text: 'Kofi double-clicks index.html. Night blue, cream text, the orange name in Georgia. All loaded from style.css.' },
+        { speaker: 'narrator', text: 'Niko double-clicks index.html. Night blue, cream text, the orange name in Georgia. All loaded from style.css.' },
         { speaker: 'kofi', text: 'It looks exactly the same. But now it\'s two files.' },
         { speaker: 'tey', text: 'Which is exactly what a host wants. Next: one quick check of what\'s true about publishing, then it goes live.' },
       ],
@@ -24,12 +24,12 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Finish the head: a title "Mensah Beats" and a link to style.css',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n</body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mensah Beats</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n</body>\n</html>\n',
+        prompt: 'Finish the head: a title "Mendes Beats" and a link to style.css',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n</body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mendes Beats</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n</body>\n</html>\n',
         hint: 'A <title> and a <link rel="stylesheet" href="style.css">.',
         checks: [
-          { message: 'Page title', dom: { selector: 'title', text: 'Mensah Beats' } },
+          { message: 'Page title', dom: { selector: 'title', text: 'Mendes Beats' } },
           { message: 'Stylesheet linked', dom: { selector: 'link', attr: 'href', attrValue: 'style.css' } },
         ],
       },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line that will leave the live page unstyled.',
         language: 'html',
-        lines: ['<title>Mensah Beats</title>', '<link rel="stylesheet" href="styles.css">', '<h1>Mensah Beats</h1>'],
+        lines: ['<title>Mendes Beats</title>', '<link rel="stylesheet" href="styles.css">', '<h1>Mendes Beats</h1>'],
         bug: 1,
         explanation: 'The file is style.css, not styles.css. The names must match.',
         fix: '<link rel="stylesheet" href="style.css">',
@@ -67,8 +67,8 @@ const lesson: OriginalLesson = {
         prompt: 'A good file name, or a messy one?',
         groups: ['Good', 'Messy'],
         items: [
-          { text: 'jollof-bounce.jpg', group: 0 },
-          { text: 'Jollof Bounce (1).JPG', group: 1 },
+          { text: 'jelly-bounce.jpg', group: 0 },
+          { text: 'Jelly Bounce (1).JPG', group: 1 },
           { text: 'index.html', group: 0 },
           { text: 'Home Page.html', group: 1 },
         ],

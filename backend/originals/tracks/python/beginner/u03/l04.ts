@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Floor division // and remainder %',
-  summary: 'Four members are away for the holidays, so this month\'s 330000 is shared by 7. 330000 / 7 is 47142.857142857145. Nobody can be paid 0.857142857145 of a naira.',
+  summary: 'Four members are away for the holidays, so this month\'s 3300 is shared by 7. 3300 / 7 is 471.42857142857144. Nobody can be paid 0.42857142857144 of a dollar.',
   minutes: 12,
   outcomes: [
     'Get whole shares with //',
@@ -14,25 +14,25 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Splitting 330000 seven ways',
-      text: '330000 // 7 is 47142: each person gets 47142 whole naira. 330000 % 7 is 6: six naira are left over. Check: 47142 * 7 + 6 is 330000, so nothing is lost.',
+      title: 'Splitting 3300 seven ways',
+      text: '3300 // 7 is 471: each person gets 471 whole dollars. 3300 % 7 is 3: three dollars are left over. Check: 471 * 7 + 3 is 3300, so nothing is lost.',
       hotspots: [
-        { phrase: '330000 // 7', note: '// is floor division: divide, then drop everything after the decimal point. It gives an int when both sides are ints.' },
-        { phrase: '330000 % 7', note: '% is the remainder (also called modulo): what\'s left after taking out as many 7s as fit.' },
-        { phrase: 'six naira are left over', note: 'The group decides what happens to the 6: the next payout, a tip jar, or Ada\'s biscuit fund.' },
-        { phrase: '47142 * 7 + 6 is 330000', note: 'The golden check: whole part times divisor, plus remainder, always gives back the original.' },
+        { phrase: '3300 // 7', note: '// is floor division: divide, then drop everything after the decimal point. It gives an int when both sides are ints.' },
+        { phrase: '3300 % 7', note: '% is the remainder (also called modulo): what\'s left after taking out as many 7s as fit.' },
+        { phrase: 'three dollars are left over', note: 'The group decides what happens to the 3: the next payout, a tip jar, or Ada\'s biscuit fund.' },
+        { phrase: '471 * 7 + 3 is 3300', note: 'The golden check: whole part times divisor, plus remainder, always gives back the original.' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'Seven ways',
       caption: 'Compare /, // and %, then check the pieces add back up.',
-      code: 'pot = 330000\npeople = 7\n\nprint(pot / people)\nprint(pot // people)\nprint(pot % people)\nprint((pot // people) * people + pot % people)\n',
+      code: 'pot = 3300\npeople = 7\n\nprint(pot / people)\nprint(pot // people)\nprint(pot % people)\nprint((pot // people) * people + pot % people)\n',
       challenge: 'Try people = 11. What is the remainder, and why?',
     },
   ],
   apply: {
-    scenario: 'Sharing 330000 between 7 people.',
+    scenario: 'Sharing 3300 between 7 people.',
     items: [
       {
         kind: 'mcq',
@@ -50,11 +50,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print each person\'s whole share with //',
-        starter: 'pot = 330000\npeople = 7\n',
-        solution: 'pot = 330000\npeople = 7\nprint(pot // people)\n',
+        starter: 'pot = 3300\npeople = 7\n',
+        solution: 'pot = 3300\npeople = 7\nprint(pot // people)\n',
         hint: 'print(pot // people)',
         checks: [
-          { message: 'Print 47142', outputEquals: '47142' },
+          { message: 'Print 471', outputEquals: '471' },
           { message: 'Use //', codeIncludes: '//' },
         ],
       },
@@ -73,12 +73,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print the naira left over with %',
-        starter: 'pot = 330000\npeople = 7\n',
-        solution: 'pot = 330000\npeople = 7\nprint(pot % people)\n',
+        prompt: 'Print the dollars left over with %',
+        starter: 'pot = 3300\npeople = 7\n',
+        solution: 'pot = 3300\npeople = 7\nprint(pot % people)\n',
         hint: 'print(pot % people)',
         checks: [
-          { message: 'Print 6', outputEquals: '6' },
+          { message: 'Print 3', outputEquals: '3' },
           { message: 'Use %', codeIncludes: '%' },
         ],
       },
@@ -97,19 +97,19 @@ const lesson: OriginalLesson = {
         prompt: 'Does it divide exactly (remainder 0)?',
         groups: ['Remainder 0', 'Something left over'],
         items: [
-          { text: '330000 % 11', group: 0 },
-          { text: '330000 % 7', group: 1 },
-          { text: '30000 % 2', group: 0 },
+          { text: '3300 % 11', group: 0 },
+          { text: '3300 % 7', group: 1 },
+          { text: '300 % 2', group: 0 },
           { text: '25 % 4', group: 1 },
         ],
       },
       {
         kind: 'writeCode',
-        prompt: 'Print Each: 47142, Left over: 6 using // and % in one f-string',
-        starter: 'pot = 330000\npeople = 7\n',
-        solution: 'pot = 330000\npeople = 7\nprint(f"Each: {pot // people}, Left over: {pot % people}")\n',
+        prompt: 'Print Each: 471, Left over: 3 using // and % in one f-string',
+        starter: 'pot = 3300\npeople = 7\n',
+        solution: 'pot = 3300\npeople = 7\nprint(f"Each: {pot // people}, Left over: {pot % people}")\n',
         hint: 'f"Each: {pot // people}, Left over: {pot % people}"',
-        checks: [{ message: 'Print Each: 47142, Left over: 6', outputEquals: 'Each: 47142, Left over: 6' }],
+        checks: [{ message: 'Print Each: 471, Left over: 3', outputEquals: 'Each: 471, Left over: 3' }],
       },
       {
         kind: 'fillBlank',
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
         prompt: "Ada's answer?",
         options: [
           { text: 'Run it twice.', why: 'Same code, same answer. That proves nothing.' },
-          { text: 'Ask Tunde.', why: 'Tunde would want to check too. The maths check is better.' },
+          { text: 'Ask Timur.', why: 'Timur would want to check too. The maths check is better.' },
           { text: 'Multiply the whole share by the people and add the remainder. It must equal the pot.' },
         ],
         answer: 2,
@@ -147,7 +147,7 @@ const lesson: OriginalLesson = {
     title: 'Even or odd',
     summary: 'n % 2 is 0 for even numbers and 1 for odd ones. Programmers use it all the time, for example to colour every other row.',
   },
-  notes: '// floor division and % modulo (Python Language Reference §6.7). 330000 / 7 = 47142.857142857145 (float repr); 330000 // 7 = 47142; 330000 % 7 = 6; 47142 * 7 + 6 = 330000. 330000 % 11 = 0.',
+  notes: '// floor division and % modulo (Python Language Reference §6.7). 330000 / 7 = 47142.857142857145 (float repr); 330000 // 7 = 47142; 330000 % 7 = 6; 47142 * 7 + 3 = 330000. 330000 % 11 = 0.',
 };
 
 export default lesson;

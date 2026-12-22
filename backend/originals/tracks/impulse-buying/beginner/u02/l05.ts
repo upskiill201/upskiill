@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: phone across the room',
-  summary: 'Night three of the new rule. 10:30 p.m., the phone is charging by the door, and Kofi is making a beat on his old speaker. Check what you know: patterns, HALT + BS, retail therapy and triggers.',
+  summary: 'Night three of the new rule. 10:30 p.m., the phone is charging by the door, and Niko is making a beat on his old speaker. Check what you know: patterns, HALT + BS, retail therapy and triggers.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Name your trigger', 'Meet the real need behind an urge'],
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Kofi change first?',
+        prompt: 'What did Niko change first?',
         options: [
           { text: 'He deleted every app forever', why: 'Bans alone tend to snap back.' },
           { text: 'He only buys cheap things at night', why: 'That keeps the habit running.' },
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'Bad day. I\'m going to buy something. It\'s therapy.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'HALT check first. Hungry? Let\'s eat. Then if you still want it tomorrow, fine.' },
           { text: 'Sure, therapy.', why: 'Six things on Tuesday says it\'s a habit now.' },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'The product breaks', why: 'Often it\'s fine. The feeling was the want.' },
           { text: 'Wanting peaks before buying; liking is often smaller' },
-          { text: 'It doesn\'t fade', why: 'Kofi\'s lasted four minutes.' },
+          { text: 'It doesn\'t fade', why: 'Niko\'s lasted four minutes.' },
         ],
         answer: 1,
       },

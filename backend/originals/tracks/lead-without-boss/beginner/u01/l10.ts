@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the empty room',
-  summary: 'Week 2, Monday, 10:00. The kick-off. Remi has the room, the coffee and a one-page map. At 10:05, there\'s Zanele and Njeri. Felix declined. Wanjiku is "running late". Emeka\'s video square is black. Pauline hasn\'t replied.',
+  summary: 'Week 2, Monday, 10:00. The kick-off. Remi has the room, the coffee and a one-page map. At 10:05, there\'s Yuna and Irena. Felix declined. Ingrid is "running late". Enzo\'s video square is black. Pauline hasn\'t replied.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'zanele', text: '(whispering) Should we cancel?' },
         { speaker: 'njeri', text: 'I came up three floors for this. I\'m not going back down without telling my story.' },
-        { speaker: 'narrator', text: 'Remi looks at the empty chairs. Part of him wants to email the no-shows: "Brian said this was important." Part of him wants to go home. Emeka\'s square flickers: "Sorry, can you hear me? I was on mute."' },
+        { speaker: 'narrator', text: 'Remi looks at the empty chairs. Part of him wants to email the no-shows: "Brian said this was important." Part of him wants to go home. Enzo\'s square flickers: "Sorry, can you hear me? I was on mute."' },
         { speaker: 'narrator', text: 'Three people, one video square, and four empty chairs. You\'re with Remi.' },
       ],
     },
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Remi do?',
         options: [
           { text: 'Run the meeting with who\'s here, then take the result to each person who missed it' },
-          { text: 'Cancel and reschedule for everyone', why: 'Njeri came up three floors. Respect who showed up.' },
+          { text: 'Cancel and reschedule for everyone', why: 'Irena came up three floors. Respect who showed up.' },
           { text: 'Email the no-shows: "Brian expects you here."', why: 'The sponsor-as-stick move.' },
         ],
         answer: 0,
@@ -42,11 +42,11 @@ const lesson: OriginalLesson = {
         prompt: 'Which Chapter 1 tool?',
         groups: ['Coalition', 'Listening tour', 'Credibility'],
         items: [
-          { text: 'Letting Njeri tell her story', group: 0 },
+          { text: 'Letting Irena tell her story', group: 0 },
           { text: 'Going to Felix\'s desk afterwards', group: 1 },
           { text: 'Sending the notes when promised', group: 2 },
-          { text: 'Thanking Zanele and Emeka for coming', group: 0 },
-          { text: 'Asking Wanjiku what she needs', group: 1 },
+          { text: 'Thanking Yuna and Enzo for coming', group: 0 },
+          { text: 'Asking Ingrid what she needs', group: 1 },
           { text: '"I\'ll have a plan to you by Wednesday."', group: 2 },
         ],
       },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, everyone else ignored it.', why: 'Blaming the absent, in front of the present.' },
           { text: 'We\'re cancelling, sorry.', why: 'Wastes the people who came.' },
-          { text: 'It\'s us, and that\'s plenty to start. Njeri\'s about to tell the signature story. Then I want your reference-number one.' },
+          { text: 'It\'s us, and that\'s plenty to start. Irena\'s about to tell the signature story. Then I want your reference-number one.' },
         ],
         answer: 2,
       },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s notes to everyone. Which line breaks Chapter 1?',
         lines: [
-          'Thanks to Njeri, Emeka and Zanele for this morning.',
+          'Thanks to Irena, Enzo and Yuna for this morning.',
           'Disappointing that most of you couldn\'t make it.',
           'Three delays found. I\'ll come and see each of you this week.',
         ],
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the absent person to Remi\'s follow-up.',
         pairs: [
           ['Felix', '10 minutes at his desk'],
-          ['Wanjiku', 'Ask what she needs from it'],
+          ['Ingrid', 'Ask what she needs from it'],
           ['Pauline', 'A short note and a coffee'],
         ],
       },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         prompt: 'What did the small meeting achieve?',
         options: [
           { text: 'Nothing, because only two came', why: 'Two committed allies is a real start.' },
-          { text: 'Njeri and Emeka became allies, and two of the three delays are now owned' },
+          { text: 'Irena and Enzo became allies, and two of the three delays are now owned' },
           { text: 'It proved nobody cares', why: 'Two people very clearly cared.' },
         ],
         answer: 1,
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Next: Week 2',
-    summary: 'Remi visits Wanjiku with the notes. She reads them, takes off her glasses and says: "No. I can\'t approve refunds faster. If audit finds one mistake, it\'s my name." Chapter 2: What\'s in it for them?',
+    summary: 'Remi visits Ingrid with the notes. She reads them, takes off her glasses and says: "No. I can\'t approve refunds faster. If audit finds one mistake, it\'s my name." Chapter 2: What\'s in it for them?',
   },
   notes: 'Chapter 1 challenge. Small-coalition starts (Kotter), follow-up visits (listening tour), avoiding guilt and borrowed authority. Fictional events.',
 };

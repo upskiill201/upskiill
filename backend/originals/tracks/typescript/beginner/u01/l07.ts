@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, delete anything that\'s red.', why: 'Deleting hides the problem. The message tells you exactly what to fix, so read it first.' },
           { text: 'Read the message first: it says what doesn\'t match and on which line. Then fix that one thing.' },
-          { text: 'Ask Femi to fix it every time.', why: 'Femi\'s busy, and reading errors yourself is the skill that makes you a programmer.' },
+          { text: 'Ask Finn to fix it every time.', why: 'Finn\'s busy, and reading errors yourself is the skill that makes you a programmer.' },
         ],
         answer: 1,
       },

@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₹2,00,000 falls 50%. What gain, in percent, does it need to recover?',
+        prompt: '$2,000 falls 50%. What gain, in percent, does it need to recover?',
         answers: ['100', '100%'],
         placeholder: 'A percent',
       },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         prompt: 'Arjun\'s best reply?',
         options: [
           { text: 'He\'s down about 6%. 1.25 times 0.75 is 0.9375.' },
-          { text: 'Yes, even.', why: 'A loss after a gain removes more rupees.' },
+          { text: 'Yes, even.', why: 'A loss after a gain removes more dollars.' },
           { text: 'He\'s up.', why: 'He\'s down.' },
         ],
         answer: 0,
@@ -95,8 +95,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₹1,00,000 falls 20%. What\'s it worth?',
-        answers: ['80000', '80,000', '₹80,000', '₹80000'],
+        prompt: '$1,000 falls 20%. What\'s it worth?',
+        answers: ['800', '$800'],
         placeholder: 'A number',
       },
       {

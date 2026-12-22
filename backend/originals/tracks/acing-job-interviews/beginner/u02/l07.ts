@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       turns: [
         { tey: '"No, I\'m good" ends the interview flat. A good question shows interest, and helps you decide if you want the job.', replies: ['What makes a good question?'] },
         { tey: 'It\'s about the work or the team, and you couldn\'t answer it from the website. "What would a great first month look like for an intern?" is a classic.', replies: ['More?'] },
-        { tey: '"What\'s the biggest challenge for the team right now?" And one from your research: "Have you thought about a Swahili option for shop owners?"', replies: ['Any to avoid?'] },
+        { tey: '"What\'s the biggest challenge for the team right now?" And one from your research: "Have you thought about a French option for shop owners?"', replies: ['Any to avoid?'] },
         { tey: 'Anything you could have Googled, and, early on, "How much holiday do I get?" Ask about pay and conditions at the offer stage instead.' },
       ],
     },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"A great first month?"', 'What success looks like'],
           ['"Biggest challenge now?"', 'What the team is struggling with'],
-          ['"Swahili for shop owners?"', 'How they think about users'],
+          ['"French for shop owners?"', 'How they think about users'],
         ],
       },
       {
@@ -101,8 +101,8 @@ const lesson: OriginalLesson = {
         lines: [
           'What would a great first month look like?',
           'What\'s the team\'s biggest challenge right now?',
-          'So what exactly does Mtaa Labs do?',
-          'Have you thought about Swahili for shop owners?',
+          'So what exactly does Block Labs do?',
+          'Have you thought about French for shop owners?',
         ],
         bug: 2,
         fix: 'How do you test features with shop owners?',

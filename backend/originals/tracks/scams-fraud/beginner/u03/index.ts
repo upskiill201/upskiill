@@ -15,7 +15,7 @@ import l10 from './l10';
  * codes, the safe-account scam, phishing/smishing/vishing, account keys and
  * remote access, fake vs real bank texts, invoice fraud at Kinwell, online
  * safety myths, and the scam file v3. Challenge: courier fraud on Nan.
- * Cliffhanger: Jayden's "easy £500".
+ * Cliffhanger: Jayden's "easy $500".
  */
 const unit: OriginalUnit = {
   key: 'u03',

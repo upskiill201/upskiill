@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Smooth vs juddery',
-  summary: 'Kofi\'s first lift effect changed margin-top on hover. On his laptop it was fine. On Ama\'s old phone, the whole gallery juddered. Here\'s why, and the version that stays smooth.',
+  summary: 'Niko\'s first lift effect changed margin-top on hover. On his laptop it was fine. On Zoe\'s old phone, the whole gallery juddered. Here\'s why, and the version that stays smooth.',
   minutes: 11,
   outcomes: ['Explain why animating layout properties can judder', 'Animate transform and opacity instead', 'Pick the smooth way to move, grow and fade'],
   learn: [
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did the margin-top lift judder on Ama\'s phone?',
+        prompt: 'Why did the margin-top lift judder on Zoe\'s phone?',
         options: [
           { text: 'Changing margin moves the layout, so the browser recalculates everything around it many times a second' },
           { text: 'Her phone can\'t show cards', why: 'It can. Layout animations are just heavy.' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the organiser presses play',
-  summary: 'The organiser has five minutes between meetings to decide Kofi\'s set time. She opens his page and goes straight for the play button. Permission, sound and figures, mixed together.',
+  summary: 'The organiser has five minutes between meetings to decide Niko\'s set time. She opens his page and goes straight for the play button. Permission, sound and figures, mixed together.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Use pictures you have the right to use, with credit', 'Build kind, playable audio players', 'Package covers with figure and figcaption'],
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'The photo at the top was taken by David. What does the page need?',
         options: [
-          { text: 'Nothing, Kofi is in the photo', why: 'Being in the photo doesn\'t make Kofi its owner. David took it.' },
+          { text: 'Nothing, Niko is in the photo', why: 'Being in the photo doesn\'t make Niko its owner. David took it.' },
           { text: 'A credit to David, with his permission' },
           { text: '"Photo: the internet"', why: 'David took it. Credit David.' },
         ],
@@ -52,14 +52,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Package Jollof Bounce: a figure with cover-2.png (with alt), a figcaption Jollof Bounce, and a player for beat-2.mp3',
+        prompt: 'Package Jelly Bounce: a figure with cover-2.png (with alt), a figcaption Jelly Bounce, and a player for beat-2.mp3',
         starter: '',
-        solution: '<figure>\n  <img src="cover-2.png" alt="Album cover for Jollof Bounce" width="200" height="200">\n  <figcaption>Jollof Bounce</figcaption>\n  <audio controls src="beat-2.mp3"></audio>\n</figure>\n',
+        solution: '<figure>\n  <img src="cover-2.png" alt="Album cover for Jelly Bounce" width="200" height="200">\n  <figcaption>Jelly Bounce</figcaption>\n  <audio controls src="beat-2.mp3"></audio>\n</figure>\n',
         hint: 'figure > img, figcaption, audio.',
         checks: [
           { message: 'The cover in a figure', dom: { selector: 'figure img[src="cover-2.png"]', count: 1 } },
           { message: 'It has alt text', dom: { selector: 'img', attr: 'alt' } },
-          { message: 'A caption', dom: { selector: 'figcaption', text: 'Jollof Bounce' } },
+          { message: 'A caption', dom: { selector: 'figcaption', text: 'Jelly Bounce' } },
           { message: 'A player in the figure', dom: { selector: 'figure audio[controls]', count: 1 } },
         ],
       },
@@ -87,11 +87,11 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does the organiser see?',
-        code: '<figure>\n  <img src="cover-3.png" alt="Album cover for Night Bus to Kumasi">\n  <figcaption>Night Bus to Kumasi</figcaption>\n</figure>',
+        code: '<figure>\n  <img src="cover-3.png" alt="Album cover for Night Bus to Boulder">\n  <figcaption>Night Bus to Boulder</figcaption>\n</figure>',
         language: 'html',
         options: [
           { text: 'Only the caption', why: 'The picture shows too; the alt is read only if it can\'t.' },
-          { text: 'The cover, with Night Bus to Kumasi written under it' },
+          { text: 'The cover, with Night Bus to Boulder written under it' },
           { text: 'The cover with its alt text written under it', why: 'The alt isn\'t shown when the picture loads. The figcaption is.' },
         ],
         answer: 1,
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'No. My own covers, my own beats, and David\'s photo with his OK and his name on it.' },
           { text: 'Just one photo from Google, but it\'s small.', why: 'Small doesn\'t make it OK. Swap it for one he has the right to use.' },
-          { text: 'I don\'t know.', why: 'Kofi should know: every picture should be his own or used with permission.' },
+          { text: 'I don\'t know.', why: 'Niko should know: every picture should be his own or used with permission.' },
         ],
         answer: 0,
       },

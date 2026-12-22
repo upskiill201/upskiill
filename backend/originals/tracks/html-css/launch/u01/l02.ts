@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the box that has no real label.',
         language: 'html',
-        lines: ['<label for="name">Name</label> <input id="name">', '<input placeholder="Date">', '<label for="venue">Venue</label> <input id="venue" placeholder="e.g. Labadi Beach">'],
+        lines: ['<label for="name">Name</label> <input id="name">', '<input placeholder="Date">', '<label for="venue">Venue</label> <input id="venue" placeholder="e.g. Lakeside Beach">'],
         bug: 1,
         explanation: 'Only a placeholder. Add <label for="date">Date</label> and id="date".',
         fix: '<label for="date">Date</label> <input id="date">',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'Grandma types "Sound Up Saturdays" in this box. What can she still see that tells her what the box was for?',
-        code: '<label for="venue">Venue</label>\n<input id="venue" placeholder="e.g. Labadi Beach">',
+        code: '<label for="venue">Venue</label>\n<input id="venue" placeholder="e.g. Lakeside Beach">',
         language: 'html',
         options: [
           { text: 'The label "Venue" above it' },
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why use example.com in a placeholder?',
         options: [
-          { text: 'It\'s Kofi\'s email', why: 'It\'s a reserved example domain.' },
+          { text: 'It\'s Niko\'s email', why: 'It\'s a reserved example domain.' },
           { text: 'It\'s reserved for examples, so it never points to a real person' },
           { text: 'Placeholders need a .com', why: 'It\'s about not using a real address.' },
         ],

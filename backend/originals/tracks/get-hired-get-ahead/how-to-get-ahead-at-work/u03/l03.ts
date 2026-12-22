@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Deserve vs. evidence',
-  summary: 'Clinton replays his ask in his head. "I\'d like to be promoted" was honest, but it gave Ngozi nothing to say yes to. Miracle shows him how the same ask sounds with evidence.',
+  summary: 'Clinton replays his ask in his head. "I\'d like to be promoted" was honest, but it gave Naomi nothing to say yes to. Miracle shows him how the same ask sounds with evidence.',
   minutes: 11,
   outcomes: ['Ask for a promotion with evidence', 'Tie your ask to the criteria', 'Invite your manager to help'],
   learn: [
     {
       kind: 'compare',
       title: 'Two ways to ask',
-      before: { label: '"I deserve it"', text: '"I\'ve been here six months and I\'ve worked really hard. I think I deserve to be promoted."\n\nTime and effort, but no link to what the next level needs. Ngozi can only say yes or no, and "no" is easier.' },
+      before: { label: '"I deserve it"', text: '"I\'ve been here six months and I\'ve worked really hard. I think I deserve to be promoted."\n\nTime and effort, but no link to what the next level needs. Naomi can only say yes or no, and "no" is easier.' },
       after: { label: 'Evidence and criteria', text: '"I\'d like to talk about moving to Developer. Looking at the ladder, the next level means owning features end to end and working across teams. I\'ve done that with sync status and the payout fix. The gap I see is leading work that needs other people. What would you need to see from me?"\n\nCriteria, evidence, an honest gap, and an invitation to plan together.' },
       notes: [
         'Name the level you want and its criteria.',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Never admit gaps.', why: 'An honest gap builds trust.' },
           { text: 'Admit five gaps.', why: 'One honest gap is enough.' },
-          { text: 'It strengthens it. It shows I know the criteria, and invites Ngozi to help me close it.' },
+          { text: 'It strengthens it. It shows I know the criteria, and invites Naomi to help me close it.' },
         ],
         answer: 2,
       },
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
         groups: ['Helps', 'Hurts'],
         items: [
           { text: 'Linking work to the ladder', group: 0 },
-          { text: 'Comparing himself to Kemi', group: 1 },
+          { text: 'Comparing himself to Kira', group: 1 },
           { text: 'Naming a real gap', group: 0 },
           { text: 'An ultimatum', group: 1 },
         ],

@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
           replies: ['Okay. Then what?'],
         },
         {
-          tey: "Step two: go back to your last beat. Say the last thing again, in different words: \"So, Tunde swore he'd paid...\" Saying it again often unlocks the next beat.",
+          tey: "Step two: go back to your last beat. Say the last thing again, in different words: \"So, Timur swore he'd paid...\" Saying it again often unlocks the next beat.",
           replies: ['And if that doesn\'t work?'],
         },
         {

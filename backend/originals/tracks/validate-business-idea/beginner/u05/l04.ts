@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Persevere: WashDay',
-        text: 'Evidence: 12, then 19, then 23 paid bags; two-thirds came back.\nProblems: Mama Rose\'s 25-bag limit, late bags uphill, a thin 500 FCFA a bag.\nDecision: keep going, and fix capacity and price.\nPersevering doesn\'t mean changing nothing.',
+        text: 'Evidence: 12, then 19, then 23 paid bags; two-thirds came back.\nProblems: Mama Rose\'s 25-bag limit, late bags uphill, a thin $5 a bag.\nDecision: keep going, and fix capacity and price.\nPersevering doesn\'t mean changing nothing.',
       },
       notes: [
         'Stop when the riskiest card has failed a fair test and there\'s no new lead.',

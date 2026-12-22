@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"We have three other quotes"',
-  summary: 'The board approved the budget, and Mr Pryce calls: "Three other agencies quoted around £30,000. £35,000 for phase one is our final offer. Friday." Arjun feels tiny. Grace asks one question.',
+  summary: 'The board approved the budget, and Mr Pryce calls: "Three other agencies quoted around $30,000. $35,000 for phase one is our final offer. Friday." Arjun feels tiny. Grace asks one question.',
   minutes: 11,
   outcomes: [
     'Feel how a weak alternative makes you panic',
@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The squeeze',
       beats: [
-        { speaker: 'narrator', text: 'Mr Pryce: "Three agencies quoted about £30,000. We\'re being generous at £35,000. Final offer. Friday."' },
+        { speaker: 'narrator', text: 'Mr Pryce: "Three agencies quoted about $30,000. We\'re being generous at $35,000. Final offer. Friday."' },
         { speaker: 'joel', text: 'They\'re a giant company. We\'re three people. They have all the power.' },
-        { speaker: 'arjun', text: 'Phase one costs us £25,000. At £35,000 I\'d earn £10,000 for twelve weeks. Is that... OK?' },
+        { speaker: 'arjun', text: 'Phase one costs us $25,000. At $35,000 I\'d earn $10,000 for twelve weeks. Is that... OK?' },
         { speaker: 'grace', text: 'Compared with what? What will you do if you walk away?' },
         { speaker: 'arjun', text: '...I haven\'t really thought about it. I\'ve been thinking about them.' },
         { speaker: 'tey', text: 'This chapter: where power really comes from, how to improve your alternative, test theirs, and walk away well.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Arjun do before Friday?',
         options: [
           { text: 'Work out and improve his alternative, and find out what those "three quotes" really are', outcome: 'Right. Power comes from alternatives, on both sides.', best: true },
-          { text: 'Accept £35,000 before it disappears', outcome: 'He doesn\'t know yet if that beats his alternative.' },
+          { text: 'Accept $35,000 before it disappears', outcome: 'He doesn\'t know yet if that beats his alternative.' },
           { text: 'Tell Pryce he\'s bluffing', outcome: 'He might be, but saying so starts a fight he can\'t prove.' },
         ],
       },
@@ -43,8 +43,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Phase one costs £25,000. At £35,000, what would Arjun keep, in pounds?',
-        answers: ['10000', '10,000', '£10,000'],
+        prompt: 'Phase one costs $25,000. At $35,000, what would Arjun keep, in dollars?',
+        answers: ['10000', '10,000', '$10,000'],
         placeholder: 'A number',
       },
       {
@@ -110,8 +110,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Arjun\'s notes is the panic talking?',
         lines: [
-          'Phase one costs us £25,000.',
-          'They offered £35,000.',
+          'Phase one costs us $25,000.',
+          'They offered $35,000.',
           'We have no alternative, so we must accept.',
           'Check what the other quotes include.',
         ],
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Power is relative',
     summary: 'Negotiation power isn\'t about size. It depends on how much each side needs the deal compared with their alternatives. A small team with a good alternative can be strong.',
   },
-  notes: 'Fictional: Pryce cites three quotes ~£30,000; offers £35,000 for phase one, final, Friday. Phase one costs £25,000 (Kavya £7,500, Joel £7,500, till-integration contractor £6,000, devices/testing £4,000). Power and BATNA: Fisher & Ury.',
+  notes: 'Fictional: Pryce cites three quotes ~$30,000; offers $35,000 for phase one, final, Friday. Phase one costs $25,000 (Kavya $7,500, Joel $7,500, till-integration contractor $6,000, devices/testing $4,000). Power and BATNA: Fisher & Ury.',
 };
 
 export default lesson;

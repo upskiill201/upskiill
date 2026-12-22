@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: 'The big minute',
   marker: 'Pitch night',
-  story: 'Pitch night. Ada is speaker seven of ten. Three hundred people, three judges, one minute, and Mrs Adeyemi\'s questions.',
+  story: 'Pitch night. Ada is speaker seven of ten. Three hundred people, three judges, one minute, and Mrs Romano\'s questions.',
   goal: 'Finish strong: a clear ask, honest answers, a strong close and a follow-up that gets a reply.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

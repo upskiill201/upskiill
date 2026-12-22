@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Line check: Remi\'s thank-you note',
-  summary: 'Friday morning. Before the kick-off invite goes out, Remi sends Njeri a short thank-you. She forwards it to her whole warehouse team with one word: "See?" Tap through to see why it worked.',
+  summary: 'Friday morning. Before the kick-off invite goes out, Remi sends Irena a short thank-you. She forwards it to her whole warehouse team with one word: "See?" Tap through to see why it worked.',
   minutes: 11,
   outcomes: [
     'See every Chapter 1 tool in one short note',
@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Remi to Njeri, Friday 8:40 a.m.',
-      text: 'Hi Njeri, thank you for Tuesday. You showed me something nobody in head office knew: returned boxes wait a week for a signature. That one delay is a third of the problem. I don\'t know yet how we fix it, and I\'d rather work it out with you than guess. Would you tell the signature story at Monday\'s 30-minute meeting? If not, I\'ll tell it and say where it came from. Remi',
+      title: 'Remi to Irena, Friday 8:40 a.m.',
+      text: 'Hi Irena, thank you for Tuesday. You showed me something nobody in head office knew: returned boxes wait a week for a signature. That one delay is a third of the problem. I don\'t know yet how we fix it, and I\'d rather work it out with you than guess. Would you tell the signature story at Monday\'s 30-minute meeting? If not, I\'ll tell it and say where it came from. Remi',
       hotspots: [
         { phrase: 'thank you for Tuesday', note: 'Closing the loop the same week: step 5 of the listening tour.' },
         { phrase: 'You showed me something nobody in head office knew', note: 'Credit to her expertise. This builds referent power: people like being seen.' },
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did Njeri forward it to her whole team?',
+        prompt: 'Why did Irena forward it to her whole team?',
         options: [
           { text: 'It was funny', why: 'It\'s warm, not funny.' },
           { text: 'Remi asked her to', why: 'He didn\'t.' },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build what Njeri tells her team.',
+        prompt: 'Build what Irena tells her team.',
         tiles: ['Finally,', 'someone', 'asked', 'us.'],
         distractors: ['never'],
       },

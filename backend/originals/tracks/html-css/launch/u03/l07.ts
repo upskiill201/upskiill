@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
         '<p>Tim Berners-Lee, who invented the web, has said that the power of the web is in its universality, and that access by everyone regardless of disability is an essential part of it. A web page is just text and structure, so it can be shown on a screen, read aloud, printed in braille, or enlarged. That only works if the page is built properly.</p>' +
         '<p>In <strong>1997</strong> the W3C started the <strong>Web Accessibility Initiative (WAI)</strong> to help. It published the first <strong>Web Content Accessibility Guidelines (WCAG 1.0)</strong> in <strong>1999</strong>. WCAG 2.0 followed in 2008, 2.1 in 2018 and 2.2 in 2023. You\'ve already met parts of it: contrast ratios, the three-flashes rule, text that can grow, labels on forms.</p>' +
         '<p>WCAG has levels: <strong>A</strong> (the essentials), <strong>AA</strong> (what most laws and organisations aim for) and <strong>AAA</strong> (the highest). Many countries now have laws that require public sites, and often businesses, to meet accessibility standards, usually by pointing to WCAG AA. In the European Union, for example, the European Accessibility Act has applied to many products and services since June 2025.</p>' +
-        '<p>Laws differ from country to country, and they change, so if you build sites for clients, check the rules where they work. But the reason to do it is simpler than any law: Kwesi wants to hear the beats too.</p>',
+        '<p>Laws differ from country to country, and they change, so if you build sites for clients, check the rules where they work. But the reason to do it is simpler than any law: Kevin wants to hear the beats too.</p>',
     },
     {
       kind: 'tryIt',
       title: 'Built properly, shown any way',
       caption: 'The same structured text can be shown, enlarged or read aloud. Try zooming the preview, or setting a bigger font size.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; font-size: 1rem; line-height: 1.6; }\n</style>\n<main>\n  <h1>Mensah Beats</h1>\n  <h2>Gigs</h2>\n  <p>End-of-year show, Saturday 20 December, Accra.</p>\n</main>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; font-size: 1rem; line-height: 1.6; }\n</style>\n<main>\n  <h1>Mendes Beats</h1>\n  <h2>Gigs</h2>\n  <p>End-of-year show, Saturday 20 December, Denver.</p>\n</main>\n',
       challenge: 'Change font-size to 1.5rem. The structure doesn\'t change at all; only the look does.',
     },
   ],
@@ -66,8 +66,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make sure the structure is there: wrap the heading and paragraph in main',
-        starter: '<h1>Mensah Beats</h1>\n<p>End-of-year show, 20 December.</p>\n',
-        solution: '<main>\n  <h1>Mensah Beats</h1>\n  <p>End-of-year show, 20 December.</p>\n</main>\n',
+        starter: '<h1>Mendes Beats</h1>\n<p>End-of-year show, 20 December.</p>\n',
+        solution: '<main>\n  <h1>Mendes Beats</h1>\n  <p>End-of-year show, 20 December.</p>\n</main>\n',
         hint: '<main> ... </main>',
         checks: [
           { message: 'A main landmark', dom: { selector: 'main h1', count: 1 } },
@@ -78,9 +78,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Is accessibility a law in Ghana too?',
+        message: 'Is accessibility a law where I live too?',
         options: [
-          { text: 'Laws differ by country and change over time, so check locally. Either way, it\'s the right thing to do for fans like Kwesi.' },
+          { text: 'Laws differ by country and change over time, so check locally. Either way, it\'s the right thing to do for fans like Kevin.' },
           { text: 'No country has any law.', why: 'Many do. Check the local rules.' },
           { text: 'It\'s the same law everywhere.', why: 'Laws differ by country.' },
         ],

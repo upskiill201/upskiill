@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 5 — Checkpoint 1, the last free lesson. Reviews lessons 1–4. Story beat: Femi's quiz at the coffee machine. */
+/** Chapter 1 · Lesson 5 — Checkpoint 1, the last free lesson. Reviews lessons 1–4. Story beat: Finn's quiz at the coffee machine. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Femi\'s quiz',
-  summary: 'The coffee machine, Friday. Femi has five quick questions, and Grace has to answer them in code. Everything from your first four lessons, mixed together.',
+  title: 'Checkpoint: Finn\'s quiz',
+  summary: 'The coffee machine, Friday. Finn has five quick questions, and Grace has to answer them in code. Everything from your first four lessons, mixed together.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Show you know where JavaScript and TypeScript came from', 'Write console.log() lines without help', 'Fix a simple type error'],
@@ -13,16 +13,16 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The coffee machine',
       beats: [
-        { speaker: 'narrator', text: 'Friday, 8:55. Femi is waiting by the coffee machine with his phone out.' },
+        { speaker: 'narrator', text: 'Friday, 8:55. Finn is waiting by the coffee machine with his phone out.' },
         { speaker: 'femi', text: 'Pop quiz. If you get them all, I\'m buying the coffees. If you don\'t, you\'re buying.' },
-        { speaker: 'grace', text: 'I was a nurse for eighteen years, Femi. I have survived much worse than a quiz.' },
+        { speaker: 'grace', text: 'I was a nurse for eighteen years, Finn. I have survived much worse than a quiz.' },
         { speaker: 'narrator', text: 'Priya, Grace\'s manager, wanders over with her mug. "Can I watch? I never understand what the developers are on about."' },
         { speaker: 'tey', text: 'Let\'s see if the first week stuck. History, console.log, and one type error to fix.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Checkpoint 1: Femi\'s quiz.',
+    scenario: 'Checkpoint 1: Finn\'s quiz.',
     items: [
       {
         kind: 'mcq',
@@ -30,17 +30,17 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Anders Hejlsberg at Microsoft', why: 'He led TypeScript, much later. JavaScript came from Brendan Eich at Netscape.' },
           { text: 'Brendan Eich at Netscape' },
-          { text: 'Femi at Kinwell', why: 'Femi wishes. It was Brendan Eich at Netscape, in 1995.' },
+          { text: 'Finn at Kinwell', why: 'Finn wishes. It was Brendan Eich at Netscape, in 1995.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
-        prompt: 'Show Coffee is on Femi',
+        prompt: 'Show Coffee is on Finn',
         starter: '',
-        solution: 'console.log("Coffee is on Femi");\n',
+        solution: 'console.log("Coffee is on Finn");\n',
         hint: 'console.log("...") with the words inside the quotes.',
-        checks: [{ message: 'Show Coffee is on Femi', outputIncludes: 'Coffee is on Femi' }],
+        checks: [{ message: 'Show Coffee is on Finn', outputIncludes: 'Coffee is on Finn' }],
       },
       {
         kind: 'matchPairs',

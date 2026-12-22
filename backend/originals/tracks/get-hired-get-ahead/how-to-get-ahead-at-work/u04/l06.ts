@@ -11,12 +11,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Tap each of Clinton\'s values',
-      text: '1. Building things real people rely on, like my mum\'s njangi.\n2. Learning fast from people better than me.\n3. Enough money to support my mum and save.\n4. Staying in Cameroon, near family.\n5. A title that sounds impressive.',
+      text: '1. Building things real people rely on, like my mum\'s savings club.\n2. Learning fast from people better than me.\n3. Enough money to support my mum and save.\n4. Staying in Oregon, near family.\n5. A title that sounds impressive.',
       hotspots: [
-        { phrase: 'Building things real people rely on', note: 'His top value, and it matches his energy audit: drivers, support, the njangi tracker. A strong clue to his direction.' },
-        { phrase: 'Learning fast from people better than me.', note: 'Why he chose Njangi Pay over Kmer, and why he turned down the Yaoundé title.' },
+        { phrase: 'Building things real people rely on', note: 'His top value, and it matches his energy audit: drivers, support, the club tracker. A strong clue to his direction.' },
+        { phrase: 'Learning fast from people better than me.', note: 'Why he chose Penny Pay over Cascade, and why he turned down the Seattle title.' },
         { phrase: 'Enough money to support my mum and save.', note: '"Enough", not "the most". Honest about money without letting it decide everything.' },
-        { phrase: 'Staying in Cameroon, near family.', note: 'A real constraint. It rules some options out, and that\'s useful to know before planning.' },
+        { phrase: 'Staying in Oregon, near family.', note: 'A real constraint. It rules some options out, and that\'s useful to know before planning.' },
         { phrase: 'A title that sounds impressive.', note: 'Ranked last, honestly. Admitting it\'s there, but low, helps him notice when he\'s tempted by titles.' },
       ],
     },
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
         groups: ['Value', 'Constraint'],
         items: [
           { text: 'Building things people rely on', group: 0 },
-          { text: 'Staying in Cameroon', group: 1 },
+          { text: 'Staying in Oregon', group: 1 },
           { text: 'Learning from better people', group: 0 },
           { text: 'Needing to support his mum', group: 1 },
           { text: 'An impressive title', group: 0 },
@@ -55,9 +55,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each value to a past choice.',
         pairs: [
-          ['Learning from better people', 'Chose Njangi Pay over Kmer'],
-          ['Building things people rely on', 'The njangi tracker'],
-          ['Title ranked last', 'Turned down the Yaoundé offer'],
+          ['Learning from better people', 'Chose Penny Pay over Cascade'],
+          ['Building things people rely on', 'The club tracker'],
+          ['Title ranked last', 'Turned down the Seattle offer'],
         ],
       },
       {

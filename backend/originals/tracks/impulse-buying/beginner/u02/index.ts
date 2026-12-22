@@ -13,8 +13,8 @@ import l10 from './l10';
 /**
  * Chapter 2 — Why I really bought it. The pattern, HALT + BS, retail therapy,
  * finding triggers, buying to be someone, the habit loop and swaps, stressed
- * vs calm choices, and the pause list v2 (trigger map). Challenge: map Abena's
- * triggers. Cliffhanger: six pay-later parcels on Yaw's bed.
+ * vs calm choices, and the pause list v2 (trigger map). Challenge: map Anika's
+ * triggers. Cliffhanger: six pay-later parcels on Max's bed.
  */
 const unit: OriginalUnit = {
   key: 'u02',

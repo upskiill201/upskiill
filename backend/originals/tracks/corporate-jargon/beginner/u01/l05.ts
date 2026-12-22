@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: Buzzword Bingo',
-  summary: 'Wednesday stand-up. Zanele has secretly drawn a Buzzword Bingo card, and Remi has to decode every square before Brian stops talking.',
+  summary: 'Wednesday stand-up. Yuna has secretly drawn a Buzzword Bingo card, and Remi has to decode every square before Brian stops talking.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Decode the phrases from your first week without looking', 'Turn a jargon message into a task, a deadline and the people'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Wednesday, 9:00 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'The daily stand-up: fifteen minutes, everyone standing, everyone saying what they\'re working on. Zanele slides a folded paper towards Remi.' },
+        { speaker: 'narrator', text: 'The daily stand-up: fifteen minutes, everyone standing, everyone saying what they\'re working on. Yuna slides a folded paper towards Remi.' },
         { speaker: 'narrator', text: 'It\'s a bingo card. Nine squares: circle back, deep dive, quick win, touch base, ping, in the loop, offline, move the needle, low-hanging fruit.' },
         { speaker: 'zanele', text: '(whispering) First to fill a line wins. But you have to know what each one means, or it doesn\'t count.' },
         { speaker: 'brian', text: 'Morning all! Quick one from me. Let\'s touch base on the supplier list, which was a great quick win, thanks Remi...' },
@@ -86,18 +86,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Brian\'s message: "Please touch base with Zanele and ping me the numbers by EOD." Sort the pieces.',
+        prompt: 'Brian\'s message: "Please touch base with Yuna and ping me the numbers by EOD." Sort the pieces.',
         groups: ['The task', 'The deadline', 'The people'],
         items: [
           { text: 'Ping me the numbers', group: 0 },
           { text: 'By EOD', group: 1 },
-          { text: 'Zanele', group: 2 },
+          { text: 'Yuna', group: 2 },
           { text: 'Brian', group: 2 },
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele checks Remi\'s bingo card. Which square has the wrong meaning?',
+        prompt: 'Yuna checks Remi\'s bingo card. Which square has the wrong meaning?',
         lines: [
           'Circle back: come back to it later.',
           'Low-hanging fruit: the hardest, most important work.',
@@ -148,7 +148,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Thanks! I\'ll look into those three in detail and come back to you with what I find on Thursday.' },
           { text: 'Will do, I\'ll take it offline.', why: 'Nothing needs to be moved out of a meeting here. Brian wants a detailed look and an answer Thursday.' },
-          { text: 'Bingo!', why: 'Zanele would be proud. Brian would be confused.' },
+          { text: 'Bingo!', why: 'Yuna would be proud. Brian would be confused.' },
         ],
         answer: 0,
         explanation: 'Repeating the task and the deadline in plain words is the clearest way to show you understood.',

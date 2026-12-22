@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 9. Story: Mrs Achieng's rule about originals. A reproducible cleaning script with a log in comments. */
+/** Chapter 2 · Lesson 9. Story: Mrs Petrova's rule about originals. A reproducible cleaning script with a log in comments. */
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Never touch the original',
-  summary: '4 weeks to Kamau. Mrs Achieng has kept the CEO\'s files for 25 years. Her one rule: "Never write on the original." Zanele turns her cleaning into one script that anyone can re-run, with the log written right inside it.',
+  summary: '4 weeks to Berg. Mrs Petrova has kept the CEO\'s files for 25 years. Her one rule: "Never write on the original." Yuna turns her cleaning into one script that anyone can re-run, with the log written right inside it.',
   minutes: 12,
   outcomes: [
     'Put every cleaning step in one script, in order',
@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Cleaning is the job',
-      html: "<p>Surveys of data scientists keep finding the same thing: a big share of the work, often put at around 40 to 45%, is loading and cleaning data, not the clever analysis (Anaconda's State of Data Science, 2020). The exact figure varies, but every analyst recognises it.</p><p>So good analysts make cleaning <strong>reproducible</strong>: one script, from the raw file to the clean table, every step in order. A <code>#</code> starts a <strong>comment</strong>, a note Python ignores, so the cleaning log can live right next to the code it describes.</p><p>Why it matters: next month, Felix sends April. Zanele presses Run. And when Kamau asks \"how do you know?\", the answer is a page anyone can read.</p>",
+      html: "<p>Surveys of data scientists keep finding the same thing: a big share of the work, often put at around 40 to 45%, is loading and cleaning data, not the clever analysis (Anaconda's State of Data Science, 2020). The exact figure varies, but every analyst recognises it.</p><p>So good analysts make cleaning <strong>reproducible</strong>: one script, from the raw file to the clean table, every step in order. A <code>#</code> starts a <strong>comment</strong>, a note Python ignores, so the cleaning log can live right next to the code it describes.</p><p>Why it matters: next month, Felix sends April. Yuna presses Run. And when Berg asks \"how do you know?\", the answer is a page anyone can read.</p>",
     },
     {
       kind: 'story',
       beats: [
         { speaker: 'achieng', text: 'Twenty-five years, one rule. Never write on the original. Make a copy, write on that, and say what you changed.' },
-        { speaker: 'zanele', text: 'That\'s exactly what raw and df are. You invented data science, Mrs Achieng.' },
+        { speaker: 'zanele', text: 'That\'s exactly what raw and df are. You invented data science, Mrs Petrova.' },
         { speaker: 'achieng', text: 'I invented filing. It\'s older.' },
       ],
     },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'achieng',
         message: 'Never write on the original. Make a copy, write on that, and say what you changed.',
-        prompt: 'How does Zanele\'s script follow the rule?',
+        prompt: 'How does Yuna\'s script follow the rule?',
         options: [
           { text: 'raw is never changed, df is the copy, and the comments say what changed.' },
           { text: 'It doesn\'t: it changes the CSV file.', why: 'It never writes to deliveries.csv.' },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line breaks Mrs Achieng\'s rule?',
+        prompt: 'Which line breaks Mrs Petrova\'s rule?',
         lines: ['raw = pd.read_csv("deliveries.csv")', 'df = raw.drop_duplicates()', 'raw["city"] = raw["city"].str.title()'],
         bug: 2,
         fix: 'df["city"] = df["city"].str.title()',
@@ -147,7 +147,7 @@ const lesson: OriginalLesson = {
     title: 'Your own recipe',
     summary: 'Pick a task you do every week. Write its steps as a numbered list, like comments in a script. Could someone else follow it?',
   },
-  notes: 'Anaconda, State of Data Science 2020: respondents reported about 45% of time on data preparation (loading 19% + cleansing 26%). Hedged in the lesson ("often put at around 40 to 45%", "varies"). Full pipeline on deliveries.csv: 408 -> 393 rows, 10 cities, distance_km int64. Mrs Achieng (CEO\'s assistant for 25 years) from Corporate Jargon.',
+  notes: 'Anaconda, State of Data Science 2020: respondents reported about 45% of time on data preparation (loading 19% + cleansing 26%). Hedged in the lesson ("often put at around 40 to 45%", "varies"). Full pipeline on deliveries.csv: 408 -> 393 rows, 10 cities, distance_km int64. Mrs Petrova (CEO\'s assistant for 25 years) from Corporate Jargon.',
 };
 
 export default lesson;

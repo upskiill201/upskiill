@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Fever',
-  summary: 'Week 9. The clinic\'s test is positive: malaria. Treatment is quick and works, but the visit, tests and medicine not covered come to GH₵280. Three places the money could come from. You choose.',
+  summary: 'Week 9. The clinic\'s test is positive: malaria. Treatment is quick and works, but the visit, tests and medicine not covered come to $280. Three places the money could come from. You choose.',
   minutes: 12,
   outcomes: [
     'Pay for a real emergency from the right place',
@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'The clinic',
       beats: [
         { speaker: 'narrator', text: 'The campus clinic, 7 a.m. A finger-prick test. Twenty minutes later: malaria, caught early. The nurse explains the medicine and says to rest and drink plenty.' },
-        { speaker: 'narrator', text: 'Student health cover pays part of it. The rest, for the visit, extra tests and the medicine not covered: GH₵280.' },
-        { speaker: 'kofi', text: 'GH₵280. Today.' },
+        { speaker: 'narrator', text: 'Student health cover pays part of it. The rest, for the visit, extra tests and the medicine not covered: $280.' },
+        { speaker: 'kofi', text: '$280. Today.' },
         { speaker: 'efua', text: 'Don\'t think. Just tell me where it\'s coming from.' },
-        { speaker: 'narrator', text: 'On his phone, three places. The laptop jar: GH₵1,260. The emergency fund: GH₵300. And an ad, as if it knew: "Medical bills? Get cash in 5 minutes."' },
+        { speaker: 'narrator', text: 'On his phone, three places. The laptop jar: $1,260. The emergency fund: $300. And an ad, as if it knew: "Medical bills? Get cash in 5 minutes."' },
         { speaker: 'tey', text: 'This is the moment Miracle built the emergency fund for. Pick.' },
       ],
       choice: {
-        prompt: 'Where should the GH₵280 come from?',
+        prompt: 'Where should the $280 come from?',
         options: [
-          { text: 'The emergency fund.', outcome: 'Yes. This is exactly its job: urgent, necessary, unexpected. The laptop jar doesn\'t move a cedi. Kofi pays, takes his medicine and sleeps for most of two days.', best: true },
-          { text: 'The laptop jar: it has more in it.', outcome: 'It would work today, and push the laptop GH₵280 further away. The emergency fund exists so this never has to happen.' },
+          { text: 'The emergency fund.', outcome: 'Yes. This is exactly its job: urgent, necessary, unexpected. The laptop jar doesn\'t move a dollar. Niko pays, takes his medicine and sleeps for most of two days.', best: true },
+          { text: 'The laptop jar: it has more in it.', outcome: 'It would work today, and push the laptop $280 further away. The emergency fund exists so this never has to happen.' },
           { text: 'The 5-minute cash ad.', outcome: 'He\'d pay fees on money he already has, at the moment he\'s least able to read small print. Never borrow for something your emergency fund can cover.' },
         ],
       },
@@ -43,8 +43,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Emergency fund GH₵300, clinic bill GH₵280. How much is left in the fund?',
-        answers: ['20', 'GH₵20', '20 cedis'],
+        prompt: 'Emergency fund $300, clinic bill $280. How much is left in the fund?',
+        answers: ['20', '$20'],
         placeholder: 'A number',
       },
       {
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'kofi',
         message: 'Should I take a loan so I don\'t touch the emergency fund?',
-        prompt: 'Efua\'s best reply?',
+        prompt: 'Emma\'s best reply?',
         options: [
           { text: 'Yes, protect the fund.', why: 'Borrowing so as not to use an emergency fund in an emergency costs fees for nothing.' },
           { text: 'You built that fund for today. Use it. That\'s not failure, that\'s the plan working.' },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The ad appeared right when Kofi needed money. What should that make him think?',
+        prompt: 'The ad appeared right when Niko needed money. What should that make him think?',
         options: [
           { text: 'It\'s a sign', why: 'It\'s targeting, not fate.' },
           { text: 'Ads are always helpful', why: 'They\'re designed to sell, especially in stressful moments.' },
@@ -101,13 +101,13 @@ const lesson: OriginalLesson = {
         prompt: 'Match each choice to its result.',
         pairs: [
           ['Emergency fund', 'Laptop untouched, plan intact'],
-          ['Laptop jar', 'Laptop GH₵280 further away'],
+          ['Laptop jar', 'Laptop $280 further away'],
           ['Loan app', 'Fees on money he already has'],
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Which thought is unhelpful while Kofi is ill?',
+        prompt: 'Which thought is unhelpful while Niko is ill?',
         lines: [
           'Get tested and treated today.',
           'Pay from the emergency fund.',
@@ -119,31 +119,31 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'How does Kofi feel paying the GH₵280?',
+        prompt: 'How does Niko feel paying the $280?',
         options: [
           { text: 'Calm: the money was there for exactly this' },
-          { text: 'Panicked', why: 'Month 1 Kofi would have been. Now he has a fund.' },
+          { text: 'Panicked', why: 'Month 1 Niko would have been. Now he has a fund.' },
           { text: 'Guilty', why: 'Using a fund for its purpose isn\'t something to feel guilty about.' },
         ],
         answer: 0,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If the GH₵280 had come from the laptop jar (GH₵1,260), what would be left in the jar?',
-        answers: ['980', 'GH₵980', '980 cedis'],
+        prompt: 'If the $280 had come from the laptop jar ($1,260), what would be left in the jar?',
+        answers: ['980', '$980'],
         placeholder: 'A number',
       },
     ],
   },
   reflect: {
-    prompt: 'If a GH₵280-sized emergency happened to you tomorrow, where would the money come from?',
+    prompt: 'If a $280-sized emergency happened to you tomorrow, where would the money come from?',
     starters: ['It would come from...', 'I\'d like it to come from...'],
   },
   deepen: {
     title: 'Malaria: test and treat early',
     summary: 'The World Health Organization recommends confirming suspected malaria with a test and treating it promptly. Fever, chills, headache and body aches are common early signs. If you live in or travel to a malaria area, don\'t wait it out.',
   },
-  notes: 'Story numbers (fictional): clinic bill GH₵280 after student health cover. EF 300 → 20. Health info: WHO malaria guidance (test before treat; prompt treatment). Kept non-clinical; no drug names (playbook §9 health guidance).',
+  notes: 'Story numbers (fictional): clinic bill $280 after student health cover. EF 300 → 20. Health info: WHO malaria guidance (test before treat; prompt treatment). Kept non-clinical; no drug names (playbook §9 health guidance).',
 };
 
 export default lesson;

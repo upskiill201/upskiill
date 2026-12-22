@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'What feels fair',
-  summary: 'Saturday. Miracle can\'t stop thinking about Bisi\'s face. She\'s never thought of fairness as part of motivation. On the bus, Tey sends her two pieces of research that change how she sees it.',
+  summary: 'Saturday. Miracle can\'t stop thinking about Beth\'s face. She\'s never thought of fairness as part of motivation. On the bus, Tey sends her two pieces of research that change how she sees it.',
   minutes: 12,
   outcomes: [
     'Know what equity theory says about fairness',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Fairness is a motivator',
-      html: "<p>In 1963, psychologist <strong>J. Stacy Adams</strong> proposed <strong>equity theory</strong>: people compare what they put in (effort, skill, time) and what they get out (pay, praise, opportunities) with what others put in and get out. When it feels unbalanced, people feel it as unfair, and often reduce their effort, or leave, to rebalance. Bisi put in 19 clinics. Emmanuel put in four. They got the same words. That's an equity problem.</p><h3>Three kinds of fairness</h3><p>Later research on <strong>organisational justice</strong> found that people judge fairness in at least three ways. A review by <strong>Jason Colquitt</strong> and colleagues (2001) linked all three to trust, satisfaction and commitment.</p><ul><li><strong>Distributive:</strong> are the outcomes fair? (Who gets Saturdays, who gets the praise.)</li><li><strong>Procedural:</strong> is the process fair? (Is there a clear rule, or \"whoever's free\"?)</li><li><strong>Interactional:</strong> am I treated with respect and told the truth? (Did anyone explain or ask?)</li></ul><h3>Why process matters so much</h3><p>People often accept an outcome they don't love if the process was fair and they were heard. A rota built together, with a clear rule, feels fair even on your Saturday.</p><h3>Fair isn't the same as equal</h3><p>Equal would be \"great job, everyone\". Fair is recognising each person for what they actually did, with the same rules for everyone.</p>",
+      html: "<p>In 1963, psychologist <strong>J. Stacy Adams</strong> proposed <strong>equity theory</strong>: people compare what they put in (effort, skill, time) and what they get out (pay, praise, opportunities) with what others put in and get out. When it feels unbalanced, people feel it as unfair, and often reduce their effort, or leave, to rebalance. Beth put in 19 clinics. Emmanuel put in four. They got the same words. That's an equity problem.</p><h3>Three kinds of fairness</h3><p>Later research on <strong>organisational justice</strong> found that people judge fairness in at least three ways. A review by <strong>Jason Colquitt</strong> and colleagues (2001) linked all three to trust, satisfaction and commitment.</p><ul><li><strong>Distributive:</strong> are the outcomes fair? (Who gets Saturdays, who gets the praise.)</li><li><strong>Procedural:</strong> is the process fair? (Is there a clear rule, or \"whoever's free\"?)</li><li><strong>Interactional:</strong> am I treated with respect and told the truth? (Did anyone explain or ask?)</li></ul><h3>Why process matters so much</h3><p>People often accept an outcome they don't love if the process was fair and they were heard. A rota built together, with a clear rule, feels fair even on your Saturday.</p><h3>Fair isn't the same as equal</h3><p>Equal would be \"great job, everyone\". Fair is recognising each person for what they actually did, with the same rules for everyone.</p>",
     },
     {
       kind: 'check',
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Kind, and equal, but not fair. Fair is recognising what each person actually did.' },
           { text: 'Yes, never praise the team.', why: 'Team praise is fine. It just can\'t replace individual recognition.' },
-          { text: 'No, it\'s fine.', why: 'Bisi\'s face said otherwise.' },
+          { text: 'No, it\'s fine.', why: 'Beth\'s face said otherwise.' },
         ],
         answer: 0,
       },

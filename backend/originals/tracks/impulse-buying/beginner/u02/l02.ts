@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Hungry, angry, lonely, tired',
-  summary: 'A simple check used for decades in habit recovery: before acting on an urge, ask "am I hungry, angry, lonely or tired?" Kofi adds two of his own. Four cards.',
+  summary: 'A simple check used for decades in habit recovery: before acting on an urge, ask "am I hungry, angry, lonely or tired?" Niko adds two of his own. Four cards.',
   minutes: 10,
   outcomes: [
     'Use the HALT check before buying',
@@ -22,11 +22,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Kofi adds two:</strong> <strong>B</strong>ored and <strong>S</strong>tressed. His log says those are his biggest. So his check is <strong>HALT + BS</strong>. ("Yes," says Efua, "it is BS.")</p><ul><li><strong>Bored:</strong> make something: a beat, a meal, a walk.</li><li><strong>Stressed:</strong> do ten minutes of the thing you\'re stressed about, then rest.</li></ul>',
+      html: '<p><strong>Niko adds two:</strong> <strong>B</strong>ored and <strong>S</strong>tressed. His log says those are his biggest. So his check is <strong>HALT + BS</strong>. ("Yes," says Emma, "it is BS.")</p><ul><li><strong>Bored:</strong> make something: a beat, a meal, a walk.</li><li><strong>Stressed:</strong> do ten minutes of the thing you\'re stressed about, then rest.</li></ul>',
     },
     {
       kind: 'check',
-      question: 'Kofi wants new headphones at 1 a.m. after a long day of exams. Which HALT letter fits best?',
+      question: 'Niko wants new headphones at 1 a.m. after a long day of exams. Which HALT letter fits best?',
       options: ['H: hungry', 'T: tired', 'A: angry'],
       answer: 1,
       explanation: 'Exhausted after exams, at 1 a.m. The fix is sleep, then decide.',
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Kofi\'s check.',
+        prompt: 'Niko\'s check.',
         template: 'HALT + [[1]]: hungry, angry, lonely, tired, bored, [[2]].',
         blanks: [['BS'], ['stressed']],
         distractors: ['sad', 'happy'],
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which "fix" doesn\'t meet the real need?',
         lines: [
-          'Lonely: knock on Yaw\'s door.',
+          'Lonely: knock on Max\'s door.',
           'Angry: go for a walk.',
           'Tired: buy an energy drink and keep scrolling.',
         ],
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Your own letters',
-    summary: 'HALT is a starting point. Kofi added B and S from his log. Yours might be "after payday", "after a fight" or "on Sunday evenings". Your log will tell you which letters to add.',
+    summary: 'HALT is a starting point. Niko added B and S from his log. Yours might be "after payday", "after a fight" or "on Sunday evenings". Your log will tell you which letters to add.',
   },
   notes: 'HALT: widely used in 12-step and recovery settings; general habit tool, not clinical advice.',
 };

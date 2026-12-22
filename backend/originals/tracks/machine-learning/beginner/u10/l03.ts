@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: '1,260! Way better than my trees. Forests win?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, ship it.', why: 'It hasn\'t beaten v0.8.' },
           { text: 'Forests are worse than trees.', why: 'It beat every tree here.' },

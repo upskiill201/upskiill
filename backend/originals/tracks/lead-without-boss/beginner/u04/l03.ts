@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'check',
       question: 'What\'s the strongest way to escalate the freeze?',
-      options: ['Remi and Felix go together, with one specific ask', 'Remi goes alone and blames IT', 'Remi emails Kamau'],
+      options: ['Remi and Felix go together, with one specific ask', 'Remi goes alone and blames IT', 'Remi emails Berg'],
       answer: 0,
       explanation: 'Joint escalation: two teams, one ask, no blame.',
     },
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The matatu home, reading.',
+    scenario: 'The bus home, reading.',
     items: [
       {
         kind: 'mcq',

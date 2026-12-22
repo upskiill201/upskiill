@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which assumption is written so it can\'t be tested?',
         lines: [
-          'Students will pay 500 FCFA for delivery.',
+          'Students will pay $5 for delivery.',
           'Students like nice things.',
           'I can deliver in under 30 minutes.',
         ],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which group is specific enough to go and talk to?',
         options: [
-          { text: 'Young Africans', why: 'Far too broad to find and test.' },
+          { text: 'Young people', why: 'Far too broad to find and test.' },
           { text: 'Hungry people', why: 'Everyone, so no one in particular.' },
           { text: 'First-year students in the hostels near campus' },
         ],

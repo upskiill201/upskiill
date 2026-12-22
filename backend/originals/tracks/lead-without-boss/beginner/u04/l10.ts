@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 10 — Chapter Challenge: Zanele snaps (the giver who burnt out; boundaries and repair). */
+/** Chapter 4 · Lesson 10 — Chapter Challenge: Yuna snaps (the giver who burnt out; boundaries and repair). */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Challenge: Zanele snaps',
-  summary: 'Saturday, 7 p.m. The IT change works: 11 days becomes 9. In the warehouse, Remi says, "Zanele, could you just update the chart tonight?" Zanele puts down her laptop. "Remi. I\'ve built every spreadsheet for five weeks. Nobody asked me if I had time. Including you."',
+  title: 'Challenge: Yuna snaps',
+  summary: 'Saturday, 7 p.m. The IT change works: 11 days becomes 9. In the warehouse, Remi says, "Yuna, could you just update the chart tonight?" Yuna puts down her laptop. "Remi. I\'ve built every spreadsheet for five weeks. Nobody asked me if I had time. Including you."',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week 5, Saturday, 7:04 p.m.',
       beats: [
-        { speaker: 'zanele', text: 'I\'ve built every spreadsheet for five weeks. Cleaned Felix\'s records. Tracked Wanjiku\'s test. Nobody asked me if I had time. Including you. My own work is two weeks behind.' },
+        { speaker: 'zanele', text: 'I\'ve built every spreadsheet for five weeks. Cleaned Felix\'s records. Tracked Ingrid\'s test. Nobody asked me if I had time. Including you. My own work is two weeks behind.' },
         { speaker: 'narrator', text: 'Felix suddenly finds something very interesting on his screen. Remi\'s face goes hot. He wants to say, "But you offered!" She did. In Week 1. That was five weeks and about forty favours ago.' },
         { speaker: 'narrator', text: 'Remi has been crediting everyone, upwards, by name. Everyone except the person who did the most. You\'re with Remi.' },
       ],
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What did Remi miss for five weeks?',
         options: [
-          { text: 'Zanele didn\'t like the project', why: 'She loved it. She was just overloaded.' },
+          { text: 'Yuna didn\'t like the project', why: 'She loved it. She was just overloaded.' },
           { text: 'Nothing; she should have said', why: 'She should have, maybe. He should have asked.' },
           { text: 'His most generous ally was becoming a burnt-out giver' },
         ],
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s message to Brian on Monday. Which line undoes the repair?',
         lines: [
-          'Zanele built every tracker and spreadsheet on the refund project.',
+          'Yuna built every tracker and spreadsheet on the refund project.',
           'She did it all because she\'s happy to help.',
           'Could you let her manager know? Her own work slipped because of it.',
         ],
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the earlier tool to tonight.',
         pairs: [
-          ['Givers and takers', 'Zanele burnt out from giving'],
+          ['Givers and takers', 'Yuna burnt out from giving'],
           ['Credit upwards', 'Tell her manager'],
           ['Ask what\'s in the way', '"Which deadline is most urgent?"'],
         ],
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'On Monday, how should the work be shared now?',
         options: [
-          { text: 'Zanele keeps doing it, but Remi says thanks more', why: 'Thanks doesn\'t give her time back.' },
+          { text: 'Yuna keeps doing it, but Remi says thanks more', why: 'Thanks doesn\'t give her time back.' },
           { text: 'Each owner updates their own part of the chart; Remi pulls it together' },
           { text: 'Stop tracking progress', why: 'Small wins need the chart.' },
         ],
@@ -127,12 +127,12 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Who is the "Zanele" in your life: the person who quietly helps with everything? When did you last ask if they had time?',
-    starters: ['My Zanele is...', 'I could...'],
+    prompt: 'Who is the "Yuna" in your life: the person who quietly helps with everything? When did you last ask if they had time?',
+    starters: ['My Yuna is...', 'I could...'],
   },
   deepen: {
     title: 'Next: Week 6',
-    summary: 'Monday, Week 6: the chart says 4 days. Below the goal. Then Brian says: "Kamau wants you to present on Friday. Just you." Remi looks at the five names on the chart. Chapter 5: Show, don\'t tell.',
+    summary: 'Monday, Week 6: the chart says 4 days. Below the goal. Then Brian says: "Berg wants you to present on Friday. Just you." Remi looks at the five names on the chart. Chapter 5: Show, don\'t tell.',
   },
   notes: 'Chapter 4 challenge. Giver burnout and boundaries (Adam Grant, Give and Take, 2013); repair without excuses; credit upwards; redistributing work. Fictional events.',
 };

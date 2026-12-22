@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the first entry',
-  summary: 'Wednesday, 11:40 p.m. Kofi wants a jersey. Instead of buying, he opens the log and writes one line. Check what you know: what impulse buys are, wanting vs liking, and the urge log.',
+  summary: 'Wednesday, 11:40 p.m. Niko wants a jersey. Instead of buying, he opens the log and writes one line. Check what you know: what impulse buys are, wanting vs liking, and the urge log.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Recognise an impulse buy', 'Log an urge with the right details'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'One line',
       beats: [
-        { speaker: 'narrator', text: '"Wed 11:40 p.m. · scrolling in bed · jersey GH₵250 · bored · alone · waited."' },
+        { speaker: 'narrator', text: '"Wed 11:40 p.m. · scrolling in bed · jersey $250 · bored · alone · waited."' },
         { speaker: 'kofi', text: 'By morning, I didn\'t even want it. Weird.' },
       ],
     },
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Kofi not want the jersey by morning?',
+        prompt: 'Why did Niko not want the jersey by morning?',
         options: [
           { text: 'The "want" signal faded with time' },
           { text: 'The price went up', why: 'Same price. The want dropped.' },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'Logging urges? Why not just not buy stuff?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'You\'re right, logging is pointless.', why: 'It already stopped one buy.' },
           { text: 'Because I didn\'t know why I was buying. The log shows me. Then I can change it.' },
@@ -74,18 +74,18 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which log line is missing the feeling?',
         lines: [
-          'Mon 10 p.m. · in bed · headphones GH₵300 · stressed · alone · waited.',
-          'Tue 3 p.m. · Kejetia · cap GH₵40 · with Yaw · bought.',
-          'Thu 1 a.m. · scrolling · shirt GH₵120 · lonely · alone · let it go.',
+          'Mon 10 p.m. · in bed · headphones $300 · stressed · alone · waited.',
+          'Tue 3 p.m. · Central Market · cap $40 · with Max · bought.',
+          'Thu 1 a.m. · scrolling · shirt $120 · lonely · alone · let it go.',
         ],
         bug: 1,
-        fix: 'Tue 3 p.m. · Kejetia · cap GH₵40 · happy · with Yaw · bought.',
+        fix: 'Tue 3 p.m. · Central Market · cap $40 · happy · with Max · bought.',
         explanation: 'The feeling is often the most revealing detail.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Boots GH₵480, sold for GH₵300. How much was lost?',
-        answers: ['180', 'GH₵180', '180 cedis'],
+        prompt: 'Boots $480, sold for $300. How much was lost?',
+        answers: ['180', '$180'],
         placeholder: 'A number',
       },
       {

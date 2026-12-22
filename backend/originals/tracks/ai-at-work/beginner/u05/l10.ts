@@ -26,9 +26,9 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which request gives the most honest analysis?',
         options: [
-          { text: 'Pros and cons of Ghana?', why: 'Generic and evenly balanced.' },
-          { text: 'Given our situation, give the strongest case for and against Ghana, and the single factor that matters most.' },
-          { text: 'Why is Ghana amazing?', why: 'One-sided.' },
+          { text: 'Pros and cons of Jamaica?', why: 'Generic and evenly balanced.' },
+          { text: 'Given our situation, give the strongest case for and against Jamaica, and the single factor that matters most.' },
+          { text: 'Why is Jamaica amazing?', why: 'One-sided.' },
         ],
         answer: 1,
       },
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Licence 6-12 months vs 9-month runway"', group: 0 },
           { text: '"Big market"', group: 1 },
-          { text: '"Partner bank already in Accra"', group: 0 },
+          { text: '"Partner bank already in Kingston"', group: 0 },
           { text: '"Some competition"', group: 1 },
         ],
       },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which profile line needs checking before the meeting?',
-        lines: ['Offers SME accounts (website)', 'Branches in Accra and Kumasi (website)', 'Head of partnerships: Mr Mensah (AI memory)', 'New loan product (press release)'],
+        lines: ['Offers SME accounts (website)', 'Branches in Kingston and Montego Bay (website)', 'Head of partnerships: Mr Mendes (AI memory)', 'New loan product (press release)'],
         bug: 2,
         fix: 'Check the leadership page or LinkedIn.',
         explanation: 'From AI memory; roles change.',
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
         groups: ['Tutor', 'Official source'],
         items: [
           { text: 'What e-money means', group: 0 },
-          { text: 'Ghana\'s licence categories', group: 1 },
+          { text: 'Jamaica\'s licence categories', group: 1 },
           { text: 'Why regulators protect customer funds', group: 0 },
           { text: 'Current capital requirement', group: 1 },
         ],

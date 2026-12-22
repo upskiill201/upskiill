@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The whiteboard',
       beats: [
-        { speaker: 'halima', text: 'I drew the matrix on the whiteboard. Folake walked past, read the bottom row, and stopped.' },
+        { speaker: 'halima', text: 'I drew the matrix on the whiteboard. Freya walked past, read the bottom row, and stopped.' },
         { speaker: 'folake', text: 'Thirty-one empty chairs we didn\'t see coming. That\'s the number I care about.' },
       ],
     },
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'The dummy scored 0.815 and we scored 0.82. Should I add it to the report?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'No, it makes us look bad.', why: 'Hiding baselines is how people fool themselves.' },
           { text: 'Only if we win by 10 points.', why: 'Always include it.' },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Which number would you put on Folake\'s whiteboard first, and why?',
+    prompt: 'Which number would you put on Freya\'s whiteboard first, and why?',
     starters: ['I\'d put...'],
   },
   notes: 'Checkpoint for Chapter 7 lessons 1-4. Week 12 v0.6 at 0.5: flagged 11, cm [[158, 5], [31, 6]], 37 no-shows. Dummy 0.815.',

@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s beats card',
-      text: 'BREATHE. I\'m excited. HOOK: "Ten colleagues... what could possibly go wrong?" (pause) TUNDE (quieter, smile) / APP / TREASURER: two seconds / NUMBERS: June to now / step forward. ASK: a mentor, 100 offices (pause) RHYME: "No more fights about who\'s paid." Stop. Smile.',
+      text: 'BREATHE. I\'m excited. HOOK: "Ten colleagues... what could possibly go wrong?" (pause) TIMUR (quieter, smile) / APP / TREASURER: two seconds / NUMBERS: June to now / step forward. ASK: a mentor, 100 offices (pause) RHYME: "No more fights about who\'s paid." Stop. Smile.',
       hotspots: [
         { phrase: 'BREATHE. I\'m excited.', note: 'The nerves plan comes first: a slow breath, then the excitement reframe.' },
         { phrase: 'HOOK: "Ten colleagues... what could possibly go wrong?"', note: 'The opening is memorised word for word, because nerves hit hardest at the start.' },
-        { phrase: 'TUNDE (quieter, smile) / APP / TREASURER: two seconds / NUMBERS: June to now', note: 'The middle is beats, not sentences. One or two words each, so a glance is enough.' },
+        { phrase: 'TIMUR (quieter, smile) / APP / TREASURER: two seconds / NUMBERS: June to now', note: 'The middle is beats, not sentences. One or two words each, so a glance is enough.' },
         { phrase: '(quieter, smile)', note: 'A voice cue: vary the voice. The story gets a softer, warmer tone.' },
         { phrase: 'step forward. ASK: a mentor, 100 offices', note: 'A movement with purpose, then the ask. The step marks the most important moment.' },
         { phrase: 'RHYME: "No more fights about who\'s paid." Stop. Smile.', note: 'The closing line is memorised exactly, then she stops. No "so yeah, that\'s it".' },
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         prompt: 'Content, or delivery cue?',
         groups: ['Content', 'Delivery cue'],
         items: [
-          { text: 'TUNDE', group: 0 },
+          { text: 'TIMUR', group: 0 },
           { text: '(quieter, smile)', group: 1 },
           { text: 'NUMBERS: June to now', group: 0 },
           { text: 'step forward', group: 1 },
@@ -59,15 +59,15 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put the card in order.',
-        lines: ['Breathe, "I\'m excited"', 'The hook, word for word', 'Tunde, app, treasurer, numbers', 'Step forward and ask', 'The rhyme, then stop'],
+        lines: ['Breathe, "I\'m excited"', 'The hook, word for word', 'Timur, app, treasurer, numbers', 'Step forward and ask', 'The rhyme, then stop'],
       },
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Should I add the full Tunde story in small writing, just in case?',
+        message: 'Should I add the full Timur story in small writing, just in case?',
         prompt: 'What does Arjun say?',
         options: [
-          { text: 'No: small writing tempts you to read. "TUNDE" is enough; you know the story.' },
+          { text: 'No: small writing tempts you to read. "TIMUR" is enough; you know the story.' },
           { text: 'Yes, in tiny font.', why: 'Then she\'ll squint and read.' },
           { text: 'Write the whole pitch twice.', why: 'That\'s a script, not a card.' },
         ],

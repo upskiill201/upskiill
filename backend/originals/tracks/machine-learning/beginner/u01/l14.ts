@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Kinds of problems',
-  summary: 'Three questions land on Halima\'s desk in one day. Folake: "How many patients next week?" Bisi: "Who will miss tomorrow?" Emmanuel: "Are there kinds of clinics?" Miracle: "Three questions, three kinds of machine learning."',
+  summary: 'Three questions land on Yasmin\'s desk in one day. Freya: "How many patients next week?" Beth: "Who will miss tomorrow?" Emmanuel: "Are there kinds of clinics?" Miracle: "Three questions, three kinds of machine learning."',
   minutes: 11,
   outcomes: [
     'Tell regression, classification and clustering apart',
@@ -15,10 +15,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Three questions',
-      text: 'How many patients will Yaba see next week? That predicts a number: regression. Will this patient miss? That predicts a category: classification. Are there kinds of clinics? There\'s no answer column to learn from: clustering finds groups. The first two learn from labels; clustering doesn\'t.',
+      text: 'How many patients will York see next week? That predicts a number: regression. Will this patient miss? That predicts a category: classification. Are there kinds of clinics? There\'s no answer column to learn from: clustering finds groups. The first two learn from labels; clustering doesn\'t.',
       hotspots: [
-        { phrase: 'That predicts a number: regression', note: 'The answer is a quantity: 140 patients, 3.5 days, ₦20,000. Chapter 5.' },
-        { phrase: 'That predicts a category: classification', note: 'The answer is one of a few choices: miss or come, spam or not. Chapter 6. This is Halima\'s main problem.' },
+        { phrase: 'That predicts a number: regression', note: 'The answer is a quantity: 140 patients, 3.5 days, $200. Chapter 5.' },
+        { phrase: 'That predicts a category: classification', note: 'The answer is one of a few choices: miss or come, spam or not. Chapter 6. This is Yasmin\'s main problem.' },
         { phrase: 'clustering finds groups', note: 'Nobody has labelled the clinics. The model groups similar ones together. Chapter 11.' },
         { phrase: 'The first two learn from labels', note: 'Learning from examples with answers is called supervised learning. Clustering, with no answers, is unsupervised learning.' },
       ],
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Halima\'s main question: "Will this booking be missed?" Which kind is it?',
+        prompt: 'Yasmin\'s main question: "Will this booking be missed?" Which kind is it?',
         options: [
           { text: 'Classification' },
           { text: 'Regression', why: 'The answer is yes or no, not a number.' },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Can one model answer all three questions?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, one model does everything.', why: 'Each problem needs its own kind of model.' },
           { text: 'Not well. Each is a different kind of problem: a number, a yes/no, and groups. We\'d build one for each.' },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
           'Regression predicts a number.',
           'Classification predicts a category.',
           'Clustering needs labelled examples.',
-          'Halima\'s no-show model is classification.',
+          'Yasmin\'s no-show model is classification.',
         ],
         bug: 2,
         fix: 'Clustering works without labels.',

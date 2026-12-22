@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: second place',
-  summary: 'Mtaa Labs calls: "You were very close. We chose someone with React Native." Remi asks for feedback, handles it well, and leaves the door open. Everything from Chapter 4.',
+  summary: 'Block Labs calls: "You were very close. We chose someone with React Native." Remi asks for feedback, handles it well, and leaves the door open. Everything from Chapter 4.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use hard-question skills and handle a near miss', 'Use everything from Chapter 4 together'],
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The call',
-      html: '<p>Wanjiru: <em>"You were our second choice, and it was close. The other candidate had shipped a React Native app. Your coding approach in round two was really good: you thought out loud and got to a good solution."</em></p><p>Remi: <em>"Thank you, that\'s really helpful. Could I ask what I could have done better?"</em></p><p>Wanjiru: <em>"Two things. Your weakness answer was a bit rehearsed at first; the deadline story was much better. And when Mr Njoroge asked personal questions, you handled it well. He shouldn\'t have asked."</em></p><p>Remi: <em>"Thanks. If anything opens up later, I\'d love to be considered. I\'m going to build something in React Native this month anyway."</em></p><p>Wanjiru: <em>"Send it to me when you do."</em></p>',
+      html: '<p>Whitney: <em>"You were our second choice, and it was close. The other candidate had shipped a React Native app. Your coding approach in round two was really good: you thought out loud and got to a good solution."</em></p><p>Remi: <em>"Thank you, that\'s really helpful. Could I ask what I could have done better?"</em></p><p>Whitney: <em>"Two things. Your weakness answer was a bit rehearsed at first; the deadline story was much better. And when Mr Novotny asked personal questions, you handled it well. He shouldn\'t have asked."</em></p><p>Remi: <em>"Thanks. If anything opens up later, I\'d love to be considered. I\'m going to build something in React Native this month anyway."</em></p><p>Whitney: <em>"Send it to me when you do."</em></p>',
     },
     {
       kind: 'story',
@@ -29,10 +29,10 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did Mtaa Labs choose the other candidate?',
+        prompt: 'Why did Block Labs choose the other candidate?',
         options: [
           { text: 'They had shipped a React Native app' },
-          { text: 'Remi\'s coding was poor', why: 'Wanjiru said it was really good.' },
+          { text: 'Remi\'s coding was poor', why: 'Whitney said it was really good.' },
           { text: 'Remi was rude', why: 'He handled it well.' },
         ],
         answer: 0,
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Remi\'s reply to Wanjiru would close the door?',
+        prompt: 'Which line of Remi\'s reply to Whitney would close the door?',
         lines: [
           'Thank you, that\'s really helpful.',
           'Could I ask what I could have done better?',

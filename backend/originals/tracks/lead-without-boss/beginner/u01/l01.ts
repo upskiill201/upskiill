@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The six-week fix',
-  summary: 'Monday, Week 1. Remi\'s first month in his real job at Synergix. Brian drops a folder on his desk: business customers wait 21 days for a refund, and the CEO wants it under five. "You have six weeks. Kamau will want to see it." Remi has no team.',
+  summary: 'Monday, Week 1. Remi\'s first month in his real job at Synergix. Brian drops a folder on his desk: business customers wait 21 days for a refund, and the CEO wants it under five. "You have six weeks. Berg will want to see it." Remi has no team.',
   minutes: 11,
   outcomes: [
     'See what "leading without being the boss" really means',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week 1, Monday, 9:12 a.m.',
       beats: [
-        { speaker: 'brian', text: 'Remi, congratulations again on the job. Here\'s your first real project. When a delivery goes wrong, our business customers wait 21 days for a refund. Mama Mboga Fresh says they\'ll leave us. Kamau wants it under five days. You have six weeks.' },
+        { speaker: 'brian', text: 'Remi, congratulations again on the job. Here\'s your first real project. When a delivery goes wrong, our business customers wait 21 days for a refund. Green Corner Fresh says they\'ll leave us. Berg wants it under five days. You have six weeks.' },
         { speaker: 'remi', text: 'Okay. Who\'s on my team?' },
         { speaker: 'brian', text: 'Ah. Nobody, officially. Refunds touch Finance, IT, Logistics, Marketing and the warehouse. You\'ll need all of them. None of them work for you. Or me, really.' },
         { speaker: 'narrator', text: 'Brian leaves. Remi stares at the folder. Twenty-one days. Five teams. Zero people who have to listen to him. He opens his laptop and starts redesigning the whole refund process himself.' },
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Close the laptop and go and ask the five teams how refunds actually work today.',
-            outcome: 'By lunch Remi has learned three things the folder didn\'t say, and Njeri in the warehouse has said, "Finally, someone asks us."',
+            outcome: 'By lunch Remi has learned three things the folder didn\'t say, and Irena in the warehouse has said, "Finally, someone asks us."',
             best: true,
           },
           {
@@ -118,9 +118,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to their team.',
         pairs: [
-          ['Wanjiku', 'Finance'],
+          ['Ingrid', 'Finance'],
           ['Felix', 'IT'],
-          ['Njeri', 'The warehouse'],
+          ['Irena', 'The warehouse'],
         ],
       },
       {

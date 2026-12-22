@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Unit Challenge: the founders\' pitch',
-  summary: 'Two weeks, then five minutes in front of Seun and Amaka. From outline to the last question. Every Unit 8 skill, under pressure.',
+  summary: 'Two weeks, then five minutes in front of Sean and Alina. From outline to the last question. Every Unit 8 skill, under pressure.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   xp: 30,
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Day 1. Tobi books the meeting.',
+    scenario: 'Day 1. Toby books the meeting.',
     items: [
       {
         kind: 'mcq',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Payments grew by half in four weeks"', group: 0 },
           { text: '"Results"', group: 1 },
-          { text: '"It costs 300 GHS per shop"', group: 0 },
+          { text: '"It costs $300 per shop"', group: 0 },
           { text: '"Costs"', group: 1 },
         ],
       },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Day 10. Tobi says the slot is now five minutes! Panic?',
+        message: 'Day 10. Toby says the slot is now five minutes! Panic?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'I\'ll squeeze all 7 slides in, smaller.', why: 'Cramming.' },
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Day 13. Which answer on Ada\'s question sheet is a problem?',
-        lines: ['Cost: 300 GHS per shop (slide 9)', 'Bank late again: pause new shops', 'Will shops stay? Definitely, forever', 'Why not Kenya? Untested; Ghana had a partner'],
+        lines: ['Cost: $300 per shop (slide 9)', 'Bank late again: pause new shops', 'Will shops stay? Definitely, forever', 'Why not the Philippines? Untested; Jamaica had a partner'],
         bug: 2,
         fix: 'Too early to know; the week 8 review will tell us.',
         explanation: 'Overclaiming.',
@@ -144,9 +144,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Seun asks: "What happens if the bank is late again?" Best answer?',
+        prompt: 'Sean asks: "What happens if the bank is late again?" Best answer?',
         options: [
-          { text: 'We\'d run manual settlement at about 400 GHS a week and pause new shops until it\'s fixed. Backup slide 10 has the numbers.' },
+          { text: 'We\'d run manual settlement at about $400 a week and pause new shops until it\'s fixed. Backup slide 10 has the numbers.' },
           { text: 'It won\'t happen.', why: 'Overclaiming.' },
           { text: 'Um, good question, I\'m not sure.', why: 'She prepared this one.' },
         ],

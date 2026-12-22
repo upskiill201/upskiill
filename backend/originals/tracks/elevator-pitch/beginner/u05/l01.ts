@@ -14,12 +14,12 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Lagos Tech Fest, pitch night. Tuesday, 7 p.m.',
+      title: 'Boston Tech Fest, pitch night. Tuesday, 7 p.m.',
       beats: [
         { speaker: 'narrator', text: 'Speaker 1 opens with "Hello, my name is..." and a slide of his company logo. Ada mouths: "Name badge."' },
         { speaker: 'narrator', text: 'Speaker 3 is brilliant for 55 seconds, then says "...so yeah, that\'s basically it." The applause is polite. Ada winces.' },
         { speaker: 'narrator', text: 'Speaker 4 goes over time. At 60 seconds, the microphone switches off mid-sentence. He never gets to his ask.' },
-        { speaker: 'narrator', text: 'Speaker 5 nails the pitch. Then Mrs Adeyemi asks, "How will you make money?" He says, "Er... ads? Probably?" The room goes quiet.' },
+        { speaker: 'narrator', text: 'Speaker 5 nails the pitch. Then Mrs Romano asks, "How will you make money?" He says, "Er... ads? Probably?" The room goes quiet.' },
         { speaker: 'ada', text: '(whispering to Arjun on the phone) Speaker five had a great pitch and lost it in one question.' },
         { speaker: 'arjun', text: 'And speaker four never reached his ask. The last 20 seconds of the pitch, and the two minutes after it, matter as much as the rest. That\'s what we fix tonight. You\'re on in 25 minutes.' },
       ],

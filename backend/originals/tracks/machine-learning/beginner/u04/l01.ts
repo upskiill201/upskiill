@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Fine, I\'ll add week 12 to the table. Then it knows everything.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Great, then it\'s perfect.', why: 'It would still be stuck on every new booking next week.' },
           { text: 'Tables are against the rules.', why: 'They\'re fine for memory. They just can\'t answer new questions.' },

@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which About ending is best?',
         options: [
-          { text: '"I\'m looking for a junior marketing role in Nairobi, and I\'d love to hear from people working in fintech."' },
+          { text: '"I\'m looking for a junior marketing role in Toronto, and I\'d love to hear from people working in fintech."' },
           { text: '"Thank you for reading my profile."', why: 'Fine, but says nothing about what you want.' },
           { text: '"Hire me now."', why: 'Too pushy.' },
         ],

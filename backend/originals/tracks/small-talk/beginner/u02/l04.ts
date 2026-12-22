@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         prompt: 'Grace\'s balanced reply.',
         template: 'Oh, I\'ve always wanted to go to [[1]]. I\'ve only been as far as [[2]]. How long have you been in [[3]]?',
         blanks: [['Kraków', 'Krakow'], ['Lisbon'], ['Manchester']],
-        distractors: ['Leeds', 'Accra'],
+        distractors: ['Leeds', 'Denver'],
       },
       {
         kind: 'tapBuild',

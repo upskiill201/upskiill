@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'kofi',
-        message: 'Should "City" be a select with every city in Ghana?',
+        message: 'Should "City" be a select with every city in Colorado?',
         options: [
           { text: 'Yes, list them all.', why: 'Long lists are slow to scroll.' },
           { text: 'Use a textarea.', why: 'A city is one short line.' },

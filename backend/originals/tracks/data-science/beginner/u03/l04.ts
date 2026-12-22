@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Unusual, or wrong?',
-  summary: '3 weeks to Kamau. Last week Zanele spotted the 99 by eye. Next month there might be 4,000 rows. She needs a rule that finds unusual values on its own, and then a person to decide if each one is a mistake or a real story.',
+  summary: '3 weeks to Berg. Last week Yuna spotted the 99 by eye. Next month there might be 4,000 rows. She needs a rule that finds unusual values on its own, and then a person to decide if each one is a mistake or a real story.',
   minutes: 12,
   outcomes: [
     'Find outliers with a simple rule built from quartiles',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'callout',
       tone: 'remember',
-      text: 'An outlier isn\'t automatically a mistake. A 6-day delivery to Kisumu might be real, and might be the most important row in the file. The rule finds; you decide.',
+      text: 'An outlier isn\'t automatically a mistake. A 6-day delivery to Kingston might be real, and might be the most important row in the file. The rule finds; you decide.',
     },
   ],
   apply: {
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
           { text: '99 days for 19 km', group: 0 },
           { text: '6 days for 490 km on a Saturday', group: 1 },
           { text: 'An order placed at hour 27', group: 0 },
-          { text: 'A 495 km trip to Nairobi from Mombasa', group: 1 },
+          { text: 'A 495 km trip to Toronto from Sudbury', group: 1 },
         ],
       },
       {
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'So we just delete everything over the fence?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'No. The fence tells me where to look. I check each one: a typo gets fixed or removed, a real one stays and gets explained.' },
           { text: 'Yes, they\'re outliers.', why: 'Some outliers are the real story.' },

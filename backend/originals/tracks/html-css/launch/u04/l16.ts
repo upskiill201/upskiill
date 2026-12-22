@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Search: myth or fact?',
-  summary: 'Clinton\'s cousin sells "SEO packages" and has given Kofi a list of rules. Some are real. Many are old tricks or plain wrong. Sort them.',
+  summary: 'Clinton\'s cousin sells "SEO packages" and has given Niko a list of rules. Some are real. Many are old tricks or plain wrong. Sort them.',
   minutes: 11,
   outcomes: ['Separate search myths from facts', 'Spot promises nobody can keep', 'Know what actually helps a small site'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'What actually helps',
       caption: 'A small, honest page: clear title, description, heading, useful words, and links to the other pages.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Upcoming gigs | Mensah Beats</title>\n  <meta name="description" content="Where Mensah Beats is playing next in Accra and Kumasi, with dates and tickets.">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; } a { color: #FFC83D; }</style>\n</head>\n<body>\n  <main>\n    <h1>Upcoming gigs</h1>\n    <p>End-of-year show: Saturday 20 December, Accra. Tickets at the door.</p>\n    <p><a href="book.html">Book Kofi for your own event</a></p>\n  </main>\n</body>\n</html>\n',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Upcoming gigs | Mendes Beats</title>\n  <meta name="description" content="Where Mendes Beats is playing next in Denver and Boulder, with dates and tickets.">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; } a { color: #FFC83D; }</style>\n</head>\n<body>\n  <main>\n    <h1>Upcoming gigs</h1>\n    <p>End-of-year show: Saturday 20 December, Denver. Tickets at the door.</p>\n    <p><a href="book.html">Book Niko for your own event</a></p>\n  </main>\n</body>\n</html>\n',
       challenge: 'Name three things on this page that help it get found.',
     },
   ],
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Someone guarantees "number 1 on Google in a week". What should Kofi think?',
+        prompt: 'Someone guarantees "number 1 on Google in a week". What should Niko think?',
         options: [
           { text: 'Great deal', why: 'Nobody can promise that.' },
           { text: 'It\'s possible if you pay more', why: 'Normal results can\'t be bought.' },
@@ -52,13 +52,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Help the gigs page get found: add a link to book.html with the text "Book Kofi for your own event"',
-        starter: '<main>\n  <h1>Upcoming gigs</h1>\n  <p>End-of-year show: Saturday 20 December, Accra.</p>\n\n</main>\n',
-        solution: '<main>\n  <h1>Upcoming gigs</h1>\n  <p>End-of-year show: Saturday 20 December, Accra.</p>\n  <p><a href="book.html">Book Kofi for your own event</a></p>\n</main>\n',
-        hint: '<a href="book.html">Book Kofi for your own event</a>',
+        prompt: 'Help the gigs page get found: add a link to book.html with the text "Book Niko for your own event"',
+        starter: '<main>\n  <h1>Upcoming gigs</h1>\n  <p>End-of-year show: Saturday 20 December, Denver.</p>\n\n</main>\n',
+        solution: '<main>\n  <h1>Upcoming gigs</h1>\n  <p>End-of-year show: Saturday 20 December, Denver.</p>\n  <p><a href="book.html">Book Niko for your own event</a></p>\n</main>\n',
+        hint: '<a href="book.html">Book Niko for your own event</a>',
         checks: [
           { message: 'A link to the booking page', dom: { selector: 'a[href="book.html"]', count: 1 } },
-          { message: 'With clear text', dom: { selector: 'a[href="book.html"]', text: 'Book Kofi' } },
+          { message: 'With clear text', dom: { selector: 'a[href="book.html"]', text: 'Book Niko' } },
         ],
       },
       {
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'An ad appears at the top of the results. What is it?',
-        code: 'Sponsored · mensahbeats.example.app\nMensah Beats | Beat producer in Accra',
+        code: 'Sponsored · mendesbeats.example.app\nMendes Beats | Beat producer in Denver',
         language: 'html',
         options: [
           { text: 'The top normal result', why: 'It\'s labelled sponsored.' },

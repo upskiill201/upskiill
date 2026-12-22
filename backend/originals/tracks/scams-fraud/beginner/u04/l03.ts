@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The job that pays you to pay',
-  summary: 'Jayden\'s friend Ella got a WhatsApp from a "recruiter": £300 a day from home, rating products and liking videos. By day four she\'d paid them £400. Fake jobs and task scams, explained.',
+  summary: 'Jayden\'s friend Ella got a WhatsApp from a "recruiter": $300 a day from home, rating products and liking videos. By day four she\'d paid them $400. Fake jobs and task scams, explained.',
   minutes: 12,
   outcomes: [
     'Recognise fake job offers',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Ella\'s "job"',
-      html: '<p>The message arrived out of nowhere: "Hi! I\'m a recruiter. We have flexible remote work: rate products and like videos, £200 to £300 a day. Interested?"</p><p><strong>Day 1:</strong> Ella is added to a group with other "workers" posting their earnings. She completes 30 easy tasks and her online "account" shows £85. She\'s even allowed to withdraw £20. It feels real.</p><p><strong>Day 2:</strong> A new level: "premium tasks" pay more, but first she must "top up" her account with £50 of her own money. Everyone in the group says they did it.</p><p><strong>Day 3–4:</strong> Each level needs a bigger top-up: £100, then £250. Her balance shows £1,200. To withdraw, she must complete "one final combination task", which needs another £600.</p><p>That\'s a <strong>task scam</strong>: small real payments to build trust, then ever-bigger deposits to "unlock" earnings that don\'t exist. The other "workers" in the group are often fake accounts.</p><p><strong>Other fake jobs to watch for:</strong></p><ul><li><strong>"Payment processing agent"</strong> or "finance assistant" roles that mean moving money: money muling.</li><li><strong>Reshipping</strong> jobs: receive parcels at home and post them on. Usually stolen goods.</li><li><strong>Upfront fees</strong> for training, uniforms, background checks or equipment.</li></ul><p><strong>Real jobs:</strong> pay you; don\'t make you pay them. Have an interview with real people. Don\'t need your bank login. Can be checked: search the company\'s official website and contact details yourself.</p>',
+      html: '<p>The message arrived out of nowhere: "Hi! I\'m a recruiter. We have flexible remote work: rate products and like videos, $200 to $300 a day. Interested?"</p><p><strong>Day 1:</strong> Ella is added to a group with other "workers" posting their earnings. She completes 30 easy tasks and her online "account" shows $85. She\'s even allowed to withdraw $20. It feels real.</p><p><strong>Day 2:</strong> A new level: "premium tasks" pay more, but first she must "top up" her account with $50 of her own money. Everyone in the group says they did it.</p><p><strong>Day 3–4:</strong> Each level needs a bigger top-up: $100, then $250. Her balance shows $1,200. To withdraw, she must complete "one final combination task", which needs another $600.</p><p>That\'s a <strong>task scam</strong>: small real payments to build trust, then ever-bigger deposits to "unlock" earnings that don\'t exist. The other "workers" in the group are often fake accounts.</p><p><strong>Other fake jobs to watch for:</strong></p><ul><li><strong>"Payment processing agent"</strong> or "finance assistant" roles that mean moving money: money muling.</li><li><strong>Reshipping</strong> jobs: receive parcels at home and post them on. Usually stolen goods.</li><li><strong>Upfront fees</strong> for training, uniforms, background checks or equipment.</li></ul><p><strong>Real jobs:</strong> pay you; don\'t make you pay them. Have an interview with real people. Don\'t need your bank login. Can be checked: search the company\'s official website and contact details yourself.</p>',
     },
     {
       kind: 'check',
-      question: 'A "job" asks Ella to top up £50 of her own money to unlock higher-paying tasks. What is it?',
+      question: 'A "job" asks Ella to top up $50 of her own money to unlock higher-paying tasks. What is it?',
       options: ['A normal job', 'A task scam', 'A training course'],
       answer: 1,
       explanation: 'Real jobs pay you. They don\'t make you pay to work.',
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why was Ella allowed to withdraw £20 on day 1?',
+        prompt: 'Why was Ella allowed to withdraw $20 on day 1?',
         options: [
           { text: 'Because it was a real job', why: 'It was bait.' },
           { text: 'By mistake', why: 'It was deliberate.' },
@@ -50,8 +50,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ella topped up £50, then £100, then £250. How much had she paid in?',
-        answers: ['400', '£400'],
+        prompt: 'Ella topped up $50, then $100, then $250. How much had she paid in?',
+        answers: ['400', '$400'],
         placeholder: 'A number',
       },
       {
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Those "workers" are often fake accounts run by the scammers. Tell her to stop paying and report it.' },
           { text: 'Then it must be real.', why: 'Group members are often fake.' },
-          { text: 'Tell her to pay the final £600.', why: 'There\'ll be another.' },
+          { text: 'Tell her to pay the final $600.', why: 'There\'ll be another.' },
         ],
         answer: 0,
       },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'None of them', why: 'Upfront fees are a classic sign.' },
           { text: 'Any fee for training, uniforms or checks before starting' },
-          { text: 'Only fees over £1,000', why: 'Any upfront fee is suspicious.' },
+          { text: 'Only fees over $1,000', why: 'Any upfront fee is suspicious.' },
         ],
         answer: 1,
       },

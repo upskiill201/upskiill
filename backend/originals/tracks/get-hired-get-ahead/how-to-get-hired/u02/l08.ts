@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'The Friday update',
-  summary: 'At the second check-in, Samuel talks for ten minutes about everything he did. Mr Tamba looks at his phone. Clinton takes 90 seconds, and Mr Tamba writes something down. Here\'s Clinton\'s format.',
+  summary: 'At the second check-in, Samuel talks for ten minutes about everything he did. Mr Tanner looks at his phone. Clinton takes 90 seconds, and Mr Tanner writes something down. Here\'s Clinton\'s format.',
   minutes: 12,
   outcomes: ['Give a short, clear weekly update', 'Lead with results, not activity', 'Flag problems early'],
   learn: [
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
         { title: '1. Done (results, not activity)', body: '"Confirmations now save on the phone with no data. I tested it in airplane mode on two phones." Not "I worked really hard on storage".' },
         { title: '2. Next', body: '"Next week: syncing when data comes back, then a test with one driver on Saturday."' },
         { title: '3. Stuck or at risk', body: '"Risk: two drivers have very old phones. I may need a lighter version." Saying it early means it\'s a plan, not a surprise.' },
-        { title: '4. One question or decision', body: '"Can I ride with Driver Ekane on Saturday to test it on the real route?" One clear ask he can answer with yes or no.' },
+        { title: '4. One question or decision', body: '"Can I ride with Driver Ekman on Saturday to test it on the real route?" One clear ask he can answer with yes or no.' },
       ],
     },
     {
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Do you like me?"', why: 'Ask something about the work.' },
           { text: '"What should I do with my life?"', why: 'Too big for 90 seconds.' },
-          { text: '"Can I ride with Driver Ekane on Saturday to test it on the real route?"' },
+          { text: '"Can I ride with Driver Ekman on Saturday to test it on the real route?"' },
         ],
         answer: 2,
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         prompt: 'How long should the update take?',
         options: [
           { text: 'About 90 seconds' },
-          { text: 'Ten minutes', why: 'Mr Tamba checked his phone. Keep it short.' },
+          { text: 'Ten minutes', why: 'Mr Tanner checked his phone. Keep it short.' },
           { text: 'One word', why: 'Too short to be useful.' },
         ],
         answer: 0,
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Send a four-line update to someone you work or study with this week, even unasked. Notice how they respond.',
   },
-  notes: 'Weekly update formats like this are common workplace practice. Driver Ekane is a named extra.',
+  notes: 'Weekly update formats like this are common workplace practice. Driver Ekman is a named extra.',
 };
 
 export default lesson;

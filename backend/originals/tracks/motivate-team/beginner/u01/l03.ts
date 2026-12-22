@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why fix hygiene problems visibly and fast?',
         options: [
           { text: 'It shows the team you listened, so they\'ll trust what comes next' },
-          { text: 'To impress Folake', why: 'It\'s for the team\'s trust.' },
+          { text: 'To impress Freya', why: 'It\'s for the team\'s trust.' },
           { text: 'It doesn\'t matter how fast', why: 'Speed shows you meant it.' },
         ],
         answer: 0,

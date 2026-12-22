@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 11 — story choice: Kofi wants every colour at once (outline choice). */
+/** Chapter 4 · Lesson 11 — story choice: Niko wants every colour at once (outline choice). */
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Every colour at once',
-  summary: 'Kofi discovers he can colour anything. By midnight his page has a lime heading, a purple background, red paragraphs, yellow links and a cyan footer. He sends it to the group chat, very proud. Efua replies first.',
+  summary: 'Niko discovers he can colour anything. By midnight his page has a lime heading, a purple background, red paragraphs, yellow links and a cyan footer. He sends it to the group chat, very proud. Emma replies first.',
   minutes: 11,
   outcomes: ['Recognise when colour is helping and when it\'s hurting', 'Use one accent colour with purpose', 'Keep colour choices consistent across the page'],
   learn: [
@@ -12,19 +12,19 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Midnight',
       beats: [
-        { speaker: 'narrator', text: 'Midnight. Kofi\'s page: lime heading, purple background, red paragraphs, yellow links, a cyan footer, and one orange word for luck.' },
-        { speaker: 'kofi', text: '(in the group chat) BEHOLD. Mensah Beats, now in colour.' },
-        { speaker: 'efua', text: 'My eyes. Kofi, what is the most important thing on this page?' },
+        { speaker: 'narrator', text: 'Midnight. Niko\'s page: lime heading, purple background, red paragraphs, yellow links, a cyan footer, and one orange word for luck.' },
+        { speaker: 'kofi', text: '(in the group chat) BEHOLD. Mendes Beats, now in colour.' },
+        { speaker: 'efua', text: 'My eyes. Niko, what is the most important thing on this page?' },
         { speaker: 'kofi', text: '...The play buttons?' },
         { speaker: 'efua', text: 'Then why is everything else shouting louder than them?' },
         { speaker: 'tey', text: 'Colour is how a page says "look here". If everything says it at once, nothing gets noticed. Fewer colours, used on purpose, guide the eye.' },
       ],
       choice: {
-        prompt: 'What should Kofi do with his rainbow page?',
+        prompt: 'What should Niko do with his rainbow page?',
         options: [
           {
             text: 'Strip back to a background, a text colour and one accent, used only for headings, links and players.',
-            outcome: 'The orange accent now lands on exactly the things you can tap. Ama finds the play button in two seconds. Efua: "There it is."',
+            outcome: 'The orange accent now lands on exactly the things you can tap. Zoe finds the play button in two seconds. Emma: "There it is."',
             best: true,
           },
           {
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'One accent, on purpose',
       caption: 'The accent colour only goes on things you can tap or need to notice. Everything else stays calm.',
-      code: '<style>\n  body { background-color: midnightblue; color: white; }\n  h1, a { color: orange; }\n</style>\n<h1>Mensah Beats</h1>\n<p>New beat every Friday.</p>\n<p><a href="#beats">Listen now</a></p>\n',
+      code: '<style>\n  body { background-color: midnightblue; color: white; }\n  h1, a { color: orange; }\n</style>\n<h1>Mendes Beats</h1>\n<p>New beat every Friday.</p>\n<p><a href="#beats">Listen now</a></p>\n',
       challenge: 'Add p { color: lime; } and notice how the accent stops standing out. Then delete it again.',
     },
     {
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s rainbow page.',
+    scenario: 'Niko\'s rainbow page.',
     items: [
       {
         kind: 'mcq',
@@ -67,8 +67,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Calm the page down: one rule that makes the paragraphs use the page\'s white text, and keep the orange accent on h1 and links',
-        starter: '<style>\n  body { background-color: midnightblue; color: white; }\n  h1, a { color: orange; }\n  p { color: lime; }\n</style>\n<h1>Mensah Beats</h1>\n<p>New beat every <a href="#beats">Friday</a>.</p>\n',
-        solution: '<style>\n  body { background-color: midnightblue; color: white; }\n  h1, a { color: orange; }\n  p { color: white; }\n</style>\n<h1>Mensah Beats</h1>\n<p>New beat every <a href="#beats">Friday</a>.</p>\n',
+        starter: '<style>\n  body { background-color: midnightblue; color: white; }\n  h1, a { color: orange; }\n  p { color: lime; }\n</style>\n<h1>Mendes Beats</h1>\n<p>New beat every <a href="#beats">Friday</a>.</p>\n',
+        solution: '<style>\n  body { background-color: midnightblue; color: white; }\n  h1, a { color: orange; }\n  p { color: white; }\n</style>\n<h1>Mendes Beats</h1>\n<p>New beat every <a href="#beats">Friday</a>.</p>\n',
         hint: 'Change p { color: lime; } to white, or delete that rule.',
         checks: [
           { message: 'Paragraphs are white', dom: { selector: 'p', style: 'color', styleValue: 'white' } },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         from: 'kofi',
         message: 'But it\'s MY site. Shouldn\'t it look how I like?',
         options: [
-          { text: 'No, do what Efua says.', why: 'It\'s his style, used with purpose.' },
+          { text: 'No, do what Emma says.', why: 'It\'s his style, used with purpose.' },
           { text: 'Add even more colours.', why: 'More colours, less noticed.' },
           { text: 'Yes, and it\'s also for fans. Keep your colours, just use fewer, so they can find the beats.' },
         ],
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each choice to what happened.',
         pairs: [
-          ['Three colours, one accent', 'Ama finds play in two seconds'],
+          ['Three colours, one accent', 'Zoe finds play in two seconds'],
           ['Keep the rainbow', '"Where do I press play?"'],
           ['Black and white only', 'No longer sounds like his music'],
         ],
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'Which thing stands out most on this page?',
-        code: '<style>\n  body { background-color: midnightblue; color: white; }\n  a { color: orange; }\n</style>\n<p>Long story about Kofi...</p>\n<p><a href="#">Listen now</a></p>',
+        code: '<style>\n  body { background-color: midnightblue; color: white; }\n  a { color: orange; }\n</style>\n<p>Long story about Niko...</p>\n<p><a href="#">Listen now</a></p>',
         language: 'html',
         options: [
           { text: 'The story paragraph', why: 'It\'s calm white like the rest.' },
@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many colours did Kofi strip back to? (a number)',
+        prompt: 'How many colours did Niko strip back to? (a number)',
         answers: ['3', 'three'],
         placeholder: 'A number',
       },
@@ -164,7 +164,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Look at your page in the playground. Give the accent colour only to links and headings, and see if it feels calmer.',
   },
-  notes: 'Outline choice for Chapter 4: "Kofi wants every colour at once." Using colour for emphasis sparingly is standard visual design guidance (visual hierarchy).',
+  notes: 'Outline choice for Chapter 4: "Niko wants every colour at once." Using colour for emphasis sparingly is standard visual design guidance (visual hierarchy).',
 };
 
 export default lesson;

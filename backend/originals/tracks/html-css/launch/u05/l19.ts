@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'The whole changelog',
-  summary: 'Two in the morning, packing. Kofi writes the full changelog page, every version since v0.1. It\'s the whole track, in one list. Tap each part.',
+  summary: 'Two in the morning, packing. Niko writes the full changelog page, every version since v0.1. It\'s the whole track, in one list. Tap each part.',
   minutes: 11,
   outcomes: ['Read the full story of a site as a changelog', 'Name what each course added', 'Recall the key idea of each version'],
   learn: [
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'The changelog page',
-      caption: 'Kofi\'s full changelog, newest first, styled with the site\'s colours.',
+      caption: 'Niko\'s full changelog, newest first, styled with the site\'s colours.',
       code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; padding: 16px; }\n  h1 { color: #FF9600; }\n  h2 { color: #FFC83D; margin-bottom: 0; font-size: 1.1rem; }\n  p { margin-top: 4px; }\n</style>\n<main>\n  <h1>What\'s changed</h1>\n  <h2>v2.0: Launch night</h2>\n  <p>Checked, tidied, backed up and relaunched.</p>\n  <h2>v1.9: Found on search</h2>\n  <p>Titles, descriptions, previews, fast images.</p>\n  <h2>v1.8: Everyone can use it</h2>\n  <p>Skip link, focus styles, contrast, alt text.</p>\n  <h2>v1.0: Live</h2>\n  <p>The first version on the internet.</p>\n  <h2>v0.1: One line</h2>\n  <p>I make beats.</p>\n</main>\n',
       challenge: 'Add the v1.5 entry in the right place.',
     },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What was the very first version of Mensah Beats? (e.g. v1.0)',
+        prompt: 'What was the very first version of Mendes Beats? (e.g. v1.0)',
         answers: ['v0.1', '0.1'],
         placeholder: 'A version',
       },

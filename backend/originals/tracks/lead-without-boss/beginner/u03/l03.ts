@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The meeting before the meeting',
-  summary: 'Next week is the big workshop: all five, plus Brian, picking the fixes. Mrs Achieng stops Remi in the corridor. "If anyone hears something important for the first time in that room, you\'ve already lost." Remi asks Tey what she meant.',
+  summary: 'Next week is the big workshop: all five, plus Brian, picking the fixes. Mrs Petrova stops Remi in the corridor. "If anyone hears something important for the first time in that room, you\'ve already lost." Remi asks Tey what she meant.',
   minutes: 11,
   outcomes: [
     'Know why big meetings shouldn\'t hold surprises',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'What do you think Mrs Achieng meant?',
+          tey: 'What do you think Mrs Petrova meant?',
           replies: ['Don\'t surprise people in meetings?', 'Have the meeting before the meeting?'],
         },
         {
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
           replies: ['What do I do with what I hear?'],
         },
         {
-          tey: "Fix what you can before the meeting. If Felix says the new screen can't be ready in Week 4, move it to Week 5 in the proposal. If Pauline and Wanjiku disagree, now you know before the room does, and you can plan time for it.",
+          tey: "Fix what you can before the meeting. If Felix says the new screen can't be ready in Week 4, move it to Week 5 in the proposal. If Pauline and Ingrid disagree, now you know before the room does, and you can plan time for it.",
           replies: ['So the workshop is just a formality?'],
         },
         {
@@ -99,8 +99,8 @@ const lesson: OriginalLesson = {
         prompt: 'Match what Remi hears to what he does.',
         pairs: [
           ['Felix: "Week 4 is too soon."', 'Move it to Week 5'],
-          ['Pauline and Wanjiku disagree', 'Plan time for it'],
-          ['Njeri: "Tell the warehouse."', 'Add it to the plan'],
+          ['Pauline and Ingrid disagree', 'Plan time for it'],
+          ['Irena: "Tell the warehouse."', 'Add it to the plan'],
         ],
       },
       {
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         prompt: 'Remi\'s pre-wiring plan. Which line is the sneaky one?',
         lines: [
           'Show each person the same one-page proposal.',
-          'Tell Pauline the emails come first, and tell Wanjiku audit comes first.',
+          'Tell Pauline the emails come first, and tell Ingrid audit comes first.',
           'Ask each one: what would worry you?',
         ],
         bug: 1,

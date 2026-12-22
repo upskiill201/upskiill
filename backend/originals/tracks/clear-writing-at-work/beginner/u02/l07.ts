@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Technical terms are fine when your readers know them.',
           isFact: true,
-          explain: 'Fact. Felix writing "CSV" to Zanele is precise. Writing "CSV" to the drivers wouldn\'t be. It depends on the reader.',
+          explain: 'Fact. Felix writing "CSV" to Yuna is precise. Writing "CSV" to the drivers wouldn\'t be. It depends on the reader.',
         },
         {
           text: 'Writing plainly is easy, so anyone can do it without trying.',
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Felix writes "CSV" to Zanele. Is that jargon?',
+        prompt: 'Felix writes "CSV" to Yuna. Is that jargon?',
         options: [
           { text: 'Yes, always', why: 'It depends on the reader.' },
           { text: 'Only on Mondays', why: 'It depends on the reader.' },
@@ -71,10 +71,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'Plain language is for people who can\'t handle complexity.',
-        prompt: "Mrs Achieng\'s best reply?",
+        prompt: "Mrs Petrova\'s best reply?",
         options: [
           { text: 'You\'re right.', why: 'Plain helps everyone.' },
-          { text: 'Mr Kamau handles complexity all day, and he reads plain messages first. Plain is respect for busy people.' },
+          { text: 'Mr Berg handles complexity all day, and he reads plain messages first. Plain is respect for busy people.' },
           { text: 'You can\'t handle it either.', why: 'Kind and factual is better.' },
         ],
         answer: 1,
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Felix (IT)', 'CSV export'],
           ['Drivers', 'Your rota'],
-          ['Mr Kamau', 'Late deliveries down to 21%'],
+          ['Mr Berg', 'Late deliveries down to 21%'],
         ],
       },
       {
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many languages does Zanele speak, counting English?',
+        prompt: 'How many languages does Yuna speak, counting English?',
         answers: ['3', 'three'],
         placeholder: 'A number',
       },

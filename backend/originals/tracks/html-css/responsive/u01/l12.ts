@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Anatomy of a beat card',
-  summary: 'Miracle sends back Kofi\'s card CSS with nothing changed. "This is good. Tell me why each line is there." Tap each line and find out what it\'s doing.',
+  summary: 'Miracle sends back Niko\'s card CSS with nothing changed. "This is good. Tell me why each line is there." Tap each line and find out what it\'s doing.',
   minutes: 11,
   outcomes: ['Read a complete card stylesheet', 'Explain the job of each box property', 'Give a card a background that fills its padding'],
   learn: [
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       text: '* { box-sizing: border-box; }\narticle {\n  max-width: 500px;\n  background-color: #1F2E52;\n  padding: 16px;\n  border: 2px solid #FF9600;\n  border-radius: 12px;\n  margin-bottom: 16px;\n}\narticle h2 { margin: 0 0 8px; }\narticle img { max-width: 100%; border-radius: 8px; }',
       hotspots: [
         { phrase: '* { box-sizing: border-box; }', note: 'Every box counts padding and border inside its width. Sizes mean what they say.' },
-        { phrase: 'max-width: 500px;', note: 'Up to 500px on a laptop, shrinking to fit on Ama\'s phone.' },
+        { phrase: 'max-width: 500px;', note: 'Up to 500px on a laptop, shrinking to fit on Zoe\'s phone.' },
         { phrase: 'background-color: #1F2E52;', note: 'A slightly lighter night blue, so the card lifts off the page. It fills the padding too.' },
         { phrase: 'padding: 16px;', note: 'Room inside, so the name and cover don\'t touch the border.' },
         { phrase: 'border-radius: 12px;', note: 'Soft corners. Calm, and it matches the rounded cover below.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The beat card',
       caption: 'The whole card. Switch the preview between phone and laptop size.',
-      code: '<style>\n  * { box-sizing: border-box; }\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { max-width: 500px; background-color: #1F2E52; padding: 16px; border: 2px solid #FF9600; border-radius: 12px; margin-bottom: 16px; }\n  article h2 { margin: 0 0 8px; }\n  article img { max-width: 100%; border-radius: 8px; }\n</style>\n<article>\n  <h2>Sunrise in Osu</h2>\n  <img src="cover-1.png" alt="Album cover for Sunrise in Osu">\n  <p>Slow, warm, made at 5am.</p>\n</article>\n',
+      code: '<style>\n  * { box-sizing: border-box; }\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { max-width: 500px; background-color: #1F2E52; padding: 16px; border: 2px solid #FF9600; border-radius: 12px; margin-bottom: 16px; }\n  article h2 { margin: 0 0 8px; }\n  article img { max-width: 100%; border-radius: 8px; }\n</style>\n<article>\n  <h2>Sunrise in Rio</h2>\n  <img src="cover-1.png" alt="Album cover for Sunrise in Rio">\n  <p>Slow, warm, made at 5am.</p>\n</article>\n',
       challenge: 'Delete the article h2 rule. See the extra space appear above the name?',
     },
     {
@@ -52,8 +52,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Lift the card off the page: give it the background #1F2E52 and 16px of padding',
-        starter: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  article { border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  article { border: 2px solid #FF9600; background-color: #1F2E52; padding: 16px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  article { border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  article { border: 2px solid #FF9600; background-color: #1F2E52; padding: 16px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
         hint: 'background-color: #1F2E52; padding: 16px;',
         checks: [
           { message: 'Card background', dom: { selector: 'article', style: 'background-color', styleValue: '#1F2E52' } },
@@ -132,8 +132,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Remove the space above the card heading: article h2 gets margin-top 0',
-        starter: '<style>\n  article { padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  article { padding: 16px; border: 2px solid #FF9600; }\n  article h2 { margin-top: 0; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n  article { padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  article { padding: 16px; border: 2px solid #FF9600; }\n  article h2 { margin-top: 0; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
         hint: 'article h2 { margin-top: 0; }',
         checks: [
           { message: 'No space above the name', dom: { selector: 'h2', style: 'margin-top', styleValue: '0px' } },
@@ -142,14 +142,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Explain one card on your own page, line by line, the way Miracle asked Kofi to.',
+    prompt: 'Explain one card on your own page, line by line, the way Miracle asked Niko to.',
     starters: ['This line is there because...', 'I\'m not sure why...'],
   },
   deepen: {
     title: 'Try it now',
     summary: 'Copy the beat-card rules into your page and change the colours to your own palette.',
   },
-  notes: '#1F2E52 is a lighter tint of Kofi\'s night blue; cream #FFF6E5 on it stays well above 4.5:1 (about 12.5:1). Image is the course\'s own cover-1.png.',
+  notes: '#1F2E52 is a lighter tint of Niko\'s night blue; cream #FFF6E5 on it stays well above 4.5:1 (about 12.5:1). Image is the course\'s own cover-1.png.',
 };
 
 export default lesson;

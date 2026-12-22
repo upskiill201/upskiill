@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: '"Frugal means miserable"',
-  summary: 'Yaw thinks saving means a sad, beige life with no fun. Kofi\'s week says otherwise: stew nights, a football final on the hall TV, a market trip that felt like an outing. Five myths about frugal living, tested.',
+  summary: 'Max thinks saving means a sad, beige life with no fun. Niko\'s week says otherwise: stew nights, a football final on the hall TV, a market trip that felt like an outing. Five myths about frugal living, tested.',
   minutes: 10,
   outcomes: [
     'Tell frugal from cheap',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Frugal and cheap are the same thing.',
           isFact: false,
-          explain: 'Myth. Cheap is buying the lowest price even when it breaks or hurts others. Frugal is good value: Kofi\'s GH₵160 screen repair with a guarantee, not the GH₵80 one that fails in a week.',
+          explain: 'Myth. Cheap is buying the lowest price even when it breaks or hurts others. Frugal is good value: Niko\'s $160 screen repair with a guarantee, not the $80 one that fails in a week.',
         },
         {
           text: 'Many of the things people enjoy most cost little or nothing.',
@@ -33,12 +33,12 @@ const lesson: OriginalLesson = {
         {
           text: 'Saving on small things you don\'t care about can let you spend more on things you love.',
           isFact: true,
-          explain: 'Fact. That\'s the whole idea. Kofi cut the unused app and kept the Friday drinks.',
+          explain: 'Fact. That\'s the whole idea. Niko cut the unused app and kept the Friday drinks.',
         },
         {
           text: 'People who save can\'t be generous.',
           isFact: false,
-          explain: 'Myth. Planning money is often what makes generosity possible. Kofi can give his cousin GH₵30 because he has a family line.',
+          explain: 'Myth. Planning money is often what makes generosity possible. Niko can give his cousin $30 because he has a family line.',
         },
       ],
     },
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       title: 'The final',
       beats: [
         { speaker: 'yaw', text: 'Watching the final on the hall TV? With stew? This is the saddest Saturday of my life.' },
-        { speaker: 'narrator', text: 'Ninety minutes later, forty students are screaming at the same TV, Efua is on a chair, and Yaw has lost his voice.' },
+        { speaker: 'narrator', text: 'Ninety minutes later, forty students are screaming at the same TV, Emma is on a chair, and Max has lost his voice.' },
         { speaker: 'yaw', text: '...Okay. That was the best Saturday of my life.' },
       ],
     },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What\'s the difference between frugal and cheap?',
         options: [
-          { text: 'No difference', why: 'Kofi\'s screen repair shows the difference.' },
+          { text: 'No difference', why: 'Niko\'s screen repair shows the difference.' },
           { text: 'Cheap is better', why: 'Cheap that breaks costs more in the end.' },
           { text: 'Frugal is good value on purpose; cheap is the lowest price even when it costs more later' },
         ],
@@ -95,10 +95,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'If I start saving, I\'ll have a boring life.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Yes, saving is boring.', why: 'His own Saturday proves it doesn\'t have to be.' },
-          { text: 'You lost your voice at the final on Saturday. Cost: GH₵6 of stew. Boring?' },
+          { text: 'You lost your voice at the final on Saturday. Cost: $6 of stew. Boring?' },
           { text: 'Then don\'t save.', why: 'Saving and fun can live together.' },
         ],
         answer: 1,
@@ -114,9 +114,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which choice is cheap, not frugal?',
         lines: [
-          'A GH₵160 screen repair with a 30-day guarantee.',
+          'A $160 screen repair with a 30-day guarantee.',
           'Sharing a 5 kg rice bag with friends.',
-          'A GH₵15 charger with no brand that heats up.',
+          'A $15 charger with no brand that heats up.',
         ],
         bug: 2,
         fix: 'A safe, known charger, even if it costs more.',
@@ -134,8 +134,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Stadium ticket and transport: GH₵60. Hall TV and stew: GH₵6. How much is saved?',
-        answers: ['54', 'GH₵54', '54 cedis'],
+        prompt: 'Stadium ticket and transport: $60. Hall TV and stew: $6. How much is saved?',
+        answers: ['54', '$54'],
         placeholder: 'A number',
       },
       {
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi gives his cousin GH₵30 from his family line. What does it show?',
+        prompt: 'Niko gives his cousin $30 from his family line. What does it show?',
         options: [
           { text: 'Planning makes generosity possible' },
           { text: 'He\'s bad at saving', why: 'He planned for it.' },

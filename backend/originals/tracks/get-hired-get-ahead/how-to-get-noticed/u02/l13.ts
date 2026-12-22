@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton asks the njangi for feedback.',
+    scenario: 'Clinton asks the savings club for feedback.',
     items: [
       {
         kind: 'mcq',

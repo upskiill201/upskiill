@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Two portfolios, same skills',
       before: { label: 'Tutorial projects', text: 'To-do app (from a YouTube course)\nWeather app (from a YouTube course)\nCalculator (from a YouTube course)\n\nAll three teach real skills. But thousands of people built the exact same thing, following the same video. They show you can follow instructions, not that you can solve a problem nobody gave you the answer to.' },
-      after: { label: 'One real project', text: 'Njangi Tracker: a small app my mum\'s savings group uses to track who paid and who\'s next. Built because 12 members argued every month about payments.\n\nSame skills (forms, a list, saving data), but now there\'s a real problem, real users and a result. Nobody else has this project.' },
+      after: { label: 'One real project', text: 'Club Tracker: a small app my mum\'s savings group uses to track who paid and who\'s next. Built because 12 members argued every month about payments.\n\nSame skills (forms, a list, saving data), but now there\'s a real problem, real users and a result. Nobody else has this project.' },
       notes: [
         'Tutorials are great for learning. Keep them, but don\'t lead with them.',
         'A real project has three things: a real problem, real people who use it, and a result.',
@@ -40,10 +40,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each part of a real project to the Njangi Tracker.',
+        prompt: 'Match each part of a real project to the Club Tracker.',
         pairs: [
           ['Real problem', 'Members argue about who paid'],
-          ['Real users', 'Twelve women in his mum\'s njangi'],
+          ['Real users', 'Twelve women in his mum\'s savings club'],
           ['Result', 'No more payment arguments'],
         ],
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why does nobody else have the Njangi Tracker?',
+        prompt: 'Why does nobody else have the Club Tracker?',
         options: [
           { text: 'It came from a problem in Clinton\'s own life, not from a video' },
           { text: 'It\'s secret', why: 'It\'s not secret. It\'s unique because the problem is his.' },

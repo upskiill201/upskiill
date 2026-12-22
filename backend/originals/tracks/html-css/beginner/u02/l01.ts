@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 1 — opens the chapter: Efua's verdict, and why people scan web pages. */
+/** Chapter 2 · Lesson 1 — opens the chapter: Emma's verdict, and why people scan web pages. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"It\'s a wall of text"',
-  summary: 'Kofi sends Efua his new About section: one giant paragraph about his whole life. She replies with five words. People don\'t read web pages, they scan them, so the page has to be built for scanning.',
+  summary: 'Niko sends Emma his new About section: one giant paragraph about his whole life. She replies with five words. People don\'t read web pages, they scan them, so the page has to be built for scanning.',
   minutes: 12,
   outcomes: ['Explain why people scan web pages instead of reading them', 'Break a wall of text into short paragraphs', 'Add headings so people find what they want'],
   learn: [
@@ -12,19 +12,19 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Five words',
       beats: [
-        { speaker: 'narrator', text: 'Monday. Eleven weeks to uni. Kofi has written his story for the About section: how he started making beats on his uncle\'s old phone, his first track, the football injury that gave him three months indoors, everything.' },
-        { speaker: 'narrator', text: 'It\'s one paragraph. Four hundred words. He sends Efua the link, very proud.' },
+        { speaker: 'narrator', text: 'Monday. Eleven weeks to uni. Niko has written his story for the About section: how he started making beats on his uncle\'s old phone, his first track, the football injury that gave him three months indoors, everything.' },
+        { speaker: 'narrator', text: 'It\'s one paragraph. Four hundred words. He sends Emma the link, very proud.' },
         { speaker: 'efua', text: 'It\'s a wall of text.' },
         { speaker: 'kofi', text: 'That\'s five words. I wrote four hundred.' },
         { speaker: 'efua', text: 'I read the first line and then I looked for your gig date. I couldn\'t find it, so I left. That\'s what everyone will do.' },
-        { speaker: 'tey', text: 'Efua is harsh, but she\'s right. On a screen, most people don\'t read every word. They scan: the first line, the headings, anything that stands out. If the thing they want isn\'t easy to spot, they leave.' },
+        { speaker: 'tey', text: 'Emma is harsh, but she\'s right. On a screen, most people don\'t read every word. They scan: the first line, the headings, anything that stands out. If the thing they want isn\'t easy to spot, they leave.' },
       ],
       choice: {
-        prompt: 'What should Kofi do?',
+        prompt: 'What should Niko do?',
         options: [
           {
             text: 'Break it into short paragraphs under clear headings, with the gig date easy to find.',
-            outcome: 'Efua scans it again and finds the gig in two seconds. "Better. Still long. But better."',
+            outcome: 'Emma scans it again and finds the gig in two seconds. "Better. Still long. But better."',
             best: true,
           },
           {
@@ -32,8 +32,8 @@ const lesson: OriginalLesson = {
             outcome: 'Bigger text is still a wall, just a bigger one. The problem is the shape, not the size.',
           },
           {
-            text: 'Tell Efua to read it properly.',
-            outcome: 'Kofi can\'t sit next to every visitor and ask them to read properly. The page has to work for people who scan.',
+            text: 'Tell Emma to read it properly.',
+            outcome: 'Niko can\'t sit next to every visitor and ask them to read properly. The page has to work for people who scan.',
           },
         ],
       },
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Wall vs. scannable',
       caption: 'Same words, two shapes. The first half is a wall. The second half has headings and short paragraphs. Which one would you actually read?',
-      code: '<p>I started making beats on my uncle\'s old phone when I was 14. My first track was terrible but my friends loved it. I play my next gig at Sound Up Saturdays in Osu this Saturday at 8pm and entry is free.</p>\n\n<h2>How I started</h2>\n<p>I started making beats on my uncle\'s old phone when I was 14.</p>\n<h2>Next gig</h2>\n<p>Sound Up Saturdays, Osu. Saturday, 8pm. Free entry.</p>\n',
+      code: '<p>I started making beats on my uncle\'s old phone when I was 14. My first track was terrible but my friends loved it. I play my next gig at Sound Up Saturdays in Baker this Saturday at 8pm and entry is free.</p>\n\n<h2>How I started</h2>\n<p>I started making beats on my uncle\'s old phone when I was 14.</p>\n<h2>Next gig</h2>\n<p>Sound Up Saturdays, Baker. Saturday, 8pm. Free entry.</p>\n',
       challenge: 'Delete the wall at the top, so only the scannable version is left.',
     },
     {
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi rescues his About section.',
+    scenario: 'Niko rescues his About section.',
     items: [
       {
         kind: 'mcq',
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Split Kofi\'s wall into two paragraphs: one about how he started, one about his next gig',
+        prompt: 'Split Niko\'s wall into two paragraphs: one about how he started, one about his next gig',
         starter: '<p>I started making beats on my uncle\'s phone. My next gig is Saturday at 8pm.</p>\n',
         solution: '<p>I started making beats on my uncle\'s phone.</p>\n<p>My next gig is Saturday at 8pm.</p>\n',
         hint: 'Close the first p after phone. and start a new p before My next gig.',
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         message: 'Why should I read your whole life story to find one date?',
         options: [
           { text: 'You shouldn\'t. I\'ll give the gig its own heading so you can find it in a second.' },
-          { text: 'Because it\'s a good story.', why: 'It might be, but Efua came for the date. Make the date easy to find.' },
+          { text: 'Because it\'s a good story.', why: 'It might be, but Emma came for the date. Make the date easy to find.' },
           { text: 'Just press Ctrl+F.', why: 'Most visitors won\'t search a page. If they can\'t see it, they leave.' },
         ],
         answer: 0,
@@ -123,9 +123,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Kofi\'s scannable page in order.',
+        prompt: 'Put Niko\'s scannable page in order.',
         language: 'html',
-        lines: ['<h1>Mensah Beats</h1>', '<h2>Next gig</h2>', '<p>Saturday, 8pm, Osu.</p>', '<h2>About me</h2>', '<p>I make beats on my phone.</p>'],
+        lines: ['<h1>Mendes Beats</h1>', '<h2>Next gig</h2>', '<p>Saturday, 8pm, Baker.</p>', '<h2>About me</h2>', '<p>I make beats on my phone.</p>'],
       },
       {
         kind: 'fillBlank',
@@ -153,7 +153,7 @@ const lesson: OriginalLesson = {
         kind: 'writeCode',
         prompt: 'Rebuild the About section to be scannable: an h2 About me, then two short paragraphs',
         starter: '',
-        solution: '<h2>About me</h2>\n<p>I make beats on my phone in Accra.</p>\n<p>I started at 14.</p>\n',
+        solution: '<h2>About me</h2>\n<p>I make beats on my phone in Denver.</p>\n<p>I started at 14.</p>\n',
         hint: 'One h2, then two p lines with a short sentence each.',
         checks: [
           { message: 'A section heading About me', dom: { selector: 'h2', text: 'About me' } },
@@ -170,7 +170,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Open a news article and only read the headings and first lines. How much of the story do you get? That\'s how your visitors read.',
   },
-  notes: 'Scanning: Nielsen Norman Group, "How Users Read on the Web" (Nielsen, 1997: 79% of test users scanned, 16% read word by word) and "F-Shaped Pattern For Reading Web Content" (eye-tracking, 2006). Efua is course-only (Study Smarter with AI); here she is the page critic.',
+  notes: 'Scanning: Nielsen Norman Group, "How Users Read on the Web" (Nielsen, 1997: 79% of test users scanned, 16% read word by word) and "F-Shaped Pattern For Reading Web Content" (eye-tracking, 2006). Emma is course-only (Study Smarter with AI); here she is the page critic.',
 };
 
 export default lesson;

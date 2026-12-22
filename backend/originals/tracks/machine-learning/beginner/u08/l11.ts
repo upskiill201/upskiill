@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Why not just do each step by hand? It\'s three lines.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Pipelines are faster.', why: 'It\'s about getting it right every time.' },
           { text: 'Every week, forever, in the right order, learning from the right rows. A pipeline makes that impossible to get wrong.' },

@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 20 — Unit Challenge. The whole chapter, harder. Climax: Remi's message to Mr Kamau. Cliffhanger into Chapter 5 (reply all). */
+/** Chapter 4 · Lesson 20 — Unit Challenge. The whole chapter, harder. Climax: Remi's message to Mr Berg. Cliffhanger into Chapter 5 (reply all). */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Unit Challenge: the message to Mr Kamau',
-  summary: 'Friday, 3:00. Mrs Achieng\'s deadline. Remi has to write to the CEO himself, asking for ten minutes to show the tracker. Last time he tried, it started with "hey bro".',
+  title: 'Unit Challenge: the message to Mr Berg',
+  summary: 'Friday, 3:00. Mrs Petrova\'s deadline. Remi has to write to the CEO himself, asking for ten minutes to show the tracker. Last time he tried, it started with "hey bro".',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 3:00 p.m.',
       beats: [
-        { speaker: 'narrator', text: 'Remi\'s screen. A blank email. To: Peter Kamau. Subject: (empty). On a sticky note by the screen, Mrs Achieng\'s rule: "When in doubt, one step more formal. Use their name."' },
+        { speaker: 'narrator', text: 'Remi\'s screen. A blank email. To: Peter Berg. Subject: (empty). On a sticky note by the screen, Mrs Petrova\'s rule: "When in doubt, one step more formal. Use their name."' },
         { speaker: 'zanele', text: 'Want me to read it before you send? I promise no fire emojis.' },
         { speaker: 'remi', text: 'Give me fifteen minutes.' },
         { speaker: 'tey', text: "Four days ago this email started with \"hey bro\". Let's write the one that ends this chapter. Every tool, all at once." },
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Greeting?',
         options: [
-          { text: 'Dear Mr Kamau,' },
+          { text: 'Dear Mr Berg,' },
           { text: 'Hi Peter,', why: 'He hasn\'t invited first names.' },
           { text: 'Yo Mr K,', why: 'We\'ve been here before.' },
         ],
@@ -53,8 +53,8 @@ const lesson: OriginalLesson = {
         prompt: 'Put the body of the email in order.',
         lines: [
           'I hope you\'re well.',
-          'I\'d like to show you the delivery tracker I\'ve built for the Mombasa route.',
-          'It shows why deliveries are late, and Ms Wekesa has already found it useful.',
+          'I\'d like to show you the delivery tracker I\'ve built for the Sudbury route.',
+          'It shows why deliveries are late, and Ms Walters has already found it useful.',
           'Would you have ten minutes next week?',
         ],
       },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Draft 1. Which line goes?',
         lines: [
-          'Dear Mr Kamau,',
+          'Dear Mr Berg,',
           'Sorry sorry to bother you, I know you\'re super busy and this is probably not important.',
           'Would you have ten minutes next week to see the delivery tracker?',
         ],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each part of the email to the chapter tool behind it.',
         pairs: [
-          ['Dear Mr Kamau', 'Names and titles'],
+          ['Dear Mr Berg', 'Names and titles'],
           ['Would you have...?', 'The request ladder'],
           ['No "sorry sorry"', 'Saying sorry the right amount'],
           ['Kind regards', 'Sign-offs that fit'],
@@ -114,8 +114,8 @@ const lesson: OriginalLesson = {
         message: 'Read it. It\'s perfect. Maybe ONE emoji at the end? A small one?',
         prompt: 'Remi\'s reply?',
         options: [
-          { text: 'Fine, one fire.', why: 'Mrs Achieng\'s sticky note disagrees.' },
-          { text: 'Three emojis.', why: 'Mrs Achieng would retire.' },
+          { text: 'Fine, one fire.', why: 'Mrs Petrova\'s sticky note disagrees.' },
+          { text: 'Three emojis.', why: 'Mrs Petrova would retire.' },
           { text: 'No emoji. Thank you though, really.' },
         ],
         answer: 2,
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Final check. Which line still slipped?',
         lines: [
-          'Dear Mr Kamau,',
+          'Dear Mr Berg,',
           'I\'d like to show you the delivery tracker I\'ve built.',
           'Would you have ten minutes next week? Lemme know.',
           'Kind regards, Remi',
@@ -146,10 +146,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kamau',
-        message: 'Dear Remi, Thank you. Tuesday at 9:00, my office. Bring Brian. Regards, Peter Kamau',
-        prompt: 'He signed "Peter Kamau". How does Remi reply?',
+        message: 'Dear Remi, Thank you. Tuesday at 9:00, my office. Bring Brian. Regards, Peter Berg',
+        prompt: 'He signed "Peter Berg". How does Remi reply?',
         options: [
-          { text: 'Dear Mr Kamau, Thank you. Tuesday at 9:00 is perfect; I\'ll bring Brian. Kind regards, Remi' },
+          { text: 'Dear Mr Berg, Thank you. Tuesday at 9:00 is perfect; I\'ll bring Brian. Kind regards, Remi' },
           { text: 'thx Peter!!', why: 'Signing a full name isn\'t an invitation to "thx Peter!!"' },
           { text: 'Noted.', why: 'Cold, to the CEO who just said yes.' },
         ],
@@ -157,10 +157,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Tuesday, 8:58, the lift again. Mr Kamau steps in. Remi says:',
+        prompt: 'Tuesday, 8:58, the lift again. Mr Berg steps in. Remi says:',
         options: [
           { text: '"Yo."', why: 'The universe is testing you.' },
-          { text: '"Good morning, Mr Kamau. Looking forward to showing you the tracker."' },
+          { text: '"Good morning, Mr Berg. Looking forward to showing you the tracker."' },
           { text: 'Nothing; he stares at the floor numbers', why: 'A greeting is kinder.' },
         ],
         answer: 1,
@@ -170,16 +170,16 @@ const lesson: OriginalLesson = {
         prompt: 'The whole week: which register for each?',
         groups: ['Casual', 'Neutral', 'Formal'],
         items: [
-          { text: 'Zanele in chat', group: 0 },
+          { text: 'Yuna in chat', group: 0 },
           { text: 'Brian, everyday update', group: 1 },
-          { text: 'Mr Kamau, first request', group: 2 },
-          { text: 'Ms Wekesa, a client', group: 2 },
-          { text: 'Wanjiku, asking for numbers', group: 1 },
+          { text: 'Mr Berg, first request', group: 2 },
+          { text: 'Ms Walters, a client', group: 2 },
+          { text: 'Ingrid, asking for numbers', group: 1 },
         ],
       },
       {
         kind: 'fillBlank',
-        prompt: 'Mrs Achieng\'s sticky note, from memory.',
+        prompt: 'Mrs Petrova\'s sticky note, from memory.',
         template: 'When in [[1]], one step more [[2]]. Use their [[3]].',
         blanks: [['doubt'], ['formal'], ['name']],
         distractors: ['casual', 'emoji'],
@@ -202,7 +202,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'It was "yo" again.', why: 'It wasn\'t. He\'s grown.' },
           { text: 'Can\'t talk, very important now.', why: 'Too much success, too fast.' },
-          { text: '"Dear Mr Kamau." Ten minutes, Tuesday at nine. And I said good morning in the lift. Like a professional.' },
+          { text: '"Dear Mr Berg." Ten minutes, Tuesday at nine. And I said good morning in the lift. Like a professional.' },
         ],
         answer: 2,
       },
@@ -222,7 +222,7 @@ const lesson: OriginalLesson = {
     title: 'Coming up in Chapter 5: reply all',
     summary: 'Monday, 9:14 a.m. Felix, back from the beach, sends a note about the new printer to "All Synergix Staff". All 900 of them. By 9:20, someone has replied to everyone: "Please remove me from this list." By 9:21, forty people have replied to everyone asking to be removed. Remi\'s finger is hovering over Reply All.',
   },
-  notes: 'Unit Challenge: reviews all of Chapter 4 plus earlier. Mr Kamau signs as "Peter Kamau" (CAST.md: first name Peter).',
+  notes: 'Unit Challenge: reviews all of Chapter 4 plus earlier. Mr Berg signs as "Peter Berg" (CAST.md: first name Peter).',
 };
 
 export default lesson;

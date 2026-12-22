@@ -14,18 +14,18 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Remi\'s email to Mrs Achieng',
+      title: 'Remi\'s email to Mrs Petrova',
       before: {
         label: 'Before',
         text: 'Hey!! Can I get 10 mins with Mr K this week? Cheers mate, R',
       },
       after: {
         label: 'After',
-        text: 'Good morning, Mrs Achieng, I\'d like to ask for ten minutes with Mr Kamau this week to show him the delivery tracker. Would any time suit him? Kind regards, Remi',
+        text: 'Good morning, Mrs Petrova, I\'d like to ask for ten minutes with Mr Berg this week to show him the delivery tracker. Would any time suit him? Kind regards, Remi',
       },
       notes: [
-        '"Hey!!" became "Good morning, Mrs Achieng": a greeting AND her name, with her title.',
-        '"Mr K" became "Mr Kamau". Nicknames for the CEO are for people who know him well.',
+        '"Hey!!" became "Good morning, Mrs Petrova": a greeting AND her name, with her title.',
+        '"Mr K" became "Mr Berg". Nicknames for the CEO are for people who know him well.',
         '"Cheers mate" became "Kind regards". "Mate" is very casual, and very British.',
         '"R" became "Remi". Initials only are for people who know your work very well.',
       ],
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'callout',
       tone: 'tip',
-      text: 'Mirror the other person. If Mrs Achieng writes "Dear Remi", reply "Dear Mrs Achieng". If Brian writes "Hi!", "Hi Brian" is perfect.',
+      text: 'Mirror the other person. If Mrs Petrova writes "Dear Remi", reply "Dear Mrs Petrova". If Brian writes "Hi!", "Hi Brian" is perfect.',
     },
   ],
   apply: {
@@ -45,10 +45,10 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Which greeting fits a first email to Mrs Achieng, the CEO\'s assistant of 25 years?',
+        prompt: 'Which greeting fits a first email to Mrs Petrova, the CEO\'s assistant of 25 years?',
         options: [
           { text: 'Hey!!', why: 'Too casual for a first, formal request.' },
-          { text: 'Good morning, Mrs Achieng,' },
+          { text: 'Good morning, Mrs Petrova,' },
           { text: 'Yo Mrs A', why: 'No.' },
         ],
         answer: 1,
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         groups: ['More casual', 'More formal'],
         items: [
           { text: 'Hi Brian,', group: 0 },
-          { text: 'Dear Mr Kamau,', group: 1 },
+          { text: 'Dear Mr Berg,', group: 1 },
           { text: 'Cheers,', group: 0 },
           { text: 'Kind regards,', group: 1 },
           { text: 'Best,', group: 0 },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s email to a new client. Which line needs changing?',
         lines: [
-          'Dear Ms Wekesa,',
+          'Dear Ms Walters,',
           'Thank you for your time on Tuesday. The delivery report is attached.',
           'Cheers mate,',
         ],
@@ -81,10 +81,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'achieng',
-        message: 'Dear Remi, Thank you for your email. Mr Kamau prefers to be asked directly. Please write to him yourself, properly, by Friday. Regards, Mrs Achieng',
+        message: 'Dear Remi, Thank you for your email. Mr Berg prefers to be asked directly. Please write to him yourself, properly, by Friday. Regards, Mrs Petrova',
         prompt: 'How does Remi reply?',
         options: [
-          { text: 'Dear Mrs Achieng, Thank you, I will. Kind regards, Remi' },
+          { text: 'Dear Mrs Petrova, Thank you, I will. Kind regards, Remi' },
           { text: 'ty!!', why: 'She wrote formally. Mirror her.' },
           { text: 'Yo, Friday works.', why: 'We have learned nothing.' },
         ],
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Fix Remi\'s email.',
-        template: '[[1]] morning, Mrs Achieng, ... Kind [[2]], [[3]]',
+        template: '[[1]] morning, Mrs Petrova, ... Kind [[2]], [[3]]',
         blanks: [['Good'], ['regards'], ['Remi']],
         distractors: ['Hey', 'mate', 'R'],
       },

@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 3 · Lesson 5 — Checkpoint. Reviews lessons 1–4 plus Chapters 1–2. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Tunde\'s verdict',
-  summary: 'Ada asks Tunde if she can use the "swore he\'d paid" story on stage. He reads the Pixar version, laughs so loudly the whole office turns round, and says: "Use it. But tell them I\'ve paid on time ever since."',
+  title: 'Checkpoint: Timur\'s verdict',
+  summary: 'Ada asks Timur if she can use the "swore he\'d paid" story on stage. He reads the Pixar version, laughs so loudly the whole office turns round, and says: "Use it. But tell them I\'ve paid on time ever since."',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use Pink\'s pitch types, the Pixar story and rhymes without notes', 'Connect stickiness to Chapters 1 and 2'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The office, Thursday',
       beats: [
-        { speaker: 'narrator', text: 'Tunde reads the Pixar pitch. "One day, Tunde swore he\'d paid in March..." He laughs so hard the whole office looks up.' },
-        { speaker: 'narrator', text: 'Tunde: "Use it! But add a line: \'And Tunde has paid on time every month since.\' I have a reputation."' },
+        { speaker: 'narrator', text: 'Timur reads the Pixar pitch. "One day, Timur swore he\'d paid in March..." He laughs so hard the whole office looks up.' },
+        { speaker: 'narrator', text: 'Timur: "Use it! But add a line: \'And Timur has paid on time every month since.\' I have a reputation."' },
         { speaker: 'ada', text: 'Deal. That\'s actually a perfect "until finally".' },
       ],
     },
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"Peace."', 'One-word'],
           ['"Ever had someone swear they\'d paid?"', 'Question'],
-          ['"Ending the ajo argument, for good"', 'Subject line'],
+          ['"Ending the club argument, for good"', 'Subject line'],
         ],
       },
       {
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         prompt: 'Sticky, or forgettable?',
         groups: ['Sticky', 'Forgettable'],
         items: [
-          { text: 'Tunde swore he\'d paid in March', group: 0 },
+          { text: 'Timur swore he\'d paid in March', group: 0 },
           { text: 'The app has a payment log', group: 1 },
           { text: 'The office split into two teams', group: 0 },
           { text: 'It is a solution for groups', group: 1 },
@@ -79,17 +79,17 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada\'s new pitch. Which line slips back into Chapter 1 mistakes?',
         lines: [
-          'One day, Tunde swore he\'d paid in March.',
+          'One day, Timur swore he\'d paid in March.',
           'So I learned Python and built an app that records every payment.',
           'It uses a members table and a payments table with foreign keys.',
         ],
         bug: 2,
-        fix: 'And Tunde has paid on time every month since.',
+        fix: 'And Timur has paid on time every month since.',
         explanation: 'Database details are still the lift mistake, even inside a good story.',
       },
       {
         kind: 'mcq',
-        prompt: 'Tunde asks to add "and Tunde has paid on time ever since". Why is it a great "until finally"?',
+        prompt: 'Timur asks to add "and Timur has paid on time ever since". Why is it a great "until finally"?',
         options: [
           { text: 'It makes the pitch longer', why: 'It\'s short.' },
           { text: 'It closes the story with a funny, human proof that the app works' },
@@ -116,8 +116,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tunde\'s line.',
-        tiles: ['Tunde', 'has', 'paid', 'on', 'time', 'ever', 'since.'],
+        prompt: 'Build Timur\'s line.',
+        tiles: ['Timur', 'has', 'paid', 'on', 'time', 'ever', 'since.'],
         distractors: ['never'],
       },
     ],
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Ask permission',
-    summary: 'If your pitch includes a real person (a customer, a colleague, a family member), ask them first, like Ada asked Tunde. It\'s respectful, and they often give you a better line.',
+    summary: 'If your pitch includes a real person (a customer, a colleague, a family member), ask them first, like Ada asked Timur. It\'s respectful, and they often give you a better line.',
   },
   notes: 'Checkpoint: reviews lessons 1–4 plus Chapters 1–2.',
 };

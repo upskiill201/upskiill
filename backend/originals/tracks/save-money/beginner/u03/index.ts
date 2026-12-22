@@ -14,13 +14,13 @@ import l10 from './l10';
  * Chapter 3 — Make it automatic. Two missed Sundays, pay yourself first,
  * distance and commitment accounts, earmarking and reminders, susu and savings
  * groups, tie your own hands, willpower myths, and the jar v3. Challenge:
- * design Yaw's system. Cliffhanger: Kofi wakes with a fever in week 9.
+ * design Max's system. Cliffhanger: Niko wakes with a fever in week 9.
  */
 const unit: OriginalUnit = {
   key: 'u03',
   title: 'Make it automatic',
   marker: 'Week 6: missed Sundays',
-  story: 'Kofi forgets to move the money two Sundays in a row. By week 7, GH₵90 of it has quietly gone.',
+  story: 'Niko forgets to move the money two Sundays in a row. By week 7, $90 of it has quietly gone.',
   goal: 'Make saving automatic, separate and hard to undo.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

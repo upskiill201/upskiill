@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Feedback in writing',
-  summary: 'Felix\'s export had 14 orders with no dates again, and week 9 took an extra day to check. Zanele\'s first note says "Please be more careful." Mrs Achieng asks: careful about what?',
+  summary: 'Felix\'s export had 14 orders with no dates again, and week 9 took an extra day to check. Yuna\'s first note says "Please be more careful." Mrs Petrova asks: careful about what?',
   minutes: 12,
   outcomes: [
     'Write feedback about the work, not the person',
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'Sorry. I didn\'t know blank dates mattered that much.',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'You should have known.', why: 'Explain the impact.' },
           { text: 'It\'s fine, ignore it.', why: 'Then it happens again.' },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Zanele\'s note to Felix should go?',
+        prompt: 'Which line of Yuna\'s note to Felix should go?',
         lines: [
           '14 orders in Monday\'s export had no delivery date.',
           'Week 9 numbers took an extra day to check.',
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Zanele\'s note to Felix.',
+        prompt: 'Order Yuna\'s note to Felix.',
         lines: ['What she saw', 'What it caused', 'What would help', 'Thanks for the depot tab'],
       },
     ],

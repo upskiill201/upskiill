@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'A vague yes vs a written one',
-  summary: 'Tobi agrees: "₦420,000 now, and we\'ll look at more in a few months." Ada is about to say thanks and go. Lucía\'s rule: if it isn\'t written, it didn\'t happen.',
+  summary: 'Toby agrees: "$4,200 now, and we\'ll look at more in a few months." Ada is about to say thanks and go. Lucía\'s rule: if it isn\'t written, it didn\'t happen.',
   minutes: 12,
   outcomes: [
     'Turn a spoken agreement into a clear written one',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Spoken and vague vs written and clear',
       before: {
         label: 'Vague',
-        text: '"₦420,000 now, and we\'ll look at more in a few months."\nWhen is "a few months"?\nHow much is "more"?\nWhat does Ada have to do?\nIn three months, they\'ll remember it differently.',
+        text: '"$4,200 now, and we\'ll look at more in a few months."\nWhen is "a few months"?\nHow much is "more"?\nWhat does Ada have to do?\nIn three months, they\'ll remember it differently.',
       },
       after: {
         label: 'Written',
-        text: 'Hi Tobi, thanks for today. To confirm what we agreed:\n- ₦420,000 a month from 1 November.\n- Review on 1 February: ₦480,000 a month once the design system v1 is shipped and the new onboarding flow is live.\n- ₦150,000 for a design course this quarter.\nDoes this match your notes?',
+        text: 'Hi Toby, thanks for today. To confirm what we agreed:\n- $4,200 a month from 1 November.\n- Review on 1 February: $4,800 a month once the design system v1 is shipped and the new onboarding flow is live.\n- $1,500 for a design course this quarter.\nDoes this match your notes?',
       },
       notes: [
         'Numbers, dates and conditions, all in one short message.',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         prompt: 'Clear or vague?',
         groups: ['Clear', 'Vague'],
         items: [
-          { text: '₦420,000 from 1 November', group: 0 },
+          { text: '$4,200 from 1 November', group: 0 },
           { text: '"More in a few months"', group: 1 },
           { text: 'Review on 1 February', group: 0 },
           { text: '"We\'ll see how it goes"', group: 1 },
@@ -65,14 +65,14 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"Now"', 'From 1 November'],
           ['"A few months"', 'On 1 February'],
-          ['"More"', '₦480,000 a month'],
+          ['"More"', '$4,800 a month'],
           ['"If things go well"', 'Design system and onboarding done'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'From ₦420,000 to ₦480,000 at the review. How much more a month, in naira?',
-        answers: ['60000', '60,000'],
+        prompt: 'From $4,200 to $4,800 at the review. How much more a month, in dollars?',
+        answers: ['600'],
         placeholder: 'A number',
       },
       {
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         prompt: "Lucía's best reply?",
         options: [
           { text: 'Yes, don\'t send it.', why: 'Then "a few months" becomes never.' },
-          { text: 'Send it to the whole company.', why: 'Just Tobi is enough.' },
+          { text: 'Send it to the whole company.', why: 'Just Toby is enough.' },
           { text: 'It looks organised. Managers forget, budgets change, people move. A summary protects both of you.' },
         ],
         answer: 2,
@@ -108,19 +108,19 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Ada\'s draft summary is still vague?',
         lines: [
-          '₦420,000 a month from 1 November.',
+          '$4,200 a month from 1 November.',
           'Review on 1 February.',
           'A raise "if things go well".',
-          '₦150,000 course budget this quarter.',
+          '$1,500 course budget this quarter.',
         ],
         bug: 2,
-        fix: '₦480,000 once the design system and onboarding flow are done.',
+        fix: '$4,800 once the design system and onboarding flow are done.',
         explanation: '"Well" means different things to each of them.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What is the course budget in the summary, in naira?',
-        answers: ['150000', '150,000'],
+        prompt: 'What is the course budget in the summary, in dollars?',
+        answers: ['1500', '1,500'],
         placeholder: 'A number',
       },
       {
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
     title: 'Memory and agreements',
     summary: 'People remember conversations in ways that suit them, without lying. A same-day written summary is the simplest way to make sure both sides remember the same deal.',
   },
-  notes: 'Fictional agreement: ₦420,000 from 1 November; review 1 February to ₦480,000 on two conditions; ₦150,000 course budget.',
+  notes: 'Fictional agreement: $4,200 from 1 November; review 1 February to $4,800 on two conditions; $1,500 course budget.',
 };
 
 export default lesson;

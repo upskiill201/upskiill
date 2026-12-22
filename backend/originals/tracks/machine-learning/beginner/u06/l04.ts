@@ -5,7 +5,7 @@ import { LR_BASE, LR_FIT } from './code';
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Training a classifier',
-  summary: 'Same pattern as every model so far, plus one new step: rank by probability. Three cards take the classifier from fit to Bisi\'s call list, and the first honest comparison with v0.4.',
+  summary: 'Same pattern as every model so far, plus one new step: rank by probability. Three cards take the classifier from fit to Beth\'s call list, and the first honest comparison with v0.4.',
   minutes: 11,
   outcomes: [
     'Train a classifier and rank bookings by risk',
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 2: rank.</strong> Add each week-12 booking\'s no-show chance as a column, then take the 20 riskiest: <code>test.assign(p=...).nlargest(20, "p")</code>. That\'s Bisi\'s evening, ranked by the new model.</p>',
+      html: '<p><strong>Card 2: rank.</strong> Add each week-12 booking\'s no-show chance as a column, then take the 20 riskiest: <code>test.assign(p=...).nlargest(20, "p")</code>. That\'s Beth\'s evening, ranked by the new model.</p>',
     },
     {
       kind: 'text',
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why use the same top-20 measure as in Chapters 3 and 4?',
         options: [
           { text: 'So every version can be compared on the same scale' },
-          { text: 'Because it\'s the highest number', why: 'Because it\'s comparable, and it matches Bisi\'s job.' },
+          { text: 'Because it\'s the highest number', why: 'Because it\'s comparable, and it matches Beth\'s job.' },
           { text: 'scikit-learn requires it', why: 'It\'s our choice, kept on purpose.' },
         ],
         answer: 0,

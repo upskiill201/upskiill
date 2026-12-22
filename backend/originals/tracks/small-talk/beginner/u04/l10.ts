@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Just a junior, sorry."', why: 'No shrinking.' },
           { text: '"I make sure our hospital app works for patients. Eighteen years as a nurse helps. What brings you here?"' },
-          { text: '"I leverage patient-journey synergies."', why: 'Femi\'s jargon is contagious.' },
+          { text: '"I leverage patient-journey synergies."', why: 'Finn\'s jargon is contagious.' },
         ],
         answer: 1,
       },
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Grace\'s message to Femi on the way home.',
+        prompt: 'Build Grace\'s message to Finn on the way home.',
         tiles: ['Three', 'conversations,', 'one', 'intro,', 'zero', 'samosas.', 'Mostly.'],
         distractors: ['hid'],
       },

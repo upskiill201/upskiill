@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the first real test',
-  summary: 'Scaled features, a locked-away test week, a risk score per booking, and fast enough for all 200. Twelve of the 20 riskiest really missed. Quick check before Halima asks why it works.',
+  summary: 'Scaled features, a locked-away test week, a risk score per booking, and fast enough for all 200. Twelve of the 20 riskiest really missed. Quick check before Yasmin asks why it works.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Scale, split and score without notes', 'Read a risk ranking honestly'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Twelve of twenty',
       beats: [
-        { speaker: 'narrator', text: 'Halima\'s note: "Week 12, 200 bookings never seen. Top 20 by risk: 12 missed. At random: about 4."' },
+        { speaker: 'narrator', text: 'Yasmin\'s note: "Week 12, 200 bookings never seen. Top 20 by risk: 12 missed. At random: about 4."' },
         { speaker: 'bisi', text: 'So if I call the top 20, most of my calls go to people who really need them.' },
       ],
     },
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Train and test on all 12 weeks', why: 'Test patients would look themselves up.' },
           { text: 'Train on weeks 1–11, test on week 12' },
-          { text: 'Test on the first 50 training bookings', why: 'That\'s Chidi\'s 100% mistake.' },
+          { text: 'Test on the first 50 training bookings', why: 'That\'s Cyrus\'s 100% mistake.' },
         ],
         answer: 1,
       },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Useful for Bisi\'s calls, or not?',
+        prompt: 'Useful for Beth\'s calls, or not?',
         groups: ['Useful', 'Not useful'],
         items: [
           { text: 'Bookings sorted by risk', group: 0 },
@@ -86,11 +86,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: '12 out of 20 is only 60%. That\'s a fail.',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, it failed.', why: 'Compared with random calls, it\'s three times better.' },
           { text: 'It\'s 100% really.', why: 'It\'s 12 of 20. Be honest, then compare with the alternative.' },
-          { text: 'Random calls would reach about 4 no-shows out of 20. The list reaches 12, three times as many. For Bisi\'s evening, that\'s a big win.' },
+          { text: 'Random calls would reach about 4 no-shows out of 20. The list reaches 12, three times as many. For Beth\'s evening, that\'s a big win.' },
         ],
         answer: 2,
       },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Folake heard "60%" and thought "fail". Halima heard "three times better than random". How do you choose which comparison to lead with, honestly?',
+    prompt: 'Freya heard "60%" and thought "fail". Yasmin heard "three times better than random". How do you choose which comparison to lead with, honestly?',
     starters: ['I\'d lead with...', 'Honestly means...'],
   },
   notes: 'Checkpoint for Chapter 3 lessons 11-14. 30/45 = 0.667. Week 12: 163/200 came = 81.5%. Top 20 by risk: 12 missed vs 3.7 at random.',

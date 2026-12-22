@@ -21,15 +21,15 @@ import l19 from './l19';
 import l20 from './l20';
 
 /**
- * Chapter 2 — Words on the page. Efua: "It's a wall of text." Kofi learns
- * that people scan pages, and builds Mensah Beats v0.2 with lists, emphasis,
+ * Chapter 2 — Words on the page. Emma: "It's a wall of text." Niko learns
+ * that people scan pages, and builds Mendes Beats v0.2 with lists, emphasis,
  * quotes and a read more. Outline: docs/originals/html-css-beginner-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u02',
   title: 'Words on the page',
   marker: '11 weeks to uni',
-  story: 'Efua reads Kofi\'s page and says five words: "It\'s a wall of text." Nobody reads to the end.',
+  story: 'Emma reads Niko\'s page and says five words: "It\'s a wall of text." Nobody reads to the end.',
   goal: 'Structure text people actually read, with headings, lists, emphasis, quotes and details.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

@@ -5,7 +5,7 @@ import { LR_FIT, TREE_BASE } from './code';
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Which is easier to explain?',
-  summary: 'Mrs Okonkwo at Yaba asks: "Why is this patient on my call list?" With logistic regression Halima can answer in one sentence. With a 93-leaf tree, she can\'t. Tey talks through what "explainable" really means.',
+  summary: 'Mrs Olsson at York asks: "Why is this patient on my call list?" With logistic regression Yasmin can answer in one sentence. With a 93-leaf tree, she can\'t. Tey talks through what "explainable" really means.',
   minutes: 12,
   outcomes: [
     'Explain a single prediction in plain words',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Mrs Okonkwo wants to know why A12323 is first on the list. With logistic regression, you can just look at the clues. Want to try?', replies: ['Go on.'] },
+        { tey: 'Mrs Olsson wants to know why A12323 is first on the list. With logistic regression, you can just look at the clues. Want to try?', replies: ['Go on.'] },
         { tey: 'A12323: 4 past misses (the strongest push up), no reminder (no push down), 15 km. In one sentence: "She has missed four times before and didn\'t get a text."', replies: ['And with the deep tree?'] },
         { tey: 'Her booking falls through up to eight questions into one of 93 leaves. You could print the path, but each patient has a different one. Explaining the whole tree is hopeless; explaining one prediction is possible but clumsy.', replies: ['And the depth-2 tree?'] },
         { tey: 'Easiest of all: "3 or more past misses and over 8.5 km". But it ranks less finely, as you saw.', replies: ['So explainability costs accuracy?'] },
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
       title: 'Why is she first?',
       caption: 'The riskiest booking and the clues behind it.',
       code: LR_FIT + '\nt = test.assign(p=model.predict_proba(test[feats])[:, 1])\ntop = t.nlargest(1, "p")\nprint(top[["appointment_id", "clinic"] + feats + ["p"]].round(3).to_string(index=False))\nfor name, c in zip(feats, model.coef_[0]):\n    print(name, "pushes", "up" if c > 0 else "down")\n',
-      challenge: 'Write the one-sentence reason for Mrs Okonkwo.',
+      challenge: 'Write the one-sentence reason for Mrs Olsson.',
     },
   ],
   apply: {
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Why do we care if it\'s explainable? It catches more.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Nurses act on this list and patients may ask why they were called. If we can\'t say why, they won\'t trust it, and the extra catches don\'t happen.' },
           { text: 'We don\'t.', why: 'People acting on it need reasons.' },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which explanation to Mrs Okonkwo is unhelpful?',
+        prompt: 'Which explanation to Mrs Olsson is unhelpful?',
         lines: ['She has missed four times before.', 'She didn\'t get a reminder text.', 'Her logit is 1.01.'],
         bug: 2,
         fix: 'Leave the maths out; give reasons a nurse can act on.',
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'Which clinic is the riskiest week-12 booking at?',
-        answers: ['Gumel', 'gumel'],
+        answers: ['Dover', 'dover'],
         placeholder: 'A clinic',
       },
       {

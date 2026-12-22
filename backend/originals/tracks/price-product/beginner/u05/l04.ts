@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Agreeing rates with suppliers',
-  summary: 'Pricing works both ways. Clinton has only ever accepted whatever Mama Rose and Auntie Bih said. David shows him how to agree a rate that\'s better for both sides.',
+  summary: 'Pricing works both ways. Clinton has only ever accepted whatever Mama Rose and Aunt Bea said. David shows him how to agree a rate that\'s better for both sides.',
   minutes: 12,
   outcomes: [
     'See supplier prices as something you can agree, not just accept',
@@ -17,15 +17,15 @@ const lesson: OriginalLesson = {
       title: 'Accepting vs agreeing',
       before: {
         label: 'Accepting',
-        text: 'Mama Rose: 1,000 a bag. Auntie Bih: 1,100 a bag.\nBags arrive whenever, in any number.\nClinton pays "when I can".\nNobody plans anything.',
+        text: 'Mama Rose: 10 a bag. Aunt Bea: 11 a bag.\nBags arrive whenever, in any number.\nClinton pays "when I can".\nNobody plans anything.',
       },
       after: {
         label: 'Agreeing',
-        text: 'Auntie Bih: guaranteed 8 bags every Saturday, paid the same day she hands them back. In return: 1,050 a bag.\nMama Rose: stays at 1,000, and gets bags sorted and tagged so she works faster.\nBoth know what\'s coming; Clinton\'s cost falls.',
+        text: 'Aunt Bea: guaranteed 8 bags every Saturday, paid the same day she hands them back. In return: $10.50 a bag.\nMama Rose: stays at 10, and gets bags sorted and tagged so she works faster.\nBoth know what\'s coming; Clinton\'s cost falls.',
       },
       notes: [
         'Suppliers value more than price: steady work, quick payment, less hassle.',
-        'Bih\'s 50 FCFA less a bag isn\'t a squeeze: she gets 8 certain bags and same-day cash.',
+        'Bea\'s $0.50 less a bag isn\'t a squeeze: she gets 8 certain bags and same-day cash.',
         'Keep the relationship fair. A washer who feels squeezed is a washer who stops answering.',
       ],
     },
@@ -40,17 +40,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Bih\'s rate falls from 1,100 to 1,050. A Bih bag\'s full cost was 1,225. What is it now, in FCFA?',
-        answers: ['1175', '1,175'],
+        prompt: 'Bea\'s rate falls from 11 to $10.50. A Bea bag\'s full cost was $12.25. What is it now, in dollars?',
+        answers: ['11.75', '$11.75'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'At 1,800, what margin does a Bih bag earn at the new rate (cost 1,175)?',
+        prompt: 'At 18, what margin does a Bea bag earn at the new rate (cost $11.75)?',
         options: [
-          { text: '575 FCFA', why: 'That was at the old 1,100 rate.' },
-          { text: '675 FCFA', why: 'That\'s a Mama Rose bag.' },
-          { text: '625 FCFA' },
+          { text: '$5.75', why: 'That was at the old 11 rate.' },
+          { text: '$6.75', why: 'That\'s a Mama Rose bag.' },
+          { text: '$6.25' },
         ],
         answer: 2,
       },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match what Clinton offers to what he gets.',
         pairs: [
-          ['8 guaranteed bags', 'A 50 FCFA lower rate from Bih'],
+          ['8 guaranteed bags', 'A $0.50 lower rate from Bea'],
           ['Same-day payment', 'A happy, reliable washer'],
           ['Sorted, tagged bags', 'Faster washing from Mama Rose'],
         ],
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'Should I push Mama Rose down to 800 a bag?',
+        message: 'Should I push Mama Rose down to 8 a bag?',
         prompt: "David's best reply?",
         options: [
           { text: 'Yes, squeeze everyone.', why: 'A squeezed supplier stops being reliable.' },
@@ -95,13 +95,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '8 Bih bags a week, each 50 FCFA cheaper. How much does Clinton save per week, in FCFA?',
-        answers: ['400'],
+        prompt: '8 Bea bags a week, each $0.50 cheaper. How much does Clinton save per week, in dollars?',
+        answers: ['4'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why might same-day payment matter so much to Auntie Bih?',
+        prompt: 'Why might same-day payment matter so much to Aunt Bea?',
         options: [
           { text: 'She buys soap and charcoal with it, and waiting costs her' },
           { text: 'It doesn\'t matter to anyone', why: 'Cash timing matters to every small business.' },
@@ -113,8 +113,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Clinton\'s supplier plan will cause trouble?',
         lines: [
-          'Bih: 8 guaranteed bags, same-day payment, 1,050 a bag.',
-          'Mama Rose: 1,000, bags sorted and tagged.',
+          'Bea: 8 guaranteed bags, same-day payment, $10.50 a bag.',
+          'Mama Rose: 10, bags sorted and tagged.',
           'Pay both "when I can".',
           'Review rates together every few months.',
         ],
@@ -135,9 +135,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'And when you have to pay',
-    summary: 'Clinton promised to pay Bih on the same day, but students pay on Sunday and plan money arrives on the 1st. When money comes in and goes out matters. That\'s the next course.',
+    summary: 'Clinton promised to pay Bea on the same day, but students pay on Sunday and plan money arrives on the 1st. When money comes in and goes out matters. That\'s the next course.',
   },
-  notes: 'Fictional: Auntie Bih 1,050 FCFA/bag for 8 guaranteed bags weekly with same-day payment (was 1,100); Bih bag cost 1,175, margin 625 at 1,800; saving 400/week. Mama Rose stays 1,000 with sorted, tagged bags.',
+  notes: 'Fictional: Aunt Bih $10.50/bag for 8 guaranteed bags weekly with same-day payment (was 1,100); Bih bag cost 1,175, margin 625 at 1,800; saving 400/week. Mama Rose stays 1,000 with sorted, tagged bags.',
 };
 
 export default lesson;

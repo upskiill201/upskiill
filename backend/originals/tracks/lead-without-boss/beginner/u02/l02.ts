@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'What people value',
-  summary: 'Wednesday. Mrs Achieng finds Remi staring at his stakeholder map. "You\'re thinking about what YOU need from them," she says. "Think about what they\'d want from you." Tey deals out the currency cards.',
+  summary: 'Wednesday. Mrs Petrova finds Remi staring at his stakeholder map. "You\'re thinking about what YOU need from them," she says. "Think about what they\'d want from you." Tey deals out the currency cards.',
   minutes: 11,
   outcomes: [
     'Know the five kinds of "currency" people value at work',
@@ -18,15 +18,15 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 1: Inspiration currencies</h3><p>A chance to do something that matters. \"Mama Mboga Fresh won't have to wait three weeks to pay its staff.\"</p><h3>Card 2: Task currencies</h3><p>Help with their work: resources, information, time saved. For Felix: fewer angry refund tickets. Refund complaints create about 200 IT tickets a month.</p><h3>Card 3: Position currencies</h3><p>Recognition, visibility, a reputation boost. \"Your name on the fix when Kamau sees it.\"</p>",
+      html: "<h3>Card 1: Inspiration currencies</h3><p>A chance to do something that matters. \"Green Corner Fresh won't have to wait three weeks to pay its staff.\"</p><h3>Card 2: Task currencies</h3><p>Help with their work: resources, information, time saved. For Felix: fewer angry refund tickets. Refund complaints create about 200 IT tickets a month.</p><h3>Card 3: Position currencies</h3><p>Recognition, visibility, a reputation boost. \"Your name on the fix when Berg sees it.\"</p>",
     },
     {
       kind: 'text',
-      html: "<h3>Card 4: Relationship currencies</h3><p>Being listened to, included, supported. Njeri valued this most: \"Finally, someone asks us.\"</p><h3>Card 5: Personal currencies</h3><p>Learning, ownership, feeling good about yourself. Pauline might want to lead the customer messages herself.</p><h3>Card 6: Find their currency by listening</h3><p>You can't guess. You learn it on the listening tour, by asking \"What would this change for you?\" Then you offer that.</p>",
+      html: "<h3>Card 4: Relationship currencies</h3><p>Being listened to, included, supported. Irena valued this most: \"Finally, someone asks us.\"</p><h3>Card 5: Personal currencies</h3><p>Learning, ownership, feeling good about yourself. Pauline might want to lead the customer messages herself.</p><h3>Card 6: Find their currency by listening</h3><p>You can't guess. You learn it on the listening tour, by asking \"What would this change for you?\" Then you offer that.</p>",
     },
     {
       kind: 'check',
-      question: 'What currency does Wanjiku most need?',
+      question: 'What currency does Ingrid most need?',
       options: ['Task: a process that keeps audit safe and saves her time', 'Position: her name in lights', 'Inspiration: a speech about customers'],
       answer: 0,
       explanation: 'Her worry is audit and workload. A safe, lighter process is what she values.',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The stakeholder map, with Mrs Achieng.',
+    scenario: 'The stakeholder map, with Mrs Petrova.',
     items: [
       {
         kind: 'mcq',
@@ -56,9 +56,9 @@ const lesson: OriginalLesson = {
         groups: ['Task', 'Position', 'Relationship'],
         items: [
           { text: '200 fewer IT tickets a month', group: 0 },
-          { text: 'Her name on the fix for Kamau', group: 1 },
+          { text: 'Her name on the fix for Berg', group: 1 },
           { text: '"Finally, someone asks us."', group: 2 },
-          { text: 'Saving Wanjiku three hours a week', group: 0 },
+          { text: 'Saving Ingrid three hours a week', group: 0 },
           { text: 'Presenting the result to leadership', group: 1 },
           { text: 'Being included from the start', group: 2 },
         ],
@@ -85,9 +85,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to their likely currency.',
         pairs: [
-          ['Njeri', 'Being listened to'],
+          ['Irena', 'Being listened to'],
           ['Felix', 'Fewer tickets'],
-          ['Wanjiku', 'Audit-safe, less work'],
+          ['Ingrid', 'Audit-safe, less work'],
         ],
       },
       {
@@ -105,11 +105,11 @@ const lesson: OriginalLesson = {
         prompt: 'Remi\'s offer list. Which one isn\'t an honest currency?',
         lines: [
           'Felix: fewer refund tickets.',
-          'Wanjiku: I\'ll tell audit it\'s their fault, not hers.',
-          'Njeri: her team credited in the final report.',
+          'Ingrid: I\'ll tell audit it\'s their fault, not hers.',
+          'Irena: her team credited in the final report.',
         ],
         bug: 1,
-        fix: 'Wanjiku: a sample-check that keeps audit safe and saves her time.',
+        fix: 'Ingrid: a sample-check that keeps audit safe and saves her time.',
         explanation: 'Currencies are real value, honestly offered. Not promises you can\'t keep.',
       },
       {

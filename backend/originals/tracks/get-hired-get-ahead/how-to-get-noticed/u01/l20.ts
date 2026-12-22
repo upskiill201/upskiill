@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: Clinton\'s inventory',
-  summary: 'Brenda Fon from Njangi Pay is giving a talk on campus next week, and Clinton is going. This time, when she asks "So what can you do?", he\'ll have an answer. Everything from this chapter, in one inventory.',
+  summary: 'Brenda Ford from Penny Pay is giving a talk on campus next week, and Clinton is going. This time, when she asks "So what can you do?", he\'ll have an answer. Everything from this chapter, in one inventory.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build a full skills inventory with proof', 'Choose your top skills for a real role', 'Answer "What can you do?" in two confident, true sentences'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Second chance',
       beats: [
-        { speaker: 'narrator', text: 'Monday. Seven months to graduation. A poster in the CS building: "Careers talk: Brenda Fon, Njangi Pay. Thursday, 4pm."' },
+        { speaker: 'narrator', text: 'Monday. Seven months to graduation. A poster in the CS building: "Careers talk: Brenda Ford, Penny Pay. Thursday, 4pm."' },
         { speaker: 'clinton', text: 'Second chance. If she asks what I can do, I am NOT saying "no experience".' },
         { speaker: 'miracle', text: 'Then build the inventory tonight. Top three skills, the proof for each, and a two-sentence answer. Practise it out loud until it sounds like you.' },
         { speaker: 'tey', text: 'Every lesson from this chapter, in one piece of work. Let\'s build Clinton\'s inventory.' },
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         { title: 'Lesson 1', body: '"I don\'t have any experience." Nothing written down.' },
         { title: 'This chapter', body: 'Skills mined from five places in his life, rewritten with strong verbs, proved with STAR stories and an evidence bank, levels kept honest, gaps turned into plans.' },
         { title: 'Tonight', body: 'His skills inventory: the first piece of his career kit. Yours too, if you did lesson 19.' },
-        { title: 'Next chapter', body: 'Proof without experience: Clinton builds a small project for his mum\'s njangi, so his inventory has something he can show.' },
+        { title: 'Next chapter', body: 'Proof without experience: Clinton builds a small project for his mum\'s savings club, so his inventory has something he can show.' },
       ],
     },
   ],
@@ -59,14 +59,14 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Step 3: tap the inventory row that breaks a rule from this chapter.',
-        lines: ['JavaScript (technical): built a fixtures app the faculty uses.', 'French (technical): fluent.', 'Reliable (personal): ran the meet-up every week for two years.'],
+        lines: ['JavaScript (technical): built a fixtures app the faculty uses.', 'Spanish (technical): fluent.', 'Reliable (personal): ran the meet-up every week for two years.'],
         bug: 1,
-        fix: 'French (technical): intermediate, comfortable in conversation; practising daily.',
+        fix: 'Spanish (technical): intermediate, comfortable in conversation; practising daily.',
         explanation: 'He\'s intermediate. "Fluent" would fall apart the moment Brenda switches language.',
       },
       {
         kind: 'mcq',
-        prompt: 'Step 4: Njangi Pay wants people who learn fast, stay calm when things break and explain tech simply. Which top three should Clinton star?',
+        prompt: 'Step 4: Penny Pay wants people who learn fast, stay calm when things break and explain tech simply. Which top three should Clinton star?',
         options: [
           { text: 'Football, music and films', why: 'Hobbies without the skills named. Match the advert.' },
           { text: 'Calm under pressure, explaining tech simply, and learning fast (he taught himself video editing and testing)' },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
           { text: 'A "must have" with no proof at all', group: 0 },
           { text: 'No API experience (nice to have)', group: 1 },
           { text: 'No automated testing (nice to have)', group: 1 },
-          { text: 'French only intermediate (a plus)', group: 1 },
+          { text: 'Spanish only intermediate (a plus)', group: 1 },
         ],
       },
       {

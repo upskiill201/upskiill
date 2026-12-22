@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Find your triggers',
-  summary: 'Kofi\'s log has 23 lines. Somewhere in them are three or four triggers that cause most of his urges. Step by step, here\'s how to find yours.',
+  summary: 'Niko\'s log has 23 lines. Somewhere in them are three or four triggers that cause most of his urges. Step by step, here\'s how to find yours.',
   minutes: 11,
   outcomes: [
     'Turn an urge log into a short list of triggers',
@@ -17,10 +17,10 @@ const lesson: OriginalLesson = {
       title: 'From log to triggers',
       steps: [
         { title: '1. Gather two weeks', body: 'At least 10 to 20 urges. Fewer than that and patterns can be chance.' },
-        { title: '2. Count each detail', body: 'Make tallies: times (morning, afternoon, after 10 p.m.), feelings, places or apps, people. Kofi: after 10 p.m. 14, bored 8, stressed 6, sad 4, phone in bed 15, with Yaw 4.' },
-        { title: '3. Find the combinations', body: 'Look for details that appear together. Kofi\'s biggest combo: after 10 p.m. + in bed + bored or stressed. That one combination covers 12 of his 23 urges.' },
+        { title: '2. Count each detail', body: 'Make tallies: times (morning, afternoon, after 10 p.m.), feelings, places or apps, people. Niko: after 10 p.m. 14, bored 8, stressed 6, sad 4, phone in bed 15, with Max 4.' },
+        { title: '3. Find the combinations', body: 'Look for details that appear together. Niko\'s biggest combo: after 10 p.m. + in bed + bored or stressed. That one combination covers 12 of his 23 urges.' },
         { title: '4. Name the trigger', body: 'Write it as a sentence: "When I\'m in bed after 10, bored or stressed, I scroll shops." Naming it makes it easier to catch in the moment.' },
-        { title: '5. Rank them', body: 'List two or three triggers, biggest first. Kofi: (1) late-night bed scrolling, (2) shopping with Yaw at Kejetia, (3) after a football loss.' },
+        { title: '5. Rank them', body: 'List two or three triggers, biggest first. Niko: (1) late-night bed scrolling, (2) shopping with Max at Central Market, (3) after a football loss.' },
         { title: '6. Pick one', body: 'Work on the biggest first. Changing one trigger well beats trying to change all of them a little.' },
       ],
     },
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s 23 urges.',
+    scenario: 'Niko\'s 23 urges.',
     items: [
       {
         kind: 'orderLines',
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s biggest combination covers 12 of 23 urges. About what percent is that? (Round to the nearest whole number.)',
+        prompt: 'Niko\'s biggest combination covers 12 of 23 urges. About what percent is that? (Round to the nearest whole number.)',
         answers: ['52', '52%', '52 percent'],
         placeholder: 'A percent',
       },
@@ -63,11 +63,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Kofi\'s triggers. Biggest, or smaller?',
+        prompt: 'Niko\'s triggers. Biggest, or smaller?',
         groups: ['Biggest', 'Smaller'],
         items: [
           { text: 'Late-night bed scrolling', group: 0 },
-          { text: 'Kejetia with Yaw', group: 1 },
+          { text: 'Central Market with Max', group: 1 },
           { text: 'After a football loss', group: 1 },
         ],
       },
@@ -85,11 +85,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each tally to what it tells Kofi.',
+        prompt: 'Match each tally to what it tells Niko.',
         pairs: [
           ['After 10 p.m.: 14', 'Late nights are the danger zone'],
           ['Bored: 8', 'Boredom is his top feeling'],
-          ['With Yaw: 4', 'A smaller social trigger'],
+          ['With Max: 4', 'A smaller social trigger'],
         ],
       },
       {
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which trigger is written too vaguely to catch in the moment?',
         lines: [
           'When I\'m in bed after 10, bored, I scroll shops.',
-          'When Yaw and I go to Kejetia, I buy things I didn\'t plan.',
+          'When Max and I go to Central Market, I buy things I didn\'t plan.',
           'Sometimes I buy stuff.',
         ],
         bug: 2,
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     title: 'Triggers change',
     summary: 'Triggers shift with life: exam season, a new job, a breakup, payday. Re-read your log every month or two. A new pattern is easier to catch early.',
   },
-  notes: 'Fictional 2-week tallies: after 10 p.m. 14, bored 8, stressed 6, sad 4, phone in bed 15, with Yaw 4; top combo 12/23 = 52%.',
+  notes: 'Fictional 2-week tallies: after 10 p.m. 14, bored 8, stressed 6, sad 4, phone in bed 15, with Max 4; top combo 12/23 = 52%.',
 };
 
 export default lesson;

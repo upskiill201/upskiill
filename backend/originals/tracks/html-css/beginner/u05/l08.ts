@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Sizes that respect readers',
-  summary: 'Kofi\'s grandma has made the text on her phone extra large. On most sites it works. On Mensah Beats, nothing gets bigger. Tey explains why, and the unit that fixes it: rem.',
+  summary: 'Niko\'s grandma has made the text on her phone extra large. On most sites it works. On Mendes Beats, nothing gets bigger. Tey explains why, and the unit that fixes it: rem.',
   minutes: 11,
   outcomes: ['Explain the difference between px and rem', 'Set text sizes in rem', 'Use a small, consistent set of sizes'],
   learn: [
@@ -33,9 +33,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Kofi\'s type scale',
+      title: 'Niko\'s type scale',
       caption: 'Four sizes, all in rem. If you make your browser\'s text bigger, all four grow.',
-      code: '<style>\n  body { font-size: 1rem; }\n  h1 { font-size: 2.5rem; }\n  h2 { font-size: 1.5rem; }\n  small { font-size: 0.875rem; }\n</style>\n<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n<p>New beat every Friday. <small>Free to listen.</small></p>\n',
+      code: '<style>\n  body { font-size: 1rem; }\n  h1 { font-size: 2.5rem; }\n  h2 { font-size: 1.5rem; }\n  small { font-size: 0.875rem; }\n</style>\n<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n<p>New beat every Friday. <small>Free to listen.</small></p>\n',
       challenge: 'Change h1 to 3rem. Then back to 2.5rem.',
     },
     {
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why didn\'t Mensah Beats grow when Grandma made her text bigger?',
+        prompt: 'Why didn\'t Mendes Beats grow when Grandma made her text bigger?',
         options: [
           { text: 'Her phone is too old', why: 'Other sites grew. px sizes don\'t.' },
           { text: 'Its sizes were in px, which stay fixed' },
@@ -60,8 +60,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Switch the h1 to 2.5rem',
-        starter: '<style>\n  h1 { font-size: 40px; }\n</style>\n<h1>Mensah Beats</h1>\n',
-        solution: '<style>\n  h1 { font-size: 2.5rem; }\n</style>\n<h1>Mensah Beats</h1>\n',
+        starter: '<style>\n  h1 { font-size: 40px; }\n</style>\n<h1>Mendes Beats</h1>\n',
+        solution: '<style>\n  h1 { font-size: 2.5rem; }\n</style>\n<h1>Mendes Beats</h1>\n',
         hint: 'Replace 40px with 2.5rem.',
         checks: [
           { message: 'The heading is 2.5rem', dom: { selector: 'h1', style: 'font-size', styleValue: '2.5rem' } },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Kofi\'s type scale.',
+        prompt: 'Complete Niko\'s type scale.',
         language: 'css',
         template: 'h1 { font-size: 2.5[[1]]; }\nsmall { font-size: [[2]]rem; }',
         blanks: [['rem'], ['0.875']],

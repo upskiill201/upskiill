@@ -5,13 +5,27 @@
 
 One shared cast appears across **every** Original, so learners get attached to them and see the same faces in the app and in Teyro's social videos. Tey narrates and comments; the cast is who the story happens *to*.
 
+## World cast (founder, 2026-12-22): read this first
+
+Teyro is a worldwide app. The lesson cast is mixed from all over the world, stories have no African default setting, and **every amount of money is in US dollars**. This section wins wherever older text below disagrees.
+
+- **Ids never change** (`speaker: 'kofi'` stays): they are saved inside lessons. Only the names shown (`CAST_NAMES` in `frontend/lib/lesson/blocks.ts`) and the faces (`mobile/src/components/lesson/cards/castLooks.ts`) changed.
+- **Id → name shown:** kofi Niko (Mendes), yaw Max, efua Emma, asante Mrs Keller, zanele Yuna, achieng Mrs Petrova, kamau Mr Berg, wanjiku Ingrid, emeka Enzo, femi Finn, njeri Irena, bisi Beth, chidi Cyrus, halima Yasmin, folake Freya, ngozi Naomi, ama Zoe, ewane Mrs Evans. Everyone else keeps their name. Narrated only: Tunde is Timur, Kemi is Kira.
+- **Cities:** Lagos is Boston or Denver (Denver at Synergix, two hours behind Toronto), Accra is Denver, Nairobi is Toronto, Mombasa is Sudbury, Kisumu is Kingston, Buea is Eugene, Bamenda is Medford, Johannesburg is Seoul.
+- **Savings group:** "savings club", not ajo. Real facts about real countries (laws, regulators, susu, tontines) may stay when they are facts, not settings.
+- **HTML & CSS (Niko):** his music name is Mendes Beats; tracks are Sunrise in Rio, Jelly Bounce, Night Bus to Boulder. The gig is in Baker, Denver. The greeting on his page is Portuguese, "Bem-vindos" (`lang="pt"`). His picture is `images/niko.png` (`images/kofi.png` stays for saved code).
+- **Get Hired, Get Ahead (Clinton Nash, Portland and Eugene):** Njangi Pay is Penny Pay, Kmer is Cascade Logistics, the app is Club Tracker (for his mum's savings club), Brenda Fon is Brenda Ford, Ngozi Bate is Naomi Bates, Paul Tabi is Paul Tate. Offer $3,000 a month, target $3,300, signed at $3,150.
+- **AI at Work (Ada, Boston):** the launch country is Jamaica (Kingston, Montego Bay), compared with the Philippines and Peru; the pilot markets are Union Market and Harbour Street. Tolu is Toni; the founders are Sean and Alina.
+- **The AI Stack (Mr Rao, Pune):** the shop stays in Pune but prices are in dollars (`price_usd`, `total_usd`): free delivery over $100, otherwise $12, cash on delivery up to $1,000. The product list is 6,497 practice tokens.
+- **Practice data** (`frontend/public/python/teyro_datasets.py`) uses the new cities, drivers and clinics; new names keep the old alphabetical order so every result stays the same.
+
 ## Rules
 
 1. **Stay consistent.** A character's name, look, home, job, and way of speaking never change between lessons or courses.
 2. **Lives move forward, never backwards.** Ada can get promoted in a later course; she can't suddenly be a student again.
 3. **Mistakes belong to the cast, never the learner.** Characters get things wrong so the learner can spot it and fix it. Tey teases the situation, never the person.
 4. **Everyone is competent at something.** No character exists only to be the bad example.
-5. **Real, global, specific.** Real cities, real jobs, real money in local currency. No stereotypes, no accents written phonetically.
+5. **Real, global, specific.** Real cities, real jobs, money in US dollars. No stereotypes, no accents written phonetically.
 6. **Not Tey.** Tey is the teacher and the logo; Tey is never a character in someone else's story.
 
 ---

@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Asking for advice, not a job',
-  summary: 'Clinton\'s first message to Tchami, the meet-up speaker, says: "Hi bro, any jobs at your company? Pls send. Thanks." No reply. Miracle shows him why, and what to send instead.',
+  summary: 'Clinton\'s first message to Chandler, the meet-up speaker, says: "Hi bro, any jobs at your company? Pls send. Thanks." No reply. Miracle shows him why, and what to send instead.',
   minutes: 11,
   outcomes: ['Explain why "any jobs?" messages get ignored', 'Ask for advice instead of a job', 'Make your request small and easy to say yes to'],
   learn: [
     {
       kind: 'compare',
-      title: 'Two messages to Tchami',
-      before: { label: '"Pls job"', text: 'Hi bro, any jobs at your company? Pls send. Thanks.\n\nTchami barely remembers Clinton. The message asks for a big favour (a job), gives nothing, and doesn\'t say who he is. It\'s easy to ignore, and he does.' },
-      after: { label: 'An advice request', text: 'Hi Tchami, I\'m Clinton from the UB tech meet-up: you spoke about mobile money last term. I\'m graduating in June and trying to understand how people get into fintech in Douala. Could I ask you three quick questions, by message or a 15-minute call, whenever suits you?\n\nIt reminds him who Clinton is, asks for something small (advice, not a job), and is easy to say yes to. Tchami replies the same day.' },
+      title: 'Two messages to Chandler',
+      before: { label: '"Pls job"', text: 'Hi bro, any jobs at your company? Pls send. Thanks.\n\nChandler barely remembers Clinton. The message asks for a big favour (a job), gives nothing, and doesn\'t say who he is. It\'s easy to ignore, and he does.' },
+      after: { label: 'An advice request', text: 'Hi Chandler, I\'m Clinton from the UB tech meet-up: you spoke about mobile money last term. I\'m graduating in June and trying to understand how people get into fintech in Portland. Could I ask you three quick questions, by message or a 15-minute call, whenever suits you?\n\nIt reminds him who Clinton is, asks for something small (advice, not a job), and is easy to say yes to. Chandler replies the same day.' },
       notes: [
         'Ask for advice, not a job. Advice is a small, flattering request; a job is a big one.',
         'Remind them how you\'re connected in the first line.',
@@ -26,13 +26,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton rewrites his message to Tchami.',
+    scenario: 'Clinton rewrites his message to Chandler.',
     items: [
       {
         kind: 'mcq',
         prompt: 'Why did "Hi bro, any jobs? Pls send" get no reply?',
         options: [
-          { text: 'Tchami was offline', why: 'Maybe, but the message itself is easy to ignore.' },
+          { text: 'Chandler was offline', why: 'Maybe, but the message itself is easy to ignore.' },
           { text: 'It asks for a big favour from someone who barely remembers him, and gives nothing' },
           { text: 'It was too long', why: 'It was short. It was the wrong ask.' },
         ],
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that makes the request too big.',
-        lines: ['Hi Tchami, I\'m Clinton from the UB meet-up.', 'Could you introduce me to your CEO and HR and get me an interview this week?', 'Could I ask you three quick questions?'],
+        lines: ['Hi Chandler, I\'m Clinton from the UB meet-up.', 'Could you introduce me to your CEO and HR and get me an interview this week?', 'Could I ask you three quick questions?'],
         bug: 1,
         explanation: 'Too much, too soon. Start with a small, easy ask.',
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each weak line to a strong one.',
         pairs: [
-          ['Hi bro', 'Hi Tchami, I\'m Clinton from the UB meet-up'],
+          ['Hi bro', 'Hi Chandler, I\'m Clinton from the UB meet-up'],
           ['Any jobs?', 'Could I ask you three quick questions?'],
           ['Pls send', 'Whenever suits you'],
         ],
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which first line is best?',
         options: [
-          { text: '"Hi Tchami, I\'m Clinton from the UB tech meet-up: you spoke about mobile money last term."' },
+          { text: '"Hi Chandler, I\'m Clinton from the UB tech meet-up: you spoke about mobile money last term."' },
           { text: '"Hello sir, I need a job."', why: 'No connection, big ask.' },
           { text: '"You probably don\'t remember me but..."', why: 'Starts by talking himself down. Remind him instead.' },
         ],
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write (don\'t send yet) one advice request using the four parts: connection, goal, small question, their choice of time.',
   },
-  notes: 'Advice-seeking over job-seeking is common networking guidance. Tchami is a named extra (fintech developer who spoke at Clinton\'s meet-up; Level 1, Ch5 l14).',
+  notes: 'Advice-seeking over job-seeking is common networking guidance. Chandler is a named extra (fintech developer who spoke at Clinton\'s meet-up; Level 1, Ch5 l14).',
 };
 
 export default lesson;

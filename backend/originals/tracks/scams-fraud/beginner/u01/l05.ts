@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         prompt: 'Jayden\'s three messages: scam or fine?',
         groups: ['Scam', 'Fine'],
         items: [
-          { text: '"Parcel held. Pay £1.99 within 2 hours: [link]"', group: 0 },
+          { text: '"Parcel held. Pay $1.99 within 2 hours: [link]"', group: 0 },
           { text: '"Dinner at 7? I\'ll bring pudding x" from Nan\'s saved number', group: 1 },
           { text: '"Your account is frozen. Don\'t tell staff. Call this number"', group: 0 },
         ],

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Questions that shouldn\'t be asked',
-  summary: 'Near the end, Mr Njoroge asks: "Which community are you from? And are you planning to settle down soon?" Remi freezes. Ada explains what to do when an interviewer crosses a line.',
+  summary: 'Near the end, Mr Novotny asks: "Which community are you from? And are you planning to settle down soon?" Remi freezes. Ada explains what to do when an interviewer crosses a line.',
   minutes: 12,
   outcomes: [
     'Recognise inappropriate interview questions',

@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
         prompt: 'Past behaviour or future guess?',
         groups: ['Past behaviour', 'Future guess'],
         items: [
-          { text: '"I paid Mama Rose 2,400 FCFA last month."', group: 0 },
+          { text: '"I paid Mama Rose $24 last month."', group: 0 },
           { text: '"I\'d definitely use it every week."', group: 1 },
           { text: '"Last Saturday it took me three hours."', group: 0 },
           { text: '"I might try it someday."', group: 1 },
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
     title: 'Why the past is reliable',
     summary: 'Predicting our own future behaviour is notoriously hard: we\'re optimistic about what we\'ll do. What we actually did, recently and specifically, is far more trustworthy.',
   },
-  notes: 'Question rules adapted from Rob Fitzpatrick, The Mom Test (2013): talk about specifics in the past instead of generics or the future. Amounts (e.g. 2,400 FCFA to Mama Rose) are fictional.',
+  notes: 'Question rules adapted from Rob Fitzpatrick, The Mom Test (2013): talk about specifics in the past instead of generics or the future. Amounts (e.g. $24 to Mama Rose) are fictional.',
 };
 
 export default lesson;

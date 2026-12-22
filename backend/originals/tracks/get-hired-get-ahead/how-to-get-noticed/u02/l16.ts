@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'myth',
       statements: [
         { text: 'You need at least ten projects before you show anyone.', isFact: false, explain: 'Two or three strong pieces are enough. Recruiters usually look at one or two. Start with one.' },
-        { text: 'A small project that real people use can beat a big one nobody uses.', isFact: true, explain: 'Real users and a result are proof. Size isn\'t. The Njangi Tracker has 12 users and a clear result.' },
+        { text: 'A small project that real people use can beat a big one nobody uses.', isFact: true, explain: 'Real users and a result are proof. Size isn\'t. The Club Tracker has 12 users and a clear result.' },
         { text: 'You need to pay for your own website.', isFact: false, explain: 'Free options work: GitHub, a shared folder, a free page builder, LinkedIn\'s Featured section, or a PDF.' },
         { text: 'Portfolios are only for designers and developers.', isFact: false, explain: 'Marketing, writing, accounting, teaching, health and support roles all have portfolio pieces.' },
         { text: 'Unpaid or volunteer work can be real proof.', isFact: true, explain: 'If it had a clear task, real people and a result, it counts. Just agree the scope and the end date.' },
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
         message: 'Someone says I shouldn\'t show my portfolio until I have ten projects. True?',
         options: [
           { text: 'Yes, wait until ten.', why: 'Recruiters look at one or two. Waiting just delays you.' },
-          { text: 'No. Two or three strong pieces are plenty. Lead with the Njangi Tracker now.' },
+          { text: 'No. Two or three strong pieces are plenty. Lead with the Club Tracker now.' },
           { text: 'Make ten tiny copies quickly.', why: 'Ten weak pieces bury your best one.' },
         ],
         answer: 1,

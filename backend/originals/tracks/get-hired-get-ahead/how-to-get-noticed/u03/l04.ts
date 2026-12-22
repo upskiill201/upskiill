@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'The sections of a graduate CV',
-  summary: 'Mrs Ewane draws a rectangle on her whiteboard and splits it into seven boxes. "Every graduate CV I\'ve ever liked had these, in roughly this order. Your job is to fill them, not to invent new ones."',
+  summary: 'Mrs Evans draws a rectangle on her whiteboard and splits it into seven boxes. "Every graduate CV I\'ve ever liked had these, in roughly this order. Your job is to fill them, not to invent new ones."',
   minutes: 12,
   outcomes: ['Name the sections of a graduate CV', 'Put them in an order that shows your best proof first', 'Decide what goes in each section'],
   learn: [
@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
         { title: '1. Name and contact', body: 'Your name, big. Then a professional email, a phone number, your city, and one link (LinkedIn or portfolio). Not your full address, date of birth or ID number.' },
         { title: '2. Profile (two lines)', body: 'Who you are and your strongest proof, in two lines. "Final-year Computer Science student. Built a savings tracker used by 42 people and grew a campus meet-up from 6 to 40 members." Not an "objective" about what you want.' },
         { title: '3. Education', body: 'University, degree, expected graduation date, and anything that helps: a relevant project, a prize, your grade if it\'s good. For graduates, education usually comes near the top.' },
-        { title: '4. Projects', body: 'Your portfolio pieces as achievements: the Njangi Tracker, the fixtures sheet. Name, one line of what it does, one line of the result, and a link. For graduates with little work history, this is often the strongest section.' },
+        { title: '4. Projects', body: 'Your portfolio pieces as achievements: the Club Tracker, the fixtures sheet. Name, one line of what it does, one line of the result, and a link. For graduates with little work history, this is often the strongest section.' },
         { title: '5. Experience', body: 'Jobs, internships, volunteering and leadership roles, newest first. Role, organisation, dates, and two or three achievement bullets each. The phone stall and the meet-up both go here.' },
-        { title: '6. Skills', body: 'A short list grouped by type, with honest levels: "Languages: English (native), French (intermediate). Technical: JavaScript, Python, Git." No skill bars or percentages.' },
+        { title: '6. Skills', body: 'A short list grouped by type, with honest levels: "Languages: English (native), Spanish (intermediate). Technical: JavaScript, Python, Git." No skill bars or percentages.' },
         { title: '7. Extras (optional)', body: 'Only if they add proof: awards, certificates, a sport you captain. Skip "hobbies: reading, music, travel."' },
       ],
     },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Mrs Ewane\'s seven boxes.',
+    scenario: 'Mrs Evans\'s seven boxes.',
     items: [
       {
         kind: 'orderLines',
@@ -61,9 +61,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each item to its section.',
         pairs: [
-          ['Njangi Tracker', 'Projects'],
+          ['Club Tracker', 'Projects'],
           ['Saturdays at the phone stall', 'Experience'],
-          ['French (intermediate)', 'Skills'],
+          ['Spanish (intermediate)', 'Skills'],
           ['BSc Computer Science, expected June', 'Education'],
         ],
       },
@@ -75,14 +75,14 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'It\'s fine, it shows personality.', why: 'It\'s the first thing they see. Use your name.' },
           { text: 'Leave the email off.', why: 'Then they can\'t contact you.' },
-          { text: 'Make a simple one with your name, like clinton.ndi@... It\'s free and looks professional.' },
+          { text: 'Make a simple one with your name, like clinton.nash@... It\'s free and looks professional.' },
         ],
         answer: 2,
       },
       {
         kind: 'findBug',
         prompt: 'Tap the line that doesn\'t belong on Clinton\'s CV.',
-        lines: ['Projects: Njangi Tracker, used by 42 people.', 'Hobbies: reading, music, travel.', 'Experience: Organiser, CS Tech Meet-up.'],
+        lines: ['Projects: Club Tracker, used by 42 people.', 'Hobbies: reading, music, travel.', 'Experience: Organiser, CS Tech Meet-up.'],
         bug: 1,
         explanation: 'A list of likes adds no proof. Use Extras only for things like awards or captaincy.',
       },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Complete Clinton\'s skills line.',
-        template: 'Languages: English ([[1]]), French ([[2]]).',
+        template: 'Languages: English ([[1]]), Spanish ([[2]]).',
         blanks: [['native', 'fluent'], ['intermediate']],
         distractors: ['85%', 'expert', 'basic'],
       },

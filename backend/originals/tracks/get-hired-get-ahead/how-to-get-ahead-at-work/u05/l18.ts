@@ -4,16 +4,16 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'The other side of the desk',
-  summary: 'Aïcha asks Clinton to help hire a product intern. The first CV on his screen is from a final-year student in Buea. Its first line says: "I don\'t have much experience yet, but..." Clinton laughs out loud. Tap each line, as he does.',
+  summary: 'Aïcha asks Clinton to help hire a product intern. The first CV on his screen is from a final-year student in Eugene. Its first line says: "I don\'t have much experience yet, but..." Clinton laughs out loud. Tap each line, as he does.',
   minutes: 11,
   outcomes: ['Read a CV from the hiring side', 'Spot hidden transferable skills', 'See how far you\'ve come'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each line of the CV',
-      text: 'Final-year Economics student, University of Buea.\nI don\'t have much experience yet, but I\'m hardworking and passionate.\nTreasurer, Economics Students\' Association (120 members).\nRun my family\'s market stall on Saturdays.\nCreated a WhatsApp group where 30 traders share prices.',
+      text: 'Final-year Economics student, University of Eugene.\nI don\'t have much experience yet, but I\'m hardworking and passionate.\nTreasurer, Economics Students\' Association (120 members).\nRun my family\'s market stall on Saturdays.\nCreated a WhatsApp group where 30 traders share prices.',
       hotspots: [
-        { phrase: 'Final-year Economics student, University of Buea.', note: 'Same university, same stage Clinton was at, two years ago.' },
+        { phrase: 'Final-year Economics student, University of Eugene.', note: 'Same university, same stage Clinton was at, two years ago.' },
         { phrase: 'I don\'t have much experience yet, but I\'m hardworking and passionate.', note: 'The exact sentence Clinton said at the careers fair. On this side of the desk, he sees how much it hides.' },
         { phrase: 'Treasurer, Economics Students\' Association (120 members).', note: 'Trust with money and 120 people. That\'s experience. It deserves a result, like "balanced the budget for two years".' },
         { phrase: 'Run my family\'s market stall on Saturdays.', note: 'Customers, prices, stock: the same kind of skill as Clinton\'s phone stall. Real product instincts, probably.' },

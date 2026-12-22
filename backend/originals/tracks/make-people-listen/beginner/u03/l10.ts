@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
           { text: 'Read every word from the card', group: 1 },
           { text: 'Share eye contact around the room', group: 0 },
           { text: 'Stare only at Junior', group: 1 },
-          { text: 'Tell the story about Ama', group: 0 },
+          { text: 'Tell the story about Zoe', group: 0 },
         ],
       },
       {

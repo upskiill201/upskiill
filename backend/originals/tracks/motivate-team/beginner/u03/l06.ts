@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Check in, don\'t check up',
-  summary: 'Friday. Miracle is nervous about Chidi\'s five-clinic test. She wants to know how it\'s going. She could message him every two hours. Or she could check in once, in a way that helps. Two versions of her Friday.',
+  summary: 'Friday. Miracle is nervous about Cyrus\'s five-clinic test. She wants to know how it\'s going. She could message him every two hours. Or she could check in once, in a way that helps. Two versions of her Friday.',
   minutes: 11,
   outcomes: [
     'Tell checking up from checking in',
@@ -14,9 +14,9 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Miracle and Chidi, Friday',
-      before: { label: 'Checking up', text: '10 a.m.: "How\'s the test?" 12 p.m.: "Any update?" 2 p.m.: "Which fix is winning?" 4 p.m.: "Shall I take a look?" (Chidi stops answering by noon.)' },
-      after: { label: 'Checking in', text: '3 p.m., the one agreed check-in: "What\'s the test showing? What\'s surprised you? Is anything in your way that I could clear?" (Chidi talks for 20 minutes, and asks for a test clinic in Kaduna.)' },
+      title: 'Miracle and Cyrus, Friday',
+      before: { label: 'Checking up', text: '10 a.m.: "How\'s the test?" 12 p.m.: "Any update?" 2 p.m.: "Which fix is winning?" 4 p.m.: "Shall I take a look?" (Cyrus stops answering by noon.)' },
+      after: { label: 'Checking in', text: '3 p.m., the one agreed check-in: "What\'s the test showing? What\'s surprised you? Is anything in your way that I could clear?" (Cyrus talks for 20 minutes, and asks for a test clinic in Albany.)' },
       notes: [
         'Checking up asks for status. Checking in asks how to help.',
         'One agreed time beats four surprise pings.',
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Friday, Chidi\'s test.',
+    scenario: 'Friday, Cyrus\'s test.',
     items: [
       {
         kind: 'sortGroups',
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Chidi stop answering by noon?',
+        prompt: 'Why did Cyrus stop answering by noon?',
         options: [
           { text: 'Repeated status pings feel like distrust and interrupt the work' },
           { text: 'His phone died', why: 'It was the pings.' },
@@ -62,12 +62,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'chidi',
-        message: 'Offline caching works. The text fallback is a mess. I need a clinic in Kaduna to test properly.',
+        message: 'Offline caching works. The text fallback is a mess. I need a clinic in Albany to test properly.',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Why is the text fallback a mess?', why: 'He just told you what he needs. Help with that.' },
           { text: 'Let me look at the text fallback myself.', why: 'Takes it back from him.' },
-          { text: 'Great progress. I\'ll ask Halima which Kaduna clinic would be up for it, and get you an intro today.' },
+          { text: 'Great progress. I\'ll ask Yasmin which Albany clinic would be up for it, and get you an intro today.' },
         ],
         answer: 2,
       },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         ],
         bug: 1,
         fix: 'If anything urgent comes up, he\'ll call me.',
-        explanation: 'Status pings "just in case" are for Miracle\'s nerves, not Chidi\'s progress.',
+        explanation: 'Status pings "just in case" are for Miracle\'s nerves, not Cyrus\'s progress.',
       },
       {
         kind: 'orderLines',

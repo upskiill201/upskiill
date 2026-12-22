@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Ten minutes',
       beats: [
-        { speaker: 'narrator', text: 'Thursday night. Clinton wants a second project before the Njangi Pay applications open. He finds a beautiful budgeting app on GitHub: charts, categories, everything.' },
+        { speaker: 'narrator', text: 'Thursday night. Clinton wants a second project before the Penny Pay applications open. He finds a beautiful budgeting app on GitHub: charts, categories, everything.' },
         { speaker: 'narrator', text: 'He downloads it, changes the colours to blue, renames it "Clinton\'s Budget Buddy", and puts it at the top of his portfolio. Ten minutes.' },
         { speaker: 'david', text: 'Bro, that\'s amazing. When did you build that?' },
         { speaker: 'clinton', text: '...Tonight.' },
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Take it off his portfolio. If he wants to build on it, credit the original and show exactly what he added.',
-            outcome: 'He adds one honest feature, a "njangi contribution" category, and writes: "Built on [original project] by its author; I added contribution tracking for savings groups." Smaller claim, completely safe, and it shows he can work with other people\'s code, which is a real job skill.',
+            outcome: 'He adds one honest feature, a "savings club contribution" category, and writes: "Built on [original project] by its author; I added contribution tracking for savings groups." Smaller claim, completely safe, and it shows he can work with other people\'s code, which is a real job skill.',
             best: true,
           },
           {
@@ -91,9 +91,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the misleading portfolio line.',
-        lines: ['Njangi Tracker: my own project for my mum\'s savings group.', 'Budget Buddy: my app with charts and categories.', 'Weather app: tutorial practice (learning React).'],
+        lines: ['Club Tracker: my own project for my mum\'s savings group.', 'Budget Buddy: my app with charts and categories.', 'Weather app: tutorial practice (learning React).'],
         bug: 1,
-        fix: 'Budget Buddy: built on an open-source budgeting app; I added njangi contribution tracking.',
+        fix: 'Budget Buddy: built on an open-source budgeting app; I added savings club contribution tracking.',
         explanation: 'He didn\'t build the charts or categories. Say what he actually added.',
       },
       {
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
         message: 'So you\'re deleting the cool budget app? It looked SO good.',
         options: [
           { text: 'No, I\'ll keep calling it mine.', why: 'Not worth an offer or a reputation.' },
-          { text: 'I\'ll delete my whole portfolio.', why: 'The Njangi Tracker is all his. Keep it.' },
+          { text: 'I\'ll delete my whole portfolio.', why: 'The Club Tracker is all his. Keep it.' },
           { text: 'I\'m keeping it, credited, with my one honest feature. My own small thing beats someone else\'s big thing.' },
         ],
         answer: 2,

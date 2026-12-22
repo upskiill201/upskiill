@@ -21,9 +21,9 @@ import l19 from './l19';
 import l20 from './l20';
 
 /**
- * Level 3 · Chapter 1 — The first 90 days. Clinton starts at Njangi Pay:
+ * Level 3 · Chapter 1 — The first 90 days. Clinton starts at Penny Pay:
  * success at 30/60/90, a plan, Paul's reviews, learning fast, early wins, a
- * production bug in week five (hide it or tell Ngozi), unwritten rules, 1:1s,
+ * production bug in week five (hide it or tell Naomi), unwritten rules, 1:1s,
  * cross-team relationships, feeling like a fraud. Ends with the day-90 check-in.
  * Opens How to Get Ahead at Work. Outline: docs/originals/get-hired-get-ahead-outline.md.
  */
@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u01',
   title: 'The first 90 days',
   marker: 'Week 1',
-  story: 'Day one at Njangi Pay. Paul Tabi, the senior developer, says four words all morning: "The docs are there."',
+  story: 'Day one at Penny Pay. Paul Tate, the senior developer, says four words all morning: "The docs are there."',
   goal: 'Make a 90-day plan, learn a new workplace fast, build early trust, and handle your first mistake well.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

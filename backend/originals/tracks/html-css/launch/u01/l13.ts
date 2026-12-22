@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Where do the answers go?',
-  summary: 'The form looks finished. Kofi presses "Send booking request" on his live site, and nothing arrives in his inbox. Tey explains what happens when a form is sent, and what\'s missing.',
+  summary: 'The form looks finished. Niko presses "Send booking request" on his live site, and nothing arrives in his inbox. Tey explains what happens when a form is sent, and what\'s missing.',
   minutes: 11,
   outcomes: ['Add a send button with button type="submit"', 'Explain what action and method do', 'Describe the options for receiving form answers on a static site'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'A button with type="submit" sends the form. The browser collects every answer by its name, like name=Ama&date=2026-11-01, and sends it to the address in the form\'s action.',
+          tey: 'A button with type="submit" sends the form. The browser collects every answer by its name, like name=Zoe&date=2026-11-01, and sends it to the address in the form\'s action.',
           replies: ['My form has no action.'],
         },
         {
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why didn\'t Kofi\'s test booking arrive anywhere?',
+        prompt: 'Why didn\'t Niko\'s test booking arrive anywhere?',
         options: [
           { text: 'The button was the wrong colour', why: 'Colour doesn\'t send anything.' },
           { text: 'Nothing on a server was set up to receive the answers' },
@@ -110,12 +110,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Someone fills in name "Ama" and presses send. What is sent?',
+        prompt: 'Someone fills in name "Zoe" and presses send. What is sent?',
         code: '<form action="/thanks" method="post">\n  <input id="n" name="name">\n  <button type="submit">Send</button>\n</form>',
         language: 'html',
         options: [
-          { text: 'n = Ama', why: 'Answers are sent by name, not id.' },
-          { text: 'name = Ama, to /thanks' },
+          { text: 'n = Zoe', why: 'Answers are sent by name, not id.' },
+          { text: 'name = Zoe, to /thanks' },
           { text: 'Nothing, a button can\'t send', why: 'type="submit" sends the form.' },
         ],
         answer: 1,

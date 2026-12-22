@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 1 · Chapter 3 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Mrs Ewane's red pen. */
+/** Level 1 · Chapter 3 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Mrs Evans's red pen. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Mrs Ewane\'s red pen',
-  summary: 'Clinton brings his half-rewritten CV to the careers office. Mrs Ewane uncaps her red pen. "I\'ll circle everything a recruiter would skip. Then you tell me why." The first look, achievements and sections, mixed together.',
+  title: 'Checkpoint: Mrs Evans\'s red pen',
+  summary: 'Clinton brings his half-rewritten CV to the careers office. Mrs Evans uncaps her red pen. "I\'ll circle everything a recruiter would skip. Then you tell me why." The first look, achievements and sections, mixed together.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain how the first look works', 'Turn duties into achievements', 'Put CV sections in a strong order'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Circles',
       beats: [
-        { speaker: 'narrator', text: 'Thursday, 11am. Mrs Ewane reads Clinton\'s CV at a speed he didn\'t know was possible. The red pen moves four times.' },
+        { speaker: 'narrator', text: 'Thursday, 11am. Mrs Evans reads Clinton\'s CV at a speed he didn\'t know was possible. The red pen moves four times.' },
         { speaker: 'ewane', text: 'Four circles. "Career Objective". "Responsible for". A skill bar. And your projects are at the bottom of page two. Explain each one, and fix them, and we\'re done.' },
         { speaker: 'clinton', text: 'Only four? That\'s practically a compliment.' },
         { speaker: 'ewane', text: 'Last month\'s record was nineteen. Begin.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Circle 1: tap the line that wastes the top of the CV.',
-        lines: ['Clinton Ndi · Buea · clinton.ndi@email.com', 'Career Objective: to obtain a challenging position in a dynamic company.', 'BSc Computer Science, University of Buea, expected June'],
+        lines: ['Clinton Nash · Eugene · clinton.nash@email.com', 'Career Objective: to obtain a challenging position in a dynamic company.', 'BSc Computer Science, University of Eugene, expected June'],
         bug: 1,
         fix: 'Final-year CS student who built a savings tracker used by 42 people.',
         explanation: 'An objective says what he wants. A profile says what he offers.',
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Mrs Ewane\'s rule.',
+        prompt: 'Complete Mrs Evans\'s rule.',
         template: 'Say what [[1]] because you were there, not what you were "[[2]] for".',
         blanks: [['changed'], ['responsible']],
         distractors: ['stayed', 'paid', 'thankful'],
@@ -107,9 +107,9 @@ const lesson: OriginalLesson = {
         prompt: 'Keep or cut?',
         groups: ['Keep', 'Cut'],
         items: [
-          { text: 'Njangi Tracker with a link', group: 0 },
+          { text: 'Club Tracker with a link', group: 0 },
           { text: 'Hobbies: music, films, travel', group: 1 },
-          { text: 'French (intermediate)', group: 0 },
+          { text: 'Spanish (intermediate)', group: 0 },
           { text: 'Date of birth and ID number', group: 1 },
         ],
       },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'If Mrs Ewane read your CV or profile, what would her red pen circle first?',
+    prompt: 'If Mrs Evans read your CV or profile, what would her red pen circle first?',
     starters: ['She\'d circle...', 'I\'d fix it by...'],
   },
   deepen: {

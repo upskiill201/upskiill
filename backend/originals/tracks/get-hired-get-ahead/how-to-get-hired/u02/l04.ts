@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Decide what you want to learn', body: 'Not "any internship". David writes: "Research in a lab, ideally on malaria." A clear goal makes every message easier.' },
         { title: '2. Make a deadline calendar', body: 'Formal schemes often close months before they start. List each one with its deadline. David finds two that close in three weeks.' },
-        { title: '3. Use people as well as adverts', body: 'Ask lecturers, the careers office, alumni and your weak ties. David\'s professor knows a lab in Yaoundé that takes one student every summer, never advertised.' },
+        { title: '3. Use people as well as adverts', body: 'Ask lecturers, the careers office, alumni and your weak ties. David\'s professor knows a lab in Seattle that takes one student every summer, never advertised.' },
         { title: '4. Tailor a short application', body: 'A one-page CV and a short, specific note for each place: why them, what you\'ll bring, what you want to learn.' },
         { title: '5. Track and follow up', body: 'Same tracker as Chapter 1. One polite follow-up after a week or two. Keep going until you have a yes.' },
       ],
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Good idea, ignore people.', why: 'Many internships come through people.' },
           { text: 'Only ask people, skip schemes.', why: 'Do both.' },
-          { text: 'Do both. Your professor might know a lab that never advertises, like the one in Yaoundé.' },
+          { text: 'Do both. Your professor might know a lab that never advertises, like the one in Seattle.' },
         ],
         answer: 2,
       },
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What should David\'s note to the Yaoundé lab say?',
+        prompt: 'What should David\'s note to the Seattle lab say?',
         options: [
           { text: 'Why that lab, what he\'ll bring, what he wants to learn' },
           { text: 'That he\'ll do anything', why: 'Too vague. Be specific.' },
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Find three internships or schemes in your field and write their deadlines in a calendar. Add one person who might know of one that isn\'t advertised.',
   },
-  notes: 'Internship search steps are standard careers guidance. David (shared cast) is in medical school. The Yaoundé lab is invented.',
+  notes: 'Internship search steps are standard careers guidance. David (shared cast) is in medical school. The Seattle lab is invented.',
 };
 
 export default lesson;

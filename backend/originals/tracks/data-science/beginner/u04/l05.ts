@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the deleted email',
-  summary: '2 weeks to Kamau. Wednesday. Emeka forwards Zanele a screenshot: "Draft deleted." Then a second message: "Baraka says thank you. He doesn\'t know what for. I didn\'t explain." Quick check before correlation.',
+  summary: '2 weeks to Berg. Wednesday. Enzo forwards Yuna a screenshot: "Draft deleted." Then a second message: "Benito says thank you. He doesn\'t know what for. I didn\'t explain." Quick check before correlation.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Sort and filter with one or two conditions without notes', 'Compare groups like with like'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Wednesday, 2:15 p.m.',
       beats: [
-        { speaker: 'emeka', text: '(screenshot) Draft deleted. Also: Baraka says thank you. He doesn\'t know what for. I didn\'t explain.' },
+        { speaker: 'emeka', text: '(screenshot) Draft deleted. Also: Benito says thank you. He doesn\'t know what for. I didn\'t explain.' },
         { speaker: 'zanele', text: 'Good. Now I need to prove the weekend thing properly. Nine days left.' },
       ],
     },
@@ -102,12 +102,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'remi',
-        message: 'Can we say "it\'s not Baraka" in the presentation?',
-        prompt: 'Zanele\'s best reply?',
+        message: 'Can we say "it\'s not Benito" in the presentation?',
+        prompt: 'Yuna\'s best reply?',
         options: [
-          { text: 'Yes: Baraka is innocent.', why: 'Too strong: he\'s a bit higher on long routes.' },
+          { text: 'Yes: Benito is innocent.', why: 'Too strong: he\'s a bit higher on long routes.' },
           { text: 'Let\'s not name drivers at all. We say: long routes and weekend orders are late, whoever drives.' },
-          { text: 'No, let\'s not mention it.', why: 'Kamau has probably heard the rumour. Address the routes.' },
+          { text: 'No, let\'s not mention it.', why: 'Berg has probably heard the rumour. Address the routes.' },
         ],
         answer: 1,
       },
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Baraka almost lost his job over an unfair comparison and never knew. Where else might an unfair comparison quietly hurt someone?',
+    prompt: 'Benito almost lost his job over an unfair comparison and never knew. Where else might an unfair comparison quietly hurt someone?',
     starters: ['An unfair comparison could...', 'To catch it I\'d...'],
   },
   notes: 'Checkpoint for Chapter 4 lessons 1-4. deliveries_clean.csv: Saturday late 54; Friday before 14: 0.24; Fri from 14: 0.91; short routes 0.25.',

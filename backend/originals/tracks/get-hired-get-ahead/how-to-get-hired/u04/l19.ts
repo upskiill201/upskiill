@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the weak facts-list entry.',
-        lines: ['Eleven drivers use my tool.', 'I\'m amazing.', 'Mr Tamba will be my reference.'],
+        lines: ['Eleven drivers use my tool.', 'I\'m amazing.', 'Mr Tanner will be my reference.'],
         bug: 1,
         explanation: 'Facts beat compliments. Use evidence.',
       },

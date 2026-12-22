@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday, 9:00 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'Nairobi. Remi, 21, fresh Computer Science graduate, first day of a 12-week internship in the Strategy & Operations team at Synergix.' },
+        { speaker: 'narrator', text: 'Toronto. Remi, 21, fresh Computer Science graduate, first day of a 12-week internship in the Strategy & Operations team at Synergix.' },
         { speaker: 'narrator', text: 'Nobody has yet explained what Synergix actually does. The website says "end-to-end solutions". Remi has read it three times.' },
         { speaker: 'brian', text: 'Morning, team! Welcome, Remi. Okay: let\'s circle back on the Q3 deck, take the vendor thing offline, grab the low-hanging fruit, and deep-dive the numbers EOD.' },
-        { speaker: 'narrator', text: 'Everybody nods. Zanele, the other intern, nods hardest. Remi writes down every word. He understands none of them.' },
+        { speaker: 'narrator', text: 'Everybody nods. Yuna, the other intern, nods hardest. Remi writes down every word. He understands none of them.' },
         { speaker: 'remi', text: '(Circle back... like a roundabout? Offline... is the vendor\'s Wi-Fi down? And why is there fruit?)' },
         { speaker: 'tey', text: "Hi, I'm Tey. I'll be your translator for the next twelve weeks. And don't worry: Brian just said something very simple. He just said it in Office." },
       ],
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'ada',
         message: 'Remi!! First day!! How was the first meeting? Tell me everything.',
-        prompt: 'Remi messages Ada, his friend from a hackathon in Kigali, who has worked in an office in Lagos for a while. What should he send?',
+        prompt: 'Remi messages Ada, his friend from a hackathon in Montreal, who has worked in an office in Boston for a while. What should he send?',
         options: [
           { text: 'Perfect. Understood everything.', why: 'Remi didn\'t, and Ada is exactly the person who can help him. Pretending helps nobody.' },
           { text: 'I\'m quitting. They speak another language.', why: 'It feels like that on day one. But it\'s a language you can learn in a week or two.' },

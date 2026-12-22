@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Why we hear what we want',
-  summary: 'Clinton re-reads the group chats and finds three messages he\'d skipped: "the food stalls are right there though", "I\'m broke till month end", "who orders delivery in Molyko lol". His brain filtered them out.',
+  summary: 'Clinton re-reads the group chats and finds three messages he\'d skipped: "the food stalls are right there though", "I\'m broke till month end", "who orders delivery in Campus Hill lol". His brain filtered them out.',
   minutes: 12,
   outcomes: [
     'Recognise confirmation bias in your own idea',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Two traps',
-      html: '<p><strong>Trap 1: we notice what agrees with us.</strong> Psychologists call it <em>confirmation bias</em>. Once you love an idea, you remember the forty fire emojis and skim past the three doubts. Clinton didn\'t ignore them on purpose. He just didn\'t see them.</p><p>The three messages he missed:</p><ul><li>"the food stalls are right there though"</li><li>"I\'m broke till month end"</li><li>"who orders delivery in Molyko lol"</li></ul><p>Each one attacks his riskiest assumption: that students will pay for delivery.</p><p><strong>Trap 2: people overstate what they\'d pay.</strong> When the money is imaginary, saying "yes, I\'d pay" is free. Research on <em>hypothetical bias</em> finds that what people say they\'d pay is often much higher than what they actually pay when it\'s real.</p><p>Two habits beat both traps:</p><ol><li><strong>Hunt for the doubters.</strong> Search for "but", "though" and "broke". Write every doubt down next to the compliments.</li><li><strong>Make it real.</strong> Ask for actual money, even a small amount, instead of asking "would you pay?".</li></ol>',
+      html: '<p><strong>Trap 1: we notice what agrees with us.</strong> Psychologists call it <em>confirmation bias</em>. Once you love an idea, you remember the forty fire emojis and skim past the three doubts. Clinton didn\'t ignore them on purpose. He just didn\'t see them.</p><p>The three messages he missed:</p><ul><li>"the food stalls are right there though"</li><li>"I\'m broke till month end"</li><li>"who orders delivery in Campus Hill lol"</li></ul><p>Each one attacks his riskiest assumption: that students will pay for delivery.</p><p><strong>Trap 2: people overstate what they\'d pay.</strong> When the money is imaginary, saying "yes, I\'d pay" is free. Research on <em>hypothetical bias</em> finds that what people say they\'d pay is often much higher than what they actually pay when it\'s real.</p><p>Two habits beat both traps:</p><ol><li><strong>Hunt for the doubters.</strong> Search for "but", "though" and "broke". Write every doubt down next to the compliments.</li><li><strong>Make it real.</strong> Ask for actual money, even a small amount, instead of asking "would you pay?".</li></ol>',
     },
     {
       kind: 'callout',
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
           { text: '"the food stalls are right there though"', group: 1 },
           { text: '"When can I use it?"', group: 0 },
           { text: '"I\'m broke till month end"', group: 1 },
-          { text: '"who orders delivery in Molyko lol"', group: 1 },
+          { text: '"who orders delivery in Campus Hill lol"', group: 1 },
         ],
       },
       {
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
         prompt: 'Hypothetical or real?',
         groups: ['Hypothetical', 'Real'],
         items: [
-          { text: '"I would pay 1,000 FCFA for that"', group: 0 },
-          { text: 'Paid 500 FCFA on Mobile Money', group: 1 },
+          { text: '"I would pay $10 for that"', group: 0 },
+          { text: 'Paid $5 by phone', group: 1 },
           { text: '"I\'d probably order every day"', group: 0 },
           { text: 'Ordered three times last week', group: 1 },
         ],

@@ -5,7 +5,7 @@ import { LOAD } from './code';
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Columns from the future',
-  summary: 'Halima prints the 14 column names and goes through them like a ward round: when is each one known? Most are fine. One is a leak. One is tricky. Tap through her notes.',
+  summary: 'Yasmin prints the 14 column names and goes through them like a ward round: when is each one known? Most are fine. One is a leak. One is tricky. Tap through her notes.',
   minutes: 12,
   outcomes: [
     'Sort every column by when it becomes known',
@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Halima\'s column round',
+      title: 'Yasmin\'s column round',
       text: 'appointment_id: just a label. clinic, week, weekday, hour, visit_type, age_group: known when the booking is made. wait_days and sms_reminder: known before the day. distance_km and previous_no_shows: known from the patient\'s record. rain: only known on the day itself. confirmed_on_day: filled in by reception on the day, after the fact. no_show: the answer.',
       hotspots: [
         { phrase: 'appointment_id: just a label', note: 'An ID tells you nothing about the patient. As a feature it would only let the model memorise.' },
-        { phrase: 'known when the booking is made', note: 'Safe: Bisi has all of these the evening before.' },
+        { phrase: 'known when the booking is made', note: 'Safe: Beth has all of these the evening before.' },
         { phrase: 'known from the patient\'s record', note: 'Safe, as long as previous_no_shows counts only earlier appointments, never this one.' },
-        { phrase: 'rain: only known on the day itself', note: 'Tricky. The evening before, Bisi only has a forecast. Chapter 8 uses the forecast honestly.' },
+        { phrase: 'rain: only known on the day itself', note: 'Tricky. The evening before, Beth only has a forecast. Chapter 8 uses the forecast honestly.' },
         { phrase: 'filled in by reception on the day, after the fact', note: 'The leak. Written once the answer is known.' },
         { phrase: 'no_show: the answer', note: 'The label. Never a feature.' },
       ],
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'When does Bisi know it?',
+        prompt: 'When does Beth know it?',
         groups: ['The evening before', 'Only on the day or after'],
         items: [
           { text: 'wait_days', group: 0 },
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'I call people the evening before. Can the model use tomorrow\'s rain?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, rain is always fine.', why: 'The actual rain isn\'t known the evening before.' },
           { text: 'Never mention rain again.', why: 'A forecast is fair. Chapter 8 uses it.' },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the column to Halima\'s note.',
+        prompt: 'Match the column to Yasmin\'s note.',
         pairs: [
           ['appointment_id', 'Just a label'],
           ['rain', 'Tricky: only known on the day'],
@@ -139,12 +139,12 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Halima\'s nurse training made her ask "when was this written?" about every chart. What habit from your work or studies would make you good at spotting leaks?',
+    prompt: 'Yasmin\'s nurse training made her ask "when was this written?" about every chart. What habit from your work or studies would make you good at spotting leaks?',
     starters: ['My habit is...', 'It helps because...'],
   },
   deepen: {
     title: 'The moment of prediction',
-    summary: 'Every model is used at a specific moment: for Bisi, the evening before. Write that moment down first. Then "is this a leak?" becomes a simple question about time.',
+    summary: 'Every model is used at a specific moment: for Beth, the evening before. Write that moment down first. Then "is this a leak?" becomes a simple question about time.',
   },
   notes: 'appointments.csv has 14 columns. Excluding confirmed_on_day, no_show, appointment_id leaves 11 (clinic, week, weekday, hour, visit_type, age_group, wait_days, sms_reminder, distance_km, previous_no_shows, rain). Rain effect: dry 17.2%, rain 21.5%.',
 };

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Missing values',
-  summary: 'Ten bookings in the export have no distance at all. Emmanuel shrugs: "The front desk skipped it." Halima has to decide: guess the distance, or leave those bookings out?',
+  summary: 'Ten bookings in the export have no distance at all. Emmanuel shrugs: "The front desk skipped it." Yasmin has to decide: guess the distance, or leave those bookings out?',
   minutes: 12,
   outcomes: [
     'Find blanks with isna()',
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '10 of 2,412 missing, desk was busy', group: 0 },
           { text: 'Half the rows missing', group: 1 },
-          { text: 'Only Gumel\'s distances are missing', group: 1 },
+          { text: 'Only Dover\'s distances are missing', group: 1 },
           { text: 'A handful missing at random', group: 0 },
         ],
       },
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Just put 0 km in the blanks. Done.',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Good idea, 0 it is.', why: '0 is a real distance, not "unknown".' },
           { text: '0 km means "lives next door". That would teach the model something false. Better to drop these 10, or fill with a sensible value.' },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Halima dropped the blanks, but len(df) is still 2412. Which line?',
+        prompt: 'Yasmin dropped the blanks, but len(df) is still 2412. Which line?',
         language: 'python',
         lines: ['import pandas as pd', 'df = pd.read_csv("appointments_raw.csv")', 'df.dropna(subset=["distance_km"])', 'print(len(df))'],
         bug: 2,

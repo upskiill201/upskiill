@@ -97,8 +97,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What number will Clinton ask for, in francs? (a number)',
-        answers: ['330000', '330,000', '330 000'],
+        prompt: 'What number will Clinton ask for, in dollars? (a number)',
+        answers: ['3300', '3,300', '$3,300'],
         placeholder: 'A number',
       },
       {

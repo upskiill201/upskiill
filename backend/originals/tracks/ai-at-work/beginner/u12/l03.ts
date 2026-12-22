@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Free vs paid: what changes',
-  summary: 'Tolu uses a free AI tool; Ada\'s team has a business plan. What actually changes when you pay? Not just "a smarter model".',
+  summary: 'Toni uses a free AI tool; Ada\'s team has a business plan. What actually changes when you pay? Not just "a smarter model".',
   minutes: 12,
   outcomes: [
     'Know what typically differs between free and paid plans',
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu asks whether the paid plan is worth it.',
+    scenario: 'Toni asks whether the paid plan is worth it.',
     items: [
       {
         kind: 'sortGroups',

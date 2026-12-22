@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Four ways to get a second opinion',
       steps: [
         { title: '1. Start a new chat', body: 'Ask the same question fresh, without the earlier conversation steering it.' },
-        { title: '2. Flip the question', body: 'Instead of "Why is Ghana a good market?", ask "What are the risks of launching in Ghana?"' },
+        { title: '2. Flip the question', body: 'Instead of "Why is Jamaica a good market?", ask "What are the risks of launching in Jamaica?"' },
         { title: '3. Ask it to critique itself', body: '"Here is an answer. What might be wrong or missing?"' },
         { title: '4. Try another tool', body: 'A different AI assistant may have learned from different data and catch different things.' },
         { title: 'Then compare', body: 'Where the answers disagree, check that point with a real source. Where they agree, you still check anything important: they can share the same mistake.' },
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada wants a second opinion on the Ghana fee estimate.',
+    scenario: 'Ada wants a second opinion on the Jamaica fee estimate.',
     items: [
       {
         kind: 'orderLines',
@@ -52,8 +52,8 @@ const lesson: OriginalLesson = {
         prompt: 'Flip the question: which is the flipped version?',
         groups: ['Original', 'Flipped'],
         items: [
-          { text: 'Why is Ghana a good market?', group: 0 },
-          { text: 'What are the risks of launching in Ghana?', group: 1 },
+          { text: 'Why is Jamaica a good market?', group: 0 },
+          { text: 'What are the risks of launching in Jamaica?', group: 1 },
           { text: 'Why will users love our app?', group: 0 },
           { text: 'Why might users not switch to our app?', group: 1 },
         ],
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Answer A: launch cost about $40,000. Answer B: about $40,000.',
           'Answer A: needs a local licence. Answer B: no licence needed.',
-          'Answer A: Accra first. Answer B: Accra first.',
+          'Answer A: Kingston first. Answer B: Kingston first.',
           'Answer A: 6 months. Answer B: 6 months.',
         ],
         bug: 1,

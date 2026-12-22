@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Three sizes, from biggest to smallest:</p><ul><li><strong>Total (TAM, total addressable market)</strong>: everyone who could ever need it. Every student in Buea who does laundry. Interesting, not useful for planning.</li><li><strong>Reachable (SAM, serviceable available market)</strong>: the people your service can actually reach and who have the problem and pay. For WashDay: about <strong>800</strong> hostel students near campus, about <strong>2.4 million FCFA</strong> a month.</li><li><strong>Winnable (SOM, serviceable obtainable market)</strong>: what you can realistically win soon, with what you have. Clinton has one borrowed bicycle and weekends. He can collect and return about <strong>60 bags a week</strong>.</li></ul><p>60 bags a week is about 240 a month. At 1,500 FCFA: <strong>360,000 FCFA a month</strong>. Far less than 2.4 million, and far more useful: it\'s what Clinton can plan around.</p><p>A big total says "this is worth doing". A realistic winnable number says "this is what you\'ll actually earn next month".</p>',
+      html: '<p>Three sizes, from biggest to smallest:</p><ul><li><strong>Total (TAM, total addressable market)</strong>: everyone who could ever need it. Every student in Eugene who does laundry. Interesting, not useful for planning.</li><li><strong>Reachable (SAM, serviceable available market)</strong>: the people your service can actually reach and who have the problem and pay. For WashDay: about <strong>800</strong> hostel students near campus, about <strong>$24,000</strong> a month.</li><li><strong>Winnable (SOM, serviceable obtainable market)</strong>: what you can realistically win soon, with what you have. Clinton has one borrowed bicycle and weekends. He can collect and return about <strong>60 bags a week</strong>.</li></ul><p>60 bags a week is about 240 a month. At $15: <strong>$3,600 a month</strong>. Far less than $24,000, and far more useful: it\'s what Clinton can plan around.</p><p>A big total says "this is worth doing". A realistic winnable number says "this is what you\'ll actually earn next month".</p>',
     },
     {
       kind: 'callout',
@@ -42,11 +42,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: '240 bags a month at 1,500 FCFA each. How much is that?',
+        prompt: '240 bags a month at $15 each. How much is that?',
         options: [
-          { text: '36,000 FCFA', why: '240 × 1,500 = 360,000.' },
-          { text: '360,000 FCFA' },
-          { text: '2,400,000 FCFA', why: 'That\'s the whole reachable market, not what he can win.' },
+          { text: '$360', why: '240 × 15 = 3,600.' },
+          { text: '$3,600' },
+          { text: '$24,000', why: 'That\'s the whole reachable market, not what he can win.' },
         ],
         answer: 1,
       },
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         prompt: 'Total, reachable or winnable?',
         groups: ['Total', 'Reachable', 'Winnable'],
         items: [
-          { text: 'Every student in Buea who does laundry', group: 0 },
+          { text: 'Every student in Eugene who does laundry', group: 0 },
           { text: '800 hostel students near campus who pay sometimes', group: 1 },
           { text: '60 bags a week on one bicycle', group: 2 },
         ],
@@ -63,12 +63,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'Why plan with 360,000 when the market is 2.4 million?',
+        message: 'Why plan with $3,600 when the market is $24,000?',
         prompt: "Miracle's best reply?",
         options: [
-          { text: 'Plan with 2.4 million; think big.', why: 'Then he\'d plan to earn money he can\'t physically collect.' },
+          { text: 'Plan with $24,000; think big.', why: 'Then he\'d plan to earn money he can\'t physically collect.' },
           { text: 'Plan with zero to be safe.', why: 'Be realistic, not pessimistic.' },
-          { text: 'Because 360,000 is what one person with a bicycle can actually earn. 2.4 million is what\'s out there if you grow.' },
+          { text: 'Because $3,600 is what one person with a bicycle can actually earn. $24,000 is what\'s out there if you grow.' },
         ],
         answer: 2,
       },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         prompt: 'What limits Clinton\'s winnable market most right now?',
         options: [
           { text: 'How many bags he can collect and return with one bicycle' },
-          { text: 'The number of students in Cameroon', why: 'That\'s total, not his limit.' },
+          { text: 'The number of students in the country', why: 'That\'s total, not his limit.' },
           { text: 'The colour of his bags', why: 'Not a limit at all.' },
         ],
         answer: 0,
@@ -93,13 +93,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Clinton\'s plan mixes up the sizes?',
         lines: [
-          'Reachable market: about 2.4 million FCFA a month.',
+          'Reachable market: about $24,000 a month.',
           'What I can handle: about 240 bags a month.',
-          'Budget for next month: spend 2 million FCFA on ads.',
-          'Winnable: about 360,000 FCFA a month.',
+          'Budget for next month: spend $20,000 on ads.',
+          'Winnable: about $3,600 a month.',
         ],
         bug: 2,
-        fix: 'Budget from what he can win (360,000), not the whole market.',
+        fix: 'Budget from what he can win (3,600), not the whole market.',
         explanation: 'He\'d spend money based on revenue he can\'t collect.',
       },
       {
@@ -112,10 +112,10 @@ const lesson: OriginalLesson = {
         prompt: 'Useful for planning next month, or for showing room to grow?',
         groups: ['Next month', 'Room to grow'],
         items: [
-          { text: '360,000 FCFA winnable', group: 0 },
-          { text: '2.4 million FCFA reachable', group: 1 },
+          { text: '$3,600 winnable', group: 0 },
+          { text: '$24,000 reachable', group: 1 },
           { text: '60 bags a week', group: 0 },
-          { text: 'Every student in Buea', group: 1 },
+          { text: 'Every student in Eugene', group: 1 },
         ],
       },
     ],
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     title: 'Growing the bite',
     summary: 'The winnable number grows when the limit changes: a second bicycle, a helper, a partner who washes. Chapter 3\'s visit to Mama Rose hints at one way.',
   },
-  notes: 'TAM / SAM / SOM are standard market-sizing terms. Fictional: SAM ~800 students, ~2,400,000 FCFA/month; SOM limited by capacity ~60 bags/week (~240/month) × 1,500 FCFA = 360,000 FCFA/month.',
+  notes: 'TAM / SAM / SOM are standard market-sizing terms. Fictional: SAM ~800 students, ~$24,000/month; SOM limited by capacity ~60 bags/week (~240/month) × $15 = $3,600/month.',
 };
 
 export default lesson;

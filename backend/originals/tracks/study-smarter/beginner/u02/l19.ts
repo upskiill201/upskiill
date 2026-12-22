@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Five ways to know you know',
-      html: `<p>Kofi used to judge understanding by a feeling: the page looked familiar, so he "got it". Chapter 1 showed that feeling lies. Here's what Miracle uses instead: five checks, each one something you <strong>do</strong>.</p>
+      html: `<p>Niko used to judge understanding by a feeling: the page looked familiar, so he "got it". Chapter 1 showed that feeling lies. Here's what Miracle uses instead: five checks, each one something you <strong>do</strong>.</p>
 <h3>1. Explain it simply</h3>
 <p>Can you explain it to a classmate who missed the lesson, in under a minute, without notes? (The explain-back test.)</p>
 <h3>2. Say why</h3>
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi runs the five checks on stoichiometry.',
+    scenario: 'Niko runs the five checks on stoichiometry.',
     items: [
       {
         kind: 'orderLines',
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request tests Kofi\'s understanding best?',
+        prompt: 'Which request tests Niko\'s understanding best?',
         options: [
           { text: 'Do I understand stoichiometry?', why: 'It will probably say yes.' },
           { text: 'Test my understanding of stoichiometry with five checks: explain, why, a new problem, a wrong answer to fix, and a comparison. One at a time.' },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'I passed 4 checks but failed "say why" for the quadratic formula. Am I OK?',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: '4 out of 5, you are done.', why: 'The failed check is a clear signal of what to study.' },
           { text: 'Start the whole topic again.', why: 'Just the one check needs work.' },

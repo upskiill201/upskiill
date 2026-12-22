@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Decoding the job ad',
-  summary: 'Remi reads the Mtaa Labs ad properly for the first time. Ada shows him how a job ad is a cheat sheet: it tells you most of what they\'ll ask about.',
+  summary: 'Remi reads the Block Labs ad properly for the first time. Ada shows him how a job ad is a cheat sheet: it tells you most of what they\'ll ask about.',
   minutes: 12,
   outcomes: [
     'Separate must-haves from nice-to-haves',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The ad is a cheat sheet',
-      html: '<p>The Mtaa Labs ad, shortened:</p><blockquote><p><strong>Developer intern (12 weeks).</strong> You\'ll build features for 3,000 shop owners. <strong>Must have:</strong> JavaScript, Git, clear communication. <strong>Nice to have:</strong> React Native, SQL. <strong>You\'ll love it here if</strong> you\'re curious about small businesses and like solving problems with real users.</p></blockquote><p>How to read it:</p><ul><li><strong>Must-haves</strong> are likely interview topics. Prepare evidence for each: JavaScript (his booking app), Git (the coding club repo), communication (his club presentations).</li><li><strong>Nice-to-haves</strong> often aren\'t required. Remi has used SQL a little; he\'ll say so honestly. He hasn\'t used React Native, so he\'ll say he\'s keen to learn it.</li><li><strong>The "you\'ll love it here" line</strong> describes the person they want. Curious about small businesses? The uncle\'s shop. Real users? The 120 people using his app.</li><li><strong>Repeated words</strong> matter: "real users" appears twice. Expect a question about it.</li></ul>',
+      html: '<p>The Block Labs ad, shortened:</p><blockquote><p><strong>Developer intern (12 weeks).</strong> You\'ll build features for 3,000 shop owners. <strong>Must have:</strong> JavaScript, Git, clear communication. <strong>Nice to have:</strong> React Native, SQL. <strong>You\'ll love it here if</strong> you\'re curious about small businesses and like solving problems with real users.</p></blockquote><p>How to read it:</p><ul><li><strong>Must-haves</strong> are likely interview topics. Prepare evidence for each: JavaScript (his booking app), Git (the coding club repo), communication (his club presentations).</li><li><strong>Nice-to-haves</strong> often aren\'t required. Remi has used SQL a little; he\'ll say so honestly. He hasn\'t used React Native, so he\'ll say he\'s keen to learn it.</li><li><strong>The "you\'ll love it here" line</strong> describes the person they want. Curious about small businesses? The uncle\'s shop. Real users? The 120 people using his app.</li><li><strong>Repeated words</strong> matter: "real users" appears twice. Expect a question about it.</li></ul>',
     },
     {
       kind: 'callout',
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The Mtaa Labs ad.',
+    scenario: 'The Block Labs ad.',
     items: [
       {
         kind: 'sortGroups',
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many weeks is the Mtaa Labs internship?',
+        prompt: 'How many weeks is the Block Labs internship?',
         answers: ['12', 'twelve'],
         placeholder: 'A number',
       },

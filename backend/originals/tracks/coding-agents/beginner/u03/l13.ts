@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'A split plan',
-      text: 'Deciding what "at risk" means is Zanele\'s call, written down by Remi. Writing is_at_risk is a clear, checkable job for the agent. Checking the morning list against real deliveries is Zanele\'s again. Writing the message code goes to the agent; deciding its wording is Brian\'s. The final review is Felix\'s. The agent types; people decide and check.',
+      text: 'Deciding what "at risk" means is Yuna\'s call, written down by Remi. Writing is_at_risk is a clear, checkable job for the agent. Checking the morning list against real deliveries is Yuna\'s again. Writing the message code goes to the agent; deciding its wording is Brian\'s. The final review is Felix\'s. The agent types; people decide and check.',
       hotspots: [
-        { phrase: 'Zanele\'s call', note: 'Business rules come from the people who own the business problem, never from the agent.' },
+        { phrase: 'Yuna\'s call', note: 'Business rules come from the people who own the business problem, never from the agent.' },
         { phrase: 'a clear, checkable job', note: 'The sweet spot from Chapter 1: an exact brief and tests that can say yes or no.' },
         { phrase: 'Checking the morning list', note: 'Only someone who knows the deliveries can say the list makes sense.' },
         { phrase: 'deciding its wording is Brian\'s', note: 'He reads it every morning. The agent can draft; Brian decides.' },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Mark who does what',
       caption: 'A plan with an owner on every step.',
-      code: 'plan = [\n    ("Decide the at-risk rule", "Zanele"),\n    ("Write is_at_risk", "agent"),\n    ("Check the morning list on real deliveries", "Zanele"),\n    ("Write morning_message", "agent"),\n    ("Choose the message wording", "Brian"),\n    ("Final review", "Felix"),\n]\nfor step, who in plan:\n    print(f"{who:>7}: {step}")\nprint("Agent steps:", sum(1 for _, who in plan if who == "agent"))\n',
+      code: 'plan = [\n    ("Decide the at-risk rule", "Yuna"),\n    ("Write is_at_risk", "agent"),\n    ("Check the morning list on real deliveries", "Yuna"),\n    ("Write morning_message", "agent"),\n    ("Choose the message wording", "Brian"),\n    ("Final review", "Felix"),\n]\nfor step, who in plan:\n    print(f"{who:>7}: {step}")\nprint("Agent steps:", sum(1 for _, who in plan if who == "agent"))\n',
       challenge: 'Add "Write the brief" with the right owner.',
     },
   ],
@@ -38,8 +38,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the steps owned by the agent, as a list',
-        starter: 'plan = [\n    ("Decide the at-risk rule", "Zanele"),\n    ("Write is_at_risk", "agent"),\n    ("Check the morning list on real deliveries", "Zanele"),\n    ("Write morning_message", "agent"),\n    ("Final review", "Felix"),\n]\n',
-        solution: 'plan = [\n    ("Decide the at-risk rule", "Zanele"),\n    ("Write is_at_risk", "agent"),\n    ("Check the morning list on real deliveries", "Zanele"),\n    ("Write morning_message", "agent"),\n    ("Final review", "Felix"),\n]\nprint([step for step, who in plan if who == "agent"])\n',
+        starter: 'plan = [\n    ("Decide the at-risk rule", "Yuna"),\n    ("Write is_at_risk", "agent"),\n    ("Check the morning list on real deliveries", "Yuna"),\n    ("Write morning_message", "agent"),\n    ("Final review", "Felix"),\n]\n',
+        solution: 'plan = [\n    ("Decide the at-risk rule", "Yuna"),\n    ("Write is_at_risk", "agent"),\n    ("Check the morning list on real deliveries", "Yuna"),\n    ("Write morning_message", "agent"),\n    ("Final review", "Felix"),\n]\nprint([step for step, who in plan if who == "agent"])\n',
         hint: '[step for step, who in plan if who == "agent"]',
         checks: [{ message: "Print ['Write is_at_risk', 'Write morning_message']", outputEquals: "['Write is_at_risk', 'Write morning_message']" }],
       },
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
         prompt: 'Who should decide what counts as "at risk"?',
         options: [
           { text: 'The agent', why: 'It would guess, as it did in Chapter 1.' },
-          { text: 'Zanele, who knows why deliveries are late' },
+          { text: 'Yuna, who knows why deliveries are late' },
           { text: 'Whoever types the code', why: 'Rules come from the business, not the keyboard.' },
         ],
         answer: 1,
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the step to its owner.',
         pairs: [
-          ['Decide the rule', 'Zanele'],
+          ['Decide the rule', 'Yuna'],
           ['Choose the message wording', 'Brian'],
           ['Final review', 'Felix'],
           ['Write is_at_risk', 'The agent'],
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'plan = [("Decide", "Zanele"), ("Write", "agent"), ("Review", "Felix")]\nprint(len([s for s, who in plan if who != "agent"]))',
+        code: 'plan = [("Decide", "Yuna"), ("Write", "agent"), ("Review", "Felix")]\nprint(len([s for s, who in plan if who != "agent"]))',
         language: 'python',
         options: [
           { text: '2' },
@@ -102,8 +102,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print who owns the "Final review" step',
-        starter: 'plan = dict([\n    ("Decide the at-risk rule", "Zanele"),\n    ("Write is_at_risk", "agent"),\n    ("Final review", "Felix"),\n])\n',
-        solution: 'plan = dict([\n    ("Decide the at-risk rule", "Zanele"),\n    ("Write is_at_risk", "agent"),\n    ("Final review", "Felix"),\n])\nprint(plan["Final review"])\n',
+        starter: 'plan = dict([\n    ("Decide the at-risk rule", "Yuna"),\n    ("Write is_at_risk", "agent"),\n    ("Final review", "Felix"),\n])\n',
+        solution: 'plan = dict([\n    ("Decide the at-risk rule", "Yuna"),\n    ("Write is_at_risk", "agent"),\n    ("Final review", "Felix"),\n])\nprint(plan["Final review"])\n',
         hint: 'plan["Final review"]',
         checks: [{ message: 'Print Felix', outputEquals: 'Felix' }],
       },
@@ -118,10 +118,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which step is given to the wrong owner?',
         lines: [
-          'Zanele: decide the at-risk rule',
+          'Yuna: decide the at-risk rule',
           'Agent: write is_at_risk',
           'Agent: approve the change for release',
-          'Zanele: check the morning list',
+          'Yuna: check the morning list',
         ],
         bug: 2,
         fix: 'Felix: approve the change',
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
     title: 'Human in the loop',
     summary: '"Human in the loop" means people stay in charge of decisions and approvals while AI does parts of the work. Chapter 8 makes it a hard rule for risky actions.',
   },
-  notes: 'Ownership split used in the course: Zanele decides the rule and checks the list, Brian chooses the message wording, Felix reviews, the agent writes code for clear briefs.',
+  notes: 'Ownership split used in the course: Yuna decides the rule and checks the list, Brian chooses the message wording, Felix reviews, the agent writes code for clear briefs.',
 };
 
 export default lesson;

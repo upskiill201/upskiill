@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'The treadmill',
-  summary: 'Ada is spending ₦100,000 more a month than before her raise. Is she ₦100,000 a month happier? Psychology has a name for why she isn\'t: the hedonic treadmill.',
+  summary: 'Ada is spending $1,000 more a month than before her raise. Is she $1,000 a month happier? Psychology has a name for why she isn\'t: the hedonic treadmill.',
   minutes: 12,
   outcomes: [
     'Explain the hedonic treadmill',
@@ -101,8 +101,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Rides on rainy days only: about 8 rides a month at ₦3,000 extra each. How much is that?',
-        answers: ['24000', '24,000', '₦24,000', '₦24000'],
+        prompt: 'Rides on rainy days only: about 8 rides a month at $30 extra each. How much is that?',
+        answers: ['240', '$240'],
         placeholder: 'A number',
       },
       {

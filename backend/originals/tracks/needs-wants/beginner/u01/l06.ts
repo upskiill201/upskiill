@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         prompt: 'Lucía\'s best reply?',
         options: [
           { text: 'Yes, keep paying.', why: 'She went twice.' },
-          { text: 'Exercise is self-care. Two visits a month for ₦12,000 isn\'t, though. What if you ran with Ngozi on Saturdays instead?' },
+          { text: 'Exercise is self-care. Two visits a month for $120 isn\'t, though. What if you ran with Naomi on Saturdays instead?' },
           { text: 'Self-care is a waste.', why: 'Self-care matters. The question is what form works.' },
         ],
         answer: 1,
@@ -81,8 +81,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Gym ₦12,000 a month, visited twice. Cost per visit?',
-        answers: ['6000', '6,000', '₦6,000', '₦6000'],
+        prompt: 'Gym $120 a month, visited twice. Cost per visit?',
+        answers: ['60', '$60'],
         placeholder: 'A number',
       },
       {
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
         prompt: 'If Ada went back to the bus for a month, what would happen?',
         options: [
           { text: 'She\'d lose her job', why: 'She got to work by bus before.' },
-          { text: 'A bit less comfort, longer trips, about ₦35,000 saved' },
+          { text: 'A bit less comfort, longer trips, about $350 saved' },
           { text: 'Nothing at all', why: 'There\'d be some discomfort, and real savings.' },
         ],
         answer: 1,

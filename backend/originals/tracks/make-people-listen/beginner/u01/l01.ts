@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'On air: "Everyone muted me"',
-  summary: 'Tey FM, 11 p.m., the station that listens back. Line 1: Clinton from Buea. He sent 63 messages to his class group chat yesterday. Nobody replied. Today he found out why: all 40 of them have muted him.',
+  summary: 'Tey FM, 11 p.m., the station that listens back. Line 1: Clinton from Eugene. He sent 63 messages to his class group chat yesterday. Nobody replied. Today he found out why: all 40 of them have muted him.',
   minutes: 11,
   outcomes: [
     'Know the course\'s big idea: being heard is not about talking more',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Tey FM, 11:02 p.m.',
       beats: [
         { speaker: 'tey', text: "Gooood evening, night owls. You're listening to Tey FM, the station that listens back. I'm Tey, and tonight's topic: nobody listens to me. The phones are already melting. And you, my new producer, are running the desk. First caller. Line 1, you're on air." },
-        { speaker: 'clinton', text: 'Tey! Big fan! Okay. So. I\'m Clinton, I\'m in first-year Computer Science in Buea, I run the class group chat, forty people, and yesterday I organised a study session for the exam and I sent, like, a few messages.' },
+        { speaker: 'clinton', text: 'Tey! Big fan! Okay. So. I\'m Clinton, I\'m in first-year Computer Science in Eugene, I run the class group chat, forty people, and yesterday I organised a study session for the exam and I sent, like, a few messages.' },
         { speaker: 'tey', text: "How many is \"a few\"?" },
         { speaker: 'clinton', text: '...Sixty-three. Plus four voice notes. Nobody came. And today someone accidentally screenshotted the chat and I saw it: "Clinton (muted)". All of them. FORTY people muted me.' },
         { speaker: 'tey', text: "Ignore-o-Meter reading: forty out of forty. A new Tey FM record. Producer, you're coaching Clinton tonight. What do we ask him first?" },
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tey FM, Line 1. Clinton from Buea.',
+    scenario: 'Tey FM, Line 1. Clinton from Eugene.',
     items: [
       {
         kind: 'mcq',

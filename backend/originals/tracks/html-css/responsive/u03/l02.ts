@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'A list that lies down',
-  summary: 'Kofi\'s links are a proper list: ul and li, the right HTML for a set of links. But a list stacks, with bullets. Same HTML, two lines of CSS, and it becomes a row.',
+  summary: 'Niko\'s links are a proper list: ul and li, the right HTML for a set of links. But a list stacks, with bullets. Same HTML, two lines of CSS, and it becomes a row.',
   minutes: 11,
   outcomes: ['Turn a list of links into a row with display: flex', 'Space items with gap', 'Remove a list\'s bullets and default padding'],
   learn: [

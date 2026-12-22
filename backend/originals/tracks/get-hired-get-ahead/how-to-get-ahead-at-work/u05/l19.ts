@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each route to an example.',
         pairs: [
-          ['Internal move', 'Developer to APM at Njangi Pay'],
+          ['Internal move', 'Developer to APM at Penny Pay'],
           ['Bridge role', 'Reporting analyst at a bank'],
           ['Outside change', 'Side project, then a new employer'],
         ],

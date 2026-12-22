@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"Not yet"',
-  summary: 'Month six: probation passed, and the salary review he negotiated brings him to 330,000 francs. Feeling brave, Clinton says: "I\'d like to be promoted to Developer." Ngozi pauses. "Not yet." His face goes hot.',
+  summary: 'Month six: probation passed, and the salary review he negotiated brings him to $3,300. Feeling brave, Clinton says: "I\'d like to be promoted to Developer." Naomi pauses. "Not yet." His face goes hot.',
   minutes: 11,
   outcomes: ['Respond well to "not yet"', 'Turn a no into a clear next step', 'Avoid arguing or sulking'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The review',
       beats: [
-        { speaker: 'narrator', text: 'Month six. Probation passed. The salary review brings Clinton to 330,000 francs, the number he hoped for at the offer stage.' },
+        { speaker: 'narrator', text: 'Month six. Probation passed. The salary review brings Clinton to $3,300, the number he hoped for at the offer stage.' },
         { speaker: 'clinton', text: 'Thank you. And... I\'d like to be promoted to Developer.' },
         { speaker: 'ngozi', text: 'I can see why you\'re asking, and your record is strong. But not yet.' },
         { speaker: 'tey', text: '"Not yet" isn\'t "never". It often means there are specific things the person needs to see. What you do in the next minute matters a lot.' },
@@ -22,16 +22,16 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: '"Thank you for being straight with me. What would you need to see from me to say yes?"',
-            outcome: 'Ngozi opens the career ladder doc: "Two things. Lead a piece of work that needs other people, and make design decisions without me checking every step. Let\'s build a plan."',
+            outcome: 'Naomi opens the career ladder doc: "Two things. Lead a piece of work that needs other people, and make design decisions without me checking every step. Let\'s build a plan."',
             best: true,
           },
           {
             text: '"But I\'ve done more than anyone else on the team."',
-            outcome: 'Ngozi gets defensive, the conversation turns into a debate about other people, and he leaves without knowing what to change.',
+            outcome: 'Naomi gets defensive, the conversation turns into a debate about other people, and he leaves without knowing what to change.',
           },
           {
             text: 'Say "OK" and go quiet for the rest of the week.',
-            outcome: 'He sulks. Ngozi notices and wonders whether he\'s ready for more responsibility.',
+            outcome: 'He sulks. Naomi notices and wonders whether he\'s ready for more responsibility.',
           },
         ],
       },
@@ -86,13 +86,13 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that turns it into a debate.',
-        lines: ['Thank you for the honesty.', 'Kemi gets more praise and does less than me.', 'What would you need to see?'],
+        lines: ['Thank you for the honesty.', 'Kira gets more praise and does less than me.', 'What would you need to see?'],
         bug: 1,
         explanation: 'Comparing to others makes it a debate. Focus on your criteria.',
       },
       {
         kind: 'mcq',
-        prompt: 'What two things did Ngozi say Clinton needs to show?',
+        prompt: 'What two things did Naomi say Clinton needs to show?',
         options: [
           { text: 'Lead work that needs others, and make design decisions independently' },
           { text: 'Work longer hours and attend more meetings', why: 'Leading work and independent decisions.' },
@@ -118,14 +118,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What\'s Clinton\'s new monthly salary, in francs? (a number)',
-        answers: ['330000', '330,000', '330 000'],
+        prompt: 'What\'s Clinton\'s new monthly salary, in dollars? (a number)',
+        answers: ['3300', '3,300', '$3,300'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What did Ngozi open to explain her answer?',
+        prompt: 'What did Naomi open to explain her answer?',
         options: [
           { text: 'Clinton\'s salary slip', why: 'The career ladder.' },
           { text: 'Nothing', why: 'The career ladder doc.' },
@@ -154,7 +154,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write down your "not yet" reply: thank them, ask what they\'d need to see, offer to build a plan together. Keep it ready.',
   },
-  notes: 'Opens L3 Ch3 (founder topic: How to Ask for a Promotion). Outline: "asks too early and hears not yet". The 330,000 XAF salary review pays off the offer-stage negotiation (L2 Ch5).',
+  notes: 'Opens L3 Ch3 (founder topic: How to Ask for a Promotion). Outline: "asks too early and hears not yet". The $3,300 USD salary review pays off the offer-stage negotiation (L2 Ch5).',
 };
 
 export default lesson;

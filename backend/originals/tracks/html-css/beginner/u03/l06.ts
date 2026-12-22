@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Pictures',
-  summary: 'Kofi\'s three beats have cover art, and his page shows none of it. One tag puts a picture on the page, and it needs two things: where the picture is, and what it shows.',
+  summary: 'Niko\'s three beats have cover art, and his page shows none of it. One tag puts a picture on the page, and it needs two things: where the picture is, and what it shows.',
   minutes: 11,
   outcomes: ['Put a picture on a page with img', 'Use src for the file and alt for a description', 'Recognise img as an empty element'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Kofi made cover art for every beat. Sunrise in Osu is orange and pink, with a sun coming up over the sea. On his page? Just the words. Want to fix that?',
+          tey: 'Niko made cover art for every beat. Sunrise in Rio is orange and pink, with a sun coming up over the sea. On his page? Just the words. Want to fix that?',
           replies: ['Yes!', 'How?'],
         },
         {
@@ -24,16 +24,16 @@ const lesson: OriginalLesson = {
           replies: ['What do I write in alt?'],
         },
         {
-          tey: 'What the picture shows, in a few words, as you\'d describe it to a friend on the phone. "Album cover for Sunrise in Osu: an orange sun rising over the sea." Next lesson is all about writing good alt text.',
+          tey: 'What the picture shows, in a few words, as you\'d describe it to a friend on the phone. "Album cover for Sunrise in Rio: an orange sun rising over the sea." Next lesson is all about writing good alt text.',
         },
       ],
     },
     {
       kind: 'tryIt',
-      title: 'Kofi\'s first cover',
+      title: 'Niko\'s first cover',
       caption: 'src says which picture. alt says what it shows. No closing tag.',
-      code: '<h2>Sunrise in Osu</h2>\n<img src="cover-1.png" alt="Album cover for Sunrise in Osu: an orange sun rising over the sea" width="300" height="300">\n',
-      challenge: 'Change cover-1.png to cover-2.png and update the alt: Jollof Bounce, red with orange and yellow circles.',
+      code: '<h2>Sunrise in Rio</h2>\n<img src="cover-1.png" alt="Album cover for Sunrise in Rio: an orange sun rising over the sea" width="300" height="300">\n',
+      challenge: 'Change cover-1.png to cover-2.png and update the alt: Jelly Bounce, red with orange and yellow circles.',
     },
     {
       kind: 'callout',
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi puts his cover art on the page.',
+    scenario: 'Niko puts his cover art on the page.',
     items: [
       {
         kind: 'matchPairs',
@@ -55,9 +55,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Show the cover-1.png picture, with the alt text Album cover for Sunrise in Osu',
-        starter: '<h2>Sunrise in Osu</h2>\n',
-        solution: '<h2>Sunrise in Osu</h2>\n<img src="cover-1.png" alt="Album cover for Sunrise in Osu">\n',
+        prompt: 'Show the cover-1.png picture, with the alt text Album cover for Sunrise in Rio',
+        starter: '<h2>Sunrise in Rio</h2>\n',
+        solution: '<h2>Sunrise in Rio</h2>\n<img src="cover-1.png" alt="Album cover for Sunrise in Rio">\n',
         hint: '<img src="cover-1.png" alt="...">',
         checks: [
           { message: 'A picture of cover-1.png', dom: { selector: 'img', attr: 'src', attrValue: 'cover-1.png' } },
@@ -88,9 +88,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the picture with a mistake.',
         language: 'html',
-        lines: ['<img src="cover-1.png" alt="Album cover for Sunrise in Osu">', '<img href="cover-2.png" alt="Album cover for Jollof Bounce">', '<img src="cover-3.png" alt="Album cover for Night Bus to Kumasi">'],
+        lines: ['<img src="cover-1.png" alt="Album cover for Sunrise in Rio">', '<img href="cover-2.png" alt="Album cover for Jelly Bounce">', '<img src="cover-3.png" alt="Album cover for Night Bus to Boulder">'],
         bug: 1,
-        fix: '<img src="cover-2.png" alt="Album cover for Jollof Bounce">',
+        fix: '<img src="cover-2.png" alt="Album cover for Jelly Bounce">',
         explanation: 'Pictures use src. href is for links.',
       },
       {
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         kind: 'tapBuild',
         prompt: 'Build a picture of cover-3.png with alt text',
         language: 'html',
-        tiles: ['<img', ' src="cover-3.png"', ' alt="Album cover for Night Bus to Kumasi"', '>'],
+        tiles: ['<img', ' src="cover-3.png"', ' alt="Album cover for Night Bus to Boulder"', '>'],
         distractors: ['</img>', ' href="cover-3.png"'],
       },
       {
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the picture.',
         language: 'html',
-        template: '<img [[1]]="cover-2.png" [[2]]="Album cover for Jollof Bounce">',
+        template: '<img [[1]]="cover-2.png" [[2]]="Album cover for Jelly Bounce">',
         blanks: [['src'], ['alt']],
         distractors: ['href', 'title', 'img'],
       },
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
         kind: 'writeCode',
         prompt: 'Show all three covers: cover-1.png, cover-2.png and cover-3.png, each with alt text',
         starter: '',
-        solution: '<img src="cover-1.png" alt="Album cover for Sunrise in Osu">\n<img src="cover-2.png" alt="Album cover for Jollof Bounce">\n<img src="cover-3.png" alt="Album cover for Night Bus to Kumasi">\n',
+        solution: '<img src="cover-1.png" alt="Album cover for Sunrise in Rio">\n<img src="cover-2.png" alt="Album cover for Jelly Bounce">\n<img src="cover-3.png" alt="Album cover for Night Bus to Boulder">\n',
         hint: 'Three img tags, each with its own src and alt.',
         checks: [
           { message: 'Three pictures', dom: { selector: 'img', count: 3 } },

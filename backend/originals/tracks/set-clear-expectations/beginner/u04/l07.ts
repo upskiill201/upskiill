@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Arjun\'s message to the team',
       before: { label: 'Quick update', text: 'New plan! Mr Rao wants a comeback code. Kavya, can you add it? Let\'s push, team!' },
-      after: { label: 'Proper reset', text: 'What changed: Mr Rao chose option B, a ₹100 comeback code for every Diwali buyer, ready Day 24. Why: he wants customers back after Diwali. Who: Joel owns the code (it touches checkout); Kavya adds the banner. What moved: coupons slip to Day 26. What stays: launch Day 28, all 14 musts. What\'s not happening: points (January). Questions on today\'s call at 11.' },
+      after: { label: 'Proper reset', text: 'What changed: Mr Rao chose option B, a $1 comeback code for every Diwali buyer, ready Day 24. Why: he wants customers back after Diwali. Who: Joel owns the code (it touches checkout); Kavya adds the banner. What moved: coupons slip to Day 26. What stays: launch Day 28, all 14 musts. What\'s not happening: points (January). Questions on today\'s call at 11.' },
       notes: [
         'The quick update leaves everyone guessing what else changed.',
         'The reset answers every question before it\'s asked.',
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the part of the reset to the line.',
         pairs: [
-          ['What changed', '"Option B: a ₹100 comeback code."'],
+          ['What changed', '"Option B: a $1 comeback code."'],
           ['What moved', '"Coupons slip to Day 26."'],
           ['What stays', '"Launch Day 28, all 14 musts."'],
         ],

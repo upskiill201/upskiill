@@ -1,17 +1,17 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 2 · Lesson 18 — Clinton's month-one summary email to Mr Tamba. Tap to explore. */
+/** Level 2 · Chapter 2 · Lesson 18 — Clinton's month-one summary email to Mr Tanner. Tap to explore. */
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'The one-month summary',
-  summary: 'One month in, Clinton sends Mr Tamba a short summary email, without being asked. Mr Tamba forwards it to his co-founder with one word: "This." Tap each line to see why.',
+  summary: 'One month in, Clinton sends Mr Tanner a short summary email, without being asked. Mr Tanner forwards it to his co-founder with one word: "This." Tap each line to see why.',
   minutes: 11,
   outcomes: ['Write a short progress summary', 'Lead with results and numbers', 'End with the next goal and a request'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each part of Clinton\'s summary',
-      text: 'Subject: Offline confirmations: month one\nHi Mr Tamba,\nThree drivers now confirm deliveries with no data. Customers get updates by 2pm instead of evening.\nLast week: 112 deliveries confirmed offline, 0 lost when data came back.\nNext month: the text-message fallback with Nadia for the two oldest phones, then all 14 drivers.\nOne request: could I sit with the customer-service team for an hour to hear what customers still ask about?\nThanks for the trust,\nClinton',
+      text: 'Subject: Offline confirmations: month one\nHi Mr Tanner,\nThree drivers now confirm deliveries with no data. Customers get updates by 2pm instead of evening.\nLast week: 112 deliveries confirmed offline, 0 lost when data came back.\nNext month: the text-message fallback with Nadia for the two oldest phones, then all 14 drivers.\nOne request: could I sit with the customer-service team for an hour to hear what customers still ask about?\nThanks for the trust,\nClinton',
       hotspots: [
         { phrase: 'Subject: Offline confirmations: month one', note: 'The subject says what it is. He could find it in six months.' },
         { phrase: 'Three drivers now confirm deliveries with no data.', note: 'The result first. That\'s the project\'s definition of done, nearly met.' },
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why does "0 lost when data came back" matter?',
         options: [
           { text: 'Zero is a nice number', why: 'It answers the real worry: lost data.' },
-          { text: 'It answers Mr Tamba\'s biggest worry before he asks' },
+          { text: 'It answers Mr Tanner\'s biggest worry before he asks' },
           { text: 'It doesn\'t', why: 'Lost confirmations would be a disaster.' },
         ],
         answer: 1,

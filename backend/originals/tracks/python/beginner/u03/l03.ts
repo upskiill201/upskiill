@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 3 — Order of operations: precedence and brackets, with ajo sums. */
+/** Chapter 3 · Lesson 3 — Order of operations: precedence and brackets, with club sums. */
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Order of operations',
-  summary: 'Ada writes pot - BANK_FEE / members to split the fee between everyone, and gets 329995.45. The fee was meant to be shared, not shrunk. Order matters.',
+  summary: 'Ada writes pot - BANK_FEE / members to split the fee between everyone, and gets 3299.55. The fee was meant to be shared, not shrunk. Order matters.',
   minutes: 11,
   outcomes: [
     'Predict which part of a sum Python does first',
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
         {
           text: 'When two operators have the same rank, like * and /, Python goes left to right.',
           isFact: true,
-          explain: 'Fact. 330000 / 11 * 2 is (330000 / 11) * 2 = 60000.0.',
+          explain: 'Fact. 3300 / 11 * 2 is (3300 / 11) * 2 = 600.0.',
         },
       ],
     },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Sharing the fee',
       caption: 'Same numbers, different brackets, different answers.',
-      code: 'pot = 330000\nBANK_FEE = 50\nmembers = 11\n\nprint(pot - BANK_FEE / members)\nprint((pot - BANK_FEE) / members)\n',
+      code: 'pot = 3300\nBANK_FEE = 5\nmembers = 11\n\nprint(pot - BANK_FEE / members)\nprint((pot - BANK_FEE) / members)\n',
       challenge: 'Which line gives what each member really receives from the pot after the fee?',
     },
   ],
@@ -64,11 +64,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the pot after the fee, divided by members: (pot - BANK_FEE) / members',
-        starter: 'pot = 330000\nBANK_FEE = 55\nmembers = 11\n',
-        solution: 'pot = 330000\nBANK_FEE = 55\nmembers = 11\nprint((pot - BANK_FEE) / members)\n',
+        starter: 'pot = 3300\nBANK_FEE = 11\nmembers = 11\n',
+        solution: 'pot = 3300\nBANK_FEE = 11\nmembers = 11\nprint((pot - BANK_FEE) / members)\n',
         hint: 'Brackets around pot - BANK_FEE.',
         checks: [
-          { message: 'Print 29995.0', outputEquals: '29995.0' },
+          { message: 'Print 299.0', outputEquals: '299.0' },
           { message: 'Use brackets', codeIncludes: '(pot - BANK_FEE)' },
         ],
       },
@@ -97,20 +97,20 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Ada wants the average of two payments, 30000 and 15000. Which line is wrong?',
+        prompt: 'Ada wants the average of two payments, 300 and 150. Which line is wrong?',
         language: 'python',
-        lines: ['a = 30000', 'b = 15000', 'print(a + b / 2)'],
+        lines: ['a = 300', 'b = 150', 'print(a + b / 2)'],
         bug: 2,
         fix: 'print((a + b) / 2)',
-        explanation: 'Without brackets, only b is halved: 30000 + 7500 = 37500.0.',
+        explanation: 'Without brackets, only b is halved: 300 + 75 = 375.0.',
       },
       {
         kind: 'writeCode',
         prompt: 'Print the average of a and b',
-        starter: 'a = 30000\nb = 15000\n',
-        solution: 'a = 30000\nb = 15000\nprint((a + b) / 2)\n',
+        starter: 'a = 300\nb = 150\n',
+        solution: 'a = 300\nb = 150\nprint((a + b) / 2)\n',
         hint: 'Add first, then divide: (a + b) / 2',
-        checks: [{ message: 'Print 22500.0', outputEquals: '22500.0' }],
+        checks: [{ message: 'Print 225.0', outputEquals: '225.0' }],
       },
       {
         kind: 'matchPairs',

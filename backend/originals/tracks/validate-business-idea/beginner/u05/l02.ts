@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'Should I spend 20,000 FCFA on social media ads to get more customers?',
+        message: 'Should I spend $200 on social media ads to get more customers?',
         prompt: "Miracle's best reply?",
         options: [
           { text: 'Yes, ads always work.', why: 'He can\'t serve many more yet.' },
@@ -107,9 +107,9 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Clinton\'s offer message makes it hard to pass on?',
         lines: [
           'WashDay: laundry pickup from your hostel room.',
-          '1,500 FCFA a bag, picked up Saturday from 9 a.m.',
+          '$15 a bag, picked up Saturday from 9 a.m.',
           'For details, come and find me at the library sometime.',
-          'Pay on Mobile Money to book.',
+          'Pay by phone to book.',
         ],
         bug: 2,
         fix: 'Book: send "WASH" on WhatsApp to this number.',

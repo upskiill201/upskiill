@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Swap these words: gonna, yeah, stuff, kinda',
-  summary: 'Remi\'s team-chat update is about to be forwarded to the CFO. It was written for Zanele. Eight little words need swapping before it goes up.',
+  summary: 'Remi\'s team-chat update is about to be forwarded to the CFO. It was written for Yuna. Eight little words need swapping before it goes up.',
   minutes: 11,
   outcomes: [
     'Spot the casual words that slip into work messages',
@@ -31,12 +31,12 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'The version for the CFO',
       before: {
-        label: 'For Zanele',
+        label: 'For Yuna',
         text: 'yeah so I\'m gonna finish the tracker stuff tmrw, kinda stuck on the data thing tho. lemme know if u wanna see it',
       },
       after: {
         label: 'For anyone',
-        text: 'I\'ll finish the delivery tracker on Thursday. I\'m stuck on one thing: the Lagos data arrives a day late. Let me know if you\'d like to see it.',
+        text: 'I\'ll finish the delivery tracker on Thursday. I\'m stuck on one thing: the Denver data arrives a day late. Let me know if you\'d like to see it.',
       },
       notes: [
         'Every casual word is swapped, but it still sounds human, not robotic.',
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s update for Finance. Which line still needs swapping?',
+        prompt: 'Yuna\'s update for Finance. Which line still needs swapping?',
         lines: [
           'I\'ve updated the courier costs.',
           'October is about 15% higher than September.',
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         message: 'Can I forward your chat update to the CFO?',
         prompt: 'What should Remi do first?',
         options: [
-          { text: 'Sure, forward it!', why: 'It was written for Zanele. Rewrite first.' },
+          { text: 'Sure, forward it!', why: 'It was written for Yuna. Rewrite first.' },
           { text: 'Give me five minutes, I\'ll send you a cleaner version for her.' },
           { text: 'No, never forward my messages.', why: 'Forwarding is normal. Just make it ready.' },
         ],

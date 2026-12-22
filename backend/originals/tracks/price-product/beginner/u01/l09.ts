@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'WashDay price card v1',
-      text: 'Standard bag: 1,500 FCFA, any hostel, any weather, any day. Costs 1,125 a bag, leaving 375 (25%). Pays Clinton about 625 FCFA an hour. Break-even 9 bags a month; his target needs 80. Rainy-day pickups at the top of the hill can lose money.',
+      text: 'Standard bag: $15, any hostel, any weather, any day. Costs $11.25 a bag, leaving $3.75 (25%). Pays Clinton about $6.25 an hour. Break-even 9 bags a month; his target needs 80. Rainy-day pickups at the top of the hill can lose money.',
       hotspots: [
-        { phrase: '1,500 FCFA', note: 'A guess from course 1. It was never set from costs or value; it just "sounded fair".' },
+        { phrase: '$15', note: 'A guess from course 1. It was never set from costs or value; it just "sounded fair".' },
         { phrase: 'any hostel, any weather, any day', note: 'One price for very different jobs. A hostel next to the gate and one at the top of the hill in the rain cost the same to the customer, but not to Clinton.' },
-        { phrase: 'leaving 375 (25%)', note: 'Not 500, as Clinton thought. Fees, bags and running costs take 125 FCFA a bag.' },
-        { phrase: 'about 625 FCFA an hour', note: 'Less than the 1,000 FCFA an hour the campus library pays.' },
+        { phrase: 'leaving $3.75 (25%)', note: 'Not 5, as Clinton thought. Fees, bags and running costs take $1.25 a bag.' },
+        { phrase: 'about $6.25 an hour', note: 'Less than the $10 an hour the campus library pays.' },
         { phrase: 'can lose money', note: 'The rainy-day hill pickups. Lesson 10 works out exactly how much.' },
       ],
     },
@@ -47,9 +47,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the number on the card to what it means.',
         pairs: [
-          ['1,125', 'Full cost of a bag'],
-          ['375', 'Margin per bag'],
-          ['625', 'Pay per hour'],
+          ['$11.25', 'Full cost of a bag'],
+          ['$3.75', 'Margin per bag'],
+          ['$6.25', 'Pay per hour'],
           ['9', 'Break-even bags a month'],
         ],
       },
@@ -61,12 +61,12 @@ const lesson: OriginalLesson = {
           { text: 'Students understand the price', group: 0 },
           { text: 'Hill pickups in the rain lose money', group: 1 },
           { text: 'Clinton earns under the library rate', group: 1 },
-          { text: 'Payment by Mobile Money', group: 0 },
+          { text: 'Payment by phone', group: 0 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many bags a month does Clinton need for his 30,000 FCFA target at today\'s price?',
+        prompt: 'How many bags a month does Clinton need for his $300 target at today\'s price?',
         answers: ['80'],
         placeholder: 'A number',
       },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Where did the 1,500 FCFA price come from?',
+        prompt: 'Where did the $15 price come from?',
         options: [
           { text: 'A guess that "sounded fair"' },
           { text: 'A careful cost sheet', why: 'The cost sheet came later.' },
@@ -103,14 +103,14 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which note on Clinton\'s annotated card is wrong?',
         lines: [
-          'Cost per bag: 1,125.',
-          'Margin per bag: 500.',
-          'Pay per hour: about 625.',
+          'Cost per bag: $11.25.',
+          'Margin per bag: 5.',
+          'Pay per hour: about $6.25.',
           'Break-even: 9 bags a month.',
         ],
         bug: 1,
-        fix: 'Margin per bag: 375.',
-        explanation: '500 was the guess before counting every cost.',
+        fix: 'Margin per bag: $3.75.',
+        explanation: '5 was the guess before counting every cost.',
       },
       {
         kind: 'orderLines',
@@ -122,9 +122,9 @@ const lesson: OriginalLesson = {
         prompt: 'Something customers see, or something behind the card?',
         groups: ['Customers see', 'Behind the card'],
         items: [
-          { text: '1,500 FCFA a bag', group: 0 },
-          { text: 'Cost 1,125', group: 1 },
-          { text: 'Margin 375', group: 1 },
+          { text: '$15 a bag', group: 0 },
+          { text: 'Cost $11.25', group: 1 },
+          { text: 'Margin $3.75', group: 1 },
           { text: 'Pickup from your room', group: 0 },
         ],
       },
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
     title: 'Five versions',
     summary: 'This card gets a new version every chapter: a value range, options and a zone fee, a price rise, and finally a card that pays. Lesson 9 always shows where it\'s up to.',
   },
-  notes: 'Price card v1 (fictional): standard bag 1,500 FCFA; cost 1,125; margin 375 (25%); ~625 FCFA/hour; break-even 9 bags/month; target 80 bags/month.',
+  notes: 'Price card v1 (fictional): standard bag $15; cost 1,125; margin 375 (25%); ~$6.25/hour; break-even 9 bags/month; target 80 bags/month.',
 };
 
 export default lesson;

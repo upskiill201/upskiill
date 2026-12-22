@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Common neighbour bugs',
-  summary: 'Chidi\'s version of the predictor finds 20 out of 20 no-shows. Miracle doesn\'t even look at the score. She looks at his list of features, and finds no_show in it.',
+  summary: 'Cyrus\'s version of the predictor finds 20 out of 20 no-shows. Miracle doesn\'t even look at the score. She looks at his list of features, and finds no_show in it.',
   minutes: 12,
   outcomes: [
     'Spot the label sneaking in as a feature',
@@ -14,9 +14,9 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Chidi\'s predictor, and the fixes',
+      title: 'Cyrus\'s predictor, and the fixes',
       before: {
-        label: 'Chidi\'s version',
+        label: 'Cyrus\'s version',
         text: 'feats = ["wait_days", "distance_km", "no_show"]\ntrain = df\ntest = df[df["week"] == 12]\nlo = test[feats].min()\nk = 10',
       },
       after: {
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Chidi\'s predictor found 20 out of 20. What\'s the most likely explanation?',
+        prompt: 'Cyrus\'s predictor found 20 out of 20. What\'s the most likely explanation?',
         options: [
           { text: 'The answer leaked in: the label is one of the features' },
           { text: 'It\'s a brilliant predictor', why: 'Real no-show prediction is never perfect. Look for a leak.' },

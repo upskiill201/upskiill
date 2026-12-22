@@ -15,8 +15,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'compare',
       title: 'Friday\'s 60 seconds',
-      before: { label: 'Week 6', text: '"Great job, everyone! What a week. Keep it up!" (Bisi looks at the floor. Emmanuel checks his phone.)' },
-      after: { label: 'Week 7', text: '"Bisi: 15 clinics, and you taught Halima the Ogun trick. Halima: three Kano nurses trained in Hausa. Chidi: northern clinics stayed online through two power cuts. Emmanuel: your first Saturday, and Dr Bello sent a thank-you. Now, shout-outs?"' },
+      before: { label: 'Week 6', text: '"Great job, everyone! What a week. Keep it up!" (Beth looks at the floor. Emmanuel checks his phone.)' },
+      after: { label: 'Week 7', text: '"Beth: 15 clinics, and you taught Yasmin the Vermont trick. Yasmin: three Iowa nurses trained in Spanish. Cyrus: northern clinics stayed online through two power cuts. Emmanuel: your first Saturday, and Dr Bruno sent a thank-you. Now, shout-outs?"' },
       notes: [
         'Same 60 seconds. Every person named, for something real.',
         'Effort and growth count: Emmanuel\'s first Saturday.',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         groups: ['Generic', 'Individual'],
         items: [
           { text: '"Great job, everyone!"', group: 0 },
-          { text: '"Halima: three Kano nurses trained."', group: 1 },
+          { text: '"Yasmin: three Iowa nurses trained."', group: 1 },
           { text: '"Keep it up!"', group: 0 },
           { text: '"Emmanuel: your first Saturday."', group: 1 },
         ],
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emmanuel',
-        message: 'Dr Bello sent a thank-you? To me?',
+        message: 'Dr Bruno sent a thank-you? To me?',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'To you, by name. I\'ll forward it. She said nobody had ever fixed it that fast.' },
@@ -81,8 +81,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to their Week 7 line.',
         pairs: [
-          ['Bisi', '15 clinics, and taught the Ogun trick'],
-          ['Chidi', 'Online through two power cuts'],
+          ['Beth', '15 clinics, and taught the Vermont trick'],
+          ['Cyrus', 'Online through two power cuts'],
           ['Emmanuel', 'First Saturday, and a thank-you'],
         ],
       },
@@ -100,12 +100,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s draft for next Friday. Which line breaks the lesson?',
         lines: [
-          'Bisi: Ogun clinics live, both of them.',
+          'Beth: Vermont clinics live, both of them.',
           'And everyone else: great work as usual!',
-          'Chidi: all 40 northern clinics stayed online.',
+          'Cyrus: all 40 northern clinics stayed online.',
         ],
         bug: 1,
-        fix: 'Halima: first group training. Emmanuel: three clinics, zero call-backs.',
+        fix: 'Yasmin: first group training. Emmanuel: three clinics, zero call-backs.',
         explanation: '"Everyone else" means some people go unseen again.',
       },
       {

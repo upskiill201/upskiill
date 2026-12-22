@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Raises, on purpose',
-      html: '<p>Ada\'s first raise taught her a hard lesson: without a plan, extra income turns into "normal life" within weeks. Her next review could add ₦80,000 a month. Here\'s her plan, written six months early:</p><p><strong>1. Split the increase now.</strong> Half to goals (car fund, emergency fund, laptop fund). A quarter to her values (a second course, a bigger family line). A quarter to upgrades she chooses.</p><p><strong>2. Pick upgrades in advance.</strong> She writes them down now, while she\'s calm: rides on Fridays, a better drawing tablet, a monthly dinner with her siblings. Upgrades chosen ahead of time feel like gifts. Upgrades that creep in feel like nothing.</p><p><strong>3. One upgrade at a time.</strong> She adds one, waits a month, and asks: did that make life better? (The treadmill lesson from Chapter 1.)</p><p><strong>4. Move savings the day the raise lands.</strong> The automatic transfer goes up the same week the new salary arrives, before she gets used to seeing the bigger number.</p><p><strong>5. Keep the line.</strong> Her basic versions don\'t change because she earns more. The bus is still fine on a dry morning.</p><p>This is how income growth becomes progress: each raise moves her closer to the car, the home, the career, not just to more expensive Tuesdays.</p>',
+      html: '<p>Ada\'s first raise taught her a hard lesson: without a plan, extra income turns into "normal life" within weeks. Her next review could add $800 a month. Here\'s her plan, written six months early:</p><p><strong>1. Split the increase now.</strong> Half to goals (car fund, emergency fund, laptop fund). A quarter to her values (a second course, a bigger family line). A quarter to upgrades she chooses.</p><p><strong>2. Pick upgrades in advance.</strong> She writes them down now, while she\'s calm: rides on Fridays, a better drawing tablet, a monthly dinner with her siblings. Upgrades chosen ahead of time feel like gifts. Upgrades that creep in feel like nothing.</p><p><strong>3. One upgrade at a time.</strong> She adds one, waits a month, and asks: did that make life better? (The treadmill lesson from Chapter 1.)</p><p><strong>4. Move savings the day the raise lands.</strong> The automatic transfer goes up the same week the new salary arrives, before she gets used to seeing the bigger number.</p><p><strong>5. Keep the line.</strong> Her basic versions don\'t change because she earns more. The bus is still fine on a dry morning.</p><p>This is how income growth becomes progress: each raise moves her closer to the car, the home, the career, not just to more expensive Tuesdays.</p>',
     },
     {
       kind: 'check',
@@ -35,17 +35,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'A ₦80,000 raise. Half to goals is how much?',
-        answers: ['40000', '40,000', '₦40,000', '₦40000'],
+        prompt: 'A $800 raise. Half to goals is how much?',
+        answers: ['400', '$400'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each part of the ₦80,000 split to its job.',
+        prompt: 'Match each part of the $800 split to its job.',
         pairs: [
-          ['Half: ₦40,000', 'Goals: car, emergency, laptop'],
-          ['A quarter for values: ₦20,000', 'Course and family line'],
-          ['A quarter for upgrades: ₦20,000', 'Chosen in advance'],
+          ['Half: $400', 'Goals: car, emergency, laptop'],
+          ['A quarter for values: $200', 'Course and family line'],
+          ['A quarter for upgrades: $200', 'Chosen in advance'],
         ],
       },
       {
@@ -117,8 +117,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If ₦40,000 a month goes to the car fund for 12 months, how much?',
-        answers: ['480000', '480,000', '₦480,000', '₦480000'],
+        prompt: 'If $400 a month goes to the car fund for 12 months, how much?',
+        answers: ['4800', '4,800', '$4,800', '$4800'],
         placeholder: 'A number',
       },
     ],

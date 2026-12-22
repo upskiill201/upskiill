@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Reading the data like a nurse',
-  summary: 'Miracle can write the code; Halima knows the clinics. Together they go through the table asking one question: "Could this really happen?" Some odd values are mistakes. Some are the most important facts in the file.',
+  summary: 'Miracle can write the code; Yasmin knows the clinics. Together they go through the table asking one question: "Could this really happen?" Some odd values are mistakes. Some are the most important facts in the file.',
   minutes: 11,
   outcomes: [
     'Check values against what\'s possible in real life',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Distances of 50 or 60 km are typos too, because most patients live within 18 km.',
           isFact: false,
-          explain: 'Myth. They\'re all at Gumel, the rural clinic, where patients really do travel far. A nurse knows that. Removing them would erase Gumel\'s biggest problem.',
+          explain: 'Myth. They\'re all at Dover, the rural clinic, where patients really do travel far. A nurse knows that. Removing them would erase Dover\'s biggest problem.',
         },
         {
           text: 'If a value is rare, it must be wrong.',
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         starter: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\n',
         solution: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\nfar = df[df["distance_km"] > 18]\nprint(far["clinic"].unique())\n',
         hint: 'Filter distance_km > 18, then .unique() on clinic',
-        checks: [{ message: 'Only Gumel', outputEquals: "['Gumel']" }],
+        checks: [{ message: 'Only Dover', outputEquals: "['Dover']" }],
       },
       {
         kind: 'sortGroups',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         groups: ['Mistake', 'Real, keep it'],
         items: [
           { text: 'A 400-day wait', group: 0 },
-          { text: 'A 60 km trip to Gumel', group: 1 },
+          { text: 'A 60 km trip to Dover', group: 1 },
           { text: 'An appointment at 3 a.m.', group: 0 },
           { text: 'A patient with 4 past no-shows', group: 1 },
         ],
@@ -79,11 +79,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'The distances over 18 km look like outliers. Remove them?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, outliers are always errors.', why: 'Unusual isn\'t the same as impossible.' },
-          { text: 'No! They\'re all Gumel. Rural patients really travel that far, and it\'s probably why Gumel misses so much.' },
-          { text: 'Remove all of Gumel.', why: 'Gumel is the clinic that needs the most help.' },
+          { text: 'No! They\'re all Dover. Rural patients really travel that far, and it\'s probably why Dover misses so much.' },
+          { text: 'Remove all of Dover.', why: 'Dover is the clinic that needs the most help.' },
         ],
         answer: 1,
       },
@@ -111,12 +111,12 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Largest wait (raw)', '400: a typo'],
           ['Largest real wait', '45 days'],
-          ['Distances over 18 km', 'All at Gumel'],
+          ['Distances over 18 km', 'All at Dover'],
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Which step in Chidi\'s cleaning plan would hide a real problem?',
+        prompt: 'Which step in Cyrus\'s cleaning plan would hide a real problem?',
         lines: [
           'Remove the 400-day wait.',
           'Remove duplicate rows.',
@@ -124,8 +124,8 @@ const lesson: OriginalLesson = {
           'Log every change.',
         ],
         bug: 2,
-        fix: 'Keep the long distances: they\'re real Gumel patients.',
-        explanation: 'Those distances are real, and they explain Gumel\'s high no-show rate.',
+        fix: 'Keep the long distances: they\'re real Dover patients.',
+        explanation: 'Those distances are real, and they explain Dover\'s high no-show rate.',
       },
       {
         kind: 'fillBlank',
@@ -138,13 +138,13 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'Which clinic do all the distances over 18 km belong to?',
-        answers: ['Gumel'],
+        answers: ['Dover'],
         placeholder: 'A clinic',
       },
     ],
   },
   reflect: {
-    prompt: 'Halima saved Gumel\'s distances from being deleted. Where does your own knowledge of a place or job catch things a spreadsheet wouldn\'t?',
+    prompt: 'Yasmin saved Dover\'s distances from being deleted. Where does your own knowledge of a place or job catch things a spreadsheet wouldn\'t?',
     starters: ['I know that...', 'A spreadsheet wouldn\'t know...'],
   },
   deepen: {

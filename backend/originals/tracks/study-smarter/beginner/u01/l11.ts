@@ -53,13 +53,13 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Kofi has 20 minutes before bed. What is the best use of it?',
+      question: 'Niko has 20 minutes before bed. What is the best use of it?',
       options: ['Reread his moles notes', 'Ask the AI to quiz him on moles', 'Highlight his textbook'],
       answer: 1,
     },
   ],
   apply: {
-    scenario: 'Kofi checks his study habits against the evidence.',
+    scenario: 'Niko checks his study habits against the evidence.',
     items: [
       {
         kind: 'sortGroups',
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi was about to reread his notes. Which request swaps it for a strong habit?',
+        prompt: 'Niko was about to reread his notes. Which request swaps it for a strong habit?',
         options: [
           { text: 'Summarise my notes so I can reread them faster.', why: 'Still rereading, just shorter.' },
           { text: '[notes] Turn these into 8 questions. Ask them one at a time and wait for my answer.' },
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What should Kofi do with his phone while he studies?',
+        prompt: 'What should Niko do with his phone while he studies?',
         options: [
           { text: 'Keep notifications on in case of something important', why: 'Every buzz pulls his attention away.' },
           { text: 'Put it away or on do-not-disturb, except for the study chat' },

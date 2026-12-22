@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Page one, before and after',
-  summary: 'Zanele puts the old page one next to the new one. Same report, same facts. One tells a board member what to decide; the other tells them the report has started.',
+  summary: 'Yuna puts the old page one next to the new one. Same report, same facts. One tells a board member what to decide; the other tells them the report has started.',
   minutes: 12,
   outcomes: [
     'Build a page one that stands alone',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'The board report, page one',
       before: {
         label: 'Old page one',
-        text: '"1. Introduction\nThis report sets out the background, methodology, findings and discussion relating to the Saturday dispatch pilot undertaken at the Nairobi depot. Section 2 describes the history of weekend operations at Synergix. Section 3 outlines the data sources used, including the order export..." (the recommendation is on page 11)',
+        text: '"1. Introduction\nThis report sets out the background, methodology, findings and discussion relating to the Saturday dispatch pilot undertaken at the Toronto depot. Section 2 describes the history of weekend operations at Synergix. Section 3 outlines the data sources used, including the order export..." (the recommendation is on page 11)',
       },
       after: {
         label: 'New page one',
-        text: 'Saturday dispatch cut late deliveries from 34% to 21%. Roll it out to all three depots.\n[Box] Decision needed at this meeting: approve rollout to Mombasa and Kisumu from August.\nResults: late deliveries 34% to 21%; refunds down by a third.\nCost: KES 120,000 a month per depot.\nMain risk: finding Saturday drivers (31 of 40 signed up in Nairobi).\nDetail: Appendix A (method), B (weekly data), C (driver survey).',
+        text: 'Saturday dispatch cut late deliveries from 34% to 21%. Roll it out to all three depots.\n[Box] Decision needed at this meeting: approve rollout to Sudbury and Kingston from August.\nResults: late deliveries 34% to 21%; refunds down by a third.\nCost: $12,000 a month per depot.\nMain risk: finding Saturday drivers (31 of 40 signed up in Toronto).\nDetail: Appendix A (method), B (weekly data), C (driver survey).',
       },
       notes: [
         'The title is the message, not "Pilot Report".',
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many drivers in Nairobi signed up for Saturdays?',
+        prompt: 'How many drivers in Toronto signed up for Saturdays?',
         answers: ['31', 'thirty-one', 'thirty one'],
         placeholder: 'A number',
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'Where did the other eleven pages go?',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'I deleted them.', why: 'They moved to the appendices.' },
           { text: 'Nobody needs them.', why: 'Some readers do, so they\'re kept.' },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line doesn\'t belong on page one?',
         lines: [
           'Roll out Saturday dispatch to all three depots.',
-          'Cost: KES 120,000 a month per depot.',
+          'Cost: $12,000 a month per depot.',
           'Section 2 describes the history of weekend operations.',
           'Main risk: finding Saturday drivers.',
         ],

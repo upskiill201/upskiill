@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'Long waits miss way more. Why isn\'t that in the model?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'It doesn\'t matter.', why: 'It matters; it\'s already counted.' },
           { text: 'It is: through wait_days. The model already pushes risk up with every extra day, so a separate "long wait" column adds nothing new.' },

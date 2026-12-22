@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Tolu\'s list, before and after',
+      title: 'Toni\'s list, before and after',
       before: {
         label: 'Before',
         text: '- Pilot stuff\n- Shops\n- Bank?\n- Marketing\n- Sort out the budget',
       },
       after: {
         label: 'After',
-        text: '- Email Ada the draft pilot plan (20 min)\n- List 60 Makola shops to approach, from the market association list (1 hr)\n- Book a call with the partner bank about settlement times (10 min)\n- Draft a one-page flyer for shop owners (45 min)\n- Send Tobi the budget table for sign-off by Thursday (30 min)',
+        text: '- Email Ada the draft pilot plan (20 min)\n- List 60 Union Market shops to approach, from the market association list (1 hr)\n- Book a call with the partner bank about settlement times (10 min)\n- Draft a one-page flyer for shop owners (45 min)\n- Send Toby the budget table for sign-off by Thursday (30 min)',
       },
       notes: [
         'Each line starts with a verb: email, list, book, draft, send.',
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu is fixing his to-do list.',
+    scenario: 'Toni is fixing his to-do list.',
     items: [
       {
         kind: 'sortGroups',
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request best fixes Tolu\'s list?',
+        prompt: 'Which request best fixes Toni\'s list?',
         options: [
           { text: 'Make my list better.', why: 'Vague.' },
           { text: 'Rewrite this list as clear next actions, each starting with a verb and under an hour, with a time estimate. Ask me if a task is unclear.' },
@@ -99,12 +99,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'What does "sort out the budget" mean on Tolu\'s list?',
+        message: 'What does "sort out the budget" mean on Toni\'s list?',
         prompt: 'Best rewrite?',
         options: [
           { text: 'Budget things.', why: 'Still vague.' },
           { text: 'Do the money.', why: 'Still vague.' },
-          { text: 'Send Tobi the budget table for sign-off by Thursday (30 min).' },
+          { text: 'Send Toby the budget table for sign-off by Thursday (30 min).' },
         ],
         answer: 2,
       },
@@ -112,14 +112,14 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the vague item to a clear action.',
         pairs: [
-          ['"Shops"', 'List 60 Makola shops to approach'],
+          ['"Shops"', 'List 60 Union Market shops to approach'],
           ['"Marketing"', 'Draft a one-page flyer'],
           ['"Pilot stuff"', 'Email Ada the draft plan'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many Makola shops will Tolu list to approach?',
+        prompt: 'How many Union Market shops will Toni list to approach?',
         answers: ['60', 'sixty'],
         placeholder: 'A number',
       },

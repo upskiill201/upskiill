@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Notice the timing', body: 'Nibbles come right after you think you\'re done: "Great! Oh, and the admin dashboard is included, right?" Relief makes you say yes.' },
         { title: '2. Don\'t say yes on relief', body: '"Let me check what that involves." The dashboard is three weeks of work.' },
-        { title: '3. Put a price on it', body: '"We can add the dashboard. It\'s three weeks, so it adds £6,000, or it goes in phase two."' },
+        { title: '3. Put a price on it', body: '"We can add the dashboard. It\'s three weeks, so it adds $6,000, or it goes in phase two."' },
         { title: '4. Hear an ultimatum as a position', body: '"Take it or leave it" is often a starting position said loudly. Don\'t answer the words. Answer the interests.' },
         { title: '5. Ignore the frame, offer the path', body: '"I understand that\'s where you are. Here\'s an option that might work for both of us..." If it\'s truly final, check it against your walk-away and decide calmly.' },
       ],
@@ -49,8 +49,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The dashboard is 3 weeks. Arjun prices it at £2,000 a week. What does it add, in pounds?',
-        answers: ['6000', '6,000', '£6,000'],
+        prompt: 'The dashboard is 3 weeks. Arjun prices it at $2,000 a week. What does it add, in dollars?',
+        answers: ['6000', '6,000', '$6,000'],
         placeholder: 'A number',
       },
       {
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the move to the answer.',
         pairs: [
           ['Nibble', '"Let me check what that involves."'],
-          ['Unpriced extra', '"That adds £6,000, or phase two."'],
+          ['Unpriced extra', '"That adds $6,000, or phase two."'],
           ['Ultimatum', '"Here\'s an option for both of us."'],
         ],
       },
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Ignore the frame',
     summary: 'Negotiation teachers suggest not responding to the words of an ultimatum at all. Acknowledge, then talk about options. It lets the other side back down without losing face.',
   },
-  notes: 'Nibbling and ultimatums: Harvard PON hardball tactics; ignoring ultimatums: Malhotra, Negotiating the Impossible (2016). Fictional dashboard: 3 weeks at £2,000/week = £6,000.',
+  notes: 'Nibbling and ultimatums: Harvard PON hardball tactics; ignoring ultimatums: Malhotra, Negotiating the Impossible (2016). Fictional dashboard: 3 weeks at $2,000/week = $6,000.',
 };
 
 export default lesson;

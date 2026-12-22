@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>A famous story, often told from the work of Mary Parker Follett: two sisters fight over one orange. They cut it in half. One squeezes her half for juice and throws away the peel. The other grates her half\'s peel for a cake and throws away the fruit. If they\'d asked each other why, <strong>each could have had all of what she wanted.</strong></p><p>The lesson: when people value things differently, trading beats splitting. Ada\'s table for the rent:</p><table><tr><th>Issue</th><th>How much Ada cares</th><th>How much he cares</th></tr><tr><td>Yearly rent</td><td>A lot</td><td>A lot</td></tr><tr><td>Lease length</td><td>A little (she\'s staying anyway)</td><td>A lot (no empty months)</td></tr><tr><td>Gate lock repair</td><td>A little (₦35,000)</td><td>Some (one less job)</td></tr><tr><td>Paying early, before the due date</td><td>A little</td><td>Some (certainty)</td></tr></table><p>The rule: <strong>give on what you care about less, get on what you care about more.</strong> Ada gives the lease length and the lock. She gets a lower rent.</p>',
+      html: '<p>A famous story, often told from the work of Mary Parker Follett: two sisters fight over one orange. They cut it in half. One squeezes her half for juice and throws away the peel. The other grates her half\'s peel for a cake and throws away the fruit. If they\'d asked each other why, <strong>each could have had all of what she wanted.</strong></p><p>The lesson: when people value things differently, trading beats splitting. Ada\'s table for the rent:</p><table><tr><th>Issue</th><th>How much Ada cares</th><th>How much he cares</th></tr><tr><td>Yearly rent</td><td>A lot</td><td>A lot</td></tr><tr><td>Lease length</td><td>A little (she\'s staying anyway)</td><td>A lot (no empty months)</td></tr><tr><td>Gate lock repair</td><td>A little ($350)</td><td>Some (one less job)</td></tr><tr><td>Paying early, before the due date</td><td>A little</td><td>Some (certainty)</td></tr></table><p>The rule: <strong>give on what you care about less, get on what you care about more.</strong> Ada gives the lease length and the lock. She gets a lower rent.</p>',
     },
     {
       kind: 'callout',
@@ -76,8 +76,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'About how much will the gate lock cost Ada, in naira?',
-        answers: ['35000', '35,000'],
+        prompt: 'About how much will the gate lock cost Ada, in dollars?',
+        answers: ['350'],
         placeholder: 'A number',
       },
       {
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Something Mr Adeyemi cares about a lot, or less?',
+        prompt: 'Something Mr Romano cares about a lot, or less?',
         groups: ['A lot', 'Less'],
         items: [
           { text: 'No empty months', group: 0 },
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     title: 'Logrolling',
     summary: 'Negotiation researchers call this logrolling: trading issues that each side values differently. Dean Pruitt\'s research showed it often produces deals better than any compromise.',
   },
-  notes: 'Orange story: commonly attributed to Mary Parker Follett and popularised by Fisher & Ury, Getting to Yes. Logrolling: Pruitt, Negotiation Behavior (1981). Fictional issue ratings; gate lock ~₦35,000.',
+  notes: 'Orange story: commonly attributed to Mary Parker Follett and popularised by Fisher & Ury, Getting to Yes. Logrolling: Pruitt, Negotiation Behavior (1981). Fictional issue ratings; gate lock ~$350.',
 };
 
 export default lesson;

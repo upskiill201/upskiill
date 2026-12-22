@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Two offers, one table',
-  summary: 'Kmer offers 280,000 francs. Njangi Pay offers 300,000. "Easy," says David. "Take the bigger number." Miracle draws a table instead.',
+  summary: 'Cascade offers $2,800. Penny Pay offers $3,000. "Easy," says David. "Take the bigger number." Miracle draws a table instead.',
   minutes: 11,
   outcomes: ['Compare two offers on more than salary', 'Use a simple comparison table', 'Notice what matters to you'],
   learn: [
     {
       kind: 'compare',
       title: 'Two ways to compare',
-      before: { label: 'Bigger number wins', text: 'Kmer: 280,000. Njangi Pay: 300,000. Njangi Pay wins.\n\nFast, but it ignores everything else: who he\'d learn from, the contract, the review date, the commute, what he wants in three years.' },
-      after: { label: 'The whole table', text: 'Pay: Kmer 280k, Njangi 300k.\nLearning: Kmer: he\'d be the only developer. Njangi: a team, and Ngozi as manager.\nContract: Kmer: fixed one year. Njangi: permanent, six-month probation.\nReview: Kmer: none mentioned. Njangi: after probation.\nCommute: Kmer 20 min. Njangi 50 min.\n\nNow he can see what he\'s really choosing between.' },
+      before: { label: 'Bigger number wins', text: 'Cascade: $2,800. Penny Pay: $3,000. Penny Pay wins.\n\nFast, but it ignores everything else: who he\'d learn from, the contract, the review date, the commute, what he wants in three years.' },
+      after: { label: 'The whole table', text: 'Pay: Cascade $2,800, Penny Pay $3,000.\nLearning: Cascade: he\'d be the only developer. Penny Pay: a team, and Naomi as manager.\nContract: Cascade: fixed one year. Penny Pay: permanent, six-month probation.\nReview: Cascade: none mentioned. Penny Pay: after probation.\nCommute: Cascade 20 min. Penny Pay 50 min.\n\nNow he can see what he\'s really choosing between.' },
       notes: [
         'Put both offers in one table, row by row.',
         'Include learning, contract, review date and daily life, not just pay.',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton compares Kmer and Njangi Pay.',
+    scenario: 'Clinton compares Cascade and Penny Pay.',
     items: [
       {
         kind: 'mcq',
@@ -40,8 +40,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Better at Kmer, or at Njangi Pay?',
-        groups: ['Kmer', 'Njangi Pay'],
+        prompt: 'Better at Cascade, or at Penny Pay?',
+        groups: ['Cascade', 'Penny Pay'],
         items: [
           { text: 'Shorter commute', group: 0 },
           { text: 'A team to learn from', group: 1 },
@@ -52,9 +52,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each row to Njangi Pay\'s entry.',
+        prompt: 'Match each row to Penny Pay\'s entry.',
         pairs: [
-          ['Learning', 'A team, and Ngozi as manager'],
+          ['Learning', 'A team, and Naomi as manager'],
           ['Contract', 'Permanent, six-month probation'],
           ['Commute', '50 minutes'],
         ],
@@ -74,9 +74,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the row Clinton forgot.',
-        lines: ['Pay: 280k vs 300k.', 'Commute: 20 vs 50 minutes.', '(no row for learning or contract)'],
+        lines: ['Pay: $2,800 vs $3,000.', 'Commute: 20 vs 50 minutes.', '(no row for learning or contract)'],
         bug: 2,
-        explanation: 'Learning and contract can matter more than 20,000 francs.',
+        explanation: 'Learning and contract can matter more than $200.',
       },
       {
         kind: 'orderLines',
@@ -103,8 +103,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What monthly salary did Kmer offer, in francs? (a number)',
-        answers: ['280000', '280,000', '280 000'],
+        prompt: 'What monthly salary did Cascade offer, in dollars? (a number)',
+        answers: ['2800', '2,800', '$2,800'],
         placeholder: 'A number',
       },
       {

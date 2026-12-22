@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Power without a title',
-  summary: 'On the matatu home, Remi messages Brian: "How do I lead people who don\'t work for me?" Brian sends back a photo of a page from his old intern notebook. "Read this. I learned it the hard way."',
+  summary: 'On the bus home, Remi messages Brian: "How do I lead people who don\'t work for me?" Brian sends back a photo of a page from his old intern notebook. "Read this. I learned it the hard way."',
   minutes: 12,
   outcomes: [
     'Know the five classic sources of power',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The matatu home, reading Brian\'s notebook.',
+    scenario: 'The bus home, reading Brian\'s notebook.',
     items: [
       {
         kind: 'mcq',
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         prompt: 'Remi\'s plan to build power. Which line won\'t work?',
         lines: [
           'Learn the refund process better than anyone.',
-          'Remind people I report to Brian, who reports to Kamau.',
+          'Remind people I report to Brian, who reports to Berg.',
           'Explain it simply, in one page.',
         ],
         bug: 1,

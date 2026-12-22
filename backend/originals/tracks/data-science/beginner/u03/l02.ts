@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'The typical delivery',
-  summary: '3 weeks to Kamau. Remi wants one sentence for Kamau: "A typical delivery travels X km and takes Y days." Zanele finds that "typical" has three answers, and on distance they disagree by 34 km.',
+  summary: '3 weeks to Berg. Remi wants one sentence for Berg: "A typical delivery travels X km and takes Y days." Yuna finds that "typical" has three answers, and on distance they disagree by 34 km.',
   minutes: 11,
   outcomes: [
     'Find the most common value with mode()',
@@ -30,13 +30,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'story',
       beats: [
-        { speaker: 'remi', text: 'So which do I tell Kamau?' },
+        { speaker: 'remi', text: 'So which do I tell Berg?' },
         { speaker: 'zanele', text: 'The median. "Half our deliveries travel under 130 km, and the typical one takes 2 days." The mean would make every trip sound 34 km longer.' },
       ],
     },
   ],
   apply: {
-    scenario: 'One sentence for Kamau.',
+    scenario: 'One sentence for Berg.',
     items: [
       {
         kind: 'writeCode',
@@ -102,8 +102,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'remi',
-        message: 'Kamau likes big numbers. Can\'t I just say the mean, 164.6 km?',
-        prompt: 'Zanele\'s best reply?',
+        message: 'Berg likes big numbers. Can\'t I just say the mean, 164.6 km?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Say the median, 130 km. It\'s what a typical trip really looks like. Mention the long routes separately.' },
           { text: 'Sure, it\'s technically true.', why: 'True, but it paints a picture that\'s 34 km too long.' },

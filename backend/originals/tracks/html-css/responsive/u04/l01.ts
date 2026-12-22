@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Twelve covers in neat rows',
-  summary: 'Kofi now has twelve beats, and Efua has made a cover for each. He wants a gallery: neat rows and neat columns, like a record shop wall. With Flexbox the last row stretches oddly and the columns never quite line up.',
+  summary: 'Niko now has twelve beats, and Emma has made a cover for each. He wants a gallery: neat rows and neat columns, like a record shop wall. With Flexbox the last row stretches oddly and the columns never quite line up.',
   minutes: 11,
   outcomes: ['Explain when Grid fits better than Flexbox', 'Make a grid with display: grid', 'Set columns with grid-template-columns and space them with gap'],
   learn: [
@@ -12,12 +12,12 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Four weeks to uni',
       beats: [
-        { speaker: 'narrator', text: 'Four weeks to uni. Twelve beats, twelve covers. Kofi tries a wrapping flex row: three rows of four, then he deletes one beat and the last row stretches into three huge covers.' },
+        { speaker: 'narrator', text: 'Four weeks to uni. Twelve beats, twelve covers. Niko tries a wrapping flex row: three rows of four, then he deletes one beat and the last row stretches into three huge covers.' },
         { speaker: 'efua', text: 'A gallery should look like a record shop wall. Every cover the same size, rows and columns lined up.' },
         { speaker: 'miracle', text: 'Flexbox thinks in one line at a time. You want rows AND columns. That\'s CSS Grid.' },
       ],
       choice: {
-        prompt: 'How should Kofi build the gallery?',
+        prompt: 'How should Niko build the gallery?',
         options: [
           {
             text: 'Use Grid: display: grid with a set of equal columns, so every cover sits in a column and a row.',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Keep Flexbox and give every cover a fixed width in px.',
-            outcome: 'The columns line up on his laptop, but there\'s an odd gap on the right, and on Ama\'s phone the covers stick out.',
+            outcome: 'The columns line up on his laptop, but there\'s an odd gap on the right, and on Zoe\'s phone the covers stick out.',
           },
           {
             text: 'Put the covers in a table, four per row.',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A record shop wall',
       caption: 'Three equal columns and a 16px gap. The covers fill the grid in order.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }\n  .gallery img { max-width: 100%; border-radius: 8px; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Album cover for Sunrise in Osu">\n  <img src="cover-2.png" alt="Album cover for Jollof Bounce">\n  <img src="cover-3.png" alt="Album cover for Night Bus to Kumasi">\n  <img src="cover-1.png" alt="Album cover for Accra Sunrise Mix">\n  <img src="cover-2.png" alt="Album cover for Harmattan Morning">\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }\n  .gallery img { max-width: 100%; border-radius: 8px; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Album cover for Sunrise in Rio">\n  <img src="cover-2.png" alt="Album cover for Jelly Bounce">\n  <img src="cover-3.png" alt="Album cover for Night Bus to Boulder">\n  <img src="cover-1.png" alt="Album cover for Denver Sunrise Mix">\n  <img src="cover-2.png" alt="Album cover for Misty Morning">\n</section>\n',
       challenge: 'Change it to 1fr 1fr. Now there are two columns, and the fifth cover starts a third row on its own, the same size as the rest.',
     },
     {
@@ -72,8 +72,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the gallery a grid with three equal columns (1fr 1fr 1fr) and a 16px gap',
-        starter: '<style>\n\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Album cover for Sunrise in Osu">\n  <img src="cover-2.png" alt="Album cover for Jollof Bounce">\n</section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Album cover for Sunrise in Osu">\n  <img src="cover-2.png" alt="Album cover for Jollof Bounce">\n</section>\n',
+        starter: '<style>\n\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Album cover for Sunrise in Rio">\n  <img src="cover-2.png" alt="Album cover for Jelly Bounce">\n</section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Album cover for Sunrise in Rio">\n  <img src="cover-2.png" alt="Album cover for Jelly Bounce">\n</section>\n',
         hint: '.gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }',
         checks: [
           { message: 'A grid', dom: { selector: '.gallery', style: 'display', styleValue: 'grid' } },
@@ -152,8 +152,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Change the gallery to two equal columns',
-        starter: '<style>\n  .gallery { display: grid; gap: 16px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Album cover for Sunrise in Osu"><img src="cover-2.png" alt="Album cover for Jollof Bounce"></section>\n',
-        solution: '<style>\n  .gallery { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Album cover for Sunrise in Osu"><img src="cover-2.png" alt="Album cover for Jollof Bounce"></section>\n',
+        starter: '<style>\n  .gallery { display: grid; gap: 16px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Album cover for Sunrise in Rio"><img src="cover-2.png" alt="Album cover for Jelly Bounce"></section>\n',
+        solution: '<style>\n  .gallery { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Album cover for Sunrise in Rio"><img src="cover-2.png" alt="Album cover for Jelly Bounce"></section>\n',
         hint: 'grid-template-columns: 1fr 1fr;',
         checks: [
           { message: 'Columns set', dom: { selector: '.gallery', style: 'grid-template-columns' } },

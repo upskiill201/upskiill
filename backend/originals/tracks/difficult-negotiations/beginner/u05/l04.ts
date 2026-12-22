@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'Pryce has to explain this deal to his finance director. If his story is "I lost", he\'ll find reasons to delay.', replies: ['So what\'s his story?'] },
-        { tey: 'Help him write it: "We got £6,000 off the first quote, and launch support included, worth £4,000. The only team that can make spring." That\'s a good report.', replies: ['Do I say that to him?'] },
-        { tey: 'Put it in your summary email: "Thanks for pushing for a strong package. Including launch support at £42,000 gives you full cover through the spring sale." True, and it helps him.', replies: ['And Kavya wants to celebrate online.'] },
+        { tey: 'Help him write it: "We got $6,000 off the first quote, and launch support included, worth $4,000. The only team that can make spring." That\'s a good report.', replies: ['Do I say that to him?'] },
+        { tey: 'Put it in your summary email: "Thanks for pushing for a strong package. Including launch support at $42,000 gives you full cover through the spring sale." True, and it helps him.', replies: ['And Kavya wants to celebrate online.'] },
         { tey: 'Celebrate privately. A public "we beat procurement!" post is the fastest way to make a client regret signing. Let them feel they did well, because they did.' },
       ],
     },
@@ -53,8 +53,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Saving off the first quote (£6,000) plus included support (£4,000). Total value Pryce can report, in pounds?',
-        answers: ['10000', '10,000', '£10,000'],
+        prompt: 'Saving off the first quote ($6,000) plus included support ($4,000). Total value Pryce can report, in dollars?',
+        answers: ['10000', '10,000', '$10,000'],
         placeholder: 'A number',
       },
       {
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the line to what it gives Pryce.',
         pairs: [
-          ['"£6,000 off the first quote"', 'A saving to report'],
+          ['"$6,000 off the first quote"', 'A saving to report'],
           ['"Support included"', 'Extra value'],
           ['"The only team that can make spring"', 'A reason the choice was right'],
         ],
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in Arjun\'s summary email hurts Pryce\'s face?',
         lines: [
           'Thanks for pushing for a strong package.',
-          '£42,000 includes launch support through spring.',
+          '$42,000 includes launch support through spring.',
           'Glad you finally came round to our price.',
           'Statement of work attached for signature.',
         ],
@@ -110,8 +110,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The package is how many pounds below the £48,000 first quote?',
-        answers: ['6000', '6,000', '£6,000'],
+        prompt: 'The package is how many dollars below the $48,000 first quote?',
+        answers: ['6000', '6,000', '$6,000'],
         placeholder: 'A number',
       },
       {
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     title: 'Face',
     summary: 'In Getting to Yes, Fisher and Ury stress that people need to be able to accept a deal without feeling they\'ve backed down. Helping them save face often matters as much as the numbers.',
   },
-  notes: 'Face-saving: Fisher, Ury & Patton, Getting to Yes ("make it easy for them to agree"); Ury, Getting Past No step 4 "Build them a golden bridge". Fictional: £6,000 saving + £4,000 support value.',
+  notes: 'Face-saving: Fisher, Ury & Patton, Getting to Yes ("make it easy for them to agree"); Ury, Getting Past No step 4 "Build them a golden bridge". Fictional: $6,000 saving + $4,000 support value.',
 };
 
 export default lesson;

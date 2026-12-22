@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14. Story beat: Ama's reading test. */
+/** Chapter 4 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14. Story beat: Zoe's reading test. */
 const lesson: OriginalLesson = {
   key: 'l15',
-  title: 'Checkpoint: Ama\'s reading test',
-  summary: 'Ama reads Kofi\'s story paragraph out loud, timing herself. Last week she gave up halfway. This week: one accent, a calm font, room between the lines. She reaches the end. Now it\'s your turn to prove it stuck.',
+  title: 'Checkpoint: Zoe\'s reading test',
+  summary: 'Zoe reads Niko\'s story paragraph out loud, timing herself. Last week she gave up halfway. This week: one accent, a calm font, room between the lines. She reaches the end. Now it\'s your turn to prove it stuck.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use colour on purpose', 'Style text size, weight, alignment and spacing', 'Predict which rule wins and set fonts with fallbacks'],
@@ -21,13 +21,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint 3: Ama\'s reading test.',
+    scenario: 'Checkpoint 3: Zoe\'s reading test.',
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Make Ama\'s paragraph easy to read: Verdana with a sans-serif fallback, and a line-height of 1.6',
-        starter: '<style>\n  p {\n\n  }\n</style>\n<p>Kofi makes beats on his phone in Accra. This page is where they live now.</p>\n',
-        solution: '<style>\n  p {\n    font-family: Verdana, sans-serif;\n    line-height: 1.6;\n  }\n</style>\n<p>Kofi makes beats on his phone in Accra. This page is where they live now.</p>\n',
+        prompt: 'Make Zoe\'s paragraph easy to read: Verdana with a sans-serif fallback, and a line-height of 1.6',
+        starter: '<style>\n  p {\n\n  }\n</style>\n<p>Niko makes beats on his phone in Denver. This page is where they live now.</p>\n',
+        solution: '<style>\n  p {\n    font-family: Verdana, sans-serif;\n    line-height: 1.6;\n  }\n</style>\n<p>Niko makes beats on his phone in Denver. This page is where they live now.</p>\n',
         hint: 'font-family: Verdana, sans-serif; and line-height: 1.6;',
         checks: [
           { message: 'Verdana with a fallback', dom: { selector: 'p', style: 'font-family', styleValue: 'Verdana, sans-serif' } },
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the line Ama would complain about.',
+        prompt: 'Tap the line Zoe would complain about.',
         language: 'css',
         lines: ['h1 { text-align: center; }', 'p { text-align: center; }', 'p { line-height: 1.6; }'],
         bug: 1,

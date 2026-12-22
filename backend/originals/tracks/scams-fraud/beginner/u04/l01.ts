@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 1. Story with a choice: easy £500. */
+/** Chapter 4 · Lesson 1. Story with a choice: easy $500. */
 const lesson: OriginalLesson = {
   key: 'l01',
-  title: 'Easy £500',
-  summary: '"Just let some money go through your account for a day. You keep £500." Jayden\'s 17, saving for a car, and it sounds like nobody gets hurt. What should he do?',
+  title: 'Easy $500',
+  summary: '"Just let some money go through your account for a day. You keep $500." Jayden\'s 17, saving for a car, and it sounds like nobody gets hurt. What should he do?',
   minutes: 12,
   outcomes: [
     'Recognise money-mule recruitment',
@@ -16,15 +16,15 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The DM',
       beats: [
-        { speaker: 'narrator', text: 'The message: "Easy £500 bro. Someone sends £3,000 to your account, you send £2,500 on to my mate, keep the rest. 10 mins. Tyler\'s done it twice."' },
+        { speaker: 'narrator', text: 'The message: "Easy $500 bro. Someone sends $3,000 to your account, you send $2,500 on to my mate, keep the rest. 10 mins. Tyler\'s done it twice."' },
         { speaker: 'jayden', text: 'It\'s not stealing. It\'s their money. I\'m just... moving it.' },
-        { speaker: 'grace', text: 'Love, whose money do you think the £3,000 is?' },
+        { speaker: 'grace', text: 'Love, whose money do you think the $3,000 is?' },
         { speaker: 'tey', text: 'Money that needs to "pass through" a stranger\'s account is almost always stolen, often from scam victims like the ones in Grace\'s file. What should Jayden do?' },
       ],
       choice: {
         prompt: 'What should Jayden do?',
         options: [
-          { text: 'Do it just once; £500 is a lot and it\'s only ten minutes.', outcome: 'Once is enough. He\'d be a "money mule": moving criminal money. His account could be closed, he could get a fraud marker that makes banking and borrowing hard for years, and he could be prosecuted.' },
+          { text: 'Do it just once; $500 is a lot and it\'s only ten minutes.', outcome: 'Once is enough. He\'d be a "money mule": moving criminal money. His account could be closed, he could get a fraud marker that makes banking and borrowing hard for years, and he could be prosecuted.' },
           { text: 'Say no, block the person, keep the messages, and tell his mum and the bank or police, so they can stop it reaching others.', outcome: 'Yes. Saying no protects him; reporting protects others, maybe even Tyler. Jayden screenshots the DM and blocks.', best: true },
           { text: 'Ask the person to promise it\'s legal first.', outcome: 'Of course they\'ll promise. Real jobs never need to pass money through your personal account.' },
         ],
@@ -51,8 +51,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '£3,000 in, £2,500 out. How much would Jayden "keep"?',
-        answers: ['500', '£500'],
+        prompt: '$3,000 in, $2,500 out. How much would Jayden "keep"?',
+        answers: ['500', '$500'],
         placeholder: 'A number',
       },
       {
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Bank account closed', group: 0 },
           { text: 'A fraud marker for years', group: 0 },
-          { text: 'A guaranteed £500 forever', group: 1 },
+          { text: 'A guaranteed $500 forever', group: 1 },
           { text: 'Possible prosecution', group: 0 },
         ],
       },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each line of the DM to its trick.',
         pairs: [
-          ['"Easy £500"', 'Tempting reward'],
+          ['"Easy $500"', 'Tempting reward'],
           ['"10 mins"', 'Makes it feel small'],
           ['"Tyler\'s done it twice"', 'Social proof'],
         ],

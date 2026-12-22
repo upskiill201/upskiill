@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'When it\'s your friend',
-  summary: 'The Yaoundé lab says no to David\'s research internship. He calls Clinton, very quiet. Clinton has just learned everything about rejection, and he\'s dying to tell David all of it, right now.',
+  summary: 'The Seattle lab says no to David\'s research internship. He calls Clinton, very quiet. Clinton has just learned everything about rejection, and he\'s dying to tell David all of it, right now.',
   minutes: 11,
   outcomes: ['Support a friend after a rejection', 'Listen before giving advice', 'Offer specific help'],
   learn: [
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Next time a friend shares bad news, ask: "Do you want to talk about it, or do you want to be distracted?"',
   },
-  notes: 'David (shared cast) applied to the Yaoundé lab in Ch2 l04. Listening before advising is common supportive-communication guidance.',
+  notes: 'David (shared cast) applied to the Seattle lab in Ch2 l04. Listening before advising is common supportive-communication guidance.',
 };
 
 export default lesson;

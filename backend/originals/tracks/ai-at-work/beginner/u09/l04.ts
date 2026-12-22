@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       text: 'C very upset, shops lost sales. Refund fees for the day - agreed. Visits to all shops - T to do. Bank alert?? A to check w/ bank. Maybe a text to shops, C to think. Update Thurs.',
       hotspots: [
         { phrase: 'Refund fees for the day - agreed', note: 'A decision. The AI should list it as decided, not as an idea.' },
-        { phrase: 'T to do', note: 'An owner (Tolu), but no date. Ask: by when?' },
+        { phrase: 'T to do', note: 'An owner (Toni), but no date. Ask: by when?' },
         { phrase: 'Bank alert??', note: 'Two question marks: not decided yet. Ada is checking, so it\'s an action to investigate, not a promise.' },
         { phrase: 'Maybe a text to shops, C to think', note: 'An open question owned by Carmen. Not an action for Ada\'s team yet.' },
         { phrase: 'Update Thurs', note: 'Who sends it, and at what time? Fill the gap before sending.' },
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         groups: ['Decision', 'Action', 'Open question'],
         items: [
           { text: 'Refund fees for the day', group: 0 },
-          { text: 'Tolu visits all shops', group: 1 },
+          { text: 'Toni visits all shops', group: 1 },
           { text: 'Maybe a text to shops', group: 2 },
           { text: 'Ada checks bank alert options', group: 1 },
         ],
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which item did the AI get wrong?',
         lines: [
           'Decision: refund fees for Monday',
-          'Action: Tolu visits all shops (date missing)',
+          'Action: Toni visits all shops (date missing)',
           'Decision: we will set up a bank alert',
           'Open question: text message to shops (Carmen)',
         ],
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: '"Visits to all shops - T to do". What\'s missing?',
         options: [
-          { text: 'An owner', why: 'T is Tolu.' },
+          { text: 'An owner', why: 'T is Toni.' },
           { text: 'A date' },
           { text: 'Nothing', why: 'There\'s no date.' },
         ],
@@ -102,14 +102,14 @@ const lesson: OriginalLesson = {
         prompt: 'Match the note to what it really is.',
         pairs: [
           ['"agreed"', 'A decision'],
-          ['"T to do"', 'An action for Tolu'],
+          ['"T to do"', 'An action for Toni'],
           ['"C to think"', 'An open question for Carmen'],
         ],
       },
       {
         kind: 'tapBuild',
-        prompt: 'Fix Tolu\'s action.',
-        tiles: ['Tolu:', 'visit', 'all', 'shops', 'by', 'Friday'],
+        prompt: 'Fix Toni\'s action.',
+        tiles: ['Toni:', 'visit', 'all', 'shops', 'by', 'Friday'],
         distractors: ['maybe'],
       },
       {
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
         prompt: 'Fill the gap from memory, or ask someone?',
         groups: ['From memory', 'Ask someone'],
         items: [
-          { text: 'Tolu agreed Friday on the call', group: 0 },
+          { text: 'Toni agreed Friday on the call', group: 0 },
           { text: 'Whether Carmen wants a text', group: 1 },
           { text: 'Ada said she\'d send Thursday\'s update', group: 0 },
           { text: 'What the bank can offer', group: 1 },

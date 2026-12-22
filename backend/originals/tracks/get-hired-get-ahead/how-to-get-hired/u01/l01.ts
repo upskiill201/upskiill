@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The job that was never posted',
-  summary: 'Clinton\'s interview at Njangi Pay is six weeks away, and he refreshes job sites every night. Then Miracle mentions that her team hired three graduates last year, and not one of those jobs was ever advertised.',
+  summary: 'Clinton\'s interview at Penny Pay is six weeks away, and he refreshes job sites every night. Then Miracle mentions that her team hired three graduates last year, and not one of those jobs was ever advertised.',
   minutes: 11,
   outcomes: ['Explain why many jobs are filled before they\'re posted', 'Stop relying on job boards alone', 'Choose a first step into the hidden job market'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Refresh, refresh, refresh',
       beats: [
-        { speaker: 'narrator', text: 'Three months to graduation. Clinton\'s interview at Njangi Pay is six weeks away, and he\'s nervous about putting everything on one company. Every night he refreshes three job sites. Same twelve adverts. Same twelve "Easy Apply" buttons.' },
+        { speaker: 'narrator', text: 'Three months to graduation. Clinton\'s interview at Penny Pay is six weeks away, and he\'s nervous about putting everything on one company. Every night he refreshes three job sites. Same twelve adverts. Same twelve "Easy Apply" buttons.' },
         { speaker: 'miracle', text: 'Can I tell you something? Last year my team at Afiya hired three graduates. None of those roles were ever posted online.' },
         { speaker: 'clinton', text: 'Then how did people even apply?' },
         { speaker: 'miracle', text: 'One was a speaker at a meet-up I went to. One messaged me after my LinkedIn post about clinics. One was recommended by a colleague. By the time a job gets advertised, someone often already has a head start.' },
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Keep a few good applications going, but spend most evenings talking to people in fintech.',
-            outcome: 'Within two weeks he\'s had three conversations, and one of them points him to a part-time role at a Douala start-up that was never advertised. This chapter is how.',
+            outcome: 'Within two weeks he\'s had three conversations, and one of them points him to a part-time role at a Portland start-up that was never advertised. This chapter is how.',
             best: true,
           },
           {
@@ -31,8 +31,8 @@ const lesson: OriginalLesson = {
             outcome: 'Same twelve adverts, refreshed faster. Hundreds of other graduates are refreshing them too.',
           },
           {
-            text: 'Wait for Njangi Pay; there\'s no point looking elsewhere.',
-            outcome: 'If Njangi Pay says no, he starts from zero with weeks to graduation. A second door is always worth opening.',
+            text: 'Wait for Penny Pay; there\'s no point looking elsewhere.',
+            outcome: 'If Penny Pay says no, he starts from zero with weeks to graduation. A second door is always worth opening.',
           },
         ],
       },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'True, I\'ll stick to job boards.', why: 'He knows more people than he thinks. This chapter shows how.' },
           { text: 'I\'ll pay someone to get me in.', why: 'Never pay for a job. Talk to people instead.' },
-          { text: 'I know more people than I think: meet-up speakers, Mrs Ewane, Miracle. I\'ll start there.' },
+          { text: 'I know more people than I think: meet-up speakers, Mrs Evans, Miracle. I\'ll start there.' },
         ],
         answer: 2,
       },
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'One thoughtful message to a meet-up speaker', group: 0 },
           { text: 'Refreshing the same job site 40 times', group: 1 },
-          { text: 'Asking Mrs Ewane who she knows in fintech', group: 0 },
+          { text: 'Asking Mrs Evans who she knows in fintech', group: 0 },
           { text: 'Applying to everything with one generic CV', group: 1 },
         ],
       },

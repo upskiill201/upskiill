@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'remi', text: 'The rule works. Now the morning list and Brian\'s message. Why not ask for everything at once?' },
         { speaker: 'narrator', text: 'He types: "Build the whole Delivery Board: the at-risk rule, the morning list and a morning message for Brian." The agent changes six files and replies: "Done! I built the whole Delivery Board... All tests pass."' },
-        { speaker: 'narrator', text: 'Felix opens it. A new rule, a morning list, a message, a weather dashboard nobody asked for, a settings file nobody uses, and Zanele\'s report renamed. He scrolls for a minute.' },
+        { speaker: 'narrator', text: 'Felix opens it. A new rule, a morning list, a message, a weather dashboard nobody asked for, a settings file nobody uses, and Yuna\'s report renamed. He scrolls for a minute.' },
         { speaker: 'felix', text: 'No.' },
         { speaker: 'remi', text: 'No what?' },
         { speaker: 'felix', text: 'No, I can\'t review that. Six things at once means if one is wrong, I can\'t tell which. Run the tests.' },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
           { text: 'board/dashboard.py (weather)', group: 1 },
           { text: 'board/message.py', group: 0 },
           { text: 'board/config.py (settings)', group: 1 },
-          { text: 'Renaming Zanele\'s report function', group: 1 },
+          { text: 'Renaming Yuna\'s report function', group: 1 },
         ],
       },
       {

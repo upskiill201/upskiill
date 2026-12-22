@@ -12,12 +12,12 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Stand 14',
       beats: [
-        { speaker: 'narrator', text: 'University of Buea, the main hall. Careers fair day. Eight months until graduation. Clinton has been circling stand 14 for twenty minutes: Njangi Pay, the Douala fintech everyone wants to work for.' },
-        { speaker: 'narrator', text: 'He finally walks up. The recruiter, Brenda Fon, looks up from her laptop and smiles.' },
+        { speaker: 'narrator', text: 'University of Eugene, the main hall. Careers fair day. Eight months until graduation. Clinton has been circling stand 14 for twenty minutes: Penny Pay, the Portland fintech everyone wants to work for.' },
+        { speaker: 'narrator', text: 'He finally walks up. The recruiter, Brenda Ford, looks up from her laptop and smiles.' },
         { speaker: 'brenda', text: 'Hi! Final year? Great. So, what can you do?' },
         { speaker: 'clinton', text: 'Well, I don\'t have any experience yet. I mean, I haven\'t done an internship. But I\'m a fast learner!' },
         { speaker: 'narrator', text: 'Brenda nods politely, hands him a leaflet, and turns to the next student. The whole conversation took fifteen seconds.' },
-        { speaker: 'narrator', text: 'That night, Clinton video-calls Miracle in Lagos. She leads a team at Afiya now, and she hires people.' },
+        { speaker: 'narrator', text: 'That night, Clinton video-calls Miracle in Boston. She leads a team at Afiya now, and she hires people.' },
         { speaker: 'miracle', text: 'Clinton. You run a tech meet-up with forty people. You organise the football fixtures for the whole faculty. You run a WhatsApp group of 300 students without it turning into chaos. And you told her you have NO experience?' },
       ],
       choice: {
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which careers-fair answer would Brenda remember?',
         options: [
           { text: '"I\'m hardworking and passionate."', why: 'Everyone says this. No proof, nothing to remember.' },
-          { text: '"I keep our 300-student WhatsApp group running without chaos, and I\'d love to do that kind of organising at Njangi Pay."' },
+          { text: '"I keep our 300-student WhatsApp group running without chaos, and I\'d love to do that kind of organising at Penny Pay."' },
           { text: '"I\'m not sure, what do you need?"', why: 'Puts the work on her. Bring one example.' },
         ],
         answer: 1,
@@ -157,7 +157,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Ask one friend or family member: "What do you think I\'m good at?" Write down exactly what they say. You\'ll use it in lesson 4.',
   },
-  notes: 'Clinton, Miracle, David and Kofi are shared cast (CAST.md). Clinton is 21, final-year Computer Science at the University of Buea (three-year bachelor). Brenda Fon (Njangi Pay recruiter) and Njangi Pay (fictional Douala fintech; a njangi is a Cameroonian rotating savings group) are new and course-only. Miracle leads a team at Afiya by now (How to Motivate a Team).',
+  notes: 'Clinton, Miracle, David and Niko are shared cast (CAST.md). Clinton is 21, final-year Computer Science at the University of Eugene (three-year bachelor). Brenda Ford (Penny Pay recruiter) and Penny Pay (fictional Portland fintech; a savings club is a local rotating savings group) are new and course-only. Miracle leads a team at Afiya by now (How to Motivate a Team).',
 };
 
 export default lesson;

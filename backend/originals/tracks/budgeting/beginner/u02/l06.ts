@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 2 · Lesson 6. Card deck: what instant loans really cost. */
 const lesson: OriginalLesson = {
   key: 'l06',
-  title: 'What GH₵500 in 5 minutes really costs',
-  summary: 'Kofi didn\'t tap the ad. But what if he had? Tey opens the small print and works out what "easy money" really costs, in cedis and in next month.',
+  title: 'What $500 in 5 minutes really costs',
+  summary: 'Niko didn\'t tap the ad. But what if he had? Tey opens the small print and works out what "easy money" really costs, in dollars and in next month.',
   minutes: 12,
   outcomes: [
     'Work out the total cost of a short loan',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Let\'s read the small print of an ad like Kofi\'s. The numbers here are made up, but they\'re typical of short, fast loans in many countries.</p><p><strong>Borrow GH₵500. Repay GH₵600 in 30 days.</strong></p><p>The cost of borrowing is GH₵100. That\'s <strong>20% for one month</strong>.</p>',
+      html: '<p>Let\'s read the small print of an ad like Niko\'s. The numbers here are made up, but they\'re typical of short, fast loans in many countries.</p><p><strong>Borrow $500. Repay $600 in 30 days.</strong></p><p>The cost of borrowing is $100. That\'s <strong>20% for one month</strong>.</p>',
     },
     {
       kind: 'text',
@@ -22,12 +22,12 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Trap 1: the rollover.</strong> On the 1st, Kofi repays GH₵600 out of GH₵1,500. Now he has GH₵900 for a month that needs about GH₵1,500. Short again by day 12, he borrows again. That loop is how small loans become long debts.</p><p><strong>Trap 2: late fees.</strong> Miss the date and extra charges are added, often daily.</p><p><strong>Trap 3: your contacts.</strong> Some apps ask for access to your contacts and photos. Some lenders have used it to message friends and family about a debt. Never give a loan app more access than it truly needs.</p>',
+      html: '<p><strong>Trap 1: the rollover.</strong> On the 1st, Niko repays $600 out of $1,500. Now he has $900 for a month that needs about $1,500. Short again by day 12, he borrows again. That loop is how small loans become long debts.</p><p><strong>Trap 2: late fees.</strong> Miss the date and extra charges are added, often daily.</p><p><strong>Trap 3: your contacts.</strong> Some apps ask for access to your contacts and photos. Some lenders have used it to message friends and family about a debt. Never give a loan app more access than it truly needs.</p>',
     },
     {
       kind: 'check',
-      question: 'Borrow GH₵500, repay GH₵600. What is the cost of borrowing?',
-      options: ['GH₵100', 'GH₵600', 'GH₵500'],
+      question: 'Borrow $500, repay $600. What is the cost of borrowing?',
+      options: ['$100', '$600', '$500'],
       answer: 0,
       explanation: 'Cost = what you repay − what you got. 600 − 500 = 100.',
     },
@@ -42,17 +42,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Borrow GH₵300, repay GH₵360. What is the cost of borrowing?',
-        answers: ['60', 'GH₵60', '60 cedis'],
+        prompt: 'Borrow $300, repay $360. What is the cost of borrowing?',
+        answers: ['60', '$60'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'GH₵60 on a GH₵300 loan for one month is what percent?',
+        prompt: '$60 on a $300 loan for one month is what percent?',
         options: [
           { text: '6%', why: '60 ÷ 300 = 0.2, which is 20%.' },
           { text: '20%' },
-          { text: '60%', why: '60 is the amount in cedis, not the percent.' },
+          { text: '60%', why: '60 is the amount in dollars, not the percent.' },
         ],
         answer: 1,
       },
@@ -68,11 +68,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi repays GH₵600 out of his GH₵1,500 on the 1st. How much is left for the month?',
+        prompt: 'Niko repays $600 out of his $1,500 on the 1st. How much is left for the month?',
         options: [
-          { text: 'GH₵1,400', why: 'He repays 600, not 100.' },
-          { text: 'GH₵1,100', why: '1,500 − 600 = 900.' },
-          { text: 'GH₵900' },
+          { text: '$1,400', why: 'He repays 600, not 100.' },
+          { text: '$1,100', why: '1,500 − 600 = 900.' },
+          { text: '$900' },
         ],
         answer: 2,
       },
@@ -92,10 +92,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'I use those apps all the time. Small fee, no wahala.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Do you know what you\'ve paid in fees this year? Let\'s add it up.' },
-          { text: 'Nice, send me the link.', why: 'Kofi just did the maths. "Small fee" was 20% a month.' },
+          { text: 'Nice, send me the link.', why: 'Niko just did the maths. "Small fee" was 20% a month.' },
           { text: 'You\'re stupid for using them.', why: 'Insults close the conversation. Questions open it.' },
         ],
         answer: 0,
@@ -115,12 +115,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line is the dangerous assumption?',
         lines: [
-          'The loan costs GH₵100 for a month.',
+          'The loan costs $100 for a month.',
           'I\'ll repay it from next month\'s allowance.',
           'Next month I\'ll naturally spend less.',
         ],
         bug: 2,
-        fix: 'Next month I\'ll have GH₵900, so I need a plan for far less than usual.',
+        fix: 'Next month I\'ll have $900, so I need a plan for far less than usual.',
         explanation: 'Nothing changes "naturally". Less money plus the same habits means borrowing again.',
       },
       {

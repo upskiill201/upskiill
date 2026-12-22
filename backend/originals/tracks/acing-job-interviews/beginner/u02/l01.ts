@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"What do you know about us?"',
-  summary: 'Monday night. Mtaa Labs interview tomorrow at 10. Ada asks one question: "What does Mtaa Labs actually do?" Remi realises he\'s never opened their app.',
+  summary: 'Monday night. Block Labs interview tomorrow at 10. Ada asks one question: "What does Block Labs actually do?" Remi realises he\'s never opened their app.',
   minutes: 11,
   outcomes: [
     'See why research changes an interview',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday, 9 p.m.',
       beats: [
-        { speaker: 'ada', text: 'Quick test. What does Mtaa Labs do, who uses it, and why do you want to work there?' },
+        { speaker: 'ada', text: 'Quick test. What does Block Labs do, who uses it, and why do you want to work there?' },
         { speaker: 'remi', text: 'They do... delivery tracking? For shops? And I want to work there because it\'s a startup.' },
         { speaker: 'ada', text: 'Every startup is a startup. Have you used the app? Read the job ad properly? Looked up who\'s interviewing you?' },
         { speaker: 'narrator', text: 'Remi opens the job ad for the first time since he applied. Half of it he doesn\'t remember reading.' },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At what time is the Mtaa Labs interview? (e.g. 10 am)',
+        prompt: 'At what time is the Block Labs interview? (e.g. 10 am)',
         answers: ['10', '10 am', '10am', '10 a.m.', '10:00'],
         placeholder: 'A time',
       },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in Remi\'s evening plan is a mistake?',
         lines: [
-          'Download and use the Mtaa Labs app.',
+          'Download and use the Block Labs app.',
           'Read the job ad line by line.',
           'Stay up until 4 a.m. revising everything.',
           'Write three questions to ask them.',

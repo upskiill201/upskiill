@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The 45-minute question',
       beats: [
-        { speaker: 'narrator', text: 'Friday, 2:15. Lucía: "Before my 3pm call: do we need a local company to operate in Ghana? Yes or no."' },
+        { speaker: 'narrator', text: 'Friday, 2:15. Lucía: "Before my 3pm call: do we need a local company to operate in Jamaica? Yes or no."' },
         { speaker: 'ada', text: 'Five minutes with the AI to understand the options. Then straight to the regulator\'s site.' },
         { speaker: 'narrator', text: '2:40. She finds the official guidance, reads the relevant section, and writes a three-line answer.' },
         { speaker: 'ada', text: 'Likely yes, based on the regulator\'s guidance (link). I haven\'t confirmed with a lawyer, so treat it as "probably", not final.' },
@@ -96,8 +96,8 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which 5-minute AI request is best on a deadline?',
         options: [
-          { text: 'Do we need a local company in Ghana?', why: 'Gets an answer to check, but not the map.' },
-          { text: 'In plain words: what are the usual ways a foreign payments company can operate in Ghana, and which official body\'s guidance decides it?' },
+          { text: 'Do we need a local company in Jamaica?', why: 'Gets an answer to check, but not the map.' },
+          { text: 'In plain words: what are the usual ways a foreign payments company can operate in Jamaica, and which official body\'s guidance decides it?' },
           { text: 'Write a full legal report.', why: 'No time, and not reliable as law.' },
         ],
         answer: 1,

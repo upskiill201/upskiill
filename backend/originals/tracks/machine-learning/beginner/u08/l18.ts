@@ -7,7 +7,7 @@ const FIT = IMPORTS + PIPE_IMPORTS + DATA + MONDAY + SPLIT + F6 + PIPE8 + 'model
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Reading a pipeline',
-  summary: 'A fitted pipeline keeps everything it learned: fill values, averages, weights. Miracle asks Halima to read v0.8 back to her before it ships. Tap through what each part says.',
+  summary: 'A fitted pipeline keeps everything it learned: fill values, averages, weights. Miracle asks Yasmin to read v0.8 back to her before it ships. Tap through what each part says.',
   minutes: 12,
   outcomes: [
     'Read what each fitted step learned',
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'Read v0.8 back to me in one sentence.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Fill blank distances with 10 km, scale, then score: past misses push risk up most, a reminder pulls it down, rain and Mondays add a little.' },
           { text: 'It\'s a pipeline.', why: 'Say what it learned.' },
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Could you explain v0.8 to Bisi in two sentences? Try it.',
+    prompt: 'Could you explain v0.8 to Beth in two sentences? Try it.',
     starters: ['v0.8...'],
   },
   deepen: {

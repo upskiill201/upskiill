@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'myth',
       statements: [
         { text: 'Accessibility is only for blind people.', isFact: false, explain: 'It helps people with many disabilities: low vision, deafness, motor and cognitive disabilities, and anyone in a tough situation.' },
-        { text: 'Accessible sites have to be plain and ugly.', isFact: false, explain: 'Mensah Beats is colourful and lively, and accessible. Good structure and contrast are invisible to most people.' },
+        { text: 'Accessible sites have to be plain and ugly.', isFact: false, explain: 'Mendes Beats is colourful and lively, and accessible. Good structure and contrast are invisible to most people.' },
         { text: 'It\'s cheapest to build it in from the start.', isFact: true, explain: 'Using the right elements from day one costs almost nothing. Fixing a finished site costs much more.' },
         { text: 'A perfect automated score means the site is fully accessible.', isFact: false, explain: 'Tools catch only some problems. Keyboard, zoom and screen reader tests, and real users, find the rest.' },
         { text: 'Adding ARIA everywhere makes a site more accessible.', isFact: false, explain: 'Unneeded ARIA can make things worse. Use real HTML first; ARIA only to fill gaps.' },
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Lively and accessible',
       caption: 'Colour, a big name, a bold button, and all of it accessible: contrast passes, the link has a name, the structure is clear.',
-      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  main { padding: 24px; }\n  h1 { font-family: Georgia, serif; font-size: 3rem; color: #FF9600; margin: 0; }\n  .button { display: inline-block; margin-top: 16px; padding: 12px 20px; background-color: #FFC83D; color: #14213D; border-radius: 8px; }\n  :focus-visible { outline: 3px solid #FFF6E5; outline-offset: 3px; }\n</style>\n<main>\n  <h1>Mensah Beats</h1>\n  <p>Beats from Accra, made late at night.</p>\n  <a class="button" href="#book">Book Kofi for your event</a>\n</main>\n',
+      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  main { padding: 24px; }\n  h1 { font-family: Georgia, serif; font-size: 3rem; color: #FF9600; margin: 0; }\n  .button { display: inline-block; margin-top: 16px; padding: 12px 20px; background-color: #FFC83D; color: #14213D; border-radius: 8px; }\n  :focus-visible { outline: 3px solid #FFF6E5; outline-offset: 3px; }\n</style>\n<main>\n  <h1>Mendes Beats</h1>\n  <p>Beats from Denver, made late at night.</p>\n  <a class="button" href="#book">Book Niko for your event</a>\n</main>\n',
       challenge: 'Find one thing on this page that makes it accessible, and one that makes it lively.',
     },
   ],
@@ -53,8 +53,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Lively and accessible: give the button a visible keyboard focus outline, :focus-visible with outline 3px solid #FFF6E5',
-        starter: '<style>\n  .button { background-color: #FFC83D; color: #14213D; padding: 12px 20px; }\n\n</style>\n<a class="button" href="#book">Book Kofi for your event</a>\n',
-        solution: '<style>\n  .button { background-color: #FFC83D; color: #14213D; padding: 12px 20px; }\n  .button:focus-visible { outline: 3px solid #FFF6E5; }\n</style>\n<a class="button" href="#book">Book Kofi for your event</a>\n',
+        starter: '<style>\n  .button { background-color: #FFC83D; color: #14213D; padding: 12px 20px; }\n\n</style>\n<a class="button" href="#book">Book Niko for your event</a>\n',
+        solution: '<style>\n  .button { background-color: #FFC83D; color: #14213D; padding: 12px 20px; }\n  .button:focus-visible { outline: 3px solid #FFF6E5; }\n</style>\n<a class="button" href="#book">Book Niko for your event</a>\n',
         hint: '.button:focus-visible { outline: 3px solid #FFF6E5; }',
         checks: [
           { message: 'A focus style', codeIncludes: ':focus-visible' },

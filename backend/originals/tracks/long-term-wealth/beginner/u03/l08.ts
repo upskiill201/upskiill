@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'I\'ll wait until prices are at the bottom, then invest.',
-        prompt: 'Folake\'s best reply?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'Smart, wait.', why: 'Waiting can last forever.' },
           { text: 'Put everything in today.', why: 'Regular amounts reduce the timing worry.' },
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Folake says she waited for the perfect moment in 2004. If it\'s now 2026, how many years ago was that?',
+        prompt: 'Freya says she waited for the perfect moment in 2004. If it\'s now 2026, how many years ago was that?',
         answers: ['22', 'twenty-two'],
         placeholder: 'A number',
       },
@@ -161,7 +161,7 @@ const lesson: OriginalLesson = {
     title: 'The behaviour gap',
     summary: 'Research firms that study investor behaviour have repeatedly found that the average investor earns less than the funds they invest in, largely because of buying after rises and selling after falls. The fix is boring: a steady monthly amount, left alone.',
   },
-  notes: 'Fee drag: e.g. 2% extra over 30 years reduces terminal value substantially (≈ 45% at 7% gross); stated qualitatively. Behaviour gap: e.g. DALBAR QAIB, Morningstar "Mind the Gap"; stated qualitatively. Chidi per CAST. Year 2026 per current date.',
+  notes: 'Fee drag: e.g. 2% extra over 30 years reduces terminal value substantially (≈ 45% at 7% gross); stated qualitatively. Behaviour gap: e.g. DALBAR QAIB, Morningstar "Mind the Gap"; stated qualitatively. Cyrus per CAST. Year 2026 per current date.',
 };
 
 export default lesson;

@@ -4,18 +4,18 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Why is the picture broken?',
-  summary: 'Kofi tidies his files into folders, and every picture on his page turns into a broken icon. The pictures are fine. The paths aren\'t. Here\'s how the browser finds a file, and the four reasons it can\'t.',
+  summary: 'Niko tidies his files into folders, and every picture on his page turns into a broken icon. The pictures are fine. The paths aren\'t. Here\'s how the browser finds a file, and the four reasons it can\'t.',
   minutes: 12,
   outcomes: ['Write a path to a file in a folder', 'Find why a picture is broken', 'Name files so they never break'],
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>A website is a folder of files.</strong> Kofi\'s site has <code>index.html</code>, and next to it a folder called <code>images</code> with his covers inside. The <code>src</code> is a <strong>path</strong>: directions from the page to the file.</p>',
+      html: '<p><strong>A website is a folder of files.</strong> Niko\'s site has <code>index.html</code>, and next to it a folder called <code>images</code> with his covers inside. The <code>src</code> is a <strong>path</strong>: directions from the page to the file.</p>',
     },
     {
       kind: 'code',
       language: 'html',
-      code: '<img src="images/cover-1.png" alt="Album cover for Sunrise in Osu">',
+      code: '<img src="images/cover-1.png" alt="Album cover for Sunrise in Rio">',
       caption: '"Go into the images folder, then find cover-1.png." The slash separates folder from file.',
     },
     {
@@ -30,13 +30,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Spot the broken picture',
-      caption: 'Kofi\'s pictures live in an images folder. One path is right. One is missing the folder, so the browser shows a broken picture and the alt text instead.',
-      code: '<img src="images/cover-1.png" alt="Album cover for Sunrise in Osu" width="150" height="150">\n<img src="images/cover2.png" alt="Album cover for Jollof Bounce" width="150" height="150">\n',
+      caption: 'Niko\'s pictures live in an images folder. One path is right. One is missing the folder, so the browser shows a broken picture and the alt text instead.',
+      code: '<img src="images/cover-1.png" alt="Album cover for Sunrise in Rio" width="150" height="150">\n<img src="images/cover2.png" alt="Album cover for Jelly Bounce" width="150" height="150">\n',
       challenge: 'Fix the second path: the file is called cover-2.png.',
     },
   ],
   apply: {
-    scenario: 'Kofi\'s pictures moved into an images folder.',
+    scenario: 'Niko\'s pictures moved into an images folder.',
     items: [
       {
         kind: 'mcq',
@@ -51,8 +51,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'The cover moved into the images folder. Fix the path to images/cover-1.png',
-        starter: '<img src="cover-1.png" alt="Album cover for Sunrise in Osu">\n',
-        solution: '<img src="images/cover-1.png" alt="Album cover for Sunrise in Osu">\n',
+        starter: '<img src="cover-1.png" alt="Album cover for Sunrise in Rio">\n',
+        solution: '<img src="images/cover-1.png" alt="Album cover for Sunrise in Rio">\n',
         hint: 'Put images/ in front of the file name.',
         checks: [{ message: 'The path goes into the images folder', dom: { selector: 'img', attr: 'src', attrValue: 'images/cover-1.png' } }],
       },
@@ -70,9 +70,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'The files are images/cover-1.png, images/cover-2.png and images/cover-3.png. Tap the broken one.',
         language: 'html',
-        lines: ['<img src="images/cover-1.png" alt="Sunrise in Osu cover">', '<img src="images/cover-2.png" alt="Jollof Bounce cover">', '<img src="images/cover-3.jpg" alt="Night Bus to Kumasi cover">'],
+        lines: ['<img src="images/cover-1.png" alt="Sunrise in Rio cover">', '<img src="images/cover-2.png" alt="Jelly Bounce cover">', '<img src="images/cover-3.jpg" alt="Night Bus to Boulder cover">'],
         bug: 2,
-        fix: '<img src="images/cover-3.png" alt="Night Bus to Kumasi cover">',
+        fix: '<img src="images/cover-3.png" alt="Night Bus to Boulder cover">',
         explanation: 'The file is a .png, but the src asks for a .jpg.',
       },
       {
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'cover-1.png', group: 0 },
           { text: 'My Cover (final).PNG', group: 1 },
-          { text: 'kofi.png', group: 0 },
+          { text: 'niko.png', group: 0 },
           { text: 'Gig Flyer 2.png', group: 1 },
         ],
       },
@@ -102,12 +102,12 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'The file doesn\'t exist. What does the visitor see?',
-        code: '<img src="images/missing.png" alt="Album cover for Jollof Bounce">',
+        code: '<img src="images/missing.png" alt="Album cover for Jelly Bounce">',
         language: 'html',
         options: [
           { text: 'Nothing at all', why: 'The browser shows a broken-picture space, and the alt text.' },
           { text: 'An error page', why: 'The page still loads. Only the picture is broken.' },
-          { text: 'A broken picture with the alt text: Album cover for Jollof Bounce' },
+          { text: 'A broken picture with the alt text: Album cover for Jelly Bounce' },
         ],
         answer: 2,
       },
@@ -127,12 +127,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Show Kofi\'s photo from the images folder: images/kofi.png, with alt text Kofi (Mensah Beats) wearing headphones',
+        prompt: 'Show Niko\'s photo from the images folder: images/niko.png, with alt text Niko (Mendes Beats) wearing headphones',
         starter: '',
-        solution: '<img src="images/kofi.png" alt="Kofi (Mensah Beats) wearing headphones">\n',
-        hint: '<img src="images/kofi.png" alt="...">',
+        solution: '<img src="images/niko.png" alt="Niko (Mendes Beats) wearing headphones">\n',
+        hint: '<img src="images/niko.png" alt="...">',
         checks: [
-          { message: 'Kofi\'s photo from the images folder', dom: { selector: 'img', attr: 'src', attrValue: 'images/kofi.png' } },
+          { message: 'Niko\'s photo from the images folder', dom: { selector: 'img', attr: 'src', attrValue: 'images/niko.png' } },
           { message: 'It has alt text', dom: { selector: 'img', attr: 'alt' } },
         ],
       },

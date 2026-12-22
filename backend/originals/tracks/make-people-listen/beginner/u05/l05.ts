@@ -71,8 +71,8 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What changed after Miracle listened to Papa\'s first-job story?',
         options: [
-          { text: 'He asked to hear about the Lagos company properly, on Sunday' },
-          { text: 'He immediately said yes to Lagos', why: 'Not yet. But he opened the door.' },
+          { text: 'He asked to hear about the Boston company properly, on Sunday' },
+          { text: 'He immediately said yes to Boston', why: 'Not yet. But he opened the door.' },
           { text: 'Nothing', why: 'Something big changed.' },
         ],
         answer: 0,
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Thank you for agreeing to talk about this properly.',
           'I\'ve decided, so this conversation is just a formality.',
-          'Before I explain, what worries you most about Lagos?',
+          'Before I explain, what worries you most about Boston?',
         ],
         bug: 1,
         fix: 'I want this to be a decision you understand, even if it\'s hard.',
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which option answers Mama\'s "Who will look after you?"',
         options: [
           { text: 'A higher salary', why: 'That answers a money worry, not this one.' },
-          { text: 'Staying with Auntie Ngozi\'s family at first' },
+          { text: 'Staying with Aunt Naomi\'s family at first' },
           { text: 'A bigger PowerPoint', why: 'It\'s gone. Let it rest.' },
         ],
         answer: 1,
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'tapBuild',
         prompt: 'Build Miracle\'s first question for Sunday.',
-        tiles: ['What', 'worries', 'you', 'most', 'about', 'Lagos?'],
+        tiles: ['What', 'worries', 'you', 'most', 'about', 'Boston?'],
         distractors: ['must'],
       },
     ],

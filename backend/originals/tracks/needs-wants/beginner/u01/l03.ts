@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Most costs sit in more than one place.</strong> Ada\'s transport: getting to work is a <em>must-have</em>. The bus and keke cover it for about ₦40,000 a month. Rides every day cost ₦75,000. So ₦40,000 is a must-have; the other ₦35,000 is a nice-to-have on top.</p>',
+      html: '<p><strong>Most costs sit in more than one place.</strong> Ada\'s transport: getting to work is a <em>must-have</em>. The bus and rideshare cover it for about $400 a month. Rides every day cost $750. So $400 is a must-have; the other $350 is a nice-to-have on top.</p>',
     },
     {
       kind: 'text',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Ada\'s ₦20,000-a-month phone instalment for a new phone, when her old one worked. Where on the line?',
+      question: 'Ada\'s $200-a-month phone instalment for a new phone, when her old one worked. Where on the line?',
       options: ['Must-have', 'Should-have', 'Want (her old phone already did the job)'],
       answer: 2,
       explanation: 'A working phone is a should-have. She already had one. The new one is a want.',
@@ -54,18 +54,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Rides every day: ₦75,000. Bus and keke: ₦40,000. How much is the nice-to-have on top?',
-        answers: ['35000', '35,000', '₦35,000', '₦35000'],
+        prompt: 'Rides every day: $750. Bus and rideshare: $400. How much is the nice-to-have on top?',
+        answers: ['350', '$350'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match each need to its basic version.',
         pairs: [
-          ['Getting to work', 'Bus and keke'],
+          ['Getting to work', 'Bus and rideshare'],
           ['Eating', 'Cooking at home most days'],
           ['A phone for work', 'The phone she already had'],
-          ['Exercise', 'Running with Ngozi on Saturdays'],
+          ['Exercise', 'Running with Naomi on Saturdays'],
         ],
       },
       {
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         message: 'But transport IS a need. I have to get to work.',
         prompt: 'Tey\'s best reply?',
         options: [
-          { text: 'Getting to work is a must-have. The bus does that for ₦40,000. Rides every day are the extra ₦35,000 on top: a choice.' },
+          { text: 'Getting to work is a must-have. The bus does that for $400. Rides every day are the extra $350 on top: a choice.' },
           { text: 'Transport is a want.', why: 'Getting to work is a real need.' },
           { text: 'Then keep riding every day.', why: 'Only the basic version is the need.' },
         ],
@@ -121,8 +121,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s food: cooking at home would be about ₦70,000. She spends ₦95,000. How much is the "want on top"?',
-        answers: ['25000', '25,000', '₦25,000', '₦25000'],
+        prompt: 'Ada\'s food: cooking at home would be about $700. She spends $950. How much is the "want on top"?',
+        answers: ['250', '$250'],
         placeholder: 'A number',
       },
       {

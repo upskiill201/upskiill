@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Pay day queue',
       beats: [
-        { speaker: 'narrator', text: 'A queue at Ada\'s desk. Each member types their name and amount. The tracker answers: "Name: Kemi / Paid: 30000".' },
-        { speaker: 'narrator', text: 'Tunde types "30,000 " with a comma and a space. It still works. He looks almost disappointed.' },
+        { speaker: 'narrator', text: 'A queue at Ada\'s desk. Each member types their name and amount. The tracker answers: "Name: Kira / Paid: 1200".' },
+        { speaker: 'narrator', text: 'Timur types "1,200 " with a comma and a space. It still works. He looks almost disappointed.' },
       ],
     },
   ],
@@ -23,16 +23,16 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Ask "Your name: ", clean it with .strip().title(), and print Welcome, Kemi',
+        prompt: 'Ask "Your name: ", clean it with .strip().title(), and print Welcome, Kira',
         starter: '',
         solution: 'name = input("Your name: ").strip().title()\nprint(f"Welcome, {name}")\n',
         hint: 'input(...).strip().title()',
-        stdin: ['  KEMI '],
-        checks: [{ message: 'Print Welcome, Kemi', outputIncludes: 'Welcome, Kemi' }],
+        stdin: ['  KIRA '],
+        checks: [{ message: 'Print Welcome, Kira', outputIncludes: 'Welcome, Kira' }],
       },
       {
         kind: 'mcq',
-        prompt: 'The user types 30000. What is type(input("? "))?',
+        prompt: 'The user types 1200. What is type(input("? "))?',
         options: [
           { text: "<class 'int'>", why: 'input() always returns text.' },
           { text: "<class 'str'>" },
@@ -42,12 +42,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Ask "Amount: ", clean out commas, convert to int and print it plus 1500',
+        prompt: 'Ask "Amount: ", clean out commas, convert to int and print it plus 15',
         starter: '',
-        solution: 'amount = int(input("Amount: ").replace(",", ""))\nprint(amount + 1500)\n',
+        solution: 'amount = int(input("Amount: ").replace(",", ""))\nprint(amount + 15)\n',
         hint: 'int(input(...).replace(",", ""))',
-        stdin: ['30,000'],
-        checks: [{ message: 'Print 31500', outputIncludes: '31500' }],
+        stdin: ['1,200'],
+        checks: [{ message: 'Print 1215', outputIncludes: '1215' }],
       },
       {
         kind: 'matchPairs',
@@ -63,10 +63,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line still treats the answer as text?',
         language: 'python',
-        lines: ['months = input("Months: ")', 'total = months * 30000', 'print(total)'],
+        lines: ['months = input("Months: ")', 'total = months * 1200', 'print(total)'],
         bug: 1,
-        fix: 'total = int(months) * 30000',
-        explanation: 'months is text, so * repeats it 30000 times. Convert first.',
+        fix: 'total = int(months) * 1200',
+        explanation: 'months is text, so * repeats it 1200 times. Convert first.',
       },
       {
         kind: 'sortGroups',
@@ -74,18 +74,18 @@ const lesson: OriginalLesson = {
         groups: ['int()', 'float()', 'Leave as text'],
         items: [
           { text: 'Months paid', group: 0 },
-          { text: 'An amount with kobo, like 12500.50', group: 1 },
+          { text: 'An amount with cents, like 125.00', group: 1 },
           { text: 'A member\'s name', group: 2 },
           { text: 'A bank reference', group: 2 },
         ],
       },
       {
         kind: 'writeCode',
-        prompt: 'Print a two-line receipt with one print: Name: Kemi, then Paid: 30000',
-        starter: 'name = "Kemi"\npaid = 30000\n',
-        solution: 'name = "Kemi"\npaid = 30000\nprint(f"Name: {name}\\nPaid: {paid}")\n',
+        prompt: 'Print a two-line receipt with one print: Name: Kira, then Paid: 1200',
+        starter: 'name = "Kira"\npaid = 1200\n',
+        solution: 'name = "Kira"\npaid = 1200\nprint(f"Name: {name}\\nPaid: {paid}")\n',
         hint: 'One f-string with \\n in the middle.',
-        checks: [{ message: 'Print the two lines', outputEquals: 'Name: Kemi\nPaid: 30000' }],
+        checks: [{ message: 'Print the two lines', outputEquals: 'Name: Kira\nPaid: 1200' }],
       },
       {
         kind: 'fillBlank',
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Tunde typed "30,000 " and it still worked. Which two methods saved you?',
+        message: 'Timur typed "1,200 " and it still worked. Which two methods saved you?',
         prompt: "Ada's answer?",
         options: [
           { text: '.title() and .upper().', why: 'Those change capitals, not spaces or commas.' },
@@ -127,17 +127,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What does print("Ada\\tTunde") put between the two names?',
+        prompt: 'What does print("Ada\\tTimur") put between the two names?',
         answers: ['tab', 'a tab', 'a tab character'],
         placeholder: 'One word',
       },
     ],
   },
   reflect: {
-    prompt: 'Tunde tried to break the tracker by typing oddly. Why is it worth testing your own programs the way a cheeky user would?',
+    prompt: 'Timur tried to break the tracker by typing oddly. Why is it worth testing your own programs the way a cheeky user would?',
     starters: ['A cheeky user would...', 'Testing that way...'],
   },
-  notes: 'Checkpoint for Chapter 4 lessons 11-14. "  KEMI ".strip().title() = "Kemi"; int("30,000".replace(",", "")) + 1500 = 31500; "3" + "3" = "33".',
+  notes: 'Checkpoint for Chapter 4 lessons 11-14. "  KIRA ".strip().title() = "Kira"; int("30,000".replace(",", "")) + 1500 = 31500; "3" + "3" = "33".',
 };
 
 export default lesson;

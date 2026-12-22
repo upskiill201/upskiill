@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Comparing text',
-  summary: 'The tracker asks "Your name: " and checks it against this month\'s collector. Chapter 4 taught Ada why "tunde " isn\'t "Tunde". Now the cleaning goes into decisions.',
+  summary: 'The tracker asks "Your name: " and checks it against this month\'s collector. Chapter 4 taught Ada why "timur " isn\'t "Timur". Now the cleaning goes into decisions.',
   minutes: 11,
   outcomes: [
     'Clean text before comparing it in an if',
@@ -36,8 +36,8 @@ const lesson: OriginalLesson = {
         },
         {
           title: '4. Alphabetical order',
-          body: 'For strings, < means "comes earlier in the alphabet". "Ada" < "Bisi" is True. Capitals come before small letters, so clean first here too.',
-          code: 'print("Ada" < "Bisi")  # True',
+          body: 'For strings, < means "comes earlier in the alphabet". "Ada" < "Beth" is True. Capitals come before small letters, so clean first here too.',
+          code: 'print("Ada" < "Beth")  # True',
           language: 'python',
         },
       ],
@@ -45,9 +45,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Is it your month?',
-      caption: 'Tunde types his name with odd capitals.',
-      code: 'this_month = "Tunde"\nname = input("Your name: ").strip().title()\n\nif name == this_month:\n    print("It\'s your month! The pot is yours.")\nelse:\n    print(f"Not this month, {name}. It\'s {this_month}\'s turn.")\n',
-      stdin: ['  tUNDE '],
+      caption: 'Timur types his name with odd capitals.',
+      code: 'this_month = "Timur"\nname = input("Your name: ").strip().title()\n\nif name == this_month:\n    print("It\'s your month! The pot is yours.")\nelse:\n    print(f"Not this month, {name}. It\'s {this_month}\'s turn.")\n',
+      stdin: ['  tIMUR '],
       challenge: 'Remove .strip().title() and run it again. What happens?',
     },
   ],
@@ -58,10 +58,10 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'name = "tunde "\nif name == "Tunde":\n    print("Yours")\nelse:\n    print("Not yours")',
+        code: 'name = "timur "\nif name == "Timur":\n    print("Yours")\nelse:\n    print("Not yours")',
         language: 'python',
         options: [
-          { text: 'Yours', why: 'Without cleaning, "tunde " is not "Tunde".' },
+          { text: 'Yours', why: 'Without cleaning, "timur " is not "Timur".' },
           { text: 'Not yours' },
           { text: 'An error', why: 'It runs; it just says the wrong thing.' },
         ],
@@ -70,10 +70,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Ask "Your name: ", clean it, and print Your month! if it matches this_month, otherwise Not yet',
-        starter: 'this_month = "Bisi"\n',
-        solution: 'this_month = "Bisi"\nname = input("Your name: ").strip().title()\nif name == this_month:\n    print("Your month!")\nelse:\n    print("Not yet")\n',
+        starter: 'this_month = "Beth"\n',
+        solution: 'this_month = "Beth"\nname = input("Your name: ").strip().title()\nif name == this_month:\n    print("Your month!")\nelse:\n    print("Not yet")\n',
         hint: 'input(...).strip().title(), then if/else.',
-        stdin: [' bisi'],
+        stdin: [' beth'],
         checks: [
           { message: 'Print Your month!', outputIncludes: 'Your month!' },
           { message: 'Clean the name', codeIncludes: '.strip()' },
@@ -84,17 +84,17 @@ const lesson: OriginalLesson = {
         prompt: 'True or False?',
         groups: ['True', 'False'],
         items: [
-          { text: '"Ada" < "Bisi"', group: 0 },
-          { text: '"Tunde" < "Bisi"', group: 1 },
-          { text: '"bisi" in "ajo april bisi"', group: 0 },
-          { text: '"Bisi" == "bisi"', group: 1 },
+          { text: '"Ada" < "Beth"', group: 0 },
+          { text: '"Timur" < "Beth"', group: 1 },
+          { text: '"beth" in "pot april beth"', group: 0 },
+          { text: '"Beth" == "beth"', group: 1 },
         ],
       },
       {
         kind: 'writeCode',
         prompt: 'If the member\'s name appears in the note (ignoring capitals), print Payment found',
-        starter: 'name = "Kemi"\nnote = "AJO APRIL KEMI"\n',
-        solution: 'name = "Kemi"\nnote = "AJO APRIL KEMI"\nif name.lower() in note.lower():\n    print("Payment found")\n',
+        starter: 'name = "Kira"\nnote = "CLUB APRIL KIRA"\n',
+        solution: 'name = "Kira"\nnote = "CLUB APRIL KIRA"\nif name.lower() in note.lower():\n    print("Payment found")\n',
         hint: 'if name.lower() in note.lower():',
         checks: [{ message: 'Print Payment found', outputEquals: 'Payment found' }],
       },
@@ -102,10 +102,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line compares without cleaning?',
         language: 'python',
-        lines: ['name = input("Your name: ")', 'if name == "Tunde":', '    print("Your month!")'],
+        lines: ['name = input("Your name: ")', 'if name == "Timur":', '    print("Your month!")'],
         bug: 0,
         fix: 'name = input("Your name: ").strip().title()',
-        explanation: 'Whatever people type has to be cleaned before ==, or "tunde " won\'t match.',
+        explanation: 'Whatever people type has to be cleaned before ==, or "timur " won\'t match.',
       },
       {
         kind: 'matchPairs',
@@ -120,10 +120,10 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print("ada" < "Bisi")',
+        code: 'print("ada" < "Beth")',
         language: 'python',
         options: [
-          { text: 'True', why: 'Capital letters sort before small ones, so "Bisi" comes first.' },
+          { text: 'True', why: 'Capital letters sort before small ones, so "Beth" comes first.' },
           { text: 'An error', why: 'Strings can be compared with <.' },
           { text: 'False' },
         ],
@@ -140,10 +140,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Tunde typed "  tUNDE " and still got "It\'s your month!". Why?',
+        message: 'Timur typed "  tIMUR " and still got "It\'s your month!". Why?',
         prompt: "Ada's answer?",
         options: [
-          { text: 'The input is cleaned with .strip().title() before the if, so it becomes "Tunde".' },
+          { text: 'The input is cleaned with .strip().title() before the if, so it becomes "Timur".' },
           { text: 'Python ignores capitals in if.', why: 'It doesn\'t. The cleaning does.' },
           { text: 'Luck.', why: 'Cleaning, every time.' },
         ],
@@ -151,7 +151,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What does print("Bisi" < "Kemi") show?',
+        prompt: 'What does print("Beth" < "Kira") show?',
         answers: ['True'],
         placeholder: 'Output',
       },
@@ -165,7 +165,7 @@ const lesson: OriginalLesson = {
     title: 'Why capitals sort first',
     summary: 'Strings compare by character codes: "A" is 65 and "a" is 97, so every capital comes before every small letter. Lowercase both sides for true alphabetical order.',
   },
-  notes: 'String comparison is lexicographic by code point (Python Language Reference §6.10.1). ord("A") = 65, ord("a") = 97, so "ada" < "Bisi" is False.',
+  notes: 'String comparison is lexicographic by code point (Python Language Reference §6.10.1). ord("A") = 65, ord("a") = 97, so "ada" < "Beth" is False.',
 };
 
 export default lesson;

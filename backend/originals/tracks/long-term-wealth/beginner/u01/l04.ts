@@ -16,11 +16,11 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Miracle\'s net worth',
       steps: [
-        { title: '1. List money you have', body: 'Every account and wallet, at today\'s balance. Miracle: savings ₦1,400,000, current account ₦60,000, mobile wallet ₦15,000.' },
-        { title: '2. List long-term pots', body: 'Workplace pension, any investments, any savings group. Miracle logs into her pension account for the first time: ₦1,100,000.' },
-        { title: '3. List big things you own, honestly', body: 'Only things you could sell for real money. Laptop: maybe ₦300,000. Don\'t count the sofa. Some people leave these out to keep it simple; Miracle leaves them out.' },
-        { title: '4. List every debt', body: 'Loans, credit, money owed to friends or family, buy-now-pay-later. Miracle: staff loan ₦250,000 left.' },
-        { title: '5. Subtract', body: 'Money and pots: 1,400,000 + 60,000 + 15,000 + 1,100,000 = ₦2,575,000. Minus debts ₦250,000 = ₦2,325,000. (Her rounded figure, using just savings and pension, is ₦2,250,000.)' },
+        { title: '1. List money you have', body: 'Every account and wallet, at today\'s balance. Miracle: savings $14,000, current account $600, mobile wallet $150.' },
+        { title: '2. List long-term pots', body: 'Workplace pension, any investments, any savings group. Miracle logs into her pension account for the first time: $11,000.' },
+        { title: '3. List big things you own, honestly', body: 'Only things you could sell for real money. Laptop: maybe $3,000. Don\'t count the sofa. Some people leave these out to keep it simple; Miracle leaves them out.' },
+        { title: '4. List every debt', body: 'Loans, credit, money owed to friends or family, buy-now-pay-later. Miracle: staff loan $2,500 left.' },
+        { title: '5. Subtract', body: 'Money and pots: 14,000 + 600 + 150 + 11,000 = $25,750. Minus debts $2,500 = $23,250. (Her rounded figure, using just savings and pension, is $22,500.)' },
         { title: '6. Write the date, and set the next one', body: 'Net worth isn\'t a grade; it\'s a starting point. Miracle will update it on the first Sunday of every quarter.' },
       ],
     },
@@ -40,8 +40,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Savings ₦1,400,000 + pension ₦1,100,000. Total?',
-        answers: ['2500000', '2,500,000', '₦2,500,000', '₦2500000'],
+        prompt: 'Savings $14,000 + pension $11,000. Total?',
+        answers: ['25000', '25,000', '$25,000', '$25000'],
         placeholder: 'A number',
       },
       {
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'My net worth feels small for someone with my salary.',
-        prompt: 'Folake\'s best reply?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'It is small. Shame.', why: 'Shame doesn\'t help.' },
           { text: 'Don\'t track it then.', why: 'Tracking is how it grows.' },
@@ -88,9 +88,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in this net worth list is a mistake?',
         lines: [
-          'Savings: ₦400,000.',
-          'Loan: ₦150,000 (as a debt).',
-          'Next month\'s salary: ₦300,000 (as an asset).',
+          'Savings: $4,000.',
+          'Loan: $1,500 (as a debt).',
+          'Next month\'s salary: $3,000 (as an asset).',
         ],
         bug: 2,
         fix: 'Leave out money you haven\'t received yet.',
@@ -107,15 +107,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Assets ₦2,575,000, debts ₦250,000. Net worth?',
-        answers: ['2325000', '2,325,000', '₦2,325,000', '₦2325000'],
+        prompt: 'Assets $25,750, debts $2,500. Net worth?',
+        answers: ['23250', '23,250', '$23,250', '$23250'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
         prompt: 'What surprised Miracle most?',
         options: [
-          { text: 'She had no savings', why: 'She has ₦1.4 million.' },
+          { text: 'She had no savings', why: 'She has $14,000.' },
           { text: 'She\'d never looked at her pension' },
           { text: 'She had huge debts', why: 'Only a small staff loan.' },
         ],

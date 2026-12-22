@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Six steps become two',
-      text: 'The agent\'s plan: write is_at_risk, write morning_list, write morning_message, add a weather dashboard, add settings, tidy up the report. Step 1 is already done with Brief v1. The dashboard and settings weren\'t asked for. The report belongs to Zanele. Two steps are left, and their order matters.',
+      text: 'The agent\'s plan: write is_at_risk, write morning_list, write morning_message, add a weather dashboard, add settings, tidy up the report. Step 1 is already done with Brief v1. The dashboard and settings weren\'t asked for. The report belongs to Yuna. Two steps are left, and their order matters.',
       hotspots: [
         { phrase: 'Step 1 is already done', note: 'Agents don\'t always know what you\'ve already finished. Redoing done work risks breaking it.' },
         { phrase: 'weren\'t asked for', note: 'Extra steps are extra code to review. If nobody needs it today, cross it out.' },
-        { phrase: 'belongs to Zanele', note: 'Not Remi\'s to change. If it needs work, that\'s a conversation with her, not a step.' },
+        { phrase: 'belongs to Yuna', note: 'Not Remi\'s to change. If it needs work, that\'s a conversation with her, not a step.' },
         { phrase: 'Two steps are left', note: 'Morning list, then morning message. Each is one file and a few lines.' },
         { phrase: 'their order matters', note: 'The message needs the list, and the list needs the rule. Lesson 8.' },
       ],
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'The rule isn\'t needed', why: 'It\'s needed, and already done.' },
           { text: 'Brief v1 already did it; redoing it could break working code' },
-          { text: 'Zanele owns rules.py', why: 'She owns report.py.' },
+          { text: 'Yuna owns rules.py', why: 'She owns report.py.' },
         ],
         answer: 1,
       },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
           '3. Rename deliveries_by_city to something clearer',
         ],
         bug: 2,
-        fix: 'Remove it: that\'s Zanele\'s report.',
+        fix: 'Remove it: that\'s Yuna\'s report.',
         explanation: 'It breaks her report, and it wasn\'t asked for.',
       },
       {

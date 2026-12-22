@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: 'Why does this matter?',
   marker: 'Week 2',
-  story: 'Nobody on Clinic Success has ever seen a patient. Then Bisi visits a clinic, and finds the person behind one of her old tickets.',
+  story: 'Nobody on Clinic Success has ever seen a patient. Then Beth visits a clinic, and finds the person behind one of her old tickets.',
   goal: 'Connect everyday work to the people it helps, and give everyone work they can call theirs.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

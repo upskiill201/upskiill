@@ -14,7 +14,7 @@ import l10 from './l10';
  * Chapter 2 — The flat hunt. The confident rent, five ways research slips,
  * comparing twelve listings, research myths, the 14-page lease, questions
  * for people, better research questions, prompt cards v2.
- * Challenge: Flat 5 or Flat 2. Cliffhanger: an MX$1,850 fee and "you're
+ * Challenge: Flat 5 or Flat 2. Cliffhanger: an $185 fee and "you're
  * giving the speech".
  */
 const unit: OriginalUnit = {

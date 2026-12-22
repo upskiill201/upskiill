@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the money message',
-  summary: 'The party is MX$6,000 over budget. Lucía has to ask eight cousins to chip in MX$750 each, in the family group chat, without starting a war. Check what you know about drafts, complaints, voice and tone.',
+  summary: 'The party is $600 over budget. Lucía has to ask eight cousins to chip in $75 each, in the family group chat, without starting a war. Check what you know about drafts, complaints, voice and tone.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Write a hard message with AI in your own voice', 'Pick the right tone and keep the facts'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The hardest message',
       beats: [
-        { speaker: 'narrator', text: 'Mariachi quote: MX$6,000 more than planned. Eight cousins. MX$750 each.' },
+        { speaker: 'narrator', text: 'Mariachi quote: $600 more than planned. Eight cousins. $75 each.' },
         { speaker: 'lucia', text: 'Asking family for money in a group chat. What could possibly go wrong.' },
         { speaker: 'tey', text: 'Everything you\'ve learned this chapter, in one message. Let\'s write it.' },
       ],
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which prompt should Lucía start with?',
         options: [
           { text: 'Write a message asking my cousins for money.', why: 'It\'ll invent her voice and the details.' },
-          { text: 'Here\'s my draft: "primos!! the mariachi is 6,000 over, can we each put in 750? no pressure, tell me by friday". Fix it, keep my words, warm and light, don\'t add anything.' },
+          { text: 'Here\'s my draft: "primos!! the mariachi is 600 over, can we each put in 750? no pressure, tell me by friday". Fix it, keep my words, warm and light, don\'t add anything.' },
           { text: 'Write a firm demand for payment.', why: 'Wrong tone for family.' },
         ],
         answer: 1,
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
         prompt: 'Keep it, or cut it?',
         groups: ['Keep', 'Cut'],
         items: [
-          { text: 'MX$750 each', group: 0 },
+          { text: '$75 each', group: 0 },
           { text: '"This momentous journey"', group: 1 },
           { text: 'Tell me by Friday', group: 0 },
           { text: '"You owe this to the family"', group: 1 },
@@ -77,9 +77,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line from the AI\'s version should Lucía remove?',
         lines: [
-          'Primos! The mariachi came in MX$6,000 over budget.',
+          'Primos! The mariachi came in $600 over budget.',
           'As you know, Mamá and Papá paid for all your quinceañeras.',
-          'Could we each put in MX$750? Tell me by Friday, and no pressure.',
+          'Could we each put in $75? Tell me by Friday, and no pressure.',
         ],
         bug: 1,
         fix: 'Delete it.',
@@ -87,9 +87,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The AI\'s draft says MX$800 each. What happened?',
+        prompt: 'The AI\'s draft says $80 each. What happened?',
         options: [
-          { text: 'A number drifted. Check every number before sending: it\'s MX$750' },
+          { text: 'A number drifted. Check every number before sending: it\'s $75' },
           { text: 'It rounded up to be safe', why: 'It doesn\'t know her budget better than she does.' },
           { text: 'Prices went up', why: 'The quote didn\'t change.' },
         ],
@@ -97,8 +97,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much is Lucía asking each cousin for, in pesos? (A number.)',
-        answers: ['750', 'MX$750', '750 pesos'],
+        prompt: 'How much is Lucía asking each cousin for, in dollars? (A number.)',
+        answers: ['750', '$75'],
         placeholder: 'A number',
       },
       {
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         message: 'Well? Did the cousins pay?',
         prompt: 'Lucía\'s reply?',
         options: [
-          { text: 'Seven said yes in an hour. Mateo sent a meme and then MX$750. Nobody fought.' },
+          { text: 'Seven said yes in an hour. Mateo sent a meme and then $75. Nobody fought.' },
           { text: 'I didn\'t send it.', why: 'She did.' },
           { text: 'They all left the group.', why: 'Warm and light worked.' },
         ],

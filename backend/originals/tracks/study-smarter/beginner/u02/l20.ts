@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 20 — Unit Challenge. The whole chapter, harder. Climax: Kofi explains it on the board. */
+/** Chapter 2 · Lesson 20 — Unit Challenge. The whole chapter, harder. Climax: Niko explains it on the board. */
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Unit Challenge: at the board',
-  summary: "Mrs Asante hands Kofi the chalk. Teach the class the hardest question in the topic. Everything from Chapter 2, harder.",
+  summary: "Mrs Keller hands Niko the chalk. Teach the class the hardest question in the topic. Everything from Chapter 2, harder.",
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use every understanding tool from Chapter 2 together', 'Explain, solve and debug a full stoichiometry problem'],
@@ -13,9 +13,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The chalk',
       beats: [
-        { speaker: 'asante', text: 'Four weeks ago you were lost five minutes into this topic. Today you teach it. The hardest question on the sheet, Kofi.' },
-        { speaker: 'narrator', text: 'A limiting reagent question with masses. The kind that made Efua stop and ask for help.' },
-        { speaker: 'narrator', text: 'Kofi draws the bridge. He starts with what the question gives, decodes what it wants, and asks the class "why?" at every step instead of just telling them.' },
+        { speaker: 'asante', text: 'Four weeks ago you were lost five minutes into this topic. Today you teach it. The hardest question on the sheet, Niko.' },
+        { speaker: 'narrator', text: 'A limiting reagent question with masses. The kind that made Emma stop and ask for help.' },
+        { speaker: 'narrator', text: 'Niko draws the bridge. He starts with what the question gives, decodes what it wants, and asks the class "why?" at every step instead of just telling them.' },
         { speaker: 'efua', text: '(whispering) He\'s doing the Miracle thing. He\'s making US do the thinking.' },
         { speaker: 'tey', text: 'The topic that wouldn\'t click. Now it\'s his to teach. Your turn at the board.' },
       ],
@@ -58,9 +58,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi prepares the night before. Which request fits the chapter best?',
+        prompt: 'Niko prepares the night before. Which request fits the chapter best?',
         options: [
-          { text: 'Write a perfect explanation I can read out.', why: 'Then the AI is teaching, not Kofi.' },
+          { text: 'Write a perfect explanation I can read out.', why: 'Then the AI is teaching, not Niko.' },
           { text: 'Pretend you are a classmate who finds limiting reagents hard. I will explain the board question. Ask me where I am vague. Do not explain it yourself.' },
           { text: 'Give me the answer to the board question.', why: 'He needs to be able to teach it, not just know it.' },
         ],
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Decoding: the question says "[Relative atomic masses: H = 1, O = 16] [4 marks]". What does that tell Kofi?',
+        prompt: 'Decoding: the question says "[Relative atomic masses: H = 1, O = 16] [4 marks]". What does that tell Niko?',
         options: [
           { text: 'Use the most precise values he knows', why: 'Use what the question gives.' },
           { text: 'Use exactly those values, and show about four steps of working' },
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: "Build Kofi's board line.",
+        prompt: "Build Niko's board line.",
         tiles: ['Down,', 'across,', 'up'],
         distractors: ['left,', 'sideways,'],
       },
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Next: Chapter 3',
-    summary: "Kofi's notes are a mess and Efua's are famous. Next chapter, they swap methods, and build a revision sheet the whole class wants to borrow.",
+    summary: "Niko's notes are a mess and Emma's are famous. Next chapter, they swap methods, and build a revision sheet the whole class wants to borrow.",
   },
   notes: '8 g H2 = 4 mol; 96 g O2 = 3 mol; 4 mol H2 needs 2 mol O2 → H2 limiting, 1 mol O2 excess; 4 mol H2O = 72 g. Wrong-answer line: 3 mol O2 → 6 mol H2O → 108 g (the error).',
 };

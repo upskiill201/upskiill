@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 3. Tap to explore: a meeting invite from Mrs Achieng — required/optional, tentative, hard stop, pre-read, time zones. */
+/** Chapter 2 · Lesson 3. Tap to explore: a meeting invite from Mrs Petrova — required/optional, tentative, hard stop, pre-read, time zones. */
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Reading a meeting invite',
-  summary: 'An invite lands from Mrs Achieng, the CEO\'s assistant. Mr Kamau, Friday, "hard stop", "pre-read", and Remi is "optional". Does that mean he should go?',
+  summary: 'An invite lands from Mrs Petrova, the CEO\'s assistant. Mr Berg, Friday, "hard stop", "pre-read", and Remi is "optional". Does that mean he should go?',
   minutes: 12,
   outcomes: [
     'Decode a meeting invite: organiser, required, optional, tentative, hard stop, pre-read',
@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Monday, 11:02 a.m. A new invite',
-      text: 'Supplier review with Mr Kamau. Friday, 10:00 to 10:45 EAT. Organiser: Mrs Achieng. Required: Brian Otieno, Wanjiku (Finance). Optional: Remi. Agenda attached. Pre-read: supplier summary, by Thursday. Please note Mr Kamau has a hard stop at 10:45. Accept, Decline or Tentative?',
+      text: 'Supplier review with Mr Berg. Friday, 10:00 to 10:45 ET. Organiser: Mrs Petrova. Required: Brian Walsh, Ingrid (Finance). Optional: Remi. Agenda attached. Pre-read: supplier summary, by Thursday. Please note Mr Berg has a hard stop at 10:45. Accept, Decline or Tentative?',
       hotspots: [
-        { phrase: 'EAT', note: 'East Africa Time, the time zone for Nairobi. Invites with people in other cities show a time zone. Lagos is two hours behind Nairobi, so 10:00 EAT is 8:00 in Lagos.' },
+        { phrase: 'ET', note: 'Eastern Time, the time zone for Toronto. Invites with people in other cities show a time zone. Denver is two hours behind Toronto, so 10:00 ET is 8:00 in Denver.' },
         { phrase: 'Organiser', note: 'The person who set up the meeting. Questions about the meeting go to them.' },
         { phrase: 'Required', note: 'People the meeting needs. If you\'re required and can\'t come, tell the organiser.' },
         { phrase: 'Optional', note: 'Welcome, but not essential. Go if it helps your work and you have time. Remi wrote the pre-read, so it\'s a good one to go to.' },
@@ -31,19 +31,19 @@ const lesson: OriginalLesson = {
       kind: 'story',
       beats: [
         { speaker: 'remi', text: 'Optional. So I can skip it?' },
-        { speaker: 'achieng', text: 'You can. You wrote the pre-read. If Mr Kamau asks a question about it and you\'re not there, who answers?' },
+        { speaker: 'achieng', text: 'You can. You wrote the pre-read. If Mr Berg asks a question about it and you\'re not there, who answers?' },
         { speaker: 'remi', text: '...Accepting now.' },
-        { speaker: 'tey', text: "Mrs Achieng: 25 years at Synergix, never once wasted a word. Notice that \"optional\" doesn't mean \"unimportant\". It means \"your call\". Make the call based on whether you can help." },
+        { speaker: 'tey', text: "Mrs Petrova: 25 years at Synergix, never once wasted a word. Notice that \"optional\" doesn't mean \"unimportant\". It means \"your call\". Make the call based on whether you can help." },
       ],
     },
     {
       kind: 'callout',
       tone: 'warning',
-      text: 'Time zones catch everyone once. With colleagues in other cities, always check whose time the invite is in. "10:00" in Nairobi is "8:00" in Lagos.',
+      text: 'Time zones catch everyone once. With colleagues in other cities, always check whose time the invite is in. "10:00" in Toronto is "8:00" in Denver.',
     },
   ],
   apply: {
-    scenario: 'Monday. Mrs Achieng\'s invite is open.',
+    scenario: 'Monday. Mrs Petrova\'s invite is open.',
     items: [
       {
         kind: 'mcq',
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Mr Kamau has a hard stop at 10:45. What does that mean for the meeting?',
+        prompt: 'Mr Berg has a hard stop at 10:45. What does that mean for the meeting?',
         options: [
           { text: 'Get the important decisions done before 10:45, because he will leave then' },
           { text: 'The meeting will be very hard', why: 'It\'s about time, not difficulty.' },
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The meeting is at 10:00 EAT (Nairobi). Lagos is two hours behind. What time is it in Lagos? (e.g. 9:00)',
+        prompt: 'The meeting is at 10:00 ET (Toronto). Denver is two hours behind. What time is it in Denver? (e.g. 9:00)',
         answers: ['8:00', '08:00', '8', '8am', '8 am', '8.00'],
         placeholder: 'Time',
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Read the pre-read', group: 0 },
           { text: 'Read the agenda', group: 0 },
-          { text: 'Answer Mr Kamau\'s questions', group: 1 },
+          { text: 'Answer Mr Berg\'s questions', group: 1 },
           { text: 'Reply Accept, Decline or Tentative', group: 0 },
           { text: 'Note the decisions', group: 1 },
         ],
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s plan for Friday. Which line is a mistake?',
         lines: [
-          'Thursday: send the pre-read to Mrs Achieng.',
+          'Thursday: send the pre-read to Mrs Petrova.',
           'Friday 9:55: join the meeting.',
           'Friday 10:40: bring up the most important question.',
         ],

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Building confidence',
-  summary: 'Halima is brilliant with clinics, and she still says "I\'m not really a tech person" twice a day. A Kano clinic asked her to train their whole staff next week. She wants to say no. Miracle asks Tey how to help without just saying "you\'ll be fine".',
+  summary: 'Yasmin is brilliant with clinics, and she still says "I\'m not really a tech person" twice a day. A Iowa clinic asked her to train their whole staff next week. She wants to say no. Miracle asks Tey how to help without just saying "you\'ll be fine".',
   minutes: 11,
   outcomes: [
     'Know the four sources of confidence (self-efficacy)',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'What have you said to Halima so far?',
+          tey: 'What have you said to Yasmin so far?',
           replies: ['"You\'ll be fine!"', '"You\'re great at this."'],
         },
         {
@@ -25,14 +25,14 @@ const lesson: OriginalLesson = {
         },
         {
           tey: "One: mastery experiences, actually succeeding. Two: seeing someone like you succeed. Three: encouragement from someone you trust. Four: how your body feels, because nerves get read as \"I can't\". Words are number three. Experience is number one.",
-          replies: ['So how do I use that with Halima?'],
+          replies: ['So how do I use that with Yasmin?'],
         },
         {
-          tey: "Build a small win first: have her train one nurse on Monday before the whole staff. Let her watch Bisi run a group session. Then encourage her, specifically: \"You trained Kano clinics in Hausa when nobody else could.\" And tell her nerves are normal, even for Bisi.",
+          tey: "Build a small win first: have her train one nurse on Monday before the whole staff. Let her watch Beth run a group session. Then encourage her, specifically: \"You trained Iowa clinics in Spanish when nobody else could.\" And tell her nerves are normal, even for Beth.",
           replies: ['What if she still says no?'],
         },
         {
-          tey: "Then make it smaller, not bigger. \"Would you co-run it with Bisi?\" Confidence grows step by step. Pushing too far too fast can knock it back.",
+          tey: "Then make it smaller, not bigger. \"Would you co-run it with Beth?\" Confidence grows step by step. Pushing too far too fast can knock it back.",
         },
       ],
     },
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tey and Miracle, about Halima.',
+    scenario: 'Tey and Miracle, about Yasmin.',
     items: [
       {
         kind: 'mcq',
@@ -60,10 +60,10 @@ const lesson: OriginalLesson = {
         prompt: 'Which source of confidence is it?',
         groups: ['Doing it', 'Seeing others', 'Encouragement'],
         items: [
-          { text: 'Halima trains one nurse first', group: 0 },
-          { text: 'Halima watches Bisi run a session', group: 1 },
-          { text: '"You trained Kano clinics in Hausa."', group: 2 },
-          { text: 'Her first two Kano clinics went live', group: 0 },
+          { text: 'Yasmin trains one nurse first', group: 0 },
+          { text: 'Yasmin watches Beth run a session', group: 1 },
+          { text: '"You trained Iowa clinics in Spanish."', group: 2 },
+          { text: 'Her first two Iowa clinics went live', group: 0 },
           { text: 'Another ex-nurse who now leads training', group: 1 },
           { text: 'A trusted colleague saying "you can"', group: 2 },
         ],
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         message: 'I\'m not really a tech person. I can\'t train a whole clinic.',
         prompt: 'Miracle\'s best reply?',
         options: [
-          { text: 'You\'ve trained two Kano clinics already, in Hausa. How about one nurse on Monday first, then co-run the big one with Bisi?' },
+          { text: 'You\'ve trained two Iowa clinics already, in Spanish. How about one nurse on Monday first, then co-run the big one with Beth?' },
           { text: 'You\'ll be fine!', why: 'Kind, but it doesn\'t build real confidence.' },
           { text: 'You have to, they asked for you.', why: 'Pressure on low confidence can backfire.' },
         ],
@@ -88,19 +88,19 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the source to Halima\'s plan.',
+        prompt: 'Match the source to Yasmin\'s plan.',
         pairs: [
           ['Mastery experience', 'Train one nurse Monday'],
-          ['Seeing someone like you', 'Watch Bisi\'s session'],
-          ['Reading nerves as normal', '"Even Bisi gets nervous."'],
+          ['Seeing someone like you', 'Watch Beth\'s session'],
+          ['Reading nerves as normal', '"Even Beth gets nervous."'],
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'If Halima still says no, what should Miracle do?',
+        prompt: 'If Yasmin still says no, what should Miracle do?',
         options: [
           { text: 'Insist', why: 'Pushing too fast can knock confidence back.' },
-          { text: 'Make the step smaller, like co-running it with Bisi' },
+          { text: 'Make the step smaller, like co-running it with Beth' },
           { text: 'Give the job to someone else forever', why: 'She\'s capable. Help her build up to it.' },
         ],
         answer: 1,
@@ -109,9 +109,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s confidence plan. Which line won\'t help much?',
         lines: [
-          'Monday: Halima trains one nurse.',
+          'Monday: Yasmin trains one nurse.',
           'Tell her every day that she\'s amazing.',
-          'Wednesday: she watches Bisi run a group session.',
+          'Wednesday: she watches Beth run a group session.',
         ],
         bug: 1,
         fix: 'Tell her one specific thing she did well after Monday.',

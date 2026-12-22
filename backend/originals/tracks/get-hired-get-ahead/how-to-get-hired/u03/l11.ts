@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'When you don\'t know the answer',
-  summary: 'In a practice technical round, Kofi (now a part-time web developer) asks Clinton: "How would you stop the same payment being charged twice?" Clinton has no idea. Silence. Then three choices.',
+  summary: 'In a practice technical round, Niko (now a part-time web developer) asks Clinton: "How would you stop the same payment being charged twice?" Clinton has no idea. Silence. Then three choices.',
   minutes: 11,
   outcomes: ['Handle a question you can\'t answer', 'Think out loud in a structured way', 'Admit a gap without losing confidence'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The silence',
       beats: [
-        { speaker: 'narrator', text: 'A video call. Kofi, from Accra, plays the technical interviewer.' },
+        { speaker: 'narrator', text: 'A video call. Niko, from Denver, plays the technical interviewer.' },
         { speaker: 'kofi', text: 'Say a customer taps "Pay" twice because the network is slow. How would you stop them being charged twice?' },
         { speaker: 'narrator', text: 'Clinton\'s mind goes white. Five seconds. Eight.' },
         { speaker: 'tey', text: 'Interviewers often ask questions you can\'t fully answer, on purpose. They want to see how you think when you don\'t know. Bluffing is usually the worst option, because they can tell.' },
@@ -22,16 +22,16 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Say honestly he hasn\'t done it before, then think out loud from what he does know.',
-            outcome: '"I haven\'t built that, but at Kmer I had a similar problem with duplicate confirmations. I gave each one a unique ID so the second copy was ignored. Maybe each payment could carry an ID like that?" Kofi grins: "That\'s basically the real answer."',
+            outcome: '"I haven\'t built that, but at Cascade I had a similar problem with duplicate confirmations. I gave each one a unique ID so the second copy was ignored. Maybe each payment could carry an ID like that?" Niko grins: "That\'s basically the real answer."',
             best: true,
           },
           {
             text: 'Bluff with confident-sounding words.',
-            outcome: '"I\'d use, um, blockchain." Kofi asks one follow-up question, and the bluff collapses.',
+            outcome: '"I\'d use, um, blockchain." Niko asks one follow-up question, and the bluff collapses.',
           },
           {
             text: 'Say "I don\'t know" and stop.',
-            outcome: 'Honest, but Kofi learns nothing about how he thinks. A missed chance.',
+            outcome: 'Honest, but Niko learns nothing about how he thinks. A missed chance.',
           },
         ],
       },
@@ -80,14 +80,14 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Easy, I\'ve done it loads." (he hasn\'t)', why: 'Never bluff.' },
           { text: '"Next question please."', why: 'Try reasoning first.' },
-          { text: '"I haven\'t built that, but can I think it through out loud? At Kmer I had a similar duplicate problem..."' },
+          { text: '"I haven\'t built that, but can I think it through out loud? At Cascade I had a similar duplicate problem..."' },
         ],
         answer: 2,
       },
       {
         kind: 'findBug',
         prompt: 'Tap the bluff.',
-        lines: ['I haven\'t built payments before.', 'I\'ve personally built five payment systems for banks.', 'At Kmer, I used unique IDs to ignore duplicates.'],
+        lines: ['I haven\'t built payments before.', 'I\'ve personally built five payment systems for banks.', 'At Cascade, I used unique IDs to ignore duplicates.'],
         bug: 1,
         explanation: 'Untrue, and one follow-up question will expose it.',
       },
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What did Clinton give each Kmer confirmation to ignore duplicates? A unique ___. (one word)',
+        prompt: 'What did Clinton give each Cascade confirmation to ignore duplicates? A unique ___. (one word)',
         answers: ['id', 'identifier', 'code'],
         placeholder: 'One word',
       },
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Ask a friend to ask you something you don\'t know. Practise: "I haven\'t done that, but..." and reason out loud for one minute.',
   },
-  notes: 'The duplicate-payment answer is idempotency keys (a unique ID per payment request), a real technique. Kofi (shared cast) is now a part-time web developer in Accra (Get Hired L2 Ch1 l18).',
+  notes: 'The duplicate-payment answer is idempotency keys (a unique ID per payment request), a real technique. Niko (shared cast) is now a part-time web developer in Denver (Get Hired L2 Ch1 l18).',
 };
 
 export default lesson;

@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: 'Cool it down',
   marker: 'Ward rules v2',
-  story: 'In the design review Femi\'s voice rises: "We don\'t have time for this!" The room goes still, and Grace remembers the ward.',
+  story: 'In the design review Finn\'s voice rises: "We don\'t have time for this!" The room goes still, and Grace remembers the ward.',
   goal: 'De-escalate an argument: lower and slower, acknowledge, name the feeling, take a real break, start soft and calm a group.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

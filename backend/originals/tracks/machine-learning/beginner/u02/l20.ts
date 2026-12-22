@@ -1,6 +1,6 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 20 — Chapter Challenge. Climax: v0.2, the clean table Halima trusts, with its numbers. */
+/** Chapter 2 · Lesson 20 — Chapter Challenge. Climax: v0.2, the clean table Yasmin trusts, with its numbers. */
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: the clean table (v0.2)',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'Four numbers',
       beats: [
         { speaker: 'miracle', text: 'From the raw export: how many clean bookings, the no-show rate, the worst clinic by rate, and the no-show rate with and without a reminder.' },
-        { speaker: 'halima', text: '2,389 bookings. 18.3%. Gumel. 26.2% without a reminder, 12.4% with.' },
+        { speaker: 'halima', text: '2,389 bookings. 18.3%. Dover. 26.2% without a reminder, 12.4% with.' },
         { speaker: 'miracle', text: 'Version 0.2. Now we have a table worth learning from.' },
         { speaker: 'tey', text: 'Your turn: build v0.2.' },
       ],
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\nrates = df.groupby("clinic")["no_show"].mean()\nprint(rates.idxmax())\n',
         hint: 'rates.idxmax() gives the name of the biggest value',
         checks: [
-          { message: 'Print Gumel', outputEquals: 'Gumel' },
+          { message: 'Print Dover', outputEquals: 'Dover' },
           { message: 'Use groupby', codeIncludes: 'groupby(' },
         ],
       },
@@ -76,22 +76,22 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Clean bookings', '2389'],
           ['No-show rate', '18.3%'],
-          ['Worst clinic by rate', 'Gumel'],
+          ['Worst clinic by rate', 'Dover'],
           ['Rate without a reminder', '26.2%'],
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Spot the wrong line in Halima\'s v0.2 report.',
+        prompt: 'Spot the wrong line in Yasmin\'s v0.2 report.',
         lines: [
           'Cleaned 2,412 exported rows to 2,389 bookings.',
           'No-show rate: 18.3%.',
-          'Yaba is the worst clinic, with 77 no-shows.',
+          'York is the worst clinic, with 77 no-shows.',
           'Without a reminder, 26.2% missed; with one, 12.4%.',
         ],
         bug: 2,
-        fix: 'Gumel has the worst rate: 37.3%.',
-        explanation: 'Yaba has the most no-shows because it\'s the busiest. Compare rates.',
+        fix: 'Dover has the worst rate: 37.3%.',
+        explanation: 'York has the most no-shows because it\'s the busiest. Compare rates.',
       },
       {
         kind: 'sortGroups',
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Can we train the AI now?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'No, we need another year of cleaning.', why: 'The table is ready.' },
           { text: 'Yes: the table is clean and logged. Next we build a first predictor ourselves, so we understand what a model really does.' },

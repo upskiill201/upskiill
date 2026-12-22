@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Line check: the Week 5 update',
-  summary: 'Friday, 4 p.m. Remi sends his weekly update to the team, Brian and the Finance Director. Mr Mutua replies with one word: "Good." Wanjiku says that\'s the most he\'s ever written. Tap through to see every Chapter 4 tool in it.',
+  summary: 'Friday, 4 p.m. Remi sends his weekly update to the team, Brian and the Finance Director. Mr Mills replies with one word: "Good." Ingrid says that\'s the most he\'s ever written. Tap through to see every Chapter 4 tool in it.',
   minutes: 11,
   outcomes: [
     'See every Chapter 4 tool in one weekly update',
@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Refund project, Week 5 update',
-      text: 'Goal: every business refund paid within 5 days, with no new audit errors. This week: 11 days, down from 21. The IT freeze blocked the new screen, so Felix and I asked for one exception, and got it: Saturday. The Lagos reference field slipped twice; it needed a sign-off, now done. A sales email promised 5 days too early; Pauline sent a correction the same day. Audit errors: zero. Next week: 9 days, if Saturday works.',
+      text: 'Goal: every business refund paid within 5 days, with no new audit errors. This week: 11 days, down from 21. The IT freeze blocked the new screen, so Felix and I asked for one exception, and got it: Saturday. The Denver reference field slipped twice; it needed a sign-off, now done. A sales email promised 5 days too early; Pauline sent a correction the same day. Audit errors: zero. Next week: 9 days, if Saturday works.',
       hotspots: [
         { phrase: 'Goal: every business refund paid within 5 days, with no new audit errors.', note: 'Same goal, every time. Steady, not stubborn.' },
         { phrase: '11 days, down from 21', note: 'One number everyone watches: a small win, made visible.' },
         { phrase: 'Felix and I asked for one exception, and got it', note: 'A joint escalation, credited to both. Felix\'s name, upwards, to his peers.' },
-        { phrase: 'it needed a sign-off, now done', note: 'The helpful follow-up found the real obstacle. Named honestly, no blame on Emeka.' },
+        { phrase: 'it needed a sign-off, now done', note: 'The helpful follow-up found the real obstacle. Named honestly, no blame on Enzo.' },
         { phrase: 'Pauline sent a correction the same day', note: 'Peer feedback, resolved privately. The update shows the fix, not the drama.' },
-        { phrase: 'Audit errors: zero.', note: 'Wanjiku\'s guardrail, reported every week. That\'s why Mr Mutua wrote "Good."' },
+        { phrase: 'Audit errors: zero.', note: 'Ingrid\'s guardrail, reported every week. That\'s why Mr Mills wrote "Good."' },
         { phrase: 'Next week: 9 days, if Saturday works.', note: 'The next small step, with an honest "if". Not declaring victory early.' },
       ],
     },
@@ -37,10 +37,10 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did Mr Mutua reply "Good."?',
+        prompt: 'Why did Mr Mills reply "Good."?',
         options: [
           { text: 'He was busy', why: 'He usually writes nothing at all.' },
-          { text: 'Remi copied Kamau', why: 'He didn\'t.' },
+          { text: 'Remi copied Berg', why: 'He didn\'t.' },
           { text: 'The guardrail (zero audit errors) was reported, honestly, every week' },
         ],
         answer: 2,
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emeka',
-        message: 'You didn\'t say the Lagos field was my fault. Thanks.',
+        message: 'You didn\'t say the Denver field was my fault. Thanks.',
         prompt: 'Remi\'s best reply?',
         options: [
           { text: 'It wasn\'t your fault. It needed a sign-off, and you sorted it. That\'s the story.' },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         prompt: 'Draft 1 of the update. Which line breaks Chapter 4?',
         lines: [
           'This week: 11 days, down from 21.',
-          'Delays were caused by IT and Lagos not delivering.',
+          'Delays were caused by IT and Denver not delivering.',
           'Next week: 9 days, if Saturday works.',
         ],
         bug: 1,
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Mr Mutua\'s reply.',
+        prompt: 'Build Mr Mills\'s reply.',
         tiles: ['Good.', 'Keep', 'going.'],
         distractors: ['Stop.'],
       },

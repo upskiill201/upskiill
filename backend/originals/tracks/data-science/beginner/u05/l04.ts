@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Is it getting worse?',
-  summary: 'Kamau week. Mrs Achieng has sat through 25 years of these meetings. "He always asks one question you didn\'t prepare for. Usually: is it getting worse?" Zanele checks the trend across March\'s four weeks, and the trend across distance.',
+  summary: 'Berg week. Mrs Petrova has sat through 25 years of these meetings. "He always asks one question you didn\'t prepare for. Usually: is it getting worse?" Yuna checks the trend across March\'s four weeks, and the trend across distance.',
   minutes: 12,
   outcomes: [
     'Turn text dates into real dates with pd.to_datetime()',
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Late rate by week: 33%, 35%, 33%, 34%. What should Zanele tell Kamau?',
+        prompt: 'Late rate by week: 33%, 35%, 33%, 34%. What should Yuna tell Berg?',
         options: [
           { text: 'It\'s steady: not getting worse, and it won\'t fix itself' },
           { text: 'It\'s getting worse', why: 'It goes up and down by a point or two: flat.' },
@@ -96,9 +96,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'achieng',
         message: 'He always asks one question you didn\'t prepare for. Usually: is it getting worse?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
-          { text: 'Then I\'ll say it is, to make it urgent.', why: 'It isn\'t. Kamau will find out.' },
+          { text: 'Then I\'ll say it is, to make it urgent.', why: 'It isn\'t. Berg will find out.' },
           { text: 'Now I have an answer: it\'s steady at about a third, every week. It won\'t fix itself, and nothing broke in one week. It\'s a rule.' },
           { text: 'I\'ll avoid the question.', why: 'Now she has a strong, honest answer.' },
         ],
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Trends need time',
     summary: 'Four weeks is a short window. Ask: what would a whole year show? Felix can export January and February too.',
   },
-  notes: 'deliveries_clean.csv: dates 2026-03-02 to 2026-03-28 (Mon-Sat), ISO weeks 10-13, 100 deliveries each; late rate by week 0.33, 0.35, 0.33, 0.34. pd.cut bands (0,60], (60,250], (250,500]: mean actual_days 1.47, 2.45, 3.83. Mrs Achieng from Corporate Jargon.',
+  notes: 'deliveries_clean.csv: dates 2026-03-02 to 2026-03-28 (Mon-Sat), ISO weeks 10-13, 100 deliveries each; late rate by week 0.33, 0.35, 0.33, 0.34. pd.cut bands (0,60], (60,250], (250,500]: mean actual_days 1.47, 2.45, 3.83. Mrs Petrova from Corporate Jargon.',
 };
 
 export default lesson;

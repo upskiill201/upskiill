@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'The 99-day delivery',
-  summary: '4 weeks to Kamau. describe() shows the slowest delivery in March took 99 days. A 19 km trip to a Nairobi supermarket, promised in 1 day. Either someone walked very slowly, or someone\'s finger slipped.',
+  summary: '4 weeks to Berg. describe() shows the slowest delivery in March took 99 days. A 19 km trip to a Toronto supermarket, promised in 1 day. Either someone walked very slowly, or someone\'s finger slipped.',
   minutes: 12,
   outcomes: [
     'Get a quick summary of a number column with describe()',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       beats: [
         { speaker: 'zanele', text: 'Felix, D1289. Nineteen kilometres, 99 days. Can you check the driver\'s paper sheet?' },
-        { speaker: 'felix', text: 'The paper sheets are in a box at the Nairobi depot. I can get them by Friday. Maybe.' },
+        { speaker: 'felix', text: 'The paper sheets are in a box at the Toronto depot. I can get them by Friday. Maybe.' },
         { speaker: 'zanele', text: 'Then for now I remove it. Log line 4: "D1289: 99 days, impossible for 19 km; removed until the paper sheet is checked."' },
       ],
     },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'Why not just change it to 1? It was promised in 1 day.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Good idea, done.', why: 'That\'s inventing data, just a more believable kind.' },
           { text: 'Let\'s keep the 99.', why: 'One impossible value would distort every average.' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Custom instructions: set it once',
-  summary: 'Ada types "I\'m a product designer at a Lagos fintech, write in plain British English" at the start of nearly every chat. Most tools let you set that once.',
+  summary: 'Ada types "I\'m a product designer at a Boston fintech, write in plain British English" at the start of nearly every chat. Most tools let you set that once.',
   minutes: 12,
   outcomes: [
     'Know what custom instructions are',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Every chat, before and after',
       before: {
         label: 'Without custom instructions',
-        text: 'Every chat starts with Ada retyping: "I work at a fintech in Lagos. Our client is in Mexico City. Write in plain British English. Keep it short. No jargon."',
+        text: 'Every chat starts with Ada retyping: "I work at a fintech in Boston. Our client is in Mexico City. Write in plain British English. Keep it short. No jargon."',
       },
       after: {
         label: 'With custom instructions',
-        text: 'Set once in the tool\'s settings: "I\'m a product designer at a payments startup in Lagos. Write in plain British English, short sentences, no jargon. Ask me questions if something is unclear. Never invent facts or figures; say when you\'re unsure." Every new chat starts with this.',
+        text: 'Set once in the tool\'s settings: "I\'m a product designer at a payments startup in Boston. Write in plain British English, short sentences, no jargon. Ask me questions if something is unclear. Never invent facts or figures; say when you\'re unsure." Every new chat starts with this.',
       },
       notes: [
         'Who you are and how you like answers, set once.',
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line should not be in Ada\'s custom instructions?',
         lines: [
-          'I work at a payments startup in Lagos.',
+          'I work at a payments startup in Boston.',
           'Write in plain British English.',
           'Our partner bank login is ada.okafor / Pilot2024!',
           'Never invent figures; say when unsure.',

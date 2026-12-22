@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Your page, phones first',
-  summary: 'Your turn to finish the course the way Kofi did. Four steps to make your own site work on every screen, ending with the ten-minute test.',
+  summary: 'Your turn to finish the course the way Niko did. Four steps to make your own site work on every screen, ending with the ten-minute test.',
   minutes: 12,
   outcomes: ['Make your own page phones-first', 'Add breakpoints where your content needs them', 'Test your page on real screens'],
   learn: [

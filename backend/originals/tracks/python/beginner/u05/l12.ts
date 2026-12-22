@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Late fees with conditions',
-  summary: 'The group writes its late-fee rules on the office whiteboard. Kemi photographs them and sends them to Ada: "Make the tracker do exactly this." Turning words into conditions is most of programming.',
+  summary: 'The group writes its late-fee rules on the office whiteboard. Kira photographs them and sends them to Ada: "Make the tracker do exactly this." Turning words into conditions is most of programming.',
   minutes: 12,
   outcomes: [
     'Turn written rules into if/elif/else',
@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The whiteboard',
-      html: '<p>The group\'s rules, as Kemi photographed them:</p><ol><li>Pay by the 25th: no fee.</li><li>Pay from the 26th to the 28th: 5% of the share (₦1,500).</li><li>Pay after the 28th: 10% of the share (₦3,000).</li><li>Anyone on approved leave pays no fee, whatever the day.</li></ol><p>Translating them:</p><ul><li><strong>Rule 4 overrides the rest</strong>, so it goes first: <code>if on_leave:</code>.</li><li>Then the days, earliest first: <code>elif day <= 25:</code> then <code>elif day <= 28:</code>, then <code>else:</code> for everything later.</li><li>Each number gets a name: <code>PAY_DAY = 25</code>, <code>GRACE_END = 28</code>, <code>LATE_PERCENT = 5</code>, <code>VERY_LATE_PERCENT = 10</code>. If the group changes a rule, it\'s one line.</li></ul><p>A good test: read the code back in plain English. If it doesn\'t say what the whiteboard says, it\'s wrong, even if it runs.</p>',
+      html: '<p>The group\'s rules, as Kira photographed them:</p><ol><li>Pay by the 25th: no fee.</li><li>Pay from the 26th to the 28th: 5% of the share ($15).</li><li>Pay after the 28th: 10% of the share ($30).</li><li>Anyone on approved leave pays no fee, whatever the day.</li></ol><p>Translating them:</p><ul><li><strong>Rule 4 overrides the rest</strong>, so it goes first: <code>if on_leave:</code>.</li><li>Then the days, earliest first: <code>elif day <= 25:</code> then <code>elif day <= 28:</code>, then <code>else:</code> for everything later.</li><li>Each number gets a name: <code>PAY_DAY = 25</code>, <code>GRACE_END = 28</code>, <code>LATE_PERCENT = 5</code>, <code>VERY_LATE_PERCENT = 10</code>. If the group changes a rule, it\'s one line.</li></ul><p>A good test: read the code back in plain English. If it doesn\'t say what the whiteboard says, it\'s wrong, even if it runs.</p>',
     },
     {
       kind: 'tryIt',
       title: 'The whiteboard, in code',
       caption: 'Try day 24, 27 and 30, then on_leave = True.',
-      code: 'SHARE = 30000\nPAY_DAY = 25\nGRACE_END = 28\non_leave = False\nday = 27\n\nif on_leave:\n    fee = 0\nelif day <= PAY_DAY:\n    fee = 0\nelif day <= GRACE_END:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\n\nprint(f"Fee: {fee}")\n',
+      code: 'SHARE = 300\nPAY_DAY = 25\nGRACE_END = 28\non_leave = False\nday = 27\n\nif on_leave:\n    fee = 0\nelif day <= PAY_DAY:\n    fee = 0\nelif day <= GRACE_END:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\n\nprint(f"Fee: {fee}")\n',
       challenge: 'Rule 5 arrives: members paying for the first month never pay a fee. Add it.',
     },
   ],
@@ -40,19 +40,19 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Work out the fee for day = 30 with the whiteboard rules, and print Fee: 3000',
-        starter: 'SHARE = 30000\nday = 30\non_leave = False\n',
-        solution: 'SHARE = 30000\nday = 30\non_leave = False\nif on_leave:\n    fee = 0\nelif day <= 25:\n    fee = 0\nelif day <= 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
+        prompt: 'Work out the fee for day = 30 with the whiteboard rules, and print Fee: 30',
+        starter: 'SHARE = 300\nday = 30\non_leave = False\n',
+        solution: 'SHARE = 300\nday = 30\non_leave = False\nif on_leave:\n    fee = 0\nelif day <= 25:\n    fee = 0\nelif day <= 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
         hint: 'on_leave first, then <= 25, then <= 28, then else.',
         checks: [
-          { message: 'Print Fee: 3000', outputEquals: 'Fee: 3000' },
-          { message: 'Store the fee', expr: 'fee == 3000' },
+          { message: 'Print Fee: 30', outputEquals: 'Fee: 30' },
+          { message: 'Store the fee', expr: 'fee == 30' },
         ],
       },
       {
         kind: 'sortGroups',
         prompt: 'What fee? (not on leave)',
-        groups: ['No fee', '₦1,500', '₦3,000'],
+        groups: ['No fee', '$15', '$30'],
         items: [
           { text: 'Paid on the 25th', group: 0 },
           { text: 'Paid on the 26th', group: 1 },
@@ -62,9 +62,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Someone on leave pays on the 27th and gets charged ₦1,500. Which line is in the wrong place?',
+        prompt: 'Someone on leave pays on the 27th and gets charged $15. Which line is in the wrong place?',
         language: 'python',
-        lines: ['if day <= 25:', '    fee = 0', 'elif day <= 28:', '    fee = 1500', 'elif on_leave:', '    fee = 0', 'else:', '    fee = 3000'],
+        lines: ['if day <= 25:', '    fee = 0', 'elif day <= 28:', '    fee = 15', 'elif on_leave:', '    fee = 0', 'else:', '    fee = 30'],
         bug: 4,
         fix: 'Move the on_leave check to the top: if on_leave:',
         explanation: 'For the 27th, elif day <= 28 wins before on_leave is ever checked. The rule that overrides the others has to come first.',
@@ -72,8 +72,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Someone on leave pays on the 27th. Print Fee: 0',
-        starter: 'SHARE = 30000\nday = 27\non_leave = True\n',
-        solution: 'SHARE = 30000\nday = 27\non_leave = True\nif on_leave:\n    fee = 0\nelif day <= 25:\n    fee = 0\nelif day <= 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
+        starter: 'SHARE = 300\nday = 27\non_leave = True\n',
+        solution: 'SHARE = 300\nday = 27\non_leave = True\nif on_leave:\n    fee = 0\nelif day <= 25:\n    fee = 0\nelif day <= 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
         hint: 'Leave is checked first.',
         checks: [{ message: 'Print Fee: 0', outputEquals: 'Fee: 0' }],
       },
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
         prompt: 'What\'s the best test that the code matches the whiteboard?',
         options: [
           { text: 'It runs, so it\'s right', why: 'Wrong rules run perfectly well.' },
-          { text: 'Ask Tunde', why: 'He might prefer the bug.' },
+          { text: 'Ask Timur', why: 'He might prefer the bug.' },
           { text: 'Read the code back in plain English and try a day from each rule' },
         ],
         answer: 2,
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Kemi wants me to "make the tracker do exactly this". What\'s the hardest part?',
+        message: 'Kira wants me to "make the tracker do exactly this". What\'s the hardest part?',
         prompt: "Arjun's best reply?",
         options: [
           { text: 'Not the code: the rules. Deciding which rule wins when two apply. Ask the group when the whiteboard doesn\'t say.' },
@@ -119,8 +119,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What is 10% of 30000 in whole naira, with SHARE * 10 // 100?',
-        answers: ['3000', '3,000'],
+        prompt: 'What is 10% of 300 in whole dollars, with SHARE * 10 // 100?',
+        answers: ['30', '$30'],
         placeholder: 'A number',
       },
     ],
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
     title: 'Edge cases',
     summary: 'Days 25, 28 and 29 are where rules change. Programmers call them edge cases, and they\'re where bugs live. Lesson 18 tests every one.',
   },
-  notes: 'Whiteboard rules are a story decision by the ajo group. 30000 * 5 // 100 = 1500; 30000 * 10 // 100 = 3000.',
+  notes: 'Whiteboard rules are a story decision by the club group. 30000 * 5 // 100 = 1500; 30000 * 10 // 100 = 3000.',
 };
 
 export default lesson;

@@ -15,13 +15,13 @@ import l10 from './l10';
  * price in hours and cost per use, the phone clean-up, things vs experiences,
  * the list vs the scroll, "never buy anything fun", and the pause list v5.
  * Final challenge: Black Friday and your own pause plan. Ending: Christmas at
- * Makola, Mum's laugh.
+ * Union Market, Mum's laugh.
  */
 const unit: OriginalUnit = {
   key: 'u05',
   title: 'Spend on purpose',
   marker: 'Black Friday',
-  story: 'Fourteen days to the biggest sale of the year. Kofi has GH₵900 saved, a pause list, and a phone that won\'t stop buzzing.',
+  story: 'Fourteen days to the biggest sale of the year. Niko has $900 saved, a pause list, and a phone that won\'t stop buzzing.',
   goal: 'Use a pause rule, a list and cost per use to spend on purpose, even in the biggest sale of the year.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

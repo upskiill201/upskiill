@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, excellent.', why: 'Praise isn\'t a review.' },
           { text: 'AI reviews are useless.', why: 'Useful when asked well.' },
-          { text: 'I asked it to be direct and it flagged slide 4. And I\'m showing Tobi tomorrow, because he knows the founders.' },
+          { text: 'I asked it to be direct and it flagged slide 4. And I\'m showing Toby tomorrow, because he knows the founders.' },
         ],
         answer: 2,
       },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         groups: ['AI', 'Real person'],
         items: [
           { text: 'Spotting label titles', group: 0 },
-          { text: 'What Amaka always asks', group: 1 },
+          { text: 'What Alina always asks', group: 1 },
           { text: 'Crowded slides', group: 0 },
           { text: 'How the founders feel about costs', group: 1 },
         ],

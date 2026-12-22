@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Press play',
-  summary: 'The moment Kofi has waited three chapters for. One tag, and his beat plays right on the page. Press play in the lesson: that\'s a real Mensah Beats track.',
+  summary: 'The moment Niko has waited three chapters for. One tag, and his beat plays right on the page. Press play in the lesson: that\'s a real Mendes Beats track.',
   minutes: 11,
   outcomes: ['Put playable sound on a page with audio', 'Show the play button with controls', 'Point src at a sound file'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap the parts of the player',
-      text: '<h2>Jollof Bounce</h2>\n<audio controls src="beat-2.mp3"></audio>',
+      text: '<h2>Jelly Bounce</h2>\n<audio controls src="beat-2.mp3"></audio>',
       hotspots: [
         { phrase: '<audio', note: 'audio puts a sound on the page. Unlike img, it has a closing tag: </audio>.' },
         { phrase: 'controls', note: 'Shows the player: play, pause, a timeline and volume. Without controls, there\'s nothing to press, so the sound is invisible.' },
@@ -22,9 +22,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Press play',
-      caption: 'That\'s a real Mensah Beats track, made by Teyro for this course. Press play on the page.',
-      code: '<h2>Jollof Bounce</h2>\n<audio controls src="beat-2.mp3"></audio>\n',
-      challenge: 'Add a second player for beat-1.mp3, with an h2 Sunrise in Osu above it.',
+      caption: 'That\'s a real Mendes Beats track, made by Teyro for this course. Press play on the page.',
+      code: '<h2>Jelly Bounce</h2>\n<audio controls src="beat-2.mp3"></audio>\n',
+      challenge: 'Add a second player for beat-1.mp3, with an h2 Sunrise in Rio above it.',
     },
     {
       kind: 'callout',
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s beats become playable.',
+    scenario: 'Niko\'s beats become playable.',
     items: [
       {
         kind: 'matchPairs',
@@ -46,9 +46,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make Jollof Bounce playable: an audio player with controls for beat-2.mp3',
-        starter: '<h2>Jollof Bounce</h2>\n',
-        solution: '<h2>Jollof Bounce</h2>\n<audio controls src="beat-2.mp3"></audio>\n',
+        prompt: 'Make Jelly Bounce playable: an audio player with controls for beat-2.mp3',
+        starter: '<h2>Jelly Bounce</h2>\n',
+        solution: '<h2>Jelly Bounce</h2>\n<audio controls src="beat-2.mp3"></audio>\n',
         hint: '<audio controls src="beat-2.mp3"></audio>',
         checks: [
           { message: 'A sound player', dom: { selector: 'audio', count: 1 } },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi\'s player has no controls. What do visitors see?',
+        prompt: 'Niko\'s player has no controls. What do visitors see?',
         options: [
           { text: 'A play button anyway', why: 'Without controls, the browser shows nothing to press.' },
           { text: 'Nothing: the sound is on the page but can\'t be played' },
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Try it now',
-    summary: 'In the playground, put all three Mensah Beats tracks on a page, each under its own heading. Which one is your favourite?',
+    summary: 'In the playground, put all three Mendes Beats tracks on a page, each under its own heading. Which one is your favourite?',
   },
   notes: 'HTML Living Standard §4.8.10 audio (media element; controls is a boolean attribute). MP3 is supported in all current browsers (MDN, "Media container formats"). Beats are Teyro-made (scratchpad beats.cjs), so no copyright issues. Boolean attributes have empty values, so checks use audio[controls] selectors rather than attr.',
 };

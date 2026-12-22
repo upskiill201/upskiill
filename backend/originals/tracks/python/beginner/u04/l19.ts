@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Clean every name',
-  summary: 'Ada writes down one recipe that every name goes through on the way in, typed or pasted, from the bank or the chat. After this, "  ngozi   OKAFOR " and "Ngozi Okafor" are the same person.',
+  summary: 'Ada writes down one recipe that every name goes through on the way in, typed or pasted, from the bank or the chat. After this, "  naomi   OSBORNE " and "Naomi Osborne" are the same person.',
   minutes: 12,
   outcomes: [
     'Clean a name in one recipe: spaces, inner spaces, capitals',
@@ -19,19 +19,19 @@ const lesson: OriginalLesson = {
         {
           title: '1. Split on spaces',
           body: '.split() with no argument breaks on any run of spaces, and drops spaces at the ends too.',
-          code: 'raw = "  ngozi   OKAFOR "\nparts = raw.split()  # [\'ngozi\', \'OKAFOR\']',
+          code: 'raw = "  naomi   OSBORNE "\nparts = raw.split()  # [\'naomi\', \'OSBORNE\']',
           language: 'python',
         },
         {
           title: '2. Join with one space',
           body: 'Now there\'s exactly one space between words, and none at the ends.',
-          code: 'tidy = " ".join(parts)  # \'ngozi OKAFOR\'',
+          code: 'tidy = " ".join(parts)  # \'naomi OSBORNE\'',
           language: 'python',
         },
         {
           title: '3. Fix the capitals',
           body: '.title() gives a capital at the start of each word.',
-          code: 'clean = tidy.title()  # \'Ngozi Okafor\'',
+          code: 'clean = tidy.title()  # \'Naomi Osborne\'',
           language: 'python',
         },
         {
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The recipe on messy names',
       caption: 'Three messy versions, one clean result.',
-      code: 'a = "  ngozi   OKAFOR "\nb = "Ngozi Okafor"\nc = "NGOZI okafor  "\n\nprint(" ".join(a.split()).title())\nprint(" ".join(b.split()).title())\nprint(" ".join(c.split()).title())\n',
+      code: 'a = "  naomi   OSBORNE "\nb = "Naomi Osborne"\nc = "NAOMI osborne  "\n\nprint(" ".join(a.split()).title())\nprint(" ".join(b.split()).title())\nprint(" ".join(c.split()).title())\n',
       challenge: 'Print whether a and c are the same person after cleaning both.',
     },
   ],
@@ -57,23 +57,23 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print("  tunde   bakare ".split())',
+        code: 'print("  timur   baker ".split())',
         language: 'python',
         options: [
-          { text: "['tunde', 'bakare']" },
-          { text: "['', 'tunde', '', 'bakare', '']", why: 'With no argument, split() ignores runs of spaces.' },
-          { text: 'tunde bakare', why: 'split() gives a list.' },
+          { text: "['timur', 'baker']" },
+          { text: "['', 'timur', '', 'baker', '']", why: 'With no argument, split() ignores runs of spaces.' },
+          { text: 'timur baker', why: 'split() gives a list.' },
         ],
         answer: 0,
       },
       {
         kind: 'writeCode',
         prompt: 'Clean the name with the full recipe and print it',
-        starter: 'raw = "  ngozi   OKAFOR "\n',
-        solution: 'raw = "  ngozi   OKAFOR "\nprint(" ".join(raw.split()).title())\n',
+        starter: 'raw = "  naomi   OSBORNE "\n',
+        solution: 'raw = "  naomi   OSBORNE "\nprint(" ".join(raw.split()).title())\n',
         hint: '" ".join(raw.split()).title()',
         checks: [
-          { message: 'Print Ngozi Okafor', outputEquals: 'Ngozi Okafor' },
+          { message: 'Print Naomi Osborne', outputEquals: 'Naomi Osborne' },
           { message: 'Use split and join', codeIncludes: '.join(' },
         ],
       },
@@ -85,27 +85,27 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Clean both names with the recipe and print whether they match',
-        starter: 'a = "  ngozi   OKAFOR "\nb = "NGOZI okafor"\n',
-        solution: 'a = "  ngozi   OKAFOR "\nb = "NGOZI okafor"\nprint(" ".join(a.split()).title() == " ".join(b.split()).title())\n',
+        starter: 'a = "  naomi   OSBORNE "\nb = "NAOMI osborne"\n',
+        solution: 'a = "  naomi   OSBORNE "\nb = "NAOMI osborne"\nprint(" ".join(a.split()).title() == " ".join(b.split()).title())\n',
         hint: 'Apply the recipe to a and to b, then ==.',
         checks: [{ message: 'Print True', outputEquals: 'True' }],
       },
       {
         kind: 'sortGroups',
-        prompt: 'After the recipe, is it "Tunde Bakare"?',
+        prompt: 'After the recipe, is it "Timur Baker"?',
         groups: ['Yes', 'No'],
         items: [
-          { text: '"  TUNDE   bakare"', group: 0 },
-          { text: '"tunde bakare "', group: 0 },
-          { text: '"Tunde B."', group: 1 },
-          { text: '"tundebakare"', group: 1 },
+          { text: '"  TIMUR   baker"', group: 0 },
+          { text: '"timur baker "', group: 0 },
+          { text: '"Timur B."', group: 1 },
+          { text: '"timurbaker"', group: 1 },
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Which step leaves the double space inside the name?',
         language: 'python',
-        lines: ['raw = "Ngozi   Okafor"', 'clean = raw.strip().title()', 'clean = " ".join(raw.split()).title()'],
+        lines: ['raw = "Naomi   Osborne"', 'clean = raw.strip().title()', 'clean = " ".join(raw.split()).title()'],
         bug: 1,
         fix: 'clean = " ".join(raw.split()).title()',
         explanation: '.strip() only removes spaces at the ends. split-then-join also fixes the middle.',
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Would the recipe treat "Tunde B." and "Tunde Bakare" as the same?',
+        message: 'Would the recipe treat "Timur B." and "Timur Baker" as the same?',
         prompt: "Ada's honest answer?",
         options: [
           { text: 'Yes, it\'s magic.', why: 'It only cleans; it doesn\'t guess.' },
@@ -141,8 +141,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What does print(" ".join("  kemi   ADE ".split()).title()) show?',
-        answers: ['Kemi Ade'],
+        prompt: 'What does print(" ".join("  kira   ADE ".split()).title()) show?',
+        answers: ['Kira Ade'],
         placeholder: 'Output',
       },
     ],
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
     title: 'Functions make recipes reusable',
     summary: 'Right now Ada copies the recipe line each time. In Chapter 8 it becomes clean_name(raw): written once, used everywhere.',
   },
-  notes: 'str.split() with no sep splits on runs of whitespace and discards leading/trailing whitespace (String Methods). " ".join(...).title() normalises internal spacing and case. "  kemi   ADE " → "Kemi Ade".',
+  notes: 'str.split() with no sep splits on runs of whitespace and discards leading/trailing whitespace (String Methods). " ".join(...).title() normalises internal spacing and case. "  kira   ADE " → "Kira Ade".',
 };
 
 export default lesson;

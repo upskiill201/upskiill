@@ -5,7 +5,7 @@ import { LOAD, SK, SPLIT } from './code';
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Meet scikit-learn',
-  summary: 'Miracle: "Enough pencils." scikit-learn is the toolkit real data scientists use, and it finds the best line in three lines of code. The first time, your phone downloads it, so Halima moves to the office Wi-Fi.',
+  summary: 'Miracle: "Enough pencils." scikit-learn is the toolkit real data scientists use, and it finds the best line in three lines of code. The first time, your phone downloads it, so Yasmin moves to the office Wi-Fi.',
   minutes: 13,
   outcomes: [
     'Import scikit-learn and create a model',
@@ -21,10 +21,10 @@ const lesson: OriginalLesson = {
         { speaker: 'halima', text: 'My phone says "Get the machine learning tools: about 70 MB, Wi-Fi is best".' },
         { speaker: 'emmanuel', text: 'Office Wi-Fi. Don\'t burn your data bundle.' },
         { speaker: 'narrator', text: 'It downloads once. After that, the browser keeps it, and the next lessons start much faster.' },
-        { speaker: 'tey', text: 'Three steps: import the model, fit it to the training data, read what it learned. Halima has the tools. What should she do first?' },
+        { speaker: 'tey', text: 'Three steps: import the model, fit it to the training data, read what it learned. Yasmin has the tools. What should she do first?' },
       ],
       choice: {
-        prompt: 'What should Halima do first with scikit-learn?',
+        prompt: 'What should Yasmin do first with scikit-learn?',
         options: [
           { text: 'Fit a line on the training weeks and compare its slope with her pencil line.', outcome: 'Yes. Starting with something you already understand makes the new tool trustworthy. scikit-learn finds a slope of 0.724: her 0.7 was close.', best: true },
           { text: 'Fit it on all 52 weeks for the most data.', outcome: 'Then there\'s nothing left to test on. Chapter 4\'s rules don\'t change because the tool is new.' },
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
       title: 'Three lines',
       caption: 'Import, fit, read.',
       code: LOAD + SPLIT + SK + '\nmodel = LinearRegression()\nmodel.fit(train[["open_hours"]], train["bookings"])\nprint("Slope:", round(model.coef_[0], 3))\nprint("Intercept:", round(model.intercept_, 3))\n',
-      challenge: 'How close is scikit-learn\'s slope to Halima\'s 0.7?',
+      challenge: 'How close is scikit-learn\'s slope to Yasmin\'s 0.7?',
     },
   ],
   apply: {
@@ -83,9 +83,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the pencil line to scikit-learn\'s.',
         pairs: [
-          ['Halima\'s slope', '0.7'],
+          ['Yasmin\'s slope', '0.7'],
           ['scikit-learn\'s slope', '0.724'],
-          ['Halima\'s intercept', '-3'],
+          ['Yasmin\'s intercept', '-3'],
           ['scikit-learn\'s intercept', '-3.984'],
         ],
       },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'Is 70 MB going to eat my data every lesson?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, every lesson.', why: 'It\'s a one-time download that the browser usually keeps.' },
           { text: 'It downloads once. Your browser usually keeps it, so the next lessons start fast. Just do the first one on Wi-Fi.' },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Halima\'s pencil slope was 0.7; scikit-learn\'s was 0.724. How does it feel to see a computer confirm your own reasoning?',
+    prompt: 'Yasmin\'s pencil slope was 0.7; scikit-learn\'s was 0.724. How does it feel to see a computer confirm your own reasoning?',
     starters: ['It feels...', 'It means...'],
   },
   deepen: {

@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u01',
   title: 'Nobody wants to be here',
   marker: 'Week 1',
-  story: 'Miracle takes over the least motivated team at Afiya. Bisi has seen three managers. Chidi has a bank offer. Folake says: buy pizza.',
+  story: 'Miracle takes over the least motivated team at Afiya. Beth has seen three managers. Cyrus has a bank offer. Freya says: buy pizza.',
   goal: 'Find what\'s frustrating people and what they need, before trying to inspire anyone.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

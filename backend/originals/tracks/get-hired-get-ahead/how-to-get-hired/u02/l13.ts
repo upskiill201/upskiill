@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Asking for feedback',
-  summary: 'Clinton asks Mr Tamba, "Any feedback?" Mr Tamba says, "No, all good!" and walks off. That\'s the most common answer to the most common question. Tey shows Clinton a better one.',
+  summary: 'Clinton asks Mr Tanner, "Any feedback?" Mr Tanner says, "No, all good!" and walks off. That\'s the most common answer to the most common question. Tey shows Clinton a better one.',
   minutes: 11,
   outcomes: ['Ask a feedback question people can actually answer', 'Listen without defending yourself', 'Act on feedback and show it'],
   learn: [
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton asks Mr Tamba for feedback.',
+    scenario: 'Clinton asks Mr Tanner for feedback.',
     items: [
       {
         kind: 'mcq',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Clinton is perfect', why: 'Nobody is. The question is too open.' },
           { text: 'It\'s too open, and people avoid criticising on the spot' },
-          { text: 'Mr Tamba doesn\'t care', why: 'He cares. The question is hard to answer.' },
+          { text: 'Mr Tanner doesn\'t care', why: 'He cares. The question is hard to answer.' },
         ],
         answer: 1,
       },
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Mr Tamba says my test notes are hard to read. What do I say right now?',
+        message: 'Mr Tanner says my test notes are hard to read. What do I say right now?',
         options: [
           { text: '"They\'re fine, you just read them too fast."', why: 'Don\'t defend. Listen.' },
           { text: 'Say nothing and look upset.', why: 'Thank him and ask for an example.' },

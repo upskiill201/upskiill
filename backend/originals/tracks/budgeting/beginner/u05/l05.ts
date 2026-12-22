@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'I missed tracking for 10 days. I\'ll just stop.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Check the totals tonight, rebalance, and start fresh tomorrow. No need to catch up perfectly.' },
           { text: 'Go back and log all 10 days.', why: 'That\'s how a short gap turns into quitting.' },
@@ -60,8 +60,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Planned GH₵110, spent GH₵95. How much under?',
-        answers: ['15', 'GH₵15', '15 cedis'],
+        prompt: 'Planned $110, spent $95. How much under?',
+        answers: ['15', '$15'],
         placeholder: 'A number',
       },
       {
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Sunday at 8 p.m., after dinner.',
           'Only check when I feel like it.',
-          'Seven categories, rounded to cedis.',
+          'Seven categories, rounded to dollars.',
         ],
         bug: 1,
         fix: 'Check at the fixed time, whatever my mood.',
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 4: a GH₵100 beat sale, split 50/25/25. How much to savings?',
-        answers: ['50', 'GH₵50', '50 cedis'],
+        prompt: 'Review, Chapter 4: a $100 beat sale, split 50/25/25. How much to savings?',
+        answers: ['50', '$50'],
         placeholder: 'A number',
       },
     ],

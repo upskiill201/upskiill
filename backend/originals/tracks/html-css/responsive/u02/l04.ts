@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Two labels on one card',
-  summary: 'A featured beat is still a beat card. So it should get the card styles AND the pink. Miracle shows Kofi how one element can wear two classes at once. Tap each part.',
+  summary: 'A featured beat is still a beat card. So it should get the card styles AND the pink. Miracle shows Niko how one element can wear two classes at once. Tap each part.',
   minutes: 11,
   outcomes: ['Give an element more than one class', 'Explain how two classes combine', 'Use .beat-card.featured to pick elements with both'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each part',
-      text: '<article class="beat-card featured">\n  <h2>Sunrise in Osu</h2>\n</article>\n\n.beat-card { border: 2px solid #FF9600; padding: 16px; }\n.featured { border-color: #F0438A; }\n.beat-card.featured h2 { color: #F0438A; }',
+      text: '<article class="beat-card featured">\n  <h2>Sunrise in Rio</h2>\n</article>\n\n.beat-card { border: 2px solid #FF9600; padding: 16px; }\n.featured { border-color: #F0438A; }\n.beat-card.featured h2 { color: #F0438A; }',
       hotspots: [
         { phrase: 'class="beat-card featured"', note: 'Two classes, separated by a space. The element gets the styles of both.' },
         { phrase: '.beat-card { border: 2px solid #FF9600; padding: 16px; }', note: 'The base: every beat card, featured or not.' },
@@ -23,8 +23,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Base plus extra',
       caption: 'Every card is a beat-card. The featured one adds a second class on top.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-card { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .featured { border-color: #F0438A; }\n  .beat-card.featured h2 { color: #F0438A; }\n</style>\n<article class="beat-card featured"><h2>Sunrise in Osu</h2></article>\n<article class="beat-card"><h2>Jollof Bounce</h2></article>\n',
-      challenge: 'Add featured to the Jollof Bounce card\'s class too.',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-card { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .featured { border-color: #F0438A; }\n  .beat-card.featured h2 { color: #F0438A; }\n</style>\n<article class="beat-card featured"><h2>Sunrise in Rio</h2></article>\n<article class="beat-card"><h2>Jelly Bounce</h2></article>\n',
+      challenge: 'Add featured to the Jelly Bounce card\'s class too.',
     },
     {
       kind: 'callout',
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the card a featured beat card: give it both classes, beat-card and featured',
-        starter: '<article class="beat-card"><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<article class="beat-card featured"><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<article class="beat-card"><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<article class="beat-card featured"><h2>Sunrise in Rio</h2></article>\n',
         hint: 'class="beat-card featured"',
         checks: [
           { message: 'It has both classes', dom: { selector: '.beat-card.featured', count: 1 } },
@@ -126,8 +126,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Turn the heading pink only in featured beat cards: .beat-card.featured h2 gets color #F0438A',
-        starter: '<style>\n\n</style>\n<article class="beat-card featured"><h2>Sunrise in Osu</h2></article>\n<article class="beat-card"><h2>Jollof Bounce</h2></article>\n',
-        solution: '<style>\n  .beat-card.featured h2 { color: #F0438A; }\n</style>\n<article class="beat-card featured"><h2>Sunrise in Osu</h2></article>\n<article class="beat-card"><h2>Jollof Bounce</h2></article>\n',
+        starter: '<style>\n\n</style>\n<article class="beat-card featured"><h2>Sunrise in Rio</h2></article>\n<article class="beat-card"><h2>Jelly Bounce</h2></article>\n',
+        solution: '<style>\n  .beat-card.featured h2 { color: #F0438A; }\n</style>\n<article class="beat-card featured"><h2>Sunrise in Rio</h2></article>\n<article class="beat-card"><h2>Jelly Bounce</h2></article>\n',
         hint: '.beat-card.featured h2 { color: #F0438A; }',
         checks: [
           { message: 'Featured heading is pink', dom: { selector: '.featured h2', style: 'color', styleValue: '#F0438A' } },

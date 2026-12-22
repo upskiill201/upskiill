@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: closing the stall',
-  summary: 'Evening at Makola. Mum counts the day\'s takings in her notebook, and Kofi finally understands why she\'s never once said "last two". Check what you know: honest selling, scarcity, anchors and decoys.',
+  summary: 'Evening at Union Market. Mum counts the day\'s takings in her notebook, and Niko finally understands why she\'s never once said "last two". Check what you know: honest selling, scarcity, anchors and decoys.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Spot scarcity, anchors and decoys', 'Ask the right question of any seller'],
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
         groups: ['Scarcity', 'Anchor', 'Decoy'],
         items: [
           { text: '"Only 2 left!"', group: 0 },
-          { text: '"Was GH₵900"', group: 1 },
+          { text: '"Was $900"', group: 1 },
           { text: 'A middle plan nobody should buy', group: 2 },
           { text: 'A countdown timer', group: 0 },
         ],
@@ -44,19 +44,19 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A trader opens at GH₵200. Other stalls sell it for GH₵120. She offers "a special price" of GH₵170. How much above the usual price is that?',
-        answers: ['50', 'GH₵50', '50 cedis'],
+        prompt: 'A trader opens at $200. Other stalls sell it for $120. She offers "a special price" of $170. How much above the usual price is that?',
+        answers: ['50', '$50'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'Free delivery over GH₵300! I\'m at GH₵260, so I\'ll add a GH₵60 cap.',
-        prompt: 'Kofi\'s best reply?',
+        message: 'Free delivery over $300! I\'m at $260, so I\'ll add a $60 cap.',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Smart move.', why: 'Only if he wanted the cap anyway.' },
           { text: 'Never order online.', why: 'Online is fine; the threshold is the trick.' },
-          { text: 'How much is delivery? If it\'s under GH₵60, just pay it. You\'re spending more to "save".' },
+          { text: 'How much is delivery? If it\'s under $60, just pay it. You\'re spending more to "save".' },
         ],
         answer: 2,
       },
@@ -81,12 +81,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which thought is the anchor talking?',
         lines: [
-          'Three shops sell it for GH₵100 to GH₵130.',
-          'This one says "was GH₵400, now GH₵150" so it\'s a steal.',
-          'GH₵150 is above the normal price.',
+          'Three shops sell it for $100 to $130.',
+          'This one says "was $400, now $150" so it\'s a steal.',
+          '$150 is above the normal price.',
         ],
         bug: 1,
-        fix: 'GH₵150 is more than other shops charge, whatever the "was" price says.',
+        fix: '$150 is more than other shops charge, whatever the "was" price says.',
         explanation: 'Judge against real prices, not the seller\'s anchor.',
       },
       {
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 2: after 10 p.m., Kofi\'s phone goes where? (One word.)',
+        prompt: 'Review, Chapter 2: after 10 p.m., Niko\'s phone goes where? (One word.)',
         answers: ['door', 'by the door', 'across the room'],
         placeholder: 'One word',
       },

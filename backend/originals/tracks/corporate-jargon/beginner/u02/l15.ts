@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14 plus earlier. Story beat: Zanele takes over the stand-up. */
+/** Chapter 2 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14 plus earlier. Story beat: Yuna takes over the stand-up. */
 const lesson: OriginalLesson = {
   key: 'l15',
-  title: 'Checkpoint: Zanele takes over the stand-up',
-  summary: 'Brian asks Zanele to run Thursday afternoon\'s stand-up. She has learned every meeting phrase this week, and she uses all of them. In fifteen minutes.',
+  title: 'Checkpoint: Yuna takes over the stand-up',
+  summary: 'Brian asks Yuna to run Thursday afternoon\'s stand-up. She has learned every meeting phrase this week, and she uses all of them. In fifteen minutes.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Use questions, disagreement, steering and wrap-up phrases in a real meeting', 'Spot meeting phrases used at the wrong moment'],
@@ -22,11 +22,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint 3. Zanele\'s stand-up, take two.',
+    scenario: 'Checkpoint 3. Yuna\'s stand-up, take two.',
     items: [
       {
         kind: 'orderLines',
-        prompt: 'Put Zanele\'s stand-up back in a sensible order.',
+        prompt: 'Put Yuna\'s stand-up back in a sensible order.',
         lines: ['Shall we get started?', 'Remi, what did you do, what\'s next, anything blocking you?', 'To recap: two blockers, both going to Brian.', 'Any other business?'],
       },
       {
@@ -52,11 +52,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'zanele',
-        message: 'Remi, I think Emeka\'s courier test is pointless. Should I say "with all due respect" in the stand-up?',
+        message: 'Remi, I think Enzo\'s courier test is pointless. Should I say "with all due respect" in the stand-up?',
         prompt: 'What does Remi advise?',
         options: [
           { text: 'Yes, it\'s very polite.', why: 'It usually warns that something rude is coming.' },
-          { text: 'Try "I see it a bit differently, because..." and suggest something. Maybe after the stand-up, with Emeka.' },
+          { text: 'Try "I see it a bit differently, because..." and suggest something. Maybe after the stand-up, with Enzo.' },
           { text: 'Never disagree.', why: 'Disagreeing is fine. The way matters.' },
         ],
         answer: 1,
@@ -123,14 +123,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Zanele\'s fixed close.',
+        prompt: 'Yuna\'s fixed close.',
         template: 'We\'re nearly at [[1]]. To [[2]]: two blockers, both to Brian. Any other [[3]]?',
         blanks: [['time'], ['recap'], ['business']],
         distractors: ['weeds', 'drones'],
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build what Zanele should say to open the stand-up.',
+        prompt: 'Build what Yuna should say to open the stand-up.',
         tiles: ['Shall', 'we', 'get', 'started?', 'Remi,', 'you\'re', 'first.'],
         distractors: ['recap', 'AOB'],
       },

@@ -17,14 +17,14 @@ const lesson: OriginalLesson = {
       title: 'Vague vs vivid',
       before: {
         label: 'Vague',
-        text: 'Ajo Tracker is a seamless, innovative solution that empowers communities to optimise their collective financial engagement.',
+        text: 'Club Tracker is a seamless, innovative solution that empowers communities to optimise their collective financial engagement.',
       },
       after: {
         label: 'Vivid',
-        text: 'Every month, a woman in Surulere used to chase forty church members on WhatsApp to see who\'d paid. Now she opens one screen and sees it in two seconds.',
+        text: 'Every month, a woman in Stamford used to chase forty church members on WhatsApp to see who\'d paid. Now she opens one screen and sees it in two seconds.',
       },
       notes: [
-        'A real place (Surulere), a real person, a real number (forty).',
+        'A real place (Stamford), a real person, a real number (forty).',
         'An action you can picture: chasing people on WhatsApp.',
         'The benefit as a moment: "one screen, two seconds".',
       ],
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         prompt: 'What does Arjun say?',
         options: [
           { text: 'True, add "disruptive" too.', why: 'More buzzwords, less memory.' },
-          { text: 'It sounds like everyone else\'s pitch. "A woman in Surulere chasing 40 people" sounds like YOURS.' },
+          { text: 'It sounds like everyone else\'s pitch. "A woman in Stamford chasing 40 people" sounds like YOURS.' },
           { text: 'Use it ten times.', why: 'Still not a picture.' },
         ],
         answer: 1,
@@ -109,14 +109,14 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Improved transparency."', why: 'Abstract.' },
           { text: '"Better efficiency for groups."', why: 'Still abstract.' },
-          { text: '"Tunde can\'t say he paid when he didn\'t. It\'s right there on the screen."' },
+          { text: '"Timur can\'t say he paid when he didn\'t. It\'s right there on the screen."' },
         ],
         answer: 2,
       },
       {
         kind: 'orderLines',
         prompt: 'Put the vivid line together.',
-        lines: ['Every month, a woman in Surulere', 'chased forty church members on WhatsApp.', 'Now she opens one screen', 'and sees it in two seconds.'],
+        lines: ['Every month, a woman in Stamford', 'chased forty church members on WhatsApp.', 'Now she opens one screen', 'and sees it in two seconds.'],
       },
       {
         kind: 'fillBlank',

@@ -16,11 +16,11 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Lucía\'s values exercise',
       steps: [
-        { title: '1. Imagine an extra ₦100,000', body: 'If it arrived tomorrow and you could only spend it on things that make life genuinely better, what would you do with it? Write five things. Ada: help Mum, a design course, travel, dinners with friends, a better laptop later.' },
+        { title: '1. Imagine an extra $1,000', body: 'If it arrived tomorrow and you could only spend it on things that make life genuinely better, what would you do with it? Write five things. Ada: help Mum, a design course, travel, dinners with friends, a better laptop later.' },
         { title: '2. Find the theme behind each', body: 'Help Mum: family. Design course and laptop: growth. Travel: adventure. Dinners with friends: connection.' },
         { title: '3. Rank your top four', body: 'Ada: 1. Family. 2. Growth. 3. Adventure. 4. Connection.' },
         { title: '4. Put last month\'s spending next to them', body: 'Which lines serve which value? Art class: growth. Family support: family. Friday dinners: connection. Daily delivery, unused gym, random online shopping: none of them.' },
-        { title: '5. Find the gap', body: 'Ada spends ₦35,000 a month on online shopping she barely remembers, and only ₦15,000 on growth, her number-two value. That\'s the gap.' },
+        { title: '5. Find the gap', body: 'Ada spends $350 a month on online shopping she barely remembers, and only $150 on growth, her number-two value. That\'s the gap.' },
         { title: '6. Write one sentence', body: '"I want my money to look after my family, help me grow as a designer, and take me places." Read it before big decisions.' },
       ],
     },
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order Lucía\'s exercise.',
-        lines: ['Imagine an extra ₦100,000', 'Find the theme behind each idea', 'Rank your top four', 'Put last month\'s spending next to them', 'Find the gap', 'Write one sentence'],
+        lines: ['Imagine an extra $1,000', 'Find the theme behind each idea', 'Rank your top four', 'Put last month\'s spending next to them', 'Find the gap', 'Write one sentence'],
       },
       {
         kind: 'matchPairs',
@@ -61,8 +61,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Online shopping ₦35,000 vs growth ₦15,000. How much more goes to the thing she doesn\'t value?',
-        answers: ['20000', '20,000', '₦20,000', '₦20000'],
+        prompt: 'Online shopping $350 vs growth $150. How much more goes to the thing she doesn\'t value?',
+        answers: ['200', '$200'],
         placeholder: 'A number',
       },
       {
@@ -118,8 +118,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Ada cut online shopping from ₦35,000 to ₦10,000, how much would she free?',
-        answers: ['25000', '25,000', '₦25,000', '₦25000'],
+        prompt: 'If Ada cut online shopping from $350 to $100, how much would she free?',
+        answers: ['250', '$250'],
         placeholder: 'A number',
       },
     ],
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
     title: 'Values change',
     summary: 'Your values at 24 won\'t be the same at 40. Redo the exercise once a year, or after big life changes: a new job, a move, a relationship, children. Your spending should follow.',
   },
-  notes: 'Values exercise is a teaching device (common in financial coaching). Ada\'s other spending introduced: online shopping ₦35,000/month (part of the ~₦160,000 of categories not shown on line v1).',
+  notes: 'Values exercise is a teaching device (common in financial coaching). Ada\'s other spending introduced: online shopping $350/month (part of the ~$1,600 of categories not shown on line v1).',
 };
 
 export default lesson;

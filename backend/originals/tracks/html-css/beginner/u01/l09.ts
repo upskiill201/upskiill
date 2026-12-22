@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'The broken page',
-  summary: 'Kofi proudly shows Clinton and David his page on a video call. It\'s a mess: a heading that isn\'t one, and a paragraph swallowed by a title. Time to play detective.',
+  summary: 'Niko proudly shows Clinton and David his page on a video call. It\'s a mess: a heading that isn\'t one, and a paragraph swallowed by a title. Time to play detective.',
   minutes: 12,
   outcomes: ['Spot a typo in a tag name', 'Spot a missing closing tag', 'Explain what browsers do with mistakes'],
   learn: [
@@ -12,15 +12,15 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The group call',
       beats: [
-        { speaker: 'narrator', text: 'Thursday night. Kofi shares his screen with Clinton and David in Buea. "Behold. Mensah Beats."' },
+        { speaker: 'narrator', text: 'Thursday night. Niko shares his screen with Clinton and David in Eugene. "Behold. Mendes Beats."' },
         { speaker: 'clinton', text: 'Behold WHAT? Why is your title tiny and your About section enormous?' },
         { speaker: 'david', text: 'There\'s also a sentence just floating at the top. It\'s not in anything.' },
-        { speaker: 'narrator', text: 'Kofi looks at his code. On his phone screen, at 1am, it looked fine.' },
+        { speaker: 'narrator', text: 'Niko looks at his code. On his phone screen, at 1am, it looked fine.' },
         { speaker: 'tey', text: 'Here\'s a secret about browsers: they never show you an error. If the HTML is wrong, they quietly guess what you meant and draw SOMETHING. So the page doesn\'t crash. It just looks wrong, and you have to find out why.' },
-        { speaker: 'kofi', text: 'So the browser is basically Ama. It doesn\'t tell me I\'m wrong, it just does something weird.' },
+        { speaker: 'kofi', text: 'So the browser is basically Zoe. It doesn\'t tell me I\'m wrong, it just does something weird.' },
       ],
       choice: {
-        prompt: 'How should Kofi find the problem?',
+        prompt: 'How should Niko find the problem?',
         options: [
           {
             text: 'Read the code slowly, tag by tag, and check each one opens and closes.',
@@ -41,8 +41,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Find the two mistakes',
-      caption: 'This is Kofi\'s broken page. One tag name has a typo, and one tag is never closed. Fix both and watch the page snap into shape.',
-      code: '<hl>Mensah Beats</hl>\n<h2>About me\n<p>I make beats on my phone in Accra.</p>\n',
+      caption: 'This is Niko\'s broken page. One tag name has a typo, and one tag is never closed. Fix both and watch the page snap into shape.',
+      code: '<hl>Mendes Beats</hl>\n<h2>About me\n<p>I make beats on my phone in Denver.</p>\n',
     },
     {
       kind: 'callout',
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Detective work on Kofi\'s page.',
+    scenario: 'Detective work on Niko\'s page.',
     items: [
       {
         kind: 'mcq',
@@ -67,19 +67,19 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line with the typo.',
         language: 'html',
-        lines: ['<hl>Mensah Beats</hl>', '<p>I make beats.</p>', '<p>I live in Accra.</p>'],
+        lines: ['<hl>Mendes Beats</hl>', '<p>I make beats.</p>', '<p>I live in Denver.</p>'],
         bug: 0,
-        fix: '<h1>Mensah Beats</h1>',
+        fix: '<h1>Mendes Beats</h1>',
         explanation: 'That\'s a letter l, not the number 1. The browser doesn\'t know a tag called hl, so it shows plain text.',
       },
       {
         kind: 'writeCode',
-        prompt: 'Fix the typo so Mensah Beats becomes a real main heading',
-        starter: '<hl>Mensah Beats</hl>\n<p>I make beats on my phone.</p>\n',
-        solution: '<h1>Mensah Beats</h1>\n<p>I make beats on my phone.</p>\n',
+        prompt: 'Fix the typo so Mendes Beats becomes a real main heading',
+        starter: '<hl>Mendes Beats</hl>\n<p>I make beats on my phone.</p>\n',
+        solution: '<h1>Mendes Beats</h1>\n<p>I make beats on my phone.</p>\n',
         hint: 'hl has a letter L. Change it to h1, with the number one, in both tags.',
         checks: [
-          { message: 'A main heading that says Mensah Beats', dom: { selector: 'h1', text: 'Mensah Beats' } },
+          { message: 'A main heading that says Mendes Beats', dom: { selector: 'h1', text: 'Mendes Beats' } },
           { message: 'The paragraph is still there', dom: { selector: 'p', text: 'I make beats on my phone' } },
         ],
       },
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi typed <hl>. Which letter did he type instead of the number 1?',
+        prompt: 'Niko typed <hl>. Which letter did he type instead of the number 1?',
         answers: ['l', 'L', 'the letter l', 'lowercase l'],
         placeholder: 'One letter',
       },
@@ -150,22 +150,22 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line that will swallow the rest of the page.',
         language: 'html',
-        lines: ['<h1>Mensah Beats</h1>', '<h2>My beats', '<p>Sunrise in Osu</p>', '<p>Jollof Bounce</p>'],
+        lines: ['<h1>Mendes Beats</h1>', '<h2>My beats', '<p>Sunrise in Rio</p>', '<p>Jelly Bounce</p>'],
         bug: 1,
         fix: '<h2>My beats</h2>',
         explanation: 'The h2 never closes, so both paragraphs end up inside it.',
       },
       {
         kind: 'writeCode',
-        prompt: 'Fix both mistakes in Kofi\'s page',
-        starter: '<hl>Mensah Beats</hl>\n<h2>About me\n<p>I make beats in Accra.</p>\n',
-        solution: '<h1>Mensah Beats</h1>\n<h2>About me</h2>\n<p>I make beats in Accra.</p>\n',
+        prompt: 'Fix both mistakes in Niko\'s page',
+        starter: '<hl>Mendes Beats</hl>\n<h2>About me\n<p>I make beats in Denver.</p>\n',
+        solution: '<h1>Mendes Beats</h1>\n<h2>About me</h2>\n<p>I make beats in Denver.</p>\n',
         hint: 'First: hl should be h1 (the number one). Second: close the h2.',
         checks: [
-          { message: 'A main heading that says Mensah Beats', dom: { selector: 'h1', text: 'Mensah Beats' } },
+          { message: 'A main heading that says Mendes Beats', dom: { selector: 'h1', text: 'Mendes Beats' } },
           { message: 'A section heading that says About me', dom: { selector: 'h2', text: 'About me' } },
           { message: 'The paragraph is not inside the heading', dom: { selector: 'h2 p', count: 0 } },
-          { message: 'The paragraph is on the page', dom: { selector: 'p', text: 'I make beats in Accra' } },
+          { message: 'The paragraph is on the page', dom: { selector: 'p', text: 'I make beats in Denver' } },
         ],
       },
     ],

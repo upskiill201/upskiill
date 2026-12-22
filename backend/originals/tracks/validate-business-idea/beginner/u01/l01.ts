@@ -16,11 +16,11 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Genius',
       beats: [
-        { speaker: 'narrator', text: 'Buea, the first month of the semester. Clinton, first-year Computer Science, has an idea: CampusEats, food delivered to your hostel room. He posts it in five group chats, about 900 students in all.' },
+        { speaker: 'narrator', text: 'Eugene, the first month of the semester. Clinton, first-year Computer Science, has an idea: CampusEats, food delivered to your hostel room. He posts it in five group chats, about 900 students in all.' },
         { speaker: 'clinton', text: 'Forty fire emojis in one hour! "Bro this is genius." "When can I use it?" I\'m spending my savings on a developer this week.' },
         { speaker: 'david', text: 'How many of them asked how to order?' },
         { speaker: 'clinton', text: '...None yet. But they love it!' },
-        { speaker: 'narrator', text: 'That night, a voice note from Miracle, his old study mentor, now working at a startup in Lagos.' },
+        { speaker: 'narrator', text: 'That night, a voice note from Miracle, his old study mentor, now working at a startup in Boston.' },
         { speaker: 'miracle', text: 'Clinton, I\'m proud of you for starting. But forty people said it\'s genius. How many of them would pay you tomorrow?' },
         { speaker: 'tey', text: 'That\'s the question this course answers: will people pay for this? You\'ll find out the way good founders do, before spending money on building anything.' },
       ],
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Why test first?',
     summary: 'Building something costs money and months. Testing whether people want it can cost a few days and almost nothing. Founders who test first lose less when an idea is wrong, and most first ideas are.',
   },
-  notes: 'Story numbers are fictional: 5 group chats, about 900 members, 40 reactions (about 4.4%), 0 order requests. Setting: University of Buea, Cameroon; currency FCFA. Clinton, David and Miracle per CAST.md (after How to Make People Listen to You).',
+  notes: 'Story numbers are fictional: 5 group chats, about 900 members, 40 reactions (about 4.4%), 0 order requests. Setting: University of Buea, Cameroon; currency dollars. Clinton, David and Miracle per CAST.md (after How to Make People Listen to You).',
 };
 
 export default lesson;

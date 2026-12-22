@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Cut it down',
-  summary: 'Zanele\'s 900 words need to become about 120. Mrs Achieng shows her five cuts that remove most of the words and none of the meaning.',
+  summary: 'Yuna\'s 900 words need to become about 120. Mrs Petrova shows her five cuts that remove most of the words and none of the meaning.',
   minutes: 12,
   outcomes: [
     'Cut a message by most of its length',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Five cuts',
       steps: [
         { title: '1. Cut the warm-up', body: '"I hope this email finds you well. It has been a busy week." Delete. Start with the point.' },
-        { title: '2. Cut the history', body: 'Two paragraphs on how the pilot started. Mr Kamau approved it; he knows. One phrase at most: "Saturday pilot, week 1:".' },
+        { title: '2. Cut the history', body: 'Two paragraphs on how the pilot started. Mr Berg approved it; he knows. One phrase at most: "Saturday pilot, week 1:".' },
         { title: '3. Cut the method', body: 'How she cleaned the data. Interesting to her; move it to the attachment.' },
         { title: '4. Cut duplicate points', body: 'She said "the pilot is going well" three times in different words. Once is enough, with the number.' },
         { title: '5. Cut filler words', body: '"In order to" becomes "to". "At this point in time" becomes "now". "It is important to note that" disappears.' },
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Zanele cuts 900 words to about 120. About how many words did she remove?',
+        prompt: 'Yuna cuts 900 words to about 120. About how many words did she remove?',
         answers: ['780'],
         placeholder: 'A number',
       },
@@ -68,10 +68,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'zanele',
         message: 'But the method is the best part. It took me days!',
-        prompt: "Mrs Achieng's best reply?",
+        prompt: "Mrs Petrova's best reply?",
         options: [
           { text: 'Put it first.', why: 'He wants the result first.' },
-          { text: 'Then attach it for anyone who wants it. Mr Kamau wants the result. Your work is why the result is true.' },
+          { text: 'Then attach it for anyone who wants it. Mr Berg wants the result. Your work is why the result is true.' },
           { text: 'Delete it forever.', why: 'Attach it.' },
         ],
         answer: 1,
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'History is never useful', why: 'It\'s just not new to him.' },
           { text: 'To hide something', why: 'It\'s about relevance.' },
-          { text: 'Mr Kamau approved it; he already knows' },
+          { text: 'Mr Berg approved it; he already knows' },
         ],
         answer: 2,
       },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many times did Zanele say "the pilot is going well" in different words?',
+        prompt: 'How many times did Yuna say "the pilot is going well" in different words?',
         answers: ['3', 'three'],
         placeholder: 'A number',
       },
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
           { text: '"I hope this finds you well"', group: 0 },
           { text: '"Late deliveries fell to 23%"', group: 1 },
           { text: '"As previously mentioned"', group: 0 },
-          { text: '"Saturday crews cost KES 120,000 a month"', group: 1 },
+          { text: '"Saturday crews cost $12,000 a month"', group: 1 },
         ],
       },
     ],

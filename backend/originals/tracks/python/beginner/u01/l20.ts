@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 20 — Chapter Challenge. The whole chapter, harder. Climax: Ajo Tracker v0.1 ships. */
+/** Chapter 1 · Lesson 20 — Chapter Challenge. The whole chapter, harder. Climax: Club Tracker v0.1 ships. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: Ajo Tracker v0.1',
-  summary: 'Pay day. Ada shows the office the first version of the Ajo Tracker. Build it with her: everything from Chapter 1, harder.',
+  title: 'Chapter Challenge: Club Tracker v0.1',
+  summary: 'Pay day. Ada shows the office the first version of the Club Tracker. Build it with her: everything from Chapter 1, harder.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build a complete, readable welcome screen in Python', 'Use everything from Chapter 1 together'],
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'The 25th. Ten colleagues around a desk, envelopes of cash, and one old notebook.' },
         { speaker: 'narrator', text: 'Ada puts her phone in the middle of the table and presses Run.' },
-        { speaker: 'narrator', text: 'A banner. The group\'s name. Members: 10. Pot: 200000. Each share: 20000.0. Whose turn it is.' },
+        { speaker: 'narrator', text: 'A banner. The group\'s name. Members: 10. Pot: 2000. Each share: 200.0. Whose turn it is.' },
         { speaker: 'narrator', text: '"Version 0.1," she says. "Next month it does the money maths properly."' },
         { speaker: 'arjun', text: "(on the phone) Three weeks ago she'd never written a line. Now she's shipping versions." },
         { speaker: 'tey', text: 'Your turn. Build v0.1, then prove you can read, fix and plan code too.' },
@@ -23,45 +23,45 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: Ajo Tracker v0.1.',
+    scenario: 'Chapter Challenge: Club Tracker v0.1.',
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Build Ajo Tracker v0.1',
+        prompt: 'Build Club Tracker v0.1',
         starter:
-          '# Ajo Tracker v0.1\n# Print, in this order:\n# 1. a line of 20 = signs\n# 2. OFFICE AJO v0.1\n# 3. a line of 20 = signs\n# 4. Members: 10\n# 5. Pot: followed by 10 * 20000, worked out by Python\n# 6. This month: Tunde\n',
+          '# Club Tracker v0.1\n# Print, in this order:\n# 1. a line of 20 = signs\n# 2. OFFICE CLUB v0.1\n# 3. a line of 20 = signs\n# 4. Members: 10\n# 5. Pot: followed by 10 * 200, worked out by Python\n# 6. This month: Timur\n',
         solution:
-          '# Ajo Tracker v0.1\nprint("=" * 20)\nprint("OFFICE AJO v0.1")\nprint("=" * 20)\nprint("Members:", 10)\nprint("Pot:", 10 * 20000)\nprint("This month: Tunde")\n',
+          '# Club Tracker v0.1\nprint("=" * 20)\nprint("OFFICE CLUB v0.1")\nprint("=" * 20)\nprint("Members:", 10)\nprint("Pot:", 10 * 200)\nprint("This month: Timur")\n',
         hint: 'Six print( ) lines. A line of 20 equals signs is "=" * 20. Use a comma between "Pot:" and the sum.',
         checks: [
           {
             message: 'Print the welcome screen exactly, in order',
-            outputEquals: '====================\nOFFICE AJO v0.1\n====================\nMembers: 10\nPot: 200000\nThis month: Tunde',
+            outputEquals: '====================\nOFFICE CLUB v0.1\n====================\nMembers: 10\nPot: 2000\nThis month: Timur',
           },
           { message: 'Make the lines with * instead of typing 20 equals signs', codeIncludes: '"=" * 20' },
-          { message: 'Let Python work out the pot', codeIncludes: '10 * 20000' },
+          { message: 'Let Python work out the pot', codeIncludes: '10 * 200' },
         ],
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print("Share:", 200000 / 10, sep=" = ")',
+        code: 'print("Share:", 2000 / 10, sep=" = ")',
         language: 'python',
         options: [
-          { text: 'Share: 20000.0', why: 'sep=" = " replaces the space between the two items.' },
-          { text: 'Share: = 20000.0' },
-          { text: 'Share: = 20000', why: '/ always gives a decimal.' },
+          { text: 'Share: 200.0', why: 'sep=" = " replaces the space between the two items.' },
+          { text: 'Share: = 200.0' },
+          { text: 'Share: = 200', why: '/ always gives a decimal.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
         prompt: 'Fix every mistake in this v0.1 draft',
-        starter: 'Print("OFFICE AJO")\n  print("Members:" 10)\nprint("Pot:", 10 * 20000\n',
-        solution: 'print("OFFICE AJO")\nprint("Members:", 10)\nprint("Pot:", 10 * 20000)\n',
+        starter: 'Print("OFFICE CLUB")\n  print("Members:" 10)\nprint("Pot:", 10 * 200\n',
+        solution: 'print("OFFICE CLUB")\nprint("Members:", 10)\nprint("Pot:", 10 * 200)\n',
         hint: 'Run the five-second check: lowercase, quotes, brackets, commas, stray spaces.',
-        checks: [{ message: 'Print the three lines', outputEquals: 'OFFICE AJO\nMembers: 10\nPot: 200000' }],
+        checks: [{ message: 'Print the three lines', outputEquals: 'OFFICE CLUB\nMembers: 10\nPot: 2000' }],
       },
       {
         kind: 'sortGroups',
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
         prompt: "Order Ada's chapter: from notebook to v0.1.",
         lines: [
           'A notebook and an argument',
-          'Her first line: print("Hello, Ajo!")',
+          'Her first line: print("Hello, Club!")',
           'Her first error, read calmly',
           'A plan in comments and a road map',
           'v0.1 runs on pay day',
@@ -125,11 +125,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'This v0.1 should say Pot: 200000. Which line is wrong?',
+        prompt: 'This v0.1 should say Pot: 2000. Which line is wrong?',
         language: 'python',
-        lines: ['print("=" * 20)', 'print("OFFICE AJO v0.1")', 'print("Pot:", "10 * 20000")'],
+        lines: ['print("=" * 20)', 'print("OFFICE CLUB v0.1")', 'print("Pot:", "10 * 200")'],
         bug: 2,
-        fix: 'print("Pot:", 10 * 20000)',
+        fix: 'print("Pot:", 10 * 200)',
         explanation: 'In quotes, the sum is just text, so Python prints it as it is.',
       },
       {
@@ -154,14 +154,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build the line that prints This month: Tunde',
+        prompt: 'Build the line that prints This month: Timur',
         language: 'python',
-        tiles: ['print(', '"This month: Tunde"', ')'],
-        distractors: ['Print(', 'This month: Tunde'],
+        tiles: ['print(', '"This month: Timur"', ')'],
+        distractors: ['Print(', 'This month: Timur'],
       },
       {
         kind: 'mcq',
-        prompt: 'What will v0.2 of the Ajo Tracker add, according to the road map?',
+        prompt: 'What will v0.2 of the Club Tracker add, according to the road map?',
         options: [
           { text: 'Who has paid', why: 'That is v0.4.' },
           { text: 'Everything at once', why: 'One feature per version.' },
@@ -177,7 +177,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Next: Chapter 2',
-    summary: 'Ada is tired of typing "OFFICE AJO" and 20000 everywhere. Chapter 2: names for things. Variables, and the end of retyping.',
+    summary: 'Ada is tired of typing "OFFICE CLUB" and 200 everywhere. Chapter 2: names for things. Variables, and the end of retyping.',
   },
   notes: '10 * 20000 = 200000; 7 / 2 = 3.5; sep=" = " → "Share: = 20000.0". "=" * 20 is 20 characters.',
 };

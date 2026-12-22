@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Things vs experiences',
-  summary: 'Kofi can\'t remember what he bought last Black Friday. He can remember every minute of the Cape Coast day trip. Why do experiences often stay with us longer than things?',
+  summary: 'Niko can\'t remember what he bought last Black Friday. He can remember every minute of the Fort Collins day trip. Why do experiences often stay with us longer than things?',
   minutes: 12,
   outcomes: [
     'Explain why experiences often bring more lasting happiness',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Why the trip outlasts the boots',
-      html: '<p>Psychologists Leaf Van Boven and Thomas Gilovich (2003) asked people about purchases they\'d made to be happier. Many said their <strong>experiences</strong> (a trip, a concert, a meal with friends) made them happier than their <strong>material purchases</strong> (clothes, gadgets).</p><p><strong>Why?</strong></p><ul><li><strong>We get used to things.</strong> New boots feel amazing for a week, then they\'re just boots. Psychologists call this <em>hedonic adaptation</em>: the lift from a new possession fades as it becomes normal.</li><li><strong>Experiences become stories.</strong> Kofi still tells the Cape Coast story: the castle, the fish, Yaw\'s terrible singing on the night bus. Memories often get better with time.</li><li><strong>Experiences are shared.</strong> They\'re usually with people, and time with people is one of the strongest links to happiness.</li><li><strong>Less comparison.</strong> It\'s easy to compare your phone with a newer one. It\'s harder to compare "my day at Cape Coast" with someone else\'s.</li></ul><p><strong>It\'s not a rule.</strong> Some things, like the audio interface, create experiences: every beat Kofi records with it. Tools, books and gear you use for something you love can be the best purchases of all.</p><p><strong>The useful question:</strong> "Will I still be glad about this in a year?" Things you use for things you love, and experiences with people, usually pass.</p>',
+      html: '<p>Psychologists Leaf Van Boven and Thomas Gilovich (2003) asked people about purchases they\'d made to be happier. Many said their <strong>experiences</strong> (a trip, a concert, a meal with friends) made them happier than their <strong>material purchases</strong> (clothes, gadgets).</p><p><strong>Why?</strong></p><ul><li><strong>We get used to things.</strong> New boots feel amazing for a week, then they\'re just boots. Psychologists call this <em>hedonic adaptation</em>: the lift from a new possession fades as it becomes normal.</li><li><strong>Experiences become stories.</strong> Niko still tells the Fort Collins story: the castle, the fish, Max\'s terrible singing on the night bus. Memories often get better with time.</li><li><strong>Experiences are shared.</strong> They\'re usually with people, and time with people is one of the strongest links to happiness.</li><li><strong>Less comparison.</strong> It\'s easy to compare your phone with a newer one. It\'s harder to compare "my day at Fort Collins" with someone else\'s.</li></ul><p><strong>It\'s not a rule.</strong> Some things, like the audio interface, create experiences: every beat Niko records with it. Tools, books and gear you use for something you love can be the best purchases of all.</p><p><strong>The useful question:</strong> "Will I still be glad about this in a year?" Things you use for things you love, and experiences with people, usually pass.</p>',
     },
     {
       kind: 'check',
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         groups: ['Thing', 'Experience'],
         items: [
           { text: 'A new phone case', group: 0 },
-          { text: 'The Cape Coast day trip', group: 1 },
+          { text: 'The Fort Collins day trip', group: 1 },
           { text: 'A third pair of sneakers', group: 0 },
           { text: 'A concert with friends', group: 1 },
         ],
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'So I should never buy things, only experiences?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Yes, never buy things.', why: 'Too strict; tools and gear can create experiences.' },
           { text: 'No. Things you use for things you love can be great, like my interface. Ask if you\'ll still be glad in a year.' },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which purchase will probably fade fastest?',
         lines: [
           'The audio interface he uses 4 times a week.',
-          'A beach day with Efua and Yaw.',
+          'A beach day with Emma and Max.',
           'A fifth phone case, because it was on sale.',
         ],
         bug: 2,
@@ -107,8 +107,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The Cape Coast day trip cost GH₵120. Kofi has told the story about 30 times. Cost per story, in cedis?',
-        answers: ['4', 'GH₵4', '4 cedis'],
+        prompt: 'The Fort Collins day trip cost $120. Niko has told the story about 30 times. Cost per story, in dollars?',
+        answers: ['4', '$4'],
         placeholder: 'A number',
       },
       {

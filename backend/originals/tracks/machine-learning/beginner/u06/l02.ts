@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
         { title: '3. Which column is which?', body: 'The columns follow model.classes_, which is [0, 1]. So column 1 is the chance of a no-show.', code: 'model.classes_  # [0, 1]', language: 'python' },
         { title: '4. Keep the miss column', body: '[:, 1] means "every row, column 1".', code: 'p = model.predict_proba(test[feats])[:, 1]', language: 'python' },
         { title: '5. Labels come from chances', body: 'predict just checks: is the chance of missing at least 0.5? That\'s why it flagged only 11: few bookings are that risky.' },
-        { title: '6. Why chances are better', body: 'A 0.45 and a 0.05 both become "come", but they\'re very different patients. Probabilities let Bisi call the riskiest first, even below 50%.' },
+        { title: '6. Why chances are better', body: 'A 0.45 and a 0.05 both become "come", but they\'re very different patients. Probabilities let Beth call the riskiest first, even below 50%.' },
       ],
     },
     {
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'Two patients both say "will come". Can I tell which one to worry about?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'No, they\'re the same.', why: 'The labels match; the chances don\'t.' },
           { text: 'Yes: look at their chances. One might be 0.45 and the other 0.05. Same label, very different risk.' },

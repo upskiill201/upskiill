@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         { tey: '"Is my deck good?" invites a polite yes. Give it a role and criteria instead.', replies: ['Like what?'] },
         { tey: '"Act as a busy founder seeing this for the first time. For each slide: is the title the point? Is anything confusing? What question would you ask? Then name the weakest slide."', replies: ['What if it\'s still too nice?'] },
         { tey: 'Add: "Be direct. I want to fix problems before the meeting, not hear praise." Most tools get much more useful.', replies: ['Is AI feedback enough?'] },
-        { tey: 'It\'s a great first pass. Then show it to one real person, ideally someone like your audience. Tobi has met the founders a hundred times. Ask him.' },
+        { tey: 'It\'s a great first pass. Then show it to one real person, ideally someone like your audience. Toby has met the founders a hundred times. Ask him.' },
       ],
     },
     {
@@ -102,12 +102,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order Ada\'s feedback process.',
-        lines: ['Ask AI as a founder, with criteria', 'Fix the weakest slide', 'Show Tobi', 'Fix what he spots'],
+        lines: ['Ask AI as a founder, with criteria', 'Fix the weakest slide', 'Show Toby', 'Fix what he spots'],
       },
       {
         kind: 'typeAnswer',
         prompt: 'Who does Tey suggest Ada asks, since he knows the founders well? (name)',
-        answers: ['Tobi', 'tobi'],
+        answers: ['Toby', 'tobi'],
         placeholder: 'A name',
       },
       {
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
         groups: ['AI first pass', 'A real person'],
         items: [
           { text: 'Spotting label-only titles', group: 0 },
-          { text: 'Knowing what Seun always asks', group: 1 },
+          { text: 'Knowing what Sean always asks', group: 1 },
           { text: 'Finding crowded slides', group: 0 },
           { text: 'Sensing the founders\' mood', group: 1 },
         ],

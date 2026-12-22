@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the Finance Director',
-  summary: 'Week 3, Monday. The Finance Director, Mr Mutua, agrees to ten minutes. He has Remi\'s paragraph printed, with three things circled in red pen. Wanjiku sits beside Remi, very quiet. This is the yes that unlocks eight days.',
+  summary: 'Week 3, Monday. The Finance Director, Mr Mills, agrees to ten minutes. He has Remi\'s paragraph printed, with three things circled in red pen. Ingrid sits beside Remi, very quiet. This is the yes that unlocks eight days.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -17,10 +17,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week 3, Monday, 9:00 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'Mr Mutua taps the first red circle. "\'One in five.\' Why not one in ten? Why not every one, like now?" He doesn\'t look up.' },
+        { speaker: 'narrator', text: 'Mr Mills taps the first red circle. "\'One in five.\' Why not one in ten? Why not every one, like now?" He doesn\'t look up.' },
         { speaker: 'wanjiku', text: '(quietly, to Remi) He hates surprises. And he hates being sold to.' },
-        { speaker: 'narrator', text: 'Remi has data, a stop rule and Wanjiku\'s idea. He also has ten minutes, and a man who has said no to more projects than Remi has had birthdays.' },
-        { speaker: 'narrator', text: 'Mr Mutua finally looks up. "So. Convince me." You\'re with Remi.' },
+        { speaker: 'narrator', text: 'Remi has data, a stop rule and Ingrid\'s idea. He also has ten minutes, and a man who has said no to more projects than Remi has had birthdays.' },
+        { speaker: 'narrator', text: 'Mr Mills finally looks up. "So. Convince me." You\'re with Remi.' },
       ],
     },
   ],
@@ -32,14 +32,14 @@ const lesson: OriginalLesson = {
         prompt: 'What should Remi lead with?',
         options: [
           { text: 'What Finance gets: more evidence for audit, three hours back, and a stop rule' },
-          { text: 'What Kamau wants', why: 'Borrowed authority with a man who hates being sold to.' },
-          { text: 'A long story about Mama Mboga', why: 'Ten minutes. Lead with his interest.' },
+          { text: 'What Berg wants', why: 'Borrowed authority with a man who hates being sold to.' },
+          { text: 'A long story about Green Corner', why: 'Ten minutes. Lead with his interest.' },
         ],
         answer: 0,
       },
       {
         kind: 'sortGroups',
-        prompt: 'Which currency does each line offer Mr Mutua?',
+        prompt: 'Which currency does each line offer Mr Mills?',
         groups: ['Task', 'Position', 'Inspiration'],
         items: [
           { text: 'Three hours a week back for his team', group: 0 },
@@ -54,11 +54,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: '"Why one in five, not one in ten?"',
-        prompt: 'Remi\'s best answer to Mr Mutua?',
+        prompt: 'Remi\'s best answer to Mr Mills?',
         options: [
           { text: 'I just picked it.', why: 'Honest, but it sounds careless.' },
           { text: 'Ten would be fine too, whatever you want.', why: 'Folding at the first question.' },
-          { text: 'Wanjiku chose it. One in five catches more than last year\'s error rate would need. Happy to go one in four if you\'d rather.' },
+          { text: 'Ingrid chose it. One in five catches more than last year\'s error rate would need. Happy to go one in four if you\'d rather.' },
         ],
         answer: 2,
       },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why does Remi say "Wanjiku chose it"?',
+        prompt: 'Why does Remi say "Ingrid chose it"?',
         options: [
           { text: 'To hide behind her', why: 'He backs it too. He\'s crediting her.' },
           { text: 'To blame her later', why: 'Credit, not blame.' },
@@ -88,8 +88,8 @@ const lesson: OriginalLesson = {
         prompt: 'Remi\'s closing line. Which version breaks Chapter 2?',
         lines: [
           'Could we start the two-week test tomorrow?',
-          'Honestly, Kamau will be disappointed if Finance says no.',
-          'Wanjiku and I will bring you the results on day 14.',
+          'Honestly, Berg will be disappointed if Finance says no.',
+          'Ingrid and I will bring you the results on day 14.',
         ],
         bug: 1,
         fix: 'If anything goes wrong, we stop and you\'ll hear from us that day.',
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match Mr Mutua\'s worry to Remi\'s answer.',
+        prompt: 'Match Mr Mills\'s worry to Remi\'s answer.',
         pairs: [
           ['"What if it misses one?"', 'The stop rule'],
           ['"What does Finance get?"', 'Three hours and better evidence'],
@@ -106,10 +106,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Mr Mutua says: "Fine. Two weeks. Wanjiku, you own it." What should Remi do next?',
+        prompt: 'Mr Mills says: "Fine. Two weeks. Ingrid, you own it." What should Remi do next?',
         options: [
           { text: 'Tell Brian he won', why: 'It\'s not a win over anyone.' },
-          { text: 'Thank them both, send a one-line summary today, and make sure Wanjiku gets the credit' },
+          { text: 'Thank them both, send a one-line summary today, and make sure Ingrid gets the credit' },
           { text: 'Start planning the full rollout', why: 'It\'s a two-week test. Respect that.' },
         ],
         answer: 1,
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Mr Mutua\'s answer.',
+        prompt: 'Build Mr Mills\'s answer.',
         tiles: ['Fine.', 'Two', 'weeks.'],
         distractors: ['Never.'],
       },

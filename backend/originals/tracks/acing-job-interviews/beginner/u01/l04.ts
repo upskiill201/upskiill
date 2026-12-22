@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'Three parts. Present: who you are now. Past: one or two things you\'ve done that fit this role. Future: why you want this job.', replies: ['Give me an example.'] },
-        { tey: 'Present: "I\'m a final-year computer science student at the University of Nairobi."', replies: ['Past?'] },
+        { tey: 'Present: "I\'m a final-year computer science student at the University of Toronto."', replies: ['Past?'] },
         { tey: '"Last year I built a booking app for my church\'s youth group; 120 people use it every week. And I lead the coding club\'s data project."', replies: ['Future?'] },
-        { tey: '"I want this internship because I\'d like to use data to fix real business problems, and Synergix does that across East Africa." About 45 seconds out loud. Add a little detail and you\'re at a minute.' },
+        { tey: '"I want this internship because I\'d like to use data to fix real business problems, and Synergix does that across North America." About 45 seconds out loud. Add a little detail and you\'re at a minute.' },
       ],
     },
     {
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'remi',
-        message: 'Should I use the same answer for the bank and for Mtaa Labs?',
+        message: 'Should I use the same answer for the bank and for Block Labs?',
         prompt: "Tey's best reply?",
         options: [
           { text: 'Yes, word for word.', why: 'Tailor the details.' },

@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Miracle\'s 40-year map v1',
-      text: 'TODAY (age 25): Net worth ₦2,250,000. Savings ₦1,400,000 (basic account, almost no interest). Pension ₦1,100,000 (first time checked). Staff loan ₦250,000. HABITS: Saving 13% (₦120,000), by hand, when I remember. Pension: whatever payroll does. Long-term investing: none. FUTURE ME (age 60): A house in Buea near Papa\'s old school. Helping my nieces with school fees. Never worried about rent. DAD: 59, retiring next September. Small pension. Savings about 400,000 FCFA. Our plan: starts Sunday.',
+      text: 'TODAY (age 25): Net worth $22,500. Savings $14,000 (basic account, almost no interest). Pension $11,000 (first time checked). Staff loan $2,500. HABITS: Saving 13% ($1,200), by hand, when I remember. Pension: whatever payroll does. Long-term investing: none. FUTURE ME (age 60): A house in Eugene near Papa\'s old school. Helping my nieces with school fees. Never worried about rent. DAD: 59, retiring next September. Small pension. Savings about $4,000. Our plan: starts Sunday.',
       hotspots: [
-        { phrase: 'Net worth ₦2,250,000', note: 'The starting point. Not a grade. What matters is the direction from here.' },
+        { phrase: 'Net worth $22,500', note: 'The starting point. Not a grade. What matters is the direction from here.' },
         { phrase: 'basic account, almost no interest', note: 'Fine for an emergency fund. For money she won\'t touch for 30 years, it probably won\'t keep up with inflation. Chapter 3.' },
-        { phrase: 'Pension ₦1,100,000 (first time checked)', note: 'Three years of contributions she\'d never looked at. Chapter 2 starts here.' },
-        { phrase: 'Saving 13% (₦120,000), by hand, when I remember', note: 'Good amount, fragile system. "When I remember" is Dad\'s "next year".' },
+        { phrase: 'Pension $11,000 (first time checked)', note: 'Three years of contributions she\'d never looked at. Chapter 2 starts here.' },
+        { phrase: 'Saving 13% ($1,200), by hand, when I remember', note: 'Good amount, fragile system. "When I remember" is Dad\'s "next year".' },
         { phrase: 'Long-term investing: none', note: 'Everything she owns sits in cash or the pension. Chapter 3 explains why time and growth matter.' },
-        { phrase: 'A house in Buea near Papa\'s old school', note: 'Future-me made real. Specific, so it\'s easier to save for.' },
+        { phrase: 'A house in Eugene near Papa\'s old school', note: 'Future-me made real. Specific, so it\'s easier to save for.' },
         { phrase: 'Our plan: starts Sunday', note: 'Miracle\'s map includes Dad. Chapter 5 builds his plan.' },
       ],
     },
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'My map looks so... unimpressive.',
-        prompt: 'Folake\'s best reply?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'Honest beats impressive. Mine at 25 was worse. Update it every quarter and watch it change.' },
           { text: 'It is unimpressive.', why: 'Unhelpful and unkind.' },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line on a copy of the map isn\'t honest?',
         lines: [
-          'Net worth: ₦2,250,000.',
+          'Net worth: $22,500.',
           'Saving: 13%, by hand.',
           'Long-term investing: a well-balanced plan.',
         ],
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is "a house in Buea near Papa\'s old school" a good future-me picture?',
+        prompt: 'Why is "a house in Eugene near Papa\'s old school" a good future-me picture?',
         options: [
           { text: 'It\'s cheap', why: 'It\'s about being specific.' },
           { text: 'It\'s specific, so it feels real and worth saving for' },

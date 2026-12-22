@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The raised voice',
-  summary: 'Thursday\'s design review. Grace plays a video of a patient failing step 3. Femi\'s voice rises: "We don\'t have time for this!" The room goes still. Then Grace remembers the ward.',
+  summary: 'Thursday\'s design review. Grace plays a video of a patient failing step 3. Finn\'s voice rises: "We don\'t have time for this!" The room goes still. Then Grace remembers the ward.',
   minutes: 11,
   outcomes: [
     'Notice how an argument escalates',
@@ -19,8 +19,8 @@ const lesson: OriginalLesson = {
         { speaker: 'narrator', text: 'Grace plays a clip: Mrs Ahmed, 71, taps the wrong button four times and gives up on booking.' },
         { speaker: 'femi', text: '(louder and faster) We don\'t have time for this! Every week there\'s a new problem!' },
         { speaker: 'narrator', text: 'The room goes still. Grace feels her heart thump. Then a ward memory: an angry son, 3 a.m., her voice going lower.' },
-        { speaker: 'grace', text: '(slowly, quietly) Femi, I can hear how much pressure the 14th is putting on you. Can we look at the smallest fix?' },
-        { speaker: 'narrator', text: 'Femi breathes out. "Sorry. Yeah. What\'s the smallest fix?"' },
+        { speaker: 'grace', text: '(slowly, quietly) Finn, I can hear how much pressure the 14th is putting on you. Can we look at the smallest fix?' },
+        { speaker: 'narrator', text: 'Finn breathes out. "Sorry. Yeah. What\'s the smallest fix?"' },
         { speaker: 'tey', text: 'This chapter: the calm-down sequence, naming feelings, soft starts, what to say as it heats up, and calming groups.' },
       ],
       choice: {

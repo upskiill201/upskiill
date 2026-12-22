@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Copy-paste vs one class',
-  summary: 'Clinton "helped" with the featured cards: he pasted the same style="" onto each one. It worked. Then Efua asked for a slightly brighter pink. Here\'s his page, and the same page with a class.',
+  summary: 'Clinton "helped" with the featured cards: he pasted the same style="" onto each one. It worked. Then Emma asked for a slightly brighter pink. Here\'s his page, and the same page with a class.',
   minutes: 11,
   outcomes: ['Spot styles repeated in style attributes', 'Replace them with one class', 'Explain why one rule is easier to change'],
   learn: [
     {
       kind: 'compare',
       title: 'Pasted styles vs a class',
-      before: { label: 'Pasted three times', text: '<article style="border-color: #F0438A; background-color: #2A2350;">Sunrise in Osu</article>\n<article style="border-color: #F0438A; background-color: #2A2350;">Night Bus to Kumasi</article>\n<article style="border-color: #F04388; background-color: #2A2350;">Jollof Bounce</article>\n\nThree copies. One already has a typo in the pink. A brighter pink means three edits.' },
-      after: { label: 'One class', text: '.featured {\n  border-color: #F0438A;\n  background-color: #2A2350;\n}\n\n<article class="featured">Sunrise in Osu</article>\n<article class="featured">Night Bus to Kumasi</article>\n<article class="featured">Jollof Bounce</article>\n\nOne rule. The HTML just says what the card is. A brighter pink is one edit.' },
+      before: { label: 'Pasted three times', text: '<article style="border-color: #F0438A; background-color: #2A2350;">Sunrise in Rio</article>\n<article style="border-color: #F0438A; background-color: #2A2350;">Night Bus to Boulder</article>\n<article style="border-color: #F04388; background-color: #2A2350;">Jelly Bounce</article>\n\nThree copies. One already has a typo in the pink. A brighter pink means three edits.' },
+      after: { label: 'One class', text: '.featured {\n  border-color: #F0438A;\n  background-color: #2A2350;\n}\n\n<article class="featured">Sunrise in Rio</article>\n<article class="featured">Night Bus to Boulder</article>\n<article class="featured">Jelly Bounce</article>\n\nOne rule. The HTML just says what the card is. A brighter pink is one edit.' },
       notes: [
         'Repeated styles drift apart: a typo in one copy, and they stop matching.',
         'A class keeps the look in one place in your CSS.',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'One edit, three cards',
       caption: 'Change the pink once in .featured and all three featured cards follow.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .featured { border-color: #F0438A; background-color: #2A2350; }\n</style>\n<article class="featured">Sunrise in Osu</article>\n<article>Jollof Bounce</article>\n<article class="featured">Night Bus to Kumasi</article>\n<article class="featured">Accra Sunrise Mix</article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .featured { border-color: #F0438A; background-color: #2A2350; }\n</style>\n<article class="featured">Sunrise in Rio</article>\n<article>Jelly Bounce</article>\n<article class="featured">Night Bus to Boulder</article>\n<article class="featured">Denver Sunrise Mix</article>\n',
       challenge: 'Change #F0438A to #FF9600 in .featured. One edit, three cards.',
     },
     {
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
         prompt: 'What went wrong with Clinton\'s pasted styles?',
         options: [
           { text: 'style attributes don\'t work', why: 'They work. They\'re just hard to keep in sync.' },
-          { text: 'Nothing', why: 'Efua noticed the mismatched pink straight away.' },
+          { text: 'Nothing', why: 'Emma noticed the mismatched pink straight away.' },
           { text: 'One copy had a typo, so the cards didn\'t match, and every change means editing each copy' },
         ],
         answer: 2,
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Replace the pasted styles: give both cards class="featured" instead, and write a .featured rule with border-color #F0438A',
-        starter: '<style>\n  article { border: 2px solid #FF9600; }\n\n</style>\n<article style="border-color: #F0438A;">Sunrise in Osu</article>\n<article style="border-color: #F0438A;">Night Bus to Kumasi</article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="featured">Sunrise in Osu</article>\n<article class="featured">Night Bus to Kumasi</article>\n',
+        starter: '<style>\n  article { border: 2px solid #FF9600; }\n\n</style>\n<article style="border-color: #F0438A;">Sunrise in Rio</article>\n<article style="border-color: #F0438A;">Night Bus to Boulder</article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="featured">Sunrise in Rio</article>\n<article class="featured">Night Bus to Boulder</article>\n',
         hint: 'Swap each style="..." for class="featured", then add the .featured rule.',
         checks: [
           { message: 'No pasted styles left', dom: { selector: '[style]', count: 0 } },
@@ -72,10 +72,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the copy that doesn\'t match.',
         language: 'html',
-        lines: ['<article style="border-color: #F0438A;">Sunrise in Osu</article>', '<article style="border-color: #F0438A;">Night Bus to Kumasi</article>', '<article style="border-color: #F04388;">Jollof Bounce</article>'],
+        lines: ['<article style="border-color: #F0438A;">Sunrise in Rio</article>', '<article style="border-color: #F0438A;">Night Bus to Boulder</article>', '<article style="border-color: #F04388;">Jelly Bounce</article>'],
         bug: 2,
         explanation: 'A typo: #F04388 instead of #F0438A. That\'s exactly why a single class is safer.',
-        fix: '<article class="featured">Jollof Bounce</article>',
+        fix: '<article class="featured">Jelly Bounce</article>',
       },
       {
         kind: 'chatReply',
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Efua changes one line. How many cards change colour?',
+        prompt: 'Emma changes one line. How many cards change colour?',
         code: '.featured { border-color: #FF5FA2; }\n\n<article class="featured">A</article>\n<article class="featured">B</article>\n<article class="featured">C</article>\n<article>D</article>',
         language: 'html',
         options: [
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the HTML.',
         language: 'html',
-        template: '<article [[1]]="[[2]]">Night Bus to Kumasi</article>',
+        template: '<article [[1]]="[[2]]">Night Bus to Boulder</article>',
         blanks: [['class'], ['featured']],
         distractors: ['style', 'id', '.featured'],
       },

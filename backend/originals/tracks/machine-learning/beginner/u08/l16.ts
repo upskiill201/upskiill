@@ -9,11 +9,11 @@ const HUNCHES =
 const VAL = IMPORTS + PIPE_IMPORTS + DATA + HUNCHES + VAL_SPLIT + MINUTES + F5;
 const SCORE = 'model.fit(train[cols], train["no_show"])\nflags = (model.predict_proba(val[cols])[:, 1] >= 0.2).astype(int)\nprint(minutes(flags, val["no_show"]))\n';
 
-/** Chapter 8 · Lesson 16 — Halima's floor knowledge. */
+/** Chapter 8 · Lesson 16 — Yasmin's floor knowledge. */
 const lesson: OriginalLesson = {
   key: 'l16',
-  title: 'Halima\'s floor knowledge',
-  summary: 'Bisi and Halima write down four hunches before looking at any numbers: Mondays, vaccinations, young adults, late mornings. Tey helps test each one against the rule. One survives.',
+  title: 'Yasmin\'s floor knowledge',
+  summary: 'Beth and Yasmin write down four hunches before looking at any numbers: Mondays, vaccinations, young adults, late mornings. Tey helps test each one against the rule. One survives.',
   minutes: 13,
   outcomes: [
     'Turn written-down hunches into features',
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         { tey: '1,240: saves only 5. And vaccinations miss at 18.3%, the same as everyone. The hunch doesn\'t hold up here. Out.', replies: ['Young adults? They really do miss more.'] },
         { tey: 'They do: 21.3% against 16.9%. But adding the column makes validation worse: 1,285. Part of the reason is probably already in the other features, like past misses. A true pattern isn\'t always a useful feature.', replies: ['Late mornings?'] },
         { tey: '1,250: slightly worse. Out.', replies: ['So one of four. Is that bad?'] },
-        { tey: 'It\'s normal, and honest. Floor knowledge is where good features come from, but the data decides which ones help. Bisi\'s Monday hunch made the cut.' },
+        { tey: 'It\'s normal, and honest. Floor knowledge is where good features come from, but the data decides which ones help. Beth\'s Monday hunch made the cut.' },
       ],
     },
     {
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Halima\'s floor knowledge.',
+    scenario: 'Yasmin\'s floor knowledge.',
     items: [
       {
         kind: 'writeCode',
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Adding it made validation worse: a true pattern can still be useless to this model' },
           { text: 'It\'s a leak', why: 'Age is known when booking.' },
-          { text: 'Halima forgot', why: 'It was tested and failed.' },
+          { text: 'Yasmin forgot', why: 'It was tested and failed.' },
         ],
         answer: 0,
       },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'Three of my four hunches failed. Was I wrong?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, completely.', why: 'Two were true patterns; one helped.' },
           { text: 'You were right about Mondays, and right that young adults miss more. It\'s just that only Mondays added something the model didn\'t already know.' },

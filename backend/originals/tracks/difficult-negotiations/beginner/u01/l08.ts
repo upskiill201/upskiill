@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>When someone takes a hard position, arguing back makes them defend it. Asking makes them explain it. Grace\'s questions:</p><table><tr><th>Instead of</th><th>Ask</th></tr><tr><td>"£28,000 is far too low."</td><td>"Help me understand how you got to £28,000."</td></tr><tr><td>"Your deadline is unfair."</td><td>"What\'s driving the Wednesday deadline?"</td></tr><tr><td>"Your old supplier was worse."</td><td>"What did the last supplier\'s version include?"</td></tr><tr><td>"We can\'t do that."</td><td>"What would need to be true for a higher budget to work for you?"</td></tr><tr><td>"That\'s unreasonable."</td><td>"What would you do in my position?"</td></tr></table><p>Good questions are <strong>open</strong> (they can\'t be answered yes or no), <strong>genuine</strong> (you want the answer), and <strong>calm</strong> (said slowly, not as a trap).</p><p>Ury calls this "stepping to their side": you show you\'re trying to understand, which makes them more willing to understand you.</p>',
+      html: '<p>When someone takes a hard position, arguing back makes them defend it. Asking makes them explain it. Grace\'s questions:</p><table><tr><th>Instead of</th><th>Ask</th></tr><tr><td>"$28,000 is far too low."</td><td>"Help me understand how you got to $28,000."</td></tr><tr><td>"Your deadline is unfair."</td><td>"What\'s driving the Wednesday deadline?"</td></tr><tr><td>"Your old supplier was worse."</td><td>"What did the last supplier\'s version include?"</td></tr><tr><td>"We can\'t do that."</td><td>"What would need to be true for a higher budget to work for you?"</td></tr><tr><td>"That\'s unreasonable."</td><td>"What would you do in my position?"</td></tr></table><p>Good questions are <strong>open</strong> (they can\'t be answered yes or no), <strong>genuine</strong> (you want the answer), and <strong>calm</strong> (said slowly, not as a trap).</p><p>Ury calls this "stepping to their side": you show you\'re trying to understand, which makes them more willing to understand you.</p>',
     },
     {
       kind: 'callout',
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the argument to the better question.',
         pairs: [
-          ['"Far too low."', '"How did you get to £28,000?"'],
+          ['"Far too low."', '"How did you get to $28,000?"'],
           ['"Unfair deadline."', '"What\'s driving Wednesday?"'],
           ['"We can\'t do that."', '"What would need to be true...?"'],
           ['"Unreasonable."', '"What would you do in my position?"'],
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         prompt: "Grace's best reply?",
         options: [
           { text: 'You\'re right, attack the number.', why: 'Questions reveal more than attacks.' },
-          { text: 'It\'s the opposite. If £28,000 is based on a smaller app, he has to say so. Then you can talk about scope.' },
+          { text: 'It\'s the opposite. If $28,000 is based on a smaller app, he has to say so. Then you can talk about scope.' },
           { text: 'Don\'t ask anything.', why: 'Then you learn nothing.' },
         ],
         answer: 1,
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"What\'s driving the deadline?"', why: 'That\'s genuine.' },
           { text: '"What would need to be true for more budget?"', why: 'That\'s genuine.' },
-          { text: '"Don\'t you think £28,000 is insulting?"' },
+          { text: '"Don\'t you think $28,000 is insulting?"' },
         ],
         answer: 2,
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which of Arjun\'s planned questions is really an argument?',
         lines: [
-          'How did you get to £28,000?',
+          'How did you get to $28,000?',
           'What\'s driving the Wednesday deadline?',
           'Why are procurement people always so difficult?',
           'What did the last supplier\'s app include?',
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
         groups: ['Open', 'Closed'],
         items: [
           { text: '"What would you do in my position?"', group: 0 },
-          { text: '"Is £28,000 final?"', group: 1 },
+          { text: '"Is $28,000 final?"', group: 1 },
           { text: '"How was the budget set?"', group: 0 },
           { text: '"Can you go higher?"', group: 1 },
         ],

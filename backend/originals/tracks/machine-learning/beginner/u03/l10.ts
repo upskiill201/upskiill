@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: the vote',
-  summary: 'Three neighbours, a vote, and a reminder that finally counts: 4 out of 4 on the new patients. Halima knows it\'s only four patients. Quick check before she tries it on the real data.',
+  summary: 'Three neighbours, a vote, and a reminder that finally counts: 4 out of 4 on the new patients. Yasmin knows it\'s only four patients. Quick check before she tries it on the real data.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Sort, slice and vote without notes', 'Explain how k and weights change predictions'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Four out of four',
       beats: [
-        { speaker: 'narrator', text: 'k = 3, reminder weighted by 10: Kunle, Rita, Sade and Yemi all predicted correctly.' },
+        { speaker: 'narrator', text: 'k = 3, reminder weighted by 10: Kenji, Rita, Sara and Yuri all predicted correctly.' },
         { speaker: 'miracle', text: 'Four out of four on four patients. Lovely, and it proves almost nothing. Time for 2,400 bookings.' },
       ],
     },
@@ -41,11 +41,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Build and sort dists for Yemi (11 days, 7 km), then print the name of the nearest patient',
-        starter: 'notebook = [\n    ["Amina", 3, 2, 0], ["Tolu", 21, 9, 1], ["Musa", 5, 4, 0], ["Chioma", 30, 12, 1],\n    ["Bello", 2, 3, 0], ["Ireti", 18, 6, 0], ["Sani", 25, 15, 1], ["Kelechi", 7, 5, 0],\n    ["Hauwa", 16, 8, 1], ["Dapo", 4, 1, 0], ["Zainab", 20, 10, 0], ["Obi", 9, 14, 1],\n]\ndists = []\n',
-        solution: 'notebook = [\n    ["Amina", 3, 2, 0], ["Tolu", 21, 9, 1], ["Musa", 5, 4, 0], ["Chioma", 30, 12, 1],\n    ["Bello", 2, 3, 0], ["Ireti", 18, 6, 0], ["Sani", 25, 15, 1], ["Kelechi", 7, 5, 0],\n    ["Hauwa", 16, 8, 1], ["Dapo", 4, 1, 0], ["Zainab", 20, 10, 0], ["Obi", 9, 14, 1],\n]\ndists = []\nfor p in notebook:\n    d = ((p[1] - 11) ** 2 + (p[2] - 7) ** 2) ** 0.5\n    dists.append([d, p[0], p[3]])\ndists.sort()\nprint(dists[0][1])\n',
+        prompt: 'Build and sort dists for Yuri (11 days, 7 km), then print the name of the nearest patient',
+        starter: 'notebook = [\n    ["Amina", 3, 2, 0], ["Toni", 21, 9, 1], ["Milo", 5, 4, 0], ["Camila", 30, 12, 1],\n    ["Bruno", 2, 3, 0], ["Irina", 18, 6, 0], ["Saul", 25, 15, 1], ["Kelsey", 7, 5, 0],\n    ["Heidi", 16, 8, 1], ["Dino", 4, 1, 0], ["Zainab", 20, 10, 0], ["Oli", 9, 14, 1],\n]\ndists = []\n',
+        solution: 'notebook = [\n    ["Amina", 3, 2, 0], ["Toni", 21, 9, 1], ["Milo", 5, 4, 0], ["Camila", 30, 12, 1],\n    ["Bruno", 2, 3, 0], ["Irina", 18, 6, 0], ["Saul", 25, 15, 1], ["Kelsey", 7, 5, 0],\n    ["Heidi", 16, 8, 1], ["Dino", 4, 1, 0], ["Zainab", 20, 10, 0], ["Oli", 9, 14, 1],\n]\ndists = []\nfor p in notebook:\n    d = ((p[1] - 11) ** 2 + (p[2] - 7) ** 2) ** 0.5\n    dists.append([d, p[0], p[3]])\ndists.sort()\nprint(dists[0][1])\n',
         hint: 'Loop, append [d, p[0], p[3]], sort, then dists[0][1]',
-        checks: [{ message: 'Print Kelechi', outputEquals: 'Kelechi' }],
+        checks: [{ message: 'Print Kelsey', outputEquals: 'Kelsey' }],
       },
       {
         kind: 'matchPairs',
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: '4 out of 4! Tell the board it\'s 100%.',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, 100%.', why: 'Four patients is far too few to claim anything.' },
           { text: 'Never mention it.', why: 'Mention it honestly: a promising start on 4 patients.' },

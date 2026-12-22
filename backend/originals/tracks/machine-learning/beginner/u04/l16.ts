@@ -5,7 +5,7 @@ import { LOAD } from './code';
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'The leak hunt',
-  summary: 'Next month\'s export will have new columns. Halima doesn\'t want to find the next leak by luck. She writes a ten-second check that puts every yes/no column side by side, so a too-perfect one jumps out.',
+  summary: 'Next month\'s export will have new columns. Yasmin doesn\'t want to find the next leak by luck. She writes a ten-second check that puts every yes/no column side by side, so a too-perfect one jumps out.',
   minutes: 13,
   outcomes: [
     'Compare how strongly each column separates the answer',
@@ -21,14 +21,14 @@ const lesson: OriginalLesson = {
         { speaker: 'halima', text: 'Then I want a check that runs on every export: for each yes/no column, the no-show rate when it\'s 0 and when it\'s 1, and the gap between them.' },
         { speaker: 'chidi', text: 'A big gap means a great feature. So we keep the biggest.' },
         { speaker: 'miracle', text: 'Or a leak. A big gap is where you look, not what you keep.' },
-        { speaker: 'narrator', text: 'Halima runs it on today\'s file. sms_reminder: a gap of 0.138. rain: 0.043. confirmed_on_day: 0.883.' },
-        { speaker: 'tey', text: 'One column\'s gap is six times the next biggest. What should Halima do with the check?' },
+        { speaker: 'narrator', text: 'Yasmin runs it on today\'s file. sms_reminder: a gap of 0.138. rain: 0.043. confirmed_on_day: 0.883.' },
+        { speaker: 'tey', text: 'One column\'s gap is six times the next biggest. What should Yasmin do with the check?' },
       ],
       choice: {
-        prompt: 'What should Halima do with a column whose gap is far bigger than the rest?',
+        prompt: 'What should Yasmin do with a column whose gap is far bigger than the rest?',
         options: [
           { text: 'Investigate: ask when it\'s filled in, before using it.', outcome: 'Yes. A huge gap is the alarm bell. Here, it rings for confirmed_on_day, written after the fact.', best: true },
-          { text: 'Keep it: the biggest gap is the best feature.', outcome: 'That\'s how Chidi got 97.5%. A gap that big is usually too good to be true.' },
+          { text: 'Keep it: the biggest gap is the best feature.', outcome: 'That\'s how Cyrus got 97.5%. A gap that big is usually too good to be true.' },
           { text: 'Drop every column with a gap.', outcome: 'Then the model loses real patterns too, like the reminder.' },
         ],
       },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'So the leak check says rain is weak. Should we drop it?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, drop everything under 0.1.', why: 'Small real patterns can still help.' },
           { text: 'Weak isn\'t useless: a 4-point gap is real. The check finds leaks; it doesn\'t pick features.' },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Halima turned a lesson learned the hard way into a check that runs every time. What mistake of yours could become a checklist?',
+    prompt: 'Yasmin turned a lesson learned the hard way into a check that runs every time. What mistake of yours could become a checklist?',
     starters: ['My mistake was...', 'My check would be...'],
   },
   deepen: {

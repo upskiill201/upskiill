@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Thirteen columns',
-  summary: '5 weeks to Kamau. Felix\'s file has 13 columns and he admits he doesn\'t know what all of them mean. Zanele goes through them one by one. Data people call this "getting to know your data". It saves weeks later.',
+  summary: '5 weeks to Berg. Felix\'s file has 13 columns and he admits he doesn\'t know what all of them mean. Yuna goes through them one by one. Data people call this "getting to know your data". It saves weeks later.',
   minutes: 11,
   outcomes: [
     'List a table\'s columns with df.columns',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'One delivery, one row',
-      text: 'Row 2 of the file: delivery D1002 left the Mombasa depot on Friday 6 March at hour 15, for Nairobi, 488 km away. Driver Baraka took a Truck to a Shop. It was promised in 3 days and took 5, so late is yes.',
+      text: 'Row 2 of the file: delivery D1002 left the Sudbury depot on Friday 6 March at hour 15, for Toronto, 488 km away. Driver Benito took a Truck to a Shop. It was promised in 3 days and took 5, so late is yes.',
       hotspots: [
         { phrase: 'delivery D1002', note: 'delivery_id: a unique name for each row. No two deliveries share one.' },
         { phrase: 'hour 15', note: 'hour: when the order was placed, on a 24-hour clock. 15 is 3 p.m.' },
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\nprint(df["driver"].head(3))\n',
         hint: 'print(df["driver"].head(3))',
         checks: [
-          { message: 'Show Juma, Baraka and Auma', outputIncludes: 'Auma' },
+          { message: 'Show Juan, Benito and Anna', outputIncludes: 'Anna' },
           { message: 'Pick the driver column', codeIncludes: 'driver' },
           { message: 'Use head(3)', codeIncludes: 'head(3)' },
         ],
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'I don\'t know what half the columns mean. Does it matter?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Not really, the numbers speak for themselves.', why: 'Numbers only speak if you know what they measure.' },
           { text: 'I\'ll just use the ones I understand.', why: 'You might skip the one that matters.' },

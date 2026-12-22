@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'WashDay price card v5',
-      text: 'A bag: up to 12 items, washed, dried and folded. Saver 1,400 (drop at the stand), Standard 1,800, Express 2,500. Ironing +200. Hill hostels +500, all year. Saturday Plan 6,400 a month for 4 bags. Mobile Money fees included. Your total is shown before you pay. Prices reviewed every three months.',
+      text: 'A bag: up to 12 items, washed, dried and folded. Saver 14 (drop at the stand), Standard 18, Express 25. Ironing +2. Hill hostels +5, all year. Saturday Plan 64 a month for 4 bags. Mobile payment fees included. Your total is shown before you pay. Prices reviewed every three months.',
       hotspots: [
         { phrase: 'up to 12 items, washed, dried and folded', note: 'Says what\'s included, so nobody argues about a 13th shirt.' },
-        { phrase: 'Saver 1,400 (drop at the stand)', note: 'The answer for Joseph and anyone who says "too expensive": a real option, not a secret discount.' },
-        { phrase: 'Hill hostels +500, all year', note: 'Shown up front, tied to a real cost. Due for a check in February now rides cost 350.' },
-        { phrase: 'Mobile Money fees included', note: 'Clinton\'s cost, inside the price. No "+ transaction fee" at the end.' },
-        { phrase: 'Your total is shown before you pay', note: 'A hill Standard says 2,300 before money moves. No surprises.' },
+        { phrase: 'Saver 14 (drop at the stand)', note: 'The answer for Joseph and anyone who says "too expensive": a real option, not a secret discount.' },
+        { phrase: 'Hill hostels +5, all year', note: 'Shown up front, tied to a real cost. Due for a check in February now rides cost $3.50.' },
+        { phrase: 'Mobile payment fees included', note: 'Clinton\'s cost, inside the price. No "+ transaction fee" at the end.' },
+        { phrase: 'Your total is shown before you pay', note: 'A hill Standard says 23 before money moves. No surprises.' },
         { phrase: 'Prices reviewed every three months', note: 'Changes happen calmly, with notice, not in a panic.' },
       ],
     },
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the line to the lesson it came from.',
         pairs: [
           ['Up to 12 items', 'No hidden fees'],
-          ['Saver 1,400', 'Answering "too expensive"'],
+          ['Saver 14', 'Answering "too expensive"'],
           ['Reviewed every three months', 'Review your prices regularly'],
           ['Total before you pay', 'No surprises at the end'],
         ],
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A hill student books Express. What total should they see before paying, in FCFA?',
-        answers: ['3000', '3,000'],
+        prompt: 'A hill student books Express. What total should they see before paying, in dollars?',
+        answers: ['30'],
         placeholder: 'A number',
       },
       {
@@ -92,10 +92,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is "Mobile Money fees included" better than adding them at the end?',
+        prompt: 'Why is "mobile payment fees included" better than adding them at the end?',
         options: [
           { text: 'It\'s cheaper for Clinton', why: 'He pays them either way; it\'s about trust.' },
-          { text: 'Mobile Money requires it', why: 'It\'s Clinton\'s choice, for clarity.' },
+          { text: 'Mobile payment requires it', why: 'It\'s Clinton\'s choice, for clarity.' },
           { text: 'The price people see is the price they pay' },
         ],
         answer: 2,
@@ -104,19 +104,19 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of this copy of the card is wrong?',
         lines: [
-          'Saver 1,400 (drop at the stand).',
-          'Standard 1,800, Express 2,500.',
-          'Hill hostels +500, rainy days only.',
-          'Saturday Plan 6,400 a month for 4 bags.',
+          'Saver 14 (drop at the stand).',
+          'Standard 18, Express 25.',
+          'Hill hostels +5, rainy days only.',
+          'Saturday Plan 64 a month for 4 bags.',
         ],
         bug: 2,
-        fix: 'Hill hostels +500, all year.',
+        fix: 'Hill hostels +5, all year.',
         explanation: 'A rain-only fee is the unfair surcharge from Chapter 4.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The Saturday Plan is 6,400 for 4 bags. How much is that per bag, in FCFA?',
-        answers: ['1600', '1,600'],
+        prompt: 'The Saturday Plan is 64 for 4 bags. How much is that per bag, in dollars?',
+        answers: ['16'],
         placeholder: 'A number',
       },
       {

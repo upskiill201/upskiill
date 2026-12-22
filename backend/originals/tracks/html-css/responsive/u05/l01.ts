@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Most of them are on phones',
-  summary: 'The record shop asks how many people visit Mensah Beats. Kofi checks his host\'s stats: most visits come from phones. On a phone, the v1.4 page is two squeezed columns. Time to design for phones first.',
+  summary: 'The record shop asks how many people visit Mendes Beats. Niko checks his host\'s stats: most visits come from phones. On a phone, the v1.4 page is two squeezed columns. Time to design for phones first.',
   minutes: 11,
   outcomes: ['Explain why sites are designed for phones first', 'Write a first media query with min-width', 'Stack a layout on phones and add columns on wider screens'],
   learn: [
@@ -12,13 +12,13 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Three weeks to uni',
       beats: [
-        { speaker: 'narrator', text: 'Three weeks to uni. Kofi opens his host\'s visitor stats. Phones, phones, phones, the odd laptop.' },
+        { speaker: 'narrator', text: 'Three weeks to uni. Niko opens his host\'s visitor stats. Phones, phones, phones, the odd laptop.' },
         { speaker: 'kofi', text: 'I\'ve been building it on my laptop the whole time. Most people never see that version.' },
         { speaker: 'ama', text: 'The gigs are a skinny strip next to the covers on my phone.' },
         { speaker: 'miracle', text: 'Then flip it round. Design for the phone first, and add the extra columns only when there\'s room.' },
       ],
       choice: {
-        prompt: 'How should Kofi fix the layout for phones?',
+        prompt: 'How should Niko fix the layout for phones?',
         options: [
           {
             text: 'One column by default, then a media query that adds the second column only on wider screens.',
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>In this chapter:</strong> media queries, the viewport tag every phone needs, choosing breakpoints, images and headings that fit, tables that don\'t break, and testing on real screens. The climax: Mensah Beats v1.5, at home on every screen in the house, and Course 2 complete.</p>',
+      html: '<p><strong>In this chapter:</strong> media queries, the viewport tag every phone needs, choosing breakpoints, images and headings that fit, tables that don\'t break, and testing on real screens. The climax: Mendes Beats v1.5, at home on every screen in the house, and Course 2 complete.</p>',
     },
   ],
   apply: {
@@ -153,9 +153,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Where do most visitors to a site like Mensah Beats usually come from?',
+        prompt: 'Where do most visitors to a site like Mendes Beats usually come from?',
         options: [
-          { text: 'Laptops', why: 'Kofi\'s stats say phones.' },
+          { text: 'Laptops', why: 'Niko\'s stats say phones.' },
           { text: 'Phones' },
           { text: 'Smart TVs', why: 'Phones, by far.' },
         ],

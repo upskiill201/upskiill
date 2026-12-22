@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: back on his feet',
-  summary: 'Week 10. Kofi is well again, back at lectures, a little thinner. The fund is refilling, the jar is still growing. Check what you know: paying for emergencies, the test, refilling and borrowing well.',
+  summary: 'Week 10. Niko is well again, back at lectures, a little thinner. The fund is refilling, the jar is still growing. Check what you know: paying for emergencies, the test, refilling and borrowing well.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Handle an emergency without touching a goal', 'Refill a fund with a clear plan'],
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Fund target GH₵400, now GH₵100, refilling GH₵50 a week. How many weeks?',
+        prompt: 'Fund target $400, now $100, refilling $50 a week. How many weeks?',
         answers: ['6', 'six', '6 weeks'],
         placeholder: 'A number',
       },
@@ -58,8 +58,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'My friend needs GH₵300 for a clinic bill. He found an app that gives it in 5 minutes.',
-        prompt: 'Kofi\'s best reply?',
+        message: 'My friend needs $300 for a clinic bill. He found an app that gives it in 5 minutes.',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Great, apps are fast.', why: 'Fast and expensive, with contact-access risks.' },
           { text: 'Tell him to ask the clinic for a payment plan and ask family first. The app is the last option.' },
@@ -81,8 +81,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which refill plan will drag on?',
         lines: [
-          'Gap GH₵280.',
-          'GH₵70 a week for 4 weeks.',
+          'Gap $280.',
+          '$70 a week for 4 weeks.',
           'Then switch back... someday.',
         ],
         bug: 2,
@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 3: GH₵230 on the 1st plus GH₵70 every Sunday for 4 Sundays. Monthly total?',
-        answers: ['510', 'GH₵510', '510 cedis'],
+        prompt: 'Review, Chapter 3: $230 on the 1st plus $70 every Sunday for 4 Sundays. Monthly total?',
+        answers: ['510', '$510'],
         placeholder: 'A number',
       },
       {

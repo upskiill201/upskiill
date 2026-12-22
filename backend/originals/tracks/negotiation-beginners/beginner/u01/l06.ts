@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Accept vs ask: the rent text',
-  summary: 'Ada\'s "OK sir" went out in four minutes. Mr Adeyemi hasn\'t sent the new agreement yet, so it isn\'t too late. Remi helps her write the text she should have sent.',
+  summary: 'Ada\'s "OK sir" went out in four minutes. Mr Romano hasn\'t sent the new agreement yet, so it isn\'t too late. Remi helps her write the text she should have sent.',
   minutes: 11,
   outcomes: [
     'Turn an instant yes into an open question',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Asking',
-        text: 'Good morning, Mr Adeyemi. Thank you for letting me know. I\'ve been here two years, always paid on time, and I\'d like to stay. ₦1,500,000 is a big jump for me. Could we meet this week to talk about it?',
+        text: 'Good morning, Mr Romano. Thank you for letting me know. I\'ve been here two years, always paid on time, and I\'d like to stay. $15,000 is a big jump for me. Could we meet this week to talk about it?',
       },
       notes: [
         'It\'s still polite. Respect and asking go together.',
@@ -102,13 +102,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of this draft text is the problem?',
         lines: [
-          'Good morning, Mr Adeyemi.',
+          'Good morning, Mr Romano.',
           'I\'ve been here two years, always on time.',
           'This rise is greedy and I won\'t pay it.',
           'Could we meet this week?',
         ],
         bug: 2,
-        fix: '₦1,500,000 is a big jump for me.',
+        fix: '$15,000 is a big jump for me.',
         explanation: 'Attacking him turns a talk into a fight.',
       },
       {

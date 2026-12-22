@@ -1,11 +1,5 @@
 import { RenderedEmail } from '../../types';
-import {
-  escapeHtml,
-  renderLayout,
-  safeName,
-  smallMuted,
-  teySignOff,
-} from '../shared';
+import { ctaButton, escapeHtml, paragraph, receipt, renderEmail, safeName, smallMuted } from '../shared';
 
 export interface EmailChangedData {
   firstName: string;
@@ -17,34 +11,24 @@ export interface EmailChangedData {
 /** Sent to the OLD address — the security-relevant recipient — confirming a
  *  change the account owner may not have made. */
 export function renderEmailChangedEmail(data: EmailChangedData): RenderedEmail {
-  const when = data.changedAt.toLocaleString('en-US', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  });
-  const support = data.supportEmail || 'support@teyro.app';
-  const name = safeName(data.firstName);
+  const when = data.changedAt.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+  const support = escapeHtml(data.supportEmail || 'support@teyro.app');
 
-  const bodyHtml = `
-    <p style="font-size:16px;line-height:1.6;color:#0f172a;font-weight:700;margin:0 0 16px;">Hey ${name},</p>
-    <p style="font-size:16px;line-height:1.6;color:#475569;margin:0 0 16px;">
-      The email address on your Teyro account was just changed to <strong>${escapeHtml(data.newEmail)}</strong>.
-    </p>
-    <p style="font-size:15px;line-height:1.6;color:#64748b;margin:0 0 16px;">
-      This happened on ${escapeHtml(when)}.
-    </p>
-    <p style="font-size:15px;line-height:1.6;color:#64748b;margin:0 0 24px;">
-      If this was you, no action is needed. If you didn't make this change, contact us right away at
-      <a href="mailto:${escapeHtml(support)}" style="color:#0172FD;">${escapeHtml(support)}</a> so we can secure your account.
-    </p>
-    ${smallMuted('This is a security notice and is sent regardless of your email preferences.')}
-    ${teySignOff()}
-  `;
-
-  return {
+  return renderEmail({
     subject: 'Your Teyro account email was changed',
-    html: renderLayout({
-      bodyHtml,
-      preheader: 'Your account email address changed',
-    }),
-  };
+    preheader: "If this wasn't you, tell us right away.",
+    scene: 'security',
+    headline: 'Your account email was changed',
+    unsigned: true,
+    bodyHtml: `
+      ${paragraph(`Hey ${safeName(data.firstName)}. The email on your Teyro account just changed.`)}
+      ${receipt([
+        { label: 'New email', value: escapeHtml(data.newEmail) },
+        { label: 'Changed on', value: escapeHtml(when) },
+      ])}
+      ${paragraph("If this was you, there's nothing to do. If it wasn't, tell us right away and we'll secure your account.")}
+      ${ctaButton("This wasn't me", `mailto:${support}`)}
+      ${smallMuted(`Or write to ${support}. This is a security notice, so it is always sent.`)}
+    `,
+  });
 }

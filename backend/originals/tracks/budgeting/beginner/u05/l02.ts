@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'The 10-minute money check',
-  summary: 'Sunday, 8 p.m., hall kitchen. Kofi\'s new ritual: ten minutes, five steps, every week. Here it is, step by step, so you can copy it tonight.',
+  summary: 'Sunday, 8 p.m., hall kitchen. Niko\'s new ritual: ten minutes, five steps, every week. Here it is, step by step, so you can copy it tonight.',
   minutes: 11,
   outcomes: [
     'Run a weekly money check in about ten minutes',
@@ -16,11 +16,11 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Sunday, 8 p.m.',
       steps: [
-        { title: '1. Look (2 minutes)', body: 'Open your mobile money or bank history for the last 7 days. Scroll. Don\'t judge yet.' },
-        { title: '2. Sort (3 minutes)', body: 'Add the week\'s spending to your sheet\'s lines. Round to the nearest cedi; nobody needs pesewas. Use your few simple categories.' },
-        { title: '3. Compare (2 minutes)', body: 'For each weekly line: under, on or over? Write one word next to each. Kofi\'s week: staples on, food out over by GH₵15, transport under, fun on.' },
-        { title: '4. Adjust (2 minutes)', body: 'Over on one line? Move money from a line that\'s under. Kofi moves GH₵10 from transport and GH₵5 from fun\'s leftover. Write it down.' },
-        { title: '5. Set up next week (1 minute)', body: 'Move next week\'s weekly money (GH₵205) to where you spend from. Glance at what\'s coming: a birthday, a bill, a trip.' },
+        { title: '1. Look (2 minutes)', body: 'Open your payment app or bank history for the last 7 days. Scroll. Don\'t judge yet.' },
+        { title: '2. Sort (3 minutes)', body: 'Add the week\'s spending to your sheet\'s lines. Round to the nearest dollar; nobody needs cents. Use your few simple categories.' },
+        { title: '3. Compare (2 minutes)', body: 'For each weekly line: under, on or over? Write one word next to each. Niko\'s week: staples on, food out over by $15, transport under, fun on.' },
+        { title: '4. Adjust (2 minutes)', body: 'Over on one line? Move money from a line that\'s under. Niko moves $10 from transport and $5 from fun\'s leftover. Write it down.' },
+        { title: '5. Set up next week (1 minute)', body: 'Move next week\'s weekly money ($205) to where you spend from. Glance at what\'s coming: a birthday, a bill, a trip.' },
       ],
     },
     {
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s Sunday check.',
+    scenario: 'Niko\'s Sunday check.',
     items: [
       {
         kind: 'orderLines',
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Kofi\'s week. Under, on or over?',
+        prompt: 'Niko\'s week. Under, on or over?',
         groups: ['Under', 'On', 'Over'],
         items: [
           { text: 'Transport: planned 15, spent 5', group: 0 },
@@ -50,13 +50,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Food out planned GH₵110, spent GH₵125. How much over?',
-        answers: ['15', 'GH₵15', '15 cedis'],
+        prompt: 'Food out planned $110, spent $125. How much over?',
+        answers: ['15', '$15'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Where should the GH₵15 come from?',
+        prompt: 'Where should the $15 come from?',
         options: [
           { text: 'Savings', why: 'Use flexible lines that came in under first.' },
           { text: 'Lines that were under this week, like transport' },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'Ten minutes every Sunday? That\'s so boring.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'You\'re right, I\'ll do it monthly.', why: 'Monthly checks catch drift too late.' },
           { text: 'It takes me two hours.', why: 'It shouldn\'t. Round numbers and few categories keep it to ten.' },
@@ -97,13 +97,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which habit will make the check take far too long?',
         lines: [
-          'Round to the nearest cedi.',
+          'Round to the nearest dollar.',
           'Use about seven simple categories.',
           'Track every pesewa in 40 categories.',
           'Write one word per line: under, on, over.',
         ],
         bug: 2,
-        fix: 'Round to cedis and keep categories few.',
+        fix: 'Round to dollars and keep categories few.',
         explanation: 'Too much detail turns ten minutes into an hour, and then into never.',
       },
       {
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Make it pleasant',
-    summary: 'Kofi does his check after Sunday dinner with music on. Efua does hers with tea. Pairing a dull task with something you like is one of the simplest ways to make it stick.',
+    summary: 'Niko does his check after Sunday dinner with music on. Emma does hers with tea. Pairing a dull task with something you like is one of the simplest ways to make it stick.',
   },
   notes: 'Fictional week: staples 60/60, food out 125/110, transport 5/15, fun 20/20. "Temptation bundling" (Milkman, Minson & Volpp, 2014) is the research basis for pairing tasks with treats; mentioned generally in deepen.',
 };

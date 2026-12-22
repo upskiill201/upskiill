@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Slicing',
-  summary: 'Bank references look like "AJO-2026-03-TUNDE". Ada needs just the month, "03". One character won\'t do: she needs a slice.',
+  summary: 'Bank references look like "POT-2026-03-TIMUR". Ada needs just the month, "03". One character won\'t do: she needs a slice.',
   minutes: 12,
   outcomes: [
     'Take a piece of a string with [start:stop]',
@@ -23,12 +23,12 @@ const lesson: OriginalLesson = {
         {
           text: 'ref[:3] means "the first three characters".',
           isFact: true,
-          explain: 'Fact. Leave out the start and the slice starts at 0. "AJO-2026-03-TUNDE"[:3] is "AJO".',
+          explain: 'Fact. Leave out the start and the slice starts at 0. "POT-2026-03-TIMUR"[:3] is "POT".',
         },
         {
           text: 'ref[-5:] means "the last five characters".',
           isFact: true,
-          explain: 'Fact. Negative start counts from the end, and no stop means "to the end": "TUNDE".',
+          explain: 'Fact. Negative start counts from the end, and no stop means "to the end": "TIMUR".',
         },
         {
           text: 'Slicing past the end of a string is an IndexError.',
@@ -40,8 +40,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Taking the reference apart',
-      caption: 'AJO-2026-03-TUNDE: positions 0 to 16.',
-      code: 'ref = "AJO-2026-03-TUNDE"\n\nprint(ref[:3])\nprint(ref[4:8])\nprint(ref[9:11])\nprint(ref[-5:])\n',
+      caption: 'POT-2026-03-TIMUR: positions 0 to 16.',
+      code: 'ref = "POT-2026-03-TIMUR"\n\nprint(ref[:3])\nprint(ref[4:8])\nprint(ref[9:11])\nprint(ref[-5:])\n',
       challenge: 'Print the year and month together: "2026-03".',
     },
   ],
@@ -52,20 +52,20 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print("Tunde"[0:3])',
+        code: 'print("Timur"[0:3])',
         language: 'python',
         options: [
-          { text: 'Tun' },
-          { text: 'Tund', why: 'The stop, 3, is not included: positions 0, 1, 2.' },
-          { text: 'und', why: 'It starts at 0.' },
+          { text: 'Tim' },
+          { text: 'Timu', why: 'The stop, 3, is not included: positions 0, 1, 2.' },
+          { text: 'imu', why: 'It starts at 0.' },
         ],
         answer: 0,
       },
       {
         kind: 'writeCode',
         prompt: 'Print the month from the reference: 03',
-        starter: 'ref = "AJO-2026-03-TUNDE"\n',
-        solution: 'ref = "AJO-2026-03-TUNDE"\nprint(ref[9:11])\n',
+        starter: 'ref = "POT-2026-03-TIMUR"\n',
+        solution: 'ref = "POT-2026-03-TIMUR"\nprint(ref[9:11])\n',
         hint: 'The month is at positions 9 and 10: ref[9:11].',
         checks: [
           { message: 'Print 03', outputEquals: '03' },
@@ -74,29 +74,29 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'ref = "AJO-2026-03-TUNDE". Match the slice to the result.',
+        prompt: 'ref = "POT-2026-03-TIMUR". Match the slice to the result.',
         pairs: [
-          ['ref[:3]', 'AJO'],
+          ['ref[:3]', 'POT'],
           ['ref[4:8]', '2026'],
-          ['ref[-5:]', 'TUNDE'],
+          ['ref[-5:]', 'TIMUR'],
           ['ref[4:11]', '2026-03'],
         ],
       },
       {
         kind: 'writeCode',
         prompt: 'Print the member\'s name from the end of the reference with a negative slice',
-        starter: 'ref = "AJO-2026-03-BISI"\n',
-        solution: 'ref = "AJO-2026-03-BISI"\nprint(ref[-4:])\n',
+        starter: 'ref = "POT-2026-03-BETH"\n',
+        solution: 'ref = "POT-2026-03-BETH"\nprint(ref[-4:])\n',
         hint: 'The name is the last 4 characters: ref[-4:].',
         checks: [
-          { message: 'Print BISI', outputEquals: 'BISI' },
+          { message: 'Print BETH', outputEquals: 'BETH' },
           { message: 'Use a negative start', codeIncludes: '[-4:]' },
         ],
       },
       {
         kind: 'sortGroups',
-        prompt: 'name = "Ngozi". What does each give?',
-        groups: ['"Ngo"', '"ozi"'],
+        prompt: 'name = "Naomi". What does each give?',
+        groups: ['"Nao"', '"omi"'],
         items: [
           { text: 'name[:3]', group: 0 },
           { text: 'name[2:]', group: 1 },
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada wants the year, 2026. Which slice gives "202"?',
         language: 'python',
-        lines: ['ref = "AJO-2026-03-TUNDE"', 'print(ref[4:8])', 'print(ref[4:7])'],
+        lines: ['ref = "POT-2026-03-TIMUR"', 'print(ref[4:8])', 'print(ref[4:7])'],
         bug: 2,
         fix: 'print(ref[4:8])',
         explanation: 'The stop isn\'t included, so 4:7 is only three characters. Use 4:8.',
@@ -148,8 +148,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What does print("Kemi"[1:3]) show?',
-        answers: ['em'],
+        prompt: 'What does print("Kira"[1:3]) show?',
+        answers: ['ir'],
         placeholder: 'Output',
       },
     ],
@@ -160,9 +160,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'A step, too',
-    summary: 'Slices take an optional step: "Tunde"[::2] is "Tne", every second character. "Tunde"[::-1] reverses it: "ednuT".',
+    summary: 'Slices take an optional step: "Timur"[::2] is "Tmr", every second character. "Timur"[::-1] reverses it: "rumiT".',
   },
-  notes: 'Slicing s[start:stop] excludes stop; omitted start = 0, omitted stop = len (Python tutorial §3.1.2). Out-of-range slices are truncated, not errors. "AJO-2026-03-TUNDE": AJO 0-2, 2026 4-7, 03 9-10, TUNDE 12-16. "Kemi"[1:3] = "em".',
+  notes: 'Slicing s[start:stop] excludes stop; omitted start = 0, omitted stop = len (Python tutorial §3.1.2). Out-of-range slices are truncated, not errors. "POT-2026-03-TIMUR": CLUB 0-2, 2026 4-7, 03 9-10, TIMUR 12-16. "Kira"[1:3] = "em".',
 };
 
 export default lesson;

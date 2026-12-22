@@ -27,14 +27,14 @@ import l20 from './l20';
  * features to leave out, floor knowledge tested against a rule agreed first,
  * feature bugs and reading a pipeline. Data: appointments.csv and
  * appointments_raw.csv. Challenge: v0.8 on the raw export. v0.8 ties v0.7 on
- * week 12 (reported honestly). Cliffhanger: Chidi's near-perfect tree, and
+ * week 12 (reported honestly). Cliffhanger: Cyrus's near-perfect tree, and
  * "better or lucky?" (Chapter 9).
  */
 const unit: OriginalUnit = {
   key: 'u08',
   title: 'Better ingredients',
   marker: 'v0.8',
-  story: 'Bisi says the model ignores half the spreadsheet. Halima turns floor knowledge into features, and lets the data decide which ones stay.',
+  story: 'Beth says the model ignores half the spreadsheet. Yasmin turns floor knowledge into features, and lets the data decide which ones stay.',
   goal: 'Engineer features: encode categories, scale numbers, fill gaps, and build a pipeline that\'s safe on messy data.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

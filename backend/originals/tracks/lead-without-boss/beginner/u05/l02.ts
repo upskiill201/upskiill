@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'How trust adds up',
-  summary: 'Remi asks Mrs Achieng why people ended up trusting a 22-year-old they\'d never met. She laughs. "It wasn\'t your cleverness, young man." Tey has an equation for what it was.',
+  summary: 'Remi asks Mrs Petrova why people ended up trusting a 22-year-old they\'d never met. She laughs. "It wasn\'t your cleverness, young man." Tey has an equation for what it was.',
   minutes: 11,
   outcomes: [
     'Know the four parts of the trust equation',
@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       statements: [
         { text: 'People trust you mainly because you\'re clever.', isFact: false, explain: 'Myth. In The Trusted Advisor (2000), David Maister, Charles Green and Robert Galford describe trust as more than competence. Their "trust equation" has four parts: credibility, reliability, intimacy, and self-orientation.' },
         { text: 'Reliability means doing what you said, again and again.', isFact: true, explain: 'Fact. Reliability is built over time, by repeated experiences: the Friday update, every Friday; the ticket numbers Felix asked for, every week.' },
-        { text: 'Intimacy in the trust equation means being friends outside work.', isFact: false, explain: 'Myth. Here, intimacy means people feel safe sharing things with you: Emeka admitting he felt awkward asking his manager, Zanele telling Remi she was overloaded. It\'s about safety, not friendship.' },
-        { text: 'High self-orientation lowers trust.', isFact: true, explain: 'Fact. Self-orientation is how much you seem focused on yourself: your credit, your career, your agenda. In the equation it divides everything else, so it can undo a lot of good. That\'s why "Kamau wants YOU" was a trap.' },
+        { text: 'Intimacy in the trust equation means being friends outside work.', isFact: false, explain: 'Myth. Here, intimacy means people feel safe sharing things with you: Enzo admitting he felt awkward asking his manager, Yuna telling Remi she was overloaded. It\'s about safety, not friendship.' },
+        { text: 'High self-orientation lowers trust.', isFact: true, explain: 'Fact. Self-orientation is how much you seem focused on yourself: your credit, your career, your agenda. In the equation it divides everything else, so it can undo a lot of good. That\'s why "Berg wants YOU" was a trap.' },
         { text: 'You can calculate someone\'s trust exactly with the equation.', isFact: false, explain: 'Myth. The equation is a way of thinking, not real maths. Its value is that it shows the levers: you can build the top three, and keep the bottom one low.' },
       ],
     },
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Myth or fact, with Mrs Achieng.',
+    scenario: 'Myth or fact, with Mrs Petrova.',
     items: [
       {
         kind: 'mcq',
@@ -76,14 +76,14 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Credibility', '"I don\'t know yet, I\'ll find out."'],
           ['Reliability', 'The Friday update, every Friday'],
-          ['Intimacy', 'Emeka admitting the sign-off'],
+          ['Intimacy', 'Enzo admitting the sign-off'],
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why was "Kamau wants YOU" a trust trap?',
+        prompt: 'Why was "Berg wants YOU" a trust trap?',
         options: [
-          { text: 'Kamau is scary', why: 'It\'s about how others see Remi.' },
+          { text: 'Berg is scary', why: 'It\'s about how others see Remi.' },
           { text: 'It wasn\'t a trap', why: 'It could have undone six weeks.' },
           { text: 'Taking the stage alone would have raised his self-orientation' },
         ],
@@ -94,8 +94,8 @@ const lesson: OriginalLesson = {
         prompt: 'Remi\'s week. Which move raises self-orientation?',
         lines: [
           'Send the Friday update, same shape as always.',
-          'Add a slide about my career goals to the Kamau review.',
-          'Ask Njeri what she\'d like to say on Friday.',
+          'Add a slide about my career goals to the Berg review.',
+          'Ask Irena what she\'d like to say on Friday.',
         ],
         bug: 1,
         fix: 'Add a slide on how the fix will keep running.',
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Mrs Achieng\'s verdict.',
+        prompt: 'Build Mrs Petrova\'s verdict.',
         tiles: ['It', 'wasn\'t', 'your', 'cleverness.'],
         distractors: ['title.'],
       },

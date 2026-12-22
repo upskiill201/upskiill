@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'People back what they build',
-  summary: 'Zanele has built a beautiful new refund form. Finished. Perfect. She wants to show the team on Monday and "save them the work". Tey has a question first: "Have you heard of the IKEA effect?"',
+  summary: 'Yuna has built a beautiful new refund form. Finished. Perfect. She wants to show the team on Monday and "save them the work". Tey has a question first: "Have you heard of the IKEA effect?"',
   minutes: 11,
   outcomes: [
     'Know what the IKEA effect is',
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'You\'re right, just give it to them.', why: 'A perfect form nobody owns gets ignored on the floor.' },
           { text: 'Throw it away and start again with them.', why: 'Waste. A strong draft with gaps is ideal.' },
-          { text: 'It IS great. Let\'s show it as a draft and ask Njeri\'s team to fix the warehouse bit. They\'ll actually use it then.' },
+          { text: 'It IS great. Let\'s show it as a draft and ask Irena\'s team to fix the warehouse bit. They\'ll actually use it then.' },
         ],
         answer: 2,
       },
@@ -93,9 +93,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s Monday plan. Which line breaks the lesson?',
         lines: [
-          'Show Zanele\'s form as a draft.',
+          'Show Yuna\'s form as a draft.',
           'Ask for ideas, then use the original anyway.',
-          'Njeri\'s team fixes the warehouse section.',
+          'Irena\'s team fixes the warehouse section.',
         ],
         bug: 1,
         fix: 'Show next week\'s version with their changes highlighted.',

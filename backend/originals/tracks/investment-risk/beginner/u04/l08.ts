@@ -122,8 +122,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A ₹1,00,000 pot is 75% shares. How much is in shares?',
-        answers: ['75000', '75,000', '₹75,000', '₹75000'],
+        prompt: 'A $1,000 pot is 75% shares. How much is in shares?',
+        answers: ['750', '$750'],
         placeholder: 'A number',
       },
       {

@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         message: 'Morning! How was your weekend?',
         prompt: 'Grace\'s ten-second answer?',
         options: [
-          { text: 'Fine.', why: 'Femi deserves better.' },
+          { text: 'Fine.', why: 'Finn deserves better.' },
           { text: 'Let me tell you about Friday at 6 p.m...', why: 'Save the full timeline.' },
           { text: 'Good! Jayden made me watch a horror film and I slept with the light on. Yours?' },
         ],

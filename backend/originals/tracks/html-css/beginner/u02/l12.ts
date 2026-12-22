@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Breaks between topics',
-  summary: 'Kofi\'s page jumps from his story straight to his gigs with no pause. The hr element marks a change of topic, and draws a line that tells readers "something new starts here".',
+  summary: 'Niko\'s page jumps from his story straight to his gigs with no pause. The hr element marks a change of topic, and draws a line that tells readers "something new starts here".',
   minutes: 11,
   outcomes: ['Use hr to mark a change of topic', 'Know when hr helps and when it\'s clutter', 'Recognise hr as another empty element'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap the parts of Kofi\'s page',
-      text: '<h2>My story</h2>\n<p>I started making beats at 14.</p>\n<hr>\n<h2>Gigs</h2>\n<p>Sound Up Saturdays, Osu.</p>\n<hr>\n<hr>\n<hr>',
+      title: 'Tap the parts of Niko\'s page',
+      text: '<h2>My story</h2>\n<p>I started making beats at 14.</p>\n<hr>\n<h2>Gigs</h2>\n<p>Sound Up Saturdays, Baker.</p>\n<hr>\n<hr>\n<hr>',
       hotspots: [
         { phrase: '<p>I started making beats at 14.</p>\n<hr>', note: 'hr means "thematic break": the story is over, a new topic starts. Browsers draw a thin line across the page.' },
         { phrase: '<h2>Gigs</h2>', note: 'A new section after the break. The hr plus the heading make the change of topic obvious to scanners.' },
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A pause between topics',
       caption: 'The hr draws a line between the story and the gigs. Like br, it\'s an empty element: no closing tag.',
-      code: '<h2>My story</h2>\n<p>I started making beats at 14.</p>\n<hr>\n<h2>Gigs</h2>\n<p>Sound Up Saturdays, Osu.</p>\n',
+      code: '<h2>My story</h2>\n<p>I started making beats at 14.</p>\n<hr>\n<h2>Gigs</h2>\n<p>Sound Up Saturdays, Baker.</p>\n',
       challenge: 'Add another hr and a third section: Book me.',
     },
     {
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi separates the topics on his page.',
+    scenario: 'Niko separates the topics on his page.',
     items: [
       {
         kind: 'mcq',
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         from: 'efua',
         message: 'Why is there a line between every single paragraph? It looks like lined paper.',
         options: [
-          { text: 'Lined paper is a vibe.', why: 'Efua disagrees. An hr everywhere means nothing stands out as a real break.' },
+          { text: 'Lined paper is a vibe.', why: 'Emma disagrees. An hr everywhere means nothing stands out as a real break.' },
           { text: 'You\'re right. I\'ll keep hr only where the topic actually changes.' },
           { text: 'I\'ll make them thicker so you notice them.', why: 'The problem is how many, not how thick.' },
         ],

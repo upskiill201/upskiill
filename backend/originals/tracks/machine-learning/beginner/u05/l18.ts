@@ -7,7 +7,7 @@ const FIT4 = 'model = LinearRegression()\nmodel.fit(train[feats], train["booking
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Reading a regression result',
-  summary: 'An agency sends Folake a forecasting report: one big number and a confident chart. Halima reads it the way she\'d read a lab result. Here\'s her checklist, tried first on her own model.',
+  summary: 'An agency sends Freya a forecasting report: one big number and a confident chart. Yasmin reads it the way she\'d read a lab result. Here\'s her checklist, tried first on her own model.',
   minutes: 12,
   outcomes: [
     'Read a regression report with a checklist',
@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'reading',
-      title: 'Halima\'s checklist',
-      html: '<p>The agency\'s report says: <em>"Our AI forecasts weekly bookings with 94% accuracy."</em> Halima asks five questions, and tries them on her own model first.</p><p><strong>1. What error measure?</strong> "94% accuracy" doesn\'t mean much for a number. Ask for the typical miss in bookings. Hers: MAE 2.76.</p><p><strong>2. Compared to what?</strong> Hers beats "one average for all" (5.3) and "each clinic\'s own average" (4.08).</p><p><strong>3. Tested on what?</strong> Hers: weeks 41 to 52, after learning from 1 to 40. A report without this could be a training score.</p><p><strong>4. Where is it weak?</strong> Average the misses for each clinic. Hers is worst at <strong>Gumel: 4.59</strong>, and best at Wuse (1.85). The small rural clinic gets the least accurate forecast. That matters for staffing there, and it\'s a fairness question you\'ll return to in Chapter 12.</p><p><strong>5. What does it use?</strong> Hours, nurses, holiday, rain. It doesn\'t know which clinic it\'s predicting, which is one reason Gumel is hard. Chapter 8 shows how to add that.</p>',
+      title: 'Yasmin\'s checklist',
+      html: '<p>The agency\'s report says: <em>"Our AI forecasts weekly bookings with 94% accuracy."</em> Yasmin asks five questions, and tries them on her own model first.</p><p><strong>1. What error measure?</strong> "94% accuracy" doesn\'t mean much for a number. Ask for the typical miss in bookings. Hers: MAE 2.76.</p><p><strong>2. Compared to what?</strong> Hers beats "one average for all" (5.3) and "each clinic\'s own average" (4.08).</p><p><strong>3. Tested on what?</strong> Hers: weeks 41 to 52, after learning from 1 to 40. A report without this could be a training score.</p><p><strong>4. Where is it weak?</strong> Average the misses for each clinic. Hers is worst at <strong>Dover: 4.59</strong>, and best at Troy (1.85). The small rural clinic gets the least accurate forecast. That matters for staffing there, and it\'s a fairness question you\'ll return to in Chapter 12.</p><p><strong>5. What does it use?</strong> Hours, nurses, holiday, rain. It doesn\'t know which clinic it\'s predicting, which is one reason Dover is hard. Chapter 8 shows how to add that.</p>',
     },
     {
       kind: 'check',
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       title: 'Where is it weak?',
       caption: 'Typical miss for each clinic.',
       code: SK_BASE + FEATS + '\nmodel = LinearRegression()\nmodel.fit(train[feats], train["bookings"])\nmiss = (test["bookings"] - model.predict(test[feats])).abs()\nprint(test.assign(miss=miss).groupby("clinic")["miss"].mean().round(2).sort_values())\n',
-      challenge: 'Why might the model struggle most with Gumel?',
+      challenge: 'Why might the model struggle most with Dover?',
     },
   ],
   apply: {
@@ -44,11 +44,11 @@ const lesson: OriginalLesson = {
         starter: SK_BASE + FEATS + FIT4 + 'miss = (test["bookings"] - model.predict(test[feats])).abs()\nby_clinic = test.assign(miss=miss).groupby("clinic")["miss"].mean()\n',
         solution: SK_BASE + FEATS + FIT4 + 'miss = (test["bookings"] - model.predict(test[feats])).abs()\nby_clinic = test.assign(miss=miss).groupby("clinic")["miss"].mean()\nprint(by_clinic.idxmax())\n',
         hint: 'by_clinic.idxmax() gives the clinic with the biggest value',
-        checks: [{ message: 'Print Gumel', outputEquals: 'Gumel' }],
+        checks: [{ message: 'Print Dover', outputEquals: 'Dover' }],
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Halima\'s checklist.',
+        prompt: 'Order Yasmin\'s checklist.',
         lines: ['What error measure?', 'Compared to what?', 'Tested on what?', 'Where is it weak?', 'What does it use?'],
       },
       {
@@ -63,27 +63,27 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print Gumel\'s average miss on the test weeks, rounded to 2 places',
+        prompt: 'Print Dover\'s average miss on the test weeks, rounded to 2 places',
         starter: SK_BASE + FEATS + FIT4 + 'miss = (test["bookings"] - model.predict(test[feats])).abs()\nby_clinic = test.assign(miss=miss).groupby("clinic")["miss"].mean()\n',
-        solution: SK_BASE + FEATS + FIT4 + 'miss = (test["bookings"] - model.predict(test[feats])).abs()\nby_clinic = test.assign(miss=miss).groupby("clinic")["miss"].mean()\nprint(round(by_clinic["Gumel"], 2))\n',
-        hint: 'by_clinic["Gumel"]',
+        solution: SK_BASE + FEATS + FIT4 + 'miss = (test["bookings"] - model.predict(test[feats])).abs()\nby_clinic = test.assign(miss=miss).groupby("clinic")["miss"].mean()\nprint(round(by_clinic["Dover"], 2))\n',
+        hint: 'by_clinic["Dover"]',
         checks: [{ message: 'Print 4.59', outputEquals: '4.59' }],
       },
       {
         kind: 'matchPairs',
         prompt: 'Match the clinic to its average test miss.',
         pairs: [
-          ['Gumel', '4.59'],
-          ['Yaba', '3.4'],
-          ['Ikeja', '1.99'],
-          ['Wuse', '1.85'],
+          ['Dover', '4.59'],
+          ['York', '3.4'],
+          ['Essex', '1.99'],
+          ['Troy', '1.85'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'folake',
         message: 'The agency\'s 94% beats your 2.76. Should we hire them?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, 94 is bigger.', why: 'Different measures can\'t be compared like that.' },
           { text: 'No, agencies always lie.', why: 'Ask the right questions instead of assuming.' },
@@ -113,16 +113,16 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'Which clinic had the smallest average test miss?',
-        answers: ['Wuse', 'wuse'],
+        answers: ['Troy', 'troy'],
         placeholder: 'A clinic',
       },
       {
         kind: 'mcq',
-        prompt: 'One reason the model struggles at Gumel?',
+        prompt: 'One reason the model struggles at Dover?',
         options: [
-          { text: 'Gumel\'s data is fake', why: 'It\'s practice data, like all of it. The model is missing a clue.' },
-          { text: 'It doesn\'t know which clinic it\'s predicting, and Gumel is much quieter than its hours suggest' },
-          { text: 'Rain doesn\'t fall in Gumel', why: 'The missing clue is the clinic itself.' },
+          { text: 'Dover\'s data is fake', why: 'It\'s practice data, like all of it. The model is missing a clue.' },
+          { text: 'It doesn\'t know which clinic it\'s predicting, and Dover is much quieter than its hours suggest' },
+          { text: 'Rain doesn\'t fall in Dover', why: 'The missing clue is the clinic itself.' },
         ],
         answer: 1,
       },

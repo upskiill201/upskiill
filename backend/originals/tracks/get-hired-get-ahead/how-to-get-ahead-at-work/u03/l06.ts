@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'The ladder, line by line',
-  summary: 'The Developer row of Njangi Pay\'s career ladder is five lines long. Clinton has read it before, but never like this. Tap each line to see what it really asks for.',
+  summary: 'The Developer row of Penny Pay\'s career ladder is five lines long. Clinton has read it before, but never like this. Tap each line to see what it really asks for.',
   minutes: 11,
   outcomes: ['Read a career ladder line by line', 'Turn vague criteria into concrete actions', 'Spot what you\'ve done and what\'s missing'],
   learn: [
@@ -13,11 +13,11 @@ const lesson: OriginalLesson = {
       title: 'Tap each line of the Developer row',
       text: 'Delivers features end to end with little guidance.\nBreaks down ambiguous problems and proposes a plan.\nLeads small pieces of work involving two or more people.\nWrites clear design docs and explains trade-offs.\nRaises the team\'s standards through reviews and mentoring.',
       hotspots: [
-        { phrase: 'with little guidance', note: 'Independence. Clinton delivered sync status, but Ngozi checked in daily. Next time: agree the goal, then report weekly.' },
+        { phrase: 'with little guidance', note: 'Independence. Clinton delivered sync status, but Naomi checked in daily. Next time: agree the goal, then report weekly.' },
         { phrase: 'Breaks down ambiguous problems and proposes a plan.', note: 'Not "does the tasks it\'s given". The payout fix is a good example; he can point to it.' },
         { phrase: 'involving two or more people', note: 'His clearest gap. He\'s led his own work, not a small group\'s.' },
         { phrase: 'explains trade-offs', note: '"We could do A or B; I chose A because..." He hasn\'t written a design doc yet. A concrete next step.' },
-        { phrase: 'Raises the team\'s standards through reviews and mentoring.', note: 'Kemi\'s onboarding and the notes doc count here. Evidence he already has.' },
+        { phrase: 'Raises the team\'s standards through reviews and mentoring.', note: 'Kira\'s onboarding and the notes doc count here. Evidence he already has.' },
       ],
     },
     {
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
         prompt: 'Evidence he has, or a gap?',
         groups: ['Has evidence', 'Gap'],
         items: [
-          { text: 'Mentoring (Kemi)', group: 0 },
+          { text: 'Mentoring (Kira)', group: 0 },
           { text: 'Leading work with two or more people', group: 1 },
           { text: 'Breaking down an ambiguous problem (payout)', group: 0 },
           { text: 'Writing a design doc', group: 1 },
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each ladder line to a concrete action.',
         pairs: [
           ['With little guidance', 'Agree the goal, report weekly'],
-          ['Leads work with two or more', 'Lead a small project with Kemi'],
+          ['Leads work with two or more', 'Lead a small project with Kira'],
           ['Writes design docs', 'Write one for the next feature'],
         ],
       },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'The ladder says "little guidance" but Ngozi checked my sync work daily. Does that count?',
+        message: 'The ladder says "little guidance" but Naomi checked my sync work daily. Does that count?',
         options: [
           { text: 'Yes, fully.', why: 'Daily checks suggest more guidance than the ladder means.' },
           { text: 'No, I\'m hopeless.', why: 'It\'s a gap to close, not a verdict.' },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the misreading.',
-        lines: ['Kemi\'s onboarding counts as mentoring.', '"Leads work" means being the loudest in meetings.', 'A design doc would show trade-offs.'],
+        lines: ['Kira\'s onboarding counts as mentoring.', '"Leads work" means being the loudest in meetings.', 'A design doc would show trade-offs.'],
         bug: 1,
         explanation: 'Leading work means coordinating a small piece of work with others.',
       },

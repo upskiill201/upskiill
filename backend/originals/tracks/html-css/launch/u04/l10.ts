@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: the preview card',
-  summary: 'Efua shares the link again. This time a card appears in the group chat: Kofi\'s cover, "Mensah Beats | Beat producer in Accra", and a line about booking. Three friends tap it. Quick checkpoint.',
+  summary: 'Emma shares the link again. This time a card appears in the group chat: Niko\'s cover, "Mendes Beats | Beat producer in Denver", and a line about booking. Three friends tap it. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Write plain, natural words people search for', 'Use clear addresses and link text', 'Add Open Graph tags'],
@@ -24,9 +24,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Add the preview description and URL: og:description "Listen free, see gigs, and book Kofi." and og:url "https://mensahbeats.example.app/"',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta property="og:title" content="Mensah Beats | Beat producer in Accra">\n\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta property="og:title" content="Mensah Beats | Beat producer in Accra">\n  <meta property="og:description" content="Listen free, see gigs, and book Kofi.">\n  <meta property="og:url" content="https://mensahbeats.example.app/">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+        prompt: 'Add the preview description and URL: og:description "Listen free, see gigs, and book Niko." and og:url "https://mendesbeats.example.app/"',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta property="og:title" content="Mendes Beats | Beat producer in Denver">\n\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta property="og:title" content="Mendes Beats | Beat producer in Denver">\n  <meta property="og:description" content="Listen free, see gigs, and book Niko.">\n  <meta property="og:url" content="https://mendesbeats.example.app/">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
         hint: 'Two meta tags with property="og:description" and property="og:url".',
         checks: [
           { message: 'A preview description', dom: { selector: 'meta[property="og:description"]', attr: 'content' } },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
           { text: '/gigs.html', group: 0 },
           { text: 'meta keywords', group: 1 },
           { text: '"See upcoming gigs" link text', group: 0 },
-          { text: 'Repeating "beats Accra" 40 times', group: 1 },
+          { text: 'Repeating "beats Denver" 40 times', group: 1 },
         ],
       },
       {
@@ -72,14 +72,14 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Google launches', '1998'],
           ['Meta keywords ignored by Google', '2009'],
-          ['Mensah Beats gets a preview card', '2026'],
+          ['Mendes Beats gets a preview card', '2026'],
         ],
       },
       {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Should Kofi buy a pack of 500 links to his site?',
+        message: 'Should Niko buy a pack of 500 links to his site?',
         options: [
           { text: 'No: bought links count as spam. Real links from the organiser and venues are what help.' },
           { text: 'Yes, cheap links work.', why: 'They break the rules and can hurt.' },
@@ -91,8 +91,8 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which sentence uses search words naturally?',
         options: [
-          { text: '"Beat producer Accra producer beats Accra."', why: 'That\'s stuffing.' },
-          { text: '"Kofi Mensah is a beat producer in Accra who plays weddings and parties."' },
+          { text: '"Beat producer Denver producer beats Denver."', why: 'That\'s stuffing.' },
+          { text: '"Niko Mendes is a beat producer in Denver who plays weddings and parties."' },
           { text: '"Sonic architect crafting vibes."', why: 'Nobody searches those words.' },
         ],
         answer: 1,
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Put the head tags in a sensible order.',
         language: 'html',
-        lines: ['<meta charset="utf-8">', '<title>Mensah Beats | Beat producer in Accra</title>', '<meta name="description" content="...">', '<meta property="og:title" content="...">'],
+        lines: ['<meta charset="utf-8">', '<title>Mendes Beats | Beat producer in Denver</title>', '<meta name="description" content="...">', '<meta property="og:title" content="...">'],
       },
     ],
   },

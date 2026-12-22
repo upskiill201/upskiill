@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'So my deep tree overfits and this stump underfits. Is there anything in between?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'No, trees can\'t work.', why: 'A middle depth can.' },
           { text: 'Yes: somewhere between 1 question and 443 leaves there\'s a depth that learns the pattern but not the noise. That\'s the sweet spot, in lesson 4.' },

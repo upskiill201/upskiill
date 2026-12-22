@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line in David\'s CV that\'s all claim and no proof.',
-        lines: ['Medical student, University of Buea, year 3.', 'Hardworking, passionate team player.', 'Tutor two first-year students in anatomy every week.'],
+        lines: ['Medical student, University of Eugene, year 3.', 'Hardworking, passionate team player.', 'Tutor two first-year students in anatomy every week.'],
         bug: 1,
         explanation: 'Three claims, zero proof. The tutoring line shows all three without saying them.',
       },
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Do for a friend what Clinton did for David: ask what they do each week and point out three skills they\'ve never written down.',
   },
-  notes: 'Checkpoint 2 reviews l06–l09: hobbies, skill language, STAR, show-don\'t-claim. David (shared cast) is a medical student in Buea (CAST.md; Tey FM had him in first-year Medicine).',
+  notes: 'Checkpoint 2 reviews l06–l09: hobbies, skill language, STAR, show-don\'t-claim. David (shared cast) is a medical student in Eugene (CAST.md; Tey FM had him in first-year Medicine).',
 };
 
 export default lesson;

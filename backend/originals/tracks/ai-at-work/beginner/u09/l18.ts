@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'One-to-ones with your manager',
-  summary: 'Ada\'s weekly one-to-one with Tobi often drifts into small talk. After the outage week, she wants to use it well. Tey shows her a ten-minute prep with AI.',
+  summary: 'Ada\'s weekly one-to-one with Toby often drifts into small talk. After the outage week, she wants to use it well. Tey shows her a ten-minute prep with AI.',
   minutes: 12,
   outcomes: [
     'Prepare for a one-to-one in ten minutes',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'A one-to-one is your meeting, not Tobi\'s. Bring three things: wins, problems, and asks.', replies: ['What counts as a win?'] },
+        { tey: 'A one-to-one is your meeting, not Toby\'s. Bring three things: wins, problems, and asks.', replies: ['What counts as a win?'] },
         { tey: 'Things that went well, with a result: "The outage apology: Carmen said it was the first she believed." Managers often don\'t see these unless you say them.', replies: ['And problems?'] },
         { tey: 'With what you\'ve tried: "Bank alerts: I\'ve asked twice; can you escalate?" Then one growth question: "What should I get better at this quarter?"', replies: ['How does AI help?'] },
         { tey: 'Paste your week\'s notes: "Pull out my wins, problems and possible asks for a one-to-one." Then pick the top two of each. Ten minutes.' },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada prepares for her one-to-one with Tobi.',
+    scenario: 'Ada prepares for her one-to-one with Toby.',
     items: [
       {
         kind: 'orderLines',
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'No, we just chat.', why: 'She prepares now.' },
-          { text: 'Tobi prepares it all.', why: 'It\'s her meeting.' },
+          { text: 'Toby prepares it all.', why: 'It\'s her meeting.' },
           { text: 'Ten minutes every week: two wins, two problems with what I\'ve tried, one ask and one growth question.' },
         ],
         answer: 2,
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         ],
         bug: 2,
         fix: 'Problem: the week 8 review slipped; I\'ve moved it to Friday.',
-        explanation: '"Things are hard" gives Tobi nothing to help with.',
+        explanation: '"Things are hard" gives Toby nothing to help with.',
       },
       {
         kind: 'matchPairs',
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
         prompt: 'Whose meeting is a one-to-one, mainly?',
         options: [
           { text: 'Ada\'s: it\'s for her work and growth' },
-          { text: 'Tobi\'s only', why: 'It\'s mainly hers.' },
+          { text: 'Toby\'s only', why: 'It\'s mainly hers.' },
           { text: 'Nobody\'s', why: 'It\'s hers to use.' },
         ],
         answer: 0,

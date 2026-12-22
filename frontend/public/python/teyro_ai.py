@@ -84,7 +84,7 @@ _VOCAB = {
                 'tag', 'tags', 'damaged', 'wrong', 'policy', 'within'],
     'size': ['size', 'sizes', 'small', 'medium', 'large', 'xl', 'xxl', 'fit', 'fits', 'chest', 'waist',
              'length', 'measurement', 'measurements', 'tight', 'loose', 'chart', 'free'],
-    'price': ['price', 'cost', 'costs', 'cheap', 'expensive', 'rupees', 'rs', 'budget', 'discount',
+    'price': ['price', 'cost', 'costs', 'cheap', 'expensive', 'dollars', 'usd', 'budget', 'discount',
               'sale', 'offer', 'code', 'coupon', 'under', 'much'],
     'payment': ['pay', 'payment', 'upi', 'card', 'cash', 'cod', 'emi', 'wallet', 'paid', 'refund'],
     'order': ['order', 'orders', 'track', 'tracking', 'status', 'where', 'placed', 'cancel', 'cancelled',

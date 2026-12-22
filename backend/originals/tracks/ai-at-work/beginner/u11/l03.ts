@@ -78,9 +78,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Fill the template for Tobi.',
+        prompt: 'Fill the template for Toby.',
         template: 'Summarise the pilot report for [[1]], our manager, in [[2]] bullets.',
-        blanks: [['Tobi'], ['3', 'three']],
+        blanks: [['Toby'], ['3', 'three']],
         distractors: ['[READER]', 'many'],
       },
       {

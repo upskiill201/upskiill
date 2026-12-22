@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the right words',
-  summary: 'Halima can now score a rule, explain AI to Folake, say what a model can\'t do, and name the kind of problem in front of her. Quick check before she asks the most important question of all.',
+  summary: 'Yasmin can now score a rule, explain AI to Freya, say what a model can\'t do, and name the kind of problem in front of her. Quick check before she asks the most important question of all.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Work out accuracy and compare with a lazy guess', 'Name the kind of ML problem and its limits'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'A one-page glossary',
       beats: [
-        { speaker: 'narrator', text: 'Halima writes a glossary for Folake: model, feature, label, accuracy, classification. Five words on one page.' },
+        { speaker: 'narrator', text: 'Yasmin writes a glossary for Freya: model, feature, label, accuracy, classification. Five words on one page.' },
         { speaker: 'folake', text: 'This is the first time "AI" has made sense to me. Keep going.' },
       ],
     },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Can the model tell us which clinics we\'ll open in 2028?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'No. It predicts from patterns in past bookings. Where to open clinics is a different question, with data it doesn\'t have.' },
           { text: 'Yes, easily.', why: 'It has no examples for that question.' },
@@ -100,14 +100,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Halima\'s board line.',
+        prompt: 'Yasmin\'s board line.',
         template: 'It\'s a [[1]] model: it predicts a category, miss or [[2]].',
         blanks: [['classification'], ['come']],
         distractors: ['regression', 'clustering'],
       },
       {
         kind: 'mcq',
-        prompt: 'What makes Halima\'s model different from a chat AI?',
+        prompt: 'What makes Yasmin\'s model different from a chat AI?',
         options: [
           { text: 'It isn\'t machine learning', why: 'Both are ML models.' },
           { text: 'It knows everything a chat AI knows', why: 'It knows only patterns in bookings.' },
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'One number for the board. What do I say?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: '92%.', why: 'That was on the page the rule was built from. Not a fair test.' },
           { text: 'Not yet. When I have it, it\'ll be a score on patients the model hasn\'t seen, next to what a lazy guess gets.' },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Halima refuses to give Folake a number yet. Is that brave or annoying? When have you had to say "not yet" to someone in charge?',
+    prompt: 'Yasmin refuses to give Freya a number yet. Is that brave or annoying? When have you had to say "not yet" to someone in charge?',
     starters: ['I think it\'s...', 'I once said "not yet" when...'],
   },
   notes: 'Checkpoint for Chapter 1 lessons 11-14. 45/50 = 90%; 3/4 = 75%; 11/12 = 92%; 7/12 = 58%.',

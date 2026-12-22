@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Lift, grow, tilt',
-  summary: 'Colour changes are nice, but Efua wants the beat cards to lift slightly when you point at them, like picking a record off a shelf. That\'s transform. Tap each part.',
+  summary: 'Colour changes are nice, but Emma wants the beat cards to lift slightly when you point at them, like picking a record off a shelf. That\'s transform. Tap each part.',
   minutes: 11,
   outcomes: ['Move, scale and rotate an element with transform', 'Combine transform with a transition', 'Keep transforms small and subtle'],
   learn: [
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Pick a record off the shelf',
       caption: 'Point at a card. It lifts and grows a tiny bit, smoothly.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }\n  .card { background-color: #1F2E52; border-radius: 12px; padding: 8px; transition: transform 200ms ease-out; }\n  .card:hover { transform: translateY(-4px) scale(1.02); }\n  .card img { width: 100%; height: auto; border-radius: 8px; }\n</style>\n<section class="gallery">\n  <article class="card"><img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400"></article>\n  <article class="card"><img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400"></article>\n  <article class="card"><img src="cover-3.png" alt="Night Bus to Kumasi cover" width="400" height="400"></article>\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }\n  .card { background-color: #1F2E52; border-radius: 12px; padding: 8px; transition: transform 200ms ease-out; }\n  .card:hover { transform: translateY(-4px) scale(1.02); }\n  .card img { width: 100%; height: auto; border-radius: 8px; }\n</style>\n<section class="gallery">\n  <article class="card"><img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400"></article>\n  <article class="card"><img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400"></article>\n  <article class="card"><img src="cover-3.png" alt="Night Bus to Boulder cover" width="400" height="400"></article>\n</section>\n',
       challenge: 'Try rotate(-2deg) on hover instead. Fun, or too much?',
     },
     {

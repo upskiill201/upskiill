@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u04',
   title: 'Say it like you mean it',
   marker: '2 weeks to go',
-  story: 'Ada rehearsed for her colleagues: phone in hand, eyes on the floor, done in 41 seconds. Tunde called it "a hostage video".',
+  story: 'Ada rehearsed for her colleagues: phone in hand, eyes on the floor, done in 41 seconds. Timur called it "a hostage video".',
   goal: 'Deliver your pitch with confidence: prepare, rehearse properly, use your nerves and recover from slips.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

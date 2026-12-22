@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14 with earlier material. Story beat: Tunde checks Ada's maths. */
+/** Chapter 1 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14 with earlier material. Story beat: Timur checks Ada's maths. */
 const lesson: OriginalLesson = {
   key: 'l15',
-  title: 'Checkpoint: Tunde checks the maths',
-  summary: "Tunde doesn't trust the notebook or the program. So Ada shows him the code. Calculations, readable code, where Python runs and predicting output, all mixed.",
+  title: 'Checkpoint: Timur checks the maths',
+  summary: "Timur doesn't trust the notebook or the program. So Ada shows him the code. Calculations, readable code, where Python runs and predicting output, all mixed.",
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Show you can calculate and predict output', 'Write readable code that does real sums'],
@@ -13,9 +13,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Show your working',
       beats: [
-        { speaker: 'narrator', text: 'Tunde reads the screen. Pot: 200000. Share: 20000.0.' },
+        { speaker: 'narrator', text: 'Timur reads the screen. Pot: 2000. Share: 200.0.' },
         { speaker: 'narrator', text: '"How do I know your program isn\'t wrong too?" he asks.' },
-        { speaker: 'ada', text: 'Read the code. It says 20000 * 10, with a comment saying why. You can check every sum.' },
+        { speaker: 'ada', text: 'Read the code. It says 200 * 10, with a comment saying why. You can check every sum.' },
         { speaker: 'tey', text: "That's the Zen in action: readable code people can trust. Now let's check yours." },
       ],
     },
@@ -38,12 +38,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print the share for 8 members of a 160000 pot',
+        prompt: 'Print the share for 8 members of a 1600 pot',
         starter: '# Each member\'s share: pot divided by members\n',
-        solution: 'print("Share:", 160000 / 8)\n',
-        hint: 'Divide with /. Python gives a decimal: 20000.0.',
+        solution: 'print("Share:", 1600 / 8)\n',
+        hint: 'Divide with /. Python gives a decimal: 200.0.',
         checks: [
-          { message: 'Print 20000.0', outputIncludes: '20000.0' },
+          { message: 'Print 200.0', outputIncludes: '200.0' },
           { message: 'Divide with /', codeIncludes: '/' },
         ],
       },
@@ -60,18 +60,18 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'A label in the print and a comment saying why', group: 0 },
           { text: 'Hiding an error', group: 1 },
-          { text: 'print(20000*10) with no label', group: 1 },
+          { text: 'print(200*10) with no label', group: 1 },
           { text: 'The simplest way that works', group: 0 },
         ],
       },
       {
         kind: 'writeCode',
         prompt: 'Print this banner exactly',
-        starter: '# ==========\n# POT: 200000\n# ==========\n',
-        solution: 'print("=" * 10)\nprint("POT:", 20000 * 10)\nprint("=" * 10)\n',
+        starter: '# ==========\n# POT: 2000\n# ==========\n',
+        solution: 'print("=" * 10)\nprint("POT:", 200 * 10)\nprint("=" * 10)\n',
         hint: 'A line of 10 equals signs is "=" * 10.',
         checks: [
-          { message: 'Print the three lines exactly', outputEquals: '==========\nPOT: 200000\n==========' },
+          { message: 'Print the three lines exactly', outputEquals: '==========\nPOT: 2000\n==========' },
           { message: 'Use * to make the lines', codeIncludes: '* 10' },
         ],
       },
@@ -87,11 +87,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line gives the wrong pot for 10 members paying 20000?',
+        prompt: 'Which line gives the wrong pot for 10 members paying 200?',
         language: 'python',
-        lines: ['print("Pot:", 20000 * 10)', 'print("Pot again:", 20000 + 10)'],
+        lines: ['print("Pot:", 200 * 10)', 'print("Pot again:", 200 + 10)'],
         bug: 1,
-        fix: 'print("Pot again:", 20000 * 10)',
+        fix: 'print("Pot again:", 200 * 10)',
         explanation: 'A pot is everyone paying in: multiply, not add.',
       },
       {
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Tunde says your program could be wrong too. What do you tell him?',
+        message: 'Timur says your program could be wrong too. What do you tell him?',
         prompt: "What is Ada's best answer?",
         options: [
           { text: 'Computers are never wrong.', why: 'Programs do exactly what they are told, which can be wrong. Readable code lets people check.' },
@@ -128,14 +128,14 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Order the report so it prints the title, the pot, then the share.',
         language: 'python',
-        lines: ['print("AJO REPORT")', 'print("Pot:", 200000)', 'print("Share:", 200000 / 10)'],
+        lines: ['print("CLUB REPORT")', 'print("Pot:", 2000)', 'print("Share:", 2000 / 10)'],
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build the line that prints Pot: 240000 for 12 members paying 20000',
+        prompt: 'Build the line that prints Pot: 2400 for 12 members paying 200',
         language: 'python',
-        tiles: ['print(', '"Pot:"', ',', '12 * 20000', ')'],
-        distractors: ['12 + 20000', '"12 * 20000"'],
+        tiles: ['print(', '"Pot:"', ',', '12 * 200', ')'],
+        distractors: ['12 + 200', '"12 * 200"'],
       },
     ],
   },

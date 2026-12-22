@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Giving feedback kindly',
-  summary: 'Tolu missed the outage for 40 minutes because his phone was on silent. Ada needs to give him feedback without crushing him. A simple model helps, and AI can help her word it.',
+  summary: 'Toni missed the outage for 40 minutes because his phone was on silent. Ada needs to give him feedback without crushing him. A simple model helps, and AI can help her word it.',
   minutes: 12,
   outcomes: [
     'Give feedback with Situation, Behaviour, Impact',
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ada gives Tolu feedback.',
+    scenario: 'Ada gives Toni feedback.',
     items: [
       {
         kind: 'orderLines',
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'The bank', why: 'CCL.' },
           { text: 'The Center for Creative Leadership' },
-          { text: 'Tobi', why: 'CCL.' },
+          { text: 'Toby', why: 'CCL.' },
         ],
         answer: 1,
       },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         ],
         bug: 2,
         fix: 'so shops waited longer and I had to guess the bank contact.',
-        explanation: 'That\'s a judgement about Tolu, not the impact.',
+        explanation: 'That\'s a judgement about Toni, not the impact.',
       },
       {
         kind: 'matchPairs',
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'For how many minutes was Tolu unreachable?',
+        prompt: 'For how many minutes was Toni unreachable?',
         answers: ['40', 'forty'],
         placeholder: 'A number',
       },
@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why end with a question?',
         options: [
-          { text: 'It invites Tolu to solve it, so the fix is his, not just Ada\'s order' },
+          { text: 'It invites Toni to solve it, so the fix is his, not just Ada\'s order' },
           { text: 'To be polite only', why: 'It builds ownership.' },
           { text: 'To avoid the point', why: 'The point is already made.' },
         ],

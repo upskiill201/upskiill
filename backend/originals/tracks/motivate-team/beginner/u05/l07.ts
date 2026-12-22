@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Celebrate it properly',
-  summary: 'Rollout is Saturday. Folake has booked a restaurant for Saturday night. Miracle wonders if dinner is enough to mark eight weeks that changed this team. Tey deals out the cards on celebrating well.',
+  summary: 'Rollout is Saturday. Freya has booked a restaurant for Saturday night. Miracle wonders if dinner is enough to mark eight weeks that changed this team. Tey deals out the cards on celebrating well.',
   minutes: 11,
   outcomes: [
     'Know why how something ends shapes how it\'s remembered',
@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 1: Mark the moment itself</h3><p>When clinic 300 goes live, stop everything. Ring the bell 300 times if you have to. The peak deserves to be felt, together.</p><h3>Card 2: Tell the story back</h3><p>\"Week 1: 2.1 out of 5. Six broken headsets. A sweepstake on how long I\'d last. Today: 300 clinics.\" Reminding people how far they came makes the ending mean more.</p><h3>Card 3: Name everyone, specifically</h3><p>Not \"thanks, team\". Chidi's northern 40. Halima's Hausa clinics. Bisi's script. Emmanuel's 16-clinic Thursday. And the on-call nights nobody saw.</p>",
+      html: "<h3>Card 1: Mark the moment itself</h3><p>When clinic 300 goes live, stop everything. Ring the bell 300 times if you have to. The peak deserves to be felt, together.</p><h3>Card 2: Tell the story back</h3><p>\"Week 1: 2.1 out of 5. Six broken headsets. A sweepstake on how long I\'d last. Today: 300 clinics.\" Reminding people how far they came makes the ending mean more.</p><h3>Card 3: Name everyone, specifically</h3><p>Not \"thanks, team\". Cyrus's northern 40. Yasmin's Spanish clinics. Beth's script. Emmanuel's 16-clinic Thursday. And the on-call nights nobody saw.</p>",
     },
     {
       kind: 'text',
-      html: "<h3>Card 4: Let the people you helped speak</h3><p>A two-minute video from Nurse Adaeze and Dr Bello will mean more than any speech from Folake or Miracle.</p><h3>Card 5: Celebrate their way, too</h3><p>Dinner is lovely. Halima might prefer a quiet thank-you. Chidi might prefer the next big problem. A celebration can have more than one shape.</p><h3>Card 6: Then rest</h3><p>A slow Monday, a late start, or a day off. Rest after a peak is part of the celebration. It tells people the effort was seen, and won\'t simply become the new normal.</p>",
+      html: "<h3>Card 4: Let the people you helped speak</h3><p>A two-minute video from Nurse Adriana and Dr Bruno will mean more than any speech from Freya or Miracle.</p><h3>Card 5: Celebrate their way, too</h3><p>Dinner is lovely. Yasmin might prefer a quiet thank-you. Cyrus might prefer the next big problem. A celebration can have more than one shape.</p><h3>Card 6: Then rest</h3><p>A slow Monday, a late start, or a day off. Rest after a peak is part of the celebration. It tells people the effort was seen, and won\'t simply become the new normal.</p>",
     },
     {
       kind: 'check',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why does the ending of rollout week matter so much?',
         options: [
-          { text: 'Folake will be watching', why: 'It\'s about the team\'s memory.' },
+          { text: 'Freya will be watching', why: 'It\'s about the team\'s memory.' },
           { text: 'People tend to remember experiences by their peak and their ending' },
           { text: 'It doesn\'t; the work is done', why: 'How it ends shapes how it\'s remembered.' },
         ],
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Ringing the bell for clinic 300', group: 0 },
           { text: '"Thanks, team, back to work."', group: 1 },
-          { text: 'A video from Nurse Adaeze', group: 0 },
+          { text: 'A video from Nurse Adriana', group: 0 },
           { text: 'Straight on to the next deadline', group: 1 },
         ],
       },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why let Nurse Adaeze and Dr Bello speak?',
+        prompt: 'Why let Nurse Adriana and Dr Bruno speak?',
         options: [
           { text: 'They\'re good speakers', why: 'It\'s about who they are.' },
           { text: 'Hearing from the people you helped means more than any leader\'s speech' },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Ring the bell together for clinic 300.',
           'Monday 8 a.m.: kick-off for next quarter\'s target.',
-          'A short video from Nurse Adaeze at dinner.',
+          'A short video from Nurse Adriana at dinner.',
         ],
         bug: 1,
         fix: 'Monday morning off; we start at 1 p.m.',

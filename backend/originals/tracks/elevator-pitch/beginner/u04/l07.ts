@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 1: Voice</h3><p>Speak to the back row. Then <strong>vary it</strong>: a little quieter for the Tunde story, a little stronger for the ask. A voice that never changes is easy to tune out.</p><h3>Card 2: Pace and pauses</h3><p>Slow down for the important parts. Pause after the hook (let them wonder), after the funny line (let them laugh) and before the ask. Pauses feel long to you and normal to the audience.</p>",
+      html: "<h3>Card 1: Voice</h3><p>Speak to the back row. Then <strong>vary it</strong>: a little quieter for the Timur story, a little stronger for the ask. A voice that never changes is easy to tune out.</p><h3>Card 2: Pace and pauses</h3><p>Slow down for the important parts. Pause after the hook (let them wonder), after the funny line (let them laugh) and before the ask. Pauses feel long to you and normal to the audience.</p>",
     },
     {
       kind: 'text',
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Ada\'s planned pauses in order.',
-        lines: ['After the hook: "What could possibly go wrong?"', 'After the Tunde laugh', 'Before the ask', 'After the closing rhyme'],
+        lines: ['After the hook: "What could possibly go wrong?"', 'After the Timur laugh', 'Before the ask', 'After the closing rhyme'],
       },
       {
         kind: 'mcq',

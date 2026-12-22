@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: '.strip()',
-  summary: 'After .title(), "Tunde " still doesn\'t match "Tunde". The trailing space survived. Ada meets the tool that removes it, and learns to chain two methods in one go.',
+  summary: 'After .title(), "Timur " still doesn\'t match "Timur". The trailing space survived. Ada meets the tool that removes it, and learns to chain two methods in one go.',
   minutes: 11,
   outcomes: [
     'Remove spaces from both ends with .strip()',
@@ -15,8 +15,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: '"Tunde ".title() is still "Tunde ", with the space. .title() changes capitals; it doesn\'t touch spaces. For those there\'s .strip().', replies: ['What does it remove?'] },
-        { tey: 'Spaces (and tabs and new lines) at both ends. "  Tunde  ".strip() is "Tunde". Spaces in the middle stay: " Ngozi Okafor ".strip() is "Ngozi Okafor".', replies: ['Can I strip and title at once?'] },
+        { tey: '"Timur ".title() is still "Timur ", with the space. .title() changes capitals; it doesn\'t touch spaces. For those there\'s .strip().', replies: ['What does it remove?'] },
+        { tey: 'Spaces (and tabs and new lines) at both ends. "  Timur  ".strip() is "Timur". Spaces in the middle stay: " Naomi Osborne ".strip() is "Naomi Osborne".', replies: ['Can I strip and title at once?'] },
         { tey: 'Yes: chain them. name.strip().title() runs left to right: strip first, then title-case the result. One line, a clean name.', replies: ['One end only?'] },
         { tey: '.lstrip() removes from the left, .rstrip() from the right. Most of the time you just want .strip().' },
       ],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Strip, then compare',
       caption: 'len() shows the spaces disappearing.',
-      code: 'raw = "  tunde  "\n\nprint(len(raw))\nclean = raw.strip().title()\nprint(clean, len(clean))\nprint(clean == "Tunde")\n',
-      challenge: 'Try " ngozi okafor ".strip().title(). Which space stays?',
+      code: 'raw = "  timur  "\n\nprint(len(raw))\nclean = raw.strip().title()\nprint(clean, len(clean))\nprint(clean == "Timur")\n',
+      challenge: 'Try " naomi osborne ".strip().title(). Which space stays?',
     },
   ],
   apply: {
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print(len("  Bisi ".strip()))',
+        code: 'print(len("  Beth ".strip()))',
         language: 'python',
         options: [
           { text: '7', why: 'That\'s before stripping.' },
@@ -48,22 +48,22 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Clean the name with .strip() and print it',
-        starter: 'raw = "  Kemi   "\n',
-        solution: 'raw = "  Kemi   "\nprint(raw.strip())\n',
+        starter: 'raw = "  Kira   "\n',
+        solution: 'raw = "  Kira   "\nprint(raw.strip())\n',
         hint: 'raw.strip()',
         checks: [
-          { message: 'Print Kemi with no spaces', outputEquals: 'Kemi' },
+          { message: 'Print Kira with no spaces', outputEquals: 'Kira' },
           { message: 'Use .strip()', codeIncludes: '.strip()' },
         ],
       },
       {
         kind: 'writeCode',
         prompt: 'Strip and title-case in one chain, then print the result',
-        starter: 'raw = "  TUNDE "\n',
-        solution: 'raw = "  TUNDE "\nprint(raw.strip().title())\n',
+        starter: 'raw = "  TIMUR "\n',
+        solution: 'raw = "  TIMUR "\nprint(raw.strip().title())\n',
         hint: 'raw.strip().title()',
         checks: [
-          { message: 'Print Tunde', outputEquals: 'Tunde' },
+          { message: 'Print Timur', outputEquals: 'Timur' },
           { message: 'Chain .strip() and .title()', codeIncludes: '.strip().title()' },
         ],
       },
@@ -81,16 +81,16 @@ const lesson: OriginalLesson = {
         prompt: 'After .strip(), is the space still there?',
         groups: ['Removed', 'Still there'],
         items: [
-          { text: 'The space in "Tunde "', group: 0 },
-          { text: 'The space in "Ngozi Okafor"', group: 1 },
-          { text: 'The spaces in "  Bisi"', group: 0 },
+          { text: 'The space in "Timur "', group: 0 },
+          { text: 'The space in "Naomi Osborne"', group: 1 },
+          { text: 'The spaces in "  Beth"', group: 0 },
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'This still doesn\'t match "Tunde". Which line is the problem?',
+        prompt: 'This still doesn\'t match "Timur". Which line is the problem?',
         language: 'python',
-        lines: ['raw = "TUNDE "', 'clean = raw.title()', 'print(clean == "Tunde")'],
+        lines: ['raw = "TIMUR "', 'clean = raw.title()', 'print(clean == "Timur")'],
         bug: 1,
         fix: 'clean = raw.strip().title()',
         explanation: '.title() leaves the trailing space. Strip it too.',
@@ -121,14 +121,14 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Python adds them.', why: 'Python keeps exactly what\'s typed.' },
           { text: 'Phone keyboards add one after a word, and copy-paste grabs extra. You can\'t stop people, so you strip everything that comes in.' },
-          { text: 'Only Tunde does it.', why: 'Everyone\'s phone does it sometimes.' },
+          { text: 'Only Timur does it.', why: 'Everyone\'s phone does it sometimes.' },
         ],
         answer: 1,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What does print("  segun ".strip().title()) show?',
-        answers: ['Segun'],
+        prompt: 'What does print("  soren ".strip().title()) show?',
+        answers: ['Soren'],
         placeholder: 'Output',
       },
     ],
@@ -139,9 +139,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Stripping other characters',
-    summary: '.strip() can remove other characters too: "--Tunde--".strip("-") is "Tunde". Useful for bank references with odd padding.',
+    summary: '.strip() can remove other characters too: "--Timur--".strip("-") is "Timur". Useful for bank references with odd padding.',
   },
-  notes: 'str.strip(), lstrip(), rstrip() remove leading/trailing whitespace by default, or a given set of characters (Python docs, String Methods). Method chaining evaluates left to right. "  Bisi " has length 7; stripped "Bisi" is 4.',
+  notes: 'str.strip(), lstrip(), rstrip() remove leading/trailing whitespace by default, or a given set of characters (Python docs, String Methods). Method chaining evaluates left to right. "  Beth " has length 7; stripped "Beth" is 4.',
 };
 
 export default lesson;

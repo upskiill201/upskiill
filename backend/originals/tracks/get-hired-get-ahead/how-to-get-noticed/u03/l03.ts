@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'What you were meant to do vs. what you did',
       before: { label: 'Duties', text: 'Organiser, CS Tech Meet-up\n- Responsible for organising events\n- Managing communications\n- Liaising with speakers\n\nThis is a job description. Any organiser of any club could write it, including a bad one. It says what the role was, not what Clinton did with it.' },
-      after: { label: 'Achievements', text: 'Organiser, CS Tech Meet-up\n- Grew weekly attendance from 6 to 40 members in one year\n- Booked 10 local developers as speakers, including two from Douala start-ups\n- Secured a snack sponsor after the first sponsor pulled out\n\nEach line says what changed because Clinton was there. Same role, and now you can see a person who gets results.' },
+      after: { label: 'Achievements', text: 'Organiser, CS Tech Meet-up\n- Grew weekly attendance from 6 to 40 members in one year\n- Booked 10 local developers as speakers, including two from Portland start-ups\n- Secured a snack sponsor after the first sponsor pulled out\n\nEach line says what changed because Clinton was there. Same role, and now you can see a person who gets results.' },
       notes: [
         'Duty: what anyone in the role is supposed to do. Achievement: what changed because of you.',
         'Test each bullet: could a bad organiser have written the same line? If yes, it\'s a duty.',
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which bullet is an achievement Clinton could defend in an interview?',
         options: [
           { text: '"Revolutionised campus tech culture."', why: 'Huge claim, impossible to check.' },
-          { text: '"Booked 10 local developers as speakers, including two from Douala start-ups."' },
+          { text: '"Booked 10 local developers as speakers, including two from Portland start-ups."' },
           { text: '"Responsible for speakers."', why: 'A duty, not an achievement.' },
         ],
         answer: 1,

@@ -27,11 +27,11 @@ const lesson: OriginalLesson = {
         { label: 'Limits', text: 'I have about 1 hour on weekday evenings and Saturday mornings. Sundays are for rest.' },
         { label: 'Interview me', text: 'Ask me up to 3 questions first, one at a time.' },
         { label: 'Format', text: 'Then give me a week-by-week table: week, party, flat, Portuguese.' },
-        { label: 'My salary and ID', text: 'My salary is MX$38,000 and my ID number is HEGL900312.' },
+        { label: 'My salary and ID', text: 'My salary is $3,800 and my ID number is HEGL900312.' },
       ],
       replies: [
         { uses: [], text: 'Here are some tips: set goals, use a calendar, prioritise, and take breaks!', note: 'The bare prompt gets bare advice. It knows nothing about her month.' },
-        { uses: [4], text: 'Thanks for sharing! With a salary of MX$38,000, you could set a monthly budget...', note: 'Stop. Her ID number and salary don\'t help this plan at all. Never paste ID numbers.' },
+        { uses: [4], text: 'Thanks for sharing! With a salary of $3,800, you could set a monthly budget...', note: 'Stop. Her ID number and salary don\'t help this plan at all. Never paste ID numbers.' },
         { uses: [0], text: 'That\'s a big month! Prioritise the move first since it has a hard deadline, then the party, then Portuguese...', note: 'Context helps. But how much time does she have? It doesn\'t know.' },
         { uses: [0, 1], text: 'With an hour on weeknights and Saturday mornings: weeks 1–2 on flats, week 3 on packing, Portuguese 15 minutes a night...', note: 'Realistic now. Still a paragraph, and it guessed things it could have asked.' },
         { uses: [0, 1, 3], text: 'Week 1 | Party: book venue | Flat: shortlist 5 | Portuguese: greetings\nWeek 2 | Party: invitations | Flat: viewings | Portuguese: numbers\nWeek 3 | Party: food, music | Flat: sign, pack | Portuguese: your opening line\nWeek 4 | Party: final details | Flat: move | Portuguese: rehearse', note: 'A real plan. One more part could make it fit her even better: let it ask first.' },
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
         prompt: 'Marta wants help planning her mum\'s 70th dinner. Which prompt would you give her?',
         options: [
           { text: 'Dinner ideas for a 70th?', why: 'No details.' },
-          { text: 'Plan a 70th birthday dinner for my mum: 15 people, Puebla, a Saturday, about MX$8,000. Ask me 3 questions first, then give me a checklist.' },
+          { text: 'Plan a 70th birthday dinner for my mum: 15 people, Puebla, a Saturday, about $800. Ask me 3 questions first, then give me a checklist.' },
           { text: 'Plan the best 70th ever, make it amazing!', why: 'Excitement isn\'t information.' },
         ],
         answer: 1,

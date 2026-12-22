@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Ha, is it that obvious? I\'m speaking at 9:30. First time at a big conference. I\'m Ada, from Lagos.',
+        message: 'Ha, is it that obvious? I\'m speaking at 9:30. First time at a big conference. I\'m Ada, from Boston.',
         prompt: 'Grace\'s reply, with her name and a little warmth?',
         options: [
           { text: 'Okay. Good luck.', why: 'She just opened up. Throw the ball back.' },
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Your aunties are your test users? Tell me everything.',
           'I hid by the snacks at my first meetup, so I get it.',
-          'Your accent is so funny, say "Lagos" again!',
+          'Your accent is so funny, say "Denver" again!',
         ],
         bug: 2,
         fix: 'What\'s the one thing you want people to remember from your talk?',
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'np', why: 'This is the start of a friendship. Use more than two letters.' },
           { text: 'You were brilliant. The aunties section had the whole room laughing. Let\'s stay in touch: next time you\'re in Manchester, coffee\'s on me.' },
-          { text: 'Can you get me a job in Lagos?', why: 'Relationship first.' },
+          { text: 'Can you get me a job in Denver?', why: 'Relationship first.' },
         ],
         answer: 1,
       },
@@ -193,7 +193,7 @@ const lesson: OriginalLesson = {
         message: 'So how was the big conference?',
         prompt: 'Grace\'s answer to her son, eight weeks later.',
         options: [
-          { text: 'I made a friend in a coffee queue. She\'s from Lagos, she gave a talk, and she thinks Nurse Mode is a superpower.' },
+          { text: 'I made a friend in a coffee queue. She\'s from Denver, she gave a talk, and she thinks Nurse Mode is a superpower.' },
           { text: 'Fine.', why: 'After everything she\'s learned? Never "Fine".' },
           { text: 'I hid by the snacks.', why: 'Not anymore.' },
         ],

@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'The spare room, a week later',
       beats: [
         { speaker: 'narrator', text: 'Shelves on one wall, fabric neatly rolled. A desk by the window. A sign on the door: "Quiet Friday mornings".' },
-        { speaker: 'ada', text: 'Ngozi says it\'s the best room in the flat now. For both of us.' },
+        { speaker: 'ada', text: 'Naomi says it\'s the best room in the flat now. For both of us.' },
       ],
     },
   ],
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Midpoint of ₦400,000 and ₦500,000, in naira?',
-        answers: ['450000', '450,000'],
+        prompt: 'Midpoint of $4,000 and $5,000, in dollars?',
+        answers: ['4500', '4,500'],
         placeholder: 'A number',
       },
       {
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         prompt: "Lucía's best reply?",
         options: [
           { text: 'Yes, give it first and hope.', why: 'Free concessions often get nothing back.' },
-          { text: 'Offer them together: "If I sign for two years, could we agree ₦1,350,000?" Never give the lease away on its own.' },
+          { text: 'Offer them together: "If I sign for two years, could we agree $13,500?" Never give the lease away on its own.' },
           { text: 'Never mention the lease.', why: 'It\'s her best trade.' },
         ],
         answer: 1,
@@ -83,10 +83,10 @@ const lesson: OriginalLesson = {
           'Ask what matters most to him.',
           'Mention I\'d happily sign for two years, whatever the rent.',
           'Offer to fix the gate lock if the rent comes down.',
-          'Propose ₦1,350,000 with a two-year lease.',
+          'Propose $13,500 with a two-year lease.',
         ],
         bug: 1,
-        fix: 'Offer two years in return for ₦1,350,000.',
+        fix: 'Offer two years in return for $13,500.',
         explanation: '"Whatever the rent" gives away her best trade.',
       },
       {
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         groups: ['Open', 'Closed'],
         items: [
           { text: '"How would you like to be paid?"', group: 0 },
-          { text: '"Is it ₦1,450,000?"', group: 1 },
+          { text: '"Is it $14,500?"', group: 1 },
           { text: '"What would help you most?"', group: 0 },
           { text: '"Final answer?"', group: 1 },
         ],

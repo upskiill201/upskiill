@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'A header like a real site',
-  summary: 'The organiser shared Mensah Beats on her page, and people are opening it on laptops. At the top: "Mensah Beats", then Beats, Gigs and Book me, each stacked on its own line. Efua: "Real sites put the name on the left and the links on the right, in one row."',
+  summary: 'The organiser shared Mendes Beats on her page, and people are opening it on laptops. At the top: "Mendes Beats", then Beats, Gigs and Book me, each stacked on its own line. Emma: "Real sites put the name on the left and the links on the right, in one row."',
   minutes: 11,
   outcomes: ['Explain why boxes stack by default', 'Put a container\'s children in a row with display: flex', 'Recognise Flexbox as the tool for lining things up'],
   learn: [
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         { speaker: 'miracle', text: 'Time for Flexbox. It was made for exactly this.' },
       ],
       choice: {
-        prompt: 'How should Kofi put the header in one row?',
+        prompt: 'How should Niko put the header in one row?',
         options: [
           {
             text: 'Use Flexbox: display: flex on the header, so its children line up in a row.',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Type lots of &nbsp; spaces between them.',
-            outcome: 'The gap is different on every screen, and on Ama\'s phone the links fall onto a second line at random.',
+            outcome: 'The gap is different on every screen, and on Zoe\'s phone the links fall onto a second line at random.',
           },
         ],
       },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'One line, one row',
       caption: 'The header\'s children are a p and a nav. With display: flex they sit side by side.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  header { display: flex; background-color: #1F2E52; padding: 16px; }\n  a { color: #FF9600; margin-right: 12px; }\n</style>\n<header>\n  <p><strong>Mensah Beats</strong></p>\n  <nav><p><a href="#beats">Beats</a><a href="#gigs">Gigs</a><a href="#book">Book me</a></p></nav>\n</header>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  header { display: flex; background-color: #1F2E52; padding: 16px; }\n  a { color: #FF9600; margin-right: 12px; }\n</style>\n<header>\n  <p><strong>Mendes Beats</strong></p>\n  <nav><p><a href="#beats">Beats</a><a href="#gigs">Gigs</a><a href="#book">Book me</a></p></nav>\n</header>\n',
       challenge: 'Delete display: flex. The name and the links stack again.',
     },
     {
@@ -73,8 +73,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Put the header\'s children in one row: display flex on header',
-        starter: '<style>\n\n</style>\n<header>\n  <p>Mensah Beats</p>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
-        solution: '<style>\n  header { display: flex; }\n</style>\n<header>\n  <p>Mensah Beats</p>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
+        starter: '<style>\n\n</style>\n<header>\n  <p>Mendes Beats</p>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
+        solution: '<style>\n  header { display: flex; }\n</style>\n<header>\n  <p>Mendes Beats</p>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
         hint: 'header { display: flex; }',
         checks: [
           { message: 'The header is a flex container', dom: { selector: 'header', style: 'display', styleValue: 'flex' } },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Kofi wants the name and nav side by side. Tap the rule on the wrong element.',
+        prompt: 'Niko wants the name and nav side by side. Tap the rule on the wrong element.',
         language: 'css',
         lines: ['body { margin: 0; }', 'p { display: flex; }', 'header { padding: 16px; }'],
         bug: 1,

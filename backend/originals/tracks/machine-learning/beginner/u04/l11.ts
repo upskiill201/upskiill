@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'It\'s only 6 bookings out of 600. Does it matter?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'No, ignore it.', why: 'It\'s a habit. Small now, big in real data.' },
           { text: 'Delete the test set instead.', why: 'Delete the duplicates, not the test.' },

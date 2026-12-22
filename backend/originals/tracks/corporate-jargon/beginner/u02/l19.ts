@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 19. Tap to explore: Mrs Achieng's 9:15 briefing — level-set, the ask, table it (UK vs US!), take the temperature, land the plane. */
+/** Chapter 2 · Lesson 19. Tap to explore: Mrs Petrova's 9:15 briefing — level-set, the ask, table it (UK vs US!), take the temperature, land the plane. */
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'The meeting phrasebook',
-  summary: 'Friday, 9:15. Mrs Achieng gives Remi a five-minute briefing before the CEO meeting. It is short, dry, and full of phrases Remi has never heard. Tap each one.',
+  summary: 'Friday, 9:15. Mrs Petrova gives Remi a five-minute briefing before the CEO meeting. It is short, dry, and full of phrases Remi has never heard. Tap each one.',
   minutes: 12,
   outcomes: [
     'Decode level-set, the ask, table it, take the temperature and land the plane',
@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Mrs Achieng\'s briefing, Friday 9:15',
-      text: 'Let\'s level-set. Mr Kamau has read your pre-read. He will want the ask in the first two minutes, so lead with the numbers. If Emeka tables the Mombasa route, it is for discussion, not a decision. Take the temperature before you push for anything. And with ten minutes left, help him land the plane before his hard stop. Questions? Good.',
+      title: 'Mrs Petrova\'s briefing, Friday 9:15',
+      text: 'Let\'s level-set. Mr Berg has read your pre-read. He will want the ask in the first two minutes, so lead with the numbers. If Enzo tables the Sudbury route, it is for discussion, not a decision. Take the temperature before you push for anything. And with ten minutes left, help him land the plane before his hard stop. Questions? Good.',
       hotspots: [
         { phrase: 'level-set', note: 'Make sure everyone starts with the same basic information. "Let\'s level-set" = let me make sure you know what I know.' },
         { phrase: 'the ask', note: 'What you\'re asking for: a decision, approval, money, help. "What\'s the ask?" = what do you want from us?' },
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         { phrase: 'tables', note: 'Careful! In British, Kenyan and most Commonwealth English, to "table" something means to PUT IT FORWARD for discussion. In American English it means the opposite: to POSTPONE it. If it matters, check which one people mean.' },
         { phrase: 'Take the temperature', note: 'Find out how people feel about something before pushing it. Picture checking a room\'s temperature before deciding what to wear.' },
         { phrase: 'land the plane', note: 'Bring a discussion to a conclusion: reach a decision before time runs out.' },
-        { phrase: 'hard stop', note: 'A fixed time someone must leave. Mr Kamau leaves at 10:45, decision or not.' },
+        { phrase: 'hard stop', note: 'A fixed time someone must leave. Mr Berg leaves at 10:45, decision or not.' },
       ],
     },
     {
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
         { speaker: 'achieng', text: 'Yes. You just said in fifteen words what took me forty-eight.' },
         { speaker: 'remi', text: 'Was that... a compliment?' },
         { speaker: 'achieng', text: 'It is 9:20, Remi. Go and land a plane.' },
-        { speaker: 'tey', text: "In Mrs Achieng's language, that was a standing ovation." },
+        { speaker: 'tey', text: "In Mrs Petrova's language, that was a standing ovation." },
       ],
     },
     {
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'matchPairs',
-        prompt: 'Match Mrs Achieng\'s phrases.',
+        prompt: 'Match Mrs Petrova\'s phrases.',
         pairs: [
           ['Level-set', 'Make sure everyone starts from the same facts'],
           ['The ask', 'What you want from the meeting'],
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'In Nairobi, Emeka says, "I\'d like to table the Mombasa route." What does he mean?',
+        prompt: 'In Toronto, Enzo says, "I\'d like to table the Sudbury route." What does he mean?',
         options: [
           { text: 'He wants to postpone it', why: 'That\'s the American meaning. In Kenyan and British English, it\'s the opposite.' },
           { text: 'He wants to bring it up for discussion now' },
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
           '10:40: Start explaining the background history.',
         ],
         bug: 2,
-        fix: '10:35: Help Mr Kamau land the plane: decision and next steps.',
+        fix: '10:35: Help Mr Berg land the plane: decision and next steps.',
         explanation: 'With a hard stop at 10:45, the last ten minutes are for deciding, not background.',
       },
       {

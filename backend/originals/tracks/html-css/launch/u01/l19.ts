@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'The finished booking form',
-  summary: 'Before it goes live, Miracle reads the booking form with Kofi one last time. Every line answers a question someone might have. Tap each part.',
+  summary: 'Before it goes live, Miracle reads the booking form with Niko one last time. Every line answers a question someone might have. Tap each part.',
   minutes: 11,
   outcomes: ['Read a complete, well-built form', 'Explain why each attribute is there', 'Spot what would make a form harder to use'],
   learn: [
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Mensah Beats booking form',
+      title: 'Mendes Beats booking form',
       caption: 'The short version of the finished form. Try it with only the keyboard: Tab to move, Space to tick.',
       code: '<style>\n  * { box-sizing: border-box; }\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  form { max-width: 460px; }\n  label { display: block; margin: 16px 0 4px; }\n  fieldset label, .opt-in label { display: inline; margin: 0 12px 0 4px; }\n  input, select, textarea { font: inherit; width: 100%; padding: 12px; border: 2px solid #1F2E52; border-radius: 8px; }\n  input[type="radio"], input[type="checkbox"] { width: auto; }\n  fieldset { margin-top: 16px; border: 2px solid #1F2E52; border-radius: 8px; }\n  .small { font-size: 0.875rem; }\n  button { font: inherit; margin-top: 16px; padding: 12px 24px; background-color: #FF9600; color: #14213D; border: none; border-radius: 8px; }\n</style>\n<form action="/thanks" method="post">\n  <label for="email">Email (required)</label>\n  <input type="email" id="email" name="email" autocomplete="email" required>\n  <label for="date">Date of the event (required)</label>\n  <input type="date" id="date" name="date" required>\n  <fieldset>\n    <legend>Is there a sound system?</legend>\n    <input type="radio" id="sound-yes" name="sound" value="yes"><label for="sound-yes">Yes</label>\n    <input type="radio" id="sound-no" name="sound" value="no"><label for="sound-no">No</label>\n  </fieldset>\n  <p class="opt-in"><input type="checkbox" id="news" name="news" value="yes"><label for="news">Send me news about new beats (optional)</label></p>\n  <p class="small">I only use your details to reply about this booking.</p>\n  <button type="submit">Send booking request</button>\n</form>\n',
       challenge: 'Fill it in using only Tab, the arrow keys and Space. Could you reach everything?',

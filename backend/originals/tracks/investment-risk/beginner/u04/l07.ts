@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'How do ordinary people spread money?',
-  summary: 'Arjun can\'t buy shares in hundreds of companies one by one with ₹4.4 lakh. Tey explains, in general terms, how pooled funds work, and what to check before using one.',
+  summary: 'Arjun can\'t buy shares in hundreds of companies one by one with $4,400. Tey explains, in general terms, how pooled funds work, and what to check before using one.',
   minutes: 12,
   outcomes: [
     'Explain pooled funds in plain words',

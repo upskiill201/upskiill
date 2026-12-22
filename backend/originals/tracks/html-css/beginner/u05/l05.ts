@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: side by side',
-  summary: 'Kofi puts his phone next to his laptop: the page on one screen, the Sunrise in Osu cover on the other. Same night blue. Same orange. Efua sends a single orange heart. Quick checkpoint.',
+  summary: 'Niko puts his phone next to his laptop: the page on one screen, the Sunrise in Rio cover on the other. Same night blue. Same orange. Emma sends a single orange heart. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use hex codes for exact colours', 'Build a palette with jobs', 'Read a hex code'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'They match',
       beats: [
-        { speaker: 'narrator', text: 'Phone on the left: Mensah Beats. Laptop on the right: the Sunrise in Osu cover. Same night blue, same orange.' },
+        { speaker: 'narrator', text: 'Phone on the left: Mendes Beats. Laptop on the right: the Sunrise in Rio cover. Same night blue, same orange.' },
         { speaker: 'kofi', text: 'It looks like a brand. It looks like MY brand.' },
         { speaker: 'tey', text: 'It does. Let\'s lock it in before we get to the hard part: making sure everyone can read it.' },
       ],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Rebuild the palette: #14213D page, #FFF6E5 text, #FF9600 h1 and links',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n<p><a href="#book">Book me</a></p>\n',
-        solution: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  h1, a { color: #FF9600; }\n</style>\n<h1>Mensah Beats</h1>\n<p><a href="#book">Book me</a></p>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n<p><a href="#book">Book me</a></p>\n',
+        solution: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  h1, a { color: #FF9600; }\n</style>\n<h1>Mendes Beats</h1>\n<p><a href="#book">Book me</a></p>\n',
         hint: 'A body rule and an h1, a rule.',
         checks: [
           { message: 'Night page', dom: { selector: 'body', style: 'background-color', styleValue: '#14213D' } },
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each colour to its job in Kofi\'s palette.',
+        prompt: 'Match each colour to its job in Niko\'s palette.',
         pairs: [
           ['Night #14213D', 'Background'],
           ['Cream #FFF6E5', 'Text'],

@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Fill in card #2 for choosing a caterer in Oaxaca.',
-        template: 'I\'m choosing between [[1]] caterers. What matters to me: [[2]] under MX$20,000, food for 60, delivery to the venue.',
+        template: 'I\'m choosing between [[1]] caterers. What matters to me: [[2]] under $2,000, food for 60, delivery to the venue.',
         blanks: [['3', 'three'], ['price', 'cost', 'total']],
         distractors: ['balconies', '100'],
       },

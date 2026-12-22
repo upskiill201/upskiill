@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
         groups: ['Rows', 'Columns'],
         items: [
           { text: 'Week 1', group: 0 },
-          { text: 'Kaneshie', group: 1 },
+          { text: 'Harbour Street', group: 1 },
           { text: 'Week 3', group: 0 },
           { text: 'Total', group: 1 },
         ],
@@ -137,15 +137,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '50 shops x 10 payments x 100 GHS. Rough total?',
+        prompt: '50 shops x 10 payments x $100. Rough total?',
         answers: ['50000', '50,000'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'The AI says the average payment is 1,274 GHS. Sound right?',
-        prompt: 'Most payments are 50-200 GHS. Best reply?',
+        message: 'The AI says the average payment is $1,274. Sound right?',
+        prompt: 'Most payments are 50-$200. Best reply?',
         options: [
           { text: 'Yes, the AI is precise.', why: 'The estimate says it\'s wrong.' },
           { text: 'Averages don\'t matter.', why: 'Check it.' },

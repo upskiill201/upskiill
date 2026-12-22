@@ -29,10 +29,10 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'brian', text: 'So, are we all on the same page? We claim the money back, and Swift Freight stays until Finance is done.' },
         { speaker: 'zanele', text: 'I hear you, Brian.' },
-        { speaker: 'narrator', text: 'Brian moves on. At 3 p.m., Zanele emails Swift Freight to cancel their contract.' },
-        { speaker: 'brian', text: 'Zanele! I thought we were aligned?' },
+        { speaker: 'narrator', text: 'Brian moves on. At 3 p.m., Yuna emails Swift Freight to cancel their contract.' },
+        { speaker: 'brian', text: 'Yuna! I thought we were aligned?' },
         { speaker: 'zanele', text: 'I said I HEARD you. I didn\'t say I agreed.' },
-        { speaker: 'tey', text: "Oof. Both of them made a mistake. Zanele hid a \"no\" inside a phrase that sounds like \"yes\". And Brian took the sound of agreement as the real thing. One question would have saved them." },
+        { speaker: 'tey', text: "Oof. Both of them made a mistake. Yuna hid a \"no\" inside a phrase that sounds like \"yes\". And Brian took the sound of agreement as the real thing. One question would have saved them." },
       ],
     },
     {
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: '"We need Mr Kamau\'s sign-off." What does that mean?',
+        prompt: '"We need Mr Berg\'s sign-off." What does that mean?',
         options: [
           { text: 'The CEO has to end the meeting', why: 'Sign-off here is approval, not ending something.' },
           { text: 'The CEO has to sign a birthday card', why: 'Ha. It\'s official approval.' },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Zanele disagreed with the plan. What should she have done?',
+        prompt: 'Yuna disagreed with the plan. What should she have done?',
         options: [
           { text: 'Said "I hear you" and done her own thing', why: 'That\'s what happened, and it caused a mess.' },
           { text: 'Said so in the meeting: "I see it differently. Can I explain why?"' },
@@ -108,11 +108,11 @@ const lesson: OriginalLesson = {
         prompt: 'Brian\'s meeting summary. Which line assumes too much?',
         lines: [
           'Decision: claim the double payment back.',
-          'Zanele said "I hear you", so she\'s fully on board.',
+          'Yuna said "I hear you", so she\'s fully on board.',
           'Swift Freight stays until Finance is done.',
         ],
         bug: 1,
-        fix: 'Check with Zanele that she\'s on board.',
+        fix: 'Check with Yuna that she\'s on board.',
         explanation: '"I hear you" means "I understand", not "I agree".',
       },
       {

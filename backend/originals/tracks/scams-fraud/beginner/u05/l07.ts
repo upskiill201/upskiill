@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Nothing; it\'s free' },
           { text: 'A percentage of what you get back', why: 'It\'s free for consumers.' },
-          { text: '£500 upfront', why: 'It\'s free.' },
+          { text: '$500 upfront', why: 'It\'s free.' },
         ],
         answer: 0,
       },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Report the loss to her bank.',
           'Make a complaint if they refuse.',
-          'Pay a firm that cold-called promising to recover £38,000 for a fee.',
+          'Pay a firm that cold-called promising to recover $38,000 for a fee.',
         ],
         bug: 2,
         fix: 'Never pay recovery firms that contact you.',

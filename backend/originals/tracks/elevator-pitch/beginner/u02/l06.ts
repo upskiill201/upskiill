@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
           replies: ['Whether the app could grow?'],
         },
         {
-          tey: "Yes: the size of the problem and proof it's spreading. \"Millions of Nigerians run an office ajo. Mine runs on my app, and a church group of forty just asked for it.\" And a journalist?",
+          tey: "Yes: the size of the problem and proof it's spreading. \"Millions of people run an office savings club. Mine runs on my app, and a church group of forty just asked for it.\" And a journalist?",
           replies: ['A good story?'],
         },
         {
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         groups: ['Recruiter', 'Investor', 'Journalist'],
         items: [
           { text: 'I built an app ten colleagues rely on every month', group: 0 },
-          { text: 'Millions run an office ajo; a 40-member church group just asked for mine', group: 1 },
+          { text: 'Millions run an office savings club; a 40-member church group just asked for mine', group: 1 },
           { text: 'Someone always swore they\'d paid, so I learned Python to end the arguments', group: 2 },
         ],
       },

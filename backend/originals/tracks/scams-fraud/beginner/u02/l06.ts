@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Two "articles" about money',
       before: {
         label: 'The fake ad',
-        text: 'Looks like a news site, but the web address is slightly wrong\nHeadline: "TV star\'s secret: how she turns £250 into £5,000 a week"\nQuotes she never said; photos from other events\n"Banks hate this! Act before it\'s banned"\nA sign-up form for a platform you\'ve never heard of\nComments all glowing, posted minutes apart',
+        text: 'Looks like a news site, but the web address is slightly wrong\nHeadline: "TV star\'s secret: how she turns $250 into $5,000 a week"\nQuotes she never said; photos from other events\n"Banks hate this! Act before it\'s banned"\nA sign-up form for a platform you\'ve never heard of\nComments all glowing, posted minutes apart',
       },
       after: {
         label: 'A genuine news story about investing',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
       notes: [
         'Famous faces borrow trust the scammers haven\'t earned. Many celebrities have publicly said their image was used without permission.',
         'Some fake ads now use AI-made videos of real people saying things they never said.',
-        'The giveaway is the promise: real journalism doesn\'t tell you to turn £250 into £5,000 a week.',
+        'The giveaway is the promise: real journalism doesn\'t tell you to turn $250 into $5,000 a week.',
         'Don\'t click to "check". Close it, and report the ad to the platform.',
       ],
     },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Then it\'s real.', why: 'Videos can be faked.' },
           { text: 'Celebrities never lie.', why: 'She probably never said it.' },
-          { text: 'Videos can be faked with AI now. The promise of £5,000 a week is the real giveaway.' },
+          { text: 'Videos can be faked with AI now. The promise of $5,000 a week is the real giveaway.' },
         ],
         answer: 2,
       },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The ad claims £250 becomes £5,000 a week. That\'s how many times the starting amount, every week?',
+        prompt: 'The ad claims $250 becomes $5,000 a week. That\'s how many times the starting amount, every week?',
         answers: ['20', 'twenty', '20x'],
         placeholder: 'A number',
       },

@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Two skills plans',
       before: { label: 'Seventeen skills', text: '"Learn: product management, UX design, data analysis, SQL, marketing, public speaking, leadership, finance, writing..."\n\nAll useful. None will get real attention. In three months, he\'s started six courses and finished none.' },
-      after: { label: 'Two skills, with actions', text: '"1. User research: interview 10 drivers and support agents by June; Aïcha reviews my summaries.\n2. Writing product specs: write two specs for small features; get feedback from Aïcha and Ngozi.\nMeasure: Aïcha says my third summary needs no rewrite."\n\nTwo skills, real work, a reviewer, and a way to know it\'s working.' },
+      after: { label: 'Two skills, with actions', text: '"1. User research: interview 10 drivers and support agents by June; Aïcha reviews my summaries.\n2. Writing product specs: write two specs for small features; get feedback from Aïcha and Naomi.\nMeasure: Aïcha says my third summary needs no rewrite."\n\nTwo skills, real work, a reviewer, and a way to know it\'s working.' },
       notes: [
         'Pick two skills that fit your direction.',
         'Attach real work, not just courses.',
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Aïcha, the product manager' },
           { text: 'Nobody', why: 'Aïcha does.' },
-          { text: 'Kemi', why: 'Aïcha does.' },
+          { text: 'Kira', why: 'Aïcha does.' },
         ],
         answer: 0,
       },

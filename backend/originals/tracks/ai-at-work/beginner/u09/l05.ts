@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which follow-up line wasn\'t agreed?',
-        lines: ['Refund fees for Monday', 'Visits by Friday (Tolu)', 'Free service for a year', 'Update Thursday 4pm'],
+        lines: ['Refund fees for Monday', 'Visits by Friday (Toni)', 'Free service for a year', 'Update Thursday 4pm'],
         bug: 2,
         fix: 'Delete it.',
         explanation: 'Only send what was agreed.',
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the note to what it is.',
         pairs: [
           ['"agreed"', 'Decision'],
-          ['"T to do"', 'Action for Tolu'],
+          ['"T to do"', 'Action for Toni'],
           ['"C to think"', 'Open question'],
         ],
       },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'tapBuild',
         prompt: 'Build an owned action.',
-        tiles: ['Tolu:', 'visits', 'by', 'Friday'],
+        tiles: ['Toni:', 'visits', 'by', 'Friday'],
         distractors: ['someone'],
       },
       {
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Ada: bank alert by Wednesday', group: 0 },
           { text: 'We\'ll look into it', group: 1 },
-          { text: 'Tolu: call 6 shops by Thursday', group: 0 },
+          { text: 'Toni: call 6 shops by Thursday', group: 0 },
           { text: 'Someone will follow up', group: 1 },
         ],
       },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which item did AI misread from the notes?',
-        lines: ['Decision: refund fees', 'Action: Tolu visits (no date)', 'Decision: send all shops a text', 'Open: bank alert options'],
+        lines: ['Decision: refund fees', 'Action: Toni visits (no date)', 'Decision: send all shops a text', 'Open: bank alert options'],
         bug: 2,
         fix: 'Open question: text to shops (Carmen to decide).',
         explanation: 'It was a "maybe".',

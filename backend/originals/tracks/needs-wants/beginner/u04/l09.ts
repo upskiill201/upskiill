@@ -15,15 +15,15 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s line v4',
-      text: 'MONTHLY SAVING: ₦135,000 (cheaper data plan with the same speed, minus ₦5,000; last streaming app dropped, minus ₦5,000). ONE-OFFS: old phone and tablet sold, plus ₦90,000. Aso-ebi, minus ₦55,000 (paid). DECISIONS: Car, not now. Goal: own car, ₦4,000,000, in 3 years. Laptop, fixed, next one in 18 months. Third handbag, sold to Ngozi\'s contact. MEXICO FUND BY MONTH 6: about ₦845,000 of ₦900,000. GAP: about ₦55,000.',
+      text: 'MONTHLY SAVING: $1,350 (cheaper data plan with the same speed, minus $50; last streaming app dropped, minus $50). ONE-OFFS: old phone and tablet sold, plus $900. Wedding outfit, minus $550 (paid). DECISIONS: Car, not now. Goal: own car, $40,000, in 3 years. Laptop, fixed, next one in 18 months. Third handbag, sold to Naomi\'s contact. MEXICO FUND BY MONTH 6: about $8,450 of $9,000. GAP: about $550.',
       hotspots: [
-        { phrase: 'MONTHLY SAVING: ₦135,000', note: 'From ₦20,000 to ₦135,000 in four chapters. The last ₦10,000 came from two small switches.' },
-        { phrase: 'old phone and tablet sold, plus ₦90,000', note: '"Would I buy it again?" turned ₦90,000 of drawer clutter into Mexico money.' },
-        { phrase: 'Aso-ebi, minus ₦55,000 (paid)', note: 'Family is her top value. Paid the smart way, from this plan, on purpose.' },
-        { phrase: 'Car, not now.', note: 'Total cost: about ₦295,000 a month. Opportunity cost: Mexico and her savings. 10/10/10: not now.' },
-        { phrase: 'Goal: own car, ₦4,000,000, in 3 years.', note: 'Not never. A number and a date.' },
-        { phrase: 'MEXICO FUND BY MONTH 6: about ₦845,000', note: '₦135,000 × 6 = ₦810,000, plus ₦90,000, minus ₦55,000.' },
-        { phrase: 'GAP: about ₦55,000', note: 'So close. Chapter 5 brings one more surprise, and one more decision.' },
+        { phrase: 'MONTHLY SAVING: $1,350', note: 'From $200 to $1,350 in four chapters. The last $100 came from two small switches.' },
+        { phrase: 'old phone and tablet sold, plus $900', note: '"Would I buy it again?" turned $900 of drawer clutter into Mexico money.' },
+        { phrase: 'Wedding outfit, minus $550 (paid)', note: 'Family is her top value. Paid the smart way, from this plan, on purpose.' },
+        { phrase: 'Car, not now.', note: 'Total cost: about $2,950 a month. Opportunity cost: Mexico and her savings. 10/10/10: not now.' },
+        { phrase: 'Goal: own car, $40,000, in 3 years.', note: 'Not never. A number and a date.' },
+        { phrase: 'MEXICO FUND BY MONTH 6: about $8,450', note: '$1,350 × 6 = $8,100, plus $900, minus $550.' },
+        { phrase: 'GAP: about $550', note: 'So close. Chapter 5 brings one more surprise, and one more decision.' },
       ],
     },
     {
@@ -37,23 +37,23 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₦135,000 × 6 months. How much?',
-        answers: ['810000', '810,000', '₦810,000', '₦810000'],
+        prompt: '$1,350 × 6 months. How much?',
+        answers: ['8100', '8,100', '$8,100', '$8100'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦810,000 + ₦90,000 − ₦55,000. Mexico fund by month 6?',
-        answers: ['845000', '845,000', '₦845,000', '₦845000'],
+        prompt: '$8,100 + $900 − $550. Mexico fund by month 6?',
+        answers: ['8450', '8,450', '$8,450', '$8450'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Target ₦900,000. What\'s the gap?',
+        prompt: 'Target $9,000. What\'s the gap?',
         options: [
-          { text: '₦90,000', why: 'That\'s what she sold. 900,000 − 845,000 = 55,000.' },
-          { text: '₦55,000' },
-          { text: 'Nothing', why: 'She\'s ₦55,000 short.' },
+          { text: '$900', why: 'That\'s what she sold. 9,000 − 8,450 = 550.' },
+          { text: '$550' },
+          { text: 'Nothing', why: 'She\'s $550 short.' },
         ],
         answer: 1,
       },
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
           { text: 'Cheaper data plan', group: 0 },
           { text: 'Old phone and tablet sold', group: 1 },
           { text: 'Car: not now', group: 2 },
-          { text: 'Aso-ebi paid', group: 1 },
+          { text: 'Wedding outfit paid', group: 1 },
         ],
       },
       {
@@ -80,10 +80,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: '₦55,000 short. So close. What now?',
+        message: '$550 short. So close. What now?',
         prompt: 'Lucía\'s best reply?',
         options: [
-          { text: 'Borrow it.', why: '₦55,000 is reachable without debt.' },
+          { text: 'Borrow it.', why: '$550 is reachable without debt.' },
           { text: 'Give up.', why: 'She\'s 94% there.' },
           { text: 'You have two months left. A small freelance job, or one more trim, would do it. Don\'t touch your joys now.' },
         ],
@@ -100,9 +100,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line on a copy of v4 is wrong?',
         lines: [
-          'Monthly saving: ₦135,000.',
+          'Monthly saving: $1,350.',
           'Car: bought.',
-          'Gap: about ₦55,000.',
+          'Gap: about $550.',
         ],
         bug: 1,
         fix: 'Car: not now; goal in 3 years.',
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'About what percent of the ₦900,000 target does ₦845,000 reach? (Roughly.)',
+        prompt: 'About what percent of the $9,000 target does $8,450 reach? (Roughly.)',
         options: [
           { text: 'About 50%', why: 'Much higher.' },
           { text: 'About 94%' },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order Ada\'s line versions.',
-        lines: ['v1: where the raise went', 'v2: the first ₦65,000', 'v3: the values map', 'v4: the hard choices'],
+        lines: ['v1: where the raise went', 'v2: the first $650', 'v3: the values map', 'v4: the hard choices'],
       },
     ],
   },

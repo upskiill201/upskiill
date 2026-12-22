@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Comparing a price in naira and a weight in kilograms: why do you need a common ruler before saying which "matters more"?',
+    prompt: 'Comparing a price in dollars and a weight in kilograms: why do you need a common ruler before saying which "matters more"?',
     starters: ['Because...'],
   },
   deepen: {

@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which line must go before pasting?',
-        lines: ['Hi team, quick update.', 'Customer Ama, ID GHA-123456789-0, is live.', 'Payments grew this week.', 'Thanks'],
+        lines: ['Hi team, quick update.', 'Customer Zoe, ID JAM-123456789-0, is live.', 'Payments grew this week.', 'Thanks'],
         bug: 1,
         fix: 'Customer A is live.',
         explanation: 'ID numbers are never-paste.',
@@ -101,8 +101,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ghana\'s Data Protection Act is from which year?',
-        answers: ['2012'],
+        prompt: 'Jamaica\'s Data Protection Act is from which year?',
+        answers: ['2020'],
         placeholder: 'A year',
       },
       {

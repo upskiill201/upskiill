@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Course 3 · Chapter 5 · Lesson 20 — Chapter Challenge: Mensah Beats v2.0, launch night, and the whole HTML & CSS track complete. */
+/** Course 3 · Chapter 5 · Lesson 20 — Chapter Challenge: Mendes Beats v2.0, launch night, and the whole HTML & CSS track complete. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: Mensah Beats v2.0',
-  summary: 'Morning. Kofi is on the bus to university, phone in hand. Three new bookings came in overnight through the form. Build v2.0 from memory, and finish the whole track.',
+  title: 'Chapter Challenge: Mendes Beats v2.0',
+  summary: 'Morning. Niko is on the bus to university, phone in hand. Three new bookings came in overnight through the form. Build v2.0 from memory, and finish the whole track.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build a complete, launch-ready page from memory', 'Combine layout, forms, access and search basics', 'Finish the HTML and CSS track'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'On the bus',
       beats: [
-        { speaker: 'narrator', text: 'The bus pulls out of Accra. Three new bookings overnight: a wedding, a birthday, a club night.' },
+        { speaker: 'narrator', text: 'The bus pulls out of Denver. Three new bookings overnight: a wedding, a birthday, a club night.' },
         { speaker: 'kofi', text: 'Twelve weeks ago it was one line on my phone. Now it books gigs while I sleep.' },
         { speaker: 'miracle', text: 'And you built every line of it.' },
         { speaker: 'efua', text: 'Send me the "how I built it" page. I want to show my class.' },
@@ -31,17 +31,17 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: Mensah Beats v2.0.',
+    scenario: 'Chapter Challenge: Mendes Beats v2.0.',
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Step 1: the head. A specific title "Mensah Beats | Beat producer in Accra", a viewport meta tag, and a meta description',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta name="description" content="Highlife-inspired beats from Accra. Listen free, see gigs, and book Kofi for your event.">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+        prompt: 'Step 1: the head. A specific title "Mendes Beats | Beat producer in Denver", a viewport meta tag, and a meta description',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta name="description" content="Samba-inspired beats from Denver. Listen free, see gigs, and book Niko for your event.">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
         hint: 'viewport, title and description, all in the head.',
         checks: [
           { message: 'A viewport tag', dom: { selector: 'meta[name="viewport"]', attr: 'content' } },
-          { message: 'A specific title', dom: { selector: 'title', text: 'Beat producer in Accra' } },
+          { message: 'A specific title', dom: { selector: 'title', text: 'Beat producer in Denver' } },
           { message: 'A description', dom: { selector: 'meta[name="description"]', attr: 'content' } },
         ],
       },
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         kind: 'writeCode',
         prompt: 'Step 2: the skeleton. A skip link to #main, a header with a nav labelled "Main", a main with id "main", and a footer',
         starter: '\n',
-        solution: '<a class="skip-link" href="#main">Skip to main content</a>\n<header>\n  <nav aria-label="Main">\n    <a href="index.html" aria-current="page">Home</a>\n    <a href="book.html">Book Kofi</a>\n  </nav>\n</header>\n<main id="main">\n  <h1>Mensah Beats</h1>\n</main>\n<footer>&copy; 2026 Mensah Beats</footer>\n',
+        solution: '<a class="skip-link" href="#main">Skip to main content</a>\n<header>\n  <nav aria-label="Main">\n    <a href="index.html" aria-current="page">Home</a>\n    <a href="book.html">Book Niko</a>\n  </nav>\n</header>\n<main id="main">\n  <h1>Mendes Beats</h1>\n</main>\n<footer>&copy; 2026 Mendes Beats</footer>\n',
         hint: 'skip link, then header > nav, then main id="main", then footer.',
         checks: [
           { message: 'A skip link', dom: { selector: 'a[href="#main"]', count: 1 } },
@@ -72,8 +72,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Step 3: the gallery. Make .gallery a grid with a 16px gap',
-        starter: '<style>\n\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400">\n  <img src="cover-2.png" alt="Kente Code cover" width="400" height="400" loading="lazy">\n</section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }\n  .gallery img { width: 100%; height: auto; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400">\n  <img src="cover-2.png" alt="Kente Code cover" width="400" height="400" loading="lazy">\n</section>\n',
+        starter: '<style>\n\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400">\n  <img src="cover-2.png" alt="Silk Code cover" width="400" height="400" loading="lazy">\n</section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }\n  .gallery img { width: 100%; height: auto; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400">\n  <img src="cover-2.png" alt="Silk Code cover" width="400" height="400" loading="lazy">\n</section>\n',
         hint: '.gallery { display: grid; gap: 16px; }',
         checks: [
           { message: 'A grid', dom: { selector: '.gallery', style: 'display', styleValue: 'grid' } },
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats launched on launch night? (e.g. v1.9)',
+        prompt: 'What version of Mendes Beats launched on launch night? (e.g. v1.9)',
         answers: ['v2.0', '2.0', 'v2'],
         placeholder: 'A version',
       },

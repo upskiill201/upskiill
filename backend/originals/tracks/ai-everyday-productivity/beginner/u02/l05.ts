@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
         prompt: 'On Lucía\'s shortlist: checked, or still an AI guess?',
         groups: ['Checked', 'AI guess'],
         items: [
-          { text: 'Flat 5 rent: MX$14,800 (listing)', group: 0 },
+          { text: 'Flat 5 rent: $1,480 (listing)', group: 0 },
           { text: 'Flat 5 is "quiet" (no source)', group: 1 },
           { text: 'Commute 25 min (tested on a map app at 8 a.m.)', group: 0 },
           { text: '"A 2023 city study says..."', group: 1 },

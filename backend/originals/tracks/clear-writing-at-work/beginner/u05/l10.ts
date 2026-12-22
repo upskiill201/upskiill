@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 5 · Lesson 10. Unit Challenge: the Lagos memo. */
+/** Chapter 5 · Lesson 10. Unit Challenge: the Denver memo. */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Challenge: the Lagos memo',
-  summary: 'Week 10 is back to 21%. Now Zanele writes the hardest ask yet: a one-page memo asking Mr Kamau to fund a Saturday pilot in Lagos. Everything from the course.',
+  title: 'Challenge: the Denver memo',
+  summary: 'Week 10 is back to 21%. Now Yuna writes the hardest ask yet: a one-page memo asking Mr Berg to fund a Saturday pilot in Denver. Everything from the course.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Write a one-page memo that gets a decision', 'Use the whole plain checklist together'],
@@ -12,28 +12,28 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The memo',
-      html: '<p><strong>Subject:</strong> <em>Decision needed by 30 July: a 3-month Saturday pilot in Lagos?</em></p><p><strong>First line:</strong> I\'m asking you to approve a 3-month Saturday dispatch pilot in Lagos, starting 2 September.</p><p><strong>Why:</strong> Lagos holds 140 weekend orders a month until Monday. In Nairobi, Saturdays cut late deliveries from 34% to 21%.</p><p><strong>Cost:</strong> about the same as one Kenyan depot\'s Saturday crew, in local currency (Emeka\'s estimate attached).</p><p><strong>Main risk, and the plan:</strong> drivers. Week 9 showed what happens when two leave. Emeka will recruit two reserve drivers before we start.</p><p><strong>Next:</strong> If you say yes, Emeka and I will send a start plan by 15 August.</p><p>Zanele runs all 25 checks, reads it out loud, and sends it at 9 a.m., not 10 p.m.</p>',
+      html: '<p><strong>Subject:</strong> <em>Decision needed by 30 July: a 3-month Saturday pilot in Denver?</em></p><p><strong>First line:</strong> I\'m asking you to approve a 3-month Saturday dispatch pilot in Denver, starting 2 September.</p><p><strong>Why:</strong> Denver holds 140 weekend orders a month until Monday. In Toronto, Saturdays cut late deliveries from 34% to 21%.</p><p><strong>Cost:</strong> about the same as one Toronto depot\'s Saturday crew, in local currency (Enzo\'s estimate attached).</p><p><strong>Main risk, and the plan:</strong> drivers. Week 9 showed what happens when two leave. Enzo will recruit two reserve drivers before we start.</p><p><strong>Next:</strong> If you say yes, Enzo and I will send a start plan by 15 August.</p><p>Yuna runs all 25 checks, reads it out loud, and sends it at 9 a.m., not 10 p.m.</p>',
     },
     {
       kind: 'story',
       title: 'The reply',
       beats: [
-        { speaker: 'narrator', text: 'Mr Kamau replies at 9:20 a.m.: "Yes. Present it at the all-staff meeting next month. Five minutes."' },
+        { speaker: 'narrator', text: 'Mr Berg replies at 9:20 a.m.: "Yes. Present it at the all-staff meeting next month. Five minutes."' },
         { speaker: 'zanele', text: 'Writing it was the easy part. Now I have to say it out loud.' },
         { speaker: 'tey', text: 'That\'s the course: write for the reader, plain words, point first, docs people skim, hard messages. Speaking is next.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Final challenge: the Lagos memo.',
+    scenario: 'Final challenge: the Denver memo.',
     items: [
       {
         kind: 'mcq',
         prompt: 'What does the memo\'s first line do?',
         options: [
-          { text: 'States the ask: approve a 3-month Lagos pilot' },
-          { text: 'Describes the history of Lagos', why: 'The ask comes first.' },
-          { text: 'Thanks Mr Kamau for his time', why: 'The ask comes first.' },
+          { text: 'States the ask: approve a 3-month Denver pilot' },
+          { text: 'Describes the history of Denver', why: 'The ask comes first.' },
+          { text: 'Thanks Mr Berg for his time', why: 'The ask comes first.' },
         ],
         answer: 0,
       },
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many Lagos weekend orders a month are held until Monday?',
+        prompt: 'How many Denver weekend orders a month are held until Monday?',
         answers: ['140'],
         placeholder: 'A number',
       },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the memo part to its content.',
         pairs: [
-          ['Why', '140 orders held; Nairobi fell to 21%'],
+          ['Why', '140 orders held; Toronto fell to 21%'],
           ['Main risk', 'Drivers, with two reserves'],
           ['Next', 'A start plan by 15 August'],
           ['Subject', 'Decision needed by 30 July'],
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'Why mention week 9 at all? It makes the pilot look shaky.',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'You\'re right, delete it.', why: 'Hiding a known risk costs trust.' },
           { text: 'Add three paragraphs about it.', why: 'One line with the plan is enough.' },
@@ -87,10 +87,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line would fail the plain checklist?',
         lines: [
-          'I\'m asking you to approve a 3-month Lagos pilot.',
-          'Lagos holds 140 weekend orders a month until Monday.',
+          'I\'m asking you to approve a 3-month Denver pilot.',
+          'Denver holds 140 weekend orders a month until Monday.',
           'Going forward, we hope to leverage weekend synergies across geographies.',
-          'Emeka will recruit two reserve drivers before we start.',
+          'Enzo will recruit two reserve drivers before we start.',
         ],
         bug: 2,
         fix: 'Delete it.',
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Mr Kamau ask Zanele to do next?',
+        prompt: 'What did Mr Berg ask Yuna to do next?',
         options: [
           { text: 'Write twelve more pages', why: 'He said yes and asked for a talk.' },
           { text: 'Present it at the all-staff meeting for five minutes' },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At what time did Mr Kamau reply? (e.g. 8:15)',
+        prompt: 'At what time did Mr Berg reply? (e.g. 8:15)',
         answers: ['9:20', '9.20', '920', '9:20 am', '9:20 a.m.'],
         placeholder: 'A time',
       },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     title: 'From writing to speaking',
     summary: 'Most of the plain checklist works out loud too: know your listener, point first, plain words, one ask. Speak Like a CEO picks up from here.',
   },
-  notes: 'Course finale (fictional): Lagos pilot memo; week 10 back to 21%; Kamau approves at 9:20 a.m. and asks for a 5-minute all-staff talk. Lagos cost left as "Emeka\'s estimate" to avoid inventing a NGN figure.',
+  notes: 'Course finale (fictional): Lagos pilot memo; week 10 back to 21%; Berg approves at 9:20 a.m. and asks for a 5-minute all-staff talk. Lagos cost left as "Enzo\'s estimate" to avoid inventing a NGN figure.',
 };
 
 export default lesson;

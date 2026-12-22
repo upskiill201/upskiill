@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Making others better',
-  summary: 'A new graduate joins the team: Kemi. She\'s lost, just like Clinton was. Helping her will take time away from his own goals. Is it worth it? Tey thinks it might be one of the most valuable things he does all quarter.',
+  summary: 'A new graduate joins the team: Kira. She\'s lost, just like Clinton was. Helping her will take time away from his own goals. Is it worth it? Tey thinks it might be one of the most valuable things he does all quarter.',
   minutes: 11,
   outcomes: ['Explain why helping others is real value', 'Help without doing their work for them', 'Make help reusable'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'If Clinton spends an hour helping Kemi, his own work slows. If Kemi becomes productive two weeks sooner, the team gains far more. Which do you think a good manager notices?',
+          tey: 'If Clinton spends an hour helping Kira, his own work slows. If Kira becomes productive two weeks sooner, the team gains far more. Which do you think a good manager notices?',
           replies: ['The team gain', 'Clinton\'s own output'],
         },
         {
@@ -20,11 +20,11 @@ const lesson: OriginalLesson = {
           replies: ['How do I help without losing my week?'],
         },
         {
-          tey: 'Make help reusable. Clinton shares his notes doc and glossary first, so Kemi\'s questions are the hard ones. He answers in a shared channel, so others learn too. And he asks, "What have you tried?" before answering, which teaches her to think.',
+          tey: 'Make help reusable. Clinton shares his notes doc and glossary first, so Kira\'s questions are the hard ones. He answers in a shared channel, so others learn too. And he asks, "What have you tried?" before answering, which teaches her to think.',
           replies: ['Should I just fix things for her?'],
         },
         {
-          tey: 'Usually not. Pair with her, let her drive. It\'s slower today and much faster next month. And tell Ngozi in your 1:1 that you\'re onboarding Kemi; it\'s real work and it belongs in your impact record.',
+          tey: 'Usually not. Pair with her, let her drive. It\'s slower today and much faster next month. And tell Naomi in your 1:1 that you\'re onboarding Kira; it\'s real work and it belongs in your impact record.',
         },
       ],
     },
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton helps Kemi.',
+    scenario: 'Clinton helps Kira.',
     items: [
       {
         kind: 'mcq',
@@ -61,9 +61,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick Clinton\'s best first reply to Kemi\'s question.',
+        prompt: 'Pick Clinton\'s best first reply to Kira\'s question.',
         from: 'clinton',
-        message: 'Kemi asks how sync works. What do I say first?',
+        message: 'Kira asks how sync works. What do I say first?',
         options: [
           { text: 'Explain everything for two hours.', why: 'Share the doc first; answer the hard parts.' },
           { text: '"Figure it out yourself."', why: 'Help, but make it reusable.' },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the habit that slows Kemi down later.',
+        prompt: 'Tap the habit that slows Kira down later.',
         lines: ['Asks what she\'s tried first.', 'Fixes all her bugs himself.', 'Pairs while she types.'],
         bug: 1,
         explanation: 'She doesn\'t learn. Let her drive.',
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Clinton\'s approach in order.',
-        lines: ['Share the notes doc and glossary', 'Ask what she\'s tried', 'Pair while she drives', 'Tell Ngozi it\'s part of his work'],
+        lines: ['Share the notes doc and glossary', 'Ask what she\'s tried', 'Pair while she drives', 'Tell Naomi it\'s part of his work'],
       },
       {
         kind: 'matchPairs',
@@ -95,11 +95,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Should onboarding Kemi go in Clinton\'s impact record?',
+        prompt: 'Should onboarding Kira go in Clinton\'s impact record?',
         options: [
           { text: 'Yes, it\'s real work that helps the team' },
           { text: 'No, only code counts', why: 'Making others better counts.' },
-          { text: 'Only if Kemi complains', why: 'It\'s impact; record it.' },
+          { text: 'Only if Kira complains', why: 'It\'s impact; record it.' },
         ],
         answer: 0,
       },
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'What\'s the name of the new graduate? (one word)',
-        answers: ['kemi'],
+        answers: ['kira'],
         placeholder: 'A name',
       },
       {
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Answer one question this week in a shared place (a doc, a group channel) instead of privately, so others benefit too.',
   },
-  notes: '"Multipliers" is from Liz Wiseman, Multipliers (2010), originally about leaders; used loosely here. Kemi is a named extra (new graduate on the offline team).',
+  notes: '"Multipliers" is from Liz Wiseman, Multipliers (2010), originally about leaders; used loosely here. Kira is a named extra (new graduate on the offline team).',
 };
 
 export default lesson;

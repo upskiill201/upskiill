@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'After the call',
-  summary: 'The call with Tchami went well. He suggested two people to talk to and mentioned his friend\'s start-up. Miracle says the call was only half the job. The other half happens in the next 24 hours.',
+  summary: 'The call with Chandler went well. He suggested two people to talk to and mentioned his friend\'s start-up. Miracle says the call was only half the job. The other half happens in the next 24 hours.',
   minutes: 12,
   outcomes: ['Send a short thank-you within a day', 'Act on the advice you were given', 'Report back so the relationship keeps going'],
   learn: [
@@ -12,9 +12,9 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'The four steps after any conversation',
       steps: [
-        { title: '1. Write it down, straight away', body: 'Within ten minutes, note what he said: the advice, the names, the start-up. Clinton writes: "Learn how payment webhooks work. Talk to Sandrine and Etienne. Friend\'s start-up: Kmer Logistics, needs a part-time developer."' },
-        { title: '2. Thank them within a day', body: 'Short and specific: "Thanks so much for this morning, Tchami. The tip about webhooks was exactly what I needed, and I\'m reading the docs tonight." Specific thanks shows you listened.' },
-        { title: '3. Act on the advice', body: 'Do the thing they suggested. Clinton spends the week learning webhooks and messages Sandrine and Etienne, mentioning that Tchami suggested them (he asked Tchami first).' },
+        { title: '1. Write it down, straight away', body: 'Within ten minutes, note what he said: the advice, the names, the start-up. Clinton writes: "Learn how payment webhooks work. Talk to Sandrine and Ethan. Friend\'s start-up: Cascade Logistics, needs a part-time developer."' },
+        { title: '2. Thank them within a day', body: 'Short and specific: "Thanks so much for this morning, Chandler. The tip about webhooks was exactly what I needed, and I\'m reading the docs tonight." Specific thanks shows you listened.' },
+        { title: '3. Act on the advice', body: 'Do the thing they suggested. Clinton spends the week learning webhooks and messages Sandrine and Ethan, mentioning that Chandler suggested them (he asked Chandler first).' },
         { title: '4. Report back', body: 'A week or two later: "You suggested webhooks, so I added them to my tracker. It now confirms payments on its own. Thank you." People love seeing their advice work, and they remember you.' },
       ],
     },
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton follows up with Tchami.',
+    scenario: 'Clinton follows up with Chandler.',
     items: [
       {
         kind: 'orderLines',
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that spoils the thank-you.',
-        lines: ['Thanks so much for this morning, Tchami.', 'The webhooks tip was exactly what I needed.', 'Also, can you send my CV to your CEO today?'],
+        lines: ['Thanks so much for this morning, Chandler.', 'The webhooks tip was exactly what I needed.', 'Also, can you send my CV to your CEO today?'],
         bug: 2,
         explanation: 'A thank-you with a big new favour attached stops being a thank-you.',
       },
@@ -65,11 +65,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Can I tell Sandrine that Tchami sent me?',
+        message: 'Can I tell Sandrine that Chandler sent me?',
         options: [
           { text: 'Yes, use his name everywhere.', why: 'Ask first. It\'s his reputation.' },
           { text: 'No, never mention anyone.', why: 'A mutual name helps, with permission.' },
-          { text: 'Only if Tchami says it\'s OK. I\'ll ask him first.' },
+          { text: 'Only if Chandler says it\'s OK. I\'ll ask him first.' },
         ],
         answer: 2,
       },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Write it down', 'Notes the names and the start-up'],
           ['Act on the advice', 'Learns how webhooks work'],
-          ['Report back', 'Shows Tchami the tracker now confirms payments'],
+          ['Report back', 'Shows Chandler the tracker now confirms payments'],
         ],
       },
       {
@@ -111,9 +111,9 @@ const lesson: OriginalLesson = {
         prompt: 'Step 1 note or not worth writing?',
         groups: ['Write it down', 'Skip it'],
         items: [
-          { text: 'Talk to Sandrine and Etienne', group: 0 },
-          { text: 'Kmer Logistics needs a part-time developer', group: 0 },
-          { text: 'Tchami\'s shirt was blue', group: 1 },
+          { text: 'Talk to Sandrine and Ethan', group: 0 },
+          { text: 'Cascade Logistics needs a part-time developer', group: 0 },
+          { text: 'Chandler\'s shirt was blue', group: 1 },
           { text: 'Learn how payment webhooks work', group: 0 },
         ],
       },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Send one report-back message this week, to anyone whose advice helped you, even years ago. Notice how they reply.',
   },
-  notes: 'Thank-you and follow-up practice is standard careers guidance. Sandrine and Etienne are named extras (Douala fintech people, not CastIds); Kmer Logistics is invented. Never use someone\'s name in an introduction without asking (picked up again in l11).',
+  notes: 'Thank-you and follow-up practice is standard careers guidance. Sandrine and Ethan are named extras (Portland fintech people, not CastIds); Cascade Logistics is invented. Never use someone\'s name in an introduction without asking (picked up again in l11).',
 };
 
 export default lesson;

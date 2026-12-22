@@ -21,7 +21,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: 'Investment and money-making scams',
   marker: 'Too good to be true',
-  story: 'Femi\'s £500 is showing as £2,600, but to withdraw it he first has to pay a £400 "tax release fee".',
+  story: 'Finn\'s $500 is showing as $2,600, but to withdraw it he first has to pay a $400 "tax release fee".',
   goal: 'Spot fake platforms, romance-investment and recruitment schemes, and check any firm on the regulator\'s register.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

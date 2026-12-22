@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Grid, Flexbox and a table',
-  summary: 'Before uploading v1.4, Kofi and Miracle read the new layout CSS together. Grid for the page and gallery, Flexbox still running the header, and a real table for the gigs. Tap each part.',
+  summary: 'Before uploading v1.4, Niko and Miracle read the new layout CSS together. Grid for the page and gallery, Flexbox still running the header, and a real table for the gigs. Tap each part.',
   minutes: 11,
   outcomes: ['Read a layout that uses Grid, Flexbox and a table together', 'Explain why each tool was chosen', 'Spot a line that would break the layout on a phone'],
   learn: [
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Tap each part of the v1.4 layout',
       text: '.page { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; gap: 16px; }\n.site-header { grid-area: head; display: flex; justify-content: space-between; }\n.gallery { grid-area: beats; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }\n.gallery .feature { grid-column: span 2; grid-row: span 2; }\n.gigs { grid-area: gigs; }\n.gigs table { width: 100%; }',
       hotspots: [
-        { phrase: 'grid-template-areas: "head head" "beats gigs";', note: 'Efua\'s sketch, typed in: header across the top, beats and gigs side by side.' },
+        { phrase: 'grid-template-areas: "head head" "beats gigs";', note: 'Emma\'s sketch, typed in: header across the top, beats and gigs side by side.' },
         { phrase: 'grid-area: head; display: flex;', note: 'The header is an area of the page grid AND a flex container for the name and links. Grid outside, Flexbox inside.' },
         { phrase: 'repeat(auto-fill, minmax(150px, 1fr))', note: 'The gallery counts its own columns: two on a phone, more on a laptop.' },
         { phrase: 'grid-column: span 2; grid-row: span 2;', note: 'The newest beat, first in the HTML, is the big two-by-two feature.' },
@@ -22,9 +22,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Mensah Beats v1.4',
+      title: 'Mendes Beats v1.4',
       caption: 'The page grid with the header, gallery and gig table. This is the laptop layout; Chapter 5 makes it stack on phones.',
-      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .page { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; gap: 16px; padding: 16px; }\n  .site-header { grid-area: head; display: flex; justify-content: space-between; align-items: center; }\n  .site-header a { color: #FF9600; }\n  .gallery { grid-area: beats; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }\n  .gallery img { width: 100%; border-radius: 6px; }\n  .gallery .feature { grid-column: span 2; grid-row: span 2; }\n  .gigs { grid-area: gigs; }\n  .gigs table { width: 100%; border-collapse: collapse; }\n  .gigs th, .gigs td { text-align: left; padding: 4px; }\n  .gigs th { color: #FF9600; }\n</style>\n<main class="page">\n  <header class="site-header"><strong>Mensah Beats</strong><a href="#book">Book me</a></header>\n  <section class="gallery">\n    <img class="feature" src="cover-1.png" alt="Rain on Zinc cover, the newest beat">\n    <img src="cover-3.png" alt="Night Bus to Kumasi cover"><img src="cover-2.png" alt="Jollof Bounce cover">\n    <img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Harmattan Morning cover">\n  </section>\n  <section class="gigs">\n    <table>\n      <caption>Upcoming gigs</caption>\n      <tr><th>Date</th><th>Venue</th></tr>\n      <tr><td>18 Oct</td><td>Labadi Beach</td></tr>\n      <tr><td>25 Oct</td><td>Sound Up Saturdays</td></tr>\n    </table>\n  </section>\n</main>\n',
+      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .page { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; gap: 16px; padding: 16px; }\n  .site-header { grid-area: head; display: flex; justify-content: space-between; align-items: center; }\n  .site-header a { color: #FF9600; }\n  .gallery { grid-area: beats; display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }\n  .gallery img { width: 100%; border-radius: 6px; }\n  .gallery .feature { grid-column: span 2; grid-row: span 2; }\n  .gigs { grid-area: gigs; }\n  .gigs table { width: 100%; border-collapse: collapse; }\n  .gigs th, .gigs td { text-align: left; padding: 4px; }\n  .gigs th { color: #FF9600; }\n</style>\n<main class="page">\n  <header class="site-header"><strong>Mendes Beats</strong><a href="#book">Book me</a></header>\n  <section class="gallery">\n    <img class="feature" src="cover-1.png" alt="Rain on Zinc cover, the newest beat">\n    <img src="cover-3.png" alt="Night Bus to Boulder cover"><img src="cover-2.png" alt="Jelly Bounce cover">\n    <img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Misty Morning cover">\n  </section>\n  <section class="gigs">\n    <table>\n      <caption>Upcoming gigs</caption>\n      <tr><th>Date</th><th>Venue</th></tr>\n      <tr><td>18 Oct</td><td>Lakeside Beach</td></tr>\n      <tr><td>25 Oct</td><td>Sound Up Saturdays</td></tr>\n    </table>\n  </section>\n</main>\n',
       challenge: 'Switch the preview to phone size. The two columns get squeezed: that\'s exactly what Chapter 5 fixes.',
     },
     {
@@ -59,8 +59,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Place the gallery in the beats area: .gallery gets grid-area beats',
-        starter: '<style>\n  .page { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n\n</style>\n<main class="page"><header>Mensah Beats</header><section class="gallery">Covers</section></main>\n',
-        solution: '<style>\n  .page { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n  .gallery { grid-area: beats; }\n</style>\n<main class="page"><header>Mensah Beats</header><section class="gallery">Covers</section></main>\n',
+        starter: '<style>\n  .page { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n\n</style>\n<main class="page"><header>Mendes Beats</header><section class="gallery">Covers</section></main>\n',
+        solution: '<style>\n  .page { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n  .gallery { grid-area: beats; }\n</style>\n<main class="page"><header>Mendes Beats</header><section class="gallery">Covers</section></main>\n',
         hint: '.gallery { grid-area: beats; }',
         checks: [
           { message: 'Gallery in the beats area', dom: { selector: '.gallery', style: 'grid-area', styleValue: 'beats' } },

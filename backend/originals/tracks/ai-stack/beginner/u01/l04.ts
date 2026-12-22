@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Every AI answer costs money to produce.',
           isFact: true,
-          explain: 'Fact. Every token is computed on real chips. One answer can cost a fraction of a rupee, but thousands a day add up.',
+          explain: 'Fact. Every token is computed on real chips. One answer can cost a fraction of a cent, but thousands a day add up.',
         },
         {
           text: 'Giving the model the right document in the prompt can fix many wrong answers.',

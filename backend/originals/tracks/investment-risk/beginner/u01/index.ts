@@ -14,13 +14,13 @@ import l10 from './l10';
  * Chapter 1 — What risk really means. The windfall and the pause, the risk
  * ladder, volatility and the maths of losing, three questions for anything,
  * two paths, the risk premium, dinner-table myths, and Arjun's risk map v1.
- * Challenge: Joel's ₹3 lakh. Cliffhanger: the WhatsApp screenshots.
+ * Challenge: Joel's $3,000. Cliffhanger: the WhatsApp screenshots.
  */
 const unit: OriginalUnit = {
   key: 'u01',
   title: 'What risk really means',
-  marker: '₹12 lakh',
-  story: 'Arjun has ₹12 lakh, more money than he has ever had, and within a week four people have told him exactly what to do with it.',
+  marker: '$12,000',
+  story: 'Arjun has $12,000, more money than he has ever had, and within a week four people have told him exactly what to do with it.',
   goal: 'Explain risk, return and volatility in plain words, and judge any idea by how it can go wrong.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

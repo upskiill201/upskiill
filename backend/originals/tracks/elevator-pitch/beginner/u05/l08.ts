@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 1: Within a day</h3><p>Send it within 24 hours, while they still remember you. The longer you wait, the more you become \"one of the ten finalists\".</p><h3>Card 2: Remind them who you are</h3><p>One line: \"I'm Ada, speaker seven, the ajo app, the one with the Tunde story.\" A memorable detail helps them place you instantly.</p>",
+      html: "<h3>Card 1: Within a day</h3><p>Send it within 24 hours, while they still remember you. The longer you wait, the more you become \"one of the ten finalists\".</p><h3>Card 2: Remind them who you are</h3><p>One line: \"I'm Ada, speaker seven, the club app, the one with the Timur story.\" A memorable detail helps them place you instantly.</p>",
     },
     {
       kind: 'text',
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Ada\'s follow-up message in order.',
-        lines: ['Hi Mrs Adeyemi, I\'m Ada, speaker seven, the ajo app.', 'You asked what happens if a bank copies us; I\'ve thought more about it.', 'Could we have a 15-minute call next week?', 'Tuesday or Thursday afternoon both work. Thank you, Ada'],
+        lines: ['Hi Mrs Romano, I\'m Ada, speaker seven, the club app.', 'You asked what happens if a bank copies us; I\'ve thought more about it.', 'Could we have a 15-minute call next week?', 'Tuesday or Thursday afternoon both work. Thank you, Ada'],
       },
       {
         kind: 'mcq',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada\'s draft follow-up. Which line breaks the rules?',
         lines: [
-          'Hi Mrs Adeyemi, I\'m Ada, speaker seven, the ajo app.',
+          'Hi Mrs Romano, I\'m Ada, speaker seven, the club app.',
           'Attached are my 40-page business plan, my CV and all my database diagrams.',
           'Could we have a 15-minute call next week?',
         ],
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'tapBuild',
         prompt: 'Build the reminder line.',
-        tiles: ['I\'m', 'Ada,', 'speaker', 'seven,', 'the', 'ajo', 'app.'],
+        tiles: ['I\'m', 'Ada,', 'speaker', 'seven,', 'the', 'club', 'app.'],
         distractors: ['just'],
       },
     ],

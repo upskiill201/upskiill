@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A spread of shares worth ₹5,00,000 falls 30% in a crisis. Value after the fall?',
-        answers: ['350000', '3,50,000', '350,000', '₹3,50,000'],
+        prompt: 'A spread of shares worth $5,000 falls 30% in a crisis. Value after the fall?',
+        answers: ['3500', '3,500', '$3,500'],
         placeholder: 'A number',
       },
       {

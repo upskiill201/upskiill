@@ -61,10 +61,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'jayden',
-        message: 'A text says my parcel is held and to pay £1.20. Real or fake?',
+        message: 'A text says my parcel is held and to pay $1.20. Real or fake?',
         prompt: 'Grace\'s best reply?',
         options: [
-          { text: 'It\'s only £1.20, pay it.', why: 'It\'s bait for card details.' },
+          { text: 'It\'s only $1.20, pay it.', why: 'It\'s bait for card details.' },
           { text: 'Reply asking.', why: 'Don\'t engage.' },
           { text: 'Don\'t click. Check the delivery firm\'s app or site yourself. If it\'s real, it\'ll be there.' },
         ],

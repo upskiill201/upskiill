@@ -7,7 +7,7 @@ const FLAG = PROBS + 'flags = (p >= 0.2).astype(int)\n';
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Common metric mistakes',
-  summary: 'Chidi\'s report says precision 0.70. Halima gets 0.41 from the same flags. Neither of them made a typo. Five beliefs about metric mistakes, and the swapped arguments behind Chidi\'s number.',
+  summary: 'Cyrus\'s report says precision 0.70. Yasmin gets 0.41 from the same flags. Neither of them made a typo. Five beliefs about metric mistakes, and the swapped arguments behind Cyrus\'s number.',
   minutes: 12,
   outcomes: [
     'Spot the most common metric mistakes',
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Small groups give reliable percentages.',
           isFact: false,
-          explain: 'Myth. Lekki\'s 1 of 3 is 33%; one more patient makes it 67%. Always show the counts.',
+          explain: 'Myth. Logan\'s 1 of 3 is 33%; one more patient makes it 67%. Always show the counts.',
         },
       ],
     },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Reproduce Chidi\'s mistake: print precision_score(flags, y), rounded to 3 places',
+        prompt: 'Reproduce Cyrus\'s mistake: print precision_score(flags, y), rounded to 3 places',
         starter: FLAG,
         solution: FLAG + 'print(round(precision_score(flags, y), 3))\n',
         hint: 'precision_score(flags, y)',
@@ -96,10 +96,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'chidi',
-        message: 'My precision is 0.70 and Halima\'s is 0.41. Who\'s right?',
+        message: 'My precision is 0.70 and Yasmin\'s is 0.41. Who\'s right?',
         prompt: 'Miracle\'s best reply?',
         options: [
-          { text: 'Halima. You passed (flags, y); scikit-learn wants (y, flags). Your 0.70 is really the recall.' },
+          { text: 'Yasmin. You passed (flags, y); scikit-learn wants (y, flags). Your 0.70 is really the recall.' },
           { text: 'Both, it depends.', why: 'Only one order is precision.' },
           { text: 'You: higher is better.', why: 'It\'s a different measure.' },
         ],

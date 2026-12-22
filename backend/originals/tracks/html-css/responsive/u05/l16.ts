@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Width, not brand',
       caption: 'The media query only knows the width. Any screen 700px or wider gets the two columns, whatever brand it is.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .menu { display: grid; gap: 8px; }\n  .menu article { background-color: #1F2E52; border-radius: 8px; padding: 12px; }\n  @media (min-width: 700px) {\n    .menu { grid-template-columns: 1fr 1fr; }\n  }\n</style>\n<section class="menu">\n  <article>Meat pie, GHS 15</article>\n  <article>Sugar bread, GHS 10</article>\n  <article>Chin chin, GHS 8</article>\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .menu { display: grid; gap: 8px; }\n  .menu article { background-color: #1F2E52; border-radius: 8px; padding: 12px; }\n  @media (min-width: 700px) {\n    .menu { grid-template-columns: 1fr 1fr; }\n  }\n</style>\n<section class="menu">\n  <article>Meat pie, $5</article>\n  <article>Sugar bread, $4</article>\n  <article>Chin chin, $3</article>\n</section>\n',
       challenge: 'Change 700px to 500px. Smaller screens now get two columns too.',
     },
   ],
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
     title: 'Read more',
     summary: 'Search "MDN responsive design" and read the section on media queries and flexible layouts.',
   },
-  notes: 'Media queries test media features (width, orientation, etc.), not device identity. GHS prices are illustrative for a fictional bakery.',
+  notes: 'Media queries test media features (width, orientation, etc.), not device identity. Prices are illustrative for a fictional bakery.',
 };
 
 export default lesson;

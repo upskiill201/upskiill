@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 6:17 p.m.',
       beats: [
-        { speaker: 'narrator', text: '"We\'ve blocked two payments, £640 and £1,150. To stop more, I need to verify you. I\'ve sent a code to your phone. Can you read it back to me?"' },
+        { speaker: 'narrator', text: '"We\'ve blocked two payments, $640 and $1,150. To stop more, I need to verify you. I\'ve sent a code to your phone. Can you read it back to me?"' },
         { speaker: 'narrator', text: 'Her phone buzzes. A text from the bank: "Your code is 482915. Never share this code with anyone, including us."' },
         { speaker: 'grace', text: '(reading it) "...including us." Hang on.' },
         { speaker: 'narrator', text: '"Mrs Grace, every second counts. If you hang up, the money could be gone."' },
@@ -91,8 +91,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The caller claimed two payments of £640 and £1,150. Total, in pounds?',
-        answers: ['1790', '1,790', '£1,790', '£1790'],
+        prompt: 'The caller claimed two payments of $640 and $1,150. Total, in dollars?',
+        answers: ['1790', '1,790', '$1,790', '$1790'],
         placeholder: 'A number',
       },
       {

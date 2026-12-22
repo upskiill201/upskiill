@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
       title: 'Three days later',
       beats: [
         { speaker: 'narrator', text: 'An email from Synergix: "Congratulations, you\'re invited to our assessment day: a group exercise and a panel interview."' },
-        { speaker: 'remi', text: 'Ada! Final round! Also, Mtaa Labs want a second interview with their founder.' },
+        { speaker: 'remi', text: 'Ada! Final round! Also, Block Labs want a second interview with their founder.' },
         { speaker: 'tey', text: 'That\'s Chapter 3: STAR, the story bank, numbers, honesty, past behaviour. Next: the hard questions.' },
       ],
     },
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Two rejections', why: 'He was invited forward.' },
           { text: 'An immediate offer', why: 'There\'s a final round first.' },
-          { text: 'Synergix\'s assessment day and a second Mtaa Labs interview' },
+          { text: 'Synergix\'s assessment day and a second Block Labs interview' },
         ],
         answer: 2,
       },

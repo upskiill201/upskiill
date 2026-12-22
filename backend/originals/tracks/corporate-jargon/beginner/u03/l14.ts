@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Chat shorthand: LGTM, WFH, IMO, BRB',
-  summary: 'Zanele replies to a client\'s long, careful email with "k ty np, LGTM, BRB". The client replies: "Sorry, is that a yes?" Chat shorthand has a time and a place.',
+  summary: 'Yuna replies to a client\'s long, careful email with "k ty np, LGTM, BRB". The client replies: "Sorry, is that a yes?" Chat shorthand has a time and a place.',
   minutes: 11,
   outcomes: [
     'Decode common chat shorthand: LGTM, WFH, IMO, BRB, AFAIK, IIRC, np, ty',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Zanele\'s reply to Kestrel Logistics',
+      title: 'Yuna\'s reply to Kestrel Logistics',
       before: {
         label: 'Chat-style',
         text: 'k ty np. LGTM IMO. AFAIK pricing is fine but IIRC Brian is WFH so BRB w/ confirmation.',
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Friday morning. Zanele\'s client reply.',
+    scenario: 'Friday morning. Yuna\'s client reply.',
     items: [
       {
         kind: 'matchPairs',
@@ -53,10 +53,10 @@ const lesson: OriginalLesson = {
         prompt: 'Is shorthand okay here?',
         groups: ['Shorthand is fine', 'Write it out'],
         items: [
-          { text: 'Quick chat with Zanele', group: 0 },
+          { text: 'Quick chat with Yuna', group: 0 },
           { text: 'Email to a new client', group: 1 },
           { text: 'Team group chat where everyone uses it', group: 0 },
-          { text: 'First message to Mr Kamau', group: 1 },
+          { text: 'First message to Mr Berg', group: 1 },
           { text: 'A supplier in another country', group: 1 },
         ],
       },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'The client is slow', why: 'The message was the problem, not the reader.' },
           { text: 'Chat shorthand made a business answer unclear' },
-          { text: 'Zanele forgot to attach something', why: 'The issue was the words.' },
+          { text: 'Yuna forgot to attach something', why: 'The issue was the words.' },
         ],
         answer: 1,
       },

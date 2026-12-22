@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         message: 'He was harsh, but is six people enough?',
         prompt: "Grace's best reply?",
         options: [
-          { text: 'Whose side are you on?', why: 'Femi is raising a real question.' },
+          { text: 'Whose side are you on?', why: 'Finn is raising a real question.' },
           { text: 'It\'s a fair question. Small tests find most usability problems, but let me check it against our usage data too.' },
           { text: 'Of course it is.', why: 'Answer the question with evidence.' },
         ],

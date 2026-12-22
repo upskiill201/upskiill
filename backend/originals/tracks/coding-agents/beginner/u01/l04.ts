@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'An agent knows what your team meant, even if nobody wrote it down.',
           isFact: false,
-          explain: 'Myth. It only knows what\'s in the brief and the files it reads. Zanele\'s rule about Friday afternoons lives in her head until someone writes it down.',
+          explain: 'Myth. It only knows what\'s in the brief and the files it reads. Yuna\'s rule about Friday afternoons lives in her head until someone writes it down.',
         },
         {
           text: 'Agents can sound sure and still be wrong.',
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which job suits an agent best?',
         options: [
-          { text: 'Decide what the Delivery Board should do', why: 'That needs Zanele and Mr Kamau, not guesses.' },
+          { text: 'Decide what the Delivery Board should do', why: 'That needs Yuna and Mr Berg, not guesses.' },
           { text: 'Make the 3 failing tests pass without changing the tests' },
           { text: 'Approve its own work for production', why: 'A human reviews; that\'s Felix\'s job.' },
         ],
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in Remi\'s plan trusts the agent too much?',
         lines: [
-          'Ask Zanele to write down the at-risk rule.',
+          'Ask Yuna to write down the at-risk rule.',
           'Give the agent the rule and the tests.',
           'Ship whatever it writes without reading it.',
           'Ask Felix to review.',

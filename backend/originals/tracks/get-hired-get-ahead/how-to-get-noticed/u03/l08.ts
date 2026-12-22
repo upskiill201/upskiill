@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'One CV, many jobs',
-  summary: 'Clinton has one CV and three adverts: Njangi Pay\'s graduate developer, a support role at a telecom, and a data internship. Miracle shows him how to adjust one master CV for each, in fifteen minutes, without inventing anything.',
+  summary: 'Clinton has one CV and three adverts: Penny Pay\'s graduate developer, a support role at a telecom, and a data internship. Miracle shows him how to adjust one master CV for each, in fifteen minutes, without inventing anything.',
   minutes: 12,
   outcomes: ['Keep a master CV and tailor copies', 'Use an advert\'s own words, honestly', 'Reorder bullets to match what each role cares about'],
   learn: [
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       title: 'Tailor in four steps',
       steps: [
         { title: '1. Keep a master CV', body: 'One longer document with everything: every project, role and achievement, each with its best bullet. You never send it. You copy from it.' },
-        { title: '2. Highlight the advert', body: 'Mark the must-haves and the words the advert repeats. Njangi Pay says "learn quickly", "explain technical ideas", "JavaScript or Python", "stay calm when things break".' },
-        { title: '3. Match and reorder', body: 'Copy the master CV and move the bullets that match up to the top of each section. For Njangi Pay, the tracker and the phone-stall "explaining repairs" bullet go first. For the support role, the phone stall leads.' },
+        { title: '2. Highlight the advert', body: 'Mark the must-haves and the words the advert repeats. Penny Pay says "learn quickly", "explain technical ideas", "JavaScript or Python", "stay calm when things break".' },
+        { title: '3. Match and reorder', body: 'Copy the master CV and move the bullets that match up to the top of each section. For Penny Pay, the tracker and the phone-stall "explaining repairs" bullet go first. For the support role, the phone stall leads.' },
         { title: '4. Use their words, if they\'re true', body: 'If the advert says "customer support" and you wrote "helped customers", use "customer support" so the match is obvious, to people and to software. Never add a skill you don\'t have just because the advert mentions it.' },
       ],
     },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each role to the bullet Clinton should put first.',
         pairs: [
-          ['Njangi Pay graduate developer', 'Built the Njangi Tracker, used by 42 people'],
+          ['Penny Pay graduate developer', 'Built the Club Tracker, used by 42 people'],
           ['Telecom customer support', 'Diagnosed faults and explained repairs to customers'],
           ['Data internship', 'Tracked meet-up attendance and found which topics drew the most people'],
         ],

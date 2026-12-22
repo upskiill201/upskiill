@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: 'Do your homework',
   marker: 'Interview card v2',
-  story: 'Mtaa Labs interview tomorrow at 10. Ada asks what the company does. Remi realises he\'s never opened their app.',
+  story: 'Block Labs interview tomorrow at 10. Ada asks what the company does. Remi realises he\'s never opened their app.',
   goal: 'Research a company in an hour, answer "why us?" specifically, decode the job ad, set up for video and bring good questions.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

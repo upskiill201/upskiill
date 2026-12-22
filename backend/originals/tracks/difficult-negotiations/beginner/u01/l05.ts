@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A quote of £48,000 and an offer of £28,000. The offer is what percent of the quote? (Round to the nearest whole number.)',
+        prompt: 'A quote of $48,000 and an offer of $28,000. The offer is what percent of the quote? (Round to the nearest whole number.)',
         answers: ['58', '58%'],
         placeholder: 'A number',
       },

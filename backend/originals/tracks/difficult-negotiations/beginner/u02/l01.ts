@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The phone call',
-  summary: 'Wednesday, 2 p.m. UK time. Thirty minutes with Mr Pryce and Ms Okafor-Lane. Kavya keeps a tally on a sticky note. By the end, it has five marks on it.',
+  summary: 'Wednesday, 2 p.m. UK time. Thirty minutes with Mr Pryce and Ms Osborne-Lane. Kavya keeps a tally on a sticky note. By the end, it has five marks on it.',
   minutes: 11,
   outcomes: [
     'Notice several tactics used in one conversation',
@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thirty minutes, five marks',
       beats: [
-        { speaker: 'narrator', text: 'Arjun explains the quote. Mr Pryce breathes in sharply: "£48,000? For an app? Wow." Kavya makes a mark.' },
-        { speaker: 'narrator', text: 'Ms Okafor-Lane is warm: "I love your demo. I really want this to work. Pryce just has rules." Another mark.' },
-        { speaker: 'narrator', text: 'Pryce: "Our finance director won\'t sign above £30,000. I\'d love to help, but it\'s out of my hands." Mark.' },
+        { speaker: 'narrator', text: 'Arjun explains the quote. Mr Pryce breathes in sharply: "$48,000? For an app? Wow." Kavya makes a mark.' },
+        { speaker: 'narrator', text: 'Ms Osborne-Lane is warm: "I love your demo. I really want this to work. Pryce just has rules." Another mark.' },
+        { speaker: 'narrator', text: 'Pryce: "Our finance director won\'t sign above $30,000. I\'d love to help, but it\'s out of my hands." Mark.' },
         { speaker: 'narrator', text: '"And we need an answer by Friday. Three other agencies are very keen." Two more marks.' },
         { speaker: 'kavya', text: '(whispering) Five tactics in half an hour. I\'m almost impressed.' },
         { speaker: 'tey', text: 'This chapter: the classic tactics, how to spot each one, and a calm answer for each.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
         prompt: 'How should Arjun end the call?',
         options: [
           { text: '"Thank you both. Let me look at what\'s possible and send you options by Thursday."', outcome: 'Good. He doesn\'t accept anything under pressure, and sets his own next step.', best: true },
-          { text: '"OK, £30,000 then, before Friday."', outcome: 'Five tactics, five wins for them. He\'s below his walk-away.' },
+          { text: '"OK, $30,000 then, before Friday."', outcome: 'Five tactics, five wins for them. He\'s below his walk-away.' },
           { text: '"I know exactly what you\'re doing, and it won\'t work."', outcome: 'True, but it embarrasses them and turns the call into a fight.' },
         ],
       },
@@ -51,9 +51,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the line to the tactic.',
         pairs: [
-          ['"£48,000? Wow."', 'The flinch'],
+          ['"$48,000? Wow."', 'The flinch'],
           ['"I love your demo. Pryce just has rules."', 'Good cop'],
-          ['"Finance won\'t sign above £30,000."', 'Higher authority'],
+          ['"Finance won\'t sign above $30,000."', 'Higher authority'],
           ['"Answer by Friday."', 'Deadline'],
           ['"Three other agencies are keen."', 'Competition'],
         ],
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         groups: ['Good', 'Poor'],
         items: [
           { text: '"I\'ll send options by Thursday."', group: 0 },
-          { text: '"OK, £30,000 then."', group: 1 },
+          { text: '"OK, $30,000 then."', group: 1 },
           { text: '"Thank you both for your time."', group: 0 },
           { text: '"I know what you\'re doing."', group: 1 },
         ],
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'joel',
-        message: 'Ms Okafor-Lane is lovely. Maybe she\'ll get us a better deal?',
+        message: 'Ms Osborne-Lane is lovely. Maybe she\'ll get us a better deal?',
         prompt: "Kavya's best reply?",
         options: [
           { text: 'Yes, trust her completely.', why: 'Warmth can be part of the routine.' },
@@ -100,8 +100,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Pryce says finance won\'t go above £30,000. Arjun\'s walk-away is £36,000. How far below, in pounds?',
-        answers: ['6000', '6,000', '£6,000'],
+        prompt: 'Pryce says finance won\'t go above $30,000. Arjun\'s walk-away is $36,000. How far below, in dollars?',
+        answers: ['6000', '6,000', '$6,000'],
         placeholder: 'A number',
       },
       {
@@ -118,9 +118,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Joel\'s call notes treats a tactic as a fact?',
         lines: [
-          'Pryce flinched at £48,000.',
-          'Okafor-Lane loved the demo.',
-          'So £48,000 must be far too high.',
+          'Pryce flinched at $48,000.',
+          'Osborne-Lane loved the demo.',
+          'So $48,000 must be far too high.',
           'They want an answer by Friday.',
         ],
         bug: 2,

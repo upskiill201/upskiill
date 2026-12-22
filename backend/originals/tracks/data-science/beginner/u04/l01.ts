@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 1. Story: Emeka holds the email; the slowest deliveries are Fridays and Saturdays. sort_values(). */
+/** Chapter 4 · Lesson 1. Story: Enzo holds the email; the slowest deliveries are Fridays and Saturdays. sort_values(). */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Slowest first',
-  summary: '2 weeks to Kamau. Emeka has held the email, for now. "You have until Friday." Zanele starts the week by sorting: the slowest deliveries first, the worst rates first. The top of every list says Friday or Saturday.',
+  summary: '2 weeks to Berg. Enzo has held the email, for now. "You have until Friday." Yuna starts the week by sorting: the slowest deliveries first, the worst rates first. The top of every list says Friday or Saturday.',
   minutes: 11,
   outcomes: [
     'Sort a table with sort_values()',
@@ -30,11 +30,11 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Announce that weekends are the problem.',
-            outcome: 'From three rows? Kamau would ask "how many is that?", and she\'d have to say three.',
+            outcome: 'From three rows? Berg would ask "how many is that?", and she\'d have to say three.',
           },
           {
-            text: 'Ignore it: Baraka is still the main suspect.',
-            outcome: 'Holding on to the first suspect is exactly how Emeka nearly emailed HR.',
+            text: 'Ignore it: Benito is still the main suspect.',
+            outcome: 'Holding on to the first suspect is exactly how Enzo nearly emailed HR.',
           },
         ],
       },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\nprint(df.sort_values("distance_km", ascending=False).head(1)[["delivery_id", "driver", "distance_km"]])\n',
         hint: 'Sort, .head(1), then pick the columns you want with [["delivery_id", "driver", "distance_km"]].',
         checks: [
-          { message: 'Show Auma', outputIncludes: 'Auma' },
+          { message: 'Show Anna', outputIncludes: 'Anna' },
           { message: 'Show 495 km', outputIncludes: '495' },
         ],
       },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'The top 3 slowest are Friday or Saturday', group: 1 },
           { text: 'Saturday: 54 of 62 late', group: 0 },
-          { text: 'Emeka remembers a bad Saturday', group: 1 },
+          { text: 'Enzo remembers a bad Saturday', group: 1 },
           { text: 'Friday: 32 of 68 late', group: 0 },
         ],
       },
@@ -113,8 +113,8 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nprint(df.groupby("driver")["is_late"].mean().sort_values(ascending=False).round(2))\n',
         hint: 'Add .sort_values(ascending=False) after .mean().',
         checks: [
-          { message: 'Show Baraka 0.6', outputIncludes: 'Baraka 0.6' },
-          { message: 'Show Juma 0.2', outputIncludes: 'Juma 0.2' },
+          { message: 'Show Benito 0.6', outputIncludes: 'Benito 0.6' },
+          { message: 'Show Juan 0.2', outputIncludes: 'Juan 0.2' },
           { message: 'Use sort_values', codeIncludes: 'sort_values(' },
         ],
       },
@@ -122,11 +122,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emeka',
         message: 'You have until Friday. Then I need an answer for the depot managers.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
-          { text: 'I need a month.', why: 'Kamau is in two weeks. Friday is fair.' },
-          { text: 'It\'s definitely not Baraka.', why: 'She doesn\'t know that yet.' },
-          { text: 'Friday works. And if the answer isn\'t Baraka, I\'ll show you exactly why.' },
+          { text: 'I need a month.', why: 'Berg is in two weeks. Friday is fair.' },
+          { text: 'It\'s definitely not Benito.', why: 'She doesn\'t know that yet.' },
+          { text: 'Friday works. And if the answer isn\'t Benito, I\'ll show you exactly why.' },
         ],
         answer: 2,
       },

@@ -21,8 +21,8 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Fit on training weeks', body: 'The model finds slope 0.724 and intercept -3.984.', code: 'model = LinearRegression()\nmodel.fit(train[["open_hours"]], train["bookings"])', language: 'python' },
         { title: '2. Predict the test weeks', body: 'One prediction for each of the 96 test weeks.', code: 'pred = model.predict(test[["open_hours"]])', language: 'python' },
-        { title: '3. Score once', body: 'scikit-learn has MAE built in. Test MAE: 3.77, a hair better than Halima\'s pencil line (3.8).', code: 'from sklearn.metrics import mean_absolute_error\nmean_absolute_error(test["bookings"], pred)', language: 'python' },
-        { title: '4. Predict one new week', body: 'Yaba plans 50 hours next week. Give predict a one-row table.', code: 'week = pd.DataFrame({"open_hours": [50]})\nmodel.predict(week)', language: 'python' },
+        { title: '3. Score once', body: 'scikit-learn has MAE built in. Test MAE: 3.77, a hair better than Yasmin\'s pencil line (3.8).', code: 'from sklearn.metrics import mean_absolute_error\nmean_absolute_error(test["bookings"], pred)', language: 'python' },
+        { title: '4. Predict one new week', body: 'York plans 50 hours next week. Give predict a one-row table.', code: 'week = pd.DataFrame({"open_hours": [50]})\nmodel.predict(week)', language: 'python' },
         { title: '5. Read the answer', body: '32.2 bookings. The model only knows hours, so treat it as "about 32, give or take 4".' },
         { title: '6. The pattern', body: 'Create, fit on train, predict on test, score once. Every model from here on uses exactly these steps.' },
       ],
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The full pattern',
       caption: 'Fit, predict, score, forecast.',
-      code: SK_BASE + '\nmodel = LinearRegression()\nmodel.fit(train[["open_hours"]], train["bookings"])\npred = model.predict(test[["open_hours"]])\nprint("Test MAE:", round(mean_absolute_error(test["bookings"], pred), 2))\n\nweek = pd.DataFrame({"open_hours": [50]})\nprint("Yaba at 50 hours:", round(model.predict(week)[0], 1))\n',
+      code: SK_BASE + '\nmodel = LinearRegression()\nmodel.fit(train[["open_hours"]], train["bookings"])\npred = model.predict(test[["open_hours"]])\nprint("Test MAE:", round(mean_absolute_error(test["bookings"], pred), 2))\n\nweek = pd.DataFrame({"open_hours": [50]})\nprint("York at 50 hours:", round(model.predict(week)[0], 1))\n',
       challenge: 'What does the model predict for a 30-hour week?',
     },
   ],
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Predict Yaba\'s bookings for a 50-hour week and print it, rounded to 1 place',
+        prompt: 'Predict York\'s bookings for a 50-hour week and print it, rounded to 1 place',
         starter: SK_BASE + FIT + 'week = pd.DataFrame({"open_hours": [50]})\n',
         solution: SK_BASE + FIT + 'week = pd.DataFrame({"open_hours": [50]})\nprint(round(model.predict(week)[0], 1))\n',
         hint: 'model.predict(week)[0]',
@@ -74,15 +74,15 @@ const lesson: OriginalLesson = {
         prompt: 'Match the forecast to its test MAE.',
         pairs: [
           ['Training average', '5.3'],
-          ['Halima\'s pencil line', '3.8'],
+          ['Yasmin\'s pencil line', '3.8'],
           ['scikit-learn\'s line', '3.77'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'folake',
-        message: 'So Yaba will get exactly 32.2 patients next week?',
-        prompt: 'Halima\'s best reply?',
+        message: 'So York will get exactly 32.2 patients next week?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Exactly 32.2.', why: 'There\'s no 0.2 of a patient, and the MAE is about 4.' },
           { text: 'We can\'t say anything.', why: 'We can: about 32, give or take 4.' },

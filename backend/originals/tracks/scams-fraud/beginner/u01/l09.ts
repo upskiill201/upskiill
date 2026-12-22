@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Grace\'s scam file v1',
-      text: 'CASE 1: "Hi Mum". Date: Tuesday, 11:42 a.m. Channel: messaging app, unknown number. Mask: Jayden. Ask: £480 to a stranger\'s account, "before 12". Recipe: urgency yes, familiarity yes, emotion yes (worry), secrecy yes ("can\'t call"). What nearly worked: busy, between sessions, sounded like him. What stopped it: called his saved number. Outcome: £0 lost. Reported: number blocked and reported. Lesson: verify through a channel I already have. NEW HOUSE RULES: family safe word agreed offline. Stop, challenge, protect on a sticky note.',
+      text: 'CASE 1: "Hi Mum". Date: Tuesday, 11:42 a.m. Channel: messaging app, unknown number. Mask: Jayden. Ask: $480 to a stranger\'s account, "before 12". Recipe: urgency yes, familiarity yes, emotion yes (worry), secrecy yes ("can\'t call"). What nearly worked: busy, between sessions, sounded like him. What stopped it: called his saved number. Outcome: $0 lost. Reported: number blocked and reported. Lesson: verify through a channel I already have. NEW HOUSE RULES: family safe word agreed offline. Stop, challenge, protect on a sticky note.',
       hotspots: [
         { phrase: 'Channel: messaging app, unknown number', note: 'The first red flag: the channel itself was new.' },
         { phrase: 'Mask: Jayden', note: 'Who they pretended to be. Grace will track masks across cases.' },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Channel', 'Messaging app, unknown number'],
           ['Mask', 'Jayden'],
-          ['Ask', '£480 to a stranger\'s account'],
+          ['Ask', '$480 to a stranger\'s account'],
           ['What stopped it', 'Called his saved number'],
         ],
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line on a copy of case 1 is wrong?',
         lines: [
-          'Outcome: £0 lost.',
+          'Outcome: $0 lost.',
           'What stopped it: called his saved number.',
           'What stopped it: replied to the new number to check.',
         ],

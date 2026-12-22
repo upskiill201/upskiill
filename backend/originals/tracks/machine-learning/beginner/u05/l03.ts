@@ -5,7 +5,7 @@ import { BASE } from './code';
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Slope and starting point',
-  summary: 'Every straight line is just two numbers: how steeply it rises, and where it starts. Once you can read them, a line stops being a drawing and becomes a sentence Folake can use: "each extra hour brings about 0.7 bookings".',
+  summary: 'Every straight line is just two numbers: how steeply it rises, and where it starts. Once you can read them, a line stops being a drawing and becomes a sentence Freya can use: "each extra hour brings about 0.7 bookings".',
   minutes: 11,
   outcomes: [
     'Name the slope and the starting point (intercept) of a line',
@@ -93,8 +93,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'folake',
-        message: 'If Yaba opens 10 more hours a week, what do we get?',
-        prompt: 'Halima\'s best reply?',
+        message: 'If York opens 10 more hours a week, what do we get?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: '10 more.', why: 'The slope is 0.7 per hour, so about 7.' },
           { text: 'About 7 more bookings a week, if the pattern from last year holds.' },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which sentence would help Folake most?',
+        prompt: 'Which sentence would help Freya most?',
         options: [
           { text: '"The intercept is -3."', why: 'True, but not useful for a decision.' },
           { text: '"The line is straight."', why: 'True, and tells her nothing.' },

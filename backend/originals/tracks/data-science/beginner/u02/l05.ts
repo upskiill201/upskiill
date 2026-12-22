@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: 394 rows',
-  summary: '4 weeks to Kamau. Wednesday. Zanele\'s cleaning log has two lines so far: "8 duplicates removed. 6 rows with no arrival dropped." 408 rows became 394. Quick check before the strange spellings.',
+  summary: '4 weeks to Berg. Wednesday. Yuna\'s cleaning log has two lines so far: "8 duplicates removed. 6 rows with no arrival dropped." 408 rows became 394. Quick check before the strange spellings.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Health-check, de-duplicate and handle blanks without notes', 'Explain each cleaning choice'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Wednesday, 11:20 a.m.',
       beats: [
-        { speaker: 'narrator', text: 'Zanele\'s cleaning log, pinned under the countdown: "1. 8 duplicates removed (system saved twice). 2. 6 rows with no arrival dropped (no pattern; paper sheets requested)."' },
+        { speaker: 'narrator', text: 'Yuna\'s cleaning log, pinned under the countdown: "1. 8 duplicates removed (system saved twice). 2. 6 rows with no arrival dropped (no pattern; paper sheets requested)."' },
         { speaker: 'felix', text: 'You wrote down what I broke. That\'s... actually useful. Nobody\'s ever done that.' },
       ],
     },
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why does Zanele keep raw untouched?',
+        prompt: 'Why does Yuna keep raw untouched?',
         options: [
           { text: 'pandas can\'t change it', why: 'It can. She chooses not to.' },
           { text: 'It\'s faster', why: 'It\'s about evidence, not speed.' },
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'You wrote down what I broke. Isn\'t that a bit... public?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Yes, everyone should know.', why: 'The log is about the data, not about blaming Felix.' },
           { text: 'It\'s about the data, not you. Every export has issues. The log means nobody has to guess what changed.' },

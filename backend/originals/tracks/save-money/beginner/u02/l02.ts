@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Subscriptions and bundles',
-  summary: 'A music app, night-data add-ons and call credit: GH₵80 a month Kofi never chose on purpose. Subscriptions and bundles are built to be forgotten. Here\'s how to find them and decide.',
+  summary: 'A music app, night-data add-ons and call credit: $80 a month Niko never chose on purpose. Subscriptions and bundles are built to be forgotten. Here\'s how to find them and decide.',
   minutes: 11,
   outcomes: [
     'Find every recurring payment',
@@ -18,18 +18,18 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Find them all.</strong> Search your history for anything that repeats on the same day each month: apps, streaming, data add-ons, "auto-renew" bundles, gym or club fees. Also check your phone\'s subscription settings and any card or wallet you\'ve linked to apps.</p><p>Kofi\'s three: music app GH₵25, night-data add-ons GH₵30, call credit GH₵25.</p>',
+      html: '<p><strong>Find them all.</strong> Search your history for anything that repeats on the same day each month: apps, streaming, data add-ons, "auto-renew" bundles, gym or club fees. Also check your phone\'s subscription settings and any card or wallet you\'ve linked to apps.</p><p>Niko\'s three: music app $25, night-data add-ons $30, call credit $25.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Decide: keep, swap or cancel.</strong></p><ul><li><strong>Keep</strong> if you use it weekly and it\'s worth the monthly price.</li><li><strong>Swap</strong> if there\'s a cheaper way to get the same thing: Kofi calls over data on Wi-Fi instead of buying call credit.</li><li><strong>Cancel</strong> if you haven\'t used it in a month.</li></ul><p><strong>Bundles:</strong> a bigger bundle is only cheaper if you use most of it. Check what you <em>actually</em> used last month, not what you might use.</p>',
+      html: '<p><strong>Decide: keep, swap or cancel.</strong></p><ul><li><strong>Keep</strong> if you use it weekly and it\'s worth the monthly price.</li><li><strong>Swap</strong> if there\'s a cheaper way to get the same thing: Niko calls over data on Wi-Fi instead of buying call credit.</li><li><strong>Cancel</strong> if you haven\'t used it in a month.</li></ul><p><strong>Bundles:</strong> a bigger bundle is only cheaper if you use most of it. Check what you <em>actually</em> used last month, not what you might use.</p>',
     },
     {
       kind: 'check',
-      question: 'Kofi\'s night-data add-on: GH₵30 a month, used twice last month. Keep, swap or cancel?',
+      question: 'Niko\'s night-data add-on: $30 a month, used twice last month. Keep, swap or cancel?',
       options: ['Cancel: hardly used, and campus Wi-Fi covers nights', 'Keep: it might be useful', 'Buy a bigger one'],
       answer: 0,
-      explanation: 'Twice in a month isn\'t worth GH₵30. Wi-Fi does the same job.',
+      explanation: 'Twice in a month isn\'t worth $30. Wi-Fi does the same job.',
     },
     {
       kind: 'callout',
@@ -38,12 +38,12 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s automatic payments.',
+    scenario: 'Niko\'s automatic payments.',
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Music app GH₵25 + night data GH₵30 + call credit GH₵25. Monthly total?',
-        answers: ['80', 'GH₵80', '80 cedis'],
+        prompt: 'Music app $25 + night data $30 + call credit $25. Monthly total?',
+        answers: ['80', '$80'],
         placeholder: 'A number',
       },
       {
@@ -71,9 +71,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'I\'ll keep my three streaming apps. I might watch something someday.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'Good plan.', why: '"Someday" is how GH₵25 a month disappears for a year.' },
+          { text: 'Good plan.', why: '"Someday" is how $25 a month disappears for a year.' },
           { text: 'Which did you open this month? Keep that one. Cancel the others; you can rejoin any time.' },
           { text: 'Streaming is a waste.', why: 'Not if you use it. Paying for three you don\'t use is.' },
         ],
@@ -97,11 +97,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Bundle A: 5 GB for GH₵50. Bundle B: 12 GB for GH₵90. Kofi used 4 GB last month. Which is better value for him?',
+        prompt: 'Bundle A: 5 GB for $50. Bundle B: 12 GB for $90. Niko used 4 GB last month. Which is better value for him?',
         options: [
-          { text: 'Bundle B, more GB per cedi', why: 'Only if he\'d use it. He used 4 GB.' },
+          { text: 'Bundle B, more GB per dollar', why: 'Only if he\'d use it. He used 4 GB.' },
           { text: 'Bundle A' },
-          { text: 'Both the same', why: 'He\'d pay GH₵40 more for data he won\'t use.' },
+          { text: 'Both the same', why: 'He\'d pay $40 more for data he won\'t use.' },
         ],
         answer: 1,
       },
@@ -119,8 +119,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi cancels the music app and night data, and swaps call credit. Monthly saving if all three go?',
-        answers: ['80', 'GH₵80', '80 cedis'],
+        prompt: 'Niko cancels the music app and night data, and swaps call credit. Monthly saving if all three go?',
+        answers: ['80', '$80'],
         placeholder: 'A number',
       },
       {

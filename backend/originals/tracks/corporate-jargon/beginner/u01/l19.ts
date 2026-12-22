@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         },
         {
           title: 'What I FOUND',
-          body: 'Swap "moved the needle" for the number. "We paid Swift Freight twice for four deliveries: KSh 186,000. Finance is claiming it back."',
+          body: 'Swap "moved the needle" for the number. "We paid Swift Freight twice for four deliveries: $1,860. Finance is claiming it back."',
         },
         {
           title: 'What happens NEXT',
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Plain English',
-        text: 'This week I cleaned up the supplier list and checked three suppliers in detail. I found we paid Swift Freight twice for four deliveries: KSh 186,000, which Finance is claiming back. Next, Felix is checking why the system allowed it, and I\'ll send Brian a summary on Monday. I need access to the invoice system to finish it.',
+        text: 'This week I cleaned up the supplier list and checked three suppliers in detail. I found we paid Swift Freight twice for four deliveries: $1,860, which Finance is claiming back. Next, Felix is checking why the system allowed it, and I\'ll send Brian a summary on Monday. I need access to the invoice system to finish it.',
       },
       notes: [
         'Did: real actions instead of "hit the ground running" and "deep dive".',
@@ -92,13 +92,13 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Massively moved the needle"', why: 'Bigger words, still no fact.' },
           { text: 'Nothing, delete it', why: 'The result is the most important part. Keep it, as a fact.' },
-          { text: 'The actual result: a double payment of KSh 186,000' },
+          { text: 'The actual result: a double payment of $1,860' },
         ],
         answer: 2,
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s update. Which sentence needs translating?',
+        prompt: 'Yuna\'s update. Which sentence needs translating?',
         lines: [
           'This week I built the courier cost spreadsheet.',
           'It shows prices went up 15% since June.',
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which update should Remi send Ada?',
         options: [
           { text: 'Hit the ground running, deep dive, moved the needle, aligned. Circle back soon.', why: 'Ada will reply with a laughing voice note and the word "translation??".' },
-          { text: 'Cleaned the supplier list, checked 3 suppliers, found a KSh 186,000 double payment. Next: summary Monday. Need: invoice system access.' },
+          { text: 'Cleaned the supplier list, checked 3 suppliers, found a $1,860 double payment. Next: summary Monday. Need: invoice system access.' },
           { text: 'It went well.', why: 'Ada can\'t help with that. Neither could Brian.' },
         ],
         answer: 1,

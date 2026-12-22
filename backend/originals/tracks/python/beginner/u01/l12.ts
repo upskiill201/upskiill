@@ -84,21 +84,21 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which version is more readable?',
         options: [
-          { text: 'print(20000*10)', why: 'Works, but a reader has no idea what the numbers mean.' },
-          { text: '# Each member pays 20000\nprint("Pot:", 20000 * 10)' },
-          { text: 'print( 20000*10 )#x', why: 'Odd spacing and a meaningless comment.' },
+          { text: 'print(200*10)', why: 'Works, but a reader has no idea what the numbers mean.' },
+          { text: '# Each member pays 200\nprint("Pot:", 200 * 10)' },
+          { text: 'print( 200*10 )#x', why: 'Odd spacing and a meaningless comment.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
         prompt: 'Make this code readable',
-        starter: 'print(15000*12)\n',
-        solution: '# Each of the 12 members pays 15000\nprint("Pot:", 15000 * 12)\n',
+        starter: 'print(150*12)\n',
+        solution: '# Each of the 12 members pays 150\nprint("Pot:", 150 * 12)\n',
         hint: 'Add a comment saying what the numbers are, and a label in the print.',
         checks: [
           { message: 'Add a comment explaining the numbers', codeIncludes: '#' },
-          { message: 'Print a label before the number, like Pot: 180000', outputIncludes: ': 180000' },
+          { message: 'Print a label before the number, like Pot: 1800', outputIncludes: ': 1800' },
         ],
       },
       {

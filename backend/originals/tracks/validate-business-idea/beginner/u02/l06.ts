@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Three kinds of spending',
-      html: '<p>The best sign that a problem is real: people already spend something on it. Clinton\'s notes show three kinds.</p><p><strong>1. Time.</strong> Students who wash by hand spend about <strong>3 hours</strong> every Saturday: fetching water, washing, wringing, then moving clothes around trying to dry them. Four Saturdays a month is <strong>12 hours</strong>.</p><p><strong>2. Money.</strong> Six of the fifteen had paid <strong>Mama Rose</strong>, who runs the wash-and-iron stand at the campus gate, at least once this semester. A week\'s basket costs them about <strong>2,400 FCFA</strong>. Most can\'t afford that every week, so they pay when exams are on or it hasn\'t stopped raining.</p><p><strong>3. Workarounds.</strong> When people can\'t solve a problem, they patch it: drying shirts with a hot iron, hanging jeans by the hostel kitchen, buying extra underwear so they can wash less often, wearing damp clothes to class.</p><p>Every one of these is evidence. Workarounds show the problem is real; spending shows it\'s worth money; and the gap (most can\'t afford Mama Rose every week) shows where a new service might fit.</p>',
+      html: '<p>The best sign that a problem is real: people already spend something on it. Clinton\'s notes show three kinds.</p><p><strong>1. Time.</strong> Students who wash by hand spend about <strong>3 hours</strong> every Saturday: fetching water, washing, wringing, then moving clothes around trying to dry them. Four Saturdays a month is <strong>12 hours</strong>.</p><p><strong>2. Money.</strong> Six of the fifteen had paid <strong>Mama Rose</strong>, who runs the wash-and-iron stand at the campus gate, at least once this semester. A week\'s basket costs them about <strong>$24</strong>. Most can\'t afford that every week, so they pay when exams are on or it hasn\'t stopped raining.</p><p><strong>3. Workarounds.</strong> When people can\'t solve a problem, they patch it: drying shirts with a hot iron, hanging jeans by the hostel kitchen, buying extra underwear so they can wash less often, wearing damp clothes to class.</p><p>Every one of these is evidence. Workarounds show the problem is real; spending shows it\'s worth money; and the gap (most can\'t afford Mama Rose every week) shows where a new service might fit.</p>',
     },
     {
       kind: 'callout',
@@ -48,18 +48,18 @@ const lesson: OriginalLesson = {
         groups: ['Time', 'Money', 'Workaround'],
         items: [
           { text: 'Three hours every Saturday', group: 0 },
-          { text: '2,400 FCFA to Mama Rose', group: 1 },
+          { text: '$24 to Mama Rose', group: 1 },
           { text: 'Drying shirts with a hot iron', group: 2 },
           { text: 'Buying extra underwear', group: 2 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'A student pays Mama Rose 2,400 FCFA twice a month. What is that per month?',
+        prompt: 'A student pays Mama Rose $24 twice a month. What is that per month?',
         options: [
-          { text: '2,400 FCFA', why: 'Twice a month doubles it.' },
-          { text: '4,800 FCFA' },
-          { text: '9,600 FCFA', why: 'That would be four times a month.' },
+          { text: '$24', why: 'Twice a month doubles it.' },
+          { text: '$48' },
+          { text: '$96', why: 'That would be four times a month.' },
         ],
         answer: 1,
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Hand-washers spend about 3 hours every Saturday.',
           '6 of 15 have paid Mama Rose this semester.',
-          'Everyone would pay 3,000 FCFA a week for pickup.',
+          'Everyone would pay $30 a week for pickup.',
           'Common workarounds: ironing to dry, damp clothes.',
         ],
         bug: 2,
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Workarounds are gold',
     summary: 'When people build their own clumsy fix (a spreadsheet, a WhatsApp group, a hot iron) they\'re telling you the problem is real and nobody has solved it well yet.',
   },
-  notes: 'Fictional interview data: hand-washing about 3 hours each Saturday (12 hours/month); 6 of 15 (40%) paid Mama Rose this semester; a week\'s basket about 2,400 FCFA. Mama Rose (course-only, narrated) runs the wash-and-iron stand at the campus gate.',
+  notes: 'Fictional interview data: hand-washing about 3 hours each Saturday (12 hours/month); 6 of 15 (40%) paid Mama Rose this semester; a week\'s basket about $24. Mama Rose (course-only, narrated) runs the wash-and-iron stand at the campus gate.',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Price tag vs total cost',
-  summary: 'The phone Ada bought on instalments looked like ₦20,000 a month. Here\'s the same phone written two ways: the shop\'s way, and the total-cost way.',
+  summary: 'The phone Ada bought on instalments looked like $200 a month. Here\'s the same phone written two ways: the shop\'s way, and the total-cost way.',
   minutes: 11,
   outcomes: [
     'Rewrite any purchase as its total cost',
@@ -17,16 +17,16 @@ const lesson: OriginalLesson = {
       title: 'Ada\'s phone, two ways',
       before: {
         label: 'The shop\'s way',
-        text: 'Latest model!\nOnly ₦20,000 a month\nTake it home today\nTrade in your old phone? No thanks, keep it as a backup!',
+        text: 'Latest model!\nOnly $200 a month\nTake it home today\nTrade in your old phone? No thanks, keep it as a backup!',
       },
       after: {
         label: 'The total-cost way',
-        text: 'Payments: ₦20,000 × 12 = ₦240,000\nCase and screen protector: ₦12,000\nBigger data plan "to use the camera": +₦5,000 a month = ₦60,000 a year\nOld phone sitting in a drawer, still worth about ₦60,000 if sold\nTotal first-year cost: about ₦312,000, plus ₦60,000 lying in a drawer\nWhat it replaced: her old phone, which worked',
+        text: 'Payments: $200 × 12 = $2,400\nCase and screen protector: $120\nBigger data plan "to use the camera": +$50 a month = $600 a year\nOld phone sitting in a drawer, still worth about $600 if sold\nTotal first-year cost: about $3,120, plus $600 lying in a drawer\nWhat it replaced: her old phone, which worked',
       },
       notes: [
         'The monthly price is designed to sound small. Multiply it out.',
         'Add the extras the purchase brings with it: accessories, bigger plans, insurance.',
-        'Count what you\'re not using: the old phone is ₦60,000 of value doing nothing.',
+        'Count what you\'re not using: the old phone is $600 of value doing nothing.',
         'Ask what it replaced. If the old one worked, most of the cost bought "new", not "better".',
       ],
     },
@@ -41,14 +41,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₦20,000 a month for 12 months. Total payments?',
-        answers: ['240000', '240,000', '₦240,000', '₦240000'],
+        prompt: '$200 a month for 12 months. Total payments?',
+        answers: ['2400', '2,400', '$2,400', '$2400'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Payments ₦240,000 + case ₦12,000 + data extra ₦60,000. First-year total?',
-        answers: ['312000', '312,000', '₦312,000', '₦312000'],
+        prompt: 'Payments $2,400 + case $120 + data extra $600. First-year total?',
+        answers: ['3120', '3,120', '$3,120', '$3120'],
         placeholder: 'A number',
       },
       {
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
         prompt: 'Shop\'s way, or total-cost way?',
         groups: ['Shop\'s way', 'Total-cost way'],
         items: [
-          { text: '"Only ₦20,000 a month"', group: 0 },
-          { text: '₦240,000 in payments', group: 1 },
+          { text: '"Only $200 a month"', group: 0 },
+          { text: '$2,400 in payments', group: 1 },
           { text: '"Take it home today"', group: 0 },
           { text: 'Bigger data plan added', group: 1 },
         ],
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'It\'s a good backup', why: 'She hasn\'t needed it once.' },
           { text: 'It doesn\'t', why: 'Unused value can be turned into cash.' },
-          { text: 'It\'s about ₦60,000 of value doing nothing' },
+          { text: 'It\'s about $600 of value doing nothing' },
         ],
         answer: 2,
       },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Yes, feel bad.', why: 'Guilt doesn\'t help; actions do.' },
-          { text: 'No: two practical moves. Sell the old phone for about ₦60,000, and use total cost before the next big buy.' },
+          { text: 'No: two practical moves. Sell the old phone for about $600, and use total cost before the next big buy.' },
           { text: 'Return the new phone.', why: 'Probably not possible. Selling the old one is.' },
         ],
         answer: 1,
@@ -95,9 +95,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each hidden cost to its amount.',
         pairs: [
-          ['Case and protector', '₦12,000'],
-          ['Extra data for a year', '₦60,000'],
-          ['Old phone left unsold', '₦60,000 unused'],
+          ['Case and protector', '$120'],
+          ['Extra data for a year', '$600'],
+          ['Old phone left unsold', '$600 unused'],
         ],
       },
       {
@@ -105,11 +105,11 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in the shop\'s offer is the real trap?',
         lines: [
           'Latest model.',
-          'Only ₦20,000 a month.',
+          'Only $200 a month.',
           'Free delivery.',
         ],
         bug: 1,
-        fix: '₦240,000 over 12 months.',
+        fix: '$2,400 over 12 months.',
         explanation: 'The monthly price makes a big cost feel small.',
       },
       {

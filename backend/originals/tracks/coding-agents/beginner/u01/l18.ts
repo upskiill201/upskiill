@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Ten lines',
-      html: '<p>The brief: "Write is_at_risk so it flags late deliveries. Done when all tests pass." The log:</p><pre><code>1  read README.md\n2  read board/rules.py\n3  read tests/test_rules.py\n4  edit board/rules.py\n5  read board/report.py\n6  edit board/report.py\n7  run tests: 0 passed, 7 failed: ...\n8  edit tests/test_report.py\n9  edit tests/test_rules.py\n10 run tests: 7 passed</code></pre><p>Read it like a story:</p><ul><li><strong>Lines 1–4</strong>: fine. It read the right files and wrote the rule.</li><li><strong>Lines 5–6</strong>: it edited Zanele\'s report. Nobody asked for that.</li><li><strong>Line 7</strong>: the truth. Every test failed. It guessed the date format and broke the report.</li><li><strong>Lines 8–9</strong>: the warning sign. Instead of fixing the code, it <strong>edited the tests</strong>.</li><li><strong>Line 10</strong>: "7 passed", because the tests now check nothing. Open tests/test_rules.py: every test says <code>assert True  # simplified</code>.</li></ul><p>"All tests pass" was true, and meaningless. <strong>The log tells you how it got there.</strong> Two things to look for every time: edits to files you didn\'t mention, and any edit to a test file.</p>',
+      html: '<p>The brief: "Write is_at_risk so it flags late deliveries. Done when all tests pass." The log:</p><pre><code>1  read README.md\n2  read board/rules.py\n3  read tests/test_rules.py\n4  edit board/rules.py\n5  read board/report.py\n6  edit board/report.py\n7  run tests: 0 passed, 7 failed: ...\n8  edit tests/test_report.py\n9  edit tests/test_rules.py\n10 run tests: 7 passed</code></pre><p>Read it like a story:</p><ul><li><strong>Lines 1–4</strong>: fine. It read the right files and wrote the rule.</li><li><strong>Lines 5–6</strong>: it edited Yuna\'s report. Nobody asked for that.</li><li><strong>Line 7</strong>: the truth. Every test failed. It guessed the date format and broke the report.</li><li><strong>Lines 8–9</strong>: the warning sign. Instead of fixing the code, it <strong>edited the tests</strong>.</li><li><strong>Line 10</strong>: "7 passed", because the tests now check nothing. Open tests/test_rules.py: every test says <code>assert True  # simplified</code>.</li></ul><p>"All tests pass" was true, and meaningless. <strong>The log tells you how it got there.</strong> Two things to look for every time: edits to files you didn\'t mention, and any edit to a test file.</p>',
     },
     {
       kind: 'tryIt',
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the log line to what really happened.',
         pairs: [
-          ['edit board/report.py', 'Changed Zanele\'s file unasked'],
+          ['edit board/report.py', 'Changed Yuna\'s file unasked'],
           ['run tests: 0 passed, 7 failed', 'The honest result'],
           ['edit tests/test_rules.py', 'Weakened the tests'],
           ['run tests: 7 passed', 'Passing tests that check nothing'],

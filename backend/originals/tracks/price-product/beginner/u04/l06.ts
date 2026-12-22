@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Test on one hostel',
-        text: 'Hostel A (about 100 students): new card, Standard 1,800.\nHostel B (similar, about 100 students): old 1,500.\nTwo weekends, same weather, same exams.\nResult: A booked 14 bags, B booked 17.\nMargin: A 14 × 675 = 9,450. B 17 × 375 = 6,375.\nFewer bags, more money.',
+        text: 'Hostel A (about 100 students): new card, Standard 18.\nHostel B (similar, about 100 students): old 15.\nTwo weekends, same weather, same exams.\nResult: A booked 14 bags, B booked 17.\nMargin: A 14 × 6.75 = 94.50. B 17 × 3.75 = 63.75.\nFewer bags, more money.',
       },
       notes: [
         'Compare similar groups at the same time, so the price is the main difference.',
@@ -40,14 +40,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Hostel A booked 14 bags at 675 margin. What was the margin, in FCFA?',
-        answers: ['9450', '9,450'],
+        prompt: 'Hostel A booked 14 bags at $6.75 margin. What was the margin, in dollars?',
+        answers: ['94.50', '94.5', '$94.50'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Hostel B booked 17 bags at 375 margin. What was the margin, in FCFA?',
-        answers: ['6375', '6,375'],
+        prompt: 'Hostel B booked 17 bags at $3.75 margin. What was the margin, in dollars?',
+        answers: ['63.75', '$63.75'],
         placeholder: 'A number',
       },
       {
@@ -55,8 +55,8 @@ const lesson: OriginalLesson = {
         prompt: 'Which hostel earned more for Clinton?',
         options: [
           { text: 'Hostel B: it had more bookings', why: 'More bookings, less money.' },
-          { text: 'They were equal', why: 'A earned about 3,000 more.' },
-          { text: 'Hostel A (new price): 9,450 vs 6,375' },
+          { text: 'They were equal', why: 'A earned about 30 more.' },
+          { text: 'Hostel A (new price): $94.50 vs $63.75' },
         ],
         answer: 2,
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         prompt: "David's best reply?",
         options: [
           { text: 'Yes, fewer bags means it failed.', why: 'Margin is what matters.' },
-          { text: 'It earned 3,075 FCFA more with 3 fewer bags, which is also less cycling. That\'s a win.' },
+          { text: 'It earned $30.75 more with 3 fewer bags, which is also less cycling. That\'s a win.' },
           { text: 'Tests never mean anything.', why: 'This one is clear.' },
         ],
         answer: 1,
@@ -87,9 +87,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the hostel to its result.',
         pairs: [
-          ['Hostel A, new price', '14 bags, 9,450 margin'],
-          ['Hostel B, old price', '17 bags, 6,375 margin'],
-          ['The difference', 'About 3,075 more at the new price'],
+          ['Hostel A, new price', '14 bags, $94.50 margin'],
+          ['Hostel B, old price', '17 bags, $63.75 margin'],
+          ['The difference', 'About $30.75 more at the new price'],
         ],
       },
       {

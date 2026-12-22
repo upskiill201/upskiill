@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         lines: [
           'What happened and the fix (Ada, 5 min)',
           'Carmen\'s concerns (Carmen, 10 min)',
-          'Our new features roadmap (Tolu, 15 min)',
+          'Our new features roadmap (Toni, 15 min)',
           'Next update and owner (Ada, 5 min)',
         ],
         bug: 2,

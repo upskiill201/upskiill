@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         groups: ['Compete', 'Collaborate', 'Let it go'],
         items: [
           { text: 'A bug that books patients at the wrong surgery', group: 0 },
-          { text: 'Step 3 with Femi', group: 1 },
+          { text: 'Step 3 with Finn', group: 1 },
           { text: 'Who sits by the window', group: 2 },
           { text: 'A new team process with Priya', group: 1 },
         ],
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'grace',
-        message: 'Collaborating with Femi has stalled for an hour. Is it OK to compromise?',
+        message: 'Collaborating with Finn has stalled for an hour. Is it OK to compromise?',
         prompt: "Priya's best reply?",
         options: [
           { text: 'No, keep going for five more hours.', why: 'Stalling has a cost too.' },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Grace\'s triage is wrong?',
         lines: [
           'Wrong-surgery bug: compete, fix it now.',
-          'Step 3 with Femi: collaborate.',
+          'Step 3 with Finn: collaborate.',
           'Café choice: let it go.',
           'Jayden and the car: avoid, it\'s awkward.',
         ],

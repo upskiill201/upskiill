@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'WashDay price card v4, from 1 November',
-      text: 'Saver 1,400, Standard 1,800, Express 2,500, ironing +200, hill hostels +500 all year. Saturday Plan 6,400 a month. Regulars keep 1,600 until 30 November, then can join the Plan. New: a photo of your bag when we collect it. Tested in Hostel A first; announced two weeks ahead.',
+      text: 'Saver 14, Standard 18, Express 25, ironing +2, hill hostels +5 all year. Saturday Plan 64 a month. Regulars keep 16 until 30 November, then can join the Plan. New: a photo of your bag when we collect it. Tested in Hostel A first; announced two weeks ahead.',
       hotspots: [
-        { phrase: 'Standard 1,800', note: 'Covers Auntie Bih\'s 1,100 bags (margin 575) and pays Clinton fairly on Mama Rose bags (675).' },
-        { phrase: 'hill hostels +500 all year', note: 'Tied to the moto-taxi cost, the same in all weather: fair, unlike a storm surcharge.' },
-        { phrase: 'Regulars keep 1,600 until 30 November', note: 'Thanks to the ten regulars who made WashDay work. They feel the change last.' },
+        { phrase: 'Standard 18', note: 'Covers Aunt Bea\'s $11 bags (margin $5.75) and pays Clinton fairly on Mama Rose bags ($6.75).' },
+        { phrase: 'hill hostels +5 all year', note: 'Tied to the rideshare cost, the same in all weather: fair, unlike a storm surcharge.' },
+        { phrase: 'Regulars keep 16 until 30 November', note: 'Thanks to the ten regulars who made WashDay work. They feel the change last.' },
         { phrase: 'a photo of your bag when we collect it', note: 'Something better that arrives with the rise: no more worrying where the bag is.' },
-        { phrase: 'Tested in Hostel A first', note: '14 bags at the new price earned 9,450, against 6,375 from 17 bags at the old price.' },
+        { phrase: 'Tested in Hostel A first', note: '14 bags at the new price earned $94.50, against $63.75 from 17 bags at the old price.' },
       ],
     },
     {
@@ -37,9 +37,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the line to the evidence or reason behind it.',
         pairs: [
-          ['Standard 1,800', 'Pays Auntie Bih and Clinton fairly'],
-          ['Hill +500 all year', 'Real moto-taxi cost'],
-          ['Regulars at 1,600', 'Thanks for loyalty'],
+          ['Standard 18', 'Pays Aunt Bea and Clinton fairly'],
+          ['Hill +5 all year', 'Real rideshare cost'],
+          ['Regulars at 16', 'Thanks for loyalty'],
           ['Collection photo', 'Something better'],
         ],
       },
@@ -66,8 +66,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A regular on 1,600 in November. What margin does each of her bags earn (cost 1,125), in FCFA?',
-        answers: ['475'],
+        prompt: 'A regular on 16 in November. What margin does each of her bags earn (cost $11.25), in dollars?',
+        answers: ['4.75', '$4.75'],
         placeholder: 'A number',
       },
       {
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Nobody booked', why: '14 bags were booked.' },
           { text: 'Fewer bags but more margin at the new price' },
-          { text: 'The old price earned more', why: '9,450 vs 6,375.' },
+          { text: 'The old price earned more', why: '$94.50 vs $63.75.' },
         ],
         answer: 1,
       },
@@ -103,13 +103,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of the v4 announcement doesn\'t match the plan?',
         lines: [
-          'From 1 November: Standard 1,800.',
-          'Hill hostels: +500, all year.',
-          'Regulars: 1,800 from today.',
+          'From 1 November: Standard 18.',
+          'Hill hostels: +5, all year.',
+          'Regulars: 18 from today.',
           'New: a photo of your bag on collection.',
         ],
         bug: 2,
-        fix: 'Regulars: 1,600 until 30 November.',
+        fix: 'Regulars: 16 until 30 November.',
         explanation: 'Regulars were promised the old rate for one more month.',
       },
       {

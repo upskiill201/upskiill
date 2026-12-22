@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Everything from this course',
-  summary: 'Five weeks ago Kofi\'s page was one plain column on every screen. Now every line of his stylesheet has a reason. Before the last upload of the course, Miracle asks him to explain it. Tap each part.',
+  summary: 'Five weeks ago Niko\'s page was one plain column on every screen. Now every line of his stylesheet has a reason. Before the last upload of the course, Miracle asks him to explain it. Tap each part.',
   minutes: 11,
   outcomes: ['Read a complete phones-first stylesheet', 'Name which chapter each technique came from', 'Spot a line that would break the site on some screen'],
   learn: [
@@ -24,9 +24,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Mensah Beats v1.5',
+      title: 'Mendes Beats v1.5',
       caption: 'The header, gallery and gig table, phones first. Try phone, tablet and laptop.',
-      code: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  img { max-width: 100%; height: auto; }\n  .page { display: grid; gap: 16px; padding: 16px; grid-template-areas: "head" "beats" "gigs"; }\n  .site-header { grid-area: head; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }\n  .site-header h1 { margin: 0; font-size: 2.25rem; color: #FF9600; font-family: Georgia, serif; }\n  .site-header a { display: inline-block; padding: 12px; color: #FF9600; }\n  .gallery { grid-area: beats; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }\n  .gallery img { border-radius: 6px; }\n  .gigs { grid-area: gigs; }\n  .table-scroll { overflow-x: auto; }\n  table { border-collapse: collapse; }\n  th, td { padding: 6px 10px; text-align: left; white-space: nowrap; }\n  th { color: #FF9600; }\n  @media (min-width: 700px) {\n    .page { grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n    .site-header h1 { font-size: 4rem; }\n  }\n</style>\n<main class="page">\n  <header class="site-header"><h1>Mensah Beats</h1><a href="#book">Book me</a></header>\n  <section class="gallery">\n    <img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400"><img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400"><img src="cover-3.png" alt="Night Bus to Kumasi cover" width="400" height="400">\n  </section>\n  <section class="gigs">\n    <h2>Gigs</h2>\n    <section class="table-scroll">\n      <table>\n        <tr><th>Date</th><th>Venue</th><th>City</th><th>Price</th></tr>\n        <tr><td>18 Oct</td><td>Labadi Beach Session</td><td>Accra</td><td>GHS 50</td></tr>\n        <tr><td>25 Oct</td><td>Sound Up Saturdays</td><td>Accra</td><td>GHS 80</td></tr>\n      </table>\n    </section>\n  </section>\n</main>\n',
+      code: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  img { max-width: 100%; height: auto; }\n  .page { display: grid; gap: 16px; padding: 16px; grid-template-areas: "head" "beats" "gigs"; }\n  .site-header { grid-area: head; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }\n  .site-header h1 { margin: 0; font-size: 2.25rem; color: #FF9600; font-family: Georgia, serif; }\n  .site-header a { display: inline-block; padding: 12px; color: #FF9600; }\n  .gallery { grid-area: beats; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }\n  .gallery img { border-radius: 6px; }\n  .gigs { grid-area: gigs; }\n  .table-scroll { overflow-x: auto; }\n  table { border-collapse: collapse; }\n  th, td { padding: 6px 10px; text-align: left; white-space: nowrap; }\n  th { color: #FF9600; }\n  @media (min-width: 700px) {\n    .page { grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n    .site-header h1 { font-size: 4rem; }\n  }\n</style>\n<main class="page">\n  <header class="site-header"><h1>Mendes Beats</h1><a href="#book">Book me</a></header>\n  <section class="gallery">\n    <img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400"><img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400"><img src="cover-3.png" alt="Night Bus to Boulder cover" width="400" height="400">\n  </section>\n  <section class="gigs">\n    <h2>Gigs</h2>\n    <section class="table-scroll">\n      <table>\n        <tr><th>Date</th><th>Venue</th><th>City</th><th>Price</th></tr>\n        <tr><td>18 Oct</td><td>Lakeside Beach Session</td><td>Denver</td><td>$10</td></tr>\n        <tr><td>25 Oct</td><td>Sound Up Saturdays</td><td>Denver</td><td>$16</td></tr>\n      </table>\n    </section>\n  </section>\n</main>\n',
       challenge: 'Run the ten-minute test on it: 320px, zoom, sideways.',
     },
     {
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats finishes this course? (e.g. v1.4)',
+        prompt: 'What version of Mendes Beats finishes this course? (e.g. v1.4)',
         answers: ['v1.5', '1.5'],
         placeholder: 'A version',
       },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Read your own stylesheet top to bottom. Could you explain every line the way Kofi did?',
+    prompt: 'Read your own stylesheet top to bottom. Could you explain every line the way Niko did?',
     starters: ['I can explain...', 'I\'m still unsure about...'],
   },
   deepen: {

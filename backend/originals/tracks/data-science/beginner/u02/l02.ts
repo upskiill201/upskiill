@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'A health check',
-  summary: '4 weeks to Kamau. Before fixing anything, Zanele gives the raw file a health check, like a nurse taking your temperature first. Two lines of pandas show blanks, and one column that should be numbers but isn\'t.',
+  summary: '4 weeks to Berg. Before fixing anything, Yuna gives the raw file a health check, like a nurse taking your temperature first. Two lines of pandas show blanks, and one column that should be numbers but isn\'t.',
   minutes: 11,
   outcomes: [
     'Get a quick summary of a table with info()',
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'Why not just start fixing things as you find them?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Because some fixes change other problems. Removing duplicates first changes how many blanks are left. I want the full list first.' },
           { text: 'Because fixing is boring.', why: 'Fixing is most of the job.' },

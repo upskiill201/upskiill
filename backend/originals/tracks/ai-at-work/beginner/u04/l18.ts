@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why fold everything into one routine?',
         options: [
-          { text: 'To impress Tobi', why: 'It\'s about using it daily.' },
+          { text: 'To impress Toby', why: 'It\'s about using it daily.' },
           { text: 'It replaces thinking', why: 'It supports thinking.' },
           { text: 'A short routine is easy to remember and use every day' },
         ],

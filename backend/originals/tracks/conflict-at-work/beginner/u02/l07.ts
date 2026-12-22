@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'De-escalation myths',
-  summary: 'Jayden says you should "let it all out". Femi thinks taking a break is running away. Grace checks what the research says. Fact or myth?',
+  summary: 'Jayden says you should "let it all out". Finn thinks taking a break is running away. Grace checks what the research says. Fact or myth?',
   minutes: 11,
   outcomes: [
     'Know that venting usually increases anger',
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         {
           text: 'A calm, slower voice can help calm the other person.',
           isFact: true,
-          explain: 'Fact. People tend to pick up the emotions around them. Grace\'s quiet, slow voice helped Femi breathe out.',
+          explain: 'Fact. People tend to pick up the emotions around them. Grace\'s quiet, slow voice helped Finn breathe out.',
         },
         {
           text: 'You can stay calm on the outside even when you feel upset inside.',

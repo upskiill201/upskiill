@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
         prompt: 'Keep it or cut it in Clinton\'s About me?',
         groups: ['Keep', 'Cut'],
         items: [
-          { text: 'Final-year Computer Science student, University of Buea', group: 0 },
+          { text: 'Final-year Computer Science student, University of Eugene', group: 0 },
           { text: 'Results-driven self-starter', group: 1 },
           { text: 'I organise a 40-member tech meet-up', group: 0 },
           { text: 'Passionate about everything', group: 1 },

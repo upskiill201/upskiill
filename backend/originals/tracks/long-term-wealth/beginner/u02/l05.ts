@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: back-pay',
-  summary: 'An email from HR: "Payroll error fixed for all staff. Missing employer contributions paid in." Bisi sends Miracle a gif of a dancing goat. Check what you know: raising problems, pensions and the order of saving.',
+  summary: 'An email from HR: "Payroll error fixed for all staff. Missing employer contributions paid in." Beth sends Miracle a gif of a dancing goat. Check what you know: raising problems, pensions and the order of saving.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain how workplace pensions work', 'Put saving goals in order'],
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'I have a high-interest loan app debt and no emergency fund. Should I invest first?',
-        prompt: 'Folake\'s best reply?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'No. A small emergency fund, then clear the expensive debt, then invest. That debt costs more than investing is likely to earn.' },
           { text: 'Yes, invest first.', why: 'Expensive debt usually costs more than investing earns.' },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Review, Chapter 1: what was Folake\'s "secret"?',
+        prompt: 'Review, Chapter 1: what was Freya\'s "secret"?',
         options: [
           { text: 'A hot tip', why: 'She avoided tips.' },
           { text: 'There\'s no secret: just habits and time' },
@@ -114,8 +114,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 1: Miracle\'s net worth on her first sticky note, in naira.',
-        answers: ['2250000', '2,250,000', '₦2,250,000', '₦2250000'],
+        prompt: 'Review, Chapter 1: Miracle\'s net worth on her first sticky note, in dollars.',
+        answers: ['22500', '22,500', '$22,500', '$22500'],
         placeholder: 'A number',
       },
     ],

@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         '<h3>Don\'t mislead</h3>' +
         '<ul>' +
         '<li>Bar charts should start at zero, or small differences look huge.</li>' +
-        '<li>One message per chart, written as the title: "Makola payments grew every week".</li>' +
+        '<li>One message per chart, written as the title: "Union Market payments grew every week".</li>' +
         '<li>No 3D effects; they distort sizes.</li>' +
         '</ul>' +
         '<p>Ask AI: <em>"I want to show Carmen that payments grew each week in both markets. Which chart, and how should I set it up?"</em></p>',
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'tapBuild',
         prompt: 'Build a chart title that is the message.',
-        tiles: ['Makola', 'payments', 'grew', 'every', 'week'],
+        tiles: ['Union Market', 'payments', 'grew', 'every', 'week'],
         distractors: ['Chart', '1'],
       },
       {

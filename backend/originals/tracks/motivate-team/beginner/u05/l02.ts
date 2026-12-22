@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Pressure myths',
-  summary: 'Folake, on the phone: "Make them stay till midnight. Fear of missing rollout will focus them." Miracle doesn\'t believe it, but she isn\'t sure why. Tey runs a quick round of myth or fact.',
+  summary: 'Freya, on the phone: "Make them stay till midnight. Fear of missing rollout will focus them." Miracle doesn\'t believe it, but she isn\'t sure why. Tey runs a quick round of myth or fact.',
   minutes: 11,
   outcomes: [
     'Know what research says about long hours',
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why is fear especially risky at Afiya?',
         options: [
-          { text: 'Folake is scary enough', why: 'Ha. The patients are the real reason.' },
+          { text: 'Freya is scary enough', why: 'Ha. The patients are the real reason.' },
           { text: 'It isn\'t', why: 'Mistakes in health data are serious.' },
           { text: 'Scared, tired people make and hide mistakes, and those reach patients' },
         ],

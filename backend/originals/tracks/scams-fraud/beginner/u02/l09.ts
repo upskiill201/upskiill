@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'The scam file v2',
-  summary: 'Three new cases go into Grace\'s notebook: Femi\'s platform, Maureen\'s romance, and Tyler\'s gifting circle. A pattern is emerging. Tap through version 2.',
+  summary: 'Three new cases go into Grace\'s notebook: Finn\'s platform, Maureen\'s romance, and Tyler\'s gifting circle. A pattern is emerging. Tap through version 2.',
   minutes: 11,
   outcomes: [
     'Compare several scam cases side by side',
@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Grace\'s scam file v2',
-      text: 'CASE 2: Femi. Channel: Instagram. Mask: "mentor". Ask: £500, then a £400 "release fee". Hook: fake profits. Outcome: £500 lost, fee refused, reported. CASE 3: Maureen (from memory). Channel: social app. Mask: "David", a lonely engineer. Ask: crypto platform, £38,000. Hook: months of affection. Outcome: lost, no video call ever. CASE 4: Tyler\'s gifting circle. Channel: group chat. Mask: friends. Ask: £100 plus two recruits. Hook: "get £800". Outcome: Jayden said no. PATTERN: big promise, small start, the money only flows one way. CHECKS ADDED: regulator\'s register and warning list. Never pay to withdraw. Cold contact = warning.',
+      text: 'CASE 2: Finn. Channel: Instagram. Mask: "mentor". Ask: $500, then a $400 "release fee". Hook: fake profits. Outcome: $500 lost, fee refused, reported. CASE 3: Maureen (from memory). Channel: social app. Mask: "David", a lonely engineer. Ask: crypto platform, $38,000. Hook: months of affection. Outcome: lost, no video call ever. CASE 4: Tyler\'s gifting circle. Channel: group chat. Mask: friends. Ask: $100 plus two recruits. Hook: "get $800". Outcome: Jayden said no. PATTERN: big promise, small start, the money only flows one way. CHECKS ADDED: regulator\'s register and warning list. Never pay to withdraw. Cold contact = warning.',
       hotspots: [
-        { phrase: 'then a £400 "release fee"', note: 'The wall: paying to get your own money. Always a scam.' },
+        { phrase: 'then a $400 "release fee"', note: 'The wall: paying to get your own money. Always a scam.' },
         { phrase: 'Hook: months of affection', note: 'The slowest, cruellest hook. Trust that feels earned.' },
         { phrase: 'no video call ever', note: 'The warning sign that was there from the start.' },
-        { phrase: 'Ask: £100 plus two recruits', note: 'If the money comes from new joiners, most people lose.' },
+        { phrase: 'Ask: $100 plus two recruits', note: 'If the money comes from new joiners, most people lose.' },
         { phrase: 'Jayden said no', note: 'The first case where the scam file protected someone before any money moved.' },
         { phrase: 'the money only flows one way', note: 'In every case: in is easy, out is impossible.' },
         { phrase: 'Never pay to withdraw', note: 'A new house rule, in capitals in the notebook.' },
@@ -39,9 +39,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each case to its hook.',
         pairs: [
-          ['Femi', 'Fake profits'],
+          ['Finn', 'Fake profits'],
           ['Maureen', 'Months of affection'],
-          ['Tyler\'s circle', '"Get £800"'],
+          ['Tyler\'s circle', '"Get $800"'],
         ],
       },
       {
@@ -57,12 +57,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'sortGroups',
         prompt: 'Which case?',
-        groups: ['Femi', 'Maureen'],
+        groups: ['Finn', 'Maureen'],
         items: [
           { text: 'A "mentor" on Instagram', group: 0 },
           { text: '"David" on a rig', group: 1 },
-          { text: '£400 release fee', group: 0 },
-          { text: '£38,000 lost', group: 1 },
+          { text: '$400 release fee', group: 0 },
+          { text: '$38,000 lost', group: 1 },
         ],
       },
       {
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line on a copy of v2 is wrong?',
         lines: [
-          'Case 2: £500 lost, fee refused.',
+          'Case 2: $500 lost, fee refused.',
           'Case 4: Jayden said no.',
           'Case 3: Maureen video called David weekly.',
         ],
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order the cases by when they happened in the course.',
-        lines: ['Case 1: "Hi Mum"', 'Case 2: Femi\'s platform', 'Case 3: Maureen remembered', 'Case 4: Tyler\'s circle'],
+        lines: ['Case 1: "Hi Mum"', 'Case 2: Finn\'s platform', 'Case 3: Maureen remembered', 'Case 4: Tyler\'s circle'],
       },
       {
         kind: 'mcq',

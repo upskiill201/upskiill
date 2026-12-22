@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'When the names lie',
-  summary: 'Kofi named his classes .pink-box, .big-orange and .box2. Then Efua decided featured cards should be gold. Now .pink-box is gold, .big-orange is small, and nobody knows what .box2 is. Choose how he names things.',
+  summary: 'Niko named his classes .pink-box, .big-orange and .box2. Then Emma decided featured cards should be gold. Now .pink-box is gold, .big-orange is small, and nobody knows what .box2 is. Choose how he names things.',
   minutes: 11,
   outcomes: ['Name classes for their role, not their looks', 'Spot names that will become wrong', 'Rename classes safely'],
   learn: [
@@ -13,12 +13,12 @@ const lesson: OriginalLesson = {
       title: '.pink-box is gold',
       beats: [
         { speaker: 'efua', text: 'Featured cards should be gold, to match the new poster.' },
-        { speaker: 'narrator', text: 'Kofi changes the colour inside .pink-box to gold. It works. It also makes no sense.' },
+        { speaker: 'narrator', text: 'Niko changes the colour inside .pink-box to gold. It works. It also makes no sense.' },
         { speaker: 'clinton', text: 'So the pink box is gold, and the big orange heading is small and cream?' },
         { speaker: 'miracle', text: 'Names that describe looks go out of date the day the looks change.' },
       ],
       choice: {
-        prompt: 'How should Kofi name his classes?',
+        prompt: 'How should Niko name his classes?',
         options: [
           {
             text: 'By what each thing is: .featured, .beat-card, .section-title.',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Short numbered names: .b1, .b2, .b3.',
-            outcome: 'Short, but a week later even Kofi can\'t remember which is which.',
+            outcome: 'Short, but a week later even Niko can\'t remember which is which.',
           },
         ],
       },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'An honest name',
       caption: 'The class says what it is. Change the colour to anything: the name stays true.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-card { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .featured { border-color: #FFC83D; }\n</style>\n<article class="beat-card featured"><h2>Sunrise in Osu</h2></article>\n<article class="beat-card"><h2>Jollof Bounce</h2></article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-card { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .featured { border-color: #FFC83D; }\n</style>\n<article class="beat-card featured"><h2>Sunrise in Rio</h2></article>\n<article class="beat-card"><h2>Jelly Bounce</h2></article>\n',
       challenge: 'Change #FFC83D to #F0438A. The name featured is still right.',
     },
     {
@@ -69,8 +69,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Rename the class: change pink-box to featured in both the HTML and the CSS',
-        starter: '<style>\n  .pink-box { border: 2px solid #FFC83D; }\n</style>\n<article class="pink-box"><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  .featured { border: 2px solid #FFC83D; }\n</style>\n<article class="featured"><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n  .pink-box { border: 2px solid #FFC83D; }\n</style>\n<article class="pink-box"><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  .featured { border: 2px solid #FFC83D; }\n</style>\n<article class="featured"><h2>Sunrise in Rio</h2></article>\n',
         hint: 'Two places: class="featured" and .featured.',
         checks: [
           { message: 'No pink-box left in the HTML', dom: { selector: '.pink-box', count: 0 } },

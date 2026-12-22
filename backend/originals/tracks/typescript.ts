@@ -6,7 +6,7 @@ import u01 from './typescript/beginner/u01';
  * Outline and story: docs/originals/typescript-beginner-outline.md (approved 2026-10-18).
  *
  * Grace (44, Manchester, ex-nurse, junior UX researcher at Kinwell) builds a
- * Session Booker for the research team's patient sessions; Femi (Kinwell
+ * Session Booker for the research team's patient sessions; Finn (Kinwell
  * developer) mentors her and Arjun reviews her code. Complete beginners learn
  * programming through TypeScript, with types from the first lesson. Every
  * lesson type-checks and runs real TypeScript in the browser

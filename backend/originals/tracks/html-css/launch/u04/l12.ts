@@ -4,27 +4,27 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'The little icon in the tab',
-  summary: 'Next to every other site\'s name in Kofi\'s browser tabs there\'s a tiny icon. Next to his: a blank grey square. Miracle shows him the favicon line, and the complete set of sharing tags. Tap each part.',
+  summary: 'Next to every other site\'s name in Niko\'s browser tabs there\'s a tiny icon. Next to his: a blank grey square. Miracle shows him the favicon line, and the complete set of sharing tags. Tap each part.',
   minutes: 11,
   outcomes: ['Add a favicon with link rel="icon"', 'Read a complete set of sharing tags', 'Keep sharing tags in step with the page'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each part',
-      text: '<link rel="icon" href="favicon.png" type="image/png">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Mensah Beats">\n<meta property="og:title" content="Upcoming gigs | Mensah Beats">\n<meta property="og:description" content="Where Mensah Beats is playing next, with dates and tickets.">\n<meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n<meta property="og:url" content="https://mensahbeats.example.app/gigs.html">',
+      text: '<link rel="icon" href="favicon.png" type="image/png">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Mendes Beats">\n<meta property="og:title" content="Upcoming gigs | Mendes Beats">\n<meta property="og:description" content="Where Mendes Beats is playing next, with dates and tickets.">\n<meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n<meta property="og:url" content="https://mendesbeats.example.app/gigs.html">',
       hotspots: [
         { phrase: '<link rel="icon" href="favicon.png" type="image/png">', note: 'The favicon: the little icon in tabs, bookmarks and sometimes search results. A small square image, like the orange sun.' },
         { phrase: 'og:type', note: 'What kind of thing this is. "website" is right for most pages.' },
         { phrase: 'og:site_name', note: 'The site\'s name, shown in some previews above or below the title.' },
-        { phrase: 'Upcoming gigs | Mensah Beats', note: 'Each page can have its own og:title, matching its own page title.' },
-        { phrase: 'https://mensahbeats.example.app/gigs.html', note: 'og:url is this page\'s own full address, so a shared link always points to the right page.' },
+        { phrase: 'Upcoming gigs | Mendes Beats', note: 'Each page can have its own og:title, matching its own page title.' },
+        { phrase: 'https://mendesbeats.example.app/gigs.html', note: 'og:url is this page\'s own full address, so a shared link always points to the right page.' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'The gigs page head',
       caption: 'Favicon plus the full sharing set for the gigs page.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Upcoming gigs | Mensah Beats</title>\n  <link rel="icon" href="favicon.png" type="image/png">\n  <meta property="og:type" content="website">\n  <meta property="og:site_name" content="Mensah Beats">\n  <meta property="og:title" content="Upcoming gigs | Mensah Beats">\n  <meta property="og:description" content="Where Mensah Beats is playing next, with dates and tickets.">\n  <meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n  <meta property="og:url" content="https://mensahbeats.example.app/gigs.html">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body><h1>Upcoming gigs</h1></body>\n</html>\n',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Upcoming gigs | Mendes Beats</title>\n  <link rel="icon" href="favicon.png" type="image/png">\n  <meta property="og:type" content="website">\n  <meta property="og:site_name" content="Mendes Beats">\n  <meta property="og:title" content="Upcoming gigs | Mendes Beats">\n  <meta property="og:description" content="Where Mendes Beats is playing next, with dates and tickets.">\n  <meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n  <meta property="og:url" content="https://mendesbeats.example.app/gigs.html">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body><h1>Upcoming gigs</h1></body>\n</html>\n',
       challenge: 'Write the og:title and og:url you\'d use for book.html.',
     },
     {
@@ -49,8 +49,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add the tab icon: link rel="icon" with href="favicon.png" and type="image/png"',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <link rel="icon" href="favicon.png" type="image/png">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <link rel="icon" href="favicon.png" type="image/png">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
         hint: '<link rel="icon" href="favicon.png" type="image/png">',
         checks: [
           { message: 'A favicon link', dom: { selector: 'link[rel="icon"]', count: 1 } },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the broken favicon line.',
         language: 'html',
-        lines: ['<meta charset="utf-8">', '<link rel="favicon" href="favicon.png">', '<title>Mensah Beats</title>'],
+        lines: ['<meta charset="utf-8">', '<link rel="favicon" href="favicon.png">', '<title>Mendes Beats</title>'],
         bug: 1,
         explanation: 'The rel value is icon, not favicon.',
         fix: '<link rel="icon" href="favicon.png" type="image/png">',

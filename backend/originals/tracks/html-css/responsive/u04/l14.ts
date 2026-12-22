@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Build the beat gallery',
-  summary: 'Everything from this chapter in one place. Four steps, and Kofi\'s twelve covers become a gallery with captions, a feature cover, and the right number of columns on every screen.',
+  summary: 'Everything from this chapter in one place. Four steps, and Niko\'s twelve covers become a gallery with captions, a feature cover, and the right number of columns on every screen.',
   minutes: 12,
   outcomes: ['Build a gallery of figures with captions', 'Use auto-fill columns with minmax()', 'Make images fill their cells and feature one cover'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Four steps to the gallery',
       steps: [
-        { title: '1. The HTML', body: 'One section with a class, and a figure for each beat: cover plus caption.', code: '<section class="gallery">\n  <figure>\n    <img src="cover-1.png" alt="Sunrise in Osu cover">\n    <figcaption>Sunrise in Osu</figcaption>\n  </figure>\n</section>', language: 'html' },
+        { title: '1. The HTML', body: 'One section with a class, and a figure for each beat: cover plus caption.', code: '<section class="gallery">\n  <figure>\n    <img src="cover-1.png" alt="Sunrise in Rio cover">\n    <figcaption>Sunrise in Rio</figcaption>\n  </figure>\n</section>', language: 'html' },
         { title: '2. The grid', body: 'As many columns as fit, at least 150px each.', code: '.gallery {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n  gap: 16px;\n}', language: 'css' },
         { title: '3. Tidy figures and images', body: 'Remove the figures\' default margin, and make each cover fill its cell.', code: '.gallery figure { margin: 0; }\n.gallery img { width: 100%; border-radius: 8px; }', language: 'css' },
         { title: '4. The feature', body: 'The newest beat spans two columns and two rows.', code: '.gallery .feature {\n  grid-column: span 2;\n  grid-row: span 2;\n}', language: 'css' },
@@ -22,8 +22,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The beat gallery',
       caption: 'All four steps. Try phone and laptop sizes.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }\n  .gallery figure { margin: 0; }\n  .gallery img { width: 100%; border-radius: 8px; }\n  .gallery figcaption { font-size: 0.875rem; }\n  .gallery .feature { grid-column: span 2; grid-row: span 2; }\n</style>\n<section class="gallery">\n  <figure class="feature"><img src="cover-3.png" alt="Night Bus to Kumasi cover"><figcaption>Night Bus to Kumasi (new)</figcaption></figure>\n  <figure><img src="cover-1.png" alt="Sunrise in Osu cover"><figcaption>Sunrise in Osu</figcaption></figure>\n  <figure><img src="cover-2.png" alt="Jollof Bounce cover"><figcaption>Jollof Bounce</figcaption></figure>\n  <figure><img src="cover-1.png" alt="Accra Sunrise Mix cover"><figcaption>Accra Sunrise Mix</figcaption></figure>\n  <figure><img src="cover-2.png" alt="Harmattan Morning cover"><figcaption>Harmattan Morning</figcaption></figure>\n</section>\n',
-      challenge: 'Move class="feature" to Harmattan Morning.',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }\n  .gallery figure { margin: 0; }\n  .gallery img { width: 100%; border-radius: 8px; }\n  .gallery figcaption { font-size: 0.875rem; }\n  .gallery .feature { grid-column: span 2; grid-row: span 2; }\n</style>\n<section class="gallery">\n  <figure class="feature"><img src="cover-3.png" alt="Night Bus to Boulder cover"><figcaption>Night Bus to Boulder (new)</figcaption></figure>\n  <figure><img src="cover-1.png" alt="Sunrise in Rio cover"><figcaption>Sunrise in Rio</figcaption></figure>\n  <figure><img src="cover-2.png" alt="Jelly Bounce cover"><figcaption>Jelly Bounce</figcaption></figure>\n  <figure><img src="cover-1.png" alt="Denver Sunrise Mix cover"><figcaption>Denver Sunrise Mix</figcaption></figure>\n  <figure><img src="cover-2.png" alt="Misty Morning cover"><figcaption>Misty Morning</figcaption></figure>\n</section>\n',
+      challenge: 'Move class="feature" to Misty Morning.',
     },
     {
       kind: 'callout',
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make each cover fill its cell: .gallery img gets width 100%',
-        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }\n\n</style>\n<section class="gallery"><figure><img src="cover-1.png" alt="Sunrise in Osu cover"></figure></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }\n  .gallery img { width: 100%; }\n</style>\n<section class="gallery"><figure><img src="cover-1.png" alt="Sunrise in Osu cover"></figure></section>\n',
+        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }\n\n</style>\n<section class="gallery"><figure><img src="cover-1.png" alt="Sunrise in Rio cover"></figure></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }\n  .gallery img { width: 100%; }\n</style>\n<section class="gallery"><figure><img src="cover-1.png" alt="Sunrise in Rio cover"></figure></section>\n',
         hint: '.gallery img { width: 100%; }',
         checks: [
           { message: 'Covers fill their cells', dom: { selector: '.gallery img', style: 'width', styleValue: '100%' } },
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '<figure class="feature">', group: 0 },
           { text: 'grid-column: span 2', group: 1 },
-          { text: '<figcaption>Sunrise in Osu</figcaption>', group: 0 },
+          { text: '<figcaption>Sunrise in Rio</figcaption>', group: 0 },
           { text: 'repeat(auto-fill, minmax(150px, 1fr))', group: 1 },
         ],
       },

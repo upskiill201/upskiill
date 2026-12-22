@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The pots in your head',
-  summary: 'GH₵50 from a beat feels different from GH₵50 from Mum. It shouldn\'t, but it does. Kofi learns how the "pots" in our heads can help a budget, and how they can trick it.',
+  summary: '$50 from a beat feels different from $50 from Mum. It shouldn\'t, but it does. Niko learns how the "pots" in our heads can help a budget, and how they can trick it.',
   minutes: 12,
   outcomes: [
     'Explain mental accounting in plain words',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Mental accounting',
-      html: '<p>Economist Richard Thaler, who later won a Nobel prize, noticed something odd: people treat money differently depending on where it came from and what they\'ve labelled it for. He called it <strong>mental accounting</strong>.</p><p>A cedi is a cedi. You can spend any cedi on anything. But our heads sort money into <strong>pots</strong>: "allowance money", "beat money", "birthday money", "fun money".</p><p><strong>When pots help.</strong> Kofi\'s whole budget is a set of pots on purpose. "Bus home" money is hard to spend on kelewele because it has a name and a job. That\'s mental accounting working <em>for</em> you.</p><p><strong>When pots trick you:</strong></p><ul><li><strong>"Found money" feels free.</strong> GH₵50 from a beat, a refund or a gift feels like a bonus, so it\'s spent faster and on things you\'d never buy with "real" money. Kofi\'s split rule exists to stop exactly this.</li><li><strong>"It\'s from the fun pot, so it\'s fine."</strong> Even after fun is overspent, a new purchase gets mentally filed under "fun" and waved through.</li><li><strong>Saving and borrowing at once.</strong> Some people keep savings untouched while paying high fees on a loan, because the savings pot feels sacred. Sometimes using savings to clear an expensive debt is the smarter move.</li></ul><p><strong>The fix:</strong> keep the pots, but remember they\'re all one money. Before spending found money, ask: "Would I buy this with allowance money?" If not, it doesn\'t deserve beat money either.</p>',
+      html: '<p>Economist Richard Thaler, who later won a Nobel prize, noticed something odd: people treat money differently depending on where it came from and what they\'ve labelled it for. He called it <strong>mental accounting</strong>.</p><p>A dollar is a dollar. You can spend any dollar on anything. But our heads sort money into <strong>pots</strong>: "allowance money", "beat money", "birthday money", "fun money".</p><p><strong>When pots help.</strong> Niko\'s whole budget is a set of pots on purpose. "Bus home" money is hard to spend on loaded fries because it has a name and a job. That\'s mental accounting working <em>for</em> you.</p><p><strong>When pots trick you:</strong></p><ul><li><strong>"Found money" feels free.</strong> $50 from a beat, a refund or a gift feels like a bonus, so it\'s spent faster and on things you\'d never buy with "real" money. Niko\'s split rule exists to stop exactly this.</li><li><strong>"It\'s from the fun pot, so it\'s fine."</strong> Even after fun is overspent, a new purchase gets mentally filed under "fun" and waved through.</li><li><strong>Saving and borrowing at once.</strong> Some people keep savings untouched while paying high fees on a loan, because the savings pot feels sacred. Sometimes using savings to clear an expensive debt is the smarter move.</li></ul><p><strong>The fix:</strong> keep the pots, but remember they\'re all one money. Before spending found money, ask: "Would I buy this with allowance money?" If not, it doesn\'t deserve beat money either.</p>',
     },
     {
       kind: 'check',
-      question: 'Kofi gets a GH₵50 refund and wants to spend it on a jersey he\'d never buy with allowance money. What does the question test suggest?',
+      question: 'Niko gets a $50 refund and wants to spend it on a jersey he\'d never buy with allowance money. What does the question test suggest?',
       options: ['Don\'t: if it\'s not worth allowance money, it\'s not worth refund money', 'Buy it: refunds are free money', 'Save half and spend half on the jersey'],
       answer: 0,
       explanation: 'Found money is still money. The split rule can still give some of it to enjoy, on something actually worth it.',
@@ -27,11 +27,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'callout',
       tone: 'remember',
-      text: 'Pots are useful labels, but every cedi is the same cedi. Ask: would I buy this with my main money?',
+      text: 'Pots are useful labels, but every dollar is the same dollar. Ask: would I buy this with my main money?',
     },
   ],
   apply: {
-    scenario: 'The pots in Kofi\'s head.',
+    scenario: 'The pots in Niko\'s head.',
     items: [
       {
         kind: 'matchPairs',
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Right, bonuses don\'t count.', why: 'That\'s the found-money trap exactly.' },
           { text: 'Never spend bonus money.', why: 'The split rule gives part of it to enjoy. Just on purpose.' },
-          { text: 'It counts like any other cedi. That\'s why your split rule decides its job before your head does.' },
+          { text: 'It counts like any other dollar. That\'s why your split rule decides its job before your head does.' },
         ],
         answer: 2,
       },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Someone has GH₵500 saved and owes GH₵300 on a loan charging 20% a month. What might be smarter?',
+        prompt: 'Someone has $500 saved and owes $300 on a loan charging 20% a month. What might be smarter?',
         options: [
           { text: 'Never touch savings, whatever happens', why: 'That treats the savings pot as sacred while the loan grows.' },
           { text: 'Consider using savings to clear the expensive loan, then rebuild savings' },
@@ -95,25 +95,25 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which thought is mental accounting tricking Kofi?',
+        prompt: 'Which thought is mental accounting tricking Niko?',
         lines: [
           'The bus-home pot is for the bus.',
-          'This GH₵30 refund is free money, so the GH₵30 jersey is free.',
-          'Fun money is GH₵20 a week.',
+          'This $30 refund is free money, so the $30 jersey is free.',
+          'Fun money is $20 a week.',
         ],
         bug: 1,
-        fix: 'This GH₵30 refund is real money; split it by the rule.',
-        explanation: 'Nothing is free. A refund spent on a jersey is GH₵30 not saved.',
+        fix: 'This $30 refund is real money; split it by the rule.',
+        explanation: 'Nothing is free. A refund spent on a jersey is $30 not saved.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A GH₵60 gift, split 50/25/25. How much is for enjoying?',
-        answers: ['15', 'GH₵15', '15 cedis'],
+        prompt: 'A $60 gift, split 50/25/25. How much is for enjoying?',
+        answers: ['15', '$15'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'How does Kofi\'s budget use mental accounting on purpose?',
+        prompt: 'How does Niko\'s budget use mental accounting on purpose?',
         options: [
           { text: 'It doesn\'t; budgets ignore labels', why: 'Every line is a label with a job.' },
           { text: 'By keeping all money in one unlabelled pile', why: 'That\'s month 1.' },

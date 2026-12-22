@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Review your prices regularly',
-  summary: 'In December the moto-taxis go up to 350 a ride. Suddenly the hill fee barely covers the run. Clinton thought prices were "done". Fact or myth: is a price ever finished?',
+  summary: 'In December the rideshares go up to $3.50 a ride. Suddenly the hill fee barely covers the run. Clinton thought prices were "done". Fact or myth: is a price ever finished?',
   minutes: 11,
   outcomes: [
     'Know why prices need regular reviews',
@@ -18,17 +18,17 @@ const lesson: OriginalLesson = {
         {
           text: 'Once you set a good price, you never need to change it.',
           isFact: false,
-          explain: 'Myth. Costs move. When rides went from 300 to 350, the hill run went from 1,200 to 1,400: about 467 a bag on a shared run. The 500 hill fee now leaves only about 33.',
+          explain: 'Myth. Costs move. When rides went from 3 to $3.50, the hill run went from 12 to $14: about $4.67 a bag on a shared run. The $5 hill fee now leaves only about $0.33.',
         },
         {
           text: 'A small cost rise can wipe out most of a fee\'s margin.',
           isFact: true,
-          explain: 'Fact. A 50 FCFA rise per ride, four rides a run, cut the hill margin from about 100 a bag to about 33.',
+          explain: 'Fact. A $0.50 rise per ride, four rides a run, cut the hill margin from about $1 a bag to about $0.33.',
         },
         {
           text: 'Prices should only ever go up.',
           isFact: false,
-          explain: 'Myth. In the dry season fewer students need help. Clinton could try a lower Saver, but at 1,200 it would earn only 75 a bag. Reviews can lower prices too, if the numbers still work.',
+          explain: 'Myth. In the dry season fewer students need help. Clinton could try a lower Saver, but at $12 it would earn only $0.75 a bag. Reviews can lower prices too, if the numbers still work.',
         },
         {
           text: 'A fixed review date stops you changing prices in a panic.',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The moto-taxi rise.',
+    scenario: 'The rideshare rise.',
     items: [
       {
         kind: 'sortGroups',
@@ -59,24 +59,24 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A hill run is four rides. At 350 a ride, what does a run cost, in FCFA?',
-        answers: ['1400', '1,400'],
+        prompt: 'A hill run is four rides. At $3.50 a ride, what does a run cost, in dollars?',
+        answers: ['14'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'A run of 1,400 shared by 3 bags. About how much is that per bag?',
+        prompt: 'A run of 14 shared by 3 bags. About how much is that per bag?',
         options: [
-          { text: 'About 400 FCFA', why: 'That was at 1,200 a run.' },
-          { text: 'About 467 FCFA' },
-          { text: 'About 700 FCFA', why: 'That would be 2 bags.' },
+          { text: 'About $4', why: 'That was at 12 a run.' },
+          { text: 'About $4.67' },
+          { text: 'About $7', why: 'That would be 2 bags.' },
         ],
         answer: 1,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The hill fee is 500. The run now costs about 467 a bag. About how much is left per bag, in FCFA?',
-        answers: ['33', '34'],
+        prompt: 'The hill fee is 5. The run now costs about $4.67 a bag. About how much is left per bag, in dollars?',
+        answers: ['0.33', '0.34', '$0.33', '33 cents', '$0.34', '34 cents'],
         placeholder: 'A number',
       },
       {
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         message: 'I just raised prices in November. I can\'t raise the hill fee again already.',
         prompt: "David's best reply?",
         options: [
-          { text: 'Don\'t rush it. Write it down for the February review, with the numbers. If rides stay at 350, explain it then.' },
+          { text: 'Don\'t rush it. Write it down for the February review, with the numbers. If rides stay at $3.50, explain it then.' },
           { text: 'Raise it tonight, without notice.', why: 'Rises need notice and a reason.' },
           { text: 'Never change it.', why: 'Then the hill run slowly loses money.' },
         ],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A 1,200 dry-season Saver would earn 75 a bag. Why is that risky?',
+        prompt: 'A $12 dry-season Saver would earn $0.75 a bag. Why is that risky?',
         options: [
           { text: 'It earns too much', why: '75 is very thin.' },
           { text: 'It barely covers costs, so one bad week turns it into a loss' },

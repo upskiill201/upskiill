@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Where you already use ML',
-  summary: 'On the bus home, Halima counts the machine learning in her own day. Her phone finishes her words. Her bank texts her about a strange payment. Her maps app says 40 minutes. She\'s been using it for years.',
+  summary: 'On the bus home, Yasmin counts the machine learning in her own day. Her phone finishes her words. Her bank texts her about a strange payment. Her maps app says 40 minutes. She\'s been using it for years.',
   minutes: 10,
   outcomes: [
     'Name everyday tools that use machine learning',
@@ -96,9 +96,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'ML is hype. Name one thing it does that I actually use.',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
-          { text: 'It drives all the cars in Lagos.', why: 'That\'s not true, and Chidi would know it.' },
+          { text: 'It drives all the cars in Boston.', why: 'That\'s not true, and Cyrus would know it.' },
           { text: 'Your bank\'s fraud text last month. And your keyboard finishing "see you tom..." for you.' },
           { text: 'Nothing yet. It\'s all in the future.', why: 'It\'s already in tools he uses every day.' },
         ],
@@ -154,7 +154,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'So what would OUR model learn from, and what would it guess?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'It learns from the internet and guesses everything.', why: 'Afiya\'s model learns from Afiya\'s own appointments.' },
           { text: 'It learns from the nurses\' names.', why: 'Names don\'t explain who misses. Waits, reminders and distance might.' },

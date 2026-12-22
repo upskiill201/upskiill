@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Arjun\'s risk map v1',
-      text: 'WINDFALL: ₹12,00,000, parked in a savings account while I learn. SAVINGS: ₹1,50,000. MONTHLY COSTS: ₹60,000. Income uneven. IDEAS, scored on fall / zero / access: Savings account: tiny / no / today. Wide spread of shares: big in a bad year / very unlikely / days. Land near Mysuru: unknown / title risk / months or years. Kavya\'s crypto: huge / possible / fast, at that day\'s price. Vikram\'s options: huge / yes, account can be wiped / fast. WhatsApp 3% a month: "can\'t fall" / unknown / locked 1 year. NOTES: "never" heard twice. Nobody asked what the money is for.',
+      text: 'WINDFALL: $12,000, parked in a savings account while I learn. SAVINGS: $1,500. MONTHLY COSTS: $600. Income uneven. IDEAS, scored on fall / zero / access: Savings account: tiny / no / today. Wide spread of shares: big in a bad year / very unlikely / days. Land near Mysuru: unknown / title risk / months or years. Kavya\'s crypto: huge / possible / fast, at that day\'s price. Vikram\'s options: huge / yes, account can be wiped / fast. WhatsApp 3% a month: "can\'t fall" / unknown / locked 1 year. NOTES: "never" heard twice. Nobody asked what the money is for.',
       hotspots: [
         { phrase: 'parked in a savings account while I learn', note: 'No decision yet. The pause from lesson 1.' },
         { phrase: 'Income uneven', note: 'A freelancer\'s income swings. That will matter in Chapter 3.' },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Monthly costs are ₹60,000. How many months would his ₹1,50,000 savings cover? (A decimal is fine.)',
+        prompt: 'Monthly costs are $600. How many months would his $1,500 savings cover? (A decimal is fine.)',
         answers: ['2.5', '2 and a half', 'two and a half'],
         placeholder: 'A number',
       },

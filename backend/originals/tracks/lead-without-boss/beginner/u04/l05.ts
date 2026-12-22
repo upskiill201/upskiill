@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'felix', text: 'He said yes. To a junior analyst. I\'ve been asking for exceptions for six years.' },
         { speaker: 'remi', text: 'He said yes to us. You were the one who knew it was only a setting and one field.' },
-        { speaker: 'felix', text: '(pause) Okay. Saturday. Bring Zanele\'s snacks.' },
+        { speaker: 'felix', text: '(pause) Okay. Saturday. Bring Yuna\'s snacks.' },
       ],
     },
   ],
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why did the joint escalation work?',
         options: [
-          { text: 'Remi mentioned Kamau', why: 'He didn\'t need to.' },
+          { text: 'Remi mentioned Berg', why: 'He didn\'t need to.' },
           { text: 'Two teams, one small specific ask, no blame' },
           { text: 'The Head of IT likes Remi', why: 'They\'d never met.' },
         ],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why did Remi offer a concern instead of staying quiet?',
         options: [
           { text: 'To show off', why: 'It was about the customer.' },
-          { text: '10 days might not keep Mama Mboga, and the goal was five' },
+          { text: '10 days might not keep Green Corner, and the goal was five' },
           { text: 'He wasn\'t nervous', why: 'He was very nervous. He did it anyway.' },
         ],
         answer: 1,

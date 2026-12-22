@@ -34,13 +34,13 @@ const lesson: OriginalLesson = {
         },
         {
           title: 'Answer first, details after',
-          body: 'His message starts with the answer: "Keep Kiprono Packaging and Lakeside Paper. Replace Swift Freight: late on 9 of its last 12 deliveries." The details go underneath for anyone who wants them.',
+          body: 'His message starts with the answer: "Keep Kovacs Packaging and Lakeside Paper. Replace Swift Freight: late on 9 of its last 12 deliveries." The details go underneath for anyone who wants them.',
         },
       ],
     },
     {
       kind: 'text',
-      html: "<p>The \"look closer\" family:</p><ul><li><strong>Deep dive:</strong> a detailed look at one topic. \"Can you do a deep dive on...\"</li><li><strong>Drill down:</strong> go from the big picture into the details. \"Let's drill down into the Mombasa numbers.\"</li><li><strong>Double-click on:</strong> borrowed from computers: open it up and look inside. \"Can we double-click on that point?\"</li><li><strong>Unpack:</strong> explain something in more detail. \"Can you unpack what you mean?\"</li></ul>",
+      html: "<p>The \"look closer\" family:</p><ul><li><strong>Deep dive:</strong> a detailed look at one topic. \"Can you do a deep dive on...\"</li><li><strong>Drill down:</strong> go from the big picture into the details. \"Let's drill down into the Sudbury numbers.\"</li><li><strong>Double-click on:</strong> borrowed from computers: open it up and look inside. \"Can we double-click on that point?\"</li><li><strong>Unpack:</strong> explain something in more detail. \"Can you unpack what you mean?\"</li></ul>",
     },
     {
       kind: 'check',
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         prompt: 'They all mean "look closer". Match each to how you\'d hear it.',
         pairs: [
           ['Deep dive', '"Can you do a ... on churn?"'],
-          ['Drill down', '"Let\'s ... into the Mombasa numbers."'],
+          ['Drill down', '"Let\'s ... into the Sudbury numbers."'],
           ['Unpack', '"Can you ... what you mean?"'],
           ['Double-click', '"Can we ... on that point?"'],
         ],
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which opening line is best for Remi\'s deep dive?',
         options: [
           { text: 'First I opened the order system, then I exported the data...', why: 'The story of the work can come later, or not at all. Lead with the answer.' },
-          { text: 'Keep Kiprono and Lakeside. Replace Swift Freight: late on 9 of its last 12 deliveries.' },
+          { text: 'Keep Kovacs and Lakeside. Replace Swift Freight: late on 9 of its last 12 deliveries.' },
           { text: 'This was a very interesting deep dive.', why: 'Brian wants the result, not a review of the task.' },
         ],
         answer: 1,
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s deep-dive message. Which line should come first?',
+        prompt: 'Yuna\'s deep-dive message. Which line should come first?',
         lines: [
           'I looked at six months of courier invoices.',
           'Prices went up 15% in June.',

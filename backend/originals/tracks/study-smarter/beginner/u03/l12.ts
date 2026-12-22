@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Fill the gaps in your notes',
-  summary: 'Kofi missed two Biology lessons for a football tournament. Here is how to fill the gaps without copying a friend\'s notes word for word.',
+  summary: 'Niko missed two Biology lessons for a football tournament. Here is how to fill the gaps without copying a friend\'s notes word for word.',
   minutes: 12,
   outcomes: [
     'Find the gaps in your notes using the syllabus',
@@ -15,19 +15,19 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: "Kofi missed two Biology lessons for the inter-schools football tournament. (They lost in the semi-final. We don't talk about it.)", replies: ['Ouch'] },
+        { tey: "Niko missed two Biology lessons for the inter-schools football tournament. (They lost in the semi-final. We don't talk about it.)", replies: ['Ouch'] },
         { tey: "Now his notes have a hole. Step one: find out exactly how big. Paste the syllabus lines for this topic and your notes, and ask: \"Which syllabus lines do my notes not cover?\"" },
         { tey: "Answer: two lines on enzymes. Now he knows the exact gap, not just a feeling of \"I missed stuff\".", replies: ['Then the AI writes them?'] },
-        { tey: "Nope. Fill them from your textbook first, in your own words, then ask Efua what the teacher emphasised. The AI can explain anything that's still confusing." },
-        { tey: "And one habit that saves you at revision: mark where each bit came from. A small T for textbook, E for Efua, AI for the AI. If something turns out to be wrong later, you know where to check.", replies: ['Why mark AI bits?'] },
+        { tey: "Nope. Fill them from your textbook first, in your own words, then ask Emma what the teacher emphasised. The AI can explain anything that's still confusing." },
+        { tey: "And one habit that saves you at revision: mark where each bit came from. A small T for textbook, E for Emma, AI for the AI. If something turns out to be wrong later, you know where to check.", replies: ['Why mark AI bits?'] },
         { tey: "Because AI bits are the ones most worth double-checking. Marking them reminds you." },
       ],
     },
     {
       kind: 'compare',
       title: 'Filling a gap',
-      before: { label: 'Copy-fill', text: "Kofi photographs Efua's two pages and sticks them in his folder. Different handwriting, different words, nothing he processed." },
-      after: { label: 'Real fill', text: 'Syllabus check finds the 2 missing lines. He reads the textbook pages, writes his own notes, asks Efua what Mrs Asante stressed ("enzymes are denatured, not killed"), and marks each source.' },
+      before: { label: 'Copy-fill', text: "Niko photographs Emma's two pages and sticks them in his folder. Different handwriting, different words, nothing he processed." },
+      after: { label: 'Real fill', text: 'Syllabus check finds the 2 missing lines. He reads the textbook pages, writes his own notes, asks Emma what Mrs Keller stressed ("enzymes are denatured, not killed"), and marks each source.' },
       notes: ['Knows the exact size of the gap.', 'Notes in his own words.', 'Sources marked for later checking.'],
     },
     {
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi fills the enzymes gap.',
+    scenario: 'Niko fills the enzymes gap.',
     items: [
       {
         kind: 'orderLines',
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Mrs Asante stresses that at high temperatures, enzymes are not killed, they are ... (one word)',
+        prompt: 'Mrs Keller stresses that at high temperatures, enzymes are not killed, they are ... (one word)',
         answers: ['denatured'],
         placeholder: 'One word',
         explanation: 'Enzymes are proteins, not living things. Heat changes their shape so they stop working: denatured.',
@@ -66,10 +66,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'sortGroups',
         prompt: 'Which source mark?',
-        groups: ['T (textbook)', 'E (Efua)', 'AI'],
+        groups: ['T (textbook)', 'E (Emma)', 'AI'],
         items: [
           { text: 'Read on page 112', group: 0 },
-          { text: '"Mrs Asante said this comes up every year"', group: 1 },
+          { text: '"Mrs Keller said this comes up every year"', group: 1 },
           { text: 'An analogy the chat gave him', group: 2 },
           { text: 'A diagram copied from the textbook', group: 0 },
         ],
@@ -78,11 +78,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'efua',
         message: "You can just photograph my notes if you want.",
-        prompt: "What is Kofi's best reply?",
+        prompt: "What is Niko's best reply?",
         options: [
-          { text: "Thanks! Can I use them to check mine after I write my own? And what did Mrs Asante stress most?" },
+          { text: "Thanks! Can I use them to check mine after I write my own? And what did Mrs Keller stress most?" },
           { text: 'Great, I will stick them in my folder.', why: 'Then they are her notes, not his learning.' },
-          { text: 'No thanks, I will ask the AI.', why: 'Efua knows what the teacher stressed. The AI does not.' },
+          { text: 'No thanks, I will ask the AI.', why: 'Emma knows what the teacher stressed. The AI does not.' },
         ],
         answer: 0,
       },
@@ -98,8 +98,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which line in Kofi's new enzymes notes should he check first?",
-        lines: ['(T) Enzymes are biological catalysts.', '(E) Mrs Asante: "denatured, not killed".', '(AI) Every enzyme works best at exactly 37°C.'],
+        prompt: "Which line in Niko's new enzymes notes should he check first?",
+        lines: ['(T) Enzymes are biological catalysts.', '(E) Mrs Keller: "denatured, not killed".', '(AI) Every enzyme works best at exactly 37°C.'],
         bug: 2,
         fix: 'Many human enzymes work best around body temperature (about 37°C), but different enzymes have different best temperatures.',
         explanation: 'The AI-marked line overgeneralises. "Every" and "exactly" are warning words.',

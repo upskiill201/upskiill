@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Status updates in two minutes',
-  summary: 'Every Friday, Tobi wants a pilot update. Tolu spends an hour on it. With a fixed format and AI, it takes two minutes and says more.',
+  summary: 'Every Friday, Toby wants a pilot update. Toni spends an hour on it. With a fixed format and AI, it takes two minutes and says more.',
   minutes: 12,
   outcomes: [
     'Write a status update in a fixed format',
@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'text',
       html:
-        '<p>Tolu\'s Friday update, five lines:</p>' +
+        '<p>Toni\'s Friday update, five lines:</p>' +
         '<table><tr><th>Line</th><th>Example</th></tr>' +
         '<tr><td><strong>Status</strong></td><td>Amber: sign-ups on track, one bank issue.</td></tr>' +
         '<tr><td><strong>Done this week</strong></td><td>32 of 50 shops signed up with test payments.</td></tr>' +
         '<tr><td><strong>Next week</strong></td><td>Sign up the last 18; train shops on refunds.</td></tr>' +
         '<tr><td><strong>Problems</strong></td><td>Bank settlement takes 2 days, not 1. Ada is raising it Monday.</td></tr>' +
-        '<tr><td><strong>Help needed</strong></td><td>Tobi: can you join Monday\'s bank call?</td></tr></table>' +
+        '<tr><td><strong>Help needed</strong></td><td>Toby: can you join Monday\'s bank call?</td></tr></table>' +
         '<p><strong>Green</strong> = on track. <strong>Amber</strong> = a problem, being handled. <strong>Red</strong> = off track, needs a decision. Saying "amber" early is far better than "green" until it\'s suddenly red.</p>' +
         '<p>Ask AI: <em>"From these notes, write my Friday update in these five lines. Don\'t add anything that isn\'t in the notes."</em></p>',
     },
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Friday afternoon. Tolu writes his update.',
+    scenario: 'Friday afternoon. Toni writes his update.',
     items: [
       {
         kind: 'orderLines',
@@ -90,16 +90,16 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Tolu\'s update is unclear?',
+        prompt: 'Which line in Toni\'s update is unclear?',
         lines: [
           'Status: amber',
           'Done: 32 of 50 shops signed up',
           'Next: various things',
-          'Help: Tobi to join Monday\'s bank call',
+          'Help: Toby to join Monday\'s bank call',
         ],
         bug: 2,
         fix: 'Next: sign up the last 18 shops; train shops on refunds.',
-        explanation: '"Various things" tells Tobi nothing.',
+        explanation: '"Various things" tells Toby nothing.',
       },
       {
         kind: 'typeAnswer',
@@ -109,8 +109,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tolu\'s "help needed" line.',
-        tiles: ['Tobi:', 'can', 'you', 'join', 'Monday\'s', 'bank', 'call?'],
+        prompt: 'Build Toni\'s "help needed" line.',
+        tiles: ['Toby:', 'can', 'you', 'join', 'Monday\'s', 'bank', 'call?'],
         distractors: ['maybe'],
       },
       {
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         groups: ['Problems', 'Help needed'],
         items: [
           { text: 'Settlement takes 2 days, not 1', group: 0 },
-          { text: 'Tobi to approve 5 extra flyers', group: 1 },
+          { text: 'Toby to approve 5 extra flyers', group: 1 },
           { text: 'Two shops dropped out', group: 0 },
           { text: 'Ada to review the refund guide', group: 1 },
         ],

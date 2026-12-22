@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Too tight vs just right',
-  summary: 'Yaw catches the budgeting bug and writes his own plan. It\'s heroic, strict, and doomed. Side by side with a plan that works, see exactly why.',
+  summary: 'Max catches the budgeting bug and writes his own plan. It\'s heroic, strict, and doomed. Side by side with a plan that works, see exactly why.',
   minutes: 11,
   outcomes: [
     'Spot the signs of a budget that will break',
@@ -14,21 +14,21 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Yaw\'s plan, before and after Efua',
+      title: 'Max\'s plan, before and after Emma',
       before: {
-        label: 'Yaw\'s first plan (GH₵1,800 a month)',
-        text: 'Food: GH₵200 (last month: GH₵950)\nFun: GH₵0\nClothes and sneakers: GH₵0 (last month: GH₵400)\nSurprises: nothing planned\nSavings: GH₵1,300\n"Starting Monday I\'m a new man."',
+        label: 'Max\'s first plan ($1,800 a month)',
+        text: 'Food: $200 (last month: $950)\nFun: $0\nClothes and sneakers: $0 (last month: $400)\nSurprises: nothing planned\nSavings: $1,300\n"Starting Monday I\'m a new man."',
       },
       after: {
-        label: 'Yaw\'s plan after Efua',
-        text: 'Food: GH₵700 (cut from GH₵950, with shared cooking)\nFun: GH₵150\nClothes: GH₵150 (cut from GH₵400)\nSurprises: GH₵150\nApp repayments: GH₵250\nSavings: GH₵400\n"Starting Monday, a slightly better man."',
+        label: 'Max\'s plan after Emma',
+        text: 'Food: $700 (cut from $950, with shared cooking)\nFun: $150\nClothes: $150 (cut from $400)\nSurprises: $150\nApp repayments: $250\nSavings: $400\n"Starting Monday, a slightly better man."',
       },
       notes: [
         'The first plan cuts food by almost 80% overnight. Nobody changes that fast; the plan breaks in days.',
         'Zero fun and zero clothes for someone who loves both means a binge by week two.',
         'No surprises line means the first surprise wrecks the month.',
-        'The second plan still cuts GH₵250 from food and GH₵250 from clothes. Big change, but believable.',
-        'It also names a line Yaw kept quiet about: app repayments. A budget only works if everything\'s in it.',
+        'The second plan still cuts $250 from food and $250 from clothes. Big change, but believable.',
+        'It also names a line Max kept quiet about: app repayments. A budget only works if everything\'s in it.',
       ],
     },
     {
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Fixing Yaw\'s plan.',
+    scenario: 'Fixing Max\'s plan.',
     items: [
       {
         kind: 'sortGroups',
@@ -53,27 +53,27 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Yaw\'s food last month: GH₵950. New plan: GH₵700. How much is he cutting?',
-        answers: ['250', 'GH₵250', '250 cedis'],
+        prompt: 'Max\'s food last month: $950. New plan: $700. How much is he cutting?',
+        answers: ['250', '$250'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why is GH₵200 for food a bad target for Yaw?',
+        prompt: 'Why is $200 for food a bad target for Max?',
         options: [
-          { text: 'He spent GH₵950 last month; dropping that far overnight isn\'t believable' },
+          { text: 'He spent $950 last month; dropping that far overnight isn\'t believable' },
           { text: 'Food should never be cut', why: 'Food out can be cut. Just not by 80% in a day.' },
-          { text: 'GH₵200 is too much', why: 'The opposite: it\'s far too little for his real habits.' },
+          { text: '$200 is too much', why: 'The opposite: it\'s far too little for his real habits.' },
         ],
         answer: 0,
       },
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'GH₵1,300 savings! Starting Monday I\'m a new man.',
-        prompt: 'Efua\'s best reply?',
+        message: '$1,300 savings! Starting Monday I\'m a new man.',
+        prompt: 'Emma\'s best reply?',
         options: [
-          { text: 'You\'ll never save anything, Yaw.', why: 'Discouraging, and not true. He can, with a believable plan.' },
+          { text: 'You\'ll never save anything, Max.', why: 'Discouraging, and not true. He can, with a believable plan.' },
           { text: 'Love the energy. Now let\'s make it a plan you\'ll still be following in week 3.' },
           { text: 'Amazing, do it!', why: 'Cheering on a plan that will break sets him up to quit.' },
         ],
@@ -81,15 +81,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'What\'s missing from Yaw\'s first plan that his second one has?',
+        prompt: 'What\'s missing from Max\'s first plan that his second one has?',
         lines: [
-          'Food: GH₵200.',
-          'Fun: GH₵0.',
-          'Savings: GH₵1,300.',
+          'Food: $200.',
+          'Fun: $0.',
+          'Savings: $1,300.',
           'Everything I owe: not mentioned.',
         ],
         bug: 3,
-        fix: 'App repayments: GH₵250.',
+        fix: 'App repayments: $250.',
         explanation: 'Debts left out of a budget don\'t disappear. They arrive as surprises.',
       },
       {
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Food cut by 80%', 'Cut by an amount you\'d bet on'],
           ['Zero fun', 'A small, fixed fun line'],
-          ['No surprises line', 'Add GH₵150 for surprises'],
+          ['No surprises line', 'Add $150 for surprises'],
           ['Hidden debts', 'Put repayments in the plan'],
         ],
       },
@@ -111,10 +111,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Yaw\'s second plan saves GH₵400, not GH₵1,300. Which is better?',
+        prompt: 'Max\'s second plan saves $400, not $1,300. Which is better?',
         options: [
-          { text: 'GH₵1,300, because it\'s bigger', why: 'Only on paper. If it breaks in a week, he saves nothing.' },
-          { text: 'GH₵400, because he\'ll actually save it' },
+          { text: '$1,300, because it\'s bigger', why: 'Only on paper. If it breaks in a week, he saves nothing.' },
+          { text: '$400, because he\'ll actually save it' },
           { text: 'Neither: he shouldn\'t save', why: 'Saving something is the point.' },
         ],
         answer: 1,
@@ -126,8 +126,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Yaw\'s clothes: GH₵400 last month, GH₵150 in the new plan. How much does he cut?',
-        answers: ['250', 'GH₵250', '250 cedis'],
+        prompt: 'Max\'s clothes: $400 last month, $150 in the new plan. How much does he cut?',
+        answers: ['250', '$250'],
         placeholder: 'A number',
       },
     ],
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'The "what-the-hell" effect',
     summary: 'Psychologists describe a pattern where breaking a strict rule once makes people abandon it completely: "I\'ve blown it, so what the hell." Strict budgets trigger it. Believable ones, with room built in, don\'t.',
   },
-  notes: 'Yaw\'s numbers fictional: income 1,800 (allowance + family in Takoradi). Plan 2 sums: 700 + 150 + 150 + 150 + 250 + 400 = 1,800 (other lines like data folded in elsewhere; lesson shows the main lines). First mention of Yaw\'s "app repayments" — seed for Course 3 Ch4 (GH₵2,900 pay-later debt). "What-the-hell effect": Polivy & Herman (1985) on dieting; Cochran & Tesser (1996) term; stated generally.',
+  notes: 'Max\'s numbers fictional: income 1,800 (allowance + family in Takoradi). Plan 2 sums: 700 + 150 + 150 + 150 + 250 + 400 = 1,800 (other lines like data folded in elsewhere; lesson shows the main lines). First mention of Max\'s "app repayments" — seed for Course 3 Ch4 ($2,900 pay-later debt). "What-the-hell effect": Polivy & Herman (1985) on dieting; Cochran & Tesser (1996) term; stated generally.',
 };
 
 export default lesson;

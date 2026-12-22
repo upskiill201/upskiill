@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the gate',
-  summary: 'Emeka-Obi drives away in the silver car. Ada waves from the gate, then writes "My own car: ₦4 million, in 3 years" on her goals list. Check what you know: total cost, opportunity cost and 10/10/10.',
+  summary: 'Enzo-Oli drives away in the silver car. Ada waves from the gate, then writes "My own car: $40,000, in 3 years" on her goals list. Check what you know: total cost, opportunity cost and 10/10/10.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Find the total cost of a big purchase', 'Use opportunity cost and 10/10/10'],
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'Not now',
       beats: [
         { speaker: 'ada', text: 'Not now isn\'t never. It\'s on the list.' },
-        { speaker: 'narrator', text: 'Ngozi: "Look at you. Saying no to a car. Who are you?"' },
+        { speaker: 'narrator', text: 'Naomi: "Look at you. Saying no to a car. Who are you?"' },
       ],
     },
   ],
@@ -23,8 +23,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'A ₦30,000-a-month plan for 18 months. Total?',
-        answers: ['540000', '540,000', '₦540,000', '₦540000'],
+        prompt: 'A $300-a-month plan for 18 months. Total?',
+        answers: ['5400', '5,400', '$5,400', '$5400'],
         placeholder: 'A number',
       },
       {
@@ -76,12 +76,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which calculation forgets running costs?',
         lines: [
-          'Car payment ₦150,000 + fuel ₦90,000 + insurance ₦15,000.',
-          'Laptop ₦600,000 + software ₦8,000 a month.',
-          'Generator: just ₦250,000. Done.',
+          'Car payment $1,500 + fuel $900 + insurance $150.',
+          'Laptop $6,000 + software $80 a month.',
+          'Generator: just $2,500. Done.',
         ],
         bug: 2,
-        fix: 'Generator ₦250,000 + fuel and servicing every month.',
+        fix: 'Generator $2,500 + fuel and servicing every month.',
         explanation: 'Generators, like cars, cost a lot to run.',
       },
       {
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s new goal: a ₦4 million car in 3 years (36 months). About how much a month? (Round to the nearest thousand.)',
-        answers: ['111000', '111,000', '₦111,000', '₦111000', '111111'],
+        prompt: 'Ada\'s new goal: a $40,000 car in 3 years (36 months). About how much a month? (Round to the nearest ten.)',
+        answers: ['1110', '1,110', '$1,110', '$1110', '1111.11', '$1111.11'],
         placeholder: 'A number',
       },
       {

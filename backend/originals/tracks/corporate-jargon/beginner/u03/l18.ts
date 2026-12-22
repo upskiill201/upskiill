@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Acronyms by industry',
-  summary: 'Over lunch, Ada sends a voice note from Lagos: "You think YOUR office has acronyms? My fintech has KYC, AML and APIs before breakfast." Every industry has its own alphabet. Here are five.',
+  summary: 'Over lunch, Ada sends a voice note from Boston: "You think YOUR office has acronyms? My fintech has KYC, AML and APIs before breakfast." Every industry has its own alphabet. Here are five.',
   minutes: 12,
   outcomes: [
     'Recognise common acronyms from logistics, banking, NGOs, tech and health',

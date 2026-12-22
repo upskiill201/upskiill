@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Practice round',
       beats: [
-        { speaker: 'narrator', text: 'Wednesday. The refunds cost 2,400 GHS. Ada thinks the bank should pay, since their update caused the outage.' },
-        { speaker: 'ada', text: 'Act as Mr Boateng, the bank\'s partner manager. Polite but careful with money. I\'ll ask you to cover the refunds. Push back realistically.' },
+        { speaker: 'narrator', text: 'Wednesday. The refunds cost $2,400. Ada thinks the bank should pay, since their update caused the outage.' },
+        { speaker: 'ada', text: 'Act as Mr Bergman, the bank\'s partner manager. Polite but careful with money. I\'ll ask you to cover the refunds. Push back realistically.' },
         { speaker: 'narrator', text: 'The AI: "Our contract says we\'re not liable for downtime under four hours." Ada freezes. She hadn\'t read that clause.' },
         { speaker: 'ada', text: 'Good thing this is practice. I\'ll read the contract, then try again: maybe they cover half, or waive next month\'s fees.' },
         { speaker: 'tey', text: 'That\'s rehearsal working. Find the pushback now, prepare an answer and a fallback, then have the real conversation.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Her ask, the facts, the likely pushback, and a fallback she\'d accept', outcome: 'Yes. Ask, facts, pushback, fallback.', best: true },
           { text: 'A word-for-word script', outcome: 'Real people don\'t follow scripts. Prepare points, not lines.' },
-          { text: 'Nothing; the AI already practised it', outcome: 'The AI isn\'t Mr Boateng. It helped her prepare.' },
+          { text: 'Nothing; the AI already practised it', outcome: 'The AI isn\'t Mr Bergman. It helped her prepare.' },
         ],
       },
     },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much did the refunds cost, in GHS?',
+        prompt: 'How much did the refunds cost, in dollars?',
         answers: ['2400', '2,400'],
         placeholder: 'A number',
       },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which part of Ada\'s plan is risky?',
         lines: [
-          'Ask: cover the 2,400 GHS refunds',
+          'Ask: cover the $2,400 refunds',
           'Facts: outage 8-10am, caused by their update',
           'Pushback: "contract limits liability under four hours"',
           'Fallback: if they say no, end the partnership on the spot',
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Finds surprises', 'The contract clause'],
           ['Builds calm', 'Second run feels easier'],
-          ['Sharpens the ask', 'Clear number: 2,400 GHS'],
+          ['Sharpens the ask', 'Clear number: $2,400'],
         ],
       },
       {
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Push back', why: 'It can.' },
           { text: 'Play a role', why: 'It can.' },
-          { text: 'Know what the real Mr Boateng will say' },
+          { text: 'Know what the real Mr Bergman will say' },
         ],
         answer: 2,
       },
@@ -158,7 +158,7 @@ const lesson: OriginalLesson = {
     starters: ['The conversation:', 'Likely pushback:'],
   },
   deepen: { title: 'Try it today', summary: 'Ask AI to play the other person in a conversation you\'re dreading. Practise twice.' },
-  notes: 'Mr Boateng is narrated. Figures fictional.',
+  notes: 'Mr Bergman is narrated. Figures fictional.',
 };
 
 export default lesson;

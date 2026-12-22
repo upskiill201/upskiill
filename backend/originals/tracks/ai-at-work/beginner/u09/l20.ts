@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Unit Challenge: outage week',
-  summary: 'An outage, an angry client, a hard call with the bank, feedback for Tolu and a personal message. Every Unit 9 skill, in one week.',
+  summary: 'An outage, an angry client, a hard call with the bank, feedback for Toni and a personal message. Every Unit 9 skill, in one week.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   xp: 30,
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: '12:05. Which follow-up line wasn\'t agreed?',
-        lines: ['Refund Monday\'s fees for affected shops', 'Tolu visits all shops by Friday', 'We guarantee no outages ever again', 'Update Thursday 4pm'],
+        lines: ['Refund Monday\'s fees for affected shops', 'Toni visits all shops by Friday', 'We guarantee no outages ever again', 'Update Thursday 4pm'],
         bug: 2,
         fix: 'We\'ve added an alert that warns us within minutes.',
         explanation: 'Only promise what was agreed and possible.',
@@ -72,14 +72,14 @@ const lesson: OriginalLesson = {
         groups: ['Decision', 'Action', 'Open question'],
         items: [
           { text: 'Refund Monday\'s fees', group: 0 },
-          { text: 'Tolu visits shops by Friday', group: 1 },
+          { text: 'Toni visits shops by Friday', group: 1 },
           { text: 'Maybe a text to shops', group: 2 },
           { text: 'Ada checks alert options', group: 1 },
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Tuesday. Which line of Ada\'s feedback to Tolu should change?',
+        prompt: 'Tuesday. Which line of Ada\'s feedback to Toni should change?',
         lines: ['On Monday, during the outage,', 'your phone was on silent for 40 minutes,', 'which shows you don\'t care.', 'What would help next time?'],
         bug: 2,
         fix: 'so shops waited longer for help.',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Bank\'s position', '"We won\'t pay"'],
           ['Bank\'s interest', 'Keep costs down, keep the partner'],
-          ['Ada\'s BATNA', 'Her company pays the 2,400 GHS'],
+          ['Ada\'s BATNA', 'Her company pays the $2,400'],
         ],
       },
       {
@@ -124,13 +124,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Thursday. The update call is 4pm Lagos. What time in Mexico City? (e.g. 10am)',
+        prompt: 'Thursday. The update call is 4pm Boston. What time in Mexico City? (e.g. 10am)',
         answers: ['9am', '9 am', '09:00', '9:00am', '9:00 am', '9'],
         placeholder: 'A time',
       },
       {
         kind: 'mcq',
-        prompt: 'Thursday night. Tolu\'s grandmother has died. How should Ada write to him?',
+        prompt: 'Thursday night. Toni\'s grandmother has died. How should Ada write to him?',
         options: [
           { text: 'A few honest lines in her own words, no AI' },
           { text: 'An AI condolence template', why: 'Personal messages should be hers.' },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Friday. One-to-one with Tobi: win or problem?',
+        prompt: 'Friday. One-to-one with Toby: win or problem?',
         groups: ['Win', 'Problem'],
         items: [
           { text: 'Carmen believed the apology', group: 0 },
@@ -159,7 +159,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Month 8. New problem: our marketing agency wants all shop owners\' names and phone numbers for a campaign, by tomorrow. Tolu says he\'ll just paste the list into an AI tool to tidy it up. OK?',
+        message: 'Month 8. New problem: our marketing agency wants all shop owners\' names and phone numbers for a campaign, by tomorrow. Toni says he\'ll just paste the list into an AI tool to tidy it up. OK?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Sure, quicker that way.', why: 'Next unit: why not.' },

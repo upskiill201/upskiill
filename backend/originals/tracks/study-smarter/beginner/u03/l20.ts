@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Unit Challenge: the sheet everyone wants',
-  summary: "Kofi and Efua build one revision sheet on cell transport together. By Friday, half the class has asked for it. Everything from Chapter 3, harder.",
+  summary: "Niko and Emma build one revision sheet on cell transport together. By Friday, half the class has asked for it. Everything from Chapter 3, harder.",
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use every note-taking tool from Chapter 3 together', 'Build, check and share a revision sheet the right way'],
@@ -13,10 +13,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, the library',
       beats: [
-        { speaker: 'narrator', text: 'Two weeks to the mocks. Kofi and Efua each build a cell-transport sheet from a blank page, then swap and check each other\'s.' },
+        { speaker: 'narrator', text: 'Two weeks to the mocks. Niko and Emma each build a cell-transport sheet from a blank page, then swap and check each other\'s.' },
         { speaker: 'efua', text: "You missed active transport needing carrier proteins. I missed that osmosis happens in animal cells too. Merge?" },
         { speaker: 'narrator', text: 'They merge them, check every AI-marked line against the textbook, and ask the AI to compare it with the syllabus. One gap: they forgot to say what happens to an animal cell in pure water.' },
-        { speaker: 'narrator', text: 'By Friday, eleven people have asked for a copy. Efua\'s condition: "Only if you build your own first and use ours to check it."' },
+        { speaker: 'narrator', text: 'By Friday, eleven people have asked for a copy. Emma\'s condition: "Only if you build your own first and use ours to check it."' },
         { speaker: 'tey', text: "Forty copied pages, five weeks ago. Now his notes are the ones being borrowed. Let's see yours." },
       ],
     },
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'orderLines',
-        prompt: 'Put the way Kofi and Efua built the sheet in order.',
+        prompt: 'Put the way Niko and Emma built the sheet in order.',
         lines: ['Each builds one from a blank page', 'Swap and check each other\'s', 'Merge them', 'Check AI-marked lines against the textbook', 'Ask the AI to compare it with the syllabus'],
       },
       {
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "Can I just have your sheet? I'll print it and study from it.",
-        prompt: "What is the reply that fits Efua's rule, and helps Clinton most?",
+        prompt: "What is the reply that fits Emma's rule, and helps Clinton most?",
         options: [
           { text: 'Sure, here it is.', why: 'He would skip the part that actually teaches him.' },
           { text: "Build your own from a blank page first, then use ours to check it. That's where you'll find your gaps." },
@@ -129,12 +129,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: "Put Kofi's five-week change in order.",
-        lines: ['Forty copied pages', 'Swaps methods with Efua', 'Cornell notes and cue questions', 'One home per subject, an index', 'Builds the sheet everyone wants'],
+        prompt: "Put Niko's five-week change in order.",
+        lines: ['Forty copied pages', 'Swaps methods with Emma', 'Cornell notes and cue questions', 'One home per subject, an index', 'Builds the sheet everyone wants'],
       },
       {
         kind: 'tapBuild',
-        prompt: "Build Efua's condition.",
+        prompt: "Build Emma's condition.",
         tiles: ['Build', 'your', 'own', 'first,', 'then', 'check', 'with', 'ours'],
         distractors: ['copy', 'print'],
       },
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Next: Chapter 4',
-    summary: 'The mocks are coming. Kofi has good notes. Now he needs to remember them: Chapter 4 is all about testing yourself, the way the research says works.',
+    summary: 'The mocks are coming. Niko has good notes. Now he needs to remember them: Chapter 4 is all about testing yourself, the way the research says works.',
   },
   notes: 'Animal cells in pure water: water enters by osmosis; without a cell wall the cell may swell and burst (lysis). Active transport uses carrier proteins and energy (ATP).',
 };

@@ -32,8 +32,8 @@ const lesson: OriginalLesson = {
         lines: [
           '54% of 300 traders in two markets prefer mobile money for big payments.',
           'A majority of traders surveyed preferred mobile money for larger payments.',
-          'Cash is dead in Ghana.',
-          'In two Accra markets, mobile money was preferred for payments over 100 cedis.',
+          'Cash is dead in Jamaica.',
+          'In two Kingston markets, mobile money was preferred for payments over $100.',
         ],
         bug: 2,
         fix: 'Use an accurate version with its limits.',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         prompt: 'Known, findable or unknowable for now?',
         groups: ['Known', 'Findable', 'Unknowable'],
         items: [
-          { text: 'Partner bank in Accra (site)', group: 0 },
+          { text: 'Partner bank in Kingston (site)', group: 0 },
           { text: 'Licence timeline', group: 1 },
           { text: 'Will shops switch?', group: 2 },
           { text: 'Competitor reaction next year', group: 2 },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which drafting request is best?',
         options: [
-          { text: 'Write a brief about Ghana.', why: 'Fills gaps from memory.' },
+          { text: 'Write a brief about Jamaica.', why: 'Fills gaps from memory.' },
           { text: 'Using only my checked notes, draft a six-part brief with source numbers next to facts. Add nothing new.' },
           { text: 'Make it persuasive.', why: 'Honesty before persuasion.' },
         ],
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which citation is not a source?',
-        lines: ['Bank of Ghana report, p.41', 'Partner bank site, accessed 14 May', 'Chat with AI, 13 May', 'Trader survey, Table 2'],
+        lines: ['Bank of Jamaica report, p.41', 'Partner bank site, accessed 14 May', 'Chat with AI, 13 May', 'Trader survey, Table 2'],
         bug: 2,
         fix: 'Cite the document the AI pointed to, once opened.',
         explanation: 'Cite what you opened.',
@@ -153,7 +153,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Somewhere online.', why: 'The citation answers it.' },
           { text: 'The AI.', why: 'Cite the survey.' },
-          { text: 'Source [3]: the 2024 trader survey, Table 2. 300 traders in two Accra markets. Link\'s in the brief.' },
+          { text: 'Source [3]: the 2024 trader survey, Table 2. 300 traders in two Kingston markets. Link\'s in the brief.' },
         ],
         answer: 2,
       },

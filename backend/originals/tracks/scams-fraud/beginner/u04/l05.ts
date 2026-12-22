@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The group chat',
       beats: [
-        { speaker: 'jayden', text: 'Posted it. Three people said it happened to them. One lost £90 on fake trainers.' },
+        { speaker: 'jayden', text: 'Posted it. Three people said it happened to them. One lost $90 on fake trainers.' },
         { speaker: 'grace', text: 'You\'re running a better session than I am, love.' },
       ],
     },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Let money pass through your account"', group: 0 },
           { text: 'A job that pays you after an interview', group: 1 },
-          { text: '"Top up £50 to unlock tasks"', group: 0 },
+          { text: '"Top up $50 to unlock tasks"', group: 0 },
           { text: 'Buying tickets from the official seller', group: 1 },
         ],
       },
@@ -36,8 +36,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each scam to its hook.',
         pairs: [
-          ['Money mule', '"Easy £500"'],
-          ['Task scam', '"£300 a day from home"'],
+          ['Money mule', '"Easy $500"'],
+          ['Task scam', '"$300 a day from home"'],
           ['Ticket scam', 'Cheap seats for a sold-out gig'],
         ],
       },
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'jayden',
-        message: 'My mate lost £90 on fake trainers. Can he get it back?',
+        message: 'My mate lost $90 on fake trainers. Can he get it back?',
         prompt: 'Grace\'s best reply?',
         options: [
           { text: 'No chance, forget it.', why: 'Cards may offer chargebacks.' },
@@ -72,8 +72,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ella paid top-ups of £50, £100 and £250. Total, in pounds?',
-        answers: ['400', '£400'],
+        prompt: 'Ella paid top-ups of $50, $100 and $250. Total, in dollars?',
+        answers: ['400', '$400'],
         placeholder: 'A number',
       },
       {

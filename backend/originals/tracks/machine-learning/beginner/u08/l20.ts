@@ -8,7 +8,7 @@ const NEW = FIT + RAW + 'raw["monday"] = (raw["weekday"] == "Mon").astype(int)\n
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: the raw export',
-  summary: 'Emmanuel sends next week\'s export straight from the booking system: duplicates, blank distances, " km" typed by hand. v0.8 has to handle it with no cleaning by Halima. Then Chidi arrives with a tree that\'s nearly perfect.',
+  summary: 'Emmanuel sends next week\'s export straight from the booking system: duplicates, blank distances, " km" typed by hand. v0.8 has to handle it with no cleaning by Yasmin. Then Cyrus arrives with a tree that\'s nearly perfect.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Run a pipeline on a messy real-world file', 'Use every Chapter 8 skill together'],
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'emmanuel', text: 'Week 12, raw. Two rows exported twice, one blank distance, a few "km"s typed in. Sorry.' },
         { speaker: 'halima', text: 'Fix the " km" text, drop the duplicates, and the pipeline does the rest: fills the blank, scales, scores.' },
-        { speaker: 'narrator', text: 'The list is ready before Bisi\'s first coffee. Then Chidi appears, grinning.' },
+        { speaker: 'narrator', text: 'The list is ready before Beth\'s first coffee. Then Cyrus appears, grinning.' },
         { speaker: 'chidi', text: 'Forget logistic regression. I grew a decision tree with no depth limit on every number column. It\'s nearly perfect on the training weeks!' },
         { speaker: 'miracle', text: 'And v0.8 tied v0.7 on week 12. So we have one model that might be slightly better and one that\'s nearly perfect on data it has already seen. How do we tell what\'s real?' },
         { speaker: 'tey', text: 'That\'s Chapter 8: features, categories, one-hot, scaling, missing values, new and time features, rain, pipelines, safe fitting, too many features, features to avoid, and floor knowledge. Chapter 9 answers Miracle: overfitting, and cross-validation.' },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
     prompt: 'Chapter 8 done: you built features and a pipeline that survive messy data. What will you check first in a new spreadsheet?',
     starters: ['First I\'ll check...'],
   },
-  notes: 'Chapter 8 challenge. Raw week 12 after " km" fix and drop_duplicates: 200 bookings; v0.8 (fitted on clean weeks 1-11) flags 63 at 0.2; A12302 (blank distance, Yaba) p = 0.113. Cliffhanger: Chidi\'s unlimited tree nearly perfect on training; is v0.8 really better? -> Chapter 9.',
+  notes: 'Chapter 8 challenge. Raw week 12 after " km" fix and drop_duplicates: 200 bookings; v0.8 (fitted on clean weeks 1-11) flags 63 at 0.2; A12302 (blank distance, Yaba) p = 0.113. Cliffhanger: Cyrus\'s unlimited tree nearly perfect on training; is v0.8 really better? -> Chapter 9.',
 };
 
 export default lesson;

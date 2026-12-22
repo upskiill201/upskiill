@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         prompt: "Remi's best reply?",
         options: [
           { text: 'Fix report.py by hand and carry on.', why: 'Restore and re-brief is faster and certain.' },
-          { text: 'Leave it; the list works.', why: 'Zanele\'s report is now broken.' },
+          { text: 'Leave it; the list works.', why: 'Yuna\'s report is now broken.' },
           { text: 'Restore the checkpoint from before step 2, add "Only change board/morning.py." to the brief, and run it again.' },
         ],
         answer: 2,

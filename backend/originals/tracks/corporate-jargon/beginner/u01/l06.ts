@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele explains the board. Tap the mistake.',
+        prompt: 'Yuna explains the board. Tap the mistake.',
         lines: [
           'Top priority: the most important thing right now.',
           'Quick wins: easy jobs with a useful result.',

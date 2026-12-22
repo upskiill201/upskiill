@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Where skills come from',
-  summary: 'Clinton thinks building a skill means buying a course. Ngozi tells him most of what she knows came from three places, and courses were the smallest one.',
+  summary: 'Clinton thinks building a skill means buying a course. Naomi tells him most of what she knows came from three places, and courses were the smallest one.',
   minutes: 11,
   outcomes: ['Name three sources of skill growth', 'Balance work, people and courses', 'Find growth inside your current job'],
   learn: [
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Inside your job.</strong> Ask your manager for one stretch task in your plan\'s direction. Clinton asks Ngozi: "Could I lead the user research for the sync-service split?"</p>',
+      html: '<p><strong>Inside your job.</strong> Ask your manager for one stretch task in your plan\'s direction. Clinton asks Naomi: "Could I lead the user research for the sync-service split?"</p>',
     },
     {
       kind: 'callout',
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick Clinton\'s stretch-task ask.',
         from: 'clinton',
-        message: 'How do I ask Ngozi for a stretch task?',
+        message: 'How do I ask Naomi for a stretch task?',
         options: [
           { text: '"Give me something hard."', why: 'Be specific and tie it to the plan.' },
           { text: 'Don\'t ask.', why: 'Ask for one stretch task.' },

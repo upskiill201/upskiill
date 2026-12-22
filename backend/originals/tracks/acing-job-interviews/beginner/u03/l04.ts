@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Specific (STAR)',
-        text: 'S: "At a hackathon in Kigali, our app crashed three minutes into the final demo."\nT: "I\'d built the part that failed."\nA: "I told the judges honestly what broke, showed screenshots of it working, and that night I tested it on five cheap phones and found a memory bug."\nR: "We didn\'t place, but two judges asked for our contacts. Since then I test on real low-end phones before every demo."',
+        text: 'S: "At a hackathon in Montreal, our app crashed three minutes into the final demo."\nT: "I\'d built the part that failed."\nA: "I told the judges honestly what broke, showed screenshots of it working, and that night I tested it on five cheap phones and found a memory bug."\nR: "We didn\'t place, but two judges asked for our contacts. Since then I test on real low-end phones before every demo."',
       },
       notes: [
         'Numbers ("three minutes", "five phones") make it real and memorable.',

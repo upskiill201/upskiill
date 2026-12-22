@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'Ada\'s other spending, before and after values',
       before: {
         label: 'Before: spending by default',
-        text: 'Online shopping: ₦35,000 (scored 2)\nClothes and beauty: ₦45,000 (scored 5)\nFriday dinners: ₦32,000 (scored 9)\nChurch and giving: ₦20,000 (scored 8)\nPersonal care: ₦20,000 (scored 6)\nFamily support: ₦40,000 (scored 10)',
+        text: 'Online shopping: $350 (scored 2)\nClothes and beauty: $450 (scored 5)\nFriday dinners: $320 (scored 9)\nChurch and giving: $200 (scored 8)\nPersonal care: $200 (scored 6)\nFamily support: $400 (scored 10)',
       },
       after: {
         label: 'After: spending by values',
-        text: 'Online shopping: ₦10,000 (one thing a month, chosen)\nClothes and beauty: ₦30,000 (what she\'ll wear, not trends)\nFriday dinners: ₦32,000 (protected)\nChurch and giving: ₦20,000 (protected)\nPersonal care: ₦20,000 (unchanged)\nFamily support: ₦40,000 (protected)\nSaved: ₦40,000 a month',
+        text: 'Online shopping: $100 (one thing a month, chosen)\nClothes and beauty: $300 (what she\'ll wear, not trends)\nFriday dinners: $320 (protected)\nChurch and giving: $200 (protected)\nPersonal care: $200 (unchanged)\nFamily support: $400 (protected)\nSaved: $400 a month',
       },
       notes: [
-        'The lowest score (online shopping) got the biggest cut: ₦25,000.',
+        'The lowest score (online shopping) got the biggest cut: $250.',
         'Clothes and beauty, a middle score, got a trim, not a ban.',
         'Every high score stayed exactly the same: family, giving, Friday dinners.',
-        'Total: ₦40,000 more saved a month, and nothing she loves is gone.',
+        'Total: $400 more saved a month, and nothing she loves is gone.',
       ],
     },
     {
@@ -41,14 +41,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Online shopping ₦35,000 → ₦10,000, clothes ₦45,000 → ₦30,000. Total saved?',
-        answers: ['40000', '40,000', '₦40,000', '₦40000'],
+        prompt: 'Online shopping $350 → $100, clothes $450 → $300. Total saved?',
+        answers: ['400', '$400'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada was saving ₦85,000. Add ₦40,000. What\'s her new monthly saving?',
-        answers: ['125000', '125,000', '₦125,000', '₦125000'],
+        prompt: 'Ada was saving $850. Add $400. What\'s her new monthly saving?',
+        answers: ['1250', '1,250', '$1,250', '$1250'],
         placeholder: 'A number',
       },
       {
@@ -75,12 +75,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Ngozi says you can\'t really be saving if you kept Friday dinners and giving. What do you tell her?',
+        message: 'Naomi says you can\'t really be saving if you kept Friday dinners and giving. What do you tell her?',
         prompt: 'Ada\'s best answer?',
         options: [
           { text: 'You\'re right, I\'ll cut them.', why: 'They score 8 and 9.' },
           { text: 'I\'m not saving any more.', why: 'She\'s saving more than ever.' },
-          { text: 'I am. ₦40,000 more a month, from the things I don\'t care about. The things I love stay.' },
+          { text: 'I am. $400 more a month, from the things I don\'t care about. The things I love stay.' },
         ],
         answer: 2,
       },
@@ -95,20 +95,20 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which change doesn\'t follow the pattern?',
         lines: [
-          'Online shopping cut from ₦35,000 to ₦10,000.',
-          'Clothes trimmed from ₦45,000 to ₦30,000.',
-          'Church and giving cut to ₦0.',
+          'Online shopping cut from $350 to $100.',
+          'Clothes trimmed from $450 to $300.',
+          'Church and giving cut to $0.',
         ],
         bug: 2,
-        fix: 'Church and giving: protected at ₦20,000 (scored 8).',
+        fix: 'Church and giving: protected at $200 (scored 8).',
         explanation: 'A high score stays. Cutting it would go against her values.',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match each line to what happened.',
         pairs: [
-          ['Online shopping', '−₦25,000'],
-          ['Clothes and beauty', '−₦15,000'],
+          ['Online shopping', '−$250'],
+          ['Clothes and beauty', '−$150'],
           ['Friday dinners', 'No change'],
         ],
       },
@@ -124,8 +124,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Target ₦150,000 a month. Saving ₦125,000. How much is still to find?',
-        answers: ['25000', '25,000', '₦25,000', '₦25000'],
+        prompt: 'Target $1,500 a month. Saving $1,250. How much is still to find?',
+        answers: ['250', '$250'],
         placeholder: 'A number',
       },
     ],
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'One chosen thing',
-    summary: 'Ada kept ₦10,000 a month for online shopping: one thing she chooses on purpose. Leaving a small, deliberate allowance for a habit you\'re cutting makes the cut much easier to keep.',
+    summary: 'Ada kept $100 a month for online shopping: one thing she chooses on purpose. Leaving a small, deliberate allowance for a habit you\'re cutting makes the cut much easier to keep.',
   },
   notes: 'Ada\'s other categories (fictional): online 35 → 10, clothes/beauty 45 → 30, Friday dinners 32, church/giving 20, personal care 20, family 40. Saving 85,000 → 125,000. Still to find 25,000 (Ch4).',
 };

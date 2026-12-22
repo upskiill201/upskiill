@@ -25,7 +25,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: "The topic that wouldn't click",
   marker: '36 weeks to go',
-  story: 'Stoichiometry. Kofi is lost five minutes into the first lesson.',
+  story: 'Stoichiometry. Niko is lost five minutes into the first lesson.',
   goal: 'Understand a hard topic properly, step by step.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

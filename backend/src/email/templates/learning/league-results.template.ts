@@ -1,11 +1,5 @@
 import { BaseEmailData, RenderedEmail } from '../../types';
-import {
-  ctaButton,
-  escapeHtml,
-  paragraph,
-  renderLayout,
-  safeName,
-} from '../shared';
+import { ctaButton, leagueBadge, paragraph, renderEmail, safeName, type EmailScene } from '../shared';
 
 export type LeagueOutcome =
   | 'PROMOTED'
@@ -16,64 +10,65 @@ export type LeagueOutcome =
   | 'INACTIVE_DEMOTED';
 
 export interface LeagueResultsData extends BaseEmailData {
+  /** The league they just played in (LeagueTier). */
   league: string;
   outcome: LeagueOutcome;
   rank: number | null;
   leaderboardUrl: string;
 }
 
-const COPY: Record<LeagueOutcome, { subject: string; line: string }> = {
+const COPY: Record<LeagueOutcome, { scene: EmailScene; subject: string; headline: string; line: string }> = {
   PROMOTED: {
-    subject: 'You got promoted 🎉',
-    line: 'You moved up a league this week.',
+    scene: 'leagueUp',
+    subject: 'You got promoted',
+    headline: 'You moved up a league!',
+    line: 'Tougher rivals next week. I already told them about you.',
   },
   CHAMPION: {
-    subject: "You're the champion 🏆",
-    line: 'You won the tournament.',
+    scene: 'leagueUp',
+    subject: "You're the champion",
+    headline: 'You won the whole tournament!',
+    line: 'Champion. I’m going to say it a lot this week. Champion.',
   },
   STAYED: {
+    scene: 'league',
     subject: 'Your league results are in',
-    line: 'You held your spot this week.',
+    headline: 'You held your spot',
+    line: 'Safe for another week. A few extra lessons and next week you climb.',
   },
   TOURNAMENT_EXIT: {
+    scene: 'league',
     subject: 'Your league results are in',
-    line: "You're back in Diamond for next week.",
+    headline: 'What a tournament run',
+    line: "You're back in Diamond next week, and the tournament is still there to win.",
   },
   DEMOTED: {
+    scene: 'league',
     subject: 'Your league results are in',
-    line: 'You moved down a league this week.',
+    headline: 'You moved down a league',
+    line: 'We don’t talk about it. We just win it back. A few lessons this week does it.',
   },
   INACTIVE_DEMOTED: {
+    scene: 'league',
     subject: 'Your league results are in',
-    line: 'A quiet week — you moved down a league.',
+    headline: 'A quiet week cost you a league',
+    line: 'You moved down one. One good week and you’re back up.',
   },
 };
 
-export function renderLeagueResultsEmail(
-  data: LeagueResultsData,
-): RenderedEmail {
-  const name = safeName(data.firstName);
+export function renderLeagueResultsEmail(data: LeagueResultsData): RenderedEmail {
   const copy = COPY[data.outcome];
-  const rankLine = data.rank
-    ? paragraph(
-        `You finished at rank ${data.rank} in ${escapeHtml(data.league)}.`,
-      )
-    : '';
-
-  const bodyHtml = `
-    ${paragraph(`Hey ${name}.`)}
-    ${paragraph(copy.line)}
-    ${rankLine}
-    ${ctaButton('See your league', data.leaderboardUrl)}
-  `;
-
-  return {
+  return renderEmail({
     subject: copy.subject,
-    html: renderLayout({
-      bodyHtml,
-      preheader: copy.line,
-      unsubscribeUrl: data.unsubscribeUrl,
-      preferencesUrl: data.preferencesUrl,
-    }),
-  };
+    preheader: copy.line,
+    scene: copy.scene,
+    headline: copy.headline,
+    unsubscribeUrl: data.unsubscribeUrl,
+    preferencesUrl: data.preferencesUrl,
+    bodyHtml: `
+      ${leagueBadge(data.league, data.rank)}
+      ${paragraph(`Hey ${safeName(data.firstName)}. ${copy.line}`)}
+      ${ctaButton('See my league', data.leaderboardUrl)}
+    `,
+  });
 }

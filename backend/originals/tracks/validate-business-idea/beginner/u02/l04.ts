@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
           'Student: "My clothes never dry in rainy season."',
           'Clinton: "What did you do last time?"',
           'Student: "Wore damp jeans to class."',
-          'Clinton: "WashDay would fix that for 1,500 FCFA!"',
+          'Clinton: "WashDay would fix that for $15!"',
         ],
         bug: 3,
         fix: 'Clinton: "How often does that happen?"',
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     title: 'The power of a pause',
     summary: 'Interviewers and journalists use silence on purpose: a few seconds of quiet after an answer often brings out the most honest detail. It feels awkward to you, not to them.',
   },
-  notes: 'Advice to avoid pitching during discovery interviews: Rob Fitzpatrick, The Mom Test (2013); customer-development practice (Steve Blank). 1,500 FCFA WashDay price foreshadows Chapter 4.',
+  notes: 'Advice to avoid pitching during discovery interviews: Rob Fitzpatrick, The Mom Test (2013); customer-development practice (Steve Blank). $15 WashDay price foreshadows Chapter 4.',
 };
 
 export default lesson;

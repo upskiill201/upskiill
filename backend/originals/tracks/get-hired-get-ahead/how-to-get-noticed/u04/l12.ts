@@ -18,16 +18,16 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>2. An attachment.</strong> One page, same font and style as your CV, saved as a PDF unless they ask for Word. Name it like your CV: "Clinton-Ndi-Cover-Letter-Njangi-Pay.pdf". At the top: your name and contact details, the date, and the greeting.</p>',
+      html: '<p><strong>2. An attachment.</strong> One page, same font and style as your CV, saved as a PDF unless they ask for Word. Name it like your CV: "Clinton-Nash-Cover-Letter-Penny-Pay.pdf". At the top: your name and contact details, the date, and the greeting.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>3. An email to a person.</strong> The email itself can be the letter, shortened a little, with the CV attached. The <strong>subject line</strong> does a job: "Graduate Developer application: Clinton Ndi". Never leave it blank, and never write just "Hi" or "Job".</p>',
+      html: '<p><strong>3. An email to a person.</strong> The email itself can be the letter, shortened a little, with the CV attached. The <strong>subject line</strong> does a job: "Graduate Developer application: Clinton Nash". Never leave it blank, and never write just "Hi" or "Job".</p>',
     },
     {
       kind: 'check',
       question: 'Which email subject line is best?',
-      options: ['Hi', 'Graduate Developer application: Clinton Ndi', 'URGENT: PLEASE READ'],
+      options: ['Hi', 'Graduate Developer application: Clinton Nash', 'URGENT: PLEASE READ'],
       answer: 1,
       explanation: 'It tells them exactly what it is and who it\'s from.',
     },
@@ -54,9 +54,9 @@ const lesson: OriginalLesson = {
         prompt: 'Good subject line or bad?',
         groups: ['Good', 'Bad'],
         items: [
-          { text: 'Graduate Developer application: Clinton Ndi', group: 0 },
+          { text: 'Graduate Developer application: Clinton Nash', group: 0 },
           { text: '(no subject)', group: 1 },
-          { text: 'Junior Accountant application, Ngum Fru', group: 0 },
+          { text: 'Junior Accountant application, Nina Frost', group: 0 },
           { text: 'Job', group: 1 },
           { text: 'URGENT!!!', group: 1 },
         ],
@@ -74,9 +74,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the formatting mistake.',
-        lines: ['Subject: Graduate Developer application: Clinton Ndi', 'Attachment: final_v3.docx', 'Body: a short version of the letter, signed with his full name'],
+        lines: ['Subject: Graduate Developer application: Clinton Nash', 'Attachment: final_v3.docx', 'Body: a short version of the letter, signed with his full name'],
         bug: 1,
-        fix: 'Attachment: Clinton-Ndi-Cover-Letter-Njangi-Pay.pdf',
+        fix: 'Attachment: Clinton-Nash-Cover-Letter-Penny-Pay.pdf',
         explanation: 'Name files with your name, and save as PDF unless asked for Word.',
       },
       {
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the subject line.',
         template: 'Graduate Developer [[1]]: Clinton [[2]]',
-        blanks: [['application'], ['Ndi']],
+        blanks: [['application'], ['Nash']],
         distractors: ['urgent', 'hello', 'job'],
       },
       {

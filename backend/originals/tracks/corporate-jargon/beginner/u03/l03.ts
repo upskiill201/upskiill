@@ -15,10 +15,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'An email in Remi\'s inbox, Monday 9:40',
-      text: 'Subject: RE: RE: FWD: Courier test update. From: Wanjiku. To: Remi. CC: Brian, Emeka. BCC: (hidden). TL;DR: refund approved, KSh 186,000 back by Friday. FYI, Swift Freight agreed on Thursday. NB: they want the invoice numbers by Wednesday.',
+      text: 'Subject: RE: RE: FWD: Courier test update. From: Ingrid. To: Remi. CC: Brian, Enzo. BCC: (hidden). TL;DR: refund approved, $1,860 back by Friday. FYI, Swift Freight agreed on Thursday. NB: they want the invoice numbers by Wednesday.',
       hotspots: [
         { phrase: 'RE:', note: 'Added when someone replies. In email, "Re:" is generally read as "regarding" or "in reply to". Each RE: is another reply in the chain.' },
-        { phrase: 'FWD:', note: 'Forwarded: someone sent this email on to a new person. Here, the chain started somewhere else and was forwarded to Wanjiku.' },
+        { phrase: 'FWD:', note: 'Forwarded: someone sent this email on to a new person. Here, the chain started somewhere else and was forwarded to Ingrid.' },
         { phrase: 'CC:', note: 'Carbon copy (from the days of carbon paper). People who should SEE the email but aren\'t the main person it\'s for. Everyone can see who\'s CC\'d.' },
         { phrase: 'BCC:', note: 'Blind carbon copy. These people get the email, but nobody else can see they did. Useful for big mailing lists; risky if used to secretly copy someone in.' },
         { phrase: 'TL;DR', note: '"Too long; didn\'t read." Started as internet slang. At work, it\'s used as a label for a one-line summary at the top. Fine with colleagues, too casual for a client or the CEO.' },
@@ -29,10 +29,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'story',
       beats: [
-        { speaker: 'zanele', text: 'Quick question. If I BCC Brian on my email to Emeka, Emeka won\'t know Brian is reading it?' },
+        { speaker: 'zanele', text: 'Quick question. If I BCC Brian on my email to Enzo, Enzo won\'t know Brian is reading it?' },
         { speaker: 'remi', text: 'Technically yes. But if Brian hits Reply All...' },
-        { speaker: 'zanele', text: '...Emeka finds out Brian was secretly reading it. Oh no. Okay. CC it is.' },
-        { speaker: 'tey', text: "Good instinct, Zanele. BCC is for protecting people's email addresses on a big list, not for secret audiences. If someone should see it, CC them openly." },
+        { speaker: 'zanele', text: '...Enzo finds out Brian was secretly reading it. Oh no. Okay. CC it is.' },
+        { speaker: 'tey', text: "Good instinct, Yuna. BCC is for protecting people's email addresses on a big list, not for secret audiences. If someone should see it, CC them openly." },
       ],
     },
     {
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         prompt: 'CC or BCC?',
         groups: ['Use CC', 'Use BCC'],
         items: [
-          { text: 'Brian should see your update to Emeka', group: 0 },
+          { text: 'Brian should see your update to Enzo', group: 0 },
           { text: 'An event invite to 200 clients who don\'t know each other', group: 1 },
           { text: 'Keeping Finance informed on a supplier email', group: 0 },
           { text: 'A newsletter to the whole mailing list', group: 1 },
@@ -78,10 +78,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'zanele',
-        message: 'Should I put TL;DR at the top of my email to Mr Kamau?',
+        message: 'Should I put TL;DR at the top of my email to Mr Berg?',
         prompt: 'What does Remi say?',
         options: [
-          { text: 'Yes, he\'ll love it.', why: 'Mr Kamau is the CEO. TL;DR is a bit casual for him.' },
+          { text: 'Yes, he\'ll love it.', why: 'Mr Berg is the CEO. TL;DR is a bit casual for him.' },
           { text: 'Never write a summary.', why: 'A summary at the top is great. Just name it differently.' },
           { text: 'Put a one-line summary at the top, but call it "Summary" instead. TL;DR is a bit casual for the CEO.' },
         ],
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Wanjiku writes "NB: invoice numbers by Wednesday." What should Remi notice?',
+        prompt: 'Ingrid writes "NB: invoice numbers by Wednesday." What should Remi notice?',
         options: [
           { text: 'This bit is important, and has a deadline' },
           { text: 'It\'s optional', why: 'NB means "note well": pay attention.' },
@@ -105,15 +105,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s email plan. Which line could backfire?',
+        prompt: 'Yuna\'s email plan. Which line could backfire?',
         lines: [
-          'To: Emeka. CC: Remi.',
-          'BCC: Brian, so Emeka doesn\'t know he\'s watching.',
+          'To: Enzo. CC: Remi.',
+          'BCC: Brian, so Enzo doesn\'t know he\'s watching.',
           'Summary at the top: test results attached.',
         ],
         bug: 1,
         fix: 'CC: Brian, openly.',
-        explanation: 'If Brian replies to all, Emeka discovers the secret audience. If Brian should see it, CC him.',
+        explanation: 'If Brian replies to all, Enzo discovers the secret audience. If Brian should see it, CC him.',
       },
       {
         kind: 'mcq',

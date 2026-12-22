@@ -30,7 +30,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: "Who's paid?",
   marker: 'v0.4',
-  story: 'Tunde messages at 11 p.m.: "Have I paid?" The tracker can print a receipt, but it can\'t answer yes or no.',
+  story: 'Timur messages at 11 p.m.: "Have I paid?" The tracker can print a receipt, but it can\'t answer yes or no.',
   goal: 'Make decisions with if, elif and else.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

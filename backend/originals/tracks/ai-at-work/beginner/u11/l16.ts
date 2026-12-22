@@ -80,15 +80,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which step in Tolu\'s automation is risky?',
+        prompt: 'Which step in Toni\'s automation is risky?',
         lines: [
           'Trigger: new support email arrives',
           'AI sorts it by topic',
           'AI sends the customer a refund decision automatically',
-          'Tolu reviews refund requests daily',
+          'Toni reviews refund requests daily',
         ],
         bug: 2,
-        fix: 'AI drafts a reply; Tolu decides refunds.',
+        fix: 'AI drafts a reply; Toni decides refunds.',
         explanation: 'Decisions about customers need a person.',
       },
       {

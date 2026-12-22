@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'After the goal',
-  summary: 'The laptop is nearly paid for. Then what? The weekly GH₵125 habit is the most valuable thing Kofi built this semester. Four cards on what to do with a saving habit once the goal is reached.',
+  summary: 'The laptop is nearly paid for. Then what? The weekly $125 habit is the most valuable thing Niko built this semester. Four cards on what to do with a saving habit once the goal is reached.',
   minutes: 10,
   outcomes: [
     'Redirect a saving habit to new jobs',
@@ -18,15 +18,15 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>2. Grow the emergency fund.</strong> Kofi\'s next stage: GH₵400, then one month of essentials (GH₵900). GH₵50 a week gets him to GH₵400 in two weeks, and to GH₵900 in about three months.</p>',
+      html: '<p><strong>2. Grow the emergency fund.</strong> Niko\'s next stage: $400, then one month of essentials ($900). $50 a week gets him to $400 in two weeks, and to $900 in about three months.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>3. Pick the next goal.</strong> Kofi\'s: an audio interface for recording, about GH₵900, so his beats sound professional and he can charge more. GH₵50 a week: about 18 weeks. A goal that can earn money back is a great second goal.</p>',
+      html: '<p><strong>3. Pick the next goal.</strong> Niko\'s: an audio interface for recording, about $900, so his beats sound professional and he can charge more. $50 a week: about 18 weeks. A goal that can earn money back is a great second goal.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>4. Let life get a little easier.</strong> After a hard semester, some of the weekly amount can go back to living: GH₵25 a week more fun. A plan you enjoy is a plan you keep.</p>',
+      html: '<p><strong>4. Let life get a little easier.</strong> After a hard semester, some of the weekly amount can go back to living: $25 a week more fun. A plan you enjoy is a plan you keep.</p>',
     },
     {
       kind: 'check',
@@ -56,13 +56,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Emergency fund GH₵300, target GH₵400, adding GH₵50 a week. How many weeks?',
+        prompt: 'Emergency fund $300, target $400, adding $50 a week. How many weeks?',
         answers: ['2', 'two', '2 weeks'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Audio interface GH₵900 at GH₵50 a week. How many weeks?',
+        prompt: 'Audio interface $900 at $50 a week. How many weeks?',
         answers: ['18', 'eighteen', '18 weeks'],
         placeholder: 'A number',
       },
@@ -100,9 +100,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each new job to its weekly amount.',
         pairs: [
-          ['Emergency fund', 'GH₵50 a week, toward GH₵400 then GH₵900'],
-          ['Audio interface', 'GH₵50 a week for about 18 weeks'],
-          ['More fun', 'GH₵25 a week, on purpose'],
+          ['Emergency fund', '$50 a week, toward $400 then $900'],
+          ['Audio interface', '$50 a week for about 18 weeks'],
+          ['More fun', '$25 a week, on purpose'],
         ],
       },
       {
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which after-goal plan wastes the habit?',
         lines: [
           'Day after the laptop: transfers point to the fund and the interface.',
-          'GH₵25 a week extra fun.',
+          '$25 a week extra fun.',
           'Turn off all transfers until "next semester".',
         ],
         bug: 2,
@@ -122,15 +122,15 @@ const lesson: OriginalLesson = {
         prompt: 'Why is the audio interface a good second goal?',
         options: [
           { text: 'It\'s expensive', why: 'Price isn\'t the reason.' },
-          { text: 'It could help Kofi earn more from beats' },
-          { text: 'Yaw recommended it', why: 'It\'s about what it does for Kofi.' },
+          { text: 'It could help Niko earn more from beats' },
+          { text: 'Max recommended it', why: 'It\'s about what it does for Niko.' },
         ],
         answer: 1,
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s next steps after paying for the laptop.',
-        lines: ['Redirect the transfers the next day', 'Grow the fund to GH₵400', 'Start the interface goal', 'Add a little more fun'],
+        prompt: 'Order Niko\'s next steps after paying for the laptop.',
+        lines: ['Redirect the transfers the next day', 'Grow the fund to $400', 'Start the interface goal', 'Add a little more fun'],
       },
     ],
   },
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
     title: 'Long-term saving',
     summary: 'Once your emergency fund covers a few months and short goals are steady, part of your habit can go toward long-term goals: further study, a business, a home, retirement. Money Habits That Build Long-Term Wealth, another course in this set, covers that.',
   },
-  notes: 'After-goal plan (fictional): EF +50/wk to 400 (2 wks) then toward 900; audio interface ~GH₵900 (Course 3 Black Friday purchase), 18 weeks at 50; fun +25/wk.',
+  notes: 'After-goal plan (fictional): EF +50/wk to 400 (2 wks) then toward 900; audio interface ~$900 (Course 3 Black Friday purchase), 18 weeks at 50; fun +25/wk.',
 };
 
 export default lesson;

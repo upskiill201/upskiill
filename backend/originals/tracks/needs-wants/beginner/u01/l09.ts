@@ -15,15 +15,15 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s line v1 (month 3 after the raise)',
-      text: 'MUST-HAVE: Food (basic: cooking) ₦70,000. Transport (basic: bus and keke) ₦40,000. Utilities and data ₦35,000. Family support to Mum ₦40,000. SHOULD-HAVE: Phone (her old one worked). Weekend art class ₦15,000. NICE-TO-HAVE: Rides on top of the bus ₦35,000. WANT: Food delivery on top of cooking ₦25,000. New phone instalment ₦20,000. Gym, 2 visits ₦12,000. Extra subscriptions ₦8,000. SAVING: ₦20,000 (was ₦60,000). CREEP TOTAL: ₦100,000.',
+      text: 'MUST-HAVE: Food (basic: cooking) $700. Transport (basic: bus and rideshare) $400. Utilities and data $350. Family support to Mum $400. SHOULD-HAVE: Phone (her old one worked). Weekend art class $150. NICE-TO-HAVE: Rides on top of the bus $350. WANT: Food delivery on top of cooking $250. New phone instalment $200. Gym, 2 visits $120. Extra subscriptions $80. SAVING: $200 (was $600). CREEP TOTAL: $1,000.',
       hotspots: [
-        { phrase: 'Food (basic: cooking) ₦70,000', note: 'The need is eating. The basic version costs about ₦70,000. Everything above it is in the want column.' },
-        { phrase: 'Family support to Mum ₦40,000', note: 'A must-have for Ada: it\'s part of who she is. Needs aren\'t only about survival; they\'re about your real life.' },
-        { phrase: 'Weekend art class ₦15,000', note: 'Ada calls this a should-have: it\'s how she grows as a designer. Not every upgrade is creep.' },
-        { phrase: 'Rides on top of the bus ₦35,000', note: 'Nice-to-have. Some rides (late nights, heavy rain) are worth it. Every day isn\'t.' },
-        { phrase: 'New phone instalment ₦20,000', note: 'A want: her old phone worked. It runs for 12 months whether she likes the phone or not.' },
-        { phrase: 'Gym, 2 visits ₦12,000', note: '₦6,000 a visit. Exercise matters; this version of it isn\'t working.' },
-        { phrase: 'CREEP TOTAL: ₦100,000', note: '35 + 25 + 20 + 12 + 8 = 100. The whole raise, plus ₦40,000 of what she used to save.' },
+        { phrase: 'Food (basic: cooking) $700', note: 'The need is eating. The basic version costs about $700. Everything above it is in the want column.' },
+        { phrase: 'Family support to Mum $400', note: 'A must-have for Ada: it\'s part of who she is. Needs aren\'t only about survival; they\'re about your real life.' },
+        { phrase: 'Weekend art class $150', note: 'Ada calls this a should-have: it\'s how she grows as a designer. Not every upgrade is creep.' },
+        { phrase: 'Rides on top of the bus $350', note: 'Nice-to-have. Some rides (late nights, heavy rain) are worth it. Every day isn\'t.' },
+        { phrase: 'New phone instalment $200', note: 'A want: her old phone worked. It runs for 12 months whether she likes the phone or not.' },
+        { phrase: 'Gym, 2 visits $120', note: '$60 a visit. Exercise matters; this version of it isn\'t working.' },
+        { phrase: 'CREEP TOTAL: $1,000', note: '350 + 250 + 200 + 120 + 80 = 1,000. The whole raise, plus $400 of what she used to save.' },
       ],
     },
     {
@@ -37,8 +37,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Add Ada\'s want column: 25,000 + 20,000 + 12,000 + 8,000.',
-        answers: ['65000', '65,000', '₦65,000', '₦65000'],
+        prompt: 'Add Ada\'s want column: 250 + 200 + 120 + 80.',
+        answers: ['650', '$650'],
         placeholder: 'A number',
       },
       {
@@ -66,10 +66,10 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each line to its amount.',
         pairs: [
-          ['Rides on top', '₦35,000'],
-          ['Delivery on top', '₦25,000'],
-          ['Phone instalment', '₦20,000'],
-          ['Gym', '₦12,000'],
+          ['Rides on top', '$350'],
+          ['Delivery on top', '$250'],
+          ['Phone instalment', '$200'],
+          ['Gym', '$120'],
         ],
       },
       {
@@ -87,26 +87,26 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'The creep total.',
-        template: 'Rides [[1]] + delivery 25 + phone 20 + gym 12 + subscriptions 8 = [[2]] thousand.',
-        blanks: [['35'], ['100']],
+        template: 'Rides [[1]] + delivery 250 + phone 200 + gym 120 + subscriptions 80 = [[2]] dollars.',
+        blanks: [['350'], ['1,000', '1000']],
         distractors: ['45', '60'],
       },
       {
         kind: 'findBug',
         prompt: 'Which line on a copy of Ada\'s line is misplaced?',
         lines: [
-          'Must-have: basic food ₦70,000.',
-          'Must-have: gym ₦12,000.',
-          'Nice-to-have: rides on top ₦35,000.',
+          'Must-have: basic food $700.',
+          'Must-have: gym $120.',
+          'Nice-to-have: rides on top $350.',
         ],
         bug: 1,
-        fix: 'Want: gym ₦12,000 (2 visits).',
+        fix: 'Want: gym $120 (2 visits).',
         explanation: 'A gym used twice a month isn\'t a must-have.',
       },
       {
         kind: 'typeAnswer',
         prompt: 'If Ada cut every "want" line, how much would she save each month?',
-        answers: ['65000', '65,000', '₦65,000', '₦65000'],
+        answers: ['650', '$650'],
         placeholder: 'A number',
       },
       {
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     title: 'Revisit the line',
     summary: 'Ada\'s line v1 is a snapshot. Over the next four chapters it changes as she decides what she values and what she\'ll cut. Draw yours today, and redraw it after the course.',
   },
-  notes: 'Ada\'s line v1 (fictional, monthly ₦). Family support ₦40,000 and art class ₦15,000 are new detail consistent with Ada\'s character; utilities/data ₦35,000.',
+  notes: 'Ada\'s line v1 (fictional, monthly $). Family support $400 and art class $150 are new detail consistent with Ada\'s character; utilities/data $350.',
 };
 
 export default lesson;

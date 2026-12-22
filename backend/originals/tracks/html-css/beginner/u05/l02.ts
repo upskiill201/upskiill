@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Names vs codes',
-  summary: 'CSS has about 140 colour names, and millions of colours. Kofi\'s exact sunset orange isn\'t one of the names. Tey shows him the difference between "orange" and #FF9600.',
+  summary: 'CSS has about 140 colour names, and millions of colours. Niko\'s exact sunset orange isn\'t one of the names. Tey shows him the difference between "orange" and #FF9600.',
   minutes: 11,
   outcomes: ['Write colours as hex codes', 'Explain why codes beat names for a brand', 'Use the same code everywhere a colour appears'],
   learn: [
     {
       kind: 'compare',
       title: 'Two ways to say orange',
-      before: { label: 'A colour name', text: 'h1 { color: orange; }\n\nEasy to read, but "orange" is one fixed shade. It isn\'t the orange on Kofi\'s cover, and there are only about 140 names to choose from.' },
+      before: { label: 'A colour name', text: 'h1 { color: orange; }\n\nEasy to read, but "orange" is one fixed shade. It isn\'t the orange on Niko\'s cover, and there are only about 140 names to choose from.' },
       after: { label: 'A hex code', text: 'h1 { color: #FF9600; }\n\nA # and six characters pick one exact colour out of more than sixteen million. Copy it from the album art and the page matches perfectly.' },
       notes: [
         'Names are great for learning. Codes are how real sites write colours.',
@@ -22,9 +22,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'orange vs #FF9600',
-      caption: 'The top heading uses the name; the bottom uses Kofi\'s exact code. Spot the difference.',
+      caption: 'The top heading uses the name; the bottom uses Niko\'s exact code. Spot the difference.',
       code: '<style>\n  body { background-color: #14213D; }\n  h1 { color: orange; }\n  h2 { color: #FF9600; }\n</style>\n<h1>orange</h1>\n<h2>#FF9600</h2>\n',
-      challenge: 'Change #FF9600 to #FFB224, another orange from the Sunrise in Osu cover.',
+      challenge: 'Change #FF9600 to #FFB224, another orange from the Sunrise in Rio cover.',
     },
     {
       kind: 'callout',
@@ -33,11 +33,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi switches to codes.',
+    scenario: 'Niko switches to codes.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why use #FF9600 instead of orange for Kofi\'s brand?',
+        prompt: 'Why use #FF9600 instead of orange for Niko\'s brand?',
         options: [
           { text: 'Names don\'t work in CSS', why: 'They work. Codes are just exact.' },
           { text: 'It\'s the exact shade from his album art' },
@@ -47,13 +47,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Switch to Kofi\'s codes: background #14213D and text #FFF6E5',
-        starter: '<style>\n  body { background-color: midnightblue; color: ivory; }\n</style>\n<p>Beats from Accra.</p>\n',
-        solution: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n</style>\n<p>Beats from Accra.</p>\n',
+        prompt: 'Switch to Niko\'s codes: background #14213D and text #FFF6E5',
+        starter: '<style>\n  body { background-color: midnightblue; color: ivory; }\n</style>\n<p>Beats from Denver.</p>\n',
+        solution: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n</style>\n<p>Beats from Denver.</p>\n',
         hint: 'Replace midnightblue with #14213D and ivory with #FFF6E5.',
         checks: [
-          { message: 'Kofi\'s night blue page', dom: { selector: 'body', style: 'background-color', styleValue: '#14213D' } },
-          { message: 'Kofi\'s cream text', dom: { selector: 'body', style: 'color', styleValue: '#FFF6E5' } },
+          { message: 'Niko\'s night blue page', dom: { selector: 'body', style: 'background-color', styleValue: '#14213D' } },
+          { message: 'Niko\'s cream text', dom: { selector: 'body', style: 'color', styleValue: '#FFF6E5' } },
         ],
       },
       {
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each code to Kofi\'s palette.',
+        prompt: 'Match each code to Niko\'s palette.',
         pairs: [
           ['#14213D', 'Night blue background'],
           ['#FF9600', 'Sunset orange accent'],
@@ -125,8 +125,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the links the same orange as the heading: #FF9600',
-        starter: '<style>\n  h1 { color: #FF9600; }\n\n</style>\n<h1>Mensah Beats</h1>\n<p><a href="#book">Book me</a></p>\n',
-        solution: '<style>\n  h1 { color: #FF9600; }\n  a { color: #FF9600; }\n</style>\n<h1>Mensah Beats</h1>\n<p><a href="#book">Book me</a></p>\n',
+        starter: '<style>\n  h1 { color: #FF9600; }\n\n</style>\n<h1>Mendes Beats</h1>\n<p><a href="#book">Book me</a></p>\n',
+        solution: '<style>\n  h1 { color: #FF9600; }\n  a { color: #FF9600; }\n</style>\n<h1>Mendes Beats</h1>\n<p><a href="#book">Book me</a></p>\n',
         hint: 'a { color: #FF9600; }, or group it: h1, a { color: #FF9600; }',
         checks: [
           { message: 'Orange links', dom: { selector: 'a', style: 'color', styleValue: '#FF9600' } },

@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Plain version',
-        text: '"Saturday shifts start on 6 May.\n- The depot opens 7 a.m. to 3 p.m. on Saturdays.\n- Saturday work is voluntary in May.\n- It pays time and a half, shown on your May payslip.\n- Mrs Mwangi will send rotas by each Wednesday.\nQuestions? Call or message Mrs Mwangi."',
+        text: '"Saturday shifts start on 6 May.\n- The depot opens 7 a.m. to 3 p.m. on Saturdays.\n- Saturday work is voluntary in May.\n- It pays time and a half, shown on your May payslip.\n- Mrs Martin will send rotas by each Wednesday.\nQuestions? Call or message Mrs Martin."',
       },
       notes: [
         'The plain version answers: when, what pay, who to ask.',
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"Operationalise weekend throughput"', '"The depot opens on Saturdays"'],
           ['"Remuneration frameworks"', '"It pays time and a half"'],
-          ['"Touch base regarding queries"', '"Questions? Call Mrs Mwangi"'],
+          ['"Touch base regarding queries"', '"Questions? Call Mrs Martin"'],
         ],
       },
       {
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'It\'s very... short. Is it too simple for Synergix?',
-        prompt: "Zanele's best reply?",
+        prompt: "Yuna's best reply?",
         options: [
           { text: 'It answers every question the drivers will have, in their first read. That\'s exactly what Synergix needs from it.' },
           { text: 'You\'re right, let me add synergies back.', why: 'That undoes the clarity.' },
@@ -105,10 +105,10 @@ const lesson: OriginalLesson = {
           'Saturday shifts start on 6 May.',
           'Saturday work is voluntary in May.',
           'Resourcing will be aligned with stakeholder expectations.',
-          'Questions? Call Mrs Mwangi.',
+          'Questions? Call Mrs Martin.',
         ],
         bug: 2,
-        fix: 'Mrs Mwangi will send rotas by each Wednesday.',
+        fix: 'Mrs Martin will send rotas by each Wednesday.',
         explanation: 'It says nothing a driver can act on.',
       },
       {
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Rota by Wednesday', group: 0 },
           { text: 'Cross-functional synergies', group: 1 },
-          { text: 'Call Mrs Mwangi', group: 0 },
+          { text: 'Call Mrs Martin', group: 0 },
           { text: 'Alignment with frameworks', group: 1 },
         ],
       },

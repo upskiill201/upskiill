@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'But my homework marks are great with AI. Why would I make it harder?',
-        prompt: 'What should Kofi reply?',
+        prompt: 'What should Niko reply?',
         options: [
           { text: 'Your marks are fake.', why: 'True-ish, but not helpful. Explain why it matters.' },
           { text: 'Keep doing it.', why: "That's Miracle's story." },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi has tried a Chemistry question and got 3 moles, but the book says 1.5. Which request is best?',
+        prompt: 'Niko has tried a Chemistry question and got 3 moles, but the book says 1.5. Which request is best?',
         options: [
           { text: 'What is the answer?', why: 'He already has the answer. He needs his mistake.' },
           { text: "Here's my working: [working]. I got 3, the answer is 1.5. Which step did I get wrong?" },

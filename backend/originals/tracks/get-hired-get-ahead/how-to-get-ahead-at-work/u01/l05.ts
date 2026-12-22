@@ -72,8 +72,8 @@ const lesson: OriginalLesson = {
         prompt: 'Match each idea to its source.',
         pairs: [
           ['The First 90 Days', 'Michael D. Watkins, 2003'],
-          ['Success at 30/60/90', 'Clinton\'s chat with Ngozi'],
-          ['Tuesday 1:1s', 'How Ngozi likes updates'],
+          ['Success at 30/60/90', 'Clinton\'s chat with Naomi'],
+          ['Tuesday 1:1s', 'How Naomi likes updates'],
         ],
       },
       {
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What should Clinton send after his first chat with Ngozi?',
+        prompt: 'What should Clinton send after his first chat with Naomi?',
         options: [
           { text: 'Nothing', why: 'A summary avoids misunderstandings.' },
           { text: 'A complaint about Paul', why: 'A short summary of what was agreed.' },

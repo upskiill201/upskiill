@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 1 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: Mrs Ewane's careers office quiz. */
+/** Level 2 · Chapter 1 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: Mrs Evans's careers office quiz. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: the careers office',
-  summary: 'Mrs Ewane runs a networking workshop for final-years, and Clinton is her example: two calls, three new names, one start-up interested. Then she quizzes the room. Messages to strangers, informational interviews, following up.',
+  summary: 'Mrs Evans runs a networking workshop for final-years, and Clinton is her example: two calls, three new names, one start-up interested. Then she quizzes the room. Messages to strangers, informational interviews, following up.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Write a message to someone you\'ve never met', 'Run and follow up an informational interview', 'Follow up without pestering'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The workshop',
       beats: [
-        { speaker: 'narrator', text: 'The careers office, Thursday. Twenty final-years. Mrs Ewane points at Clinton.' },
+        { speaker: 'narrator', text: 'The careers office, Thursday. Twenty final-years. Mrs Evans points at Clinton.' },
         { speaker: 'ewane', text: 'Two weeks ago Mr Clinton told me he knew nobody. He has now had two calls, has three new names, and a start-up wants to talk to him. Mr Clinton, what changed?' },
         { speaker: 'clinton', text: 'I stopped asking for jobs and started asking for advice. And I followed up properly.' },
         { speaker: 'ewane', text: 'Good. Now, everybody: quiz.' },
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint 2: Mrs Ewane\'s workshop quiz.',
+    scenario: 'Checkpoint 2: Mrs Evans\'s workshop quiz.',
     items: [
       {
         kind: 'orderLines',
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best answer to Mrs Ewane.',
+        prompt: 'Pick the best answer to Mrs Evans.',
         from: 'ewane',
         message: 'The call has ended. What are the four steps that follow?',
         options: [
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the mistake in this student\'s plan.',
-        lines: ['Prepare four questions.', 'Keep the call to 15 minutes.', 'Tell the next person that Tchami sent you, without asking Tchami.'],
+        lines: ['Prepare four questions.', 'Keep the call to 15 minutes.', 'Tell the next person that Chandler sent you, without asking Chandler.'],
         bug: 2,
         explanation: 'Always ask before using someone\'s name.',
       },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Mrs Ewane\'s board.',
+        prompt: 'Complete Mrs Evans\'s board.',
         template: 'Ask for [[1]]. Keep to the [[2]]. Follow up [[3]].',
         blanks: [['advice'], ['time'], ['once', 'kindly']],
         distractors: ['jobs', 'money', 'daily'],
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Book one 15-minute informational call in the next two weeks. Prepare your four questions before it.',
   },
-  notes: 'Checkpoint 2. Reviews l06–l09. Mrs Ewane is the course-only careers head (CastId ewane).',
+  notes: 'Checkpoint 2. Reviews l06–l09. Mrs Evans is the course-only careers head (CastId ewane).',
 };
 
 export default lesson;

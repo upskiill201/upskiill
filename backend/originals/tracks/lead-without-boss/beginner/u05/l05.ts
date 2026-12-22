@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: Thursday rehearsal',
-  summary: 'Thursday, 5 p.m. A full run-through in the empty boardroom. Njeri tells the box story and Felix actually claps. Emeka is unmuted on the first try. Wanjiku checks her number three times. Quick check before tomorrow.',
+  summary: 'Thursday, 5 p.m. A full run-through in the empty boardroom. Irena tells the box story and Felix actually claps. Enzo is unmuted on the first try. Ingrid checks her number three times. Quick check before tomorrow.',
   minutes: 11,
   milestone: 'CHECKPOINT',
   outcomes: ['Use trust, senior-presentation and multiplier tools without notes', 'Connect them to Chapters 1 to 4'],
@@ -43,17 +43,17 @@ const lesson: OriginalLesson = {
         groups: ['Reliability', 'Intimacy', 'Self-orientation'],
         items: [
           { text: 'The Friday update, every Friday', group: 0 },
-          { text: 'Zanele telling Remi she\'s overloaded', group: 1 },
+          { text: 'Yuna telling Remi she\'s overloaded', group: 1 },
           { text: 'Asking to share the stage', group: 2 },
           { text: 'Ticket numbers for Felix weekly', group: 0 },
-          { text: 'Emeka admitting the sign-off', group: 1 },
+          { text: 'Enzo admitting the sign-off', group: 1 },
           { text: 'No slide about Remi\'s career', group: 2 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'wanjiku',
-        message: 'What if Mr Kamau asks something about audit I can\'t answer?',
+        message: 'What if Mr Berg asks something about audit I can\'t answer?',
         prompt: 'Remi\'s best reply?',
         options: [
           { text: 'He won\'t.', why: 'He might. Give her a plan.' },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Felix clap for Njeri\'s story?',
+        prompt: 'Why did Felix clap for Irena\'s story?',
         options: [
           { text: 'The person who lived it told it better than any slide could' },
           { text: 'To be polite', why: 'He meant it.' },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Emeka\'s big moment.',
+        prompt: 'Build Enzo\'s big moment.',
         tiles: ['I\'m', 'unmuted!'],
         distractors: ['muted'],
       },

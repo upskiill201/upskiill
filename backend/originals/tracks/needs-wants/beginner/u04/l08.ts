@@ -64,11 +64,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Ada\'s work laptop: a ₦250,000 one that may last 2 years, or a ₦450,000 one likely to last 5. Which costs less per year?',
+        prompt: 'Ada\'s work laptop: a $2,500 one that may last 2 years, or a $4,500 one likely to last 5. Which costs less per year?',
         options: [
-          { text: 'The ₦450,000 one: about ₦90,000 a year' },
-          { text: 'The ₦250,000 one: about ₦125,000 a year', why: 'That\'s more per year.' },
-          { text: 'They\'re the same', why: '125,000 vs 90,000 a year.' },
+          { text: 'The $4,500 one: about $900 a year' },
+          { text: 'The $2,500 one: about $1,250 a year', why: 'That\'s more per year.' },
+          { text: 'They\'re the same', why: '1,250 vs 900 a year.' },
         ],
         answer: 0,
       },
@@ -114,8 +114,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦450,000 laptop over 5 years. Cost per year?',
-        answers: ['90000', '90,000', '₦90,000', '₦90000'],
+        prompt: '$4,500 laptop over 5 years. Cost per year?',
+        answers: ['900', '$900'],
         placeholder: 'A number',
       },
       {
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which decision saved Ada more: no to the car, or skipping snacks for a year?',
         options: [
           { text: 'No to the car' },
-          { text: 'Skipping snacks', why: 'Snacks are tiny next to ₦240,000 a month.' },
+          { text: 'Skipping snacks', why: 'Snacks are tiny next to $2,400 a month.' },
           { text: 'The same', why: 'Not close.' },
         ],
         answer: 0,

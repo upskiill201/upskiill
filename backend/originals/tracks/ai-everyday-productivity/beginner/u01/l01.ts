@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Lucía sticks a list on the fridge. 1. Mamá and Papá\'s 35th anniversary, Oaxaca, Day 30 (she volunteered). 2. Move out by Day 28 (the landlord is selling). 3. Portuguese for São Paulo. 4. Her actual job.' },
         { speaker: 'lucia', text: 'Thirty days. Four jobs. One of me.' },
-        { speaker: 'narrator', text: 'A voice note from Ada in Lagos: "Use AI. Seriously. I use it every day at work. Treat it like a very fast assistant who just met you."' },
+        { speaker: 'narrator', text: 'A voice note from Ada in Boston: "Use AI. Seriously. I use it every day at work. Treat it like a very fast assistant who just met you."' },
         { speaker: 'narrator', text: 'Lucía opens an AI chat tool for the first time and types: "help me plan a party".' },
         { speaker: 'narrator', text: 'The reply: "Of course! 1. Choose a theme. 2. Set a date. 3. Make a guest list. 4. Send invitations. 5. Have fun!"' },
         { speaker: 'lucia', text: 'Thank you. Very helpful. I would never have thought of "have fun".' },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Lucía do next?',
         options: [
           { text: 'Close the app. AI is clearly overrated.', outcome: 'Most people stop here, after one vague answer. The tool never got a fair chance: it was asked a question any stranger would answer the same way.' },
-          { text: 'Tell it what it can\'t know: whose party, where, when, how many guests, the budget.', outcome: 'Yes. Ten seconds of typing turns "have fun" into a plan for 60 guests in Oaxaca on MX$40,000. Lucía sits up straight.', best: true },
+          { text: 'Tell it what it can\'t know: whose party, where, when, how many guests, the budget.', outcome: 'Yes. Ten seconds of typing turns "have fun" into a plan for 60 guests in Oaxaca on $4,000. Lucía sits up straight.', best: true },
           { text: 'Ask the same question again, in capitals.', outcome: 'Same question, same kind of answer. Shouting adds no information. The tool needs details, not volume.' },
         ],
       },
@@ -40,15 +40,15 @@ const lesson: OriginalLesson = {
       base: 'Help me plan a party',
       parts: [
         { label: 'Whose party', text: 'for my parents\' 35th wedding anniversary.' },
-        { label: 'The details', text: 'It\'s in Oaxaca in four weeks, 60 guests, budget MX$40,000.' },
+        { label: 'The details', text: 'It\'s in Oaxaca in four weeks, 60 guests, budget $4,000.' },
         { label: 'Make it amazing', text: 'Make it amazing!' },
       ],
       replies: [
         { uses: [], text: '1. Choose a theme. 2. Set a date. 3. Make a guest list. 4. Send invitations. 5. Have fun!', note: 'The bare prompt. Any party on Earth fits this answer, so it helps nobody.' },
         { uses: [2], text: 'Absolutely! Here\'s an AMAZING plan: 1. Choose a fun theme! 2. Set a date! 3. Invite everyone! 4. Have the best time!', note: 'More excitement, no more information. "Amazing" doesn\'t tell it anything it can use.' },
         { uses: [0], text: 'For a 35th (coral) anniversary: 1. Pick a coral colour theme. 2. Gather old family photos. 3. Plan a toast. 4. Choose a venue. 5. Send invitations.', note: 'Better: it knows the occasion. But it still has no idea where, when, how big, or how much.' },
-        { uses: [1], text: 'For 60 guests in Oaxaca in four weeks on MX$40,000: book a venue this week, budget roughly half for food and drink, send invitations by the end of week 1...', note: 'Now the plan fits the size and budget, but it doesn\'t know it\'s an anniversary.' },
-        { uses: [0, 1], text: 'A four-week plan for your parents\' 35th in Oaxaca (60 guests, MX$40,000):\nWeek 1: book the venue, send save-the-dates, collect old photos.\nWeek 2: choose food (a local caterer usually beats a hotel), plan music your parents danced to.\nWeek 3: confirm numbers, plan a short toast and a photo slideshow.\nWeek 4: final payments, decorations, a run-of-the-day.\nBudget guide: food and drink about MX$20,000, venue MX$10,000, music MX$5,000, extras MX$5,000.', note: 'That\'s a plan Lucía can actually use. Same tool, same minute. The difference is what she told it.' },
+        { uses: [1], text: 'For 60 guests in Oaxaca in four weeks on $4,000: book a venue this week, budget roughly half for food and drink, send invitations by the end of week 1...', note: 'Now the plan fits the size and budget, but it doesn\'t know it\'s an anniversary.' },
+        { uses: [0, 1], text: 'A four-week plan for your parents\' 35th in Oaxaca (60 guests, $4,000):\nWeek 1: book the venue, send save-the-dates, collect old photos.\nWeek 2: choose food (a local caterer usually beats a hotel), plan music your parents danced to.\nWeek 3: confirm numbers, plan a short toast and a photo slideshow.\nWeek 4: final payments, decorations, a run-of-the-day.\nBudget guide: food and drink about $2,000, venue $1,000, music $500, extras $500.', note: 'That\'s a plan Lucía can actually use. Same tool, same minute. The difference is what she told it.' },
       ],
       goal: 4,
     },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '60 guests', group: 0 },
           { text: '"Make it amazing!"', group: 1 },
-          { text: 'Budget MX$40,000', group: 0 },
+          { text: 'Budget $4,000', group: 0 },
           { text: 'It\'s a 35th anniversary', group: 0 },
           { text: '"PLEASE HELP"', group: 1 },
         ],
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which prompt will get the most useful answer?',
         options: [
           { text: 'Party ideas?', why: 'No occasion, size or budget.' },
-          { text: 'Ideas for my parents\' 35th anniversary party: 60 guests, Oaxaca, MX$40,000.' },
+          { text: 'Ideas for my parents\' 35th anniversary party: 60 guests, Oaxaca, $4,000.' },
           { text: 'Give me the best party ideas ever!!!', why: 'Excited, but no details.' },
         ],
         answer: 1,
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"35th anniversary"', 'The theme and the toast'],
           ['"60 guests"', 'The size of the venue'],
-          ['"MX$40,000"', 'The budget split'],
+          ['"$4,000"', 'The budget split'],
           ['"Oaxaca, four weeks"', 'The timeline and local food'],
         ],
       },

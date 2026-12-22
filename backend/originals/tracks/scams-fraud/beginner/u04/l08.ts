@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The group chat',
       beats: [
-        { speaker: 'jayden', text: 'Someone asked if they could just sell their bank card for £200 instead. I said that\'s the same thing, just lazier.' },
+        { speaker: 'jayden', text: 'Someone asked if they could just sell their bank card for $200 instead. I said that\'s the same thing, just lazier.' },
         { speaker: 'grace', text: 'That\'s going straight in the file.' },
       ],
     },
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Someone offered £200 for a bank card. Jayden said it\'s "the same thing" as what? (Two words.)',
+        prompt: 'Someone offered $200 for a bank card. Jayden said it\'s "the same thing" as what? (Two words.)',
         answers: ['money muling', 'muling', 'being a mule', 'a mule', 'money mule'],
         placeholder: 'Two words',
       },

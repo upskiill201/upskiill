@@ -11,7 +11,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Tap each line of Clinton\'s email',
-      text: 'Subject: Thank you, Graduate Developer interview\nHi Brenda,\nThank you for today, and for moving the time when my bus broke down.\nI really enjoyed hearing about the offline mode. The problem of drivers confirming with no data is exactly what I\'ve been working on at Kmer.\nOne thing I didn\'t mention: I\'ve written up how my sync handles duplicates, in case it\'s useful for the team (link).\nI\'d love to be part of what you\'re building.\nClinton',
+      text: 'Subject: Thank you, Graduate Developer interview\nHi Brenda,\nThank you for today, and for moving the time when my bus broke down.\nI really enjoyed hearing about the offline mode. The problem of drivers confirming with no data is exactly what I\'ve been working on at Cascade.\nOne thing I didn\'t mention: I\'ve written up how my sync handles duplicates, in case it\'s useful for the team (link).\nI\'d love to be part of what you\'re building.\nClinton',
       hotspots: [
         { phrase: 'Subject: Thank you, Graduate Developer interview', note: 'Easy to find: what it is and which role.' },
         { phrase: 'and for moving the time when my bus broke down', note: 'Thanks for a specific kindness. Short, and it closes the bus story gracefully.' },

@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Front-end work at a fintech', group: 0 },
           { text: 'Something good', group: 1 },
-          { text: 'Ask Mrs Ewane by Friday', group: 0 },
+          { text: 'Ask Mrs Evans by Friday', group: 0 },
           { text: 'Network a bit', group: 1 },
         ],
       },

@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '300 chats',
       beats: [
-        { speaker: 'narrator', text: 'Month 9. Tolu: "Can I have that prompt you use for meeting follow-ups?" Ada scrolls. And scrolls. 300 chats.' },
+        { speaker: 'narrator', text: 'Month 9. Toni: "Can I have that prompt you use for meeting follow-ups?" Ada scrolls. And scrolls. 300 chats.' },
         { speaker: 'ada', text: 'I\'ve written that prompt from scratch maybe forty times. Slightly different each time.' },
         { speaker: 'tey', text: 'That\'s the sign a prompt is worth saving: you use it often, it works well, and you keep rewriting it.' },
         { speaker: 'narrator', text: 'Ada makes a list of the tasks she does every week with AI. Six of them come up again and again.' },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
           { text: 'Turn notes into a five-part follow-up', group: 0 },
           { text: 'Reply to Carmen about Monday\'s outage', group: 1 },
           { text: 'Summarise any report for a busy manager', group: 0 },
-          { text: 'Draft a thank-you to Seun for Tuesday', group: 1 },
+          { text: 'Draft a thank-you to Sean for Tuesday', group: 1 },
         ],
       },
       {

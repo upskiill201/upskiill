@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: '"Why do you want to work here?"',
-  summary: 'Clinton\'s first answer: "Njangi Pay is a leading, innovative company with great growth opportunities." Miracle: "That\'s every company\'s website. Why do YOU want to work THERE?"',
+  summary: 'Clinton\'s first answer: "Penny Pay is a leading, innovative company with great growth opportunities." Miracle: "That\'s every company\'s website. Why do YOU want to work THERE?"',
   minutes: 11,
   outcomes: ['Answer "Why us?" with specifics', 'Connect the company to your own story', 'Avoid answers about only what you get'],
   learn: [
     {
       kind: 'compare',
       title: 'Two answers to "Why us?"',
-      before: { label: 'Could be anywhere', text: '"Njangi Pay is a leading, innovative company with great growth opportunities, and I\'m passionate about technology."\n\nTrue of a hundred companies. It\'s also all about what Clinton gets, not what he brings.' },
-      after: { label: 'Only Clinton could say it', text: '"My mum\'s njangi used to argue every month over a notebook. I built them a tracker, and that\'s when I realised how many savings groups run on paper. Njangi Pay is building exactly that, for millions of people. And your new offline mode is the same problem I\'ve been solving at Kmer for drivers."\n\nHis story, their product, a real connection. Brenda will remember it.' },
+      before: { label: 'Could be anywhere', text: '"Penny Pay is a leading, innovative company with great growth opportunities, and I\'m passionate about technology."\n\nTrue of a hundred companies. It\'s also all about what Clinton gets, not what he brings.' },
+      after: { label: 'Only Clinton could say it', text: '"My mum\'s savings club used to argue every month over a notebook. I built them a tracker, and that\'s when I realised how many savings groups run on paper. Penny Pay is building exactly that, for millions of people. And your new offline mode is the same problem I\'ve been solving at Cascade for drivers."\n\nHis story, their product, a real connection. Brenda will remember it.' },
       notes: [
         'Name something specific: a product, a feature, a recent move, a value you\'ve seen in action.',
         'Connect it to your own story or work.',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton rewrites "Why Njangi Pay?"',
+    scenario: 'Clinton rewrites "Why Penny Pay?"',
     items: [
       {
         kind: 'mcq',
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that\'s only about what Clinton gets.',
-        lines: ['Your offline mode is the problem I solved at Kmer.', 'Mostly I want the salary and the free lunch.', 'Savings groups still run on paper.'],
+        lines: ['Your offline mode is the problem I solved at Cascade.', 'Mostly I want the salary and the free lunch.', 'Savings groups still run on paper.'],
         bug: 1,
         explanation: 'Pay matters, but "Why us?" should show what you\'d bring.',
       },
@@ -66,11 +66,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'How do I find something specific about Njangi Pay?',
+        message: 'How do I find something specific about Penny Pay?',
         options: [
           { text: 'Make something up.', why: 'Never. Research it.' },
           { text: 'Just read the homepage slogan.', why: 'Go deeper: product, news, people.' },
-          { text: 'Their app, blog, recent news, job advert and what Tchami told me about the team.' },
+          { text: 'Their app, blog, recent news, job advert and what Chandler told me about the team.' },
         ],
         answer: 2,
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which opening is strongest?',
         options: [
-          { text: '"My mum\'s njangi used to argue every month over a notebook."' },
+          { text: '"My mum\'s savings club used to argue every month over a notebook."' },
           { text: '"You\'re a leading company."', why: 'Generic.' },
           { text: '"I need a job."', why: 'About him, not them.' },
         ],
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'What group did Clinton build his first tracker for? His mum\'s ___. (one word)',
-        answers: ['njangi'],
+        answers: ['savings club'],
         placeholder: 'One word',
       },
       {
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Pick one company. Find one specific thing (a product, feature or recent move). Write a three-sentence "Why you?" answer.',
   },
-  notes: 'Njangi Pay is fictional; its offline mode and expansion are story details.',
+  notes: 'Penny Pay is fictional; its offline mode and expansion are story details.',
 };
 
 export default lesson;

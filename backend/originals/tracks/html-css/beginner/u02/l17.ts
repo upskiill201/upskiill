@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Less is more',
-  summary: 'Efua\'s second review: "Better. Now cut half." Kofi loves every word of his story. There\'s a way to keep the full story for people who want it, while everyone else sees just the short version.',
+  summary: 'Emma\'s second review: "Better. Now cut half." Niko loves every word of his story. There\'s a way to keep the full story for people who want it, while everyone else sees just the short version.',
   minutes: 12,
   outcomes: ['Cut a section down to what visitors need', 'Hide extra detail behind a tap with details and summary', 'Write a summary line that makes people want to open it'],
   learn: [
@@ -12,14 +12,14 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '"Now cut half"',
       beats: [
-        { speaker: 'narrator', text: 'Tuesday. Efua reads the new page. Headings, lists, real quotes. She scrolls for a long time.' },
+        { speaker: 'narrator', text: 'Tuesday. Emma reads the new page. Headings, lists, real quotes. She scrolls for a long time.' },
         { speaker: 'efua', text: 'Better. Much better. Now cut half.' },
         { speaker: 'kofi', text: 'HALF? Every word is important! The football injury is why I started making beats!' },
         { speaker: 'efua', text: 'It\'s a good story. For people who want it. The organiser wants three lines and a date.' },
         { speaker: 'tey', text: 'Both of them are right. Most visitors want the short version. A few want the whole story. HTML has an element for exactly that: a summary everyone sees, and details that open when you tap.' },
       ],
       choice: {
-        prompt: 'What should Kofi do with his long story?',
+        prompt: 'What should Niko do with his long story?',
         options: [
           {
             text: 'Keep a short About of three lines, and put the full story in a "read more" that opens on tap.',
@@ -31,8 +31,8 @@ const lesson: OriginalLesson = {
             outcome: 'The page is short, but the injury story is the best thing on it. Fans who\'d love it never get the chance.',
           },
           {
-            text: 'Keep everything. Efua is wrong.',
-            outcome: 'The organiser scrolls past four screens of story and still can\'t find the price. Efua was not wrong.',
+            text: 'Keep everything. Emma is wrong.',
+            outcome: 'The organiser scrolls past four screens of story and still can\'t find the price. Emma was not wrong.',
           },
         ],
       },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Tap to read more',
       caption: 'Tap "The full story" in the page. details hides its content until someone opens it; summary is the line they tap.',
-      code: '<h2>About me</h2>\n<p>Producer from Osu, Accra. Beats made on a phone. Next gig: Saturday the 14th.</p>\n<details>\n  <summary>The full story</summary>\n  <p>At 14 I broke my ankle playing football and spent three months indoors with my uncle\'s old phone. I made a beat every day.</p>\n</details>\n',
+      code: '<h2>About me</h2>\n<p>Producer from Baker, Denver. Beats made on a phone. Next gig: Saturday the 14th.</p>\n<details>\n  <summary>The full story</summary>\n  <p>At 14 I broke my ankle playing football and spent three months indoors with my uncle\'s old phone. I made a beat every day.</p>\n</details>\n',
       challenge: 'Change the summary to something that makes people want to tap it.',
     },
     {
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi cuts his About section down.',
+    scenario: 'Niko cuts his About section down.',
     items: [
       {
         kind: 'mcq',
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Hide Kofi\'s long story behind a tap: a details with the summary The full story and the paragraph inside',
+        prompt: 'Hide Niko\'s long story behind a tap: a details with the summary The full story and the paragraph inside',
         starter: '<p>At 14 I broke my ankle and made a beat every day.</p>\n',
         solution: '<details>\n  <summary>The full story</summary>\n  <p>At 14 I broke my ankle and made a beat every day.</p>\n</details>\n',
         hint: 'Wrap the p in details, and add <summary>The full story</summary> as the first thing inside.',
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'More', why: 'More of what? Give people a reason to tap.' },
           { text: 'Click here', why: 'Says nothing about what\'s inside.' },
-          { text: 'How a broken ankle started Mensah Beats' },
+          { text: 'How a broken ankle started Mendes Beats' },
         ],
         answer: 2,
       },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the sentence that doesn\'t belong in a three-line About.',
-        lines: ['Producer from Osu, Accra.', 'Beats made on a phone.', 'My uncle\'s phone was a Nokia from 2011 with a cracked screen and a battery that lasted forty minutes.', 'Next gig: Saturday the 14th.'],
+        lines: ['Producer from Baker, Denver.', 'Beats made on a phone.', 'My uncle\'s phone was a Nokia from 2011 with a cracked screen and a battery that lasted forty minutes.', 'Next gig: Saturday the 14th.'],
         bug: 2,
         explanation: 'A great detail, but it belongs in the full story behind the tap, not the short version.',
       },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
         kind: 'writeCode',
         prompt: 'Build the cut-down About: an h2 About me, one short paragraph, then a details with a summary and the long story inside',
         starter: '',
-        solution: '<h2>About me</h2>\n<p>Producer from Osu, Accra.</p>\n<details>\n  <summary>How a broken ankle started Mensah Beats</summary>\n  <p>At 14 I broke my ankle and made a beat every day.</p>\n</details>\n',
+        solution: '<h2>About me</h2>\n<p>Producer from Baker, Denver.</p>\n<details>\n  <summary>How a broken ankle started Mendes Beats</summary>\n  <p>At 14 I broke my ankle and made a beat every day.</p>\n</details>\n',
         hint: 'h2, p, then details containing summary and p.',
         checks: [
           { message: 'A heading About me', dom: { selector: 'h2', text: 'About me' } },

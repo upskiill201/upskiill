@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         message: 'Could my team use your recipe for our own research?',
         prompt: 'Best reply?',
         options: [
-          { text: 'It only works for Ghana.', why: 'It works for any research.' },
+          { text: 'It only works for Jamaica.', why: 'It works for any research.' },
           { text: 'Only if they use the same AI tool.', why: 'Tool-neutral.' },
           { text: 'Yes. Start every project with step 1: write down the decision. Everything else follows from it.' },
         ],
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which step in Tobi\'s version is wrong?',
+        prompt: 'Which step in Toby\'s version is wrong?',
         lines: [
           '1. Write the decision',
           '2. Ask AI for the answer',

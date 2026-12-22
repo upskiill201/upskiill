@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Their alternatives',
-  summary: '"Three other quotes around £30,000." Arjun can\'t check that directly. Tey shows him how to think through what Harlow & Finch\'s alternatives really cost them, and how to test the claim politely.',
+  summary: '"Three other quotes around $30,000." Arjun can\'t check that directly. Tey shows him how to think through what Harlow & Finch\'s alternatives really cost them, and how to test the claim politely.',
   minutes: 12,
   outcomes: [
     'Estimate the other side\'s BATNA',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'If they drop you, what happens? A new agency needs a few weeks to understand the shops and tills. Their board approved your demo, not theirs.', replies: ['And spring?'] },
-        { tey: 'A new team starting late may miss the spring sale. If the app drives even a small lift in repeat visits across 60 shops, a missed season costs them far more than £2,000.', replies: ['But they said three quotes.'] },
+        { tey: 'A new team starting late may miss the spring sale. If the app drives even a small lift in repeat visits across 60 shops, a missed season costs them far more than $2,000.', replies: ['But they said three quotes.'] },
         { tey: 'Test it politely: "Happy to compare like for like. Do the other quotes include till integration and launch in 12 weeks?" Real quotes have answers. Vague ones don\'t.', replies: ['And if they really are cheaper?'] },
         { tey: 'Then you know something real, and you can decide calmly. Either way, a cheaper quote that misses spring isn\'t really cheaper for them.' },
       ],
@@ -81,8 +81,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Arjun\'s walk-away is £37,000. Pryce offers £35,000. What\'s the gap, in pounds?',
-        answers: ['2000', '2,000', '£2,000'],
+        prompt: 'Arjun\'s walk-away is $37,000. Pryce offers $35,000. What\'s the gap, in dollars?',
+        answers: ['2000', '2,000', '$2,000'],
         placeholder: 'A number',
       },
       {
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         groups: ['Real', 'Vague'],
         items: [
           { text: 'Pryce names what each one includes', group: 0 },
-          { text: '"Around £30,000, you know, roughly"', group: 1 },
+          { text: '"Around $30,000, you know, roughly"', group: 1 },
           { text: 'Clear timelines from each agency', group: 0 },
           { text: 'Changing the subject when asked', group: 1 },
         ],

@@ -21,11 +21,11 @@ import l19 from './l19';
 import l20 from './l20';
 
 /**
- * Chapter 9 — Too good to be true. Overfitting (Chidi's unlimited tree),
+ * Chapter 9 — Too good to be true. Overfitting (Cyrus's unlimited tree),
  * underfitting, training vs validation, the sweet spot, cross-validation
  * (leave-one-week-out), cross_val_score with the minutes measure, tuning,
  * GridSearchCV, more data vs better models, simplicity, honest tuning,
- * learning curves, Chidi's test-week shortcut, tuning mistakes and reading
+ * learning curves, Cyrus's test-week shortcut, tuning mistakes and reading
  * cv_results_. Challenge: the eleven-week league table. v0.9 = v0.8 with
  * C = 0.1. Cliffhanger: many trees voting (Chapter 10).
  */
@@ -33,7 +33,7 @@ const unit: OriginalUnit = {
   key: 'u09',
   title: 'Too good to be true',
   marker: 'v0.9',
-  story: 'Chidi\'s tree is nearly perfect on old weeks and worse than nothing on new ones. Miracle wants eleven weeks of proof.',
+  story: 'Cyrus\'s tree is nearly perfect on old weeks and worse than nothing on new ones. Miracle wants eleven weeks of proof.',
   goal: 'Spot overfitting, use cross-validation and tune settings honestly.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

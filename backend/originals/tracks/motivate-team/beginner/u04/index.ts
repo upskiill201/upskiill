@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u04',
   title: 'Fair and seen',
   marker: 'Week 6',
-  story: 'Bisi did 19 clinics and got the same "great job" as everyone. Halima has done every Saturday since she joined. Nobody planned it.',
+  story: 'Beth did 19 clinics and got the same "great job" as everyone. Yasmin has done every Saturday since she joined. Nobody planned it.',
   goal: 'Make sure everyone is treated fairly, seen for what they do, and not burned out.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

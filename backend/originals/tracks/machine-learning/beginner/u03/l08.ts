@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Choosing k',
-  summary: 'Chidi\'s question from lesson 6 is a good one: if 3 neighbours beat 1, why not ask all 12? Halima tries k = 1, 3, 5 and 12 on the four new patients. The results go up, then down.',
+  summary: 'Cyrus\'s question from lesson 6 is a good one: if 3 neighbours beat 1, why not ask all 12? Yasmin tries k = 1, 3, 5 and 12 on the four new patients. The results go up, then down.',
   minutes: 11,
   outcomes: [
     'See how the choice of k changes predictions',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Halima\'s results on the four new patients (Kunle, Rita, Sade, Yemi):</p><ul><li><strong>k = 1:</strong> 1 of 4 right. Jumpy: copies one patient, quirks and all.</li><li><strong>k = 3:</strong> 3 of 4. The best here.</li><li><strong>k = 5:</strong> 1 of 4. With only 12 patients, five neighbours reach too far: patients who aren\'t really similar get a vote.</li><li><strong>k = 12:</strong> every patient in the notebook votes, every time. 5 missed and 7 came, so the answer is always "likely to come": 2 of 4.</li></ul><p>So a small k <strong>follows the noise</strong>, and a huge k <strong>ignores the patient</strong> in front of you. The best k sits between, and the only way to find it is to <strong>test</strong> on patients the predictor hasn\'t seen.</p><p>Two habits: pick an <strong>odd</strong> k so votes can\'t tie, and remember that with more data (2,400 bookings instead of 12) the best k is usually bigger.</p>',
+      html: '<p>Yasmin\'s results on the four new patients (Kenji, Rita, Sara, Yuri):</p><ul><li><strong>k = 1:</strong> 1 of 4 right. Jumpy: copies one patient, quirks and all.</li><li><strong>k = 3:</strong> 3 of 4. The best here.</li><li><strong>k = 5:</strong> 1 of 4. With only 12 patients, five neighbours reach too far: patients who aren\'t really similar get a vote.</li><li><strong>k = 12:</strong> every patient in the notebook votes, every time. 5 missed and 7 came, so the answer is always "likely to come": 2 of 4.</li></ul><p>So a small k <strong>follows the noise</strong>, and a huge k <strong>ignores the patient</strong> in front of you. The best k sits between, and the only way to find it is to <strong>test</strong> on patients the predictor hasn\'t seen.</p><p>Two habits: pick an <strong>odd</strong> k so votes can\'t tie, and remember that with more data (2,400 bookings instead of 12) the best k is usually bigger.</p>',
     },
     {
       kind: 'tryIt',

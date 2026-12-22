@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'The kick-off invite',
       before: { label: 'Draft 1', text: 'Subject: Refund Process Optimisation Initiative. Hi all, please attend a 2-hour workshop on Monday to discuss the refund process transformation roadmap. Attendance is important. Thanks, Remi.' },
-      after: { label: 'Draft 2', text: 'Subject: 30 min Monday: cutting refunds from 21 days to 5. Hi all, I visited each of you this week, and you showed me the three real delays. I\'d love 30 minutes to agree which to fix first. Njeri will share the signature story. If Monday doesn\'t work, I\'ll come to you. Remi' },
+      after: { label: 'Draft 2', text: 'Subject: 30 min Monday: cutting refunds from 21 days to 5. Hi all, I visited each of you this week, and you showed me the three real delays. I\'d love 30 minutes to agree which to fix first. Irena will share the signature story. If Monday doesn\'t work, I\'ll come to you. Remi' },
       notes: [
         'Draft 2 says the goal in the subject line.',
         '30 minutes is easy to say yes to. Two hours isn\'t.',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Subject: 30 min Monday: refunds from 21 days to 5.',
           'Please come prepared with a 10-slide presentation each.',
-          'Njeri will share the signature story.',
+          'Irena will share the signature story.',
         ],
         bug: 1,
         fix: 'No prep needed. Just bring what you told me this week.',

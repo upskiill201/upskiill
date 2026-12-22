@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       title: 'A yes/no column',
       caption: 'From a word to a number.',
       code: BASE + '\ndf["vaccination"] = (df["visit_type"] == "Vaccination").astype(int)\nprint(df[["visit_type", "vaccination"]].head())\nprint("Vaccinations:", df["vaccination"].sum())\nprint(df.groupby("vaccination")["no_show"].mean().round(3))\n',
-      challenge: 'Bisi says vaccinations hardly ever miss. Does the last line agree?',
+      challenge: 'Beth says vaccinations hardly ever miss. Does the last line agree?',
     },
   ],
   apply: {
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'Vaccinations hardly ever miss. Everyone knows that.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'You\'re right, I\'ll add it.', why: 'Check the data first.' },
           { text: 'I checked: 18.3% of vaccinations miss, same as everyone else. Here, the data doesn\'t back that one up.' },

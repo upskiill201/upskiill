@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Build the booking form',
-  summary: 'Everything from this chapter, in one form. Miracle\'s four steps, and Mensah Beats has a booking form the organiser can fill in on her phone in under a minute.',
+  summary: 'Everything from this chapter, in one form. Miracle\'s four steps, and Mendes Beats has a booking form the organiser can fill in on her phone in under a minute.',
   minutes: 12,
   outcomes: ['Plan a form\'s questions in a sensible order', 'Build it with the right elements and types', 'Style it and give it a clear send button'],
   learn: [
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         language: 'html',
         lines: ['<label for="venue">Venue</label> <input id="venue" name="venue">', '<label for="id-number">National ID number</label> <input id="id-number" name="id">', '<label for="date">Date</label> <input type="date" id="date" name="date">'],
         bug: 1,
-        explanation: 'Kofi doesn\'t need anyone\'s ID number to play a gig. Never collect what you don\'t need.',
+        explanation: 'Niko doesn\'t need anyone\'s ID number to play a gig. Never collect what you don\'t need.',
       },
       {
         kind: 'chatReply',

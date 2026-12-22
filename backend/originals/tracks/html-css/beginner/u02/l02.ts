@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Strong and em',
-  summary: '"I NEVER said free drinks." Read it five ways and it means five things. Kofi learns the two tags for emphasis: strong for what\'s important, em for the word you\'d say louder.',
+  summary: '"I NEVER said free drinks." Read it five ways and it means five things. Niko learns the two tags for emphasis: strong for what\'s important, em for the word you\'d say louder.',
   minutes: 11,
   outcomes: ['Use strong for important words', 'Use em for stressed words', 'Choose between them by meaning'],
   learn: [
     {
       kind: 'compare',
       title: 'Same words, different meaning',
-      before: { label: 'No emphasis', text: '<p>Free entry before 9pm.</p>\n<p>I did not say free drinks.</p>\n\nPeople skim past "before 9pm", turn up at 10, and complain. And the second line sounds flat: what is Kofi stressing?' },
+      before: { label: 'No emphasis', text: '<p>Free entry before 9pm.</p>\n<p>I did not say free drinks.</p>\n\nPeople skim past "before 9pm", turn up at 10, and complain. And the second line sounds flat: what is Niko stressing?' },
       after: { label: 'With strong and em', text: '<p>Free entry <strong>before 9pm</strong>.</p>\n<p>I did <em>not</em> say free drinks.</p>\n\nstrong makes "before 9pm" stand out as important (bold). em stresses "not", the word you\'d say louder (italic). Screen readers can change their voice for them too.' },
       notes: [
         'strong = this is important, don\'t miss it. Browsers show it in bold.',
@@ -22,13 +22,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Move the stress',
-      caption: 'Read the sentence in your head with the stress on "Kofi". Then move the em to another word and read it again. The meaning changes.',
-      code: '<p><em>Kofi</em> made this beat.</p>\n<p>Free entry <strong>before 9pm</strong>.</p>\n',
+      caption: 'Read the sentence in your head with the stress on "Niko". Then move the em to another word and read it again. The meaning changes.',
+      code: '<p><em>Niko</em> made this beat.</p>\n<p>Free entry <strong>before 9pm</strong>.</p>\n',
       challenge: 'Move the em to "this", then to "beat". Hear how the meaning changes each time.',
     },
   ],
   apply: {
-    scenario: 'Kofi adds emphasis to his gig page.',
+    scenario: 'Niko adds emphasis to his gig page.',
     items: [
       {
         kind: 'matchPairs',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi wants to stress the word "not" in "I did not say free drinks." Which tag?',
+        prompt: 'Niko wants to stress the word "not" in "I did not say free drinks." Which tag?',
         options: [
           { text: 'strong', why: 'strong is for importance. Stressing one word, the way you\'d say it, is em.' },
           { text: 'em' },

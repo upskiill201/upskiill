@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the night before',
-  summary: 'The night before Njangi Pay. Clothes ironed, bus booked, story bank on one page. Miracle calls for one last quiz. Not knowing an answer, the day before, questions to ask, and nerves.',
+  summary: 'The night before Penny Pay. Clothes ironed, bus booked, story bank on one page. Miracle calls for one last quiz. Not knowing an answer, the day before, questions to ask, and nerves.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Handle a question you can\'t answer', 'Prepare the practical details', 'Calm nerves and ask good questions'],
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the bluff.',
-        lines: ['I haven\'t built payments, but...', 'I\'ve built banking systems for years.', 'At Kmer, unique IDs stopped duplicates.'],
+        lines: ['I haven\'t built payments, but...', 'I\'ve built banking systems for years.', 'At Cascade, unique IDs stopped duplicates.'],
         bug: 1,
         explanation: 'Untrue. Bluffs collapse on the first follow-up.',
       },

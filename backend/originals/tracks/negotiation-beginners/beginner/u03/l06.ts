@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'One number vs a range',
-  summary: 'Ada drafts her logo quote as a range: "₦100,000 to ₦150,000". Lucía spots the problem at once. Ranges can work, but only one kind.',
+  summary: 'Ada drafts her logo quote as a range: "$1,000 to $1,500". Lucía spots the problem at once. Ranges can work, but only one kind.',
   minutes: 12,
   outcomes: [
     'Know the three kinds of range offer',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'A range that gives money away vs one that doesn\'t',
       before: {
         label: 'Backdown range',
-        text: '"The logo would be ₦100,000 to ₦150,000."\nMrs Okon hears one number: ₦100,000.\nAda has offered a discount before anyone asked.',
+        text: '"The logo would be $1,000 to $1,500."\nMrs Costa hears one number: $1,000.\nAda has offered a discount before anyone asked.',
       },
       after: {
         label: 'Bolstering range',
-        text: '"The logo is ₦150,000 to ₦180,000, depending on how many revisions you\'d like and which files you need."\nThe bottom of the range is Ada\'s goal.\nThe top is a reason to choose more, not a starting point to bargain down from.',
+        text: '"The logo is $1,500 to $1,800, depending on how many revisions you\'d like and which files you need."\nThe bottom of the range is Ada\'s goal.\nThe top is a reason to choose more, not a starting point to bargain down from.',
       },
       notes: [
         'Daniel Ames and Malia Mason (2015) found that a range starting at your goal and going up did as well as, or better than, a single number, and seemed more polite.',
@@ -40,29 +40,29 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Ada\'s goal is ₦150,000. Which is a bolstering range?',
+        prompt: 'Ada\'s goal is $1,500. Which is a bolstering range?',
         options: [
-          { text: '₦100,000 to ₦150,000', why: 'That\'s a backdown range; it starts below her goal.' },
-          { text: '₦120,000 to ₦180,000', why: 'That brackets her goal; the bottom is below it.' },
-          { text: '₦150,000 to ₦180,000' },
+          { text: '$1,000 to $1,500', why: 'That\'s a backdown range; it starts below her goal.' },
+          { text: '$1,200 to $1,800', why: 'That brackets her goal; the bottom is below it.' },
+          { text: '$1,500 to $1,800' },
         ],
         answer: 2,
       },
       {
         kind: 'sortGroups',
-        prompt: 'Bolstering or backdown range? (Goal: ₦480,000)',
+        prompt: 'Bolstering or backdown range? (Goal: $4,800)',
         groups: ['Bolstering', 'Backdown'],
         items: [
-          { text: '₦480,000 to ₦520,000', group: 0 },
-          { text: '₦430,000 to ₦480,000', group: 1 },
-          { text: '₦480,000 to ₦500,000', group: 0 },
-          { text: '₦400,000 to ₦480,000', group: 1 },
+          { text: '$4,800 to $5,200', group: 0 },
+          { text: '$4,300 to $4,800', group: 1 },
+          { text: '$4,800 to $5,000', group: 0 },
+          { text: '$4,000 to $4,800', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'In a range like "₦100,000 to ₦150,000", which number will the other side usually hear? Type it.',
-        answers: ['100000', '100,000', '₦100,000'],
+        prompt: 'In a range like "$1,000 to $1,500", which number will the other side usually hear? Type it.',
+        answers: ['1000', '1,000', '$1,000'],
         placeholder: 'A number',
       },
       {
@@ -108,9 +108,9 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Ada\'s quote gives money away?',
         lines: [
           'Thank you for thinking of me.',
-          'The logo is ₦150,000 to ₦180,000.',
+          'The logo is $1,500 to $1,800.',
           'It depends on revisions and files.',
-          'But I could do ₦100,000 if that\'s easier.',
+          'But I could do $1,000 if that\'s easier.',
         ],
         bug: 3,
         fix: 'Delete it.',
@@ -118,8 +118,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s range is ₦150,000 to ₦180,000. How wide is it, in naira?',
-        answers: ['30000', '30,000'],
+        prompt: 'Ada\'s range is $1,500 to $1,800. How wide is it, in dollars?',
+        answers: ['300'],
         placeholder: 'A number',
       },
       {
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Tandem anchoring',
     summary: 'Ames and Mason called it tandem anchoring: people listen to both ends of a range. A bolstering range nudges counter-offers up, and seems polite at the same time.',
   },
-  notes: 'Ames & Mason (2015), "Tandem anchoring: Informational and politeness effects of range offers in social exchange", JPSP 108(2): bolstering ranges matched or beat point offers and seemed more polite; backdown ranges underperformed. Fictional logo goal ₦150,000.',
+  notes: 'Ames & Mason (2015), "Tandem anchoring: Informational and politeness effects of range offers in social exchange", JPSP 108(2): bolstering ranges matched or beat point offers and seemed more polite; backdown ranges underperformed. Fictional logo goal $1,500.',
 };
 
 export default lesson;

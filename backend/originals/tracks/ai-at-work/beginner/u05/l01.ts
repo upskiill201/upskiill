@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Searching vs asking AI',
-  summary: 'Lucía asks: "Should we launch in Ghana next?" Ada has two days. First decision: when to search, and when to ask an AI.',
+  summary: 'Lucía asks: "Should we launch in Jamaica next?" Ada has two days. First decision: when to search, and when to ask an AI.',
   minutes: 12,
   outcomes: [
     'Explain the difference between searching and asking AI',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Same question, two tools',
       before: {
         label: 'Web search',
-        text: 'Ada searches "mobile money regulation Ghana". She gets ten links: the central bank, news articles, a law firm\'s guide. She has to read and judge them, but she can see exactly where each fact comes from.',
+        text: 'Ada searches "mobile money regulation Jamaica". She gets ten links: the central bank, news articles, a law firm\'s guide. She has to read and judge them, but she can see exactly where each fact comes from.',
       },
       after: {
         label: 'Asking an AI',
@@ -56,13 +56,13 @@ const lesson: OriginalLesson = {
           { text: 'Explain mobile money in simple terms', group: 0 },
           { text: 'Find the central bank\'s current licensing rules', group: 1 },
           { text: 'Suggest questions to research', group: 0 },
-          { text: 'Find this week\'s news about fintech in Accra', group: 1 },
+          { text: 'Find this week\'s news about fintech in Kingston', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Can\'t you just ask the AI "Should we launch in Ghana?" and send me the answer?',
+        message: 'Can\'t you just ask the AI "Should we launch in Jamaica?" and send me the answer?',
         prompt: 'Best reply?',
         options: [
           { text: 'Sure, give me five minutes.', why: 'A big decision needs checked facts.' },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which step in Ada\'s plan is risky?',
         lines: [
-          'Day 1: ask AI to explain the Ghana market',
+          'Day 1: ask AI to explain the Jamaica market',
           'Day 1: list the key questions',
           'Day 2: copy the AI\'s licensing answer into the recommendation',
           'Day 2: write the brief',
@@ -110,9 +110,9 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which first AI request is best for Ada?',
         options: [
-          { text: 'Should we launch in Ghana?', why: 'Asks the AI to decide with no context.' },
-          { text: 'I\'m researching whether a payments app should launch in Ghana next. Explain the key things I need to find out, and which official sources usually have the answers.' },
-          { text: 'Tell me everything about Ghana.', why: 'Too broad to be useful.' },
+          { text: 'Should we launch in Jamaica?', why: 'Asks the AI to decide with no context.' },
+          { text: 'I\'m researching whether a payments app should launch in Jamaica next. Explain the key things I need to find out, and which official sources usually have the answers.' },
+          { text: 'Tell me everything about Jamaica.', why: 'Too broad to be useful.' },
         ],
         answer: 1,
       },
@@ -156,7 +156,7 @@ const lesson: OriginalLesson = {
     starters: ['AI could...', 'Search for...'],
   },
   deepen: { title: 'Try it today', summary: 'For your next research question, ask AI "what do I need to find out?", then search for the top two answers yourself.' },
-  notes: 'General guidance. The Ghana launch question is fictional.',
+  notes: 'General guidance. The Jamaica launch question is fictional.',
 };
 
 export default lesson;

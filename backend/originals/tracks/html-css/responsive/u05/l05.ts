@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the stack',
-  summary: 'Ama opens the live site. Header, then beats, then gigs, one under another, everything a normal size. On Kofi\'s laptop, the same page is in two columns. Quick checkpoint.',
+  summary: 'Zoe opens the live site. Header, then beats, then gigs, one under another, everything a normal size. On Niko\'s laptop, the same page is in two columns. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Write mobile-first CSS with min-width queries', 'Add the viewport tag', 'Order breakpoints from small to large'],
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line that stops people zooming in.',
         language: 'html',
-        lines: ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">', '<title>Mensah Beats</title>'],
+        lines: ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">', '<title>Mendes Beats</title>'],
         bug: 1,
         explanation: 'maximum-scale=1 blocks zoom. Remove it.',
         fix: '<meta name="viewport" content="width=device-width, initial-scale=1">',

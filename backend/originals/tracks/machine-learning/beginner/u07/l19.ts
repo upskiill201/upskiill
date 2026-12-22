@@ -19,11 +19,11 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'From v0.6 to v0.7',
       steps: [
-        { title: '1. Agree the measures', body: 'Top 20 reached each week (Bisi\'s list) and minutes lost (the clinic flag), at 20 minutes per missed no-show and 5 per call.' },
+        { title: '1. Agree the measures', body: 'Top 20 reached each week (Beth\'s list) and minutes lost (the clinic flag), at 20 minutes per missed no-show and 5 per call.' },
         { title: '2. Keep the model', body: 'Logistic regression, the same four features. v0.7 is about measuring and deciding, not a new model.' },
         { title: '3. Choose the threshold on validation', body: 'Weeks 1 to 9 to learn, weeks 10 and 11 to judge. Minutes lost is lowest at 0.2 (1,265, against 1,720 for doing nothing).' },
         { title: '4. Retrain and test once', body: 'Fit on weeks 1 to 11, flag week 12 at 0.2.', code: 'flags = (p >= 0.2).astype(int)', language: 'python' },
-        { title: '5. The report', body: 'Confusion matrix [[126, 37], [11, 26]]. Precision 0.41, recall 0.70. Minutes 535 against 740 for doing nothing. Bisi\'s top 20 still reaches 12.' },
+        { title: '5. The report', body: 'Confusion matrix [[126, 37], [11, 26]]. Precision 0.41, recall 0.70. Minutes 535 against 740 for doing nothing. Beth\'s top 20 still reaches 12.' },
         { title: '6. Write it down', body: 'v0.7: v0.6 + threshold 0.2 chosen by cost on validation. Week 12: 26 of 37 no-shows reached, 205 nurse-minutes saved.' },
       ],
     },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'v0.7\'s accuracy is 76%, lower than v0.6\'s 82%. Isn\'t that worse?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, go back to v0.6.', why: 'v0.6 at 0.5 reaches only 6.' },
           { text: 'Accuracy can\'t go down.', why: 'It did, and that\'s fine here.' },

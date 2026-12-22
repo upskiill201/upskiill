@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Line check: the closing slide',
-  summary: 'Friday morning. Remi\'s whole presentation ends on one slide. Zanele says it\'s the only slide she\'s ever seen with more names than numbers on it. Tap through to see the whole course on one slide.',
+  summary: 'Friday morning. Remi\'s whole presentation ends on one slide. Yuna says it\'s the only slide she\'s ever seen with more names than numbers on it. Tap through to see the whole course on one slide.',
   minutes: 11,
   outcomes: [
     'See the whole course on one closing slide',
@@ -15,15 +15,15 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Refunds: 21 days to 4',
-      text: 'Business refunds: 21 days to 4. Audit errors: zero. Mama Mboga Fresh is staying. Fixed by Njeri\'s warehouse team, Wanjiku\'s sample-check, Emeka\'s Lagos reference field, Felix\'s Saturday change and Pauline\'s customer messages, with Zanele\'s tracking. Still fragile: the new screen waits for next quarter. Owners from Monday: warehouse, Finance, Lagos logistics. Two asks: Finance owns the sample-check for good, and the screen goes first in next quarter\'s IT plan.',
+      text: 'Business refunds: 21 days to 4. Audit errors: zero. Green Corner Fresh is staying. Fixed by Irena\'s warehouse team, Ingrid\'s sample-check, Enzo\'s Denver reference field, Felix\'s Saturday change and Pauline\'s customer messages, with Yuna\'s tracking. Still fragile: the new screen waits for next quarter. Owners from Monday: warehouse, Finance, Denver logistics. Two asks: Finance owns the sample-check for good, and the screen goes first in next quarter\'s IT plan.',
       hotspots: [
         { phrase: 'Business refunds: 21 days to 4.', note: 'Answer first: the result before anything else.' },
-        { phrase: 'Audit errors: zero.', note: 'The guardrail, reported to the end. Wanjiku\'s interest, kept.' },
-        { phrase: 'Mama Mboga Fresh is staying.', note: 'Why it matters to the CEO: the customer, in four words.' },
-        { phrase: 'Fixed by Njeri\'s warehouse team', note: 'Credit by name, to the most senior person in the company. Every fix has a face.' },
-        { phrase: 'with Zanele\'s tracking', note: 'The Chapter 4 repair, kept: the giver who did the most is named too.' },
+        { phrase: 'Audit errors: zero.', note: 'The guardrail, reported to the end. Ingrid\'s interest, kept.' },
+        { phrase: 'Green Corner Fresh is staying.', note: 'Why it matters to the CEO: the customer, in four words.' },
+        { phrase: 'Fixed by Irena\'s warehouse team', note: 'Credit by name, to the most senior person in the company. Every fix has a face.' },
+        { phrase: 'with Yuna\'s tracking', note: 'The Chapter 4 repair, kept: the giver who did the most is named too.' },
         { phrase: 'Still fragile: the new screen waits for next quarter.', note: 'The honest bit. Showing the risk yourself builds trust.' },
-        { phrase: 'Owners from Monday: warehouse, Finance, Lagos logistics.', note: 'Anchoring: the change no longer depends on Remi.' },
+        { phrase: 'Owners from Monday: warehouse, Finance, Denver logistics.', note: 'Anchoring: the change no longer depends on Remi.' },
         { phrase: 'Two asks', note: 'One clear close, with decisions only the CEO can make.' },
       ],
     },
@@ -52,10 +52,10 @@ const lesson: OriginalLesson = {
         groups: ['Senior presenting', 'Credit', 'Making it last'],
         items: [
           { text: '"21 days to 4" first', group: 0 },
-          { text: '"Fixed by Njeri\'s warehouse team"', group: 1 },
+          { text: '"Fixed by Irena\'s warehouse team"', group: 1 },
           { text: '"Owners from Monday"', group: 2 },
           { text: 'Two clear asks', group: 0 },
-          { text: '"With Zanele\'s tracking"', group: 1 },
+          { text: '"With Yuna\'s tracking"', group: 1 },
           { text: 'Sample-check owned by Finance for good', group: 2 },
         ],
       },
@@ -93,10 +93,10 @@ const lesson: OriginalLesson = {
         lines: [
           'Business refunds: 21 days to 4.',
           'Project led and delivered by Remi.',
-          'Owners from Monday: warehouse, Finance, Lagos logistics.',
+          'Owners from Monday: warehouse, Finance, Denver logistics.',
         ],
         bug: 1,
-        fix: 'Fixed by Njeri, Wanjiku, Emeka, Felix and Pauline, with Zanele.',
+        fix: 'Fixed by Irena, Ingrid, Enzo, Felix and Pauline, with Yuna.',
         explanation: 'The one line that would spend six weeks of trust.',
       },
       {
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the line to the chapter.',
         pairs: [
           ['"Audit errors: zero"', 'Chapter 2: interests'],
-          ['"Fixed by Njeri\'s team"', 'Chapter 3: credit'],
+          ['"Fixed by Irena\'s team"', 'Chapter 3: credit'],
           ['"Owners from Monday"', 'Chapter 5: making it last'],
         ],
       },

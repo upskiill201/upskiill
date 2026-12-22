@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         { title: '2. Pipeline', body: 'SimpleImputer (median), StandardScaler, LogisticRegression. Runs on Emmanuel\'s raw export, blanks and all.' },
         { title: '3. Re-check the threshold', body: 'New features can shift the chances, so the threshold is checked again on validation: 0.15 costs 1,350 minutes, 0.2 costs 1,225, 0.25 costs 1,315. 0.2 stays.' },
         { title: '4. Retrain and test once', body: 'Fit on weeks 1 to 11, flag week 12 at 0.2.', code: 'flags = (model.predict_proba(test[feats])[:, 1] >= 0.2).astype(int)', language: 'python' },
-        { title: '5. The result', body: 'Confusion matrix [[126, 37], [11, 26]]. 535 minutes lost. Exactly v0.7\'s result. Bisi\'s top 20 still reaches 12.' },
+        { title: '5. The result', body: 'Confusion matrix [[126, 37], [11, 26]]. 535 minutes lost. Exactly v0.7\'s result. Beth\'s top 20 still reaches 12.' },
         { title: '6. Write it down, honestly', body: 'v0.8: better validation (1,225 vs 1,265 minutes), same week 12. Easier to run on raw files. Whether it\'s truly better is still an open question.' },
       ],
     },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'A whole chapter and the same result? What did we get?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Nothing.', why: 'The pipeline and features are real gains.' },
           { text: 'A model that runs safely on next week\'s messy file, two tested features, and honest numbers. Whether it\'s better needs a fairer test than one week: that\'s next.' },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Null results',
-    summary: 'In science, "we tried it and it made no clear difference" is called a null result. They\'re under-reported, which makes everyone think ideas work more often than they do. Halima reports hers.',
+    summary: 'In science, "we tried it and it made no clear difference" is called a null result. They\'re under-reported, which makes everyone think ideas work more often than they do. Yasmin reports hers.',
   },
   notes: 'v0.8 = SimpleImputer(median) + StandardScaler + LR on wait, distance, previous, sms, rain, monday. Validation thresholds: 0.15 1350, 0.2 1225, 0.25 1315, 0.3 1375. Week 12 at 0.2: cm [[126, 37], [11, 26]], 535 minutes (= v0.7), top 20 12, top 40 18.',
 };

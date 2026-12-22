@@ -17,9 +17,9 @@ const lesson: OriginalLesson = {
       title: 'Keeping impact visible in five steps',
       steps: [
         { title: '1. One real story, every Monday', body: 'Two minutes at stand-up: one clinic, one result, one person helped. Short, true, specific. Not a speech.' },
-        { title: '2. Let the team tell it', body: 'Rotate who brings the story. Halima brings Kano. Bisi brings Ikorodu. When the team finds the stories, they start noticing them all week.' },
+        { title: '2. Let the team tell it', body: 'Rotate who brings the story. Yasmin brings Iowa. Beth brings Quincy. When the team finds the stories, they start noticing them all week.' },
         { title: '3. Add one real number', body: '"Our clinics sent 3,200 results this week." Stories make it feel real; numbers show it\'s not a one-off.' },
-        { title: '4. Close the loop on hard tickets', body: 'When a tough problem is fixed, find out what happened next: "Remember the Ibadan clinic that kept crashing? They saw 40 patients on Friday." Hard work deserves to see its ending.' },
+        { title: '4. Close the loop on hard tickets', body: 'When a tough problem is fixed, find out what happened next: "Remember the Edison clinic that kept crashing? They saw 40 patients on Friday." Hard work deserves to see its ending.' },
         { title: '5. A visit for everyone', body: 'Every person visits one live clinic this quarter. Emmanuel too. Especially Emmanuel.' },
       ],
     },
@@ -27,8 +27,8 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Monday stand-up, two ways',
       before: { label: 'Status only', text: '"Tickets yesterday: 212. Open: 48. Any blockers? No? Great."' },
-      after: { label: 'Impact first', text: '"Halima\'s story: a Kano clinic sent its first results in Hausa this week, and a grandmother read them herself. Results this week: 3,200. Now, blockers?"' },
-      notes: ['Status still happens. Impact just comes first.', 'One story plus one number: two minutes.', 'Halima brought it, so it\'s hers, not Miracle\'s.'],
+      after: { label: 'Impact first', text: '"Yasmin\'s story: an Iowa clinic sent its first results in Spanish this week, and a grandmother read them herself. Results this week: 3,200. Now, blockers?"' },
+      notes: ['Status still happens. Impact just comes first.', 'One story plus one number: two minutes.', 'Yasmin brought it, so it\'s hers, not Miracle\'s.'],
     },
   ],
   apply: {
@@ -57,13 +57,13 @@ const lesson: OriginalLesson = {
           { text: '"Tickets yesterday: 212."', group: 0 },
           { text: '"A grandmother read her own results."', group: 1 },
           { text: '"Open: 48."', group: 0 },
-          { text: '"Ibadan saw 40 patients on Friday."', group: 1 },
+          { text: '"Edison saw 40 patients on Friday."', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'halima',
-        message: 'Can I bring the story next Monday? A Kano clinic sent results in Hausa.',
+        message: 'Can I bring the story next Monday? A Iowa clinic sent results in Spanish.',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'I\'ll tell it, I\'m better at stories.', why: 'Takes it away from her.' },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s new stand-up. Which line breaks the habit?',
         lines: [
-          'Two minutes: this week\'s clinic story, from Bisi.',
+          'Two minutes: this week\'s clinic story, from Beth.',
           'Skip the story if we\'re busy.',
           'One number: results sent this week.',
         ],
@@ -104,9 +104,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the step to the example.',
         pairs: [
-          ['One real story', 'The Kano grandmother'],
+          ['One real story', 'The Iowa grandmother'],
           ['One real number', '3,200 results'],
-          ['Close the loop', 'Ibadan saw 40 patients'],
+          ['Close the loop', 'Edison saw 40 patients'],
         ],
       },
       {

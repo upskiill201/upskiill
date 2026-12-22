@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Five parts of every negotiation',
       steps: [
-        { title: '1. Two sides who need each other', body: 'Mr Adeyemi needs a tenant who pays. Ada needs a flat. Neither can get it alone.' },
+        { title: '1. Two sides who need each other', body: 'Mr Romano needs a tenant who pays. Ada needs a flat. Neither can get it alone.' },
         { title: '2. Something each side wants', body: 'He wants more money. She wants a fair rent she can afford. These are their starting positions.' },
         { title: '3. The reasons behind it', body: 'Why does he want more? Maybe his costs went up, or he wants a reliable tenant. Reasons are where deals hide.' },
         { title: '4. What happens if you don\'t agree', body: 'He has to find a new tenant. She has to move. Both have an alternative; neither is free.' },
@@ -41,8 +41,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the part to Ada\'s rent situation.',
         pairs: [
-          ['Two sides', 'Ada and Mr Adeyemi'],
-          ['What he wants', '₦1,500,000 a year'],
+          ['Two sides', 'Ada and Mr Romano'],
+          ['What he wants', '$15,000 a year'],
           ['A possible reason', 'His costs went up'],
           ['If they don\'t agree', 'She moves; he finds a tenant'],
         ],
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         prompt: 'What someone wants, or the reason behind it?',
         groups: ['What they want', 'The reason'],
         items: [
-          { text: '₦1,500,000 a year', group: 0 },
+          { text: '$15,000 a year', group: 0 },
           { text: 'His property tax went up', group: 1 },
           { text: 'A pay rise', group: 0 },
           { text: 'Ada\'s rent is going up', group: 1 },
@@ -121,10 +121,10 @@ const lesson: OriginalLesson = {
         prompt: 'Which part of the negotiation is this?',
         groups: ['What they want', 'If we don\'t agree'],
         items: [
-          { text: 'Tobi wants the design system owned', group: 0 },
-          { text: 'Tobi would have to hire someone', group: 1 },
-          { text: 'Mrs Okon wants a logo', group: 0 },
-          { text: 'Mrs Okon finds another designer', group: 1 },
+          { text: 'Toby wants the design system owned', group: 0 },
+          { text: 'Toby would have to hire someone', group: 1 },
+          { text: 'Mrs Costa wants a logo', group: 0 },
+          { text: 'Mrs Costa finds another designer', group: 1 },
         ],
       },
     ],

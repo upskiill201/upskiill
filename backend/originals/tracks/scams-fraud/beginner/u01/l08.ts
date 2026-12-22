@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which belief will make Femi more vulnerable?',
+        prompt: 'Which belief will make Finn more vulnerable?',
         lines: [
           'I\'ll call back on numbers I trust.',
           'I\'ll pause on anything urgent.',
@@ -161,7 +161,7 @@ const lesson: OriginalLesson = {
     title: 'The UK reimbursement rules',
     summary: 'The Payment Systems Regulator introduced mandatory reimbursement for authorised push payment (APP) scams from 7 October 2024, with a maximum per claim and exceptions such as gross negligence. Rules can change, so check the current position with your bank.',
   },
-  notes: 'PSR APP fraud mandatory reimbursement from 7 Oct 2024, cap £85,000 per claim (stated generally). Spoofing: Ofcom/UK Finance guidance. Femi per CAST.',
+  notes: 'PSR APP fraud mandatory reimbursement from 7 Oct 2024, cap 85,000 pounds per claim (stated generally). Spoofing: Ofcom/UK Finance guidance. Finn per CAST.',
 };
 
 export default lesson;

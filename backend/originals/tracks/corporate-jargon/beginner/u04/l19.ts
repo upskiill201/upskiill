@@ -21,13 +21,13 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Friday',
-        text: 'Hi Brian, thanks for your patience. I\'ll finish the tracker on Monday. I\'m not sure yet why the Lagos data arrives late, so I\'ll check with Emeka and update you by Tuesday. Thanks, Remi',
+        text: 'Hi Brian, thanks for your patience. I\'ll finish the tracker on Monday. I\'m not sure yet why the Denver data arrives late, so I\'ll check with Enzo and update you by Tuesday. Thanks, Remi',
       },
       notes: [
         'Greeting: "hey bro" became "Hi Brian".',
         'Apology: "so sorry sorry" became "thanks for your patience".',
         'Slang: "gonna", "stuff", "tmrw", "tho" became plain words and a real day.',
-        'Dead end: "dunno, not my thing" became "I\'ll check with Emeka and update you by Tuesday".',
+        'Dead end: "dunno, not my thing" became "I\'ll check with Enzo and update you by Tuesday".',
         'Cold word: "noted" disappeared. Sign-off: "thx" became "Thanks, Remi".',
       ],
     },
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
           'thx',
         ],
         bug: 1,
-        fix: 'I\'m not sure yet why the Lagos data is late, so I\'ll check with Emeka.',
+        fix: 'I\'m not sure yet why the Denver data is late, so I\'ll check with Enzo.',
         explanation: '"Dunno, not my thing" stops everything. Honest + next step + when.',
       },
       {
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'hey bro → Hi Brian', group: 0 },
           { text: 'gonna → I\'ll', group: 1 },
-          { text: 'not my thing → I\'ll check with Emeka', group: 2 },
+          { text: 'not my thing → I\'ll check with Enzo', group: 2 },
           { text: 'thx → Thanks, Remi', group: 0 },
           { text: 'stuff → the tracker', group: 1 },
         ],
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Rebuild Friday\'s message in order.',
-        lines: ['Hi Brian, thanks for your patience.', 'I\'ll finish the tracker on Monday.', 'I\'ll check the Lagos data with Emeka and update you by Tuesday.', 'Thanks, Remi'],
+        lines: ['Hi Brian, thanks for your patience.', 'I\'ll finish the tracker on Monday.', 'I\'ll check the Denver data with Enzo and update you by Tuesday.', 'Thanks, Remi'],
       },
       {
         kind: 'mcq',

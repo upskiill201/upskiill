@@ -22,8 +22,8 @@ import l20 from './l20';
 
 /**
  * Level 2 · Chapter 2 — A foot in the door. Clinton's part-time internship at
- * Kmer Logistics: briefs, questions, updates, busy vs useful, feedback, proof,
- * a credit dispute and the "just get me in" temptation. Ends with Mr Tamba's
+ * Cascade Logistics: briefs, questions, updates, busy vs useful, feedback, proof,
+ * a credit dispute and the "just get me in" temptation. Ends with Mr Tanner's
  * six-week review and Brenda confirming the interview date.
  * Outline: docs/originals/get-hired-get-ahead-outline.md.
  */
@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: 'A foot in the door',
   marker: '10 weeks to grad',
-  story: 'Five interns, one desk. Mr Tamba: "In three months, I can afford to keep one of you."',
+  story: 'Five interns, one desk. Mr Tanner: "In three months, I can afford to keep one of you."',
   goal: 'Find and check an internship, stand out in your first weeks, and leave with proof and a reference.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
         prompt: 'Title is the point, or a label?',
         groups: ['The point', 'A label'],
         items: [
-          { text: '"It costs 300 GHS per shop"', group: 0 },
+          { text: '"It costs $300 per shop"', group: 0 },
           { text: '"Costs"', group: 1 },
           { text: '"The pilot is ahead of plan"', group: 0 },
           { text: '"Update"', group: 1 },
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which slide breaks one-idea-per-slide?',
-        lines: ['"The pilot is ahead of plan"', '"Shops use it more every week"', '"Costs, risks, team and next steps"', '"It costs 300 GHS per shop"'],
+        lines: ['"The pilot is ahead of plan"', '"Shops use it more every week"', '"Costs, risks, team and next steps"', '"It costs $300 per shop"'],
         bug: 2,
         fix: 'Split it or keep the most important idea.',
         explanation: 'Four ideas on one slide.',

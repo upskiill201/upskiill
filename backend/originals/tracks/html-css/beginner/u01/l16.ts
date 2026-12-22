@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Plan your page',
-  summary: 'Kofi has been typing for an hour and his page has no shape. Miracle makes him close the code and grab a pen. Real developers plan a page before they build it.',
+  summary: 'Niko has been typing for an hour and his page has no shape. Miracle makes him close the code and grab a pen. Real developers plan a page before they build it.',
   minutes: 12,
   outcomes: ['Sketch a page before building it', 'Turn a sketch into an outline of headings', 'Plan sections with comments'],
   learn: [
@@ -12,17 +12,17 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'From idea to outline, in four steps',
       steps: [
-        { title: '1. Say what the page is for', body: 'One sentence. Kofi\'s: "So the organiser and my fans can hear my beats, see my next gig, and book me." Everything on the page should help with that.' },
-        { title: '2. Sketch the boxes', body: 'On paper, draw a phone-shaped rectangle and stack boxes inside it: title at the top, then one box for each section. No details, just boxes with names. Kofi\'s boxes: Mensah Beats, About me, My beats, Gigs, Book me.' },
+        { title: '1. Say what the page is for', body: 'One sentence. Niko\'s: "So the organiser and my fans can hear my beats, see my next gig, and book me." Everything on the page should help with that.' },
+        { title: '2. Sketch the boxes', body: 'On paper, draw a phone-shaped rectangle and stack boxes inside it: title at the top, then one box for each section. No details, just boxes with names. Niko\'s boxes: Mendes Beats, About me, My beats, Gigs, Book me.' },
         { title: '3. Turn boxes into comments', body: 'Each box becomes a comment in the code. Now the page has a plan you can see, before any content is written.', code: '<!-- Title -->\n<!-- About me -->\n<!-- My beats -->\n<!-- Gigs -->\n<!-- Book me -->', language: 'html' },
-        { title: '4. Add the headings', body: 'Under each comment, add its heading: one h1 for the title, an h2 for each section. The page now has its whole shape, and filling it in is the easy part.', code: '<!-- Title -->\n<h1>Mensah Beats</h1>\n<!-- About me -->\n<h2>About me</h2>\n<!-- Gigs -->\n<h2>Gigs</h2>', language: 'html' },
+        { title: '4. Add the headings', body: 'Under each comment, add its heading: one h1 for the title, an h2 for each section. The page now has its whole shape, and filling it in is the easy part.', code: '<!-- Title -->\n<h1>Mendes Beats</h1>\n<!-- About me -->\n<h2>About me</h2>\n<!-- Gigs -->\n<h2>Gigs</h2>', language: 'html' },
       ],
     },
     {
       kind: 'tryIt',
-      title: 'Kofi\'s plan',
+      title: 'Niko\'s plan',
       caption: 'The comments are the plan; the headings are the shape. Look how clear the page already is, with almost no content.',
-      code: '<!-- Title -->\n<h1>Mensah Beats</h1>\n<!-- About me -->\n<h2>About me</h2>\n<!-- My beats -->\n<h2>My beats</h2>\n<!-- Gigs -->\n<h2>Gigs</h2>\n<!-- Book me -->\n<h2>Book me</h2>\n',
+      code: '<!-- Title -->\n<h1>Mendes Beats</h1>\n<!-- About me -->\n<h2>About me</h2>\n<!-- My beats -->\n<h2>My beats</h2>\n<!-- Gigs -->\n<h2>Gigs</h2>\n<!-- Book me -->\n<h2>Book me</h2>\n',
       challenge: 'Add one paragraph under any section, and notice how easy it is to know where it goes.',
     },
     {
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi plans before he builds.',
+    scenario: 'Niko plans before he builds.',
     items: [
       {
         kind: 'orderLines',
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What should Kofi\'s one-sentence goal decide?',
+        prompt: 'What should Niko\'s one-sentence goal decide?',
         options: [
           { text: 'What colour the page will be', why: 'Colours come later, with CSS. The goal decides what goes ON the page.' },
           { text: 'Which sections the page needs' },
@@ -51,9 +51,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Turn Kofi\'s sketch into a plan: a comment, then an h2, for About me and for Gigs',
-        starter: '<!-- Title -->\n<h1>Mensah Beats</h1>\n',
-        solution: '<!-- Title -->\n<h1>Mensah Beats</h1>\n<!-- About me -->\n<h2>About me</h2>\n<!-- Gigs -->\n<h2>Gigs</h2>\n',
+        prompt: 'Turn Niko\'s sketch into a plan: a comment, then an h2, for About me and for Gigs',
+        starter: '<!-- Title -->\n<h1>Mendes Beats</h1>\n',
+        solution: '<!-- Title -->\n<h1>Mendes Beats</h1>\n<!-- About me -->\n<h2>About me</h2>\n<!-- Gigs -->\n<h2>Gigs</h2>\n',
         hint: 'For each section: <!-- name -->, then <h2>name</h2> under it.',
         checks: [
           { message: 'A section heading About me', dom: { selector: 'h2', text: 'About me' } },
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Does it belong on Kofi\'s page, given his goal?',
+        prompt: 'Does it belong on Niko\'s page, given his goal?',
         groups: ['Belongs', 'Doesn\'t'],
         items: [
           { text: 'His next gig', group: 0 },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'But I\'m so close!', why: 'An hour of typing with no shape isn\'t close. Five minutes of boxes will get him there faster.' },
           { text: 'Okay: title, About me, My beats, Gigs, Book me. Five boxes.' },
-          { text: 'I\'ll just ask someone to design it.', why: 'Kofi knows exactly what his page needs. He just has to draw it.' },
+          { text: 'I\'ll just ask someone to design it.', why: 'Niko knows exactly what his page needs. He just has to draw it.' },
         ],
         answer: 1,
       },
@@ -96,38 +96,38 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What shows on the page?',
-        code: '<!-- Title -->\n<h1>Mensah Beats</h1>\n<!-- Gigs -->\n<h2>Gigs</h2>',
+        code: '<!-- Title -->\n<h1>Mendes Beats</h1>\n<!-- Gigs -->\n<h2>Gigs</h2>',
         language: 'html',
         options: [
-          { text: 'Mensah Beats and Gigs, as headings' },
-          { text: 'Title, Mensah Beats, Gigs, Gigs', why: 'The comments are the plan; they never show.' },
+          { text: 'Mendes Beats and Gigs, as headings' },
+          { text: 'Title, Mendes Beats, Gigs, Gigs', why: 'The comments are the plan; they never show.' },
           { text: 'Nothing, it\'s only a plan', why: 'The headings are real HTML, so they show.' },
         ],
         answer: 0,
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each box in Kofi\'s sketch to its tag.',
+        prompt: 'Match each box in Niko\'s sketch to its tag.',
         pairs: [
-          ['Mensah Beats at the top', 'h1'],
+          ['Mendes Beats at the top', 'h1'],
           ['A section like Gigs', 'h2'],
           ['A few lines about him', 'p'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s page has a title and five sections. How many h1 elements does it need?',
+        prompt: 'Niko\'s page has a title and five sections. How many h1 elements does it need?',
         answers: ['1', 'one'],
         placeholder: 'A number',
       },
       {
         kind: 'writeCode',
-        prompt: 'Plan the whole page: one h1 Mensah Beats, then h2 headings for About me, My beats, Gigs and Book me',
-        starter: '<h1>Mensah Beats</h1>\n',
-        solution: '<h1>Mensah Beats</h1>\n<h2>About me</h2>\n<h2>My beats</h2>\n<h2>Gigs</h2>\n<h2>Book me</h2>\n',
+        prompt: 'Plan the whole page: one h1 Mendes Beats, then h2 headings for About me, My beats, Gigs and Book me',
+        starter: '<h1>Mendes Beats</h1>\n',
+        solution: '<h1>Mendes Beats</h1>\n<h2>About me</h2>\n<h2>My beats</h2>\n<h2>Gigs</h2>\n<h2>Book me</h2>\n',
         hint: 'Four h2 lines under the h1. Comments are a bonus.',
         checks: [
-          { message: 'One main title', dom: { selector: 'h1', count: 1, text: 'Mensah Beats' } },
+          { message: 'One main title', dom: { selector: 'h1', count: 1, text: 'Mendes Beats' } },
           { message: 'Four sections', dom: { selector: 'h2', count: 4 } },
           { message: 'A My beats section', dom: { selector: 'h2', text: 'My beats' } },
           { message: 'A Book me section', dom: { selector: 'h2', text: 'Book me' } },

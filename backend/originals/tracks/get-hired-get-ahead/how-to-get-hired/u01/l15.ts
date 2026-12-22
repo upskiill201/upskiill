@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Level 2 · Chapter 1 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14. Story beat: the founder replies. */
 const lesson: OriginalLesson = {
   key: 'l15',
-  title: 'Checkpoint: a reply from Kmer',
-  summary: 'Monday morning, an email from Kmer Logistics\' founder: "Tchami spoke highly of you. Can you come in on Thursday?" Before Thursday, Miracle checks he\'s ready. Quality over volume, hidden-job places, speculative pitches and events.',
+  title: 'Checkpoint: a reply from Cascade',
+  summary: 'Monday morning, an email from Cascade Logistics\' founder: "Chandler spoke highly of you. Can you come in on Thursday?" Before Thursday, Miracle checks he\'s ready. Quality over volume, hidden-job places, speculative pitches and events.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Choose personal outreach over mass messages', 'Spot where hidden jobs show up', 'Pitch a company that hasn\'t advertised'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thursday',
       beats: [
-        { speaker: 'narrator', text: 'Monday, 7:52am. An email: "Hi Clinton. Tchami spoke highly of you, and I liked your message about the supermarket contract. Can you come in on Thursday for a chat?"' },
+        { speaker: 'narrator', text: 'Monday, 7:52am. An email: "Hi Clinton. Chandler spoke highly of you, and I liked your message about the supermarket contract. Can you come in on Thursday for a chat?"' },
         { speaker: 'clinton', text: 'A start-up founder wants to meet me. For a job that was never advertised.' },
         { speaker: 'miracle', text: 'Because you wrote about his problem, and you had proof. Quick check before Thursday.' },
       ],
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
         prompt: 'Hidden-job place or not?',
         groups: ['Hidden-job place', 'Not really'],
         items: [
-          { text: 'A Douala developer WhatsApp group', group: 0 },
+          { text: 'A Portland developer WhatsApp group', group: 0 },
           { text: 'The careers office inbox', group: 0 },
           { text: 'A celebrity gossip page', group: 1 },
           { text: 'A start-up that just opened an office', group: 0 },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         groups: ['Template', 'Personal'],
         items: [
           { text: 'Dear Sir/Madam, seeking any role', group: 0 },
-          { text: 'Tchami suggested I get in touch', group: 1 },
+          { text: 'Chandler suggested I get in touch', group: 1 },
           { text: 'To whom it may concern', group: 0 },
           { text: 'More deliveries means more tracking', group: 1 },
         ],
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Pick one company from your network map and write a full speculative pitch, under 150 words. Ask a friend: is it about them, or about you?',
   },
-  notes: 'Checkpoint 3. Reviews l11–l14. The founder of Kmer Logistics is unnamed here; named as Mr Tamba in l20 (named extra, not a CastId).',
+  notes: 'Checkpoint 3. Reviews l11–l14. The founder of Cascade Logistics is unnamed here; named as Mr Tanner in l20 (named extra, not a CastId).',
 };
 
 export default lesson;

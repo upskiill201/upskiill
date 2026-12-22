@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
         { speaker: 'arjun', text: "You can't break Python. Read me the whole message. Slowly." },
         { speaker: 'ada', text: 'Line 3. Unterminated string literal. And there\'s a little arrow under my text.' },
         { speaker: 'arjun', text: "Unterminated means it never ends. Look at line 3. Where does your text end?" },
-        { speaker: 'narrator', text: 'Ada looks. print("Monthly share: 20000) . The closing quote is missing.' },
+        { speaker: 'narrator', text: 'Ada looks. print("Monthly share: 200) . The closing quote is missing.' },
         { speaker: 'tey', text: "That's the whole skill: don't panic, read the type, find the line, read the message. Professional programmers see errors all day long." },
       ],
       choice: {
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Break it, then fix it',
       caption: 'This code has the same mistake as Ada\'s. Press Run and read the error first.',
-      code: 'print("OFFICE AJO")\nprint("Members: 10")\nprint("Monthly share: 20000)\n',
+      code: 'print("OFFICE CLUB")\nprint("Members: 10")\nprint("Monthly share: 200)\n',
       challenge: 'Find the missing quote on line 3, add it, and run it again.',
       expectError: true,
     },
@@ -90,10 +90,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Fix the misspelled name',
-        starter: 'print("OFFICE AJO")\nprnt("Members: 10")\n',
-        solution: 'print("OFFICE AJO")\nprint("Members: 10")\n',
+        starter: 'print("OFFICE CLUB")\nprnt("Members: 10")\n',
+        solution: 'print("OFFICE CLUB")\nprint("Members: 10")\n',
         hint: 'Python will suggest the right spelling in the error message.',
-        checks: [{ message: 'Print OFFICE AJO, then Members: 10', outputEquals: 'OFFICE AJO\nMembers: 10' }],
+        checks: [{ message: 'Print OFFICE CLUB, then Members: 10', outputEquals: 'OFFICE CLUB\nMembers: 10' }],
       },
       {
         kind: 'mcq',

@@ -11,16 +11,16 @@ import l09 from './l09';
 import l10 from './l10';
 
 /**
- * Chapter 4 — When life happens. Cape Coast and the cheaper version, sinking
+ * Chapter 4 — When life happens. Fort Collins and the cheaper version, sinking
  * funds, irregular income and the split rule, rebalancing an overspent line,
  * the kind no, the cracked-screen routine, slips vs patterns, and money sheet
- * v4. Challenge: rebuild month 2 after three surprises. Payoff: GH₵140 left.
+ * v4. Challenge: rebuild month 2 after three surprises. Payoff: $140 left.
  */
 const unit: OriginalUnit = {
   key: 'u04',
   title: 'When life happens',
   marker: 'Month 2, week 2',
-  story: 'Week 1 went perfectly. Then Yaw\'s birthday trip, a cracked screen and a lab manual nobody mentioned.',
+  story: 'Week 1 went perfectly. Then Max\'s birthday trip, a cracked screen and a lab manual nobody mentioned.',
   goal: 'Plan for surprises, irregular income and costs that come once a term, without giving up the budget.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

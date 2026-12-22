@@ -1,12 +1,5 @@
 import { RenderedEmail } from '../../types';
-import {
-  ctaButton,
-  escapeHtml,
-  paragraph,
-  renderLayout,
-  safeName,
-  smallMuted,
-} from '../shared';
+import { ctaButton, escapeHtml, formatMoney, note, paragraph, receipt, renderEmail, safeName, type EmailScene } from '../shared';
 
 export type PayoutStatus = 'INITIATED' | 'COMPLETED' | 'FAILED';
 
@@ -19,50 +12,45 @@ export interface PayoutEmailData {
   failureReason?: string;
 }
 
-function formatAmount(amount: number, currency: string): string {
-  try {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency,
-    }).format(amount);
-  } catch {
-    return `${amount.toFixed(2)} ${currency}`;
-  }
-}
-
-const COPY: Record<
-  PayoutStatus,
-  { subject: string; line: (amt: string) => string }
-> = {
+const COPY: Record<PayoutStatus, { scene: EmailScene; subject: string; headline: string; state: string; line: string }> = {
   INITIATED: {
+    scene: 'payout',
     subject: 'Your payout is on its way',
-    line: (amt) => `Your payout of <strong>${amt}</strong> is on its way.`,
+    headline: 'Your payout is on its way',
+    state: 'On its way',
+    line: "I'll email you again when it lands.",
   },
   COMPLETED: {
+    scene: 'payout',
     subject: 'Your payout has landed',
-    line: (amt) => `Your payout of <strong>${amt}</strong> is complete.`,
+    headline: 'Your payout has landed',
+    state: 'Paid',
+    line: 'You taught, people learned, you got paid. I like how this works.',
   },
   FAILED: {
+    scene: 'card',
     subject: "Your payout didn't go through",
-    line: (amt) =>
-      `We tried to send your payout of <strong>${amt}</strong>, but it failed.`,
+    headline: "Your payout didn't go through",
+    state: 'Failed',
+    line: 'Check your payout details and we can try again.',
   },
 };
 
 export function renderPayoutEmail(data: PayoutEmailData): RenderedEmail {
-  const name = safeName(data.firstName);
-  const amount = formatAmount(data.amount, data.currency);
   const copy = COPY[data.status];
-
-  const bodyHtml = `
-    ${paragraph(`Hey ${name}.`)}
-    ${paragraph(copy.line(amount))}
-    ${data.status === 'FAILED' && data.failureReason ? smallMuted(escapeHtml(data.failureReason)) : ''}
-    ${ctaButton('View earnings', data.earningsUrl)}
-  `;
-
-  return {
+  return renderEmail({
     subject: copy.subject,
-    html: renderLayout({ bodyHtml, preheader: copy.subject }),
-  };
+    preheader: `${formatMoney(data.amount, data.currency)}. ${copy.line}`,
+    scene: copy.scene,
+    headline: copy.headline,
+    bodyHtml: `
+      ${receipt([
+        { label: 'Status', value: copy.state },
+        { label: 'Amount', value: escapeHtml(formatMoney(data.amount, data.currency)), total: true },
+      ])}
+      ${data.status === 'FAILED' && data.failureReason ? note('amber', 'What went wrong', escapeHtml(data.failureReason)) : ''}
+      ${paragraph(`Hey ${safeName(data.firstName)}. ${copy.line}`)}
+      ${ctaButton('View earnings', data.earningsUrl)}
+    `,
+  });
 }

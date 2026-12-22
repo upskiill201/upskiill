@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'How do I know it works?',
-  summary: 'Kofi only has his own phone and laptop. How can he be sure the site works on every screen his fans use? Tey gives him a testing routine he can do in ten minutes.',
+  summary: 'Niko only has his own phone and laptop. How can he be sure the site works on every screen his fans use? Tey gives him a testing routine he can do in ten minutes.',
   minutes: 11,
   outcomes: ['Test a page in the browser\'s device mode', 'Check a page at 320px wide and at 200% zoom', 'Test with real phones and bigger text settings'],
   learn: [
@@ -24,15 +24,15 @@ const lesson: OriginalLesson = {
           replies: ['And real devices?'],
         },
         {
-          tey: 'Always finish on real phones: yours, Ama\'s old one, Grandma\'s. Device mode is a good guess; a real thumb on a real screen is the truth. Menus differ between browsers, so check locally where yours keeps device mode.',
+          tey: 'Always finish on real phones: yours, Zoe\'s old one, Grandma\'s. Device mode is a good guess; a real thumb on a real screen is the truth. Menus differ between browsers, so check locally where yours keeps device mode.',
         },
       ],
     },
     {
       kind: 'tryIt',
       title: 'Your test checklist',
-      caption: 'Kofi\'s testing routine, as a page. Make one for your own site.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  li { margin-bottom: 8px; }\n</style>\n<h2>Responsive test</h2>\n<ol>\n  <li>Device mode: drag from 320px to wide</li>\n  <li>Nothing scrolls sideways at 320px</li>\n  <li>Zoom to 200%: still readable</li>\n  <li>Big-text setting on a real phone</li>\n  <li>Real phones: mine, Ama\'s, Grandma\'s</li>\n</ol>\n',
+      caption: 'Niko\'s testing routine, as a page. Make one for your own site.',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  li { margin-bottom: 8px; }\n</style>\n<h2>Responsive test</h2>\n<ol>\n  <li>Device mode: drag from 320px to wide</li>\n  <li>Nothing scrolls sideways at 320px</li>\n  <li>Zoom to 200%: still readable</li>\n  <li>Big-text setting on a real phone</li>\n  <li>Real phones: mine, Zoe\'s, Grandma\'s</li>\n</ol>\n',
       challenge: 'Add a sixth step: "Turn the phone sideways".',
     },
     {
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'How narrow should a page still work without sideways scrolling?',
         options: [
-          { text: '700px', why: 'That\'s Kofi\'s breakpoint. Pages should work down to 320px.' },
+          { text: '700px', why: 'That\'s Niko\'s breakpoint. Pages should work down to 320px.' },
           { text: '1000px', why: 'That\'s a laptop.' },
           { text: '320px' },
         ],
@@ -62,8 +62,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add a sixth step to the checklist: Turn the phone sideways',
-        starter: '<ol>\n  <li>Device mode: drag from 320px to wide</li>\n  <li>Nothing scrolls sideways at 320px</li>\n  <li>Zoom to 200%: still readable</li>\n  <li>Big-text setting on a real phone</li>\n  <li>Real phones: mine, Ama\'s, Grandma\'s</li>\n\n</ol>\n',
-        solution: '<ol>\n  <li>Device mode: drag from 320px to wide</li>\n  <li>Nothing scrolls sideways at 320px</li>\n  <li>Zoom to 200%: still readable</li>\n  <li>Big-text setting on a real phone</li>\n  <li>Real phones: mine, Ama\'s, Grandma\'s</li>\n  <li>Turn the phone sideways</li>\n</ol>\n',
+        starter: '<ol>\n  <li>Device mode: drag from 320px to wide</li>\n  <li>Nothing scrolls sideways at 320px</li>\n  <li>Zoom to 200%: still readable</li>\n  <li>Big-text setting on a real phone</li>\n  <li>Real phones: mine, Zoe\'s, Grandma\'s</li>\n\n</ol>\n',
+        solution: '<ol>\n  <li>Device mode: drag from 320px to wide</li>\n  <li>Nothing scrolls sideways at 320px</li>\n  <li>Zoom to 200%: still readable</li>\n  <li>Big-text setting on a real phone</li>\n  <li>Real phones: mine, Zoe\'s, Grandma\'s</li>\n  <li>Turn the phone sideways</li>\n</ol>\n',
         hint: '<li>Turn the phone sideways</li>',
         checks: [
           { message: 'Six steps', dom: { selector: 'li', count: 6 } },

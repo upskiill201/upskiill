@@ -3,11 +3,11 @@ import { FOREST, TEST_BASE } from './code';
 
 const FIT = TEST_BASE + FOREST + 'forest.fit(train[feats], train["no_show"])\nbooking = test[test["appointment_id"] == "A12323"]\n';
 
-/** Chapter 10 · Lesson 18 — Explaining a forest to Folake. */
+/** Chapter 10 · Lesson 18 — Explaining a forest to Freya. */
 const lesson: OriginalLesson = {
   key: 'l18',
-  title: 'Explaining a forest to Folake',
-  summary: 'Folake asks for a forest explanation she can repeat to the board in thirty seconds. Tey and Halima try three versions. Only one is both true and short.',
+  title: 'Explaining a forest to Freya',
+  summary: 'Freya asks for a forest explanation she can repeat to the board in thirty seconds. Tey and Yasmin try three versions. Only one is both true and short.',
   minutes: 12,
   outcomes: [
     'Explain a random forest in plain words',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Version one: "An ensemble of bootstrap-aggregated decision trees with random feature subsets." Folake\'s face?', replies: ['Blank.'] },
+        { tey: 'Version one: "An ensemble of bootstrap-aggregated decision trees with random feature subsets." Freya\'s face?', replies: ['Blank.'] },
         { tey: 'Version two: "It\'s AI, it learns patterns." True, and useless. It explains nothing.', replies: ['Version three?'] },
         { tey: '"Picture 100 nurses, each shown a different handful of old bookings and told to write a few yes/no rules. For a new patient, we average their guesses. One nurse can be fooled; a hundred rarely all are."', replies: ['And one patient?'] },
         { tey: '"For A12323, the average guess is a 49% chance she\'ll miss: about half the nurses lean that way. Most nurses\' rules mention her four past misses."', replies: ['And why we didn\'t pick it?'] },
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which explanation would Folake repeat to the board?',
+        prompt: 'Which explanation would Freya repeat to the board?',
         options: [
           { text: '"Bootstrap-aggregated trees with feature subsampling"', why: 'Jargon.' },
           { text: '"100 nurses, each with a few rules from different old bookings; we average their guesses"' },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'If the forest is so clever, why aren\'t we using it?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Because over eleven weeks our simpler model did better, it\'s easier to explain patient by patient, and it\'s 200 times smaller. The forest stays as a second opinion.' },
           { text: 'Forests are too clever.', why: 'Give the evidence.' },

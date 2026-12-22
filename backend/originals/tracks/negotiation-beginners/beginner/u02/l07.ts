@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Their side of the table',
-  summary: 'Ada has only thought about her own numbers. Tey asks her to sit in Mr Adeyemi\'s chair: what does it cost him if she leaves? The answer surprises her.',
+  summary: 'Ada has only thought about her own numbers. Tey asks her to sit in Mr Romano\'s chair: what does it cost him if she leaves? The answer surprises her.',
   minutes: 12,
   outcomes: [
     'Think through the other side\'s interests and alternative',
@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'Sit in his chair. If you leave, what happens to the flat?', replies: ['He finds someone new?'] },
-        { tey: 'Eventually. Flats often sit empty for a while, say two months. At ₦1,500,000 a year that\'s ₦125,000 a month, so ₦250,000 lost. Plus about ₦100,000 to repaint and advertise.', replies: ['So a new tenant at ₦1,500,000 gives him...'] },
-        { tey: 'About ₦1,150,000 in the first year, and a stranger he doesn\'t know. You at ₦1,350,000, always on time, gives him more, with no risk.', replies: ['So he needs me too.'] },
+        { tey: 'Eventually. Flats often sit empty for a while, say two months. At $15,000 a year that\'s $1,250 a month, so $2,500 lost. Plus about $1,000 to repaint and advertise.', replies: ['So a new tenant at $15,000 gives him...'] },
+        { tey: 'About $11,500 in the first year, and a stranger he doesn\'t know. You at $13,500, always on time, gives him more, with no risk.', replies: ['So he needs me too.'] },
         { tey: 'Exactly. Don\'t gloat about it. Use it: "I\'d like to stay, and I\'d sign for two years." That speaks straight to his biggest worry.' },
       ],
     },
@@ -32,23 +32,23 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₦1,500,000 a year. How much is one month, in naira?',
-        answers: ['125000', '125,000'],
+        prompt: '$15,000 a year. How much is one month, in dollars?',
+        answers: ['1250', '1,250'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Two empty months at ₦125,000 each. How much does he lose, in naira?',
-        answers: ['250000', '250,000'],
+        prompt: 'Two empty months at $1,250 each. How much does he lose, in dollars?',
+        answers: ['2500', '2,500'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'A new tenant at ₦1,500,000, minus ₦250,000 empty and ₦100,000 repainting. What does he get in year one?',
+        prompt: 'A new tenant at $15,000, minus $2,500 empty and $1,000 repainting. What does he get in year one?',
         options: [
-          { text: '₦1,500,000', why: 'That ignores the empty months and costs.' },
-          { text: '₦1,150,000' },
-          { text: '₦1,250,000', why: 'Subtract the ₦100,000 too.' },
+          { text: '$15,000', why: 'That ignores the empty months and costs.' },
+          { text: '$11,500' },
+          { text: '$12,500', why: 'Subtract the $1,000 too.' },
         ],
         answer: 1,
       },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Should I tell him "you\'ll lose ₦350,000 if I go"?',
+        message: 'Should I tell him "you\'ll lose $3,500 if I go"?',
         prompt: "Tey's best reply?",
         options: [
           { text: 'Yes, say it exactly.', why: 'It sounds like a threat.' },
@@ -93,10 +93,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is Ada at ₦1,350,000 better for him than a new tenant at ₦1,500,000 in year one?',
+        prompt: 'Why is Ada at $13,500 better for him than a new tenant at $15,000 in year one?',
         options: [
           { text: 'No empty months or costs, and a tenant he already trusts' },
-          { text: 'It isn\'t better', why: 'Year one with a new tenant gives about ₦1,150,000.' },
+          { text: 'It isn\'t better', why: 'Year one with a new tenant gives about $11,500.' },
           { text: 'Because Ada is his friend', why: 'It\'s about money and risk.' },
         ],
         answer: 0,
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     title: 'Perspective-taking',
     summary: 'Research by Adam Galinsky and colleagues found that negotiators who think about the other side\'s interests and alternatives tend to reach better deals, for themselves and both sides.',
   },
-  notes: 'Fictional: ₦125,000/month; 2 empty months = ₦250,000; ₦100,000 repaint/adverts; new tenant year one ≈ ₦1,150,000. Perspective-taking in negotiation: Galinsky & Mussweiler (2001); Galinsky, Maddux, Gilin & White (2008), Psychological Science.',
+  notes: 'Fictional: $1,250/month; 2 empty months = $2,500; $1,000 repaint/adverts; new tenant year one ≈ $11,500. Perspective-taking in negotiation: Galinsky & Mussweiler (2001); Galinsky, Maddux, Gilin & White (2008), Psychological Science.',
 };
 
 export default lesson;

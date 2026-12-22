@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi and the group set up notes for every subject.',
+    scenario: 'Niko and the group set up notes for every subject.',
     items: [
       {
         kind: 'matchPairs',
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'My French notes are a list of 300 single words. I still can\'t say anything.',
-        prompt: 'What should Kofi suggest?',
+        prompt: 'What should Niko suggest?',
         options: [
           { text: 'Learn 300 more words.', why: 'More single words, same problem.' },
           { text: 'Learn useful phrases in full sentences instead, and get the AI to quiz you English to French.' },
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which part of Kofi's Literature notes needs checking?",
+        prompt: "Which part of Niko's Literature notes needs checking?",
         lines: ['A quote from his own copy of the book, with the page number.', 'A quote the AI gave him, with no page number.', 'What each quote shows about the character.'],
         bug: 1,
         fix: 'Find the quote in his own copy, with the page number, or remove it.',

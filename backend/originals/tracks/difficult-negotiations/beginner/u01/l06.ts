@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, shout a bit.', why: 'It damages trust.' },
           { text: 'Faked anger tends to backfire, and you want to work with them for years. Be calm and clear about what doesn\'t work.' },
-          { text: 'Pretend you\'re happy with £28,000.', why: 'Be honest, not fake either way.' },
+          { text: 'Pretend you\'re happy with $28,000.', why: 'Be honest, not fake either way.' },
         ],
         answer: 1,
       },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of the call plan performs an emotion?',
         lines: [
           'Thank him for his time.',
-          'Say calmly that £28,000 doesn\'t cover the work.',
+          'Say calmly that $28,000 doesn\'t cover the work.',
           'Sigh loudly and say "This is so disappointing."',
           'Ask what matters most to them.',
         ],

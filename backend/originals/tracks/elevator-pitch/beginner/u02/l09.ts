@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s LinkedIn "About"',
-      text: 'I make money apps simple enough that people actually use them. By day, I\'m a product designer at a Lagos fintech. By night, I built Ajo Tracker, which runs my office\'s savings group: ten colleagues, four months, zero arguments about who paid. A church group of forty is trying it next. I\'m a finalist at 60 Seconds at the Lagos Tech Fest, and I\'m looking for a mentor who has grown a product from one office to many. If you run an ajo, I\'d love to hear how.',
+      text: 'I make money apps simple enough that people actually use them. By day, I\'m a product designer at a Boston fintech. By night, I built Club Tracker, which runs my office\'s savings group: ten colleagues, four months, zero arguments about who paid. A church group of forty is trying it next. I\'m a finalist at 60 Seconds at the Boston Tech Fest, and I\'m looking for a mentor who has grown a product from one office to many. If you run a savings club, I\'d love to hear how.',
       hotspots: [
         { phrase: 'I make money apps simple enough that people actually use them.', note: 'The problem she solves, not her title. It\'s the same line she uses out loud, so her online and spoken pitch match.' },
-        { phrase: 'By day, I\'m a product designer at a Lagos fintech.', note: 'The title is still there, just not first. And no "just".' },
+        { phrase: 'By day, I\'m a product designer at a Boston fintech.', note: 'The title is still there, just not first. And no "just".' },
         { phrase: 'ten colleagues, four months, zero arguments about who paid', note: 'Proof as facts, not adjectives. No "passionate" or "hard-working" needed.' },
         { phrase: 'A church group of forty is trying it next.', note: 'The bus-stop chat became proof that it\'s growing. Every conversation can feed your pitch.' },
         { phrase: 'I\'m looking for a mentor who has grown a product from one office to many.', note: 'The future, and a specific ask. Readers know exactly how they could help.' },
-        { phrase: 'If you run an ajo, I\'d love to hear how.', note: 'An invitation to start a conversation, the online version of "What about you?"' },
+        { phrase: 'If you run a savings club, I\'d love to hear how.', note: 'An invitation to start a conversation, the online version of "What about you?"' },
       ],
     },
     {
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
           'Ten colleagues, four months, zero arguments about who paid.',
         ],
         bug: 1,
-        fix: 'By day, I\'m a product designer at a Lagos fintech.',
+        fix: 'By day, I\'m a product designer at a Boston fintech.',
         explanation: '"Just" and "only" sneaked back in. Same facts, without the shrinkers.',
       },
       {
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"I make money apps people use"', 'Job title vs problem solved'],
           ['"Zero arguments about who paid"', 'Facts beat adjectives'],
-          ['"If you run an ajo, I\'d love to hear how"', 'Turn it into a conversation'],
+          ['"If you run a savings club, I\'d love to hear how"', 'Turn it into a conversation'],
         ],
       },
       {

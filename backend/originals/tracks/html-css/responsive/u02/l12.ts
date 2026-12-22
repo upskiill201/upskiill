@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'One base, many cards',
-  summary: 'Kofi now has beat cards and gig cards. They share most styles but not all. Miracle sketches a tidy plan: one base class, a few extras, and a tag. Tap each line.',
+  summary: 'Niko now has beat cards and gig cards. They share most styles but not all. Miracle sketches a tidy plan: one base class, a few extras, and a tag. Tap each line.',
   minutes: 11,
   outcomes: ['Put shared styles in a base class', 'Add a small extra class for each kind of card', 'Wrap a few words in span to give them a class'],
   learn: [
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Beat cards and gig cards',
       caption: 'Both are cards. The gig card adds one difference and a tag.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .card { background-color: #1F2E52; border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .gig-card { border-color: #FFF6E5; }\n  .tag { background-color: #FFC83D; color: #14213D; padding: 2px 8px; border-radius: 8px; }\n</style>\n<article class="card beat-card"><h2>Sunrise in Osu</h2></article>\n<article class="card gig-card"><h2>Sound Up Saturdays <span class="tag">Sold out</span></h2></article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .card { background-color: #1F2E52; border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .gig-card { border-color: #FFF6E5; }\n  .tag { background-color: #FFC83D; color: #14213D; padding: 2px 8px; border-radius: 8px; }\n</style>\n<article class="card beat-card"><h2>Sunrise in Rio</h2></article>\n<article class="card gig-card"><h2>Sound Up Saturdays <span class="tag">Sold out</span></h2></article>\n',
       challenge: 'Change border-radius in .card to 0. Both kinds of card change at once.',
     },
     {
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the gig a card too: give it class="card gig-card"',
-        starter: '<style>\n  .card { border: 2px solid #FF9600; padding: 16px; }\n  .gig-card { border-color: #FFF6E5; }\n</style>\n<article class="card beat-card"><h2>Sunrise in Osu</h2></article>\n<article><h2>Sound Up Saturdays</h2></article>\n',
-        solution: '<style>\n  .card { border: 2px solid #FF9600; padding: 16px; }\n  .gig-card { border-color: #FFF6E5; }\n</style>\n<article class="card beat-card"><h2>Sunrise in Osu</h2></article>\n<article class="card gig-card"><h2>Sound Up Saturdays</h2></article>\n',
+        starter: '<style>\n  .card { border: 2px solid #FF9600; padding: 16px; }\n  .gig-card { border-color: #FFF6E5; }\n</style>\n<article class="card beat-card"><h2>Sunrise in Rio</h2></article>\n<article><h2>Sound Up Saturdays</h2></article>\n',
+        solution: '<style>\n  .card { border: 2px solid #FF9600; padding: 16px; }\n  .gig-card { border-color: #FFF6E5; }\n</style>\n<article class="card beat-card"><h2>Sunrise in Rio</h2></article>\n<article class="card gig-card"><h2>Sound Up Saturdays</h2></article>\n',
         hint: '<article class="card gig-card">',
         checks: [
           { message: 'Two cards', dom: { selector: '.card', count: 2 } },

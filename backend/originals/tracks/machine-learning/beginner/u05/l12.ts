@@ -7,7 +7,7 @@ const FIT4 = 'model = LinearRegression()\nmodel.fit(train[feats], train["booking
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Reading the coefficients',
-  summary: 'The four-feature model learned one number per clue. Read them and the model talks: "a holiday costs about 7.5 bookings", "each rainy day about 0.8". Tap through Halima\'s notes on what each one means, and what it doesn\'t.',
+  summary: 'The four-feature model learned one number per clue. Read them and the model talks: "a holiday costs about 7.5 bookings", "each rainy day about 0.8". Tap through Yasmin\'s notes on what each one means, and what it doesn\'t.',
   minutes: 12,
   outcomes: [
     'Print and read a model\'s coefficients',
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Predict a holiday week at Yaba: 50 hours, 4 nurses, holiday 1, 2 rainy days. Print it, rounded to 1 place',
+        prompt: 'Predict a holiday week at York: 50 hours, 4 nurses, holiday 1, 2 rainy days. Print it, rounded to 1 place',
         starter: SK_BASE + FEATS + FIT4 + 'week = pd.DataFrame({"open_hours": [50], "nurses": [4], "holiday": [1], "rain_days": [2]})\n',
         solution: SK_BASE + FEATS + FIT4 + 'week = pd.DataFrame({"open_hours": [50], "nurses": [4], "holiday": [1], "rain_days": [2]})\nprint(round(model.predict(week)[0], 1))\n',
         hint: 'model.predict(week)[0]',
@@ -93,8 +93,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'folake',
-        message: 'So if I hire one nurse at Gumel, I get exactly 1.49 more patients?',
-        prompt: 'Halima\'s best reply?',
+        message: 'So if I hire one nurse at Dover, I get exactly 1.49 more patients?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, exactly 1.49.', why: 'A coefficient is an average pattern, not a guarantee.' },
           { text: 'Not exactly. 1.49 is an average from last year, and the real nurse effect levels off. It\'s a pattern, not a promise.' },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is the holiday coefficient so useful to Folake?',
+        prompt: 'Why is the holiday coefficient so useful to Freya?',
         options: [
           { text: 'It tells her to plan for about 7 fewer bookings in holiday weeks' },
           { text: 'It\'s the biggest number', why: 'Size alone doesn\'t make it useful. The action does.' },

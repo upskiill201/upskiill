@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         '<p>In <em>Getting to Yes</em> (1981), Roger Fisher and William Ury of the Harvard Negotiation Project set out ideas that are still taught everywhere. Two of the most useful:</p>' +
         '<ul>' +
         '<li><strong>Interests, not positions.</strong> The bank\'s position: "We won\'t pay." Their interest: keeping costs down and keeping a good partner. Ada\'s position: "Pay the refunds." Her interest: shops made whole and trust kept.</li>' +
-        '<li><strong>Know your BATNA</strong> (Best Alternative To a Negotiated Agreement). If no deal, what\'s your best option? For Ada: the company pays the 2,400 GHS itself. Knowing that keeps her calm.</li>' +
+        '<li><strong>Know your BATNA</strong> (Best Alternative To a Negotiated Agreement). If no deal, what\'s your best option? For Ada: the company pays the $2,400 itself. Knowing that keeps her calm.</li>' +
         '</ul>' +
         '<p>Ask AI: <em>"My interest is X, theirs is probably Y. Suggest 5 options that could satisfy both."</em> Options might be: the bank covers half; waives next month\'s fees; funds a joint message to shops.</p>',
     },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What is Ada\'s BATNA?',
         options: [
-          { text: 'Her company pays the 2,400 GHS itself' },
+          { text: 'Her company pays the $2,400 itself' },
           { text: 'Sue the bank tomorrow', why: 'Not her realistic best alternative.' },
           { text: 'Give up', why: 'She has a real fallback.' },
         ],

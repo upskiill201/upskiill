@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Squashed vs wrapped',
-  summary: 'Kofi puts all six beat cards in one flex row. On his laptop: lovely. On Ama\'s phone: six skinny strips, each word on its own line. Here\'s the same row with one extra line.',
+  summary: 'Niko puts all six beat cards in one flex row. On his laptop: lovely. On Zoe\'s phone: six skinny strips, each word on its own line. Here\'s the same row with one extra line.',
   minutes: 11,
   outcomes: ['Explain why flex items squash by default', 'Let items move onto new lines with flex-wrap: wrap', 'Give wrapped items a sensible width'],
   learn: [
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Let them wrap',
       caption: 'Switch the preview to phone size, then add flex-wrap: wrap.',
-      code: '<style>\n  * { box-sizing: border-box; }\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-list { display: flex; gap: 16px; }\n  .card { width: 200px; background-color: #1F2E52; border: 2px solid #FF9600; border-radius: 12px; padding: 16px; }\n</style>\n<section class="beat-list">\n  <article class="card">Sunrise in Osu</article>\n  <article class="card">Jollof Bounce</article>\n  <article class="card">Night Bus to Kumasi</article>\n  <article class="card">Accra Sunrise Mix</article>\n</section>\n',
+      code: '<style>\n  * { box-sizing: border-box; }\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-list { display: flex; gap: 16px; }\n  .card { width: 200px; background-color: #1F2E52; border: 2px solid #FF9600; border-radius: 12px; padding: 16px; }\n</style>\n<section class="beat-list">\n  <article class="card">Sunrise in Rio</article>\n  <article class="card">Jelly Bounce</article>\n  <article class="card">Night Bus to Boulder</article>\n  <article class="card">Denver Sunrise Mix</article>\n</section>\n',
       challenge: 'Add flex-wrap: wrap; to .beat-list. The cards keep their width and wrap.',
     },
     {

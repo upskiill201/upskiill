@@ -24,7 +24,7 @@ import l20 from './l20';
  * Level 3 · Chapter 4 — Your plan. Paul's three-year question, what a plan
  * is (if-then plans), direction vs vague goals, the energy audit, values and
  * trade-offs, exploring product (Aïcha), two skills, family expectations,
- * telling Ngozi, quarterly reviews. Ends with Paul sponsoring Clinton towards
+ * telling Naomi, quarterly reviews. Ends with Paul sponsoring Clinton towards
  * an APM role. Outline: docs/originals/get-hired-get-ahead-outline.md.
  */
 const unit: OriginalUnit = {

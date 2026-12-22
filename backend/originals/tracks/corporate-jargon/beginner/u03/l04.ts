@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Say it or spell it?',
-  summary: 'In the stand-up, Remi says "the K-P-I deck". Zanele says "the kippy deck". Felix says "ASAP" like a word, "ay-sap". Who\'s right? How do you say these things out loud?',
+  summary: 'In the stand-up, Remi says "the K-P-I deck". Yuna says "the kippy deck". Felix says "ASAP" like a word, "ay-sap". Who\'s right? How do you say these things out loud?',
   minutes: 11,
   outcomes: [
     'Know the difference between saying an acronym as a word and spelling it out',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: "Tuesday stand-up. Zanele: \"I'm finishing the kippy deck.\" Silence. Brian, from home on the screen: \"The... what?\" Zanele: \"K. P. I. Kippy.\" So, Remi, how do you say KPI?",
+          tey: "Tuesday stand-up. Yuna: \"I'm finishing the kippy deck.\" Silence. Brian, from home on the screen: \"The... what?\" Yuna: \"K. P. I. Kippy.\" So, Remi, how do you say KPI?",
           replies: ['K-P-I, letter by letter?', 'Kippy, obviously.'],
         },
         {
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'How do most people say "KPI"?',
         options: [
-          { text: '"Kippy"', why: 'Zanele\'s version. Most people spell it.' },
+          { text: '"Kippy"', why: 'Yuna\'s version. Most people spell it.' },
           { text: '"K-P-I"' },
           { text: '"Key-pie"', why: 'Creative. Not common.' },
         ],
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s pronunciation notes. Which one will make people blink?',
+        prompt: 'Yuna\'s pronunciation notes. Which one will make people blink?',
         lines: [
           'CEO: C-E-O.',
           'FYI: "fee".',
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Zanele\'s fixed stand-up line.',
+        prompt: 'Build Yuna\'s fixed stand-up line.',
         tiles: ['I\'m', 'finishing', 'the', 'K-P-I', 'deck', 'today.'],
         distractors: ['kippy'],
       },

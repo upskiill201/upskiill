@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 10 — Unit Challenge. The whole chapter, harder. Climax: Femi's dare — five hellos before Friday drinks. Cliffhanger into Chapter 2. */
+/** Chapter 1 · Lesson 10 — Unit Challenge. The whole chapter, harder. Climax: Finn's dare — five hellos before Friday drinks. Cliffhanger into Chapter 2. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Unit Challenge: five hellos by Friday',
-  summary: 'Femi\'s dare: before Friday\'s team drinks, say hello to five people at Kinwell you haven\'t met. Not a nod. A real hello. Grace has three hours.',
+  summary: 'Finn\'s dare: before Friday\'s team drinks, say hello to five people at Kinwell you haven\'t met. Not a nod. A real hello. Grace has three hours.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         message: '(text) The developer by the window has headphones in and he\'s on a call. Go for it!',
         prompt: 'What should Grace do?',
         options: [
-          { text: 'Interrupt the call. Femi said so.', why: 'His signals say "not now", whatever Femi says.' },
+          { text: 'Interrupt the call. Finn said so.', why: 'His signals say "not now", whatever Finn says.' },
           { text: 'Wave until he takes his headphones off.', why: 'Please don\'t.' },
           { text: 'Skip him for now and pick someone who looks open.' },
         ],

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Bad news in five steps',
-  summary: 'Zanele writes the week 9 email to Mr Kamau. Five steps keep it short, honest and calm.',
+  summary: 'Yuna writes the week 9 email to Mr Berg. Five steps keep it short, honest and calm.',
   minutes: 12,
   outcomes: [
     'Write bad news in a clear order',
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         { title: '1. Say the news in the subject and first line', body: '"Saturday pilot, week 9: late deliveries rose to 28%." No warm-up paragraph.' },
         { title: '2. Give the cause in one sentence', body: '"Two Saturday drivers left for a courier firm, so Saturday ran short."' },
         { title: '3. Say what it means', body: '"The pilot average is still 22%. The rollout plan doesn\'t change, but driver supply is now the main risk."' },
-        { title: '4. Say what you\'re doing', body: '"Mrs Mwangi is offering Saturdays to the 9 drivers who didn\'t sign up. Two agency drivers cover until then."' },
+        { title: '4. Say what you\'re doing', body: '"Mrs Martin is offering Saturdays to the 9 drivers who didn\'t sign up. Two agency drivers cover until then."' },
         { title: '5. Say when they\'ll hear next', body: '"I\'ll send week 10 next Tuesday." Then stop. No long apology, no blame.' },
       ],
     },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the step to Zanele\'s line.',
+        prompt: 'Match the step to Yuna\'s line.',
         pairs: [
           ['The cause', '"Two drivers left for a courier firm"'],
           ['What it means', '"Driver supply is now the main risk"'],
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'Shouldn\'t we apologise properly? A full paragraph at least.',
-        prompt: "Zanele\'s best reply?",
+        prompt: "Yuna\'s best reply?",
         options: [
           { text: 'Yes, a full page of apology.', why: 'It buries the plan.' },
           { text: 'Never apologise.', why: 'One line is right.' },

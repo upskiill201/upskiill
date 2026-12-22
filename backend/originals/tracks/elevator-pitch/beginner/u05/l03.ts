@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'What if Mrs Adeyemi\'s question sounds like an attack?',
+        message: 'What if Mrs Romano\'s question sounds like an attack?',
         prompt: 'What does Tey say?',
         options: [
           { text: 'Attack back.', why: 'Never a good look on stage.' },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the likely question to Ada\'s prepared answer.',
         pairs: [
-          ['How do you make money?', '₦2,000 a month per group, after a free first month'],
+          ['How do you make money?', '$20 a month per group, after a free first month'],
           ['Who else does this?', 'Notebooks and WhatsApp, mostly'],
           ['What\'s next?', 'A hundred offices by next year'],
         ],
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada\'s practice answer to "How do you make money?" Which line is the problem?',
         lines: [
-          'Each group pays ₦2,000 a month after a free first month.',
+          'Each group pays $20 a month after a free first month.',
           'Ten offices have already signed up.',
           'Also, maybe ads, or selling data, or something, I\'m not sure, possibly crypto?',
         ],

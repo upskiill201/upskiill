@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"10% of all students"', group: 0 },
           { text: '"40 hostels × 50 rooms"', group: 1 },
-          { text: '"1% of Cameroon\'s laundry market"', group: 0 },
+          { text: '"1% of the country\'s laundry market"', group: 0 },
           { text: '"6 of 15 interviewees already pay"', group: 1 },
         ],
       },

@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which recommendation request is best?',
         options: [
           { text: '"Write me a recommendation pls."', why: 'Too vague, and gives them nothing to write about.' },
-          { text: '"Mrs Ewane, could you write two or three lines about how I ran the meet-up venue switch? It would help my graduate applications."' },
+          { text: '"Mrs Evans, could you write two or three lines about how I ran the meet-up venue switch? It would help my graduate applications."' },
           { text: '"Say I\'m the best student ever."', why: 'Asking for exaggeration. Ask for something specific and true.' },
         ],
         answer: 1,
@@ -88,9 +88,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each person to what they could recommend Clinton for.',
         pairs: [
-          ['Mrs Ewane', 'Preparation and attention to detail'],
+          ['Mrs Evans', 'Preparation and attention to detail'],
           ['The meet-up\'s sponsor', 'Organising and reliability'],
-          ['His mum\'s njangi treasurer', 'Building something useful'],
+          ['His mum\'s savings club treasurer', 'Building something useful'],
         ],
       },
       {

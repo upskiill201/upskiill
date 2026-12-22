@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Introducing two people to each other',
-  summary: 'Saturday morning: Grace is having coffee with Ravi, the developer from the snack table, when Femi walks into the café. Grace says, "This is Femi." Then nothing. Ravi and Femi stare at each other. There\'s a better way.',
+  summary: 'Saturday morning: Grace is having coffee with Ravi, the developer from the snack table, when Finn walks into the café. Grace says, "This is Finn." Then nothing. Ravi and Finn stare at each other. There\'s a better way.',
   minutes: 11,
   outcomes: [
     'Introduce two people so they have something to talk about',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: "Saturday, a café in the Northern Quarter. Grace is having coffee with Ravi. Femi walks in. Grace: \"Ravi, this is Femi. Femi, Ravi.\" Ravi: \"Hi.\" Femi: \"Hi.\" Three seconds of silence. What went wrong?",
+          tey: "Saturday, a café in the Northern Quarter. Grace is having coffee with Ravi. Finn walks in. Grace: \"Ravi, this is Finn. Finn, Ravi.\" Ravi: \"Hi.\" Finn: \"Hi.\" Three seconds of silence. What went wrong?",
           replies: ['She only gave names.', 'Nothing? That\'s an introduction.'],
         },
         {
@@ -24,11 +24,11 @@ const lesson: OriginalLesson = {
           replies: ['Show me.'],
         },
         {
-          tey: "\"Ravi, this is Femi, he builds our booking system at Kinwell. Femi, Ravi is a developer too, and he's trying to get into health tech, so you two should definitely talk.\" Now they have a detail, a link and a starting topic.",
+          tey: "\"Ravi, this is Finn, he builds our booking system at Kinwell. Finn, Ravi is a developer too, and he's trying to get into health tech, so you two should definitely talk.\" Now they have a detail, a link and a starting topic.",
           replies: ['What if they have nothing in common?'],
         },
         {
-          tey: "There's almost always something: same city, both new, both survived the samosa table. Or give each of them one interesting detail and let them find the link: \"Femi has met everyone in Manchester. Ravi just moved here from Leicester.\"",
+          tey: "There's almost always something: same city, both new, both survived the samosa table. Or give each of them one interesting detail and let them find the link: \"Finn has met everyone in Manchester. Ravi just moved here from Leicester.\"",
           replies: ['Then what?'],
         },
         {
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did "Ravi, this is Femi. Femi, Ravi." fall flat?',
+        prompt: 'Why did "Ravi, this is Finn. Finn, Ravi." fall flat?',
         options: [
           { text: 'Grace said the names in the wrong order', why: 'Order matters less than giving them a link.' },
           { text: 'They didn\'t like each other', why: 'They didn\'t get the chance.' },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Grace\'s introduction in order.',
-        lines: ['Ravi, this is Femi.', 'He builds our booking system at Kinwell.', 'Femi, Ravi is a developer trying to get into health tech.', 'You two should definitely talk.'],
+        lines: ['Ravi, this is Finn.', 'He builds our booking system at Kinwell.', 'Finn, Ravi is a developer trying to get into health tech.', 'You two should definitely talk.'],
       },
       {
         kind: 'sortGroups',
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'This is Ravi.', why: 'Names only. Door with no handle.' },
           { text: 'Some guy from the snack table.', why: 'Funny to Grace, less funny to Ravi.' },
-          { text: 'This is Ravi, he\'s a developer who just moved here from Leicester and wants to get into health tech. Ravi, Femi knows everyone in Manchester tech.' },
+          { text: 'This is Ravi, he\'s a developer who just moved here from Leicester and wants to get into health tech. Ravi, Finn knows everyone in Manchester tech.' },
         ],
         answer: 2,
       },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Femi and Ravi are deep in conversation. What can Grace do?',
+        prompt: 'Finn and Ravi are deep in conversation. What can Grace do?',
         options: [
           { text: 'Interrupt to remind them she introduced them', why: 'They know.' },
           { text: 'Step back kindly: "I\'ll leave you two to it, I need a refill."' },
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Grace\'s introduction. Which line could embarrass someone?',
         lines: [
-          'Femi, this is Ravi, a developer from Leicester.',
+          'Finn, this is Ravi, a developer from Leicester.',
           'He spent forty minutes pretending to read his emails, ha!',
           'You\'re both into health tech, you should talk.',
         ],
@@ -123,8 +123,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Grace\'s introduction formula.',
-        template: 'Ravi, this is [[1]], he builds our booking system. Femi, Ravi is a [[2]] too. You two should [[3]].',
-        blanks: [['Femi'], ['developer'], ['talk']],
+        template: 'Ravi, this is [[1]], he builds our booking system. Finn, Ravi is a [[2]] too. You two should [[3]].',
+        blanks: [['Finn'], ['developer'], ['talk']],
         distractors: ['Priya', 'leave'],
       },
       {

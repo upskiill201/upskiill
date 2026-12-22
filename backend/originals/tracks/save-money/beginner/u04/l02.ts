@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Is it really an emergency?',
-  summary: 'While Kofi rests, his phone fills with "emergencies": a flash sale ending tonight, Yaw\'s concert tickets, a cracked phone case. Only one of this week\'s messages is a real emergency. A clear test helps.',
+  summary: 'While Niko rests, his phone fills with "emergencies": a flash sale ending tonight, Max\'s concert tickets, a cracked phone case. Only one of this week\'s messages is a real emergency. A clear test helps.',
   minutes: 10,
   outcomes: [
     'Use a three-question test for emergencies',
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'The concert sells out tonight! It\'s an emergency, use your emergency fund!',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'It\'s urgent for the seller, not for me. Not necessary, so not an emergency. And my fund just paid for malaria.' },
           { text: 'True, it\'s urgent.', why: 'Urgency from a seller isn\'t an emergency.' },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which "emergency" in Yaw\'s list isn\'t one?',
+        prompt: 'Which "emergency" in Max\'s list isn\'t one?',
         lines: [
           'Dentist for a broken tooth.',
           'Bus fare home for a family funeral.',

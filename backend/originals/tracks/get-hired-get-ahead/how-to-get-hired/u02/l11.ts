@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Wednesday, 11pm',
       beats: [
-        { speaker: 'narrator', text: 'Wednesday, 11pm. The sync code has broken twice. Mr Tamba praised Nadia\'s logo at lunch. Clinton opens his chat with Miracle and types, deletes, types again.' },
+        { speaker: 'narrator', text: 'Wednesday, 11pm. The sync code has broken twice. Mr Tanner praised Nadia\'s logo at lunch. Clinton opens his chat with Miracle and types, deletes, types again.' },
         { speaker: 'clinton', text: '"Miracle, Afiya is huge. Can\'t you just get me in? You\'re a team lead. One word from you."' },
         { speaker: 'narrator', text: 'His thumb hovers over Send.' },
         { speaker: 'tey', text: 'A referral is a real thing: someone who knows your work vouches for it. But asking someone to "just get you in" asks them to risk their reputation on work they haven\'t seen, and skips the part where you earn it.' },
@@ -21,16 +21,16 @@ const lesson: OriginalLesson = {
         prompt: 'What should Clinton send?',
         options: [
           {
-            text: 'Delete it. Ask Miracle for advice on the sync bug, and finish what he started at Kmer.',
+            text: 'Delete it. Ask Miracle for advice on the sync bug, and finish what he started at Cascade.',
             outcome: 'Miracle spots the bug in ten minutes ("you\'re syncing before the phone has saved"). Later she says: "If you ever apply to Afiya, I\'ll happily say what I\'ve seen you do." That\'s a referral he earned.',
             best: true,
           },
           {
             text: 'Send it. She\'s his friend; that\'s what friends are for.',
-            outcome: 'Miracle replies kindly but firmly: "I can\'t vouch for work I haven\'t seen on our team. Finish Kmer, then let\'s talk." It stings, and she\'s right.',
+            outcome: 'Miracle replies kindly but firmly: "I can\'t vouch for work I haven\'t seen on our team. Finish Cascade, then let\'s talk." It stings, and she\'s right.',
           },
           {
-            text: 'Quit Kmer tonight and apply to Afiya with Miracle\'s name on everything.',
+            text: 'Quit Cascade tonight and apply to Afiya with Miracle\'s name on everything.',
             outcome: 'He walks away from the only project he could talk about in an interview, and uses a name without permission.',
           },
         ],
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
         prompt: 'Helps Clinton long-term, or hurts?',
         groups: ['Helps', 'Hurts'],
         items: [
-          { text: 'Finishing the Kmer project', group: 0 },
+          { text: 'Finishing the Cascade project', group: 0 },
           { text: 'Using a name without permission', group: 1 },
           { text: 'Asking for feedback on code', group: 0 },
           { text: 'Quitting on a bad night', group: 1 },

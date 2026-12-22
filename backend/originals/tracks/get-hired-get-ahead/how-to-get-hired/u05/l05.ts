@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The wall',
       beats: [
-        { speaker: 'narrator', text: 'Wednesday evening. A table taped to the wall: two columns, eight rows. Underneath, in marker: "Range 280–340k. Target 330k. Walk away: below Kmer."' },
+        { speaker: 'narrator', text: 'Wednesday evening. A table taped to the wall: two columns, eight rows. Underneath, in marker: "Range 280–$3,400. Target $3,300. Walk away: below Cascade."' },
         { speaker: 'miracle', text: 'That\'s a real plan. Now prove you understand it.' },
       ],
     },
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the weak salary source.',
-        lines: ['Tchami\'s typical range.', 'A number that felt right.', 'Local adverts with pay ranges.'],
+        lines: ['Chandler\'s typical range.', 'A number that felt right.', 'Local adverts with pay ranges.'],
         bug: 1,
         explanation: 'Feelings aren\'t research.',
       },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'They\'re the same.', why: 'Target is the ask; walk-away is the limit.' },
           { text: 'I don\'t need either.', why: 'Both help you stay calm.' },
-          { text: 'Target is what I\'ll ask for, with a reason. Walk-away is where I\'d choose Kmer instead.' },
+          { text: 'Target is what I\'ll ask for, with a reason. Walk-away is where I\'d choose Cascade instead.' },
         ],
         answer: 2,
       },
@@ -70,9 +70,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each term to Clinton\'s number.',
         pairs: [
-          ['Range', '280k to 340k'],
-          ['Target', '330k'],
-          ['Walk-away', 'Below Kmer\'s whole offer'],
+          ['Range', '$2,800 to $3,400'],
+          ['Target', '$3,300'],
+          ['Walk-away', 'Below Cascade\'s whole offer'],
         ],
       },
       {
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many minutes is the commute to Njangi Pay? (a number)',
+        prompt: 'How many minutes is the commute to Penny Pay? (a number)',
         answers: ['50', 'fifty'],
         placeholder: 'A number',
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"Show me something you built"',
-  summary: 'At her campus talk, Brenda Fon says one line Clinton can\'t forget: "Don\'t tell me you can build things. Show me something you built." His GitHub has three tutorial projects. So does everyone else\'s.',
+  summary: 'At her campus talk, Brenda Ford says one line Clinton can\'t forget: "Don\'t tell me you can build things. Show me something you built." His GitHub has three tutorial projects. So does everyone else\'s.',
   minutes: 12,
   outcomes: ['Explain why showing beats telling in applications', 'Spot a real problem worth building something for', 'Choose a first project you can actually finish'],
   learn: [
@@ -12,23 +12,23 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The careers talk',
       beats: [
-        { speaker: 'narrator', text: 'Thursday, 4pm. Seven months to graduation. Lecture hall 3 is full. Brenda Fon from Njangi Pay is talking about how she hires graduates.' },
+        { speaker: 'narrator', text: 'Thursday, 4pm. Seven months to graduation. Lecture hall 3 is full. Brenda Ford from Penny Pay is talking about how she hires graduates.' },
         { speaker: 'brenda', text: 'Last year we had 900 applications for twelve graduate roles. Everyone says they can code, design, analyse. So here\'s my advice: don\'t tell me you can build things. Show me something you built.' },
         { speaker: 'narrator', text: 'Clinton opens his GitHub on his phone. A to-do list app. A weather app. A calculator. All from YouTube tutorials. The student next to him has the same three.' },
-        { speaker: 'narrator', text: 'That night, at home, his mum is at the kitchen table with a school exercise book, frowning. Her njangi: twelve women, 25,000 francs each a month.' },
+        { speaker: 'narrator', text: 'That night, at home, his mum is at the kitchen table with a school exercise book, frowning. Her savings club: twelve women, $250 each a month.' },
         { speaker: 'clinton', text: 'Mum, what\'s wrong?' },
-        { speaker: 'narrator', text: '"Mama Bih says she paid in March. The book says she didn\'t. Every month, the same argument."' },
+        { speaker: 'narrator', text: '"Mama Bea says she paid in March. The book says she didn\'t. Every month, the same argument."' },
       ],
       choice: {
         prompt: 'What should Clinton build to show Brenda?',
         options: [
           {
-            text: 'A small tracker for his mum\'s njangi: who paid, when, and who\'s next.',
+            text: 'A small tracker for his mum\'s savings club: who paid, when, and who\'s next.',
             outcome: 'A real problem, real users, and a story nobody else has. It\'s small enough to finish in a few weeks. This is the project the whole chapter follows.',
             best: true,
           },
           {
-            text: 'A full banking app, to really impress Njangi Pay.',
+            text: 'A full banking app, to really impress Penny Pay.',
             outcome: 'Six months later it\'s still half built. Huge projects rarely get finished, and a half-built app proves less than a small finished one.',
           },
           {
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good first project, or not?',
         groups: ['Good first project', 'Not a good first project'],
         items: [
-          { text: 'A tracker for his mum\'s njangi', group: 0 },
+          { text: 'A tracker for his mum\'s savings club', group: 0 },
           { text: 'A complete banking app', group: 1 },
           { text: 'A sign-up sheet for the meet-up', group: 0 },
           { text: 'A copy of a YouTube to-do app', group: 1 },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'A njangi tracker is too small. Njangi Pay builds apps for 200,000 groups!',
+        message: 'A club tracker is too small. Penny Pay builds apps for 200,000 groups!',
         options: [
           { text: 'Small and finished beats big and half-built. And it\'s the exact problem they solve.' },
           { text: 'You\'re right, build something huge.', why: 'Huge projects rarely get finished. Finished is what counts.' },
@@ -93,9 +93,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each part of the njangi problem to the detail.',
+        prompt: 'Match each part of the savings club problem to the detail.',
         pairs: [
-          ['Who has the problem', 'Twelve women in his mum\'s njangi'],
+          ['Who has the problem', 'Twelve women in his mum\'s savings club'],
           ['What goes wrong', 'Arguments about who paid'],
           ['How it\'s tracked now', 'A school exercise book'],
         ],
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the project idea Clinton will probably never finish.',
-        lines: ['A one-page tracker: who paid this month, and who\'s next.', 'A full social network for every njangi in Cameroon.', 'A reminder message the treasurer can send each month.'],
+        lines: ['A one-page tracker: who paid this month, and who\'s next.', 'A full social network for every savings club in Oregon.', 'A reminder message the treasurer can send each month.'],
         bug: 1,
         explanation: 'Too big for a first project. Start with one group, one problem.',
       },
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What makes the njangi tracker a story nobody else has?',
+        prompt: 'What makes the club tracker a story nobody else has?',
         options: [
           { text: 'It solves a real problem for real people Clinton knows' },
           { text: 'It uses the newest technology', why: 'The tech matters less than the real problem and real users.' },
@@ -126,8 +126,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A Cameroonian rotating savings group is called a ___. (one word)',
-        answers: ['njangi', 'njangui', 'tontine'],
+        prompt: 'Clinton\'s mum and eleven friends each pay into a pot every month. It\'s a savings ___. (one word)',
+        answers: ['club', 'group', 'circle'],
         placeholder: 'One word',
       },
       {
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
         prompt: 'Proof or claim?',
         groups: ['Proof', 'Claim'],
         items: [
-          { text: 'A tracker my mum\'s njangi uses every month', group: 0 },
+          { text: 'A tracker my mum\'s savings club uses every month', group: 0 },
           { text: '"I\'m a skilled developer"', group: 1 },
           { text: 'A fixtures sheet the faculty uses', group: 0 },
           { text: '"I can build anything"', group: 1 },
@@ -151,7 +151,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Ask three people you know: "What\'s one annoying thing you track on paper or in your head?" Write down every answer. One of them could be your first project.',
   },
-  notes: '"900 applications for twelve graduate roles" is the fictional Njangi Pay\'s figure, said by a character, not a market statistic. Njangi (also njangui; tontine in francophone Cameroon) = rotating savings and credit association. 25,000 XAF a month is a plausible contribution. Mama Bih is a named extra.',
+  notes: '"900 applications for twelve graduate roles" is the fictional Penny Pay\'s figure, said by a character, not a market statistic. Savings club = rotating savings and credit association. 250 USD a month is a plausible contribution. Mama Bea is a named extra.',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'The hidden third factor',
-  summary: '2 weeks to Kamau. Brian tells Zanele about a famous university that looked like it was biased against women, until someone split the numbers one level further. It\'s the same trap as Baraka. And it has a name.',
+  summary: '2 weeks to Berg. Brian tells Yuna about a famous university that looked like it was biased against women, until someone split the numbers one level further. It\'s the same trap as Benito. And it has a name.',
   minutes: 12,
   outcomes: [
     'Explain Simpson\'s paradox with a real example',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Berkeley, 1973',
-      html: "<p>In autumn 1973, the University of California, Berkeley admitted about 44% of men who applied to graduate school, but only about 35% of women. It looked like clear bias.</p><p>Then statisticians split the numbers by <strong>department</strong> (Bickel and colleagues, published in <em>Science</em> in 1975). In most departments, women were admitted at about the same rate as men, or higher. The difference came from <em>where</em> people applied: more women applied to departments that turned away most applicants of any gender, and more men applied to departments that accepted most of them.</p><p>That's <strong>Simpson's paradox</strong>: a pattern in the whole group can shrink, vanish or even reverse inside its parts, because of a hidden third factor. For Berkeley the factor was department. For Baraka, it was route length. Whenever two groups differ, ask: <em>what else is different about them?</em></p>",
+      html: "<p>In autumn 1973, the University of California, Berkeley admitted about 44% of men who applied to graduate school, but only about 35% of women. It looked like clear bias.</p><p>Then statisticians split the numbers by <strong>department</strong> (Bickel and colleagues, published in <em>Science</em> in 1975). In most departments, women were admitted at about the same rate as men, or higher. The difference came from <em>where</em> people applied: more women applied to departments that turned away most applicants of any gender, and more men applied to departments that accepted most of them.</p><p>That's <strong>Simpson's paradox</strong>: a pattern in the whole group can shrink, vanish or even reverse inside its parts, because of a hidden third factor. For Berkeley the factor was department. For Benito, it was route length. Whenever two groups differ, ask: <em>what else is different about them?</em></p>",
     },
     {
       kind: 'tryIt',
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'story',
       beats: [
-        { speaker: 'zanele', text: 'Look at Kisumu. Overall: 31%, middle of the pack. On weekdays: 11%, the best depot. Weekend orders: 94%, the worst. The overall number hid both.' },
+        { speaker: 'zanele', text: 'Look at Kingston. Overall: 31%, middle of the pack. On weekdays: 11%, the best depot. Weekend orders: 94%, the worst. The overall number hid both.' },
         { speaker: 'brian', text: 'One layer down, the whole story changes. Always go one layer down.' },
       ],
     },
@@ -71,8 +71,8 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\ndf["weekend"] = ((df["day"] == "Fri") & (df["hour"] >= 14)) | (df["day"] == "Sat")\nprint(df.groupby(["depot", "weekend"])["is_late"].mean().round(2))\n',
         hint: 'groupby(["depot", "weekend"])',
         checks: [
-          { message: 'Show Kisumu\'s weekday rate, 0.11', outputIncludes: '0.11' },
-          { message: 'Show Kisumu\'s weekend rate, 0.94', outputIncludes: '0.94' },
+          { message: 'Show Kingston\'s weekday rate, 0.11', outputIncludes: '0.11' },
+          { message: 'Show Kingston\'s weekend rate, 0.94', outputIncludes: '0.94' },
           { message: 'Group by two columns', codeIncludes: '["depot", "weekend"]' },
         ],
       },
@@ -84,18 +84,18 @@ const lesson: OriginalLesson = {
           { text: 'Berkeley: department', group: 0 },
           { text: 'Berkeley: men vs women', group: 1 },
           { text: 'Synergix: route length', group: 0 },
-          { text: 'Synergix: Baraka vs other drivers', group: 1 },
+          { text: 'Synergix: Benito vs other drivers', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'brian',
         message: 'One layer down, the whole story changes. What\'s your next layer?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'There isn\'t one, I\'m done.', why: 'Always check whether the pattern holds in every slice.' },
           { text: 'Check the weekend effect in every depot and for every driver. If it holds everywhere, it\'s not hiding anything.' },
-          { text: 'Go back to Baraka.', why: 'That layer\'s done: it was route length.' },
+          { text: 'Go back to Benito.', why: 'That layer\'s done: it was route length.' },
         ],
         answer: 1,
       },
@@ -114,11 +114,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Kisumu, one layer down. Match the slice to its late rate.',
+        prompt: 'Kingston, one layer down. Match the slice to its late rate.',
         pairs: [
-          ['Kisumu overall', '31%'],
-          ['Kisumu weekdays', '11%'],
-          ['Kisumu weekend orders', '94%'],
+          ['Kingston overall', '31%'],
+          ['Kingston weekdays', '11%'],
+          ['Kingston weekend orders', '94%'],
         ],
       },
       {
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\ndf["weekend"] = ((df["day"] == "Fri") & (df["hour"] >= 14)) | (df["day"] == "Sat")\nprint(df.groupby(["driver", "weekend"])["is_late"].mean().round(2))\n',
         hint: 'groupby(["driver", "weekend"])',
         checks: [
-          { message: 'Show Juma\'s weekday rate', outputIncludes: 'Juma False' },
+          { message: 'Show Juan\'s weekday rate', outputIncludes: 'Juan False' },
           { message: 'Group by driver and weekend', codeIncludes: '["driver", "weekend"]' },
         ],
       },

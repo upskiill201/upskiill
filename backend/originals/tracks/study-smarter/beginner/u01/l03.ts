@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Tell it your level',
-  summary: "Same question, two answers: one for a professor, one for Kofi. The only difference is one sentence about who's asking.",
+  summary: "Same question, two answers: one for a professor, one for Niko. The only difference is one sentence about who's asking.",
   minutes: 12,
   outcomes: [
     'Describe your level in one or two sentences',
@@ -47,12 +47,12 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi is telling his AI study partner where he is.',
+    scenario: 'Niko is telling his AI study partner where he is.',
     items: [
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which question tells the AI Kofi\'s level best?',
+        prompt: 'Which question tells the AI Niko\'s level best?',
         options: [
           { text: 'What is molar mass? I\'m 17.', why: 'Age says little about what he knows.' },
           { text: "I'm in my final year of school. I know what a mole is but not how to find molar mass. Explain it." },
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: 'The AI keeps using words like "stoichiometric ratio". I just skip them.',
-        prompt: 'David is in Miracle\'s group in Buea. What should Kofi tell him?',
+        prompt: 'David is in Miracle\'s group in Eugene. What should Niko tell him?',
         options: [
           { text: 'Skipping is fine, the rest makes sense.', why: 'That word might be the whole point of the answer.' },
           { text: 'Ask for a longer answer.', why: 'Longer usually means more words he doesn\'t know.' },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build the sentence that tells it what Kofi already knows.',
+        prompt: 'Build the sentence that tells it what Niko already knows.',
         tiles: ['I', 'know', 'what', 'a', 'mole', 'is,', 'but', 'not', 'molar', 'mass'],
         distractors: ['nothing', 'everything'],
       },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line will make the answer too advanced for Kofi?',
+        prompt: 'Which line will make the answer too advanced for Niko?',
         lines: [
           "I'm in my last year of school.",
           'I know what atoms are.',
@@ -123,21 +123,21 @@ const lesson: OriginalLesson = {
         prompt: 'The AI starts three chapters back, explaining what an atom is. What went wrong?',
         options: [
           { text: 'The AI is slow', why: 'It just had no idea where his knowledge stopped.' },
-          { text: "Kofi didn't say what he already knows" },
+          { text: "Niko didn't say what he already knows" },
           { text: 'Atoms are part of moles', why: 'True, but he already knows atoms.' },
         ],
         answer: 1,
       },
       {
         kind: 'fillBlank',
-        prompt: "Complete Kofi's level sentence.",
+        prompt: "Complete Niko's level sentence.",
         template: "I'm in my [[1]] year of school. I already [[2]] what a mole is. I don't know what [[3]] mass means.",
         blanks: [['final', 'last'], ['know'], ['molar']],
         distractors: ['forgot', 'atomic', 'first'],
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Kofi\'s question in a good order.',
+        prompt: 'Put Niko\'s question in a good order.',
         lines: ['Say your stage', 'Say what you already know', 'Say what you are stuck on', 'Ask your question'],
       },
     ],

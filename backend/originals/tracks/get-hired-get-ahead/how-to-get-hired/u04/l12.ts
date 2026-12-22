@@ -10,7 +10,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>1. Never one door.</strong> Keep several conversations and applications going at the same time. When one closes, the others are still open. Clinton had Kmer, Njangi Pay and four conversations. The no hurt, but it didn\'t leave him with nothing.</p>',
+      html: '<p><strong>1. Never one door.</strong> Keep several conversations and applications going at the same time. When one closes, the others are still open. Clinton had Cascade, Penny Pay and four conversations. The no hurt, but it didn\'t leave him with nothing.</p>',
     },
     {
       kind: 'text',
@@ -58,11 +58,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why didn\'t the Njangi Pay no leave Clinton with nothing?',
+        prompt: 'Why didn\'t the Penny Pay no leave Clinton with nothing?',
         options: [
           { text: 'Luck', why: 'He kept several doors open.' },
           { text: 'He had several doors open at once' },
-          { text: 'Njangi Pay changed its mind', why: 'He had other doors open.' },
+          { text: 'Penny Pay changed its mind', why: 'He had other doors open.' },
         ],
         answer: 1,
       },

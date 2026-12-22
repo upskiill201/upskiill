@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Can I add the 22 one-hot columns straight into the model?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, more columns is always better.', why: 'More columns need more data.' },
           { text: 'No, one-hot is banned.', why: 'It\'s the right encoding.' },

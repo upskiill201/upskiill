@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Grace\'s scam file v4',
-      text: 'SECTION: SCAMS AIMED AT US (co-written by Jayden). CASE 8: "Easy £500". Channel: DM. Ask: pass £3,000 through his account. Danger: becomes a mule. Outcome: refused, reported. Tyler did it: account frozen. CASE 9: Ella\'s task "job". Channel: WhatsApp. Ask: top-ups to unlock pay. Outcome: £400 lost, stopped before the £600 "final task". CASE 10: gig tickets. Channel: social media. Ask: £140 by bank transfer. Outcome: walked away; bought nothing. CASE 11: Aunty Bimpe, Lagos. Channel: fake SMS plus call. Ask: "return" ₦85,000. Outcome: lost. Now checks her real balance. NEW RULE: never let money pass through, never sell or lend an account, never pay strangers by transfer.',
+      text: 'SECTION: SCAMS AIMED AT US (co-written by Jayden). CASE 8: "Easy $500". Channel: DM. Ask: pass $3,000 through his account. Danger: becomes a mule. Outcome: refused, reported. Tyler did it: account frozen. CASE 9: Ella\'s task "job". Channel: WhatsApp. Ask: top-ups to unlock pay. Outcome: $400 lost, stopped before the $600 "final task". CASE 10: gig tickets. Channel: social media. Ask: $140 by bank transfer. Outcome: walked away; bought nothing. CASE 11: Aunt Bianca, Boston. Channel: fake SMS plus call. Ask: "return" $850. Outcome: lost. Now checks her real balance. NEW RULE: never let money pass through, never sell or lend an account, never pay strangers by transfer.',
       hotspots: [
         { phrase: 'co-written by Jayden', note: 'The best warnings come from people the audience trusts.' },
         { phrase: 'Danger: becomes a mule', note: 'The first case where the target risks being treated as a criminal.' },
         { phrase: 'Tyler did it: account frozen', note: 'The consequence that made it real for Jayden\'s friends.' },
-        { phrase: 'stopped before the £600 "final task"', note: 'Ella lost £400, not £1,000. Stopping early limits loss.' },
+        { phrase: 'stopped before the $600 "final task"', note: 'Ella lost $400, not $1,000. Stopping early limits loss.' },
         { phrase: 'walked away; bought nothing', note: 'Bank-transfer-only was enough to say no.' },
         { phrase: 'Now checks her real balance', note: 'One habit that defeats the fake-alert scam anywhere.' },
         { phrase: 'never let money pass through', note: 'The rule Jayden posted in his group chat.' },
@@ -39,10 +39,10 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each case to its channel.',
         pairs: [
-          ['Case 8: easy £500', 'DM'],
+          ['Case 8: easy $500', 'DM'],
           ['Case 9: Ella\'s job', 'WhatsApp'],
           ['Case 10: gig tickets', 'Social media'],
-          ['Case 11: Aunty Bimpe', 'Fake SMS plus call'],
+          ['Case 11: Aunt Bianca', 'Fake SMS plus call'],
         ],
       },
       {
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Ella', group: 0 },
           { text: 'Jayden (case 8)', group: 1 },
-          { text: 'Aunty Bimpe', group: 0 },
+          { text: 'Aunt Bianca', group: 0 },
           { text: 'Jayden (case 10)', group: 1 },
         ],
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line on a copy of v4 is wrong?',
         lines: [
-          'Case 9: £400 lost.',
+          'Case 9: $400 lost.',
           'Case 10: walked away.',
           'Case 11: sent money back, and the bank refunded her instantly.',
         ],
@@ -105,11 +105,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Ella lose £400 and not £1,000?',
+        prompt: 'Why did Ella lose $400 and not $1,000?',
         options: [
           { text: 'The scammers refunded her', why: 'She stopped early.' },
-          { text: 'She stopped before paying the £600 "final task"' },
-          { text: 'She never paid anything', why: 'She paid £400.' },
+          { text: 'She stopped before paying the $600 "final task"' },
+          { text: 'She never paid anything', why: 'She paid $400.' },
         ],
         answer: 1,
       },

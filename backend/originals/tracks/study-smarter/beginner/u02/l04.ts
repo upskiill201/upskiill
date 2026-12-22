@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi practises the four steps.',
+    scenario: 'Niko practises the four steps.',
     items: [
       {
         kind: 'orderLines',
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which worked-example request teaches Kofi most?',
+        prompt: 'Which worked-example request teaches Niko most?',
         options: [
           { text: 'Solve this stoichiometry question.', why: 'An answer, not a method.' },
           { text: 'Give me a worked example of a mass-to-mass question. Label each step with why you do it. Then give me a similar one with the answer hidden.' },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'I just copy the AI\'s worked examples into my notes. Is that OK?',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Yes, copying is learning.', why: 'Copying is reading. Doing is learning.' },
           { text: 'Ask it to label each step with WHY, then do a similar one yourself before you copy anything.' },

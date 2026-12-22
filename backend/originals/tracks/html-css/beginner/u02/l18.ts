@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Your page gets words',
-  summary: 'Your own page has your name and one line. Time to give it some life: a short About, a list of things you love, and one thing that stands out. Same tools as Kofi, your words.',
+  summary: 'Your own page has your name and one line. Time to give it some life: a short About, a list of things you love, and one thing that stands out. Same tools as Niko, your words.',
   minutes: 12,
   outcomes: ['Add a scannable About section to your page', 'List the things you love', 'Use strong or em where it means something'],
   learn: [
@@ -13,9 +13,9 @@ const lesson: OriginalLesson = {
       title: 'Your page, chapter 2',
       steps: [
         { title: '1. Where you are', body: 'From Chapter 1: a skeleton, a title, and your name as the h1.', code: '<h1>Your name</h1>\n<p>One true line about you.</p>', language: 'html' },
-        { title: '2. A short About', body: 'An h2 that says something, and two or three short sentences. Front-load: the most interesting thing about you first.', code: '<h2>About me</h2>\n<p>I fix bikes in Kisumu and I\'m learning to code.</p>', language: 'html' },
-        { title: '3. Things I love', body: 'A list. Bullets if the order doesn\'t matter, numbers if it\'s a ranking. Three to five items is plenty.', code: '<h2>Things I love</h2>\n<ul>\n  <li>Football</li>\n  <li>Jollof</li>\n  <li>Old cartoons</li>\n</ul>', language: 'html' },
-        { title: '4. One thing that stands out', body: 'Use strong for something important, or em for a word you\'d stress. Just one or two, so they stand out.', code: '<p>I am <em>really</em> good at jollof.</p>', language: 'html' },
+        { title: '2. A short About', body: 'An h2 that says something, and two or three short sentences. Front-load: the most interesting thing about you first.', code: '<h2>About me</h2>\n<p>I fix bikes in Kingston and I\'m learning to code.</p>', language: 'html' },
+        { title: '3. Things I love', body: 'A list. Bullets if the order doesn\'t matter, numbers if it\'s a ranking. Three to five items is plenty.', code: '<h2>Things I love</h2>\n<ul>\n  <li>Football</li>\n  <li>Jelly</li>\n  <li>Old cartoons</li>\n</ul>', language: 'html' },
+        { title: '4. One thing that stands out', body: 'Use strong for something important, or em for a word you\'d stress. Just one or two, so they stand out.', code: '<p>I am <em>really</em> good at jelly.</p>', language: 'html' },
       ],
     },
     {
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         kind: 'writeCode',
         prompt: 'Add a Things I love section: an h2 and a list with at least three things',
         starter: '<h2>About me</h2>\n<p>I\'m learning to code.</p>\n',
-        solution: '<h2>About me</h2>\n<p>I\'m learning to code.</p>\n<h2>Things I love</h2>\n<ul>\n  <li>Football</li>\n  <li>Jollof</li>\n  <li>Old cartoons</li>\n</ul>\n',
+        solution: '<h2>About me</h2>\n<p>I\'m learning to code.</p>\n<h2>Things I love</h2>\n<ul>\n  <li>Football</li>\n  <li>Jelly</li>\n  <li>Old cartoons</li>\n</ul>\n',
         hint: 'An h2, then a ul (or ol) with three li.',
         checks: [
           { message: 'A second section heading', dom: { selector: 'h2', min: 2 } },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What stands out on this page?',
-        code: '<p>I make <strong>the best</strong> jollof in my street.</p>',
+        code: '<p>I make <strong>the best</strong> jelly in my street.</p>',
         language: 'html',
         options: [
           { text: 'The whole sentence', why: 'Only "the best" is inside strong.' },
@@ -105,8 +105,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make one thing stand out: a paragraph with one word or phrase in strong or em',
-        starter: '<p>I am really good at jollof.</p>\n',
-        solution: '<p>I am <em>really</em> good at jollof.</p>\n',
+        starter: '<p>I am really good at jelly.</p>\n',
+        solution: '<p>I am <em>really</em> good at jelly.</p>\n',
         hint: 'Wrap one word in <em>...</em> or <strong>...</strong>.',
         checks: [{ message: 'One word or phrase stands out', dom: { selector: 'p strong:not(:empty), p em:not(:empty)', min: 1 } }],
       },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete your list.',
         language: 'html',
-        template: '<[[1]]>\n  <li>Football</li>\n  <li>Jollof</li>\n</ul>',
+        template: '<[[1]]>\n  <li>Football</li>\n  <li>Jelly</li>\n</ul>',
         blanks: [['ul']],
         distractors: ['ol', 'li', 'dl'],
       },

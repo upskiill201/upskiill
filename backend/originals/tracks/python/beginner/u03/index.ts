@@ -23,15 +23,15 @@ import l20 from './l20';
 /**
  * Chapter 3 — Money maths. int vs float, maths with variables, order of
  * operations, // and %, powers, round(), why floats are approximate, money
- * in whole kobo, +=, percentages, commas, averages, checking answers.
- * Climax: the v0.2 payout calculator matches the notebook to the kobo.
+ * in whole cents, +=, percentages, commas, averages, checking answers.
+ * Climax: the v0.2 payout calculator matches the notebook to the cent.
  * Outline: docs/originals/python-beginner-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u03',
   title: 'Money maths',
   marker: 'v0.2',
-  story: 'Kemi pays in halves, four members go on holiday, and the bank takes a fee. The pot has to add up to the last kobo.',
+  story: 'Kira pays in halves, four members go on holiday, and the bank takes a fee. The pot has to add up to the last cent.',
   goal: 'Do real calculations, including money that adds up exactly.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

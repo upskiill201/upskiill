@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi helps fix the group\'s prompts.',
+    scenario: 'Niko helps fix the group\'s prompts.',
     items: [
       {
         kind: 'matchPairs',
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'OK OK, my prompt was bad. Which ONE fix matters most?',
-        prompt: 'What would Kofi say from his own experience?',
+        prompt: 'What would Niko say from his own experience?',
         options: [
           { text: 'Add "please".', why: 'Politeness is nice, but it is not what changes the answer.' },
           { text: "Tell it your level. That's what fixed my wall of text on day one." },

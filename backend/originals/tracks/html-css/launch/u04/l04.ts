@@ -4,18 +4,18 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Everything search engines read first',
-  summary: 'Miracle opens the head of Kofi\'s gigs page and the start of its body. "This is what a search engine reads before anything else," she says. Tap each part.',
+  summary: 'Miracle opens the head of Niko\'s gigs page and the start of its body. "This is what a search engine reads before anything else," she says. Tap each part.',
   minutes: 11,
   outcomes: ['Read a search-ready head', 'Match the title, description and h1 to each other', 'Explain why phone-friendliness matters for search'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each part',
-      text: '<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Upcoming gigs | Mensah Beats</title>\n  <meta name="description" content="See where Mensah Beats is playing next in Accra and Kumasi, with dates, venues and tickets.">\n</head>\n<body>\n  <main>\n    <h1>Upcoming gigs</h1>',
+      text: '<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Upcoming gigs | Mendes Beats</title>\n  <meta name="description" content="See where Mendes Beats is playing next in Denver and Boulder, with dates, venues and tickets.">\n</head>\n<body>\n  <main>\n    <h1>Upcoming gigs</h1>',
       hotspots: [
         { phrase: 'lang="en"', note: 'Tells search engines which language the page is in, so it can be shown to people searching in English.' },
         { phrase: 'name="viewport"', note: 'Search engines mostly look at the phone version of pages now. A page that works on phones is ready for that.' },
-        { phrase: '<title>Upcoming gigs | Mensah Beats</title>', note: 'Says exactly what this page is, then whose site.' },
+        { phrase: '<title>Upcoming gigs | Mendes Beats</title>', note: 'Says exactly what this page is, then whose site.' },
         { phrase: 'name="description"', note: 'A one-sentence summary for the result, with real details people care about: places, dates, tickets.' },
         { phrase: '<h1>Upcoming gigs</h1>', note: 'The h1 matches the title. Title, description and heading all agree about what the page is.' },
       ],
@@ -24,8 +24,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The gigs page head',
       caption: 'Title, description and h1 all say the same thing in slightly different ways.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Upcoming gigs | Mensah Beats</title>\n  <meta name="description" content="See where Mensah Beats is playing next in Accra and Kumasi, with dates, venues and tickets.">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body>\n  <main>\n    <h1>Upcoming gigs</h1>\n    <p>End-of-year show, Saturday 20 December, Accra.</p>\n  </main>\n</body>\n</html>\n',
-      challenge: 'Write a matching head for a "Book Kofi" page: title, description and h1.',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Upcoming gigs | Mendes Beats</title>\n  <meta name="description" content="See where Mendes Beats is playing next in Denver and Boulder, with dates, venues and tickets.">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body>\n  <main>\n    <h1>Upcoming gigs</h1>\n    <p>End-of-year show, Saturday 20 December, Denver.</p>\n  </main>\n</body>\n</html>\n',
+      challenge: 'Write a matching head for a "Book Niko" page: title, description and h1.',
     },
     {
       kind: 'callout',
@@ -49,8 +49,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the h1 agree with the title: change the h1 to "Upcoming gigs"',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Upcoming gigs | Mensah Beats</title></head>\n<body><main><h1>Welcome!</h1></main></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Upcoming gigs | Mensah Beats</title></head>\n<body><main><h1>Upcoming gigs</h1></main></body>\n</html>\n',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Upcoming gigs | Mendes Beats</title></head>\n<body><main><h1>Welcome!</h1></main></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Upcoming gigs | Mendes Beats</title></head>\n<body><main><h1>Upcoming gigs</h1></main></body>\n</html>\n',
         hint: '<h1>Upcoming gigs</h1>',
         checks: [
           { message: 'The h1 matches the title', dom: { selector: 'h1', text: 'Upcoming gigs' } },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Title "Upcoming gigs", h1 "Upcoming gigs"', group: 0 },
           { text: 'Title "Gigs", h1 "Welcome!"', group: 1 },
-          { text: 'Title "Book Kofi", h1 "Book Kofi for your event"', group: 0 },
+          { text: 'Title "Book Niko", h1 "Book Niko for your event"', group: 0 },
           { text: 'Title "Home", description about merch', group: 1 },
         ],
       },
@@ -93,19 +93,19 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line that disagrees with the rest.',
         language: 'html',
-        lines: ['<title>Upcoming gigs | Mensah Beats</title>', '<meta name="description" content="Shop for Mensah Beats T-shirts.">', '<h1>Upcoming gigs</h1>'],
+        lines: ['<title>Upcoming gigs | Mendes Beats</title>', '<meta name="description" content="Shop for Mendes Beats T-shirts.">', '<h1>Upcoming gigs</h1>'],
         bug: 1,
         explanation: 'The description talks about T-shirts on the gigs page. Describe the gigs.',
-        fix: '<meta name="description" content="See where Mensah Beats is playing next, with dates, venues and tickets.">',
+        fix: '<meta name="description" content="See where Mendes Beats is playing next, with dates, venues and tickets.">',
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Someone searches "Mensah Beats gigs Kumasi". Which page fits best?',
-        code: 'A: <title>Home | Mensah Beats</title>\nB: <title>Upcoming gigs | Mensah Beats</title> with Kumasi dates on the page',
+        prompt: 'Someone searches "Mendes Beats gigs Boulder". Which page fits best?',
+        code: 'A: <title>Home | Mendes Beats</title>\nB: <title>Upcoming gigs | Mendes Beats</title> with Boulder dates on the page',
         language: 'html',
         options: [
-          { text: 'A', why: 'B is about gigs and mentions Kumasi.' },
+          { text: 'A', why: 'B is about gigs and mentions Boulder.' },
           { text: 'B: its title and content match the search' },
           { text: 'Neither', why: 'B matches well.' },
         ],
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'A head for the booking page.',
         language: 'html',
-        template: '<title>[[1]] | Mensah Beats</title>\n<meta name="[[2]]" content="Book Kofi for weddings, parties and club nights in Ghana.">',
-        blanks: [['Book Kofi', 'Book me'], ['description']],
+        template: '<title>[[1]] | Mendes Beats</title>\n<meta name="[[2]]" content="Book Niko for weddings, parties and club nights in Colorado.">',
+        blanks: [['Book Niko', 'Book me'], ['description']],
         distractors: ['index', 'keywords', 'title'],
       },
       {

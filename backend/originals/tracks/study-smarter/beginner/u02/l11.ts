@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The diagram on page 84',
-      html: `<p>Page 84 of Kofi's textbook has a diagram he doesn't understand: a balanced equation with coloured circles for atoms, and arrows showing them rearranging. He photographs it and asks: <em>"Explain this."</em></p>
+      html: `<p>Page 84 of Niko's textbook has a diagram he doesn't understand: a balanced equation with coloured circles for atoms, and arrows showing them rearranging. He photographs it and asks: <em>"Explain this."</em></p>
 <p>The AI gives a confident explanation of a <strong>different equation</strong>. It misread a small 2 as a 3 in the blurry corner of the photo.</p>
 <h3>Photos are powerful, and they can be misread</h3>
 <p>Reading photos is one of the most useful things a study AI can do. But small print, handwriting, subscripts and blurry corners are exactly where it slips. So use three habits:</p>
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi studies from photos of his textbook.',
+    scenario: 'Niko studies from photos of his textbook.',
     items: [
       {
         kind: 'orderLines',
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'The AI read back Kofi\'s photo. Which line should he check against the page?',
+        prompt: 'The AI read back Niko\'s photo. Which line should he check against the page?',
         lines: ['Reactants: 2H₂ and O₂.', 'Products: 3H₂O.', 'Arrow from left to right.'],
         bug: 1,
         fix: 'Products: 2H₂O.',
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: "I sent the AI a photo of my whole Physics chapter, 12 pages. Its summary was useless.",
-        prompt: 'What should Kofi suggest?',
+        prompt: 'What should Niko suggest?',
         options: [
           { text: 'Send 24 pages next time.', why: 'More pages, more vague.' },
           { text: 'Photos never work.', why: 'They work well when focused and checked.' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the meeting that boils over',
-  summary: 'Monday\'s launch check-in. Arjun is on video from Bengaluru, Femi is exhausted, and the API has changed again. Within four minutes, two people are shouting. Priya is stuck in traffic. Grace steps in. Everything from Chapter 2.',
+  summary: 'Monday\'s launch check-in. Arjun is on video from Bengaluru, Finn is exhausted, and the API has changed again. Within four minutes, two people are shouting. Priya is stuck in traffic. Grace steps in. Everything from Chapter 2.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['De-escalate a heated group meeting', 'Use everything from Chapter 2 together'],
@@ -12,13 +12,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Four minutes in',
-      html: '<p><strong>Arjun</strong> (on video): <em>"The API changed again. Third time. My team worked all weekend for nothing!"</em></p><p><strong>Femi</strong>: <em>"It changed because the research changed step 3! Again!"</em></p><p>Both are talking over each other. Two junior colleagues stare at their laptops. Priya is stuck in traffic.</p><p>Grace takes a breath, lowers her voice and slows down: <em>"OK. I can hear you\'re both really frustrated, and you\'ve both got a point. Let\'s take it one at a time. Arjun first: what changed, and what did it cost your team? Then Femi."</em></p><p>Ten minutes later they have a list. The meeting ends with an agreement: API changes go through one weekly review, and the research findings for step 3 are frozen until launch. Afterwards, Grace messages both of them privately: <em>"That got intense. You OK?"</em></p>',
+      html: '<p><strong>Arjun</strong> (on video): <em>"The API changed again. Third time. My team worked all weekend for nothing!"</em></p><p><strong>Finn</strong>: <em>"It changed because the research changed step 3! Again!"</em></p><p>Both are talking over each other. Two junior colleagues stare at their laptops. Priya is stuck in traffic.</p><p>Grace takes a breath, lowers her voice and slows down: <em>"OK. I can hear you\'re both really frustrated, and you\'ve both got a point. Let\'s take it one at a time. Arjun first: what changed, and what did it cost your team? Then Finn."</em></p><p>Ten minutes later they have a list. The meeting ends with an agreement: API changes go through one weekly review, and the research findings for step 3 are frozen until launch. Afterwards, Grace messages both of them privately: <em>"That got intense. You OK?"</em></p>',
     },
     {
       kind: 'story',
       title: 'Afterwards',
       beats: [
-        { speaker: 'priya', text: '(arriving) I hear you ran the meeting. Femi says you were "terrifyingly calm".' },
+        { speaker: 'priya', text: '(arriving) I hear you ran the meeting. Finn says you were "terrifyingly calm".' },
         { speaker: 'grace', text: 'Night shift voice. Works on everyone.' },
         { speaker: 'tey', text: 'That\'s Chapter 2: lower and slower, acknowledge, name it, pause, soft starts, calm groups. Next: misunderstandings.' },
       ],
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line would have made the meeting worse?',
         lines: [
           'Let\'s take it one at a time.',
-          'Arjun first, then Femi.',
+          'Arjun first, then Finn.',
           'Honestly, you\'re both acting like children.',
           'Let\'s agree what changes from now.',
         ],

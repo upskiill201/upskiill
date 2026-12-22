@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the incident review',
-  summary: 'The team holds a short review of the duplicate-confirmation bug. No blame, just "what happened, why, what we\'ll change". Clinton volunteers to write it up. Then Ngozi asks the newest person a few questions: him. Bugs, unwritten rules, 1:1s and relationships.',
+  summary: 'The team holds a short review of the duplicate-confirmation bug. No blame, just "what happened, why, what we\'ll change". Clinton volunteers to write it up. Then Naomi asks the newest person a few questions: him. Bugs, unwritten rules, 1:1s and relationships.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Own a mistake well', 'Find and follow unwritten rules', 'Use 1:1s and relationships'],
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best answer to Ngozi.',
+        prompt: 'Pick the best answer to Naomi.',
         from: 'ngozi',
         message: 'Why did it matter that you flagged it at 7:15 instead of fixing it quietly?',
         options: [
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Ngozi\'s review rules.',
+        prompt: 'Complete Naomi\'s review rules.',
         template: 'What happened, [[1]], what we\'ll [[2]].',
         blanks: [['why'], ['change']],
         distractors: ['who', 'hide', 'punish'],

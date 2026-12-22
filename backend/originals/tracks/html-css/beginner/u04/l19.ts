@@ -4,13 +4,13 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Read a finished stylesheet',
-  summary: 'Before he builds v0.4, Kofi reads Efua\'s stylesheet for her photography page. It\'s seven lines. Every line does one clear job. Tap each one.',
+  summary: 'Before he builds v0.4, Niko reads Emma\'s stylesheet for her photography page. It\'s seven lines. Every line does one clear job. Tap each one.',
   minutes: 11,
   outcomes: ['Read a whole stylesheet and say what each rule does', 'Spot good habits in someone else\'s CSS', 'Plan your own stylesheet the same way'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap each rule of Efua\'s stylesheet',
+      title: 'Tap each rule of Emma\'s stylesheet',
       text: 'body {\n  background-color: seashell;\n  color: #222222;\n  font-family: Verdana, Arial, sans-serif;\n}\nh1, h2, a { color: maroon; }\nh1 { font-family: Georgia, serif; font-size: 44px; }\np { line-height: 1.6; }\nfigcaption { font-size: 14px; }',
       hotspots: [
         { phrase: 'background-color: seashell;', note: 'A warm off-white page. Softer than pure white, still very readable.' },
@@ -23,9 +23,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Efua\'s stylesheet, live',
+      title: 'Emma\'s stylesheet, live',
       caption: 'Seven lines, one clear job each. Try changing only the accent colour.',
-      code: '<style>\n  body { background-color: seashell; color: #222222; font-family: Verdana, Arial, sans-serif; }\n  h1, h2, a { color: maroon; }\n  h1 { font-family: Georgia, serif; font-size: 44px; }\n  p { line-height: 1.6; }\n</style>\n<h1>Efua Takes Photos</h1>\n<p>Accra, mostly at golden hour.</p>\n<h2>Latest</h2>\n<p><a href="#">Jamestown at sunrise</a></p>\n',
+      code: '<style>\n  body { background-color: seashell; color: #222222; font-family: Verdana, Arial, sans-serif; }\n  h1, h2, a { color: maroon; }\n  h1 { font-family: Georgia, serif; font-size: 44px; }\n  p { line-height: 1.6; }\n</style>\n<h1>Emma Takes Photos</h1>\n<p>Denver, mostly at golden hour.</p>\n<h2>Latest</h2>\n<p><a href="#">City Park at sunrise</a></p>\n',
       challenge: 'Change maroon to darkgreen. One edit, and the whole page has a new accent.',
     },
     {
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi reads Efua\'s stylesheet.',
+    scenario: 'Niko reads Emma\'s stylesheet.',
     items: [
       {
         kind: 'matchPairs',
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'How many fonts does Efua use?',
+        prompt: 'How many fonts does Emma use?',
         options: [
           { text: 'Five', why: 'Fallbacks are backups, not extra fonts.' },
           { text: 'One', why: 'Georgia for the h1, Verdana for the rest.' },
@@ -59,9 +59,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Give Efua\'s page a new accent: make h1, h2 and links darkgreen with one rule',
-        starter: '<style>\n  body { background-color: seashell; color: #222222; }\n\n</style>\n<h1>Efua Takes Photos</h1>\n<h2>Latest</h2>\n<p><a href="#">Jamestown at sunrise</a></p>\n',
-        solution: '<style>\n  body { background-color: seashell; color: #222222; }\n  h1, h2, a { color: darkgreen; }\n</style>\n<h1>Efua Takes Photos</h1>\n<h2>Latest</h2>\n<p><a href="#">Jamestown at sunrise</a></p>\n',
+        prompt: 'Give Emma\'s page a new accent: make h1, h2 and links darkgreen with one rule',
+        starter: '<style>\n  body { background-color: seashell; color: #222222; }\n\n</style>\n<h1>Emma Takes Photos</h1>\n<h2>Latest</h2>\n<p><a href="#">City Park at sunrise</a></p>\n',
+        solution: '<style>\n  body { background-color: seashell; color: #222222; }\n  h1, h2, a { color: darkgreen; }\n</style>\n<h1>Emma Takes Photos</h1>\n<h2>Latest</h2>\n<p><a href="#">City Park at sunrise</a></p>\n',
         hint: 'h1, h2, a { color: darkgreen; }',
         checks: [
           { message: 'A darkgreen h1', dom: { selector: 'h1', style: 'color', styleValue: 'darkgreen' } },
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'A good habit in Efua\'s CSS?',
+        prompt: 'A good habit in Emma\'s CSS?',
         groups: ['Good habit', 'Not in her CSS'],
         items: [
           { text: 'One accent, grouped', group: 0 },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Kofi copies Efua\'s style but adds a line Efua would delete. Tap it.',
+        prompt: 'Niko copies Emma\'s style but adds a line Emma would delete. Tap it.',
         language: 'css',
         lines: ['h1, h2, a { color: maroon; }', 'p { line-height: 1.6; }', 'p { font-family: Papyrus, Impact, "Comic Sans MS", cursive; }'],
         bug: 2,
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Efua\'s caption rule.',
+        prompt: 'Complete Emma\'s caption rule.',
         language: 'css',
         template: '[[1]] { font-size: 14px; }',
         blanks: [['figcaption']],
@@ -124,13 +124,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Which colour is Efua\'s accent? (one word)',
+        prompt: 'Which colour is Emma\'s accent? (one word)',
         answers: ['maroon'],
         placeholder: 'One word',
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Efua\'s stylesheet in the order she planned it.',
+        prompt: 'Put Emma\'s stylesheet in the order she planned it.',
         language: 'css',
         lines: ['body { ... }', 'h1, h2, a { color: maroon; }', 'h1 { font-family: Georgia, serif; }', 'p { line-height: 1.6; }'],
       },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'View source on a small personal website you like. Find its stylesheet and see how many rules it has.',
   },
-  notes: 'Efua (CastId efua) is course-only cast. #222222 previews colour codes (Chapter 5).',
+  notes: 'Emma (CastId emma) is course-only cast. #222222 previews colour codes (Chapter 5).',
 };
 
 export default lesson;

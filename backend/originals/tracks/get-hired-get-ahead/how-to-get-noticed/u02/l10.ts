@@ -1,9 +1,9 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 1 · Chapter 2 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: the njangi meeting. */
+/** Level 1 · Chapter 2 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: the savings club meeting. */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Checkpoint: the njangi meeting',
+  title: 'Checkpoint: the savings club meeting',
   summary: 'Sunday afternoon, his mum\'s living room. Twelve women, one tracker, and Clinton holding the treasurer\'s phone. The first real test of the first real thing he\'s built. Careers, scope and case studies, mixed together.',
   minutes: 13,
   milestone: 'CHECKPOINT',
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Sunday, 3pm',
       beats: [
-        { speaker: 'narrator', text: 'Sunday. Clinton\'s mum\'s living room, twelve chairs, a big pot of puff-puff. The njangi meeting.' },
-        { speaker: 'narrator', text: 'The treasurer holds up her phone. "This month: eleven paid. Mama Bih, you\'re the only one." Mama Bih opens her mouth, looks at the screen, and closes it again. Then she pays.' },
+        { speaker: 'narrator', text: 'Sunday. Clinton\'s mum\'s living room, twelve chairs, a big pot of doughnuts. The savings club meeting.' },
+        { speaker: 'narrator', text: 'The treasurer holds up her phone. "This month: eleven paid. Mama Bea, you\'re the only one." Mama Bea opens her mouth, looks at the screen, and closes it again. Then she pays.' },
         { speaker: 'narrator', text: 'For the first time in two years, nobody argues. The meeting finishes twenty minutes early.' },
         { speaker: 'clinton', text: 'Mum. MUM. It worked.' },
         { speaker: 'tey', text: 'Real users, a real result. Now let\'s make sure Clinton can explain it, and help his friends do the same.' },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What\'s the result line for Clinton\'s case study?',
         options: [
-          { text: '"The meeting had puff-puff."', why: 'Delicious, but not the result of the project.' },
+          { text: '"The meeting had doughnuts."', why: 'Delicious, but not the result of the project.' },
           { text: '"At the first meeting with the tracker: zero disputes, finished 20 minutes early."' },
           { text: '"I used React."', why: 'That\'s a tool, and it goes at the bottom.' },
         ],
@@ -38,9 +38,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each friend\'s career to a portfolio piece.',
         pairs: [
-          ['Ngum (accounting)', 'A cash book for her netball club'],
+          ['Nina (accounting)', 'A cash book for her netball club'],
           ['David (medicine)', 'A checked health leaflet for patients'],
-          ['Clinton (software)', 'The Njangi Tracker case study'],
+          ['Clinton (software)', 'The Club Tracker case study'],
         ],
       },
       {
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the case-study line that breaks "problem first".',
-        lines: ['Njangi Tracker: no more "I already paid".', 'Built with React and PostgreSQL with three tables.', 'My mum\'s 12-member njangi argued every month about payments.'],
+        lines: ['Club Tracker: no more "I already paid".', 'Built with React and PostgreSQL with three tables.', 'My mum\'s 12-member savings club argued every month about payments.'],
         bug: 1,
         explanation: 'Tools in the second line. Move them to the bottom.',
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many members are in Clinton\'s mum\'s njangi? (a number)',
+        prompt: 'How many members are in Clinton\'s mum\'s savings club? (a number)',
         answers: ['12', 'twelve'],
         placeholder: 'A number',
       },
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Ask one person who uses your project (or would) for a one-line comment about it. Save it in your evidence bank. A real quote is proof.',
   },
-  notes: 'Checkpoint 2 of Chapter 2 reviews l06–l09: portfolio pieces for every career, scope, case study, write-up order. Puff-puff is a fried dough snack common in Cameroon. Mama Bih is a named extra from l01.',
+  notes: 'Checkpoint 2 of Chapter 2 reviews l06–l09: portfolio pieces for every career, scope, case study, write-up order. Doughnuts is a fried dough snack common in Oregon. Mama Bea is a named extra from l01.',
 };
 
 export default lesson;

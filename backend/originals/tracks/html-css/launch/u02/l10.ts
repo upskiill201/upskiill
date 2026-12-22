@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: smooth on every phone',
-  summary: 'The New badge pulses three times and rests. Tab through the buttons and a gold outline follows you. On Ama\'s old phone, nothing judders. Quick checkpoint.',
+  summary: 'The New badge pulses three times and rests. Tab through the buttons and a gold outline follows you. On Zoe\'s old phone, nothing judders. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Show keyboard focus clearly', 'Write a keyframe animation that stops', 'Animate only smooth properties'],

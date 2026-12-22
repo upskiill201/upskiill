@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 2 · Lesson 6. Story: 29 spellings of 10 cities. nunique(), str.strip(), str.title(). */
 const lesson: OriginalLesson = {
   key: 'l06',
-  title: 'Nairobi, NAIROBI, nairobi',
-  summary: '4 weeks to Kamau. Zanele counts the cities and pandas says there are 29. Kenya\'s delivery routes have 10. Some depots type in capitals, some in lower case, and some leave a sneaky space at the end.',
+  title: 'Toronto, TORONTO, toronto',
+  summary: '4 weeks to Berg. Yuna counts the cities and pandas says there are 29. Canada\'s delivery routes have 10. Some depots type in capitals, some in lower case, and some leave a sneaky space at the end.',
   minutes: 11,
   outcomes: [
     'Count different values with nunique()',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'What pandas sees',
-      text: 'To a person, these are all the same city: Nairobi, NAIROBI, nairobi and "Nairobi " with a space at the end. To pandas, they are four different values, so value_counts() splits Nairobi into four rows and every count is wrong.',
+      text: 'To a person, these are all the same city: Toronto, TORONTO, toronto and "Toronto " with a space at the end. To pandas, they are four different values, so value_counts() splits Toronto into four rows and every count is wrong.',
       hotspots: [
-        { phrase: 'NAIROBI', note: 'Capitals: one depot types with caps lock on. str.title() turns it into Nairobi.' },
-        { phrase: 'nairobi', note: 'Lower case. str.title() fixes this too: first letter capital, the rest small.' },
-        { phrase: 'with a space at the end', note: 'The sneakiest one: it prints exactly like "Nairobi". str.strip() removes spaces from both ends.' },
+        { phrase: 'TORONTO', note: 'Capitals: one depot types with caps lock on. str.title() turns it into Toronto.' },
+        { phrase: 'toronto', note: 'Lower case. str.title() fixes this too: first letter capital, the rest small.' },
+        { phrase: 'with a space at the end', note: 'The sneakiest one: it prints exactly like "Toronto". str.strip() removes spaces from both ends.' },
         { phrase: 'four different values', note: 'Computers compare text exactly, letter by letter, including spaces and capitals.' },
       ],
     },
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why does pandas think "Nairobi" and "Nairobi " are different?',
+        prompt: 'Why does pandas think "Toronto" and "Toronto " are different?',
         options: [
           { text: 'It\'s a bug in pandas', why: 'It\'s doing exactly what it should.' },
           { text: 'One is a number', why: 'Both are text.' },
@@ -85,12 +85,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'sortGroups',
         prompt: 'What does .str.strip().str.title() turn it into?',
-        groups: ['Nairobi', 'Kisumu'],
+        groups: ['Toronto', 'Kingston'],
         items: [
-          { text: 'NAIROBI', group: 0 },
-          { text: 'kisumu', group: 1 },
-          { text: '"Nairobi "', group: 0 },
-          { text: 'KISUMU', group: 1 },
+          { text: 'TORONTO', group: 0 },
+          { text: 'kingston', group: 1 },
+          { text: '"Toronto "', group: 0 },
+          { text: 'KINGSTON', group: 1 },
         ],
       },
       {
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line won\'t fix "Nairobi " (with a space)?',
+        prompt: 'Which line won\'t fix "Toronto " (with a space)?',
         lines: ['df["city"] = df["city"].str.title()', 'df["city"] = df["city"].str.strip().str.title()', 'df["city"] = df["city"].str.strip()'],
         bug: 0,
         explanation: 'title() changes capitals but leaves the space. Only strip() removes it.',
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emeka',
         message: '(unmuting) Some of the depot staff type with caps lock on. Always have. Is that bad?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Not a problem now, I fix it in one line. A drop-down list in the system would stop it happening at all.' },
           { text: 'Very bad. Tell them to stop.', why: 'It\'s easy to fix in code. A gentle note for the future is fine.' },

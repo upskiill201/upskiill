@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'What\'s fair?',
-  summary: 'Clinton "hoped for 350,000". Miracle asks where that number came from. "Er... it felt right?" Before anyone negotiates, they need a number based on something real. Here\'s how to find one.',
+  summary: 'Clinton "hoped for $3,500". Miracle asks where that number came from. "Er... it felt right?" Before anyone negotiates, they need a number based on something real. Here\'s how to find one.',
   minutes: 12,
   outcomes: ['Research a realistic salary range', 'Use several sources, not one', 'Turn research into a range and a target'],
   learn: [
@@ -12,10 +12,10 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Find a fair range in four steps',
       steps: [
-        { title: '1. Ask people, carefully', body: 'People rarely share their own salary, but many will answer: "What\'s a typical range for a graduate developer in Douala?" Clinton asks Tchami, Mr Tamba and two meet-up speakers.' },
+        { title: '1. Ask people, carefully', body: 'People rarely share their own salary, but many will answer: "What\'s a typical range for a graduate developer in Portland?" Clinton asks Chandler, Mr Tanner and two meet-up speakers.' },
         { title: '2. Check published sources', body: 'Salary surveys, job adverts that show pay ranges, recruiters\' reports, professional associations. Note the date and the country; old or foreign numbers can mislead.' },
         { title: '3. Adjust for the details', body: 'City, company size, the role, your skills and proof, and the whole offer. A permanent role with benefits and an early review may be worth more than its salary line.' },
-        { title: '4. Write a range and a target', body: 'Clinton\'s research: graduate developers in Douala fintech are often offered roughly 280,000 to 340,000 francs. His target: 330,000, with a reason. His walk-away point: below Kmer\'s whole offer.' },
+        { title: '4. Write a range and a target', body: 'Clinton\'s research: graduate developers in Portland fintech are often offered roughly $2,800 to $3,400. His target: $3,300, with a reason. His walk-away point: below Cascade\'s whole offer.' },
       ],
     },
     {
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
         groups: ['Good', 'Poor'],
         items: [
           { text: 'A recent local salary survey', group: 0 },
-          { text: 'A US salary site for Cameroon jobs', group: 1 },
+          { text: 'A US salary site for Oregon jobs', group: 1 },
           { text: 'Several people in the field', group: 0 },
           { text: 'A number that "felt right"', group: 1 },
           { text: 'Local adverts showing pay ranges', group: 0 },
@@ -57,19 +57,19 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the misleading source.',
-        lines: ['Tchami: typical range 280k–340k.', 'A 2015 survey from another country.', 'Two local adverts showing pay ranges.'],
+        lines: ['Chandler: typical range $2,800–$3,400.', 'A 2015 survey from another country.', 'Two local adverts showing pay ranges.'],
         bug: 1,
         explanation: 'Old and foreign. Use recent, local numbers.',
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best question to ask Tchami.',
+        prompt: 'Pick the best question to ask Chandler.',
         from: 'clinton',
-        message: 'What should I ask Tchami about salary?',
+        message: 'What should I ask Chandler about salary?',
         options: [
           { text: '"How much do YOU earn?"', why: 'Ask for a range instead.' },
           { text: 'Nothing, it\'s rude.', why: 'A range question is fine.' },
-          { text: '"What\'s a typical range for a graduate developer at a Douala fintech?"' },
+          { text: '"What\'s a typical range for a graduate developer at a Portland fintech?"' },
         ],
         answer: 2,
       },
@@ -87,8 +87,8 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'What\'s Clinton\'s walk-away point?',
         options: [
-          { text: 'Below Kmer\'s whole offer' },
-          { text: 'Anything under 1,000,000', why: 'Unrealistic. Based on his real alternative.' },
+          { text: 'Below Cascade\'s whole offer' },
+          { text: 'Anything under 10,000', why: 'Unrealistic. Based on his real alternative.' },
           { text: 'He doesn\'t need one', why: 'It helps him decide calmly.' },
         ],
         answer: 0,
@@ -102,8 +102,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What target salary, in francs, did Clinton choose? (a number)',
-        answers: ['330000', '330,000', '330 000'],
+        prompt: 'What target salary, in dollars, did Clinton choose? (a number)',
+        answers: ['3300', '3,300', '$3,300'],
         placeholder: 'A number',
       },
       {
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     title: 'Check locally',
     summary: 'Find two recent, local sources for pay in your field. Write a range, a target and your walk-away point.',
   },
-  notes: 'The 280k–340k range is a story detail, not real market data. Some countries now require pay ranges in job adverts; check locally.',
+  notes: 'The $2,800–$3,400 range is a story detail, not real market data. Some countries now require pay ranges in job adverts; check locally.',
 };
 
 export default lesson;

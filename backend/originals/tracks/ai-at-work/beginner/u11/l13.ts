@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Keeping your own skills sharp',
-  summary: 'Tolu admits he can\'t write a summary without AI anymore. Tey explains the "jagged frontier", and how to keep your own skills strong.',
+  summary: 'Toni admits he can\'t write a summary without AI anymore. Tey explains the "jagged frontier", and how to keep your own skills strong.',
   minutes: 12,
   outcomes: [
     'Know the "jagged frontier" finding',
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tolu worries he\'s losing his skills.',
+    scenario: 'Toni worries he\'s losing his skills.',
     items: [
       {
         kind: 'mcq',
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request keeps Tolu learning?',
+        prompt: 'Which request keeps Toni learning?',
         options: [
           { text: 'Write the summary for me.', why: 'He learns nothing.' },
           { text: 'Here\'s my own summary of this report. Compare it with the report and tell me what I missed or got wrong.' },
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tolu\'s learning request.',
+        prompt: 'Build Toni\'s learning request.',
         tiles: ['Tell', 'me', 'what', 'I', 'missed'],
         distractors: ['Write', 'it'],
       },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Good practice routine for Tolu, or not?',
+        prompt: 'Good practice routine for Toni, or not?',
         groups: ['Good', 'Not good'],
         items: [
           { text: 'One summary a week without AI', group: 0 },

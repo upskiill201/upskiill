@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Needs are fixed: you can\'t change what they cost.',
           isFact: false,
-          explain: 'Myth, mostly. The need is fixed (eat, get to work). The version you choose, and so the cost, isn\'t. Ada cut ₦45,000 from food and transport without losing either.',
+          explain: 'Myth, mostly. The need is fixed (eat, get to work). The version you choose, and so the cost, isn\'t. Ada cut $450 from food and transport without losing either.',
         },
         {
           text: 'Some costs really are fixed in the short term.',
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         message: 'My phone instalment is fixed for 9 more months. So I can\'t save there.',
         prompt: 'Tey\'s best reply?',
         options: [
-          { text: 'True for now. Note the end date, and don\'t start another one. When it ends, that ₦20,000 goes straight to savings.' },
+          { text: 'True for now. Note the end date, and don\'t start another one. When it ends, that $200 goes straight to savings.' },
           { text: 'Stop paying it.', why: 'Missing payments costs more and hurts her record.' },
           { text: 'Buy another phone.', why: 'That\'s more instalments.' },
         ],
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Bus on dry mornings.',
           'Cook on Sundays.',
-          'Skip my asthma medicine refill to save ₦6,000.',
+          'Skip my asthma medicine refill to save $60.',
         ],
         bug: 2,
         fix: 'Keep medicine; find savings elsewhere.',
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s phone instalment ends in 9 months. At ₦20,000 a month, how much will she still pay?',
-        answers: ['180000', '180,000', '₦180,000', '₦180000'],
+        prompt: 'Ada\'s phone instalment ends in 9 months. At $200 a month, how much will she still pay?',
+        answers: ['1800', '1,800', '$1,800', '$1800'],
         placeholder: 'A number',
       },
       {

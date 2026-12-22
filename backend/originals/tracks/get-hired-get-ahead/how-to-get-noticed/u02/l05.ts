@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 1 · Chapter 2 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Kofi's call. */
+/** Level 1 · Chapter 2 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Niko's call. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Kofi\'s call',
-  summary: 'Kofi, now at university in Accra, video-calls Clinton. The summer before university, he built a website for his beats from nothing, and a gig organiser booked him from it. He has questions for Clinton, and a few tests.',
+  title: 'Checkpoint: Niko\'s call',
+  summary: 'Niko, now at university in Denver, video-calls Clinton. The summer before university, he built a website for his beats from nothing, and a gig organiser booked him from it. He has questions for Clinton, and a few tests.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain why proof beats claims', 'Tell a tutorial project from a real one', 'Pick and shrink a problem worth solving'],
@@ -13,20 +13,20 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The beat maker',
       beats: [
-        { speaker: 'narrator', text: 'Saturday. Kofi calls from Accra, headphones round his neck. He\'s in his third year of Biomedical Engineering now.' },
-        { speaker: 'kofi', text: 'Bro, I heard you\'re building a portfolio! I did that by accident. I built a website for my beats, Mensah Beats, because a gig organiser asked for one. She booked me from it.' },
+        { speaker: 'narrator', text: 'Saturday. Niko calls from Denver, headphones round his neck. He\'s in his third year of Biomedical Engineering now.' },
+        { speaker: 'kofi', text: 'Bro, I heard you\'re building a portfolio! I did that by accident. I built a website for my beats, Mendes Beats, because a gig organiser asked for one. She booked me from it.' },
         { speaker: 'clinton', text: 'You had no experience either?' },
         { speaker: 'kofi', text: 'Zero. I had a phone and a problem. That\'s literally it. Okay, quiz time. Miracle told me to test you.' },
-        { speaker: 'tey', text: 'Kofi knows exactly how this works. Let\'s see if the first week of this chapter stuck.' },
+        { speaker: 'tey', text: 'Niko knows exactly how this works. Let\'s see if the first week of this chapter stuck.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Checkpoint 1: Kofi\'s quiz.',
+    scenario: 'Checkpoint 1: Niko\'s quiz.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did Kofi\'s website work better than saying "I make beats"?',
+        prompt: 'Why did Niko\'s website work better than saying "I make beats"?',
         options: [
           { text: 'It was expensive', why: 'He built it himself, for free. It worked because it was proof.' },
           { text: 'It was proof: the organiser could see and hear his work' },
@@ -39,9 +39,9 @@ const lesson: OriginalLesson = {
         prompt: 'Tutorial practice or real project?',
         groups: ['Tutorial practice', 'Real project'],
         items: [
-          { text: 'Kofi\'s Mensah Beats website', group: 1 },
+          { text: 'Niko\'s Mendes Beats website', group: 1 },
           { text: 'A to-do app from a video', group: 0 },
-          { text: 'Clinton\'s njangi tracker', group: 1 },
+          { text: 'Clinton\'s club tracker', group: 1 },
           { text: 'A calculator copied step by step', group: 0 },
         ],
       },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         message: 'What three things make a project "real"?',
         options: [
           { text: 'Lots of code, lots of features, lots of time.', why: 'Size isn\'t what makes it real.' },
-          { text: 'A famous client.', why: 'No famous client needed. Mum\'s njangi counts.' },
+          { text: 'A famous client.', why: 'No famous client needed. Mum\'s savings club counts.' },
           { text: 'A real problem, real users, and a result.' },
         ],
         answer: 2,
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the idea that still needs shrinking.',
-        lines: ['A page that shows who paid this month.', 'A platform for every savings group in Africa.', 'A monthly reminder for the treasurer.'],
+        lines: ['A page that shows who paid this month.', 'A platform for every savings group in the country.', 'A monthly reminder for the treasurer.'],
         bug: 1,
         explanation: 'Too big to finish as a first project. Start with one group.',
       },
@@ -97,8 +97,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi built a website for his beats. What was his music name? (two words)',
-        answers: ['mensah beats', 'mensahbeats'],
+        prompt: 'Niko built a website for his beats. What was his music name? (two words)',
+        answers: ['mensah beats', 'mendesbeats'],
         placeholder: 'Two words',
       },
       {
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'kofi',
-        message: 'Last one. When will your njangi tracker be "done"?',
+        message: 'Last one. When will your club tracker be "done"?',
         options: [
           { text: 'When it does one job well: Mum\'s twelve members can see who paid and who\'s next.' },
           { text: 'When it has every feature I can think of.', why: 'Then it\'s never done. Finish the smallest useful version.' },
@@ -127,14 +127,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Kofi had "a phone and a problem". What do you have, right now, that you could start a portfolio piece with?',
+    prompt: 'Niko had "a phone and a problem". What do you have, right now, that you could start a portfolio piece with?',
     starters: ['I have...', 'I could start with...'],
   },
   deepen: {
     title: 'Try it now',
-    summary: 'Write your project idea in Kofi\'s words: "I had ___ and a problem: ___." If you can fill both blanks, you\'re ready to start.',
+    summary: 'Write your project idea in Niko\'s words: "I had ___ and a problem: ___." If you can fill both blanks, you\'re ready to start.',
   },
-  notes: 'Checkpoint 1 of Chapter 2 = reviews l01–l04. Kofi (shared cast) built Mensah Beats in HTML & CSS for Beginners ("Kofi Goes Live"), the summer before university; here he\'s in his third year (Biomedical Engineering, Accra), consistent with lives moving forward. If HTML & CSS is not yet published when this course launches, the reference still stands alone.',
+  notes: 'Checkpoint 1 of Chapter 2 = reviews l01–l04. Niko (shared cast) built Mendes Beats in HTML & CSS for Beginners ("Niko Goes Live"), the summer before university; here he\'s in his third year (Biomedical Engineering, Denver), consistent with lives moving forward. If HTML & CSS is not yet published when this course launches, the reference still stands alone.',
 };
 
 export default lesson;

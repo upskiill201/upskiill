@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Your gaps are a plan',
-  summary: 'Clinton compares his list to Njangi Pay\'s advert and panics: they want "experience with APIs" and "testing". He has neither. Tey shows him that a gap is just a to-do list with a deadline.',
+  summary: 'Clinton compares his list to Penny Pay\'s advert and panics: they want "experience with APIs" and "testing". He has neither. Tey shows him that a gap is just a to-do list with a deadline.',
   minutes: 11,
   outcomes: ['Compare your skills to what a role asks for', 'Turn a gap into a small, specific plan', 'Talk about a gap honestly and positively'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Clinton puts his skills next to the Njangi Pay advert. Seven of the ten things match. Two don\'t: "APIs" and "automated testing". One is "a plus": French. What does he feel?',
+          tey: 'Clinton puts his skills next to the Penny Pay advert. Seven of the ten things match. Two don\'t: "APIs" and "automated testing". One is "a plus": Spanish. What does he feel?',
           replies: ['Panic', 'Seven out of ten is good!'],
         },
         {
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['APIs', 'Build one app that uses a free API'],
           ['Testing', 'Write tests for the fixtures app'],
-          ['French', 'Practise 15 minutes a day with an app'],
+          ['Spanish', 'Practise 15 minutes a day with an app'],
         ],
       },
       {

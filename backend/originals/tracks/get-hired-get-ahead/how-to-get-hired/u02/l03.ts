@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Get it in writing',
-  summary: 'Before he started, Clinton asked Mr Tamba for the details in writing. One of the other interns, Samuel, didn\'t. His offer was a WhatsApp voice note: "Come Monday, we\'ll sort it out." Two weeks later, nobody agrees on his hours.',
+  summary: 'Before he started, Clinton asked Mr Tanner for the details in writing. One of the other interns, Samuel, didn\'t. His offer was a WhatsApp voice note: "Come Monday, we\'ll sort it out." Two weeks later, nobody agrees on his hours.',
   minutes: 11,
   outcomes: ['List what an internship offer should say', 'Ask for missing details politely', 'Spot a vague offer before it causes problems'],
   learn: [
     {
       kind: 'compare',
-      title: 'Two offers from Kmer',
-      before: { label: 'Samuel\'s voice note', text: '"Come Monday, we\'ll sort it out."\n\nNo dates, no hours, no pay, no tasks, no supervisor. Two weeks later, Samuel thinks he works mornings; Mr Tamba thinks afternoons. Nobody\'s lying. Nothing was written down.' },
-      after: { label: 'Clinton\'s email', text: 'Part-time intern, 12 weeks from Monday 3rd. Tuesdays, Thursdays and Saturdays, 9am to 1pm. Monthly allowance: 50,000 francs. Project: offline delivery confirmations. Supervisor: Mr Tamba, weekly 15-minute check-in on Fridays.\n\nShort, clear and easy to plan around exams. Any confusion, they both look at the email.' },
+      title: 'Two offers from Cascade',
+      before: { label: 'Samuel\'s voice note', text: '"Come Monday, we\'ll sort it out."\n\nNo dates, no hours, no pay, no tasks, no supervisor. Two weeks later, Samuel thinks he works mornings; Mr Tanner thinks afternoons. Nobody\'s lying. Nothing was written down.' },
+      after: { label: 'Clinton\'s email', text: 'Part-time intern, 12 weeks from Monday 3rd. Tuesdays, Thursdays and Saturdays, 9am to 1pm. Monthly allowance: $500. Project: offline delivery confirmations. Supervisor: Mr Tanner, weekly 15-minute check-in on Fridays.\n\nShort, clear and easy to plan around exams. Any confusion, they both look at the email.' },
       notes: [
         'An offer should say: dates, hours, pay (if any), tasks, and who supervises you.',
         'A short email is enough for an informal internship. Formal schemes use contracts.',
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Start and end dates', group: 0 },
           { text: 'Hours and days', group: 0 },
-          { text: 'Mr Tamba\'s favourite food', group: 1 },
+          { text: 'Mr Tanner\'s favourite food', group: 1 },
           { text: 'Who supervises you', group: 0 },
           { text: 'What the other interns earn', group: 1 },
         ],
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Samuel lied', why: 'Nobody lied. Nothing was written down.' },
           { text: 'Nothing was written down, so each remembered differently' },
-          { text: 'Mr Tamba lied', why: 'Nobody lied. They just remembered differently.' },
+          { text: 'Mr Tanner lied', why: 'Nobody lied. They just remembered differently.' },
         ],
         answer: 1,
       },
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best message for Samuel to send.',
         from: 'clinton',
-        message: 'Samuel asks how to fix it without annoying Mr Tamba. What should he write?',
+        message: 'Samuel asks how to fix it without annoying Mr Tanner. What should he write?',
         options: [
           { text: '"You never told me anything!"', why: 'Blame won\'t help. Ask to confirm.' },
           { text: 'Say nothing and guess.', why: 'Guessing caused the problem. Confirm it.' },
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the vague line in this offer.',
-        lines: ['Dates: 12 weeks from Monday 3rd.', 'Hours: whenever, we\'ll see.', 'Supervisor: Mr Tamba.'],
+        lines: ['Dates: 12 weeks from Monday 3rd.', 'Hours: whenever, we\'ll see.', 'Supervisor: Mr Tanner.'],
         bug: 1,
         explanation: 'Vague hours cause exactly Samuel\'s problem.',
       },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Dates', '12 weeks from Monday 3rd'],
           ['Hours', 'Tue, Thu, Sat, 9am to 1pm'],
-          ['Supervisor', 'Mr Tamba, Friday check-ins'],
+          ['Supervisor', 'Mr Tanner, Friday check-ins'],
         ],
       },
       {
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many days a week does Clinton work at Kmer? (a number)',
+        prompt: 'How many days a week does Clinton work at Cascade? (a number)',
         answers: ['3', 'three'],
         placeholder: 'A number',
       },
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         prompt: 'Clear or vague?',
         groups: ['Clear', 'Vague'],
         items: [
-          { text: 'Allowance: 50,000 francs a month', group: 0 },
+          { text: 'Allowance: $500 a month', group: 0 },
           { text: 'We\'ll sort out money later', group: 1 },
           { text: 'Project: offline delivery confirmations', group: 0 },
           { text: 'You\'ll help with stuff', group: 1 },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Where can Clinton check if a 50,000-franc allowance is normal or legal?',
+        prompt: 'Where can Clinton check if a $500 allowance is normal or legal?',
         options: [
           { text: 'A random forum comment', why: 'Check reliable local sources.' },
           { text: 'Nowhere, it doesn\'t matter', why: 'It matters. Check locally.' },
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write your own "details in writing" checklist: dates, hours, pay, tasks, supervisor. Keep it for your next offer.',
   },
-  notes: 'Samuel is a named extra (fellow intern). The 50,000-franc allowance is a story detail, not a benchmark. Where you live: internship pay and contract rules differ; check locally.',
+  notes: 'Samuel is a named extra (fellow intern). The $500 allowance is a story detail, not a benchmark. Where you live: internship pay and contract rules differ; check locally.',
 };
 
 export default lesson;

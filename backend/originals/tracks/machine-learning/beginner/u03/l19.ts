@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 19 — Predictor v0.3: everything together, ending in Bisi's call list. */
+/** Chapter 3 · Lesson 19 — Predictor v0.3: everything together, ending in Beth's call list. */
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Predictor v0.3',
-  summary: 'Time to put it all together into one program that does what Bisi actually needs: take a week of bookings and hand her a call list, riskiest first.',
+  summary: 'Time to put it all together into one program that does what Beth actually needs: take a week of bookings and hand her a call list, riskiest first.',
   minutes: 13,
   outcomes: [
     'Assemble the full predictor from its parts',
@@ -20,13 +20,13 @@ const lesson: OriginalLesson = {
         { title: '2. Four clues, one ruler', body: 'Scale with the training min and max.', code: 'feats = ["wait_days", "distance_km", "previous_no_shows", "sms_reminder"]\nlo = train[feats].min()\nhi = train[feats].max()', language: 'python' },
         { title: '3. Number grids', body: 'For speed.', code: 'X = ((train[feats] - lo) / (hi - lo)).to_numpy()\ny = train["no_show"].to_numpy()\nT = ((test[feats] - lo) / (hi - lo)).to_numpy()', language: 'python' },
         { title: '4. A risk for every booking', body: '15 nearest neighbours each.', code: 'risks = []\nfor row in T:\n    d = ((X - row) ** 2).sum(axis=1) ** 0.5\n    risks.append(y[d.argsort(kind="stable")[:15]].mean())', language: 'python' },
-        { title: '5. The call list', body: 'The 10 riskiest bookings, for Bisi\'s evening.', code: 'test = test.assign(risk=risks)\ncalls = test.nlargest(10, "risk")\nprint(calls[["appointment_id", "clinic", "risk"]])', language: 'python' },
+        { title: '5. The call list', body: 'The 10 riskiest bookings, for Beth\'s evening.', code: 'test = test.assign(risk=risks)\ncalls = test.nlargest(10, "risk")\nprint(calls[["appointment_id", "clinic", "risk"]])', language: 'python' },
         { title: '6. Did it work?', body: 'Of those 10, 7 really missed. Ten random calls would reach about 2.' },
       ],
     },
     {
       kind: 'tryIt',
-      title: 'Bisi\'s call list',
+      title: 'Beth\'s call list',
       caption: 'Predictor v0.3, start to finish.',
       code: 'import pandas as pd\n\ndf = pd.read_csv("appointments.csv")\ntrain = df[df["week"] <= 11]\ntest = df[df["week"] == 12]\nfeats = ["wait_days", "distance_km", "previous_no_shows", "sms_reminder"]\nlo = train[feats].min()\nhi = train[feats].max()\nX = ((train[feats] - lo) / (hi - lo)).to_numpy()\ny = train["no_show"].to_numpy()\nT = ((test[feats] - lo) / (hi - lo)).to_numpy()\n\nrisks = []\nfor row in T:\n    d = ((X - row) ** 2).sum(axis=1) ** 0.5\n    risks.append(y[d.argsort(kind="stable")[:15]].mean())\n\ntest = test.assign(risk=risks)\ncalls = test.nlargest(10, "risk")\nprint(calls[["appointment_id", "clinic", "risk"]])\nprint(calls["no_show"].sum(), "of these 10 really missed")\n',
       challenge: 'Make the list 20 long. How many really missed?',
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why give Bisi a ranked list instead of "miss" / "come" labels?',
+        prompt: 'Why give Beth a ranked list instead of "miss" / "come" labels?',
         options: [
           { text: 'Labels are illegal', why: 'They\'re fine. A ranking just matches her job better.' },
           { text: 'She can only make about 10 calls, so she needs the riskiest first' },
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: '7 of my 10 calls would have gone to people who missed. Before, I called whoever I remembered.',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'And 3 calls go to people who\'d have come anyway, which costs only a friendly call. We\'ll keep testing it on new weeks.' },
           { text: 'It\'ll be 7 of 10 forever.', why: 'One week is one test. Keep checking.' },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'This gives Bisi the 10 SAFEST bookings. Which line?',
+        prompt: 'This gives Beth the 10 SAFEST bookings. Which line?',
         language: 'python',
         lines: ['test = test.assign(risk=risks)', 'calls = test.nsmallest(10, "risk")', 'print(calls["appointment_id"])'],
         bug: 1,
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Halima built a model from nothing but loops, lists and a distance. What part do you understand best now, and which part still feels like magic?',
+    prompt: 'Yasmin built a model from nothing but loops, lists and a distance. What part do you understand best now, and which part still feels like magic?',
     starters: ['I understand...', 'Still magic:'],
   },
   deepen: {

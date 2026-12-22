@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       turns: [
         { tey: 'Ada says: "I negotiated hard. I deserve nice things." Is she wrong?', replies: ['No, she does deserve it.'] },
         { tey: 'Agreed. The problem isn\'t the deserving. It\'s that "I deserve it" has no limit. It justifies the ride, the delivery, the phone, the gym. Every one, every day.', replies: ['So what should she do?'] },
-        { tey: 'Turn "I deserve it" into a planned reward with a size. "I deserve a celebration for my raise: one dinner out with Ngozi, ₦30,000." Generous, specific, finished.', replies: ['And after that?'] },
-        { tey: 'Then a regular "upgrade budget" from the raise. Say half the raise, ₦30,000 a month, for upgrades she chooses on purpose. The other half goes to savings and goals.', replies: ['What if she wants more than ₦30,000 of upgrades?'] },
+        { tey: 'Turn "I deserve it" into a planned reward with a size. "I deserve a celebration for my raise: one dinner out with Naomi, $300." Generous, specific, finished.', replies: ['And after that?'] },
+        { tey: 'Then a regular "upgrade budget" from the raise. Say half the raise, $300 a month, for upgrades she chooses on purpose. The other half goes to savings and goals.', replies: ['What if she wants more than $300 of upgrades?'] },
         { tey: 'She picks. That\'s the point. Maybe rides on rainy days and the art class, not daily delivery and a gym she skips. Choosing makes each upgrade feel better, because it\'s a decision, not a drift.', replies: ['Does that really feel better?'] },
         { tey: 'Usually, yes. A reward you planned feels like a reward. A reward you take every day just feels like normal life, and normal life doesn\'t feel like a treat.' },
       ],
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Half of Ada\'s ₦60,000 raise as an upgrade budget. How much a month?',
-        answers: ['30000', '30,000', '₦30,000', '₦30000'],
+        prompt: 'Half of Ada\'s $600 raise as an upgrade budget. How much a month?',
+        answers: ['300', '$300'],
         placeholder: 'A number',
       },
       {
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         prompt: 'A reward with a size, or "I deserve it" with no limit?',
         groups: ['Reward with a size', 'No limit'],
         items: [
-          { text: 'One celebration dinner, ₦30,000', group: 0 },
+          { text: 'One celebration dinner, $300', group: 0 },
           { text: 'Delivery every night "because I work hard"', group: 1 },
           { text: 'Rides on rainy days, from the upgrade budget', group: 0 },
           { text: 'Whatever I feel like, I\'ve earned it', group: 1 },
@@ -91,8 +91,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which part of Ada\'s plan has no limit?',
         lines: [
-          'Celebration: one dinner, ₦30,000.',
-          'Upgrade budget: ₦30,000 a month.',
+          'Celebration: one dinner, $300.',
+          'Upgrade budget: $300 a month.',
           'Plus anything else on days I feel I deserve it.',
         ],
         bug: 2,
@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If ₦30,000 of the raise goes to upgrades, how much is left of the ₦60,000 for savings and goals?',
-        answers: ['30000', '30,000', '₦30,000', '₦30000'],
+        prompt: 'If $300 of the raise goes to upgrades, how much is left of the $600 for savings and goals?',
+        answers: ['300', '$300'],
         placeholder: 'A number',
       },
       {

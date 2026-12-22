@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Leave with proof',
-  summary: 'Whether or not Mr Tamba keeps him, Clinton wants to walk out with proof. Miracle shows him three things to collect while it\'s fresh: a wins log, a reference, and a written recommendation.',
+  summary: 'Whether or not Mr Tanner keeps him, Clinton wants to walk out with proof. Miracle shows him three things to collect while it\'s fresh: a wins log, a reference, and a written recommendation.',
   minutes: 12,
   outcomes: ['Keep a weekly wins log', 'Ask for a reference the right way', 'Make your recommendation easy to write'],
   learn: [
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton collects proof at Kmer.',
+    scenario: 'Clinton collects proof at Cascade.',
     items: [
       {
         kind: 'orderLines',
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the mistake with references.',
-        lines: ['Asks before leaving, while it\'s fresh.', 'Lists Mr Tamba as a referee without asking him.', 'Tells him which roles he\'s applying for.'],
+        lines: ['Asks before leaving, while it\'s fresh.', 'Lists Mr Tanner as a referee without asking him.', 'Tells him which roles he\'s applying for.'],
         bug: 1,
         explanation: 'Always ask first. A surprise call can lead to a weak reference.',
       },
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Mr Tamba agreed to write me a LinkedIn recommendation. Should I just wait?',
+        message: 'Mr Tanner agreed to write me a LinkedIn recommendation. Should I just wait?',
         options: [
           { text: 'Yes, he\'ll remember everything.', why: 'He\'s busy. Jog his memory.' },
           { text: 'I\'ll write it for him and tell him to post it.', why: 'Reminders help; writing it yourself goes too far.' },

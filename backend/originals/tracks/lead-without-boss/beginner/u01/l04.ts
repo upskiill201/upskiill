@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'The listening tour',
-  summary: 'Tuesday. Remi decides to visit all five teams before he proposes anything. He\'s nervous. Njeri in the warehouse is famous for eating head-office people alive. Tey gives him a plan for each visit.',
+  summary: 'Tuesday. Remi decides to visit all five teams before he proposes anything. He\'s nervous. Irena in the warehouse is famous for eating head-office people alive. Tey gives him a plan for each visit.',
   minutes: 12,
   outcomes: [
     'Run a listening tour in five steps',
@@ -26,9 +26,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'compare',
       title: 'Remi in the warehouse, two ways',
-      before: { label: 'Pitch first', text: '"Hi Njeri! I\'m Remi from Strategy. We\'re going to make returns faster with a new digital form." (Njeri: "Ah. Another one.")' },
-      after: { label: 'Listen first', text: '"Hi Njeri. Refunds take 21 days and you see returns every day. What actually happens when a box comes back?" (Forty minutes later: "Nobody has ever asked me that.")' },
-      notes: ['Pitch first tells her she\'s about to be changed.', 'Listen first tells her she\'s the expert.', 'Njeri knew the biggest delay: returned boxes wait a week for a signature.'],
+      before: { label: 'Pitch first', text: '"Hi Irena! I\'m Remi from Strategy. We\'re going to make returns faster with a new digital form." (Irena: "Ah. Another one.")' },
+      after: { label: 'Listen first', text: '"Hi Irena. Refunds take 21 days and you see returns every day. What actually happens when a box comes back?" (Forty minutes later: "Nobody has ever asked me that.")' },
+      notes: ['Pitch first tells her she\'s about to be changed.', 'Listen first tells her she\'s the expert.', 'Irena knew the biggest delay: returned boxes wait a week for a signature.'],
     },
   ],
   apply: {
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Njeri know that the folder didn\'t say?',
+        prompt: 'What did Irena know that the folder didn\'t say?',
         options: [
           { text: 'Returned boxes wait a week for a signature' },
           { text: 'Nothing useful', why: 'She knew the biggest delay.' },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s visit plan. Which line breaks the tour?',
         lines: [
-          'Ask Wanjiku to walk me through refund approvals.',
+          'Ask Ingrid to walk me through refund approvals.',
           'If she mentions a problem, explain why my idea fixes it.',
           'Ask what a better process would change for her.',
         ],

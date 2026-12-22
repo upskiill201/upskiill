@@ -24,7 +24,7 @@ import l20 from './l20';
  * Level 2 · Chapter 3 — The interview. "Tell me about yourself" (present,
  * past, future), STAR, mistakes, weaknesses, a story bank, "why us?", not
  * knowing, the day before, questions to ask, nerves, the late bus, the
- * thank-you. Ends with the Njangi Pay interview with Brenda.
+ * thank-you. Ends with the Penny Pay interview with Brenda.
  * Outline: docs/originals/get-hired-get-ahead-outline.md.
  */
 const unit: OriginalUnit = {

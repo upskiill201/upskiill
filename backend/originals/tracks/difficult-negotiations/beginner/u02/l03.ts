@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Good cop, bad cop',
-  summary: 'Joel is half in love with Ms Okafor-Lane\'s warmth. Tey explains the oldest routine in negotiation, why it works, and the one thing that makes it stop working.',
+  summary: 'Joel is half in love with Ms Osborne-Lane\'s warmth. Tey explains the oldest routine in negotiation, why it works, and the one thing that makes it stop working.',
   minutes: 12,
   outcomes: [
     'Recognise good cop / bad cop',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'One person is tough, the other kind. The kind one seems to be on your side, so their "smaller" ask feels like a gift.', replies: ['Is that what\'s happening?'] },
-        { tey: 'Maybe, maybe not. Ms Okafor-Lane may genuinely love the demo. Either way, the answer is the same: treat them as one team.', replies: ['Does the routine actually work?'] },
+        { tey: 'Maybe, maybe not. Ms Osborne-Lane may genuinely love the demo. Either way, the answer is the same: treat them as one team.', replies: ['Does the routine actually work?'] },
         { tey: 'In a study by Brodt and Tuchinsky (2000), it did help the people using it. It works best when you don\'t notice it. Once you see it, the "kind" offer is just another offer.', replies: ['So how do I use it?'] },
         { tey: 'Ask the good cop real questions: "What does success look like for your team in spring?" If she\'s genuine, she\'ll tell you what she really needs. That\'s gold either way.' },
       ],
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
         groups: ['Good cop', 'Bad cop'],
         items: [
           { text: '"I love your demo."', group: 0 },
-          { text: '"£48,000? Wow."', group: 1 },
+          { text: '"$48,000? Wow."', group: 1 },
           { text: '"I really want this to work."', group: 0 },
           { text: '"Finance won\'t go higher."', group: 1 },
         ],
@@ -54,11 +54,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'joel',
-        message: 'She said "Between us, £32,000 might fly." That\'s a gift, right?',
+        message: 'She said "Between us, $32,000 might fly." That\'s a gift, right?',
         prompt: "Tey's best reply?",
         options: [
           { text: 'It\'s an offer, still below your walk-away. Thank her, and judge it on the numbers like any other.' },
-          { text: 'Yes, grab it.', why: '£32,000 is below the £36,000 walk-away.' },
+          { text: 'Yes, grab it.', why: '$32,000 is below the $36,000 walk-away.' },
           { text: 'Tell her she\'s manipulating you.', why: 'She may be genuine; just judge the offer.' },
         ],
         answer: 0,
@@ -100,18 +100,18 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in Joel\'s plan falls for the routine?',
         lines: [
           'Thank both of them.',
-          'Ask Ms Okafor-Lane what success looks like.',
-          'Accept her £32,000 because she\'s on our side.',
+          'Ask Ms Osborne-Lane what success looks like.',
+          'Accept her $32,000 because she\'s on our side.',
           'Send options by Thursday.',
         ],
         bug: 2,
-        fix: 'Judge £32,000 against the walk-away.',
+        fix: 'Judge $32,000 against the walk-away.',
         explanation: '"She\'s on our side" is exactly the routine.',
       },
       {
         kind: 'typeAnswer',
-        prompt: '£32,000 against a £36,000 walk-away. How far short, in pounds?',
-        answers: ['4000', '4,000', '£4,000'],
+        prompt: '$32,000 against a $36,000 walk-away. How far short, in dollars?',
+        answers: ['4000', '4,000', '$4,000'],
         placeholder: 'A number',
       },
       {
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     title: 'Contrast',
     summary: 'Good cop / bad cop uses contrast: after something harsh, something less harsh feels generous. The same effect is used in sales, where a big price makes a smaller one feel like a bargain.',
   },
-  notes: 'Brodt & Tuchinsky (2000), "Working together but in opposition: An examination of the \'good-cop/bad-cop\' negotiating team tactic", OBHDP 81(2). Fictional £32,000 from the good cop.',
+  notes: 'Brodt & Tuchinsky (2000), "Working together but in opposition: An examination of the \'good-cop/bad-cop\' negotiating team tactic", OBHDP 81(2). Fictional $32,000 from the good cop.',
 };
 
 export default lesson;

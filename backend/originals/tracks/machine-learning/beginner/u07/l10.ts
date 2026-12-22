@@ -35,9 +35,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Whose question is recall?',
         options: [
-          { text: 'Bisi\'s: is each call worth it?', why: 'That\'s precision.' },
-          { text: 'Folake\'s: of the empty chairs, how many did we see coming?' },
-          { text: 'Chidi\'s: what\'s the accuracy?', why: 'That\'s the trap.' },
+          { text: 'Beth\'s: is each call worth it?', why: 'That\'s precision.' },
+          { text: 'Freya\'s: of the empty chairs, how many did we see coming?' },
+          { text: 'Cyrus\'s: what\'s the accuracy?', why: 'That\'s the trap.' },
         ],
         answer: 1,
       },
@@ -72,9 +72,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Recall is 1.0 if we flag everyone. Why not do that?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
-          { text: 'Then precision is 0.185: Bisi makes 200 calls to reach 37. Recall alone can be gamed, just like precision.' },
+          { text: 'Then precision is 0.185: Beth makes 200 calls to reach 37. Recall alone can be gamed, just like precision.' },
           { text: 'Good idea.', why: '200 calls a week is impossible.' },
           { text: 'Recall can\'t be 1.0.', why: 'It can, by flagging everyone.' },
         ],
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Bisi or Folake: whose question matters more to you, and why?',
+    prompt: 'Beth or Freya: whose question matters more to you, and why?',
     starters: ['I\'d side with...'],
   },
   notes: 'Checkpoint for Chapter 7 lessons 6-9. Week 12 v0.6 at 0.5: P 0.545, R 0.162; 0.3 flags 44. Validation 0.25: P 0.526. 23/37 = 0.622.',

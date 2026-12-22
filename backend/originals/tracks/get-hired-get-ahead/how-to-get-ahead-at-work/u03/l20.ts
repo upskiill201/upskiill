@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: 1 March',
-  summary: '1 March. The promotion meeting was yesterday. Ngozi closes the door, smiles, and slides a letter across the table: "Developer, effective 1 April." Everything from this chapter.',
+  summary: '1 March. The promotion meeting was yesterday. Naomi closes the door, smiles, and slides a letter across the table: "Developer, effective 1 April." Everything from this chapter.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use the whole promotion toolkit together', 'Handle the yes well: pay, timing, thanks', 'Finish your promotion case'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '1 March',
       beats: [
-        { speaker: 'narrator', text: '1 March, 10am. Ngozi closes the door.' },
+        { speaker: 'narrator', text: '1 March, 10am. Naomi closes the door.' },
         { speaker: 'ngozi', text: 'Your case went in exactly as you wrote it. Paul spoke for you too. Developer, effective 1 April. Congratulations.' },
         { speaker: 'clinton', text: 'Thank you. Really. Could I ask what my pay will be at the new level, and when it changes?' },
         { speaker: 'ngozi', text: 'Good question. It\'s in the letter: the Developer band, from April. And next, I want you to lead the sync-service split.' },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Reading the ladder line by line', group: 0 },
           { text: 'An empty threat to leave', group: 1 },
-          { text: 'Congratulating Amadou', group: 0 },
+          { text: 'Congratulating Amir', group: 0 },
           { text: 'Hinting about his title', group: 1 },
           { text: 'Asking Paul for a hard review', group: 0 },
         ],
@@ -87,15 +87,15 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"Not yet" in month six', 'Ask what they\'d need to see'],
           ['The recruiter\'s message', 'Compare the whole job, no empty threats'],
-          ['Amadou\'s promotion', 'Congratulate and learn'],
+          ['Amir\'s promotion', 'Congratulate and learn'],
         ],
       },
       {
         kind: 'mcq',
         prompt: 'Who spoke for Clinton in the promotion meeting?',
         options: [
-          { text: 'Ngozi, and Paul too' },
-          { text: 'Nobody', why: 'Ngozi and Paul did.' },
+          { text: 'Naomi, and Paul too' },
+          { text: 'Nobody', why: 'Naomi and Paul did.' },
           { text: 'Miracle', why: 'She\'s outside the company.' },
         ],
         answer: 0,
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does Ngozi want Clinton to lead next?',
+        prompt: 'What does Naomi want Clinton to lead next?',
         options: [
           { text: 'The app redesign', why: 'The sync-service split.' },
           { text: 'Finance', why: 'The sync-service split.' },
@@ -156,7 +156,7 @@ const lesson: OriginalLesson = {
     title: 'Your kit, piece 3',
     summary: 'Finish your promotion case. Set a date for the conversation in your calendar.',
   },
-  notes: 'Chapter Challenge. Ngozi (CastId ngozi) speaks. Outline: "comes back three months later" (month six to 1 March).',
+  notes: 'Chapter Challenge. Naomi (CastId naomi) speaks. Outline: "comes back three months later" (month six to 1 March).',
 };
 
 export default lesson;

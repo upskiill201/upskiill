@@ -546,7 +546,7 @@ export function proBillingPush(
     case 'access-ended':
       return { title: 'Your Pro has ended', body: "The card didn't go through. Update it and every course opens again." };
     case 'trial-ended':
-      return { title: "Your trial ended. You weren't charged.", body: 'Chapter 1 stays free, two lessons a day.' };
+      return { title: "Your trial ended. You weren't charged.", body: 'Your progress is saved. Pick a plan any time to carry on.' };
     case 'prepaid-ending':
       return {
         title: f.daysLeft === 1 ? 'Your Pro ends tomorrow' : `${f.daysLeft ?? 3} days left on your Pro`,

@@ -1,5 +1,5 @@
 import { BaseEmailData, RenderedEmail } from '../../types';
-import { ctaButton, paragraph, renderLayout, safeName, smallMuted, teySays, teySignOff } from '../shared';
+import { ctaButton, iconList, paragraph, pathList, renderEmail, safeName, smallMuted } from '../shared';
 
 export interface ReachData extends BaseEmailData {
   /** They installed the app but notifications are off. */
@@ -20,32 +20,38 @@ export interface ReachData extends BaseEmailData {
  */
 export function renderReachEmail(data: ReachData): RenderedEmail {
   const name = safeName(data.firstName);
-  const layout = (subject: string, preheader: string, bodyHtml: string) => ({
-    subject,
-    html: renderLayout({
-      bodyHtml,
+  const layout = (subject: string, preheader: string, headline: string, bodyHtml: string) =>
+    renderEmail({
+      subject,
       preheader,
+      scene: 'phone',
+      headline,
+      bodyHtml,
       unsubscribeUrl: data.unsubscribeUrl,
       preferencesUrl: data.preferencesUrl,
-    }),
-  });
+    });
 
+  // Blocked can only be undone in the phone's own settings; anyone else just
+  // follows the walkthrough behind the button.
   const howTo = data.blocked
-    ? paragraph(
-        'Your browser has notifications for Teyro blocked. Open your phone’s settings, allow notifications for Teyro, then turn reminders on in Teyro’s Settings.',
-      )
-    : paragraph('It takes 20 seconds: add Teyro to your Home Screen, open it, and tap “Turn on reminders”.');
+    ? iconList([
+        {
+          icon: 'mute',
+          title: 'Notifications are blocked',
+          text: 'Open your phone’s settings, allow notifications for Teyro, then turn reminders on in Teyro’s Settings.',
+        },
+      ])
+    : pathList(data.installed ? ['Open Teyro', 'Tap “Turn on reminders”'] : ['Add Teyro to your Home Screen', 'Open it', 'Tap “Turn on reminders”'], '20 seconds. I timed it.');
 
   if (data.installed) {
     return layout(
       'You installed me, then muted me?',
       'I live on your Home Screen and I can’t say a word.',
+      `${name}, you muted me?`,
       `
-      ${teySays(`${name}, I live on your Home Screen now.`)}
-      ${paragraph('Which is lovely. Except notifications are off, so I just sit there. Silently. Watching your streak wobble.')}
+      ${paragraph('I live on your Home Screen now, which is lovely. Except notifications are off, so I just sit there. Silently. Watching your streak wobble.')}
       ${howTo}
       ${ctaButton('Turn on reminders', data.setupUrl)}
-      ${teySignOff()}
     `,
     );
   }
@@ -59,7 +65,7 @@ export function renderReachEmail(data: ReachData): RenderedEmail {
     },
     {
       subject: 'Put me on your Home Screen',
-      pre: 'Teyro works best as an app. It’s free and it’s 20 seconds.',
+      pre: 'Teyro works best as an app, and it takes 20 seconds.',
       head: `Hi ${name}. Small favour?`,
       body: 'Add Teyro to your Home Screen. You get one-tap lessons, and I get to nudge you before your streak runs out. Everybody wins. Mostly you.',
     },
@@ -74,13 +80,12 @@ export function renderReachEmail(data: ReachData): RenderedEmail {
   return layout(
     v.subject,
     v.pre,
+    v.head,
     `
-    ${teySays(v.head)}
     ${paragraph(v.body)}
     ${howTo}
-    ${ctaButton('Install Teyro + turn on reminders', data.setupUrl)}
+    ${ctaButton('Install Teyro', data.setupUrl)}
     ${smallMuted('On iPhone, reminders only work from the installed app. That’s Apple’s rule, not mine.')}
-    ${teySignOff()}
   `,
   );
 }

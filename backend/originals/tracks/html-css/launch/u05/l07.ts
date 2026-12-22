@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'The first website was one page',
-  summary: 'Kofi is nervous that v2.0 isn\'t "finished". Miracle tells him about the very first website, and why people who build things for a living say "ship it".',
+  summary: 'Niko is nervous that v2.0 isn\'t "finished". Miracle tells him about the very first website, and why people who build things for a living say "ship it".',
   minutes: 12,
   outcomes: ['Describe the first website and how simple it was', 'Explain "release early, release often"', 'Explain what it means to ship'],
   learn: [
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put the events in order.',
-        lines: ['The first website goes online at CERN', '"Release early, release often" is written', 'CERN rebuilds the first website', 'Mensah Beats v2.0 launches'],
+        lines: ['The first website goes online at CERN', '"Release early, release often" is written', 'CERN rebuilds the first website', 'Mendes Beats v2.0 launches'],
       },
       {
         kind: 'matchPairs',

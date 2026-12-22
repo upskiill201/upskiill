@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
       title: 'Use the tools yourself',
       caption: 'The same three tools the agent uses.',
       code: START + '\nprint(project.ls())\nprint(project.read("board/rules.py"))\nprint(run_tests(project))\n',
-      challenge: 'Read README.md. Which file belongs to Zanele?',
+      challenge: 'Read README.md. Which file belongs to Yuna?',
     },
   ],
   apply: {

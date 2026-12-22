@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Numbers and words',
-  summary: '5 weeks to Kamau. Zanele asks pandas for the longest delivery. It answers in a blink: 495 km. Then she tries the same on the driver column and gets "Wanjiru", which makes no sense, until she learns that every column has a type.',
+  summary: '5 weeks to Berg. Yuna asks pandas for the longest delivery. It answers in a blink: 495 km. Then she tries the same on the driver column and gets "Whitney", which makes no sense, until she learns that every column has a type.',
   minutes: 11,
   outcomes: [
     'Check each column\'s type with dtypes',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>The type decides what makes sense. On a number column, <code>max()</code> is the biggest number: <code>df["distance_km"].max()</code> is 495. On a text column, <code>max()</code> is just the last word in alphabetical order. "Wanjiru" isn\'t the "most" driver; W just comes last.</p>',
+      html: '<p>The type decides what makes sense. On a number column, <code>max()</code> is the biggest number: <code>df["distance_km"].max()</code> is 495. On a text column, <code>max()</code> is just the last word in alphabetical order. "Whitney" isn\'t the "most" driver; W just comes last.</p>',
     },
     {
       kind: 'tryIt',
@@ -58,10 +58,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'df["driver"].max() gives "Wanjiru". What does that mean?',
+        prompt: 'df["driver"].max() gives "Whitney". What does that mean?',
         options: [
-          { text: 'Wanjiru did the most deliveries', why: 'That would be value_counts().' },
-          { text: 'Wanjiru is the worst driver', why: 'It says nothing about lateness.' },
+          { text: 'Whitney did the most deliveries', why: 'That would be value_counts().' },
+          { text: 'Whitney is the worst driver', why: 'It says nothing about lateness.' },
           { text: 'Nothing useful: W is last in the alphabet' },
         ],
         answer: 2,
@@ -99,10 +99,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line won\'t tell Zanele anything useful?',
+        prompt: 'Which line won\'t tell Yuna anything useful?',
         lines: ['print(df["distance_km"].max())', 'print(df["city"].max())', 'print(df["actual_days"].min())'],
         bug: 1,
-        explanation: 'city is text, so max() is just the last city alphabetically (Voi). It runs, but it means nothing.',
+        explanation: 'city is text, so max() is just the last city alphabetically (Wawa). It runs, but it means nothing.',
         language: 'python',
       },
       {
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'felix',
         message: 'Why do you care what type a column is? A number\'s a number.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'I don\'t, really.', why: 'She should: types decide what the maths means.' },
           { text: 'Not to pandas. If "161 km" sneaks in, the whole column becomes text and max() stops meaning anything.' },

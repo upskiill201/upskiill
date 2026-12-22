@@ -7,7 +7,7 @@ const GRID = CV_BASE + V8 + 'grid = GridSearchCV(v8, {"logisticregression__C": [
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Reading a tuning result',
-  summary: 'GridSearchCV hands back a table: averages, spreads and ranks for every setting. Folake wants to know if "rank 1" means anything. Tey reads it with her.',
+  summary: 'GridSearchCV hands back a table: averages, spreads and ranks for every setting. Freya wants to know if "rank 1" means anything. Tey reads it with her.',
   minutes: 12,
   outcomes: [
     'Read cv_results_: mean, spread and rank',
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So tuning was pointless?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Not pointless: we learned C hardly matters, so nobody needs to fiddle with it again, and the slightly simpler setting is safe to use.' },
           { text: 'Yes, a waste.', why: 'It answered a question.' },

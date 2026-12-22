@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'The slideshow that never stops',
-  summary: 'Kofi builds a strip of covers that slides sideways across the top of the page, forever, like a shop window display. Ama tries to read the beat names as they slide past. She can\'t. Choose what happens to the strip.',
+  summary: 'Niko builds a strip of covers that slides sideways across the top of the page, forever, like a shop window display. Zoe tries to read the beat names as they slide past. She can\'t. Choose what happens to the strip.',
   minutes: 11,
   outcomes: ['Explain the five-second rule for moving content', 'Use animation-play-state to pause on hover and focus', 'Choose still layouts over endless motion'],
   learn: [
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Too fast to read',
       beats: [
         { speaker: 'narrator', text: 'Covers glide from right to left across the top of the page, on a loop that never ends.' },
-        { speaker: 'ama', text: 'I wanted to tap Harmattan Morning but it went away.' },
+        { speaker: 'ama', text: 'I wanted to tap Misty Morning but it went away.' },
         { speaker: 'miracle', text: 'There\'s a rule for this: if something moves on its own for more than five seconds, people need a way to pause or stop it.' },
         { speaker: 'tey', text: 'And often the best answer is simply not to make it move.' },
       ],
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Replace it with the still cover gallery, newest first. If any strip stays, it pauses when people point at it or tab into it, and stops for reduced motion.',
-            outcome: 'Ama taps Harmattan Morning first time. Nothing on the page moves unless it helps.',
+            outcome: 'Zoe taps Misty Morning first time. Nothing on the page moves unless it helps.',
             best: true,
           },
           {
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Pause when you point',
       caption: 'The strip slides slowly, but freezes while you point at it (and while a link inside it has keyboard focus). For reduced motion, it doesn\'t move at all.',
-      code: '<style>\n  body { margin: 0; background-color: #14213D; font-family: Verdana, sans-serif; overflow-x: hidden; }\n  .strip { display: flex; gap: 8px; width: max-content; animation: slide 20s linear infinite; }\n  .strip img { width: 100px; height: auto; border-radius: 6px; }\n  .strip:hover, .strip:focus-within { animation-play-state: paused; }\n  @keyframes slide { to { transform: translateX(-50%); } }\n  @media (prefers-reduced-motion: reduce) { .strip { animation: none; } }\n</style>\n<section class="strip">\n  <img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400"><img src="cover-2.png" alt="Harmattan Morning cover" width="400" height="400"><img src="cover-3.png" alt="Night Bus to Kumasi cover" width="400" height="400"><img src="cover-1.png" alt="Sunrise in Osu cover" width="400" height="400"><img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400"><img src="cover-3.png" alt="Kente Code cover" width="400" height="400">\n</section>\n',
+      code: '<style>\n  body { margin: 0; background-color: #14213D; font-family: Verdana, sans-serif; overflow-x: hidden; }\n  .strip { display: flex; gap: 8px; width: max-content; animation: slide 20s linear infinite; }\n  .strip img { width: 100px; height: auto; border-radius: 6px; }\n  .strip:hover, .strip:focus-within { animation-play-state: paused; }\n  @keyframes slide { to { transform: translateX(-50%); } }\n  @media (prefers-reduced-motion: reduce) { .strip { animation: none; } }\n</style>\n<section class="strip">\n  <img src="cover-1.png" alt="Rain on Zinc cover" width="400" height="400"><img src="cover-2.png" alt="Misty Morning cover" width="400" height="400"><img src="cover-3.png" alt="Night Bus to Boulder cover" width="400" height="400"><img src="cover-1.png" alt="Sunrise in Rio cover" width="400" height="400"><img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400"><img src="cover-3.png" alt="Silk Code cover" width="400" height="400">\n</section>\n',
       challenge: 'Delete the :hover/:focus-within rule. Can you still read a cover as it moves?',
     },
     {
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each choice to what happened.',
         pairs: [
-          ['A still gallery', 'Ama taps first time'],
+          ['A still gallery', 'Zoe taps first time'],
           ['Slower, but endless', 'Still hard to tap'],
           ['Faster', 'Nobody can read it'],
         ],

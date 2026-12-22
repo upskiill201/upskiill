@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Swapping values',
-  summary: 'Tunde needs the pot early for his sister\'s wedding. Bisi agrees to swap months with him. Ada swaps the two variables, and both of them end up as Bisi.',
+  summary: 'Timur needs the pot early for his sister\'s wedding. Beth agrees to swap months with him. Ada swaps the two variables, and both of them end up as Beth.',
   minutes: 11,
   outcomes: [
     'See why a = b then b = a loses a value',
@@ -15,45 +15,45 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Ada has this_month = "Bisi" and next_month = "Tunde". They want to swap. Her first try: this_month = next_month, then next_month = this_month.', replies: ['Why are both Tunde?'] },
-        { tey: 'The first line puts "Tunde" in this_month, and "Bisi" is gone. By the second line, this_month already says "Tunde", so next_month gets "Tunde" too. One value got overwritten before it was saved.', replies: ['How do I save it?'] },
-        { tey: 'With a spare box. temp = this_month keeps "Bisi" safe. Then this_month = next_month, then next_month = temp. Three lines, nothing lost.', replies: ['Is there a shortcut?'] },
+        { tey: 'Ada has this_month = "Beth" and next_month = "Timur". They want to swap. Her first try: this_month = next_month, then next_month = this_month.', replies: ['Why are both Timur?'] },
+        { tey: 'The first line puts "Timur" in this_month, and "Beth" is gone. By the second line, this_month already says "Timur", so next_month gets "Timur" too. One value got overwritten before it was saved.', replies: ['How do I save it?'] },
+        { tey: 'With a spare box. temp = this_month keeps "Beth" safe. Then this_month = next_month, then next_month = temp. Three lines, nothing lost.', replies: ['Is there a shortcut?'] },
         { tey: 'Python has a neat one: this_month, next_month = next_month, this_month. Python reads both values on the right first, then stores them on the left. One line, no temp.' },
       ],
     },
     {
       kind: 'tryIt',
-      title: 'Tunde and Bisi swap',
+      title: 'Timur and Beth swap',
       caption: 'Run it. Then try swapping back with the same line.',
-      code: 'this_month = "Bisi"\nnext_month = "Tunde"\n\nthis_month, next_month = next_month, this_month\n\nprint(f"This month: {this_month}")\nprint(f"Next month: {next_month}")\n',
+      code: 'this_month = "Beth"\nnext_month = "Timur"\n\nthis_month, next_month = next_month, this_month\n\nprint(f"This month: {this_month}")\nprint(f"Next month: {next_month}")\n',
       challenge: 'Swap them with a temp variable instead, in three lines.',
     },
   ],
   apply: {
-    scenario: 'Tunde and Bisi swap months.',
+    scenario: 'Timur and Beth swap months.',
     items: [
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'a = "Bisi"\nb = "Tunde"\na = b\nb = a\nprint(a, b)',
+        code: 'a = "Beth"\nb = "Timur"\na = b\nb = a\nprint(a, b)',
         language: 'python',
         options: [
-          { text: 'Tunde Bisi', why: '"Bisi" was overwritten on the third line, before it was saved.' },
-          { text: 'Tunde Tunde' },
-          { text: 'Bisi Bisi', why: 'a = b happens first, so both end up as Tunde.' },
+          { text: 'Timur Beth', why: '"Beth" was overwritten on the third line, before it was saved.' },
+          { text: 'Timur Timur' },
+          { text: 'Beth Beth', why: 'a = b happens first, so both end up as Timur.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
         prompt: 'Swap this_month and next_month in one line, then print them',
-        starter: 'this_month = "Bisi"\nnext_month = "Tunde"\n# Swap them\n\nprint(this_month, next_month)\n',
-        solution: 'this_month = "Bisi"\nnext_month = "Tunde"\nthis_month, next_month = next_month, this_month\nprint(this_month, next_month)\n',
+        starter: 'this_month = "Beth"\nnext_month = "Timur"\n# Swap them\n\nprint(this_month, next_month)\n',
+        solution: 'this_month = "Beth"\nnext_month = "Timur"\nthis_month, next_month = next_month, this_month\nprint(this_month, next_month)\n',
         hint: 'this_month, next_month = next_month, this_month',
         checks: [
-          { message: 'Print Tunde Bisi', outputEquals: 'Tunde Bisi' },
-          { message: 'this_month is Tunde', expr: 'this_month == "Tunde"' },
+          { message: 'Print Timur Beth', outputEquals: 'Timur Beth' },
+          { message: 'this_month is Timur', expr: 'this_month == "Timur"' },
         ],
       },
       {
@@ -73,22 +73,22 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Swap with a temp variable, in three lines',
-        starter: 'this_month = "Bisi"\nnext_month = "Tunde"\n# Use temp to swap\n\nprint(this_month, next_month)\n',
-        solution: 'this_month = "Bisi"\nnext_month = "Tunde"\ntemp = this_month\nthis_month = next_month\nnext_month = temp\nprint(this_month, next_month)\n',
+        starter: 'this_month = "Beth"\nnext_month = "Timur"\n# Use temp to swap\n\nprint(this_month, next_month)\n',
+        solution: 'this_month = "Beth"\nnext_month = "Timur"\ntemp = this_month\nthis_month = next_month\nnext_month = temp\nprint(this_month, next_month)\n',
         hint: 'temp = this_month, then this_month = next_month, then next_month = temp.',
         checks: [
-          { message: 'Print Tunde Bisi', outputEquals: 'Tunde Bisi' },
+          { message: 'Print Timur Beth', outputEquals: 'Timur Beth' },
           { message: 'Use a temp variable', codeIncludes: 'temp' },
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'This swap loses Bisi. Which line should come first?',
+        prompt: 'This swap loses Beth. Which line should come first?',
         language: 'python',
         lines: ['this_month = next_month', 'temp = this_month', 'next_month = temp'],
         bug: 1,
         fix: 'Move temp = this_month to the top',
-        explanation: 'Save the value before overwriting it. Here temp copies "Tunde", because this_month was already changed.',
+        explanation: 'Save the value before overwriting it. Here temp copies "Timur", because this_month was already changed.',
       },
       {
         kind: 'sortGroups',

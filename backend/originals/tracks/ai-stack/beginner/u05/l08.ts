@@ -3,7 +3,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 8 — What a vector database does. */
 
 const BUILD =
-  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_rupees"]), in_stock=int(r["in_stock"]), occasion=r["occasion"])\n';
+  'import csv\nfrom teyro_ai import VectorStore\n\nstore = VectorStore()\nfor r in csv.DictReader(open("rao_products.csv")):\n    store.add(r["product_id"], r["name"] + ". " + r["description"],\n              price=int(r["price_usd"]), in_stock=int(r["in_stock"]), occasion=r["occasion"])\n';
 
 const lesson: OriginalLesson = {
   key: 'l08',
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A new product',
       caption: 'Add one, then find it.',
-      code: BUILD + '\nstore.add("P999", "Gold zari sherwani. Gold zari sherwani for men, for weddings and receptions",\n          price=12999, in_stock=1, occasion="wedding")\nprint(len(store), "products")\nfor hit in store.search("gold zari sherwani", k=3):\n    print(hit["id"], hit["score"])\n',
+      code: BUILD + '\nstore.add("P999", "Gold zari sherwani. Gold zari sherwani for men, for weddings and receptions",\n          price=389, in_stock=1, occasion="wedding")\nprint(len(store), "products")\nfor hit in store.search("gold zari sherwani", k=3):\n    print(hit["id"], hit["score"])\n',
       challenge: 'Search "gold sherwani" instead. Is P999 still first?',
     },
   ],
@@ -40,8 +40,8 @@ const lesson: OriginalLesson = {
         kind: 'writeCode',
         prompt: 'Add P999 (text below) to the store, then print the id of the top hit for "gold zari sherwani"',
         starter: BUILD + '\ntext = "Gold zari sherwani. Gold zari sherwani for men, for weddings and receptions"\n',
-        solution: BUILD + '\ntext = "Gold zari sherwani. Gold zari sherwani for men, for weddings and receptions"\nstore.add("P999", text, price=12999, in_stock=1, occasion="wedding")\nprint(store.search("gold zari sherwani", k=1)[0]["id"])\n',
-        hint: 'store.add("P999", text, price=12999, in_stock=1, occasion="wedding")',
+        solution: BUILD + '\ntext = "Gold zari sherwani. Gold zari sherwani for men, for weddings and receptions"\nstore.add("P999", text, price=389, in_stock=1, occasion="wedding")\nprint(store.search("gold zari sherwani", k=1)[0]["id"])\n',
+        hint: 'store.add("P999", text, price=389, in_stock=1, occasion="wedding")',
         checks: [{ message: 'Print P999', outputEquals: 'P999' }],
       },
       {
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'The store holds 120 products. What does this print?',
-        code: 'store.add("P999", "Gold zari sherwani", price=12999)\nprint(len(store))',
+        code: 'store.add("P999", "Gold zari sherwani", price=389)\nprint(len(store))',
         language: 'python',
         options: [
           { text: '121' },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         kind: 'writeCode',
         prompt: 'Add P999 to the store and print the new number of products',
         starter: BUILD,
-        solution: BUILD + 'store.add("P999", "Gold zari sherwani. Gold zari sherwani for men, for weddings and receptions", price=12999, in_stock=1, occasion="wedding")\nprint(len(store))\n',
+        solution: BUILD + 'store.add("P999", "Gold zari sherwani. Gold zari sherwani for men, for weddings and receptions", price=389, in_stock=1, occasion="wedding")\nprint(len(store))\n',
         hint: 'store.add(...) then len(store)',
         checks: [{ message: 'Print 121', outputEquals: '121' }],
       },

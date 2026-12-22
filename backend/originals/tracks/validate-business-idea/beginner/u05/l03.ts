@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       turns: [
         { tey: 'Take the twelve students from weekend one. How many booked again in weekends two or three?', replies: ['Eight?'] },
         { tey: 'Eight. That\'s 8 out of 12, about two-thirds. For a brand-new service run on a bicycle, that\'s a strong sign. Curiosity gets a first order; only a solved problem gets a second.', replies: ['And the other four?'] },
-        { tey: 'Clinton asked. Two went home for the holidays. One said the late bag on weekend one put her off. One said 1,500 FCFA a week is too much at the end of the month.', replies: ['What does he do with that?'] },
+        { tey: 'Clinton asked. Two went home for the holidays. One said the late bag on weekend one put her off. One said $15 a week is too much at the end of the month.', replies: ['What does he do with that?'] },
         { tey: 'Two reasons he can act on: on-time returns, and a price question. Two he can\'t, and shouldn\'t worry about. That\'s how you read people who don\'t come back.' },
       ],
     },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'The late bag put her off', group: 0 },
           { text: 'Went home for the holidays', group: 1 },
-          { text: '1,500 FCFA a week is too much', group: 0 },
+          { text: '$15 a week is too much', group: 0 },
         ],
       },
       {

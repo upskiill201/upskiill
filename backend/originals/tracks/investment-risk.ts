@@ -9,7 +9,7 @@ import u05 from './investment-risk/beginner/u05';
  * How to Understand Investment Risk — storyline "Arjun's Windfall".
  * A SHORT Original (5 chapters × 10 lessons) in the Personal Finance set.
  * Arjun (freelance developer, Bengaluru; after Arjun's Big Contract). The
- * Harlow & Finch contract leaves him ₹12 lakh after paying Kavya and Joel and
+ * Harlow & Finch contract leaves him $12,000 after paying Kavya and Joel and
  * setting tax aside. Cousin Vikram (narrated) swears by options trading, his
  * uncle (narrated) wants land near Mysuru, a WhatsApp group promises "3% a
  * month guaranteed", and Kavya says "put it all in crypto". Grace is his
@@ -18,10 +18,10 @@ import u05 from './investment-risk/beginner/u05';
  * (playbook §9). Growth and fall examples use stated example numbers.
  *
  * Running numbers:
- * - Windfall ₹12,00,000 (₹12 lakh). Existing savings ₹1,50,000.
- * - Monthly costs ₹60,000 (rent ₹22,000 in Indiranagar). Freelance income
- *   uneven: ₹80,000 to ₹2,50,000 a month.
- * - Amma and Appa in Mysuru; Appa retired, small pension.
+ * - Windfall $12,000 ($12,000). Existing savings $1,500.
+ * - Monthly costs $600 (rent $220 in Indiranagar). Freelance income
+ *   uneven: $800 to $2,500 a month.
+ * - Anna and Appa in Mysuru; Appa retired, small pension.
  * Outline: docs/originals/money-track-outline.md (Part 2, course 6).
  */
 const track: OriginalTrackDef = {
@@ -37,11 +37,11 @@ const track: OriginalTrackDef = {
       slug: 'how-to-understand-investment-risk',
       title: 'How to Understand Investment Risk',
       thumbnailUrl: '/originals/how-to-understand-investment-risk.jpg',
-      subtitle: 'Arjun\'s Windfall: ₹12 lakh, five loud opinions, and one calm plan',
+      subtitle: 'Arjun\'s Windfall: $12,000, five loud opinions, and one calm plan',
       shortDescription:
         'Everyone has a tip. Few people can explain risk. Learn what risk really means, the kinds that catch people out, how your time horizon changes everything, why spreading money out works, and how to spot "guaranteed" offers before they cost you.',
       description:
-        "Arjun just finished the biggest contract of his life. After paying his team and setting tax aside, ₹12 lakh is sitting in his account, more money than he has ever had. Within a week, everyone has a plan for it: his cousin's options trading, his uncle's plot of land, Kavya's crypto, and a WhatsApp group promising 3% a month, guaranteed. Arjun writes code for a living, so he decides to do what he does with any system: understand how it can fail before he trusts it. Follow him as he learns what risk really is, maps every kind of it, matches money to time, spreads it out, and learns to say no to offers that are too good to be true. No tips, no products: just how risk works, explained simply.",
+        "Arjun just finished the biggest contract of his life. After paying his team and setting tax aside, $12,000 is sitting in his account, more money than he has ever had. Within a week, everyone has a plan for it: his cousin's options trading, his uncle's plot of land, Kavya's crypto, and a WhatsApp group promising 3% a month, guaranteed. Arjun writes code for a living, so he decides to do what he does with any system: understand how it can fail before he trusts it. Follow him as he learns what risk really is, maps every kind of it, matches money to time, spreads it out, and learns to say no to offers that are too good to be true. No tips, no products: just how risk works, explained simply.",
       startingPoint:
         'You have some money, or will soon, and want to understand risk before investing any of it. No investing knowledge needed.',
       endOutcome: 'Judge any investment by its risks, match money to your goals and time, spread risk sensibly, and walk away from offers that are too good to be true.',

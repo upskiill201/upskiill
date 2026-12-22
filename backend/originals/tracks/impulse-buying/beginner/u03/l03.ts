@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 3. Step-by-step: anchors, "was GH₵1,600". */
+/** Chapter 3 · Lesson 3. Step-by-step: anchors, "was $1,600". */
 const lesson: OriginalLesson = {
   key: 'l03',
-  title: 'Was GH₵1,600, now GH₵480',
-  summary: 'Mum shows Kofi how a first number sticks in a buyer\'s head, and why the boots\' "was GH₵1,600" made GH₵480 feel like a steal. Step by step, here\'s how anchoring works and how to drop the anchor.',
+  title: 'Was $1,600, now $480',
+  summary: 'Mum shows Niko how a first number sticks in a buyer\'s head, and why the boots\' "was $1,600" made $480 feel like a steal. Step by step, here\'s how anchoring works and how to drop the anchor.',
   minutes: 11,
   outcomes: [
     'Explain anchoring in plain words',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'How an anchor works, and how to drop it',
       steps: [
         { title: '1. The first number sticks', body: 'In a famous experiment, people\'s guesses about a number were pulled towards a random number they\'d just seen (Tversky and Kahneman, 1974). The first number you see becomes the "anchor" everything else is judged against.' },
-        { title: '2. Sellers choose the anchor', body: '"Was GH₵1,600" makes GH₵480 feel tiny. At Makola, Mum hears traders open with a high price so the "discount" feels generous. A first price is often a starting point, not the value.' },
+        { title: '2. Sellers choose the anchor', body: '"Was $1,600" makes $480 feel tiny. At Union Market, Mum hears traders open with a high price so the "discount" feels generous. A first price is often a starting point, not the value.' },
         { title: '3. Notice the anchor', body: 'Any "was", "RRP", "normally" or crossed-out price is an anchor. So is the first price someone says in a haggle.' },
-        { title: '4. Ask: says who?', body: 'Was it ever really GH₵1,600? Did anyone pay that? Often the "was" price was briefly set, or never charged at all.' },
-        { title: '5. Find your own anchor', body: 'Check what the same item costs at two or three other places. Kofi: GH₵420 to GH₵520 in Adum. That\'s the real anchor.' },
-        { title: '6. Judge against the real price', body: 'GH₵480 against GH₵1,600 is "70% off". GH₵480 against GH₵420 to GH₵520 is "a normal price". Same number, different story.' },
+        { title: '4. Ask: says who?', body: 'Was it ever really $1,600? Did anyone pay that? Often the "was" price was briefly set, or never charged at all.' },
+        { title: '5. Find your own anchor', body: 'Check what the same item costs at two or three other places. Niko: $420 to $520 in Downtown. That\'s the real anchor.' },
+        { title: '6. Judge against the real price', body: '$480 against $1,600 is "70% off". $480 against $420 to $520 is "a normal price". Same number, different story.' },
       ],
     },
     {
@@ -53,21 +53,21 @@ const lesson: OriginalLesson = {
         prompt: 'Anchor or real price information?',
         groups: ['Anchor', 'Real price information'],
         items: [
-          { text: '"Was GH₵1,600"', group: 0 },
-          { text: 'Three shops selling it for GH₵420 to GH₵520', group: 1 },
-          { text: '"RRP GH₵900"', group: 0 },
+          { text: '"Was $1,600"', group: 0 },
+          { text: 'Three shops selling it for $420 to $520', group: 1 },
+          { text: '"RRP $900"', group: 0 },
           { text: 'What you paid for the same thing last month', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵480 compared with the "was" price of GH₵1,600. What percent off does that claim? (Round to the nearest whole number.)',
+        prompt: '$480 compared with the "was" price of $1,600. What percent off does that claim? (Round to the nearest whole number.)',
         answers: ['70', '70%', '70 percent'],
         placeholder: 'A percent',
       },
       {
         kind: 'mcq',
-        prompt: 'Against real prices of GH₵420 to GH₵520, what was GH₵480?',
+        prompt: 'Against real prices of $420 to $520, what was $480?',
         options: [
           { text: 'A normal price, not a bargain' },
           { text: 'An amazing 70% off', why: 'Only against the made-up anchor.' },
@@ -78,12 +78,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'Mum, a trader just asked GH₵300 for this bag. Should I offer GH₵250?',
+        message: 'Mum, a trader just asked $300 for this bag. Should I offer $250?',
         prompt: 'What would Mum say?',
         options: [
-          { text: 'Yes, GH₵250 is a big discount.', why: 'Only against her anchor.' },
-          { text: 'Pay GH₵300; it\'s polite.', why: 'Opening prices in markets are made to be negotiated.' },
-          { text: 'GH₵300 is just where she started. Ask two other stalls first. If they say GH₵150, GH₵250 is no deal at all.' },
+          { text: 'Yes, $250 is a big discount.', why: 'Only against her anchor.' },
+          { text: 'Pay $300; it\'s polite.', why: 'Opening prices in markets are made to be negotiated.' },
+          { text: '$300 is just where she started. Ask two other stalls first. If they say $150, $250 is no deal at all.' },
         ],
         answer: 2,
       },
@@ -96,14 +96,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which thought is the anchor working on Kofi?',
+        prompt: 'Which thought is the anchor working on Niko?',
         lines: [
-          'This speaker is GH₵350.',
-          'It says "was GH₵900", so GH₵350 must be a great deal.',
+          'This speaker is $350.',
+          'It says "was $900", so $350 must be a great deal.',
           'Let me check two other shops first.',
         ],
         bug: 1,
-        fix: 'GH₵350 is a good deal only if other shops charge more.',
+        fix: '$350 is a good deal only if other shops charge more.',
         explanation: 'The "was" price is the seller\'s anchor. The real test is other prices.',
       },
       {
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Crossed-out price', 'Online sales page'],
           ['A high opening price', 'Market haggling'],
-          ['"Normally GH₵200"', 'Shop sign'],
+          ['"Normally $200"', 'Shop sign'],
         ],
       },
       {

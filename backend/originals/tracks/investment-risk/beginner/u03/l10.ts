@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The screenshot',
       beats: [
-        { speaker: 'joel', text: 'Wedding in 18 months. My parents\' house in Kochi in about 8 years. And retirement, someday. I have ₹3 lakh.' },
+        { speaker: 'joel', text: 'Wedding in 18 months. My parents\' house in Kochi in about 8 years. And retirement, someday. I have $3,000.' },
         { speaker: 'arjun', text: 'Goal, date, amount, risk. Let\'s fill the table.' },
         { speaker: 'narrator', text: 'Later, Vikram: a screenshot of one stock, a tech company, up 60%. "All my long-term money. You\'re still in savings?"' },
         { speaker: 'arjun', text: 'My long-term pot can take risk. But all of it in one company? There must be a better way to spread it.' },
@@ -22,18 +22,18 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter 3 challenge: Joel, 26. ₹3,00,000 from the contract plus ₹40,000 savings. Costs ₹30,000 a month. Contract work is steady for now. Goals: wedding in 18 months (₹1,50,000), parents\' house in about 8 years, retirement.',
+    scenario: 'Chapter 3 challenge: Joel, 26. $3,000 from the contract plus $400 savings. Costs $300 a month. Contract work is steady for now. Goals: wedding in 18 months ($1,500), parents\' house in about 8 years, retirement.',
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Joel\'s total money: ₹3,00,000 + ₹40,000?',
-        answers: ['340000', '3,40,000', '340,000', '₹3,40,000'],
+        prompt: 'Joel\'s total money: $3,000 + $400?',
+        answers: ['3400', '3,400', '$3,400'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A four-month emergency fund at ₹30,000 a month. How much?',
-        answers: ['120000', '1,20,000', '120,000', '₹1,20,000'],
+        prompt: 'A four-month emergency fund at $300 a month. How much?',
+        answers: ['1200', '1,200', '$1,200'],
         placeholder: 'A number',
       },
       {
@@ -48,11 +48,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'After the emergency fund (₹1,20,000) and wedding (₹1,50,000), how much is left for the longer pots?',
+        prompt: 'After the emergency fund ($1,200) and wedding ($1,500), how much is left for the longer pots?',
         options: [
-          { text: '₹1,90,000', why: '3,40,000 − 1,20,000 − 1,50,000 = 70,000.' },
-          { text: '₹70,000' },
-          { text: '₹3,40,000', why: 'Subtract the first two pots.' },
+          { text: '$1,900', why: '3,400 − 1,200 − 1,500 = 700.' },
+          { text: '$700' },
+          { text: '$3,400', why: 'Subtract the first two pots.' },
         ],
         answer: 1,
       },
@@ -89,8 +89,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Joel\'s draft table. Which row is wrong?',
         lines: [
-          'Emergency fund: ₹1,20,000, safe.',
-          'Wedding: ₹1,50,000, safe.',
+          'Emergency fund: $1,200, safe.',
+          'Wedding: $1,500, safe.',
           'Parents\' house: 8 years, all safe forever, never growing.',
         ],
         bug: 2,

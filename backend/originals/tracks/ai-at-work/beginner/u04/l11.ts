@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         prompt: 'Fine, or fix before sending?',
         groups: ['Fine', 'Fix'],
         items: [
-          { text: '"See you at 3pm Lagos time (2pm Accra)"', group: 0 },
+          { text: '"See you at 3pm Boston time (2pm Kingston)"', group: 0 },
           { text: '"Dear [Client Name]"', group: 1 },
           { text: '"We guarantee 100% uptime"', group: 1 },
           { text: '"Thanks for your patience"', group: 0 },
@@ -110,10 +110,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which time zone line is safest for a Lagos–Accra call?',
+        prompt: 'Which time zone line is safest for a Boston–Kingston call?',
         options: [
-          { text: '"3pm Lagos time (2pm Accra)"' },
-          { text: '"3pm"', why: 'Lagos and Accra are an hour apart.' },
+          { text: '"3pm Boston time (2pm Kingston)"' },
+          { text: '"3pm"', why: 'Boston and Kingston are an hour apart.' },
           { text: '"Afternoon-ish"', why: 'Too vague.' },
         ],
         answer: 0,
@@ -152,7 +152,7 @@ const lesson: OriginalLesson = {
     starters: ['I skip...', 'From now on...'],
   },
   deepen: { title: 'Try it today', summary: 'Before your next AI-assisted email, run the six checks. Note what you caught.' },
-  notes: 'Lagos (WAT, UTC+1) is one hour ahead of Accra (GMT, UTC+0). Carmen is Lucía\'s boss (CAST.md).',
+  notes: 'In summer Boston (UTC-4) is one hour ahead of Kingston (UTC-5). Carmen is Lucía\'s boss (CAST.md).',
 };
 
 export default lesson;

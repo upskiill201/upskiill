@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 5 · Lesson 3. Story: Brian plays Kamau. Testing an explanation by its predictions: Thursday afternoons, extra days. */
+/** Chapter 5 · Lesson 3. Story: Brian plays Berg. Testing an explanation by its predictions: Thursday afternoons, extra days. */
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Try to break it',
-  summary: 'Kamau week. Brian plays Kamau in a practice run: "Prove it\'s the weekend hold. Not a coincidence." Zanele doesn\'t defend her idea. She tries to break it. If it\'s really the weekend wait, three other things must also be true.',
+  summary: 'Berg week. Brian plays Berg in a practice run: "Prove it\'s the weekend hold. Not a coincidence." Yuna doesn\'t defend her idea. She tries to break it. If it\'s really the weekend wait, three other things must also be true.',
   minutes: 12,
   outcomes: [
     'Turn an explanation into predictions you can check',
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'story',
       beats: [
-        { speaker: 'brian', text: '(as Kamau) Coincidence?' },
+        { speaker: 'brian', text: '(as Berg) Coincidence?' },
         { speaker: 'zanele', text: 'I tried to break it three ways. Thursday afternoons are fine. Weekend orders are almost exactly two days late, the length of a weekend. And it\'s every depot. I couldn\'t break it.' },
         { speaker: 'brian', text: '(as himself) That\'s the best answer anyone\'s given in that room this year.' },
       ],
@@ -116,8 +116,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'brian',
-        message: '(as Kamau) Coincidence?',
-        prompt: 'Zanele\'s best reply?',
+        message: '(as Berg) Coincidence?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'No, I\'m sure.', why: 'Sure isn\'t evidence. Show the tests.' },
           { text: 'I tried to break it three ways and couldn\'t: Thursday afternoons are fine, weekend orders are two days late, and every depot shows it.' },

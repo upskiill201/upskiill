@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Three years later',
-  summary: 'A made-up but realistic three years: ₹4.4 lakh in one hot stock, and ₹4.4 lakh in a broad spread. The one-stock path has the best year. Then it has the worst.',
+  summary: 'A made-up but realistic three years: $4,400 in one hot stock, and $4,400 in a broad spread. The one-stock path has the best year. Then it has the worst.',
   minutes: 11,
   outcomes: [
     'Compare a single-stock path with a broad spread',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: '₹4,40,000, three years (example numbers)',
+      title: '$4,400, three years (example numbers)',
       before: {
         label: 'One hot stock',
-        text: 'Year 1: +60% → ₹7,04,000\nYear 2: bad results, −55% → ₹3,16,800\nYear 3: +15% → ₹3,64,320\nAfter three years: about ₹80,000 below the start\nWorst moment: down more than half from the peak',
+        text: 'Year 1: +60% → $7,040\nYear 2: bad results, −55% → $3,168\nYear 3: +15% → $3,643.20\nAfter three years: about $800 below the start\nWorst moment: down more than half from the peak',
       },
       after: {
         label: 'Broad spread',
-        text: 'Year 1: +12% → ₹4,92,800\nYear 2: market dip, −8% → ₹4,53,376\nYear 3: +10% → ₹4,98,714\nAfter three years: about ₹59,000 above the start\nWorst moment: down 8% in one year',
+        text: 'Year 1: +12% → $4,928\nYear 2: market dip, −8% → $4,533.76\nYear 3: +10% → $4,987.14\nAfter three years: about $590 above the start\nWorst moment: down 8% in one year',
       },
       notes: [
         'In year 1, the hot stock looks genius. That\'s when the screenshots are sent.',
@@ -41,14 +41,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'One stock: ₹4,40,000 grows 60%. Value after year 1?',
-        answers: ['704000', '7,04,000', '704,000', '₹7,04,000'],
+        prompt: 'One stock: $4,400 grows 60%. Value after year 1?',
+        answers: ['7040', '7,040', '$7,040'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Then ₹7,04,000 falls 55%. Value after year 2?',
-        answers: ['316800', '3,16,800', '316,800', '₹3,16,800'],
+        prompt: 'Then $7,040 falls 55%. Value after year 2?',
+        answers: ['3168', '3,168', '$3,168'],
         placeholder: 'A number',
       },
       {
@@ -95,9 +95,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each moment to its value.',
         pairs: [
-          ['One stock, year 1', '₹7,04,000'],
-          ['One stock, year 2', '₹3,16,800'],
-          ['Spread, year 2', '₹4,53,376'],
+          ['One stock, year 1', '$7,040'],
+          ['One stock, year 2', '$3,168'],
+          ['Spread, year 2', '$4,533.76'],
         ],
       },
       {

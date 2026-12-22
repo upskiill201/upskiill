@@ -21,10 +21,10 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Kind to the reader',
-        text: 'Hi Kestrel team, welcome aboard! As agreed in the statement of work, the trial on the Mombasa route starts at the end of the month. Could you send us your service level agreement and your proof-of-delivery process by Wednesday? Our customer service team needs them to update our customer records. We\'ll confirm how often we\'ll review results next week. Best regards, Remi',
+        text: 'Hi Kestrel team, welcome aboard! As agreed in the statement of work, the trial on the Sudbury route starts at the end of the month. Could you send us your service level agreement and your proof-of-delivery process by Wednesday? Our customer service team needs them to update our customer records. We\'ll confirm how often we\'ll review results next week. Best regards, Remi',
       },
       notes: [
-        '"MSA route" was Remi\'s own invented shortcut for Mombasa. Kestrel had no chance.',
+        '"MSA route" was Remi\'s own invented shortcut for Sudbury. Kestrel had no chance.',
         'Everything is spelled out because Kestrel is new and from outside.',
         '"ASAP" became "by Wednesday".',
         '"KPI review cadence" became "how often we\'ll review results".',
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<p><strong>Three rules for acronyms in writing:</strong></p><ol><li><strong>Spell it out the first time, with the acronym in brackets:</strong> \"service level agreement (SLA)\". After that, the acronym alone is fine.</li><li><strong>Cut the ones your reader won't know.</strong> If they're new, outside your company, or from another country, write the words.</li><li><strong>Never invent your own.</strong> Your private shortcut (MSA for Mombasa) means nothing to anyone else, and can clash with a real one: in contracts, MSA usually means master services agreement.</li></ol>",
+      html: "<p><strong>Three rules for acronyms in writing:</strong></p><ol><li><strong>Spell it out the first time, with the acronym in brackets:</strong> \"service level agreement (SLA)\". After that, the acronym alone is fine.</li><li><strong>Cut the ones your reader won't know.</strong> If they're new, outside your company, or from another country, write the words.</li><li><strong>Never invent your own.</strong> Your private shortcut (MSA for Sudbury) means nothing to anyone else, and can clash with a real one: in contracts, MSA usually means master services agreement.</li></ol>",
     },
     {
       kind: 'callout',
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
           'Best regards, Remi',
         ],
         bug: 1,
-        fix: 'The trial on the Mombasa route starts at the end of the month.',
+        fix: 'The trial on the Sudbury route starts at the end of the month.',
         explanation: 'Three acronyms in one line, one of them invented.',
       },
       {

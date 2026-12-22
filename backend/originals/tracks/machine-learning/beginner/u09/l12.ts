@@ -1,7 +1,7 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 import { CV_BASE, F7, V8 } from './code';
 
-const CHIDI = CV_BASE + F7 + 'chidi = DecisionTreeClassifier(random_state=42)\n';
+const CYRUS = CV_BASE + F7 + 'cyrus = DecisionTreeClassifier(random_state=42)\n';
 
 /** Chapter 9 · Lesson 12 — Simpler is often better. */
 const lesson: OriginalLesson = {
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Card 1: the league table.</strong> Average minutes lost per week, over 11 weeks: v0.8 (6 coefficients) <strong>577.7</strong>. Best tree, depth 5 (about 27 leaves) <strong>601.4</strong>. Chidi\'s unlimited tree (hundreds of leaves) <strong>680.9</strong>. Doing nothing <strong>730.9</strong>. Simplest wins.</p>',
+      html: '<p><strong>Card 1: the league table.</strong> Average minutes lost per week, over 11 weeks: v0.8 (6 coefficients) <strong>577.7</strong>. Best tree, depth 5 (about 27 leaves) <strong>601.4</strong>. Cyrus\'s unlimited tree (hundreds of leaves) <strong>680.9</strong>. Doing nothing <strong>730.9</strong>. Simplest wins.</p>',
     },
     {
       kind: 'text',
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 3: when scores are close, go simple.</strong> Grid search found C = 0.1, a slightly simpler logistic regression, about as good as the default. Simpler is easier to explain to Mrs Okonkwo, faster to run on a phone, and less likely to break when next month looks different. Complex models earn their place only when they clearly win on cross-validation.</p>',
+      html: '<p><strong>Card 3: when scores are close, go simple.</strong> Grid search found C = 0.1, a slightly simpler logistic regression, about as good as the default. Simpler is easier to explain to Mrs Olsson, faster to run on a phone, and less likely to break when next month looks different. Complex models earn their place only when they clearly win on cross-validation.</p>',
     },
     {
       kind: 'check',
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
       title: 'The league table',
       caption: 'Eleven weeks each.',
       code: CV_BASE + V8 + '\nfor name, model in [("v0.8", v8), ("tree depth 5", DecisionTreeClassifier(max_depth=5, random_state=42)), ("unlimited tree", DecisionTreeClassifier(random_state=42))]:\n    scores = cross_val_score(model, train[feats], train["no_show"], groups=train["week"], cv=weeks, scoring=minutes_score)\n    print(name, round(-scores.mean(), 1))\n',
-      challenge: 'Chidi\'s tree also used hour. Add "hour" to feats for the unlimited tree. Does it help?',
+      challenge: 'Cyrus\'s tree also used hour. Add "hour" to feats for the unlimited tree. Does it help?',
     },
   ],
   apply: {
@@ -47,9 +47,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Cross-validate Chidi\'s unlimited tree (seven features) by week and print its average minutes lost, rounded to 1 place',
-        starter: CHIDI,
-        solution: CHIDI + 'scores = cross_val_score(chidi, train[feats], train["no_show"], groups=train["week"], cv=weeks, scoring=minutes_score)\nprint(round(-scores.mean(), 1))\n',
+        prompt: 'Cross-validate Cyrus\'s unlimited tree (seven features) by week and print its average minutes lost, rounded to 1 place',
+        starter: CYRUS,
+        solution: CYRUS + 'scores = cross_val_score(cyrus, train[feats], train["no_show"], groups=train["week"], cv=weeks, scoring=minutes_score)\nprint(round(-scores.mean(), 1))\n',
         hint: 'cross_val_score with cv=weeks and scoring=minutes_score',
         checks: [{ message: 'Print 680.9', outputEquals: '680.9' }],
       },
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['v0.8', '577.7'],
           ['Tree, depth 5', '601.4'],
-          ['Chidi\'s unlimited tree', '680.9'],
+          ['Cyrus\'s unlimited tree', '680.9'],
           ['Doing nothing', '730.9'],
         ],
       },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'On average, how many more minutes a week does Chidi\'s tree lose than v0.8? (whole number)',
+        prompt: 'On average, how many more minutes a week does Cyrus\'s tree lose than v0.8? (whole number)',
         answers: ['103', '103.2'],
         placeholder: 'A number',
       },
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Occam\'s razor',
     summary: 'The old principle "don\'t add complexity you don\'t need" is called Occam\'s razor. In machine learning it\'s backed by evidence: simpler models usually generalise better when data is limited.',
   },
-  notes: 'Leave-one-week-out mean minutes per week: v0.8 577.7, depth-5 tree 601.4, Chidi\'s unlimited tree (7 features incl. hour) 680.9, doing nothing 730.9. v0.8 has 6 coefficients.',
+  notes: 'Leave-one-week-out mean minutes per week: v0.8 577.7, depth-5 tree 601.4, Cyrus\'s unlimited tree (7 features incl. hour) 680.9, doing nothing 730.9. v0.8 has 6 coefficients.',
 };
 
 export default lesson;

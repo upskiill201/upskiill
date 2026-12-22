@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 3. Story: Mrs Achieng's unwritten rule, the last Friday truck at 2 p.m. Two conditions with & and |. */
+/** Chapter 4 · Lesson 3. Story: Mrs Petrova's unwritten rule, the last Friday truck at 2 p.m. Two conditions with & and |. */
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The 2 p.m. truck',
-  summary: '2 weeks to Kamau. Zanele asks Mrs Achieng why Saturdays might be slow. "Oh, that\'s easy. The depots don\'t dispatch on Sundays, and the last truck on Friday leaves at 2 p.m. Everyone knows that." Zanele didn\'t. Time to test it with two conditions at once.',
+  summary: '2 weeks to Berg. Yuna asks Mrs Petrova why Saturdays might be slow. "Oh, that\'s easy. The depots don\'t dispatch on Sundays, and the last truck on Friday leaves at 2 p.m. Everyone knows that." Yuna didn\'t. Time to test it with two conditions at once.',
   minutes: 12,
   outcomes: [
     'Combine two conditions with & (and)',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Mrs Achieng\'s rule makes a prediction you can test: Friday orders placed before 2 p.m. should mostly be on time, and Friday orders after 2 p.m. should mostly be late.', replies: ['How do I filter for both?'] },
+        { tey: 'Mrs Petrova\'s rule makes a prediction you can test: Friday orders placed before 2 p.m. should mostly be on time, and Friday orders after 2 p.m. should mostly be late.', replies: ['How do I filter for both?'] },
         { tey: 'Use & for "and": (df["day"] == "Fri") & (df["hour"] >= 14). Both must be true. Each condition needs its own brackets, or Python gets confused about the order.', replies: ['And "or"?'] },
         { tey: 'Use | for "or": (df["day"] == "Sat") | (df["day"] == "Sun"). Either can be true.', replies: ['What did the test show?'] },
         { tey: 'Run it and see. Friday before 2 p.m.: 24% late. Friday from 2 p.m.: 91% late. Same day, same drivers, same depots. One rule nobody wrote down.' },
@@ -32,13 +32,13 @@ const lesson: OriginalLesson = {
       kind: 'story',
       beats: [
         { speaker: 'achieng', text: 'Everyone knows about the 2 p.m. truck.' },
-        { speaker: 'zanele', text: 'Mrs Achieng, the customers don\'t. We promise Friday afternoon orders the same days as Monday morning ones.' },
+        { speaker: 'zanele', text: 'Mrs Petrova, the customers don\'t. We promise Friday afternoon orders the same days as Monday morning ones.' },
         { speaker: 'achieng', text: '(after a pause) Well. That would explain a great deal.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Testing Mrs Achieng\'s rule.',
+    scenario: 'Testing Mrs Petrova\'s rule.',
     items: [
       {
         kind: 'writeCode',
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'achieng',
         message: 'Everyone knows about the 2 p.m. truck.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Why didn\'t anyone tell me?', why: 'Unwritten rules are unwritten. Thank her for this one.' },
           { text: 'That can\'t be it.', why: 'The data says it very much can.' },
@@ -145,14 +145,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Mrs Achieng knew the rule; the data proved what it cost. What unwritten rule at your work or school might explain a problem nobody\'s connected to it?',
+    prompt: 'Mrs Petrova knew the rule; the data proved what it cost. What unwritten rule at your work or school might explain a problem nobody\'s connected to it?',
     starters: ['Everyone knows that...', 'It might explain...'],
   },
   deepen: {
     title: 'Ask the people who know',
     summary: 'Data shows the pattern; people often know the reason. Before your next analysis, ask someone on the ground: "Why do you think this happens?"',
   },
-  notes: 'deliveries_clean.csv Friday: before hour 14, 45 orders, 11 late (0.24); from hour 14, 23 orders, 21 late (0.91). Fri or Sat: 130 orders. The 2 p.m. Friday cut-off and no Sunday dispatch are the fictional Synergix rules built into teyro_datasets.py (weekend hold: +2 days with probability 0.85). Mrs Achieng from Corporate Jargon.',
+  notes: 'deliveries_clean.csv Friday: before hour 14, 45 orders, 11 late (0.24); from hour 14, 23 orders, 21 late (0.91). Fri or Sat: 130 orders. The 2 p.m. Friday cut-off and no Sunday dispatch are the fictional Synergix rules built into teyro_datasets.py (weekend hold: +2 days with probability 0.85). Mrs Petrova from Corporate Jargon.',
 };
 
 export default lesson;

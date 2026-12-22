@@ -1,13 +1,13 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 import { DATA, F7, IMPORTS, MINUTES, VAL_SPLIT } from './code';
 
-const CHIDI = IMPORTS + DATA + F7 + VAL_SPLIT + MINUTES + 'tree = DecisionTreeClassifier(random_state=42)\ntree.fit(train[feats], train["no_show"])\n';
+const CYRUS = IMPORTS + DATA + F7 + VAL_SPLIT + MINUTES + 'tree = DecisionTreeClassifier(random_state=42)\ntree.fit(train[feats], train["no_show"])\n';
 
 /** Chapter 9 · Lesson 1 — Overfitting. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Overfitting',
-  summary: 'Chidi\'s unlimited tree gets 99.5% of the training weeks right. On weeks it hasn\'t seen, 71%: worse than saying "everyone comes". That gap has a name: overfitting.',
+  summary: 'Cyrus\'s unlimited tree gets 99.5% of the training weeks right. On weeks it hasn\'t seen, 71%: worse than saying "everyone comes". That gap has a name: overfitting.',
   minutes: 12,
   outcomes: [
     'Explain overfitting in plain words',
@@ -21,13 +21,13 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'chidi', text: 'Unlimited depth, every number column. Weeks 1 to 9: 99.5% right. Beat that.' },
         { speaker: 'miracle', text: 'Weeks 10 and 11, please.' },
-        { speaker: 'narrator', text: 'Chidi runs it. 71.3%. Saying "everyone comes" would get 78.5%.' },
+        { speaker: 'narrator', text: 'Cyrus runs it. 71.3%. Saying "everyone comes" would get 78.5%.' },
         { speaker: 'chidi', text: '...How? It was nearly perfect.' },
         { speaker: 'halima', text: 'It has 443 leaves for 1,800 bookings. Most leaves describe a handful of patients. It learned them, not the pattern.' },
         { speaker: 'tey', text: 'That\'s overfitting: fitting the training data so closely that the noise gets learned too. What should the team do next?' },
       ],
       choice: {
-        prompt: 'What should the team do about Chidi\'s tree?',
+        prompt: 'What should the team do about Cyrus\'s tree?',
         options: [
           { text: 'Judge every model on data it hasn\'t seen, and find the depth where it stops learning patterns and starts memorising.', outcome: 'Yes. That\'s this chapter: the gap, the sweet spot, then cross-validation to make the judgement trustworthy.', best: true },
           { text: 'Grow it even deeper.', outcome: 'It\'s already memorising. Deeper means more memorising.' },
@@ -37,10 +37,10 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Chidi\'s tree',
+      title: 'Cyrus\'s tree',
       caption: 'Training weeks vs new weeks.',
-      code: CHIDI + '\nprint("Training accuracy:", round(tree.score(train[feats], train["no_show"]), 3))\nprint("Validation accuracy:", round(tree.score(val[feats], val["no_show"]), 3))\nprint("Leaves:", tree.get_n_leaves())\nflags = (tree.predict_proba(val[feats])[:, 1] >= 0.2).astype(int)\nprint("Validation minutes lost:", minutes(flags, val["no_show"]))\n',
-      challenge: 'v0.8 lost 1,225 minutes on the same weeks. How does Chidi\'s tree compare?',
+      code: CYRUS + '\nprint("Training accuracy:", round(tree.score(train[feats], train["no_show"]), 3))\nprint("Validation accuracy:", round(tree.score(val[feats], val["no_show"]), 3))\nprint("Leaves:", tree.get_n_leaves())\nflags = (tree.predict_proba(val[feats])[:, 1] >= 0.2).astype(int)\nprint("Validation minutes lost:", minutes(flags, val["no_show"]))\n',
+      challenge: 'v0.8 lost 1,225 minutes on the same weeks. How does Cyrus\'s tree compare?',
     },
   ],
   apply: {
@@ -48,9 +48,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Print the accuracy of Chidi\'s tree on its own training weeks, rounded to 3 places',
-        starter: CHIDI,
-        solution: CHIDI + 'print(round(tree.score(train[feats], train["no_show"]), 3))\n',
+        prompt: 'Print the accuracy of Cyrus\'s tree on its own training weeks, rounded to 3 places',
+        starter: CYRUS,
+        solution: CYRUS + 'print(round(tree.score(train[feats], train["no_show"]), 3))\n',
         hint: 'tree.score(train[feats], train["no_show"])',
         checks: [{ message: 'Print 0.995', outputEquals: '0.995' }],
       },
@@ -67,8 +67,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Now print its accuracy on the validation weeks, rounded to 3 places',
-        starter: CHIDI,
-        solution: CHIDI + 'print(round(tree.score(val[feats], val["no_show"]), 3))\n',
+        starter: CYRUS,
+        solution: CYRUS + 'print(round(tree.score(val[feats], val["no_show"]), 3))\n',
         hint: 'tree.score(val[feats], val["no_show"])',
         checks: [{ message: 'Print 0.713', outputEquals: '0.713' }],
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the number to Chidi\'s tree.',
+        prompt: 'Match the number to Cyrus\'s tree.',
         pairs: [
           ['99.5%', 'Training accuracy'],
           ['71.3%', 'Validation accuracy'],
@@ -139,14 +139,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Think of someone who "studied to the test" and struggled with real problems. How is that like Chidi\'s tree?',
+    prompt: 'Think of someone who "studied to the test" and struggled with real problems. How is that like Cyrus\'s tree?',
     starters: ['It\'s like...'],
   },
   deepen: {
     title: 'Noise',
     summary: 'Every dataset has noise: outcomes that happened by chance. A patient who missed because of a flat tyre is noise. A model that learns noise will be wrong about everyone who didn\'t have that flat tyre.',
   },
-  notes: 'Chidi\'s tree: DecisionTreeClassifier(random_state=42), no depth limit, features v0.8 six + hour. Weeks 1-9 -> 10-11: train 0.995, val 0.713, 443 leaves, val minutes 1540 (v0.8 1225; nothing 1720; everyone comes 0.785).',
+  notes: 'Cyrus\'s tree: DecisionTreeClassifier(random_state=42), no depth limit, features v0.8 six + hour. Weeks 1-9 -> 10-11: train 0.995, val 0.713, 443 leaves, val minutes 1540 (v0.8 1225; nothing 1720; everyone comes 0.785).',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'When they say "not quite"',
-  summary: 'Brenda calls back: "We can\'t do 330,000. We can do 315,000, and a review after probation." Clinton freezes. Is that a yes? A no? Should he push again? Tey talks him through it.',
+  summary: 'Brenda calls back: "We can\'t do $3,300. We can do 3,150, and a review after probation." Clinton freezes. Is that a yes? A no? Should he push again? Tey talks him through it.',
   minutes: 11,
   outcomes: ['Respond to a counter-offer calmly', 'Decide whether to accept, ask once more, or walk away', 'Close on good terms either way'],
   learn: [
@@ -12,11 +12,11 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Brenda moved: 300,000 to 315,000, plus the review you asked for. That\'s a real effort. How do you feel?',
+          tey: 'Brenda moved: $3,000 to 3,150, plus the review you asked for. That\'s a real effort. How do you feel?',
           replies: ['Happy, mostly', 'A bit disappointed'],
         },
         {
-          tey: 'Both are normal. Now compare it with your plan: your range was 280–340k, your target 330k, your walk-away point below Kmer\'s whole offer. Where does 315k plus a review sit?',
+          tey: 'Both are normal. Now compare it with your plan: your range was 280–$3,400, your target $3,300, your walk-away point below Cascade\'s whole offer. Where does $3,150 plus a review sit?',
           replies: ['Inside my range, above walk-away'],
         },
         {
@@ -41,9 +41,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What did Brenda offer back?',
         options: [
-          { text: '330,000', why: 'She couldn\'t do 330k. She offered 315k plus a review.' },
-          { text: '315,000 and a review after probation' },
-          { text: 'Nothing', why: 'She moved: 315k plus a review.' },
+          { text: '$3,300', why: 'She couldn\'t do $3,300. She offered $3,150 plus a review.' },
+          { text: '3,150 and a review after probation' },
+          { text: 'Nothing', why: 'She moved: $3,150 plus a review.' },
         ],
         answer: 1,
       },
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick Clinton\'s best reply to Brenda.',
         from: 'brenda',
-        message: 'We can\'t do 330,000, but we can do 315,000 and a review after probation.',
+        message: 'We can\'t do $3,300, but we can do 3,150 and a review after probation.',
         options: [
           { text: '"No. 330 or nothing."', why: 'It\'s inside his range. Don\'t push until goodwill runs out.' },
           { text: '"Er... I don\'t know... maybe?"', why: 'He has a plan. Use it and respond clearly.' },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that burns goodwill.',
-        lines: ['Thank you for checking.', 'You can surely find 15,000 more, come on, ask again.', 'Could you send it in writing?'],
+        lines: ['Thank you for checking.', 'You can surely find 150 more, come on, ask again.', 'Could you send it in writing?'],
         bug: 1,
         explanation: 'She already moved. Pushing again risks the goodwill.',
       },
@@ -95,11 +95,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Where does 315k plus a review sit in Clinton\'s plan?',
+        prompt: 'Where does $3,150 plus a review sit in Clinton\'s plan?',
         options: [
           { text: 'Inside his range, above his walk-away point' },
           { text: 'Below his walk-away point', why: 'It\'s above.' },
-          { text: 'Above his whole range', why: 'His range topped at 340k.' },
+          { text: 'Above his whole range', why: 'His range topped at $3,400.' },
         ],
         answer: 0,
       },
@@ -112,8 +112,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What salary did Brenda offer back, in francs? (a number)',
-        answers: ['315000', '315,000', '315 000'],
+        prompt: 'What salary did Brenda offer back, in dollars? (a number)',
+        answers: ['3150', '3,150', '315 000'],
         placeholder: 'A number',
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Find the interest behind the no',
-  summary: 'Friday. Remi goes back to Wanjiku. Her position is "I check every refund by hand." Remi\'s position is "approvals must be faster." Two walls. Tey shows him how to look behind them.',
+  summary: 'Friday. Remi goes back to Ingrid. Her position is "I check every refund by hand." Remi\'s position is "approvals must be faster." Two walls. Tey shows him how to look behind them.',
   minutes: 12,
   outcomes: [
     'Tell a position from an interest',
@@ -16,18 +16,18 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'From two walls to one plan, in five steps',
       steps: [
-        { title: '1. Name the positions', body: 'A position is what someone says they want. Wanjiku: "Every refund checked by hand." Remi: "Faster approvals." Positions clash.' },
-        { title: '2. Ask why, to find the interests', body: 'An interest is WHY they want it. Wanjiku: a clean audit, and her name protected. Remi: customers paid in five days. Roger Fisher and William Ury, in Getting to Yes, say: focus on interests, not positions.' },
+        { title: '1. Name the positions', body: 'A position is what someone says they want. Ingrid: "Every refund checked by hand." Remi: "Faster approvals." Positions clash.' },
+        { title: '2. Ask why, to find the interests', body: 'An interest is WHY they want it. Ingrid: a clean audit, and her name protected. Remi: customers paid in five days. Roger Fisher and William Ury, in Getting to Yes, say: focus on interests, not positions.' },
         { title: '3. Find the shared interest', body: 'Both want Synergix to keep customers AND pass audit. Say it out loud: "We both want refunds that are fast and safe."' },
-        { title: '4. Invent options together', body: 'Before choosing, list several: sample-check refunds under KSh 5,000; auto-approve repeat customers with clean records; a second checker on busy days. Brainstorm first, judge later.' },
+        { title: '4. Invent options together', body: 'Before choosing, list several: sample-check refunds under $50; auto-approve repeat customers with clean records; a second checker on busy days. Brainstorm first, judge later.' },
         { title: '5. Agree a small test', body: '"Let\'s try the sample-check for two weeks and show audit the results." A test is easier to say yes to than a permanent change, and it produces evidence.' },
       ],
     },
     {
       kind: 'compare',
-      title: 'Remi and Wanjiku, round two',
-      before: { label: 'Positions', text: 'Remi: "Approvals need to be faster." Wanjiku: "Every refund gets checked." Remi: "But..." Wanjiku: "Every. Refund."' },
-      after: { label: 'Interests', text: 'Remi: "We both want fast and audit-safe. What if we sample-check the small ones for two weeks and show audit the results?" Wanjiku: "...Show me the numbers on the small ones."' },
+      title: 'Remi and Ingrid, round two',
+      before: { label: 'Positions', text: 'Remi: "Approvals need to be faster." Ingrid: "Every refund gets checked." Remi: "But..." Ingrid: "Every. Refund."' },
+      after: { label: 'Interests', text: 'Remi: "We both want fast and audit-safe. What if we sample-check the small ones for two weeks and show audit the results?" Ingrid: "...Show me the numbers on the small ones."' },
       notes: ['Positions are walls. Interests are doors.', 'A shared interest turns opponents into partners.', 'A two-week test is easier to say yes to than forever.'],
     },
   ],
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'It won\'t.', why: 'He can\'t promise that.' },
           { text: 'That\'s audit\'s problem.', why: 'It\'s her name. It\'s her problem.' },
-          { text: 'Good question. Let\'s keep hand-checking anything over KSh 5,000 and anything flagged. Can we look at last year\'s small-refund errors together?' },
+          { text: 'Good question. Let\'s keep hand-checking anything over $50 and anything flagged. Can we look at last year\'s small-refund errors together?' },
         ],
         answer: 2,
       },
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s options list. Which line breaks step 4?',
         lines: [
-          'Sample-check refunds under KSh 5,000.',
+          'Sample-check refunds under $50.',
           'That one\'s rubbish; next.',
           'Auto-approve repeat customers with clean records.',
         ],

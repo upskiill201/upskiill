@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'A hard week in five steps',
       steps: [
         { title: '1. One clear daily target', body: '"13 a day." One number everyone can see and say. It turns a frightening total into a doable today.' },
-        { title: '2. Share the hard parts', body: 'The worst clinics get split by the rota, not dumped on the best person. Chidi takes the north, Bisi the angriest, Halima the Hausa ones, Emmanuel the stuck logins. Nobody gets all the hard ones.' },
+        { title: '2. Share the hard parts', body: 'The worst clinics get split by the rota, not dumped on the best person. Cyrus takes the north, Beth the angriest, Yasmin the Spanish ones, Emmanuel the stuck logins. Nobody gets all the hard ones.' },
         { title: '3. Protect the basics', body: 'Real lunch, away from screens. Short breaks every two hours. Home by 7 p.m. The on-call phone covers evenings. Rested people make fewer mistakes, and these mistakes reach patients.' },
-        { title: '4. Two short check-ins a day', body: '9 a.m.: today\'s target and who\'s doing what. 4 p.m.: how far, what\'s stuck, what Miracle can clear. Ten minutes each. Then Miracle sends Folake one line, so nobody else gets interrupted.' },
-        { title: '5. Make progress visible, hourly', body: 'A big number on the board, updated every time a clinic goes live. Bisi rings a little bell. It sounds silly. It works.' },
+        { title: '4. Two short check-ins a day', body: '9 a.m.: today\'s target and who\'s doing what. 4 p.m.: how far, what\'s stuck, what Miracle can clear. Ten minutes each. Then Miracle sends Freya one line, so nobody else gets interrupted.' },
+        { title: '5. Make progress visible, hourly', body: 'A big number on the board, updated every time a clinic goes live. Beth rings a little bell. It sounds silly. It works.' },
       ],
     },
     {
       kind: 'compare',
       title: 'Rollout week, two ways',
-      before: { label: 'Push through', text: 'No target, just "as many as possible". Late nights. The best people take the hardest clinics. Folake messages everyone directly. By Thursday, mistakes and tears.' },
-      after: { label: 'Run well', text: '13 a day. Hard clinics shared. Home by 7. Two 10-minute check-ins. One line to Folake. A bell for every clinic. By Thursday, 284 live, and the team is tired but laughing.' },
+      before: { label: 'Push through', text: 'No target, just "as many as possible". Late nights. The best people take the hardest clinics. Freya messages everyone directly. By Thursday, mistakes and tears.' },
+      after: { label: 'Run well', text: '13 a day. Hard clinics shared. Home by 7. Two 10-minute check-ins. One line to Freya. A bell for every clinic. By Thursday, 284 live, and the team is tired but laughing.' },
       notes: ['Same week, same team, same goal.', 'Protecting energy is a strategy, not a luxury.', 'Miracle absorbs the pressure from above, so the team can work.'],
     },
   ],
@@ -41,9 +41,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why does Miracle send Folake one line instead of letting her message everyone?',
+        prompt: 'Why does Miracle send Freya one line instead of letting her message everyone?',
         options: [
-          { text: 'Folake is annoying', why: 'She just wants to know. One line answers it.' },
+          { text: 'Freya is annoying', why: 'She just wants to know. One line answers it.' },
           { text: 'The leader absorbs pressure from above, so the team can focus' },
           { text: 'To hide problems', why: 'The line is honest.' },
         ],
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['One clear target', '13 a day'],
           ['Protect the basics', 'Home by 7'],
-          ['Visible progress', 'Bisi\'s bell'],
+          ['Visible progress', 'Beth\'s bell'],
         ],
       },
       {
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         prompt: 'Miracle\'s rollout plan. Which line breaks it?',
         lines: [
           '9 a.m. and 4 p.m. check-ins, 10 minutes each.',
-          'Chidi takes all the hardest clinics, he\'s fastest.',
+          'Cyrus takes all the hardest clinics, he\'s fastest.',
           'Home by 7; on-call covers evenings.',
         ],
         bug: 1,

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Cleaning messy data',
-  summary: 'The Makola total was low because the data is messy: "Makola", "makola", "Makola Mkt". Clean data gives true answers. AI shows you how.',
+  summary: 'The Union Market total was low because the data is messy: "Union Market", "union market", "Union Mkt". Clean data gives true answers. AI shows you how.',
   minutes: 13,
   outcomes: [
     'Spot the common kinds of messy data',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Five rows, before and after cleaning',
       before: {
         label: 'Messy',
-        text: 'Market: "Makola", "makola ", "Makola Mkt", "MAKOLA"\nDate: "03/09/2024", "2024-09-03", "3 Sept"\nAmount: "120", "GHS 80", blank\nOne payment appears twice.',
+        text: 'Market: "Union Market", "union market ", "Union Mkt", "UNION MARKET"\nDate: "03/09/2024", "2024-09-03", "3 Sept"\nAmount: "120", "USD 80", blank\nOne payment appears twice.',
       },
       after: {
         label: 'Clean',
-        text: 'Market: "Makola" for all four.\nDate: one format, 2024-09-03.\nAmount: numbers only (120, 80); the blank one flagged to check.\nDuplicate removed, and noted.',
+        text: 'Market: "Union Market" for all four.\nDate: one format, 2024-09-03.\nAmount: numbers only (120, 80); the blank one flagged to check.\nDuplicate removed, and noted.',
       },
       notes: [
         'Spelling and spaces split one market into four.',
@@ -43,9 +43,9 @@ const lesson: OriginalLesson = {
         prompt: 'Messy, or clean?',
         groups: ['Messy', 'Clean'],
         items: [
-          { text: '"makola " with a trailing space', group: 0 },
-          { text: '"Makola"', group: 1 },
-          { text: '"GHS 80" in a number column', group: 0 },
+          { text: '"union market " with a trailing space', group: 0 },
+          { text: '"Union Market"', group: 1 },
+          { text: '"USD 80" in a number column', group: 0 },
           { text: '80', group: 1 },
         ],
       },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Why did the Makola total change from 41,000 to 58,000 GHS?',
+        message: 'Why did the Union Market total change from $41,000 to $58,000?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'The AI changed it.', why: 'Explain the cleaning.' },
@@ -104,17 +104,17 @@ const lesson: OriginalLesson = {
         prompt: 'Which cleaning step is risky?',
         lines: [
           'Save a copy of the original',
-          'Standardise "Makola" spellings',
+          'Standardise "Union Market" spellings',
           'Delete any row with a blank amount, without noting it',
           'Convert dates to one format',
         ],
         bug: 2,
-        fix: 'Flag blank amounts and check them with Tolu.',
+        fix: 'Flag blank amounts and check them with Toni.',
         explanation: 'Silent deletion can hide real problems.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many ways was "Makola" spelled in the messy data?',
+        prompt: 'How many ways was "Union Market" spelled in the messy data?',
         answers: ['4', 'four'],
         placeholder: 'A number',
       },
@@ -134,10 +134,10 @@ const lesson: OriginalLesson = {
         prompt: 'Fix it, or flag it?',
         groups: ['Fix it', 'Flag it'],
         items: [
-          { text: '"MAKOLA" in capitals', group: 0 },
+          { text: '"UNION MARKET" in capitals', group: 0 },
           { text: 'A blank amount', group: 1 },
           { text: 'An extra space', group: 0 },
-          { text: 'A payment of 900,000 GHS from a small stall', group: 1 },
+          { text: 'A payment of $900,000 from a small stall', group: 1 },
         ],
       },
       {

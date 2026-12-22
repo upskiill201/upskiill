@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Unit Challenge: playbook month',
-  summary: 'Four weeks to turn 300 scattered chats into a team playbook: saved prompts, templates, chains, a routine, an automation and an honest report to Tobi.',
+  summary: 'Four weeks to turn 300 scattered chats into a team playbook: saved prompts, templates, chains, a routine, an automation and an honest report to Toby.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   xp: 30,
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Week 1. Which custom instruction line must go?',
-        lines: ['Product designer at a Lagos startup', 'Plain British English', 'Partner bank login and password', 'Never invent figures'],
+        lines: ['Product designer at a Boston startup', 'Plain British English', 'Partner bank login and password', 'Never invent figures'],
         bug: 2,
         fix: 'Delete it and change the password.',
         explanation: 'Stored and sent with every chat.',
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Week 4. Which line in Ada\'s report to Tobi is misleading?',
+        prompt: 'Week 4. Which line in Ada\'s report to Toby is misleading?',
         lines: ['Follow-ups: 85 min saved a week, incl. checks', 'Status: 30 min saved a week', 'Research: "AI saves 40%", per a study', 'Contracts: no AI; legal handles them'],
         bug: 2,
         fix: 'Research: 1.5 hours saved a week, incl. checks.',
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'lucia',
-        message: 'Week 4. Tolu says he can\'t write a summary without AI anymore. Is that a problem?',
+        message: 'Week 4. Toni says he can\'t write a summary without AI anymore. Is that a problem?',
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'A little. He\'s drafting one a week himself now and comparing with AI. His judgement is what catches its mistakes.' },

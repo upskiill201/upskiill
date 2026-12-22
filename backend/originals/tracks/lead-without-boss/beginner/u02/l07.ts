@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'compare',
       title: 'Remi\'s message to Pauline',
-      before: { label: 'My project', text: 'Hi Pauline, I\'m leading the refund project for Kamau and I need Marketing to rewrite the refund emails by next week. Can you prioritise this? Thanks!' },
+      before: { label: 'My project', text: 'Hi Pauline, I\'m leading the refund project for Berg and I need Marketing to rewrite the refund emails by next week. Can you prioritise this? Thanks!' },
       after: { label: 'Your goal', text: 'Hi Pauline, I saw your quarter goal is customer satisfaction. Refund complaints are the number one reason business customers mark us down. If we fix the wait, the message customers get matters a lot, and that\'s your area. Could we spend 20 minutes on it Tuesday?' },
       notes: [
         '"My project" asks her to drop her goals for his.',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'check',
       question: 'Why did "Your goal" work better?',
-      options: ['It showed how helping moves Pauline\'s own number', 'It was longer', 'It mentioned Kamau'],
+      options: ['It showed how helping moves Pauline\'s own number', 'It was longer', 'It mentioned Berg'],
       answer: 0,
       explanation: 'Her goals, her expertise, her number. The ask became her progress.',
     },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Pauline', 'Customer satisfaction score'],
           ['Felix', 'Fewer IT tickets'],
-          ['Wanjiku', 'A clean audit'],
+          ['Ingrid', 'A clean audit'],
         ],
       },
       {
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         prompt: 'Remi\'s draft. Which line slips back to "my project"?',
         lines: [
           'Refund complaints are the top reason customers mark us down.',
-          'I really need this done for my review with Kamau.',
+          'I really need this done for my review with Berg.',
           'Could we spend 20 minutes on it Tuesday?',
         ],
         bug: 1,

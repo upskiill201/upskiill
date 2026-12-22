@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Line check: how we run',
-  summary: 'Week 4, Friday. Bisi suggests the team write its own one-page "How we run". Miracle only adds one line. Tap through to see every Chapter 3 tool on it.',
+  summary: 'Week 4, Friday. Beth suggests the team write its own one-page "How we run". Miracle only adds one line. Tap through to see every Chapter 3 tool on it.',
   minutes: 11,
   outcomes: [
     'See every Chapter 3 tool on one team page',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'How we run Clinic Success (written by the team)',
-      text: 'Fixed: patient data rules, and medical wording checked by Halima. Everything else is ours: how we onboard, which language, our call order. Bisi owns the script; anyone can suggest changes. New problems get a learning goal before a target. Stuck over a day? Tell Miracle. Check-ins are once, agreed, and end with "What can I clear?" When an idea works, it goes on the board with a name. When it doesn\'t, we write what we learned.',
+      text: 'Fixed: patient data rules, and medical wording checked by Yasmin. Everything else is ours: how we onboard, which language, our call order. Beth owns the script; anyone can suggest changes. New problems get a learning goal before a target. Stuck over a day? Tell Miracle. Check-ins are once, agreed, and end with "What can I clear?" When an idea works, it goes on the board with a name. When it doesn\'t, we write what we learned.',
       hotspots: [
-        { phrase: 'Fixed: patient data rules, and medical wording checked by Halima.', note: 'Few, clear guardrails, with reasons. Safety without control.' },
+        { phrase: 'Fixed: patient data rules, and medical wording checked by Yasmin.', note: 'Few, clear guardrails, with reasons. Safety without control.' },
         { phrase: 'Everything else is ours', note: 'Autonomy, said out loud. People take freedom when they\'re told they have it.' },
-        { phrase: 'Bisi owns the script; anyone can suggest changes.', note: 'Ownership, not a ₦5,000 bounty. Intrinsic motivation, protected.' },
+        { phrase: 'Beth owns the script; anyone can suggest changes.', note: 'Ownership, not a $50 bounty. Intrinsic motivation, protected.' },
         { phrase: 'New problems get a learning goal before a target.', note: 'Mastery: Seijts and Latham, in the team\'s own words.' },
         { phrase: 'Check-ins are once, agreed, and end with "What can I clear?"', note: 'Checking in, not checking up.' },
         { phrase: 'it goes on the board with a name', note: 'Progress made visible: the progress principle and a nourisher.' },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
           { text: '"Everything else is ours"', group: 0 },
           { text: 'Learning goal before a target', group: 1 },
           { text: 'Wins go on the board with a name', group: 2 },
-          { text: 'Bisi owns the script', group: 0 },
+          { text: 'Beth owns the script', group: 0 },
           { text: 'Write what we learned', group: 1 },
           { text: '"What can I clear?"', group: 2 },
         ],
@@ -88,14 +88,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'A draft line Folake suggested. Which one breaks Chapter 3?',
+        prompt: 'A draft line Freya suggested. Which one breaks Chapter 3?',
         lines: [
           'Fixed: patient data rules.',
           'Every script change needs COO sign-off first.',
-          'Bisi owns the script.',
+          'Beth owns the script.',
         ],
         bug: 1,
-        fix: 'Medical wording in any change is checked by Halima.',
+        fix: 'Medical wording in any change is checked by Yasmin.',
         explanation: 'COO sign-off on every change takes ownership back and slows everything.',
       },
       {

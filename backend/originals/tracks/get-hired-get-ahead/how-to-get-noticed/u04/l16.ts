@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
         message: 'Someone says "nobody reads cover letters". Should I stop writing them?',
         options: [
           { text: 'Yes, stop.', why: 'You\'d miss the employers who do read them.' },
-          { text: 'Some don\'t, some do. Njangi Pay literally said "we read them". A short specific one is worth it.' },
+          { text: 'Some don\'t, some do. Penny Pay literally said "we read them". A short specific one is worth it.' },
           { text: 'Write one, but make it five pages.', why: 'Short and specific.' },
         ],
         answer: 1,

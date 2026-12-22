@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Ask Arjun what WOULD have made him remember it',
-            outcome: 'Arjun thinks. "Honestly? A person. A moment. The Tunde-swears-he-paid thing you told me once made me laugh. It\'s not in your pitch." Ada writes "TUNDE" on a sticky note.',
+            outcome: 'Arjun thinks. "Honestly? A person. A moment. The Timur-swears-he-paid thing you told me once made me laugh. It\'s not in your pitch." Ada writes "TIMUR" on a sticky note.',
             best: true,
           },
           {
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         groups: ['Correct', 'Memorable'],
         items: [
           { text: 'All five boxes filled', group: 0 },
-          { text: 'A story about Tunde swearing he paid', group: 1 },
+          { text: 'A story about Timur swearing he paid', group: 1 },
           { text: 'The right length', group: 0 },
           { text: 'A surprising opening question', group: 1 },
           { text: 'A clear ask', group: 0 },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada\'s plan to fix it. Which idea won\'t help?',
         lines: [
-          'Add the Tunde story.',
+          'Add the Timur story.',
           'Add twelve more statistics.',
           'Open with something surprising.',
         ],

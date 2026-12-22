@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Tailor fast, still specific',
       steps: [
         { title: '1. Build your proof bank', body: 'Write four to six strong two-sentence proofs, one for each of your main skills: explaining tech simply, staying calm, building real projects, organising people. Each one ready to drop into "why you".' },
-        { title: '2. Keep a few openings', body: 'Two or three story openings you can adapt: the njangi book, the phone stall, the library move. Pick the one that best bridges to each company.' },
+        { title: '2. Keep a few openings', body: 'Two or three story openings you can adapt: the savings club book, the phone stall, the library move. Pick the one that best bridges to each company.' },
         { title: '3. Always write "why them" fresh', body: 'This paragraph is never reused. Twenty minutes of research, one or two real details, written new for every company. It\'s what makes the letter pass the swap-the-name test.' },
         { title: '4. Assemble, then check', body: 'Opening (adapted) + why them (new) + two proofs (chosen for their must-haves) + close (adapted). Then check every company name, every role title, and read it aloud.' },
       ],
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the reuse mistake.',
-        lines: ['Dear Njangi Pay team,', 'I\'d love to help Afiya bring care to more clinics.', 'Every Saturday I explain repairs to customers.'],
+        lines: ['Dear Penny Pay team,', 'I\'d love to help Afiya bring care to more clinics.', 'Every Saturday I explain repairs to customers.'],
         bug: 1,
         explanation: 'Afiya\'s name left over from another letter. Search for every company name before sending.',
       },

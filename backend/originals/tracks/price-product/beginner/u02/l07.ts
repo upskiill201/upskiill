@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'myth',
       statements: [
         {
-          text: 'Students can\'t pay more than 1,500 for laundry.',
+          text: 'Students can\'t pay more than 15 for laundry.',
           isFact: false,
-          explain: 'Myth. Six of fifteen interviewees paid Mama Rose 2,400 a basket this semester. Some can\'t pay more; many already do.',
+          explain: 'Myth. Six of fifteen interviewees paid Mama Rose 24 a basket this semester. Some can\'t pay more; many already do.',
         },
         {
           text: 'Raise the price at all and everyone leaves.',
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
         prompt: 'Myth or fact?',
         groups: ['Myth', 'Fact'],
         items: [
-          { text: 'No student can pay more than 1,500', group: 0 },
+          { text: 'No student can pay more than 15', group: 0 },
           { text: 'Customers value the same thing differently', group: 1 },
           { text: 'Any rise makes everyone leave', group: 0 },
           { text: 'Very low prices can signal low quality', group: 1 },
@@ -59,11 +59,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What evidence shows that many students can pay more than 1,500?',
+        prompt: 'What evidence shows that many students can pay more than 15?',
         options: [
           { text: 'A poll said so', why: 'Polls give guesses.' },
           { text: 'Clinton feels it', why: 'Feelings aren\'t evidence.' },
-          { text: 'Several already pay Mama Rose 2,400 a basket' },
+          { text: 'Several already pay Mama Rose 24 a basket' },
         ],
         answer: 2,
       },
@@ -107,8 +107,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At 1,500 a bag Clinton keeps 375; at 1,800 he keeps 675. How many more FCFA per bag is that?',
-        answers: ['300'],
+        prompt: 'At 15 a bag Clinton keeps $3.75; at 18 he keeps $6.75. How many more dollars per bag is that?',
+        answers: ['3'],
         placeholder: 'A number',
       },
       {
@@ -117,11 +117,11 @@ const lesson: OriginalLesson = {
         lines: [
           'Check what students already pay elsewhere.',
           'Remember some value it more than others.',
-          'Students are all broke, so never go above 1,500.',
+          'Students are all broke, so never go above 15.',
           'Explain why the price is what it is.',
         ],
         bug: 2,
-        fix: 'Many pay Mama Rose 2,400; check before assuming.',
+        fix: 'Many pay Mama Rose 24; check before assuming.',
         explanation: 'It\'s a guess contradicted by what students already pay.',
       },
       {

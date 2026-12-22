@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi learns the method by example.',
+    scenario: 'Niko learns the method by example.',
     items: [
       {
         kind: 'typeAnswer',
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi wants to practise after the example. Which request is best?',
+        prompt: 'Niko wants to practise after the example. Which request is best?',
         options: [
           { text: 'Give me 10 questions with answers.', why: 'With the answers right there, he will peek.' },
           { text: "Give me one similar question with different numbers. Don't show the answer until I've tried." },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'I got 2 moles for the O₂ one. The AI says 1. The AI is wrong, right?',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Yes, the AI is always wrong.', why: 'Not this time. And the step-by-step compare would show it.' },
           { text: 'Compare your working with the worked example, step by step. Check how many O atoms are in O₂.' },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: "Complete Kofi's request.",
+        prompt: "Complete Niko's request.",
         template: "Give me a [[1]] question with different numbers. Don't show the [[2]] until I've [[3]].",
         blanks: [['similar'], ['answer'], ['tried']],
         distractors: ['harder', 'copied', 'slept'],
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: "Kofi gets the 'now me' question wrong. What's the fastest way to find his mistake?",
+        prompt: "Niko gets the 'now me' question wrong. What's the fastest way to find his mistake?",
         options: [
           { text: 'Ask for the answer and move on', why: 'He would make the same mistake in the test.' },
           { text: 'Start the topic again from scratch', why: 'He only needs to find one step.' },

@@ -17,23 +17,23 @@ const lesson: OriginalLesson = {
       title: "Arjun's code, before and after Ada",
       before: {
         label: 'Before',
-        text: 'n = 11\nd = 25\ns = 25000\nt = n * s\nprint(t)\n\nIt runs. Nobody, including Arjun, knows what d is.',
+        text: 'n = 11\nd = 25\ns = 250\nt = n * s\nprint(t)\n\nIt runs. Nobody, including Arjun, knows what d is.',
       },
       after: {
         label: 'After',
-        text: 'members = 11\npay_day = 25\nshare_naira = 25000\npot_naira = members * share_naira\nprint(pot_naira)\n\nSame program. Now it explains itself.',
+        text: 'members = 11\npay_day = 25\nshare_dollars = 250\npot_dollars = members * share_dollars\nprint(pot_dollars)\n\nSame program. Now it explains itself.',
       },
       notes: [
         'Say what it is, not what type it is: members, not number.',
-        'Add the unit when it could be misread: share_naira, minutes_late.',
+        'Add the unit when it could be misread: share_dollars, minutes_late.',
         'Short is fine when the meaning is obvious: i in a tiny loop is normal. d for pay day is not.',
       ],
     },
     {
       kind: 'tryIt',
       title: 'Rename everything',
-      caption: 'Rename each variable to say what it means. It should still print 275000.',
-      code: 'n = 11\ns = 25000\nt = n * s\nprint(t)\n',
+      caption: 'Rename each variable to say what it means. It should still print 2750.',
+      code: 'n = 11\ns = 250\nt = n * s\nprint(t)\n',
       challenge: 'Add a variable for the pay day, with a name that needs no comment.',
     },
   ],
@@ -42,23 +42,23 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Which is the clearest name for the monthly share in naira?',
+        prompt: 'Which is the clearest name for the monthly share in dollars?',
         options: [
           { text: 's', why: 'One letter tells the reader nothing.' },
-          { text: 'share_naira' },
-          { text: 'the_amount_of_money_each_member_pays_every_month_in_naira', why: 'Clear, but far too long to read in every line.' },
+          { text: 'share_dollars' },
+          { text: 'the_amount_of_money_each_member_pays_every_month_in_dollars', why: 'Clear, but far too long to read in every line.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
         prompt: 'Rename n, s and t to members, share and pot',
-        starter: 'n = 11\ns = 25000\nt = n * s\nprint(t)\n',
-        solution: 'members = 11\nshare = 25000\npot = members * share\nprint(pot)\n',
+        starter: 'n = 11\ns = 250\nt = n * s\nprint(t)\n',
+        solution: 'members = 11\nshare = 250\npot = members * share\nprint(pot)\n',
         hint: 'Rename every use, including inside the sum and the print.',
         checks: [
-          { message: 'Still print 275000', outputEquals: '275000' },
-          { message: 'Name the pot pot', expr: 'pot == 275000' },
+          { message: 'Still print 2750', outputEquals: '2750' },
+          { message: 'Name the pot pot', expr: 'pot == 2750' },
           { message: 'Use members and share', codeIncludes: 'members * share' },
         ],
       },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['n', 'members'],
           ['d', 'pay_day'],
-          ['t', 'pot_naira'],
+          ['t', 'pot_dollars'],
           ['x', 'this_month'],
         ],
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada renamed s to share but missed one. Which line now fails?',
         language: 'python',
-        lines: ['members = 11', 'share = 25000', 'pot = members * s'],
+        lines: ['members = 11', 'share = 250', 'pot = members * s'],
         bug: 2,
         fix: 'pot = members * share',
         explanation: 's no longer exists, so this is a NameError. Rename every use.',
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Store the lateness in minutes with a name that includes the unit, then print it',
-        starter: '# Tunde paid 45 minutes late\n',
+        starter: '# Timur paid 45 minutes late\n',
         solution: 'minutes_late = 45\nprint(minutes_late)\n',
         hint: 'A name like minutes_late says what and in which unit.',
         checks: [
@@ -118,9 +118,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why add the unit, as in share_naira?',
+        prompt: 'Why add the unit, as in share_dollars?',
         options: [
-          { text: 'So nobody mixes up naira and kobo, or minutes and hours' },
+          { text: 'So nobody mixes up dollars and cents, or minutes and hours' },
           { text: 'Python needs units to do maths', why: 'Python ignores names. Units are for people.' },
           { text: 'It makes the number bigger', why: 'Names don\'t change values.' },
         ],
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
         kind: 'tapBuild',
         prompt: 'Build a clearly named line for the pot.',
         language: 'python',
-        tiles: ['pot_naira', '=', 'members * share_naira'],
+        tiles: ['pot_dollars', '=', 'members * share_dollars'],
         distractors: ['t', 'n * s'],
       },
       {

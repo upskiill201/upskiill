@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'The complaint that works',
-  summary: 'Day 10, morning coffee, cool head. Build the complaint email that gets the MX$1,850 removed: facts, evidence, the request, and the right tone.',
+  summary: 'Day 10, morning coffee, cool head. Build the complaint email that gets the $185 removed: facts, evidence, the request, and the right tone.',
   minutes: 13,
   outcomes: [
     'Write a complaint with facts, evidence and one clear request',
@@ -14,11 +14,11 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'promptLab',
-      title: 'The MX$1,850 email',
+      title: 'The $185 email',
       task: 'Get a complaint email that\'s calm, firm and hard to ignore.',
       base: 'Write a complaint email to my internet company.',
       parts: [
-        { label: 'The facts', text: 'I\'m cancelling because I\'m moving to an address you can\'t serve. You charged me an MX$1,850 early-exit fee.' },
+        { label: 'The facts', text: 'I\'m cancelling because I\'m moving to an address you can\'t serve. You charged me an $185 early-exit fee.' },
         { label: 'Evidence', text: 'Clause 11 of my contract says moving to an address you can\'t serve means no fee. Your coverage check says my new address is "not available".' },
         { label: 'The request', text: 'I want the fee removed and written confirmation within 10 days.' },
         { label: 'Tone and length', text: 'Calm and firm, under 150 words.' },
@@ -27,10 +27,10 @@ const lesson: OriginalLesson = {
       replies: [
         { uses: [], text: 'Dear Sir/Madam, I am writing to express my dissatisfaction with your services. I hope this matter can be resolved. Kind regards.', note: 'Dissatisfied with what? Resolved how? An agent can reply to this without changing anything.' },
         { uses: [4], text: 'You should be ashamed. Your company is a disgrace and everyone will hear about it.', note: 'Feels great. Gets nothing. There\'s no fact in it to act on.' },
-        { uses: [0], text: 'I am cancelling my service as I am moving, and I was charged an early-exit fee of MX$1,850, which I believe is unfair.', note: 'Now they know what happened. But "I believe it\'s unfair" is an opinion. Where\'s the proof?' },
-        { uses: [0, 1], text: '...I was charged MX$1,850. Clause 11 of my contract states that no fee applies when moving to an address you cannot serve, and your coverage check confirms my new address is not available...', note: 'Strong. But what does she want them to do, and by when?' },
-        { uses: [0, 1, 2], text: '...Clause 11 states no fee applies, and your coverage check confirms my new address is not available. Please remove the MX$1,850 fee and confirm in writing within 10 days. I\'ve attached the coverage result and my contract. I look forward to your confirmation and appreciate your help in sorting this out quickly, as I am in the middle of a very busy move and would be grateful for a prompt resolution of this matter...', note: 'All the content is there. The ending rambles, and it\'s getting long. One more part.' },
-        { uses: [0, 1, 2, 3], text: 'Subject: Remove early-exit fee (account ending 4471)\n\nHello,\nI\'m cancelling because I\'m moving to an address you can\'t serve. You\'ve charged me an early-exit fee of MX$1,850.\n\nClause 11 of my contract says no fee applies in this case, and your coverage check confirms my new address is "not available" (screenshot attached).\n\nPlease remove the fee and confirm in writing within 10 days.\n\nThank you,\nLucía Hernández', note: 'Facts, evidence, one request, a deadline. 80 words. Calm, firm, and very hard to ignore.' },
+        { uses: [0], text: 'I am cancelling my service as I am moving, and I was charged an early-exit fee of $185, which I believe is unfair.', note: 'Now they know what happened. But "I believe it\'s unfair" is an opinion. Where\'s the proof?' },
+        { uses: [0, 1], text: '...I was charged $185. Clause 11 of my contract states that no fee applies when moving to an address you cannot serve, and your coverage check confirms my new address is not available...', note: 'Strong. But what does she want them to do, and by when?' },
+        { uses: [0, 1, 2], text: '...Clause 11 states no fee applies, and your coverage check confirms my new address is not available. Please remove the $185 fee and confirm in writing within 10 days. I\'ve attached the coverage result and my contract. I look forward to your confirmation and appreciate your help in sorting this out quickly, as I am in the middle of a very busy move and would be grateful for a prompt resolution of this matter...', note: 'All the content is there. The ending rambles, and it\'s getting long. One more part.' },
+        { uses: [0, 1, 2, 3], text: 'Subject: Remove early-exit fee (account ending 4471)\n\nHello,\nI\'m cancelling because I\'m moving to an address you can\'t serve. You\'ve charged me an early-exit fee of $185.\n\nClause 11 of my contract says no fee applies in this case, and your coverage check confirms my new address is "not available" (screenshot attached).\n\nPlease remove the fee and confirm in writing within 10 days.\n\nThank you,\nLucía Hernández', note: 'Facts, evidence, one request, a deadline. 80 words. Calm, firm, and very hard to ignore.' },
         { uses: [0, 1, 2, 3, 4], text: '...Please remove the fee within 10 days. Frankly, your customers deserve better than a company that treats them like this.', note: 'The last line undoes the calm. Drop "make them feel terrible" and send again.' },
       ],
       goal: 5,
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the line to its job.',
         pairs: [
-          ['"You charged MX$1,850"', 'What happened'],
+          ['"You charged $185"', 'What happened'],
           ['"Clause 11 says no fee"', 'The proof'],
           ['"Please remove the fee"', 'The request'],
           ['"Within 10 days"', 'The deadline'],
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         message: 'Send me your complaint before you send it. What\'s the request?',
         prompt: 'Lucía\'s answer?',
         options: [
-          { text: 'Remove the MX$1,850 fee and confirm in writing within 10 days.' },
+          { text: 'Remove the $185 fee and confirm in writing within 10 days.' },
           { text: 'For them to feel bad.', why: 'That\'s not something they can do for her.' },
           { text: 'I didn\'t include one.', why: 'Without a request, nothing has to happen.' },
         ],
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         prompt: 'The tone and length line.',
         template: 'Calm and [[1]], under [[2]] words.',
         blanks: [['firm'], ['150']],
-        distractors: ['furious', '1,500'],
+        distractors: ['furious', '150'],
       },
       {
         kind: 'findBug',

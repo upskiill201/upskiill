@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the list is clean',
-  summary: 'Four o\'clock. Every item on Miracle\'s list has a tick next to it. Kofi takes a photo of the list for his uni room wall. Quick checkpoint.',
+  summary: 'Four o\'clock. Every item on Miracle\'s list has a tick next to it. Niko takes a photo of the list for his uni room wall. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Run a pre-launch check', 'Fix what an HTML checker finds', 'Read the finished home page'],
@@ -24,12 +24,12 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Fix the two problems a checker would find: close the paragraph, and add alt="Labadi Waves cover" to the image',
-        starter: '<main id="main">\n  <p>New this week.\n  <img src="covers/labadi-waves.webp" width="600" height="600">\n</main>\n',
-        solution: '<main id="main">\n  <p>New this week.</p>\n  <img src="covers/labadi-waves.webp" alt="Labadi Waves cover" width="600" height="600">\n</main>\n',
-        hint: 'Add </p> and alt="Labadi Waves cover".',
+        prompt: 'Fix the two problems a checker would find: close the paragraph, and add alt="Lakeside Waves cover" to the image',
+        starter: '<main id="main">\n  <p>New this week.\n  <img src="covers/lakeside-waves.webp" width="600" height="600">\n</main>\n',
+        solution: '<main id="main">\n  <p>New this week.</p>\n  <img src="covers/lakeside-waves.webp" alt="Lakeside Waves cover" width="600" height="600">\n</main>\n',
+        hint: 'Add </p> and alt="Lakeside Waves cover".',
         checks: [
-          { message: 'The image has alt text', dom: { selector: 'img', attr: 'alt', attrValue: 'Labadi Waves cover' } },
+          { message: 'The image has alt text', dom: { selector: 'img', attr: 'alt', attrValue: 'Lakeside Waves cover' } },
           { message: 'The paragraph is closed', codeIncludes: 'week.</p>' },
         ],
       },
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         prompt: 'Must fix before launch, or later?',
         groups: ['Before launch', 'Later'],
         items: [
-          { text: 'A broken Book Kofi link', group: 0 },
+          { text: 'A broken Book Niko link', group: 0 },
           { text: 'A new colour for the footer', group: 1 },
           { text: 'An image with no alt text', group: 0 },
           { text: 'A fifth beat in the gallery', group: 1 },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line a checker would flag.',
         language: 'html',
-        lines: ['<h1 id="top">Mensah Beats</h1>', '<section id="top" class="gallery">', '<footer>&copy; 2026 Mensah Beats</footer>'],
+        lines: ['<h1 id="top">Mendes Beats</h1>', '<section id="top" class="gallery">', '<footer>&copy; 2026 Mendes Beats</footer>'],
         bug: 1,
         explanation: 'Two elements can\'t share an id. Give the section its own, like id="gallery".',
         fix: '<section id="gallery" class="gallery">',

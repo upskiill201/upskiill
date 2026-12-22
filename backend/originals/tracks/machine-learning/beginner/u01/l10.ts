@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: rules in code',
-  summary: 'The sticky note is now five lines of Python, with a distance clue that catches Obi. Halima knows where the name came from and what "training" means. Quick check before she learns to measure a model.',
+  summary: 'The sticky note is now five lines of Python, with a distance clue that catches Oli. Yasmin knows where the name came from and what "training" means. Quick check before she learns to measure a model.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain training, predicting and models without notes', 'Read and change a rule written in Python'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Five lines',
       beats: [
-        { speaker: 'narrator', text: 'Halima runs the rule for every patient on the notebook page. It now gets all 12 right.' },
+        { speaker: 'narrator', text: 'Yasmin runs the rule for every patient on the notebook page. It now gets all 12 right.' },
         { speaker: 'miracle', text: 'All 12 on the page you built it from. The real question is new patients. Hold that thought.' },
       ],
     },
@@ -97,17 +97,17 @@ const lesson: OriginalLesson = {
         prompt: 'Certain, or a guess?',
         groups: ['Certain', 'A guess'],
         items: [
-          { text: 'Tolu waited 21 days (it\'s in the booking)', group: 0 },
-          { text: 'Tolu will probably miss', group: 1 },
+          { text: 'Toni waited 21 days (it\'s in the booking)', group: 0 },
+          { text: 'Toni will probably miss', group: 1 },
           { text: 'A 0.7 chance of missing', group: 1 },
-          { text: 'Tolu got no reminder (we checked)', group: 0 },
+          { text: 'Toni got no reminder (we checked)', group: 0 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'chidi',
         message: '12 out of 12 now. Done, right?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'It\'s 12 out of 12 on the page I built it from. I need to try it on patients it has never seen.' },
           { text: 'Yes, it\'s perfect.', why: 'Perfect on its own examples proves very little.' },
@@ -123,11 +123,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Bisi has time for 2 calls. Model chances: Amaka 0.9, Kunle 0.3, Rita 0.7. Who does she call?',
+        prompt: 'Beth has time for 2 calls. Model chances: Alina 0.9, Kenji 0.3, Rita 0.7. Who does she call?',
         options: [
-          { text: 'Kunle and Rita', why: 'Kunle is the least likely to miss.' },
-          { text: 'Amaka and Rita' },
-          { text: 'Amaka and Kunle', why: 'Rita (0.7) is more likely to miss than Kunle (0.3).' },
+          { text: 'Kenji and Rita', why: 'Kenji is the least likely to miss.' },
+          { text: 'Alina and Rita' },
+          { text: 'Alina and Kenji', why: 'Rita (0.7) is more likely to miss than Kenji (0.3).' },
         ],
         answer: 1,
       },

@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'In nurse words: what\'s overfitting?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Like a new nurse who memorises last month\'s patients by name, then can\'t judge anyone new.' },
           { text: 'A model that\'s too big for the computer.', why: 'It\'s about memorising.' },

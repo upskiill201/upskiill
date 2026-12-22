@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Most unreasonable requests come from not knowing what things cost.',
           isFact: true,
-          explain: 'Fact. Ms Okafor-Lane didn\'t know gift cards were two weeks of work. Showing the cost usually solves it.',
+          explain: 'Fact. Ms Osborne-Lane didn\'t know gift cards were two weeks of work. Showing the cost usually solves it.',
         },
         {
           text: 'Clients respect people who set clear limits.',
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many of the 14 features did Ms Okafor-Lane choose for phase one?',
+        prompt: 'How many of the 14 features did Ms Osborne-Lane choose for phase one?',
         answers: ['4', 'four'],
         placeholder: 'A number',
       },

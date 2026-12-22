@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'When will I need it?',
-  summary: 'Appa\'s operation needs ₹2.5 lakh in two months. Mr Rao won\'t pay until after Diwali. For the first time Arjun asks the question none of the loud ideas asked: when will I need each part of this money?',
+  summary: 'Appa\'s operation needs $2,500 in two months. Mr Rao won\'t pay until after Diwali. For the first time Arjun asks the question none of the loud ideas asked: when will I need each part of this money?',
   minutes: 12,
   outcomes: [
     'Split money into pots by when it\'s needed',
@@ -16,15 +16,15 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The kitchen table',
       beats: [
-        { speaker: 'narrator', text: 'Arjun on the phone to Amma: "Don\'t worry about the money. It\'s there." For once, it\'s true.' },
-        { speaker: 'arjun', text: 'But it\'s all one pile. ₹12 lakh plus my ₹1.5 lakh savings. I\'ve been treating it as one decision.' },
+        { speaker: 'narrator', text: 'Arjun on the phone to Anna: "Don\'t worry about the money. It\'s there." For once, it\'s true.' },
+        { speaker: 'arjun', text: 'But it\'s all one pile. $12,000 plus my $1,500 savings. I\'ve been treating it as one decision.' },
         { speaker: 'grace', text: 'In my old ward we sorted patients by urgency first. Do the same with your money: what\'s needed now, soon, later, much later?' },
         { speaker: 'tey', text: 'Money needed in two months and money needed in thirty years shouldn\'t carry the same risk. How should Arjun organise it?' },
       ],
       choice: {
         prompt: 'What should Arjun do?',
         options: [
-          { text: 'Keep it as one pile and invest it all in a spread of shares; take Appa\'s money out when needed.', outcome: 'If markets fall 20% next month, Appa\'s ₹2.5 lakh is suddenly ₹2 lakh, right when it\'s needed. Near-term money shouldn\'t face market risk.' },
+          { text: 'Keep it as one pile and invest it all in a spread of shares; take Appa\'s money out when needed.', outcome: 'If markets fall 20% next month, Appa\'s $2,500 is suddenly $2,000, right when it\'s needed. Near-term money shouldn\'t face market risk.' },
           { text: 'Split it into pots by when he\'ll need each one: Appa\'s operation and an emergency fund kept safe and reachable, a few-years pot steadier, and only truly long-term money exposed to bigger swings.', outcome: 'Yes. Each pot gets the risk its timing can carry. Appa\'s money is safe whatever markets do, and the long-term pot can ride out the bumps.', best: true },
           { text: 'Leave all of it in savings forever, now that he knows things can go wrong.', outcome: 'Safe for Appa\'s operation, yes. But his 30-year money would slowly lose buying power to inflation. Different pots, different risks.' },
         ],
@@ -41,13 +41,13 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₹12 lakh windfall + ₹1.5 lakh savings. Total, in lakh?',
-        answers: ['13.5', '13.5 lakh', '1350000', '13,50,000'],
+        prompt: '$12,000 windfall + $1,500 savings. Total, in dollars?',
+        answers: ['13500', '13,500'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why is investing Appa\'s ₹2.5 lakh in shares a bad idea?',
+        prompt: 'Why is investing Appa\'s $2,500 in shares a bad idea?',
         options: [
           { text: 'Shares are always bad', why: 'Not for long-term money.' },
           { text: 'A fall next month would shrink it right when it\'s needed' },
@@ -99,9 +99,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in a draft plan mixes up timing?',
         lines: [
-          'Appa\'s ₹2.5 lakh: savings account.',
+          'Appa\'s $2,500: savings account.',
           'Emergency fund: savings account.',
-          'Appa\'s ₹2.5 lakh: in the long-term pot to grow a bit first.',
+          'Appa\'s $2,500: in the long-term pot to grow a bit first.',
         ],
         bug: 2,
         fix: 'Appa\'s money stays safe; it\'s needed in two months.',

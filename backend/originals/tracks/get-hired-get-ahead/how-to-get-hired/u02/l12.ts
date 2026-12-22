@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, maybe he won\'t notice.', why: 'He will. Early news is a plan.' },
           { text: 'Blame Samuel.', why: 'Own it, explain, give a new date.' },
-          { text: 'No: I\'ll tell Mr Tamba today, with a new date and what\'s causing it.' },
+          { text: 'No: I\'ll tell Mr Tanner today, with a new date and what\'s causing it.' },
         ],
         answer: 2,
       },

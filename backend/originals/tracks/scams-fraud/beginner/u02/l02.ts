@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Anatomy of a fake platform',
-  summary: 'Femi walks Grace through exactly what happened, from the first Instagram post to the fee. It turns out every step was planned. Step by step, the fake trading platform playbook.',
+  summary: 'Finn walks Grace through exactly what happened, from the first Instagram post to the fee. It turns out every step was planned. Step by step, the fake trading platform playbook.',
   minutes: 11,
   outcomes: [
     'Explain each stage of a fake trading platform scam',
@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'The playbook',
       steps: [
-        { title: '1. The lifestyle bait', body: 'Social media posts: cars, holidays, "I quit my job at 24". A "mentor" offering free tips. Femi followed him for weeks before messaging.' },
+        { title: '1. The lifestyle bait', body: 'Social media posts: cars, holidays, "I quit my job at 24". A "mentor" offering free tips. Finn followed him for weeks before messaging.' },
         { title: '2. The friendly chat', body: 'The mentor replies personally. Kind, encouraging, a bit flattering: "You\'ve got good instincts."' },
-        { title: '3. The small start', body: '"Start small, just £250 to £500." He\'s sent a link to a professional-looking platform and helped to sign up.' },
+        { title: '3. The small start', body: '"Start small, just $250 to $500." He\'s sent a link to a professional-looking platform and helped to sign up.' },
         { title: '4. The fake gains', body: 'The dashboard shows big profits fast. Sometimes a small early withdrawal is allowed, to build trust.' },
         { title: '5. The push for more', body: '"This is the moment. Put in more before the next big move." Some victims are encouraged to borrow or use savings.' },
         { title: '6. The wall', body: 'Withdrawal blocked: a fee, a tax, a "verification". Pay it, and there\'s another.' },
@@ -41,12 +41,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each stage to Femi\'s experience.',
+        prompt: 'Match each stage to Finn\'s experience.',
         pairs: [
           ['Lifestyle bait', 'Posts of cars and holidays'],
           ['Friendly chat', '"You\'ve got good instincts"'],
-          ['Fake gains', '£500 shown as £2,600'],
-          ['The wall', '£400 "tax release fee"'],
+          ['Fake gains', '$500 shown as $2,600'],
+          ['The wall', '$400 "tax release fee"'],
         ],
       },
       {
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Where did Femi first meet the "mentor"?',
+        prompt: 'Where did Finn first meet the "mentor"?',
         options: [
           { text: 'At a bank', why: 'Social media.' },
           { text: 'Through Kinwell', why: 'Social media.' },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Platforms that rebrand',
     summary: 'Fake platforms often reappear under new names and web addresses after complaints. Searching the name plus "scam" or "review" can help, but the strongest check is the regulator\'s register and warning list.',
   },
-  notes: 'Playbook consistent with FCA and Action Fraud descriptions of fake investment platforms and social-media "finfluencer" scams. Femi per CAST.',
+  notes: 'Playbook consistent with FCA and Action Fraud descriptions of fake investment platforms and social-media "finfluencer" scams. Finn per CAST.',
 };
 
 export default lesson;

@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
           { text: '"shoes" finding juttis', group: 0 },
           { text: '"not for a wedding"', group: 1 },
           { text: '"shaadi" finding wedding outfits', group: 0 },
-          { text: '"under ₹2,000"', group: 1 },
+          { text: '"under $60"', group: 1 },
         ],
       },
       {
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in Kavya\'s plan trusts embeddings too much?',
         lines: [
           'Use meaning for "something for a shaadi".',
-          'Use a price filter for "under ₹2,000".',
+          'Use a price filter for "under $60".',
           'Trust meaning alone for "not for a wedding".',
           'Check our model supports Hindi before launch.',
         ],

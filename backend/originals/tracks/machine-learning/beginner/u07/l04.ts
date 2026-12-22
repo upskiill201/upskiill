@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 3: read the bottom row first.</strong> For no-shows, the bottom row is every patient who really missed: 31 the model missed, 6 it caught. That row tells Bisi how many empty chairs got through.</p>',
+      html: '<p><strong>Card 3: read the bottom row first.</strong> For no-shows, the bottom row is every patient who really missed: 31 the model missed, 6 it caught. That row tells Beth how many empty chairs got through.</p>',
     },
     {
       kind: 'check',

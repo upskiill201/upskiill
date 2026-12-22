@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'The launch post',
-  summary: 'Kofi drafts the post he\'ll share at midnight. Clinton wants "THE BEST MUSIC SITE IN AFRICA!!!". Efua wants something true. Choose the launch post.',
+  summary: 'Niko drafts the post he\'ll share at midnight. Clinton wants "THE BEST MUSIC SITE IN AFRICA!!!". Emma wants something true. Choose the launch post.',
   minutes: 11,
   outcomes: ['Write an honest, specific launch message', 'Give one clear link and one clear action', 'Avoid claims you can\'t back up'],
   learn: [
@@ -12,16 +12,16 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'What to say at midnight',
       beats: [
-        { speaker: 'clinton', text: 'Go big! "The best music site in Africa! Life-changing beats!"' },
+        { speaker: 'clinton', text: 'Go big! "The best music site in the world! Life-changing beats!"' },
         { speaker: 'efua', text: 'People who know you will laugh. Say what\'s actually new.' },
         { speaker: 'kofi', text: 'And I want people to actually click it.' },
         { speaker: 'tey', text: 'Say what\'s new, why it matters to them, and give one link.' },
       ],
       choice: {
-        prompt: 'Which launch post should Kofi share?',
+        prompt: 'Which launch post should Niko share?',
         options: [
           {
-            text: '"Mensah Beats v2.0 is live. Every beat free to stream, works on any phone, and you can book me for your event in one form. mensahbeats.example.app"',
+            text: '"Mendes Beats v2.0 is live. Every beat free to stream, works on any phone, and you can book me for your event in one form. mendesbeats.example.app"',
             outcome: 'Specific, true and easy to act on. People click, stream, and three bookings arrive that week.',
             best: true,
           },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A launch note on the site',
       caption: 'The same message as a small "What\'s new" box on the home page.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; padding: 16px; }\n  .news { background-color: #1F2E52; padding: 16px; border-radius: 12px; border-left: 4px solid #FFC83D; }\n  a { color: #FFC83D; }\n</style>\n<aside class="news" aria-label="What\'s new">\n  <h2>New: Mensah Beats v2.0</h2>\n  <p>Every beat free to stream, a site that works on any phone, and booking in one form.</p>\n  <p><a href="book.html">Book Kofi for your event</a></p>\n</aside>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; padding: 16px; }\n  .news { background-color: #1F2E52; padding: 16px; border-radius: 12px; border-left: 4px solid #FFC83D; }\n  a { color: #FFC83D; }\n</style>\n<aside class="news" aria-label="What\'s new">\n  <h2>New: Mendes Beats v2.0</h2>\n  <p>Every beat free to stream, a site that works on any phone, and booking in one form.</p>\n  <p><a href="book.html">Book Niko for your event</a></p>\n</aside>\n',
       challenge: 'Rewrite the paragraph with one more true, specific thing that\'s new.',
     },
     {
@@ -68,13 +68,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add a link to book.html with the text "Book Kofi for your event" to the news box',
-        starter: '<aside class="news" aria-label="What\'s new">\n  <h2>New: Mensah Beats v2.0</h2>\n  <p>Every beat free to stream.</p>\n\n</aside>\n',
-        solution: '<aside class="news" aria-label="What\'s new">\n  <h2>New: Mensah Beats v2.0</h2>\n  <p>Every beat free to stream.</p>\n  <p><a href="book.html">Book Kofi for your event</a></p>\n</aside>\n',
-        hint: '<a href="book.html">Book Kofi for your event</a>',
+        prompt: 'Add a link to book.html with the text "Book Niko for your event" to the news box',
+        starter: '<aside class="news" aria-label="What\'s new">\n  <h2>New: Mendes Beats v2.0</h2>\n  <p>Every beat free to stream.</p>\n\n</aside>\n',
+        solution: '<aside class="news" aria-label="What\'s new">\n  <h2>New: Mendes Beats v2.0</h2>\n  <p>Every beat free to stream.</p>\n  <p><a href="book.html">Book Niko for your event</a></p>\n</aside>\n',
+        hint: '<a href="book.html">Book Niko for your event</a>',
         checks: [
           { message: 'A link to booking', dom: { selector: 'aside a[href="book.html"]', count: 1 } },
-          { message: 'With clear text', dom: { selector: 'aside a', text: 'Book Kofi' } },
+          { message: 'With clear text', dom: { selector: 'aside a', text: 'Book Niko' } },
         ],
       },
       {
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         groups: ['True and checkable', 'Hype'],
         items: [
           { text: 'Works on any phone (tested)', group: 0 },
-          { text: 'The best site in Africa', group: 1 },
+          { text: 'The best site in the world', group: 1 },
           { text: 'Every beat free to stream', group: 0 },
           { text: 'Life-changing beats', group: 1 },
         ],
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"v2.0 is live"', 'Says what\'s new'],
           ['"Works on any phone"', 'Why it matters to you'],
-          ['mensahbeats.example.app', 'Where to go'],
+          ['mendesbeats.example.app', 'Where to go'],
         ],
       },
       {
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the claim Kofi can\'t back up.',
+        prompt: 'Tap the claim Niko can\'t back up.',
         lines: ['Every beat is free to stream.', 'Guaranteed to make your party go viral.', 'Book me for your event in one form.'],
         bug: 1,
         explanation: 'Nobody can guarantee that. Keep to what\'s true.',
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'How does a screen reader announce this box?',
-        code: '<aside class="news" aria-label="What\'s new">\n  <h2>New: Mensah Beats v2.0</h2>\n</aside>',
+        code: '<aside class="news" aria-label="What\'s new">\n  <h2>New: Mendes Beats v2.0</h2>\n</aside>',
         language: 'html',
         options: [
           { text: 'It skips it', why: 'aside with a label is announced.' },

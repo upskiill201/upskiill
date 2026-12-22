@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
         { speaker: 'ada', text: 'My heart is racing. Where do I even start?' },
         { speaker: 'tey', text: 'With three things: your goal for the call, the facts, and her likely questions. AI can help with all three in twenty minutes.' },
         { speaker: 'narrator', text: 'Ada pastes the incident notes: "My goal: keep Carmen\'s trust. Summarise the facts in five lines and list the 8 questions she\'s most likely to ask, hardest first."' },
-        { speaker: 'ada', text: 'Question one: "How do I know it won\'t happen again?" I need Tolu for that answer, now.' },
+        { speaker: 'ada', text: 'Question one: "How do I know it won\'t happen again?" I need Toni for that answer, now.' },
       ],
       choice: {
         prompt: 'What should Ada do first?',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
           { text: 'Payments failed from 8 to 10am', group: 0 },
           { text: 'What Ada had for breakfast', group: 1 },
           { text: 'Cause: a bank system update', group: 0 },
-          { text: 'Tolu\'s commute', group: 1 },
+          { text: 'Toni\'s commute', group: 1 },
         ],
       },
       {
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'I\'ll just wing it.', why: 'Prepare.' },
-          { text: 'Nearly. I have the facts, her likely questions, and Tolu is getting me the answer on preventing it again.' },
+          { text: 'Nearly. I have the facts, her likely questions, and Toni is getting me the answer on preventing it again.' },
           { text: 'Can you take the call instead?', why: 'It\'s Ada\'s to handle.' },
         ],
         answer: 1,

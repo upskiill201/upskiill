@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Why it works, and when it doesn\'t',
-  summary: 'The predictor works because of one assumption: patients who look alike tend to behave alike. Miracle asks Halima to think of every way that assumption could break before Folake does.',
+  summary: 'The predictor works because of one assumption: patients who look alike tend to behave alike. Miracle asks Yasmin to think of every way that assumption could break before Freya does.',
   minutes: 11,
   outcomes: [
     'State the assumption behind nearest neighbours',
@@ -85,8 +85,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'folake',
-        message: 'We\'re opening a clinic in Maiduguri. Use the predictor there from day one?',
-        prompt: "Halima's best reply?",
+        message: 'We\'re opening a clinic in Juneau. Use the predictor there from day one?',
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Carefully. Its patients may not resemble anyone in our data, so its "nearest" neighbours could be far from similar. Collect a few weeks first, then check.' },
           { text: 'Yes, it works anywhere.', why: 'It only knows patients like the ones it has seen.' },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'A patient asked why she got an extra call. What do I say?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: '"The AI says you\'re unreliable."', why: 'Untrue and hurtful. The score is about similar bookings, not her character.' },
           { text: '"Patients with a similar booking, like a long wait and no reminder, sometimes find it hard to come, so we check in." Kind, true, and no blame.' },

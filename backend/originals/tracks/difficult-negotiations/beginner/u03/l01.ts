@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The 14 new features',
-  summary: 'Monday. Harlow & Finch likes option B, the core app in 12 weeks. Then Ms Okafor-Lane sends "a few small additions": 14 of them, same price, same date.',
+  summary: 'Monday. Harlow & Finch likes option B, the core app in 12 weeks. Then Ms Osborne-Lane sends "a few small additions": 14 of them, same price, same date.',
   minutes: 11,
   outcomes: [
     'Recognise an unreasonable request disguised as a small one',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '"A few small additions"',
       beats: [
-        { speaker: 'narrator', text: 'Monday, 4 p.m. Ms Okafor-Lane: "We love option B! Just a few small additions for launch." Attached: 14 features.' },
+        { speaker: 'narrator', text: 'Monday, 4 p.m. Ms Osborne-Lane: "We love option B! Just a few small additions for launch." Attached: 14 features.' },
         { speaker: 'kavya', text: 'Birthday rewards. Gift cards. A referral scheme. A staff dashboard. Fourteen. That\'s another two months of work.' },
         { speaker: 'joel', text: 'But she was so nice on the call. Can\'t we squeeze them in?' },
         { speaker: 'arjun', text: 'If we say yes to all 14 for the same price and date, we miss the date, or we work every night for free.' },
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'How many extra features did Ms Okafor-Lane ask for?',
+        prompt: 'How many extra features did Ms Osborne-Lane ask for?',
         answers: ['14', 'fourteen'],
         placeholder: 'A number',
       },

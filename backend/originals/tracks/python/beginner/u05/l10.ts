@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The 26th',
       beats: [
-        { speaker: 'narrator', text: 'Kemi pays 30000 on the 26th, one day late, but she was on leave. The tracker says: "Paid in full. Late, but excused: no fee."' },
-        { speaker: 'narrator', text: 'Kemi: "It knew I was on leave?" Ada: "It knew because I told it the rule."' },
+        { speaker: 'narrator', text: 'Kira pays 300 on the 26th, one day late, but she was on leave. The tracker says: "Paid in full. Late, but excused: no fee."' },
+        { speaker: 'narrator', text: 'Kira: "It knew I was on leave?" Ada: "It knew because I told it the rule."' },
       ],
     },
   ],
@@ -23,9 +23,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Print Paid in full, Part paid or Nothing yet for paid = 15000',
-        starter: 'SHARE = 30000\npaid = 15000\n',
-        solution: 'SHARE = 30000\npaid = 15000\nif paid >= SHARE:\n    print("Paid in full")\nelif paid > 0:\n    print("Part paid")\nelse:\n    print("Nothing yet")\n',
+        prompt: 'Print Paid in full, Part paid or Nothing yet for paid = 150',
+        starter: 'SHARE = 300\npaid = 150\n',
+        solution: 'SHARE = 300\npaid = 150\nif paid >= SHARE:\n    print("Paid in full")\nelif paid > 0:\n    print("Part paid")\nelse:\n    print("Nothing yet")\n',
         hint: 'if / elif / else.',
         checks: [{ message: 'Print Part paid', outputEquals: 'Part paid' }],
       },
@@ -55,9 +55,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'If late and not excused, print Add 1500, otherwise print No fee',
+        prompt: 'If late and not excused, print Add 15, otherwise print No fee',
         starter: 'late = True\non_leave = True\n',
-        solution: 'late = True\non_leave = True\nif late and not on_leave:\n    print("Add 1500")\nelse:\n    print("No fee")\n',
+        solution: 'late = True\non_leave = True\nif late and not on_leave:\n    print("Add 15")\nelse:\n    print("No fee")\n',
         hint: 'if late and not on_leave:',
         checks: [{ message: 'Print No fee', outputEquals: 'No fee' }],
       },
@@ -65,9 +65,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'A full payment prints "Part paid". Which line is in the wrong place?',
         language: 'python',
-        lines: ['if paid > 0:', '    print("Part paid")', 'elif paid >= 30000:', '    print("Paid in full")', 'else:', '    print("Nothing yet")'],
+        lines: ['if paid > 0:', '    print("Part paid")', 'elif paid >= 300:', '    print("Paid in full")', 'else:', '    print("Nothing yet")'],
         bug: 0,
-        fix: 'Swap the order: check paid >= 30000 first',
+        fix: 'Swap the order: check paid >= 300 first',
         explanation: 'The first True branch wins, and a full payment is also > 0.',
       },
       {
@@ -95,11 +95,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Ask "Your name: ", clean it, and print Your month! if it\'s Kemi, otherwise Not yet',
-        starter: 'this_month = "Kemi"\n',
-        solution: 'this_month = "Kemi"\nname = input("Your name: ").strip().title()\nif name == this_month:\n    print("Your month!")\nelse:\n    print("Not yet")\n',
+        prompt: 'Ask "Your name: ", clean it, and print Your month! if it\'s Kira, otherwise Not yet',
+        starter: 'this_month = "Kira"\n',
+        solution: 'this_month = "Kira"\nname = input("Your name: ").strip().title()\nif name == this_month:\n    print("Your month!")\nelse:\n    print("Not yet")\n',
         hint: 'Clean the input, then if/else.',
-        stdin: ['KEMI '],
+        stdin: ['KIRA '],
         checks: [{ message: 'Print Your month!', outputIncludes: 'Your month!' }],
       },
       {
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Kemi asked how the tracker "knew" she was on leave.',
+        message: 'Kira asked how the tracker "knew" she was on leave.',
         prompt: "Ada's best answer?",
         options: [
           { text: 'Python is clever.', why: 'Python follows rules exactly; the cleverness is the rule.' },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Order the decision.',
         language: 'python',
-        lines: ['if paid >= 30000:', '    print("Full")', 'elif paid > 0:', '    print("Part")', 'else:', '    print("None")'],
+        lines: ['if paid >= 300:', '    print("Full")', 'elif paid > 0:', '    print("Part")', 'else:', '    print("None")'],
       },
       {
         kind: 'typeAnswer',
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Kemi thought the tracker "knew" something. What do people often think software knows that it\'s really just been told?',
+    prompt: 'Kira thought the tracker "knew" something. What do people often think software knows that it\'s really just been told?',
     starters: ['People think apps know...', 'Really, someone wrote...'],
   },
   notes: 'Checkpoint for Chapter 5 lessons 6-9. day == 26 or 27 is always truthy.',

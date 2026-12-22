@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'The search result you\'d click',
-  summary: 'A search result is a tiny advert for your page: a title and a short description. Here\'s what Kofi\'s looked like, and what it looks like with a real title and a meta description.',
+  summary: 'A search result is a tiny advert for your page: a title and a short description. Here\'s what Niko\'s looked like, and what it looks like with a real title and a meta description.',
   minutes: 11,
   outcomes: ['Write a meta description that sums up a page', 'Write titles and descriptions people want to click', 'Keep them honest and specific'],
   learn: [
     {
       kind: 'compare',
       title: 'Vague vs specific',
-      before: { label: 'What the search result showed', text: 'index\nmensah-beats.example.app\nMy beats. Beats Gigs Videos Merch Book me Instagram TikTok YouTube...\n\nNo real title, and no description, so the search engine grabbed some text from the page: the nav links. Nobody knows what this is.' },
-      after: { label: 'With a title and meta description', text: '<title>Mensah Beats | Beat producer in Accra</title>\n<meta name="description" content="Kofi Mensah makes highlife-inspired beats in Accra. Listen free, see upcoming gigs, and book him for weddings, parties and club nights.">\n\nMensah Beats | Beat producer in Accra\nKofi Mensah makes highlife-inspired beats in Accra. Listen free, see upcoming gigs, and book him...' },
+      before: { label: 'What the search result showed', text: 'index\nmendes-beats.example.app\nMy beats. Beats Gigs Videos Merch Book me Instagram TikTok YouTube...\n\nNo real title, and no description, so the search engine grabbed some text from the page: the nav links. Nobody knows what this is.' },
+      after: { label: 'With a title and meta description', text: '<title>Mendes Beats | Beat producer in Denver</title>\n<meta name="description" content="Niko Mendes makes samba-inspired beats in Denver. Listen free, see upcoming gigs, and book him for weddings, parties and club nights.">\n\nMendes Beats | Beat producer in Denver\nNiko Mendes makes samba-inspired beats in Denver. Listen free, see upcoming gigs, and book him...' },
       notes: [
         'The meta description sums up the page in a sentence or two.',
         'Search engines may show it under the title, but sometimes choose other text.',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A head that sells the page',
       caption: 'The description doesn\'t show on the page itself. It lives in the head for search engines and link previews.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta name="description" content="Kofi Mensah makes highlife-inspired beats in Accra. Listen free, see upcoming gigs, and book him for weddings, parties and club nights.">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n  <p>(The description is in the head, not here.)</p>\n</body>\n</html>\n',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta name="description" content="Niko Mendes makes samba-inspired beats in Denver. Listen free, see upcoming gigs, and book him for weddings, parties and club nights.">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }</style>\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n  <p>(The description is in the head, not here.)</p>\n</body>\n</html>\n',
       challenge: 'Rewrite the description in your own words, in under two sentences.',
     },
     {
@@ -47,9 +47,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add a meta description to the head: "Kofi Mensah makes beats in Accra. Listen free and book him for your event."',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta name="description" content="Kofi Mensah makes beats in Accra. Listen free and book him for your event.">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+        prompt: 'Add a meta description to the head: "Niko Mendes makes beats in Denver. Listen free and book him for your event."',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta name="description" content="Niko Mendes makes beats in Denver. Listen free and book him for your event.">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
         hint: '<meta name="description" content="...">',
         checks: [
           { message: 'A meta description', dom: { selector: 'meta[name="description"]', count: 1 } },
@@ -61,10 +61,10 @@ const lesson: OriginalLesson = {
         prompt: 'A good description, or not?',
         groups: ['Good', 'Not good'],
         items: [
-          { text: '"Highlife-inspired beats from Accra. Listen free and book Kofi for your event."', group: 0 },
+          { text: '"Samba-inspired beats from Denver. Listen free and book Niko for your event."', group: 0 },
           { text: '"Welcome to my website."', group: 1 },
-          { text: '"Upcoming gigs in Accra and Kumasi, with dates, venues and tickets."', group: 0 },
-          { text: '"beats beats Accra beats producer best beats"', group: 1 },
+          { text: '"Upcoming gigs in Denver and Boulder, with dates, venues and tickets."', group: 0 },
+          { text: '"beats beats Denver beats producer best beats"', group: 1 },
         ],
       },
       {
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'kofi',
-        message: 'Can the description say "The best producer in Ghana"?',
+        message: 'Can the description say "The best producer in Colorado"?',
         options: [
           { text: 'Yes, bigger claims get more clicks.', why: 'Untrue claims break trust.' },
           { text: 'Better to say what\'s true and specific: what I make, where, and what people can do on the page.' },
@@ -92,16 +92,16 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the broken description tag.',
         language: 'html',
-        lines: ['<meta charset="utf-8">', '<meta description="Beats from Accra.">', '<title>Mensah Beats | Beat producer in Accra</title>'],
+        lines: ['<meta charset="utf-8">', '<meta description="Beats from Denver.">', '<title>Mendes Beats | Beat producer in Denver</title>'],
         bug: 1,
         explanation: 'It needs name="description" and content="...".',
-        fix: '<meta name="description" content="Beats from Accra.">',
+        fix: '<meta name="description" content="Beats from Denver.">',
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'Where does the description appear on the page itself?',
-        code: '<head>\n  <meta name="description" content="Beats from Accra.">\n</head>',
+        code: '<head>\n  <meta name="description" content="Beats from Denver.">\n</head>',
         language: 'html',
         options: [
           { text: 'At the top of the page', why: 'meta tags in the head aren\'t shown.' },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the description tag.',
         language: 'html',
-        template: '<meta [[1]]="description" [[2]]="Beats from Accra. Book Kofi for your event.">',
+        template: '<meta [[1]]="description" [[2]]="Beats from Denver. Book Niko for your event.">',
         blanks: [['name'], ['content']],
         distractors: ['property', 'value', 'text'],
       },

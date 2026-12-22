@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 2 · Lesson 3. Reading: scarcity, tunnelling and bandwidth. */
 const lesson: OriginalLesson = {
   key: 'l03',
-  title: 'Your brain on GH₵63',
-  summary: 'Kofi forgot a lab report, snapped at Yaw and nearly took a 1 a.m. loan, all in one day. It\'s not his character. Being short of money changes how everyone thinks, and knowing that helps.',
+  title: 'Your brain on $63',
+  summary: 'Niko forgot a lab report, snapped at Max and nearly took a 1 a.m. loan, all in one day. It\'s not his character. Being short of money changes how everyone thinks, and knowing that helps.',
   minutes: 12,
   outcomes: [
     'Explain what "scarcity" does to thinking',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Scarcity takes up space',
-      html: '<p>Day 14. Kofi has thought about money every hour since Tuesday. He forgot a lab report. He snapped at Yaw over a borrowed spoon. Is he falling apart?</p><p>No. He\'s experiencing <strong>scarcity</strong>. In their book <em>Scarcity</em> (2013), economist Sendhil Mullainathan and psychologist Eldar Shafir describe what happens to anyone who has too little of something, whether money, time or food:</p><ul><li><strong>Tunnelling.</strong> The urgent problem fills your view. You focus hard on getting through today, and everything outside the tunnel (next month, the lab report, being kind to Yaw) drops out of sight. It\'s why a 1 a.m. loan looks brilliant: it solves today, and tomorrow is outside the tunnel.</li><li><strong>Less bandwidth.</strong> Worry takes up mental space. In one study, sugarcane farmers in India scored noticeably lower on thinking tests before harvest, when money was tight, than after harvest, when they\'d been paid (Mani and colleagues, <em>Science</em>, 2013). Same people, same brains; different bank balance.</li></ul><p><strong>What helps:</strong></p><ol><li><strong>Decide once, not every day.</strong> A plan made on a calm afternoon saves you from 40 tired decisions at the waakye stand.</li><li><strong>Write it down.</strong> Paper holds the plan so your head doesn\'t have to.</li><li><strong>Build a little slack.</strong> Even a tiny buffer (GH₵20 marked "don\'t touch") makes the tunnel wider. You\'ll build a bigger one later in the course.</li><li><strong>No big decisions in the tunnel.</strong> No loans, no big purchases, no deals while you\'re panicking or tired.</li></ol>',
+      html: '<p>Day 14. Niko has thought about money every hour since Tuesday. He forgot a lab report. He snapped at Max over a borrowed spoon. Is he falling apart?</p><p>No. He\'s experiencing <strong>scarcity</strong>. In their book <em>Scarcity</em> (2013), economist Sendhil Mullainathan and psychologist Eldar Shafir describe what happens to anyone who has too little of something, whether money, time or food:</p><ul><li><strong>Tunnelling.</strong> The urgent problem fills your view. You focus hard on getting through today, and everything outside the tunnel (next month, the lab report, being kind to Max) drops out of sight. It\'s why a 1 a.m. loan looks brilliant: it solves today, and tomorrow is outside the tunnel.</li><li><strong>Less bandwidth.</strong> Worry takes up mental space. In one study, sugarcane farmers in India scored noticeably lower on thinking tests before harvest, when money was tight, than after harvest, when they\'d been paid (Mani and colleagues, <em>Science</em>, 2013). Same people, same brains; different bank balance.</li></ul><p><strong>What helps:</strong></p><ol><li><strong>Decide once, not every day.</strong> A plan made on a calm afternoon saves you from 40 tired decisions at the burrito stand.</li><li><strong>Write it down.</strong> Paper holds the plan so your head doesn\'t have to.</li><li><strong>Build a little slack.</strong> Even a tiny buffer ($20 marked "don\'t touch") makes the tunnel wider. You\'ll build a bigger one later in the course.</li><li><strong>No big decisions in the tunnel.</strong> No loans, no big purchases, no deals while you\'re panicking or tired.</li></ol>',
     },
     {
       kind: 'check',
-      question: 'Why did the instant loan look so good to Kofi at 1 a.m.?',
+      question: 'Why did the instant loan look so good to Niko at 1 a.m.?',
       options: ['It solved today, and the cost next month was outside his "tunnel"', 'Because it was a good deal', 'Because he likes loans'],
       answer: 0,
       explanation: 'Tunnelling: the urgent problem fills the view, and later costs disappear from sight.',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s tunnel.',
+    scenario: 'Niko\'s tunnel.',
     items: [
       {
         kind: 'matchPairs',
@@ -55,19 +55,19 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Inside the tunnel or outside it, for Kofi this week?',
+        prompt: 'Inside the tunnel or outside it, for Niko this week?',
         groups: ['Inside (urgent now)', 'Outside (dropped from view)'],
         items: [
           { text: 'Getting food today', group: 0 },
           { text: 'The lab report due Friday', group: 1 },
           { text: 'What the loan costs on the 1st', group: 1 },
-          { text: 'Finding GH₵10 for data', group: 0 },
+          { text: 'Finding $10 for data', group: 0 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'I forgot my lab report and shouted at Yaw. I think I\'m just a mess.',
+        message: 'I forgot my lab report and shouted at Max. I think I\'m just a mess.',
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'You are a bit of a mess, honestly.', why: 'Tey never mocks. And it\'s not true: anyone under money stress thinks this way.' },
@@ -85,9 +85,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which of Kofi\'s plans is a "big decision in the tunnel"?',
+        prompt: 'Which of Niko\'s plans is a "big decision in the tunnel"?',
         lines: [
-          'Make a food plan with Efua on Saturday afternoon.',
+          'Make a food plan with Emma on Saturday afternoon.',
           'Write the plan in my notes app.',
           'Sign up for a phone on monthly payments tonight, since it\'s "on offer".',
         ],
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s way out of the tunnel.',
+        prompt: 'Order Niko\'s way out of the tunnel.',
         lines: ['Notice the tunnel', 'Pause any big decisions', 'Make one plan on a calm afternoon', 'Write it down', 'Follow it day by day'],
       },
       {
@@ -118,11 +118,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which small step gives Kofi the most "slack" this week?',
+        prompt: 'Which small step gives Niko the most "slack" this week?',
         options: [
-          { text: 'Spending his last GH₵63 freely to feel normal', why: 'That removes all slack.' },
-          { text: 'Putting GH₵20 aside as "don\'t touch" for a real emergency' },
-          { text: 'Borrowing GH₵500 for breathing room', why: 'Borrowed slack comes back as next month\'s problem.' },
+          { text: 'Spending his last $63 freely to feel normal', why: 'That removes all slack.' },
+          { text: 'Putting $20 aside as "don\'t touch" for a real emergency' },
+          { text: 'Borrowing $500 for breathing room', why: 'Borrowed slack comes back as next month\'s problem.' },
         ],
         answer: 1,
       },

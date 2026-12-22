@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Money sheet v3: the first budget',
-  summary: 'The plan Mum said "Good" to. Twelve lines, GH₵1,500, every cedi with a job. Tap through Kofi\'s first real budget and see what each line is doing.',
+  summary: 'The plan Mum said "Good" to. Twelve lines, $1,500, every dollar with a job. Tap through Niko\'s first real budget and see what each line is doing.',
   minutes: 11,
   outcomes: [
     'Read a complete zero-based budget',
@@ -14,17 +14,17 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Kofi\'s money sheet v3 (month 2)',
-      text: 'INCOME: GH₵1,500. FIXED: Data plan GH₵70. Dues GH₵20. Toiletries and laundry GH₵40. FUTURE ME: Savings GH₵200. Surprises GH₵150. WEEKLY (GH₵205 x 4): Food staples GH₵60. Food out GH₵100. Transport GH₵15. Fun GH₵30. MONTHLY: School and printing GH₵100. Haircut and clothes GH₵100. LEFT WITHOUT A JOB: GH₵0.',
+      title: 'Niko\'s money sheet v3 (month 2)',
+      text: 'INCOME: $1,500. FIXED: Data plan $70. Dues $20. Toiletries and laundry $40. FUTURE ME: Savings $200. Surprises $150. WEEKLY ($205 x 4): Food staples $60. Food out $100. Transport $15. Fun $30. MONTHLY: School and printing $100. Haircut and clothes $100. LEFT WITHOUT A JOB: $0.',
       hotspots: [
-        { phrase: 'INCOME: GH₵1,500', note: 'Only money he\'s sure of. Beat sales aren\'t here yet: they\'re a bonus until Chapter 4 decides what to do with them.' },
-        { phrase: 'Data plan GH₵70', note: 'Swapped from daily bundles (about GH₵300 a month). One switch, about GH₵230 saved.' },
-        { phrase: 'Savings GH₵200', note: 'Paid first, not from leftovers. About 13% of his income: below 20%, and that\'s fine.' },
-        { phrase: 'Surprises GH₵150', note: 'The cushion against the planning fallacy. Something always comes up.' },
-        { phrase: 'WEEKLY (GH₵205 x 4)', note: 'Each Sunday GH₵205 moves to his spending money. The rest stays put.' },
-        { phrase: 'Food out GH₵100', note: 'Down from about GH₵385 a week in month 1. Lunch out on lab days, the rest cooked in the hall.' },
-        { phrase: 'Fun GH₵30', note: 'Small, fixed and guilt-free. Leftovers roll over.' },
-        { phrase: 'LEFT WITHOUT A JOB: GH₵0', note: '70 + 20 + 40 + 200 + 150 + 820 + 100 + 100 = 1,500. Zero unplanned, not zero money.' },
+        { phrase: 'INCOME: $1,500', note: 'Only money he\'s sure of. Beat sales aren\'t here yet: they\'re a bonus until Chapter 4 decides what to do with them.' },
+        { phrase: 'Data plan $70', note: 'Swapped from daily bundles (about $300 a month). One switch, about $230 saved.' },
+        { phrase: 'Savings $200', note: 'Paid first, not from leftovers. About 13% of his income: below 20%, and that\'s fine.' },
+        { phrase: 'Surprises $150', note: 'The cushion against the planning fallacy. Something always comes up.' },
+        { phrase: 'WEEKLY ($205 x 4)', note: 'Each Sunday $205 moves to his spending money. The rest stays put.' },
+        { phrase: 'Food out $100', note: 'Down from about $385 a week in month 1. Lunch out on lab days, the rest cooked in the hall.' },
+        { phrase: 'Fun $30', note: 'Small, fixed and guilt-free. Leftovers roll over.' },
+        { phrase: 'LEFT WITHOUT A JOB: $0', note: '70 + 20 + 40 + 200 + 150 + 820 + 100 + 100 = 1,500. Zero unplanned, not zero money.' },
       ],
     },
     {
@@ -38,8 +38,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Add the fixed block: GH₵70 + GH₵20 + GH₵40.',
-        answers: ['130', 'GH₵130', '130 cedis'],
+        prompt: 'Add the fixed block: $70 + $20 + $40.',
+        answers: ['130', '$130'],
         placeholder: 'A number',
       },
       {
@@ -66,27 +66,27 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Weekly money is GH₵205. What\'s that for 4 weeks?',
-        answers: ['820', 'GH₵820', '820 cedis'],
+        prompt: 'Weekly money is $205. What\'s that for 4 weeks?',
+        answers: ['820', '$820'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match each line to the lesson behind it.',
         pairs: [
-          ['Data plan GH₵70', 'Fixed vs flexible'],
-          ['Surprises GH₵150', 'The planning fallacy'],
-          ['Fun GH₵30', 'Fun money is allowed'],
-          ['GH₵205 a week', 'Spend weekly'],
+          ['Data plan $70', 'Fixed vs flexible'],
+          ['Surprises $150', 'The planning fallacy'],
+          ['Fun $30', 'Fun money is allowed'],
+          ['$205 a week', 'Spend weekly'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'Only GH₵100 a week for food out? You\'ll starve.',
-        prompt: 'Kofi\'s best reply?',
+        message: 'Only $100 a week for food out? You\'ll starve.',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'Plus GH₵60 a week of staples we cook together. I ate better last week than in month 1.' },
+          { text: 'Plus $60 a week of staples we cook together. I ate better last week than in month 1.' },
           { text: 'You\'re right, I\'ll double it.', why: 'Then savings and surprises go, and the sheet stops adding up.' },
           { text: 'I\'ll just skip meals.', why: 'Never the plan. Staples cover the gap.' },
         ],
@@ -96,13 +96,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'A copy of the sheet with a mistake. Which line is wrong?',
         lines: [
-          'Income GH₵1,500.',
-          'Fixed GH₵130. Future me GH₵350.',
-          'Weekly GH₵205 x 4 = GH₵720.',
-          'Monthly GH₵200. Left: GH₵0.',
+          'Income $1,500.',
+          'Fixed $130. Future me $350.',
+          'Weekly $205 x 4 = $720.',
+          'Monthly $200. Left: $0.',
         ],
         bug: 2,
-        fix: 'Weekly GH₵205 x 4 = GH₵820.',
+        fix: 'Weekly $205 x 4 = $820.',
         explanation: '205 × 4 = 820. With 720 the sheet wouldn\'t add to 1,500.',
       },
       {
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Copy the layout, not the numbers',
     summary: 'Your blocks will hold different lines: rent, a bus pass, family support, a loan repayment. The layout stays the same: income, fixed, future you, weekly, monthly, and a zero at the bottom.',
   },
-  notes: 'Money sheet v3 = month-2 budget (fictional), sums to 1,500. Month-1 food out ≈ GH₵55/day ≈ 385/week.',
+  notes: 'Money sheet v3 = month-2 budget (fictional), sums to 1,500. Month-1 food out ≈ $55/day ≈ 385/week.',
 };
 
 export default lesson;

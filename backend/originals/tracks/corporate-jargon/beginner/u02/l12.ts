@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 12. Chat with Tey: disagreeing in a meeting without starting a war — Zanele vs Emeka. */
+/** Chapter 2 · Lesson 12. Chat with Tey: disagreeing in a meeting without starting a war — Yuna vs Enzo. */
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Disagreeing without starting a war',
-  summary: 'Zanele and Emeka disagree about couriers. Zanele says "With all due respect, that\'s ridiculous." The temperature in the room drops ten degrees. There\'s a better way.',
+  summary: 'Yuna and Enzo disagree about couriers. Yuna says "With all due respect, that\'s ridiculous." The temperature in the room drops ten degrees. There\'s a better way.',
   minutes: 12,
   outcomes: [
     'Disagree clearly and kindly in a meeting',
@@ -16,11 +16,11 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: "Thursday, 11:30. Emeka wants to switch every delivery to a new courier, starting Monday. Zanele thinks that's too fast. She says: \"With all due respect, Emeka, that's ridiculous.\" What happened to the room?",
+          tey: "Thursday, 11:30. Enzo wants to switch every delivery to a new courier, starting Monday. Yuna thinks that's too fast. She says: \"With all due respect, Enzo, that's ridiculous.\" What happened to the room?",
           replies: ['It got very quiet.', 'Was "with all due respect" not polite?'],
         },
         {
-          tey: "Here's the funny thing about \"with all due respect\": it SOUNDS polite, but people usually say it right before something rude. So most listeners hear it as a warning. Add \"ridiculous\", and Emeka feels attacked, not disagreed with.",
+          tey: "Here's the funny thing about \"with all due respect\": it SOUNDS polite, but people usually say it right before something rude. So most listeners hear it as a warning. Add \"ridiculous\", and Enzo feels attacked, not disagreed with.",
           replies: ['So what should she have said?'],
         },
         {
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
           replies: ['Why is that better?'],
         },
         {
-          tey: "Three reasons. \"I see it differently\" is honest but calm. \"Because...\" gives a reason, so it's about facts, not feelings. And it ends with a suggestion, so Emeka has somewhere to go besides \"no\".",
+          tey: "Three reasons. \"I see it differently\" is honest but calm. \"Because...\" gives a reason, so it's about facts, not feelings. And it ends with a suggestion, so Enzo has somewhere to go besides \"no\".",
           replies: ['What\'s "playing devil\'s advocate"?'],
         },
         {
@@ -53,9 +53,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why did "With all due respect, that\'s ridiculous" go badly?',
         options: [
-          { text: 'It attacked Emeka\'s idea as silly, and the opener sounded like a warning' },
+          { text: 'It attacked Enzo\'s idea as silly, and the opener sounded like a warning' },
           { text: 'Disagreeing at work is never allowed', why: 'Disagreeing is healthy. The wording was the problem.' },
-          { text: 'Zanele said it too quietly', why: 'Volume wasn\'t the issue.' },
+          { text: 'Yuna said it too quietly', why: 'Volume wasn\'t the issue.' },
         ],
         answer: 0,
       },
@@ -88,14 +88,14 @@ const lesson: OriginalLesson = {
         prompt: 'Remi thinks it\'s too fast. Best answer?',
         options: [
           { text: 'Whatever you think, Brian.', why: 'He asked for Remi\'s view. Give it.' },
-          { text: 'Emeka\'s plan is wrong.', why: 'It attacks the plan and gives no reason.' },
+          { text: 'Enzo\'s plan is wrong.', why: 'It attacks the plan and gives no reason.' },
           { text: 'I see the benefit, but I\'d test it on one route first, because we haven\'t seen how the new courier performs.' },
         ],
         answer: 2,
       },
       {
         kind: 'fillBlank',
-        prompt: 'Rewrite Zanele\'s line.',
+        prompt: 'Rewrite Yuna\'s line.',
         template: 'I see it a bit [[1]]. Switching everything feels risky, [[2]] we haven\'t tested it. Could we [[3]] one route first?',
         blanks: [['differently'], ['because'], ['try', 'test']],
         distractors: ['ridiculous', 'respect'],
@@ -108,19 +108,19 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s second try. Which sentence still attacks the person?',
+        prompt: 'Yuna\'s second try. Which sentence still attacks the person?',
         lines: [
           'I\'m not sure I agree.',
-          'You always rush things, Emeka.',
-          'Could we test it on the Mombasa route first?',
+          'You always rush things, Enzo.',
+          'Could we test it on the Sudbury route first?',
         ],
         bug: 1,
         fix: 'Switching everything at once feels risky to me.',
-        explanation: '"You always..." is about Emeka. Talk about the plan instead.',
+        explanation: '"You always..." is about Enzo. Talk about the plan instead.',
       },
       {
         kind: 'mcq',
-        prompt: 'Emeka disagrees with REMI\'s suggestion. What\'s the best response?',
+        prompt: 'Enzo disagrees with REMI\'s suggestion. What\'s the best response?',
         options: [
           { text: 'Go quiet and sulk', why: 'Being disagreed with is normal. It\'s not personal.' },
           { text: '"That\'s fair. What would make you comfortable with a test first?"' },

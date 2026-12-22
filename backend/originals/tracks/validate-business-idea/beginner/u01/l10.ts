@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the riskiest guess',
-  summary: 'Friday. Clinton asks ten hostel students to pay 500 FCFA for a dinner delivery. Two say yes, one actually pays, seven say the food stalls are right there. Everything from Chapter 1, put to work.',
+  summary: 'Friday. Clinton asks ten hostel students to pay $5 for a dinner delivery. Two say yes, one actually pays, seven say the food stalls are right there. Everything from Chapter 1, put to work.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use every Chapter 1 idea on a real result', 'Decide what an early test means'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday night',
       beats: [
-        { speaker: 'narrator', text: 'Clinton knocks on ten hostel doors in Molyko: "I\'ll bring your dinner from any stall tonight. 500 FCFA delivery, pay now on Mobile Money."' },
+        { speaker: 'narrator', text: 'Clinton knocks on ten hostel doors in Campus Hill: "I\'ll bring your dinner from any stall tonight. $5 delivery, pay now by phone."' },
         { speaker: 'narrator', text: 'Two say "yes, maybe later". One pays. Seven laugh: "The stalls are two minutes away, Clinton." One adds, "Now if you could do my laundry..."' },
         { speaker: 'clinton', text: 'One out of ten. That\'s... bad, isn\'t it?' },
         { speaker: 'david', text: 'It\'s cheap. You found out in one evening, not after spending your savings.' },
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does one paid order out of ten suggest about "students will pay 500 FCFA for delivery"?',
+        prompt: 'What does one paid order out of ten suggest about "students will pay $5 for delivery"?',
         options: [
           { text: 'It\'s strongly supported', why: 'Nine of ten didn\'t pay.' },
           { text: 'It looks weak; most won\'t pay when the stalls are close' },
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
         prompt: 'Compliment, commitment, or doubt?',
         groups: ['Compliment', 'Commitment', 'Doubt'],
         items: [
-          { text: 'Paid 500 FCFA on Mobile Money', group: 1 },
+          { text: 'Paid $5 by phone', group: 1 },
           { text: '"The stalls are two minutes away"', group: 2 },
           { text: '"Cool idea, bro"', group: 0 },
           { text: '"Yes, maybe later"', group: 0 },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What should Clinton write on his evidence board for "students will pay 500 FCFA for delivery"?',
+        prompt: 'What should Clinton write on his evidence board for "students will pay $5 for delivery"?',
         options: [
           { text: 'Supported: someone paid', why: 'One in ten isn\'t support.' },
           { text: 'Killed (for now): 1 of 10 paid; 7 said the stalls are too close' },
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     prompt: 'What is the cheapest test you could run this week on your riskiest assumption? What result would make you change your idea?',
     starters: ['My test is...', 'I\'d change my idea if...'],
   },
-  notes: 'Chapter 1 challenge. Fictional Friday test: 10 hostel students asked to pre-pay 500 FCFA delivery; 1 paid, 2 "maybe later", 7 declined (stalls are close); one mentioned laundry, setting up Chapter 2.',
+  notes: 'Chapter 1 challenge. Fictional Friday test: 10 hostel students asked to pre-pay $5 delivery; 1 paid, 2 "maybe later", 7 declined (stalls are close); one mentioned laundry, setting up Chapter 2.',
 };
 
 export default lesson;

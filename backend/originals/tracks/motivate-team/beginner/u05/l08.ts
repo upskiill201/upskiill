@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Who motivates you?',
-  summary: 'Thursday, 11 p.m. The team went home at 7. Miracle didn\'t. She\'s been answering Folake, checking the board and worrying about clinic 300. She realises she\'s been looking after everyone\'s three needs except her own. She opens Tey.',
+  summary: 'Thursday, 11 p.m. The team went home at 7. Miracle didn\'t. She\'s been answering Freya, checking the board and worrying about clinic 300. She realises she\'s been looking after everyone\'s three needs except her own. She opens Tey.',
   minutes: 11,
   outcomes: [
     'Notice when a leader is running on empty',
@@ -21,11 +21,11 @@ const lesson: OriginalLesson = {
         },
         {
           tey: "So the team has a rule you don't follow. That's common: leaders protect everyone's energy except their own. But everything in this course applies to you too. Your three needs: competence, relatedness, autonomy. How are they?",
-          replies: ['Competence: okay. Relatedness: lonely. Autonomy: Folake messages me constantly.'],
+          replies: ['Competence: okay. Relatedness: lonely. Autonomy: Freya messages me constantly.'],
         },
         {
-          tey: "That's honest. Lonely is common for new leaders: you're not quite one of the team any more. Who could you talk to? Your friend Ada works at a startup here in Lagos and knows the pressure. Arjun just ran his first team in Bengaluru. You don't have to do this alone.",
-          replies: ['And Folake?'],
+          tey: "That's honest. Lonely is common for new leaders: you're not quite one of the team any more. Who could you talk to? Your friend Ada works at a startup here in Boston and knows the pressure. Arjun just ran his first team in Bengaluru. You don't have to do this alone.",
+          replies: ['And Freya?'],
         },
         {
           tey: "Manage up, like the team taught you. Ask for what you need: \"Could we agree one update at 6 p.m. instead of messages through the day?\" You set a rhythm for the team. Set one for yourself.",
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Knowing she\'s getting good at leading', group: 0 },
           { text: 'Someone to talk to who gets it', group: 1 },
-          { text: 'Fewer messages from Folake', group: 2 },
+          { text: 'Fewer messages from Freya', group: 2 },
           { text: 'Seeing the team improve', group: 0 },
           { text: 'A call with Ada', group: 1 },
           { text: 'Choosing her own update rhythm', group: 2 },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s plan for Friday. Which line breaks her own rule?',
         lines: [
-          'Ask Folake for one 6 p.m. update instead of messages.',
+          'Ask Freya for one 6 p.m. update instead of messages.',
           'Stay late tonight and tomorrow, just to be safe.',
           'Call Ada on Sunday.',
         ],
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Miracle\'s ask to Folake.',
+        prompt: 'Build Miracle\'s ask to Freya.',
         tiles: ['One', 'update', 'at', '6', 'p.m.?'],
         distractors: ['hourly'],
       },

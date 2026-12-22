@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s question sheet',
-      text: 'Q: What did it cost? A: 300 GHS per shop; backup slide 9. Q: What if the bank is late again? A: Manual settlement costs about 400 GHS a week; we\'d pause new shops. Q: Why not Kenya? A: Honestly, we haven\'t tested it; Ghana had the partner bank ready. Q: Will shops keep using it? A: Too early to know; week 8 review will tell us.',
+      text: 'Q: What did it cost? A: $300 per shop; backup slide 9. Q: What if the bank is late again? A: Manual settlement costs about $400 a week; we\'d pause new shops. Q: Why not the Philippines? A: Honestly, we haven\'t tested it; Jamaica had the partner bank ready. Q: Will shops keep using it? A: Too early to know; week 8 review will tell us.',
       hotspots: [
         { phrase: 'backup slide 9', note: 'Link each answer to a backup slide so you can show, not just tell.' },
         { phrase: 'we\'d pause new shops', note: 'A plan, not just a worry. Founders want to know you\'ve thought ahead.' },
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good answer, or weak answer?',
         groups: ['Good', 'Weak'],
         items: [
-          { text: '"300 GHS per shop; here\'s the breakdown"', group: 0 },
+          { text: '"$300 per shop; here\'s the breakdown"', group: 0 },
           { text: '"Um, I\'d have to check"', group: 1 },
           { text: '"Too early to know; week 8 will tell us"', group: 0 },
           { text: '"Definitely, they\'ll love it forever"', group: 1 },
@@ -87,13 +87,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which answer on Ada\'s sheet is a problem?',
         lines: [
-          'Cost: 300 GHS per shop (slide 9)',
+          'Cost: $300 per shop (slide 9)',
           'Bank late again: pause new shops, manual settlement',
-          'Why not Kenya: Kenya would definitely fail',
+          'Why not the Philippines: the Philippines would definitely fail',
           'Shops keep using it: too early; week 8 review',
         ],
         bug: 2,
-        fix: 'Why not Kenya: we haven\'t tested it; Ghana had a partner ready.',
+        fix: 'Why not the Philippines: we haven\'t tested it; Jamaica had a partner ready.',
         explanation: 'A confident claim with no evidence.',
       },
       {

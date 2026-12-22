@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: '"But everyone expects it"',
-  summary: 'Office birthday contributions, a colleague\'s send-forth, church harvest, the group trip. Ada feels expected to spend everywhere. Tey helps her sort real obligations from assumed ones.',
+  summary: 'Office birthday contributions, a colleague\'s farewell, church harvest, the group trip. Ada feels expected to spend everywhere. Tey helps her sort real obligations from assumed ones.',
   minutes: 11,
   outcomes: [
     'Tell real obligations from assumed expectations',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Ada\'s list of "expected" spending this month: office birthday collection ₦5,000, a colleague\'s send-forth ₦15,000, church harvest ₦20,000, the team\'s weekend trip ₦60,000. Which are real obligations?', replies: ['Aren\'t they all?'] },
+        { tey: 'Ada\'s list of "expected" spending this month: office birthday collection $50, a colleague\'s farewell $150, church harvest $200, the team\'s weekend trip $600. Which are real obligations?', replies: ['Aren\'t they all?'] },
         { tey: 'Let\'s test. A real obligation is one where not paying would genuinely hurt a relationship you care about, or break a promise you made. An assumed expectation is one you think people expect, but nobody would really mind.', replies: ['How do I tell?'] },
-        { tey: 'Ask: who would actually notice, and would they actually mind? The office birthday: everyone gives something small; ₦2,000 is normal. The send-forth: she\'s close to this colleague. Harvest: giving is one of her values. The team trip: ten people, three already said no.', replies: ['So the trip is assumed?'] },
-        { tey: 'Mostly. A warm "I\'m saving for Mexico City this year, but have fun!" costs her nothing with the team. It saves ₦60,000.', replies: ['And the others?'] },
-        { tey: 'She keeps the send-forth and harvest because they match her values: connection and giving. She gives ₦2,000 for the birthday, like most people. Values decide, not pressure.', replies: ['What if someone does mind?'] },
+        { tey: 'Ask: who would actually notice, and would they actually mind? The office birthday: everyone gives something small; $20 is normal. The farewell: she\'s close to this colleague. Harvest: giving is one of her values. The team trip: ten people, three already said no.', replies: ['So the trip is assumed?'] },
+        { tey: 'Mostly. A warm "I\'m saving for Mexico City this year, but have fun!" costs her nothing with the team. It saves $600.', replies: ['And the others?'] },
+        { tey: 'She keeps the farewell and harvest because they match her values: connection and giving. She gives $20 for the birthday, like most people. Values decide, not pressure.', replies: ['What if someone does mind?'] },
         { tey: 'Then she has a real conversation, which is usually better than quietly overspending. Most people respect "I\'m saving for something big" more than you\'d think.' },
       ],
     },
@@ -37,16 +37,16 @@ const lesson: OriginalLesson = {
         prompt: 'Real obligation (matches her values) or assumed expectation?',
         groups: ['Real obligation', 'Assumed expectation'],
         items: [
-          { text: 'A close colleague\'s send-forth', group: 0 },
+          { text: 'A close colleague\'s farewell', group: 0 },
           { text: 'A team trip where three already said no', group: 1 },
           { text: 'Church harvest giving', group: 0 },
-          { text: '₦5,000 for an office birthday when most give ₦2,000', group: 1 },
+          { text: '$50 for an office birthday when most give $20', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada says no to the ₦60,000 trip and gives ₦2,000 instead of ₦5,000 for the birthday. How much does she save?',
-        answers: ['63000', '63,000', '₦63,000', '₦63000'],
+        prompt: 'Ada says no to the $600 trip and gives $20 instead of $50 for the birthday. How much does she save?',
+        answers: ['630', '$630'],
         placeholder: 'A number',
       },
       {
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Three of them already said no. "I\'m saving for Mexico City this year, but have fun!" Most people respect that.' },
-          { text: 'Go, to be safe.', why: '₦60,000 for an assumed expectation.' },
+          { text: 'Go, to be safe.', why: '$600 for an assumed expectation.' },
           { text: 'Tell them they\'re wasting money.', why: 'Judging them isn\'t needed.' },
         ],
         answer: 0,
@@ -82,10 +82,10 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each item to Ada\'s decision.',
         pairs: [
-          ['Send-forth', 'Keep: connection'],
+          ['Farewell', 'Keep: connection'],
           ['Church harvest', 'Keep: giving'],
           ['Team trip', 'Warm no: saving for Mexico'],
-          ['Office birthday', '₦2,000, like most'],
+          ['Office birthday', '$20, like most'],
         ],
       },
       {
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which decision is pressure, not values?',
         lines: [
           'Give at harvest; giving matters to me.',
-          'Go to the send-forth; she\'s a close friend.',
+          'Go to the farewell; she\'s a close friend.',
           'Go on the trip because I\'m scared of what they\'ll think.',
         ],
         bug: 2,
@@ -112,8 +112,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The send-forth ₦15,000 + harvest ₦20,000 + birthday ₦2,000. What does Ada spend on obligations she keeps?',
-        answers: ['37000', '37,000', '₦37,000', '₦37000'],
+        prompt: 'The farewell $150 + harvest $200 + birthday $20. What does Ada spend on obligations she keeps?',
+        answers: ['370', '$370'],
         placeholder: 'A number',
       },
       {
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Pluralistic ignorance',
     summary: 'Psychologists describe a pattern where most people in a group privately disagree with something but assume everyone else agrees, so nobody speaks. Group spending often works like this: one person saying "I\'m out" frees others to say it too.',
   },
-  notes: 'Pluralistic ignorance (Prentice & Miller 1993). Fictional amounts. The ₦63,000 saved this month offsets the aso-ebi (₦55,000) in story terms; not part of the recurring monthly saving.',
+  notes: 'Pluralistic ignorance (Prentice & Miller 1993). Fictional amounts. The $630 saved this month offsets the wedding outfit ($550) in story terms; not part of the recurring monthly saving.',
 };
 
 export default lesson;

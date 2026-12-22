@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: 'Do your homework',
   marker: 'Ask card v2',
-  story: 'Mr Adeyemi will meet on Saturday. Ada was going to "just talk", until Lucía asked three questions she couldn\'t answer.',
+  story: 'Mr Romano will meet on Saturday. Ada was going to "just talk", until Lucía asked three questions she couldn\'t answer.',
   goal: 'Prepare a goal, a walk-away and a BATNA, find interests on both sides, and back your number with evidence.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

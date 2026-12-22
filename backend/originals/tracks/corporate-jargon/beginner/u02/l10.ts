@@ -29,16 +29,16 @@ const lesson: OriginalLesson = {
         message: 'See you at 2 for our 1:1!',
         prompt: 'Remi is double-booked. Best message to Brian?',
         options: [
-          { text: 'Hi Brian, I\'ve double-booked myself at 2: I\'m kicking off Zanele\'s courier meeting. Could I join our 1:1 at 2:10, or move it to 3?' },
-          { text: 'See you!', why: 'Then he either misses Zanele\'s meeting or is late for Brian.' },
+          { text: 'Hi Brian, I\'ve double-booked myself at 2: I\'m kicking off Yuna\'s courier meeting. Could I join our 1:1 at 2:10, or move it to 3?' },
+          { text: 'See you!', why: 'Then he either misses Yuna\'s meeting or is late for Brian.' },
           { text: 'Sorry, can\'t make it.', why: 'It\'s his first 1:1. Offer another time.' },
         ],
         answer: 0,
       },
       {
         kind: 'orderLines',
-        prompt: 'Remi opens Zanele\'s meeting in 30 seconds. Put it in order.',
-        lines: ['Hi everyone, thanks for joining.', 'The purpose today is to agree the three courier costs we track.', 'Zanele will walk us through the tab, then we decide.', 'Could someone take notes?'],
+        prompt: 'Remi opens Yuna\'s meeting in 30 seconds. Put it in order.',
+        lines: ['Hi everyone, thanks for joining.', 'The purpose today is to agree the three courier costs we track.', 'Yuna will walk us through the tab, then we decide.', 'Could someone take notes?'],
       },
       {
         kind: 'matchPairs',
@@ -52,11 +52,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Remi has to leave Zanele\'s meeting at 2:10. What does he say at the start?',
+        prompt: 'Remi has to leave Yuna\'s meeting at 2:10. What does he say at the start?',
         options: [
           { text: 'Nothing; he just leaves at 2:10', why: 'Vanishing mid-meeting confuses everyone.' },
-          { text: '"Heads-up: I\'ll have to jump at 2:10 for my 1:1. Zanele will take it from there."' },
-          { text: '"This meeting isn\'t important, so I\'m off soon."', why: 'True for Remi\'s diary, unkind to Zanele.' },
+          { text: '"Heads-up: I\'ll have to jump at 2:10 for my 1:1. Yuna will take it from there."' },
+          { text: '"This meeting isn\'t important, so I\'m off soon."', why: 'True for Remi\'s diary, unkind to Yuna.' },
         ],
         answer: 1,
       },
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         prompt: 'Adding to the thread, or changing topic?',
         groups: ['Adding to the thread', 'Changing topic'],
         items: [
-          { text: 'Building on what Zanele said...', group: 0 },
+          { text: 'Building on what Yuna said...', group: 0 },
           { text: 'On a slightly different note...', group: 1 },
           { text: 'To piggyback on that...', group: 0 },
           { text: 'Going back to the cost question...', group: 0 },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A colleague in Lagos is planning with last month\'s numbers. Which interruption is best?',
+        prompt: 'A colleague in Denver is planning with last month\'s numbers. Which interruption is best?',
         options: [
           { text: '"Stop, those numbers are wrong."', why: 'Right fact, but it feels like a slap.' },
           { text: 'Say nothing and fix it after the meeting', why: 'By then the whole plan is built on the old numbers.' },
@@ -90,9 +90,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Remi\'s message to Zanele about the double-booking. Which line is the problem?',
+        prompt: 'Remi\'s message to Yuna about the double-booking. Which line is the problem?',
         lines: [
-          'Hi Zanele, I\'ve double-booked myself at 2.',
+          'Hi Yuna, I\'ve double-booked myself at 2.',
           'I\'ll still kick off your meeting and give the welcome, purpose and plan.',
           'Then I\'ll just disappear without saying anything.',
         ],
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Remi\'s heads-up to Zanele\'s meeting.',
+        prompt: 'Build Remi\'s heads-up to Yuna\'s meeting.',
         tiles: ['I\'ll', 'have', 'to', 'jump', 'at', '2:10,', 'sorry!'],
         distractors: ['froze', 'mute'],
       },

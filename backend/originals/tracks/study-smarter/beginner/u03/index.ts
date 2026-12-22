@@ -25,7 +25,7 @@ const unit: OriginalUnit = {
   key: 'u03',
   title: 'Notes that actually work',
   marker: '33 weeks to go',
-  story: "Mocks in five weeks. Kofi has 40 pages of copied notes and remembers none of them.",
+  story: "Mocks in five weeks. Niko has 40 pages of copied notes and remembers none of them.",
   goal: 'Turn notes and chapters into summaries, flashcards and revision sheets.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

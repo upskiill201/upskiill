@@ -1,11 +1,11 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 import { LOAD } from './code';
 
-/** Chapter 5 · Lesson 1 — Predicting a number: Folake's weekly question. */
+/** Chapter 5 · Lesson 1 — Predicting a number: Freya's weekly question. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Predicting a number',
-  summary: 'Folake doesn\'t want "will this patient miss?" today. She wants "how many patients will Yaba get next week?" That\'s a different kind of prediction: the answer is a number, not a yes or no. Emmanuel finds last year\'s weekly totals.',
+  summary: 'Freya doesn\'t want "will this patient miss?" today. She wants "how many patients will York get next week?" That\'s a different kind of prediction: the answer is a number, not a yes or no. Emmanuel finds last year\'s weekly totals.',
   minutes: 12,
   outcomes: [
     'Tell a number prediction (regression) from a yes/no one (classification)',
@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Folake\'s question',
+      title: 'Freya\'s question',
       beats: [
-        { speaker: 'folake', text: 'The board wants staffing plans. How many patients will each clinic get next week? Yaba first.' },
+        { speaker: 'folake', text: 'The board wants staffing plans. How many patients will each clinic get next week? York first.' },
         { speaker: 'emmanuel', text: 'I\'ve got last year: every clinic, every week, how many bookings, how many hours it opened, how many nurses, holidays, rainy days. clinic_weeks.csv, 416 rows.' },
         { speaker: 'halima', text: 'So the answer isn\'t "miss" or "come". It\'s 28, or 35, or 19.' },
         { speaker: 'miracle', text: 'Predicting a number is called regression. Same rules as Chapter 4: learn from the past, test on weeks the model never saw.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should the team\'s first guess be?',
         options: [
           { text: 'Last year\'s average week: about 28 bookings. Then try to beat it.', outcome: 'Yes. The average is the simplest honest guess. Every model this chapter has to do better than it, or it isn\'t worth having.', best: true },
-          { text: 'Whatever Yaba got this week.', outcome: 'It\'s a guess, but one week is noisy. Holidays and rain swing it. The average is steadier, and it\'s the standard baseline.' },
+          { text: 'Whatever York got this week.', outcome: 'It\'s a guess, but one week is noisy. Holidays and rain swing it. The average is steadier, and it\'s the standard baseline.' },
           { text: 'Skip guessing and build the best model straight away.', outcome: 'Without a baseline, you can\'t tell whether the model is any good. "Compared to what?" applies here too.' },
         ],
       },
@@ -94,11 +94,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Just tell me 28 for every clinic, every week. Done.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Sure, 28 everywhere.', why: 'It\'s a starting point, not an answer.' },
           { text: 'Averages are always wrong.', why: 'They\'re a fair baseline: the thing to beat.' },
-          { text: '28 is our baseline. But Gumel averages about 16 and Yaba about 32, so one number will be badly wrong for some clinics. We can do better.' },
+          { text: '28 is our baseline. But Dover averages about 16 and York about 32, so one number will be badly wrong for some clinics. We can do better.' },
         ],
         answer: 2,
       },
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line reads the wrong file for Folake\'s question?',
+        prompt: 'Which line reads the wrong file for Freya\'s question?',
         language: 'python',
         lines: ['import pandas as pd', 'cw = pd.read_csv("appointments.csv")', 'print(cw["bookings"].mean())'],
         bug: 1,

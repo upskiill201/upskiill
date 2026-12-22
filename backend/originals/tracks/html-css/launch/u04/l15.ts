@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: sharp, small, fast',
-  summary: 'The tab has an orange sun. The share card has Efua\'s wide image. The gallery appears almost instantly on Ama\'s phone. Quick checkpoint.',
+  summary: 'The tab has an orange sun. The share card has Emma\'s wide image. The gallery appears almost instantly on Zoe\'s phone. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Add a favicon and a share image', 'Keep sharing tags right for each page', 'Make images fast'],
@@ -24,9 +24,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Finish the head: a favicon (link rel="icon" href="favicon.png") and og:image:alt "Mensah Beats in orange letters over an orange sun"',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n  <meta property="og:image:alt" content="Mensah Beats in orange letters over an orange sun">\n  <link rel="icon" href="favicon.png" type="image/png">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+        prompt: 'Finish the head: a favicon (link rel="icon" href="favicon.png") and og:image:alt "Mendes Beats in orange letters over an orange sun"',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n  <meta property="og:image:alt" content="Mendes Beats in orange letters over an orange sun">\n  <link rel="icon" href="favicon.png" type="image/png">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
         hint: '<link rel="icon" href="favicon.png" type="image/png"> and <meta property="og:image:alt" content="...">',
         checks: [
           { message: 'A favicon', dom: { selector: 'link[rel="icon"]', attr: 'href', attrValue: 'favicon.png' } },
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'Someone shares the gigs page. Where does the preview link to?',
-        code: '<meta property="og:url" content="https://mensahbeats.example.app/gigs.html">',
+        code: '<meta property="og:url" content="https://mendesbeats.example.app/gigs.html">',
         language: 'html',
         options: [
           { text: 'The home page', why: 'og:url is the gigs page.' },
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the share image choice that\'s a problem.',
-        lines: ['A wide 1200 by 630 image Efua made', 'A famous rapper\'s photo from the internet', 'Kofi\'s own logo on night blue'],
+        lines: ['A wide 1200 by 630 image Emma made', 'A famous rapper\'s photo from the internet', 'Niko\'s own logo on night blue'],
         bug: 1,
         explanation: 'It isn\'t his to use, and it misleads people about who he is.',
       },
@@ -112,8 +112,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Speed up the gallery: add loading="lazy" to the third image (it\'s below the first screen)',
-        starter: '<img src="cover-1.png" alt="Sunrise in Osu cover" width="400" height="400">\n<img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400">\n<img src="cover-3.png" alt="Night Bus to Kumasi cover" width="400" height="400">\n',
-        solution: '<img src="cover-1.png" alt="Sunrise in Osu cover" width="400" height="400">\n<img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400">\n<img src="cover-3.png" alt="Night Bus to Kumasi cover" width="400" height="400" loading="lazy">\n',
+        starter: '<img src="cover-1.png" alt="Sunrise in Rio cover" width="400" height="400">\n<img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400">\n<img src="cover-3.png" alt="Night Bus to Boulder cover" width="400" height="400">\n',
+        solution: '<img src="cover-1.png" alt="Sunrise in Rio cover" width="400" height="400">\n<img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400">\n<img src="cover-3.png" alt="Night Bus to Boulder cover" width="400" height="400" loading="lazy">\n',
         hint: 'loading="lazy" on the third img.',
         checks: [
           { message: 'The third is lazy', dom: { selector: 'img[src="cover-3.png"][loading="lazy"]', count: 1 } },

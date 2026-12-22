@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'How good is it?',
-  summary: 'The first real test: 20 week-12 bookings the predictor has never seen, four scaled features, 15 neighbours each. Halima expected a clear win. What she gets is more interesting.',
+  summary: 'The first real test: 20 week-12 bookings the predictor has never seen, four scaled features, 15 neighbours each. Yasmin expected a clear win. What she gets is more interesting.',
   minutes: 13,
   outcomes: [
     'Run the predictor on unseen patients with pandas',
@@ -79,10 +79,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'I don\'t need yes or no. I need to know who to call first.',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'The predictor can only say yes or no.', why: 'It gives a risk for every patient. Sort by it.' },
-          { text: 'Call everyone.', why: 'Bisi can make about 10 calls. A ranking makes them count.' },
+          { text: 'Call everyone.', why: 'Beth can make about 10 calls. A ranking makes them count.' },
           { text: 'Then the risk score is what you want: sort tomorrow\'s list from highest risk to lowest and call from the top.' },
         ],
         answer: 2,
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'What does the result tell Halima?',
+        prompt: 'What does the result tell Yasmin?',
         groups: ['True', 'Not true'],
         items: [
           { text: 'Accuracy alone hides the ranking', group: 0 },
@@ -134,8 +134,8 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'The same predictor looks useless by one measure and useful by another. Which measure matches what Bisi actually needs? Why?',
-    starters: ['Bisi needs...', 'So the right measure is...'],
+    prompt: 'The same predictor looks useless by one measure and useful by another. Which measure matches what Beth actually needs? Why?',
+    starters: ['Beth needs...', 'So the right measure is...'],
   },
   deepen: {
     title: 'Small tests wobble',

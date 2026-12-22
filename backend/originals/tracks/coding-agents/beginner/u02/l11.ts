@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'A reader who wasn\'t there',
-  summary: 'Remi\'s notes from the Zanele meeting say "the late ones, the usual way, like we said." Perfect for Remi. Useless for an agent that wasn\'t in the room.',
+  summary: 'Remi\'s notes from the Yuna meeting say "the late ones, the usual way, like we said." Perfect for Remi. Useless for an agent that wasn\'t in the room.',
   minutes: 12,
   outcomes: [
     'Spot words that only make sense if you were there',
@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The stranger test',
-      html: '<p>Every agent session starts with a stranger: it knows nothing about your meeting, your team or yesterday. Remi\'s meeting notes:</p><pre><code>Flag the late ones, the usual way, like we said.\nZanele\'s thing about Fridays. Don\'t mess up her stuff.</code></pre><p>Every phrase depends on being there:</p><ul><li><strong>"the late ones"</strong>: late how? Already late, or likely to be?</li><li><strong>"the usual way"</strong>: whose usual?</li><li><strong>"like we said"</strong>: the agent wasn\'t there.</li><li><strong>"Zanele\'s thing about Fridays"</strong>: what thing?</li><li><strong>"her stuff"</strong>: which files?</li></ul><p>The <strong>stranger test</strong>: could someone who joined Synergix this morning do the task from the brief alone? If not, rewrite until they could:</p><pre><code>Write is_at_risk in board/rules.py: True for deliveries likely to arrive late.\nAt risk: placed on Friday from 2 p.m., or on Saturday, or a route over 150 km.\nOnly change board/rules.py; board/report.py belongs to Zanele.</code></pre><p>Watch for words like <em>usual, normal, obvious, thing, stuff, like we said, as before</em>. They point at knowledge the reader doesn\'t have.</p>',
+      html: '<p>Every agent session starts with a stranger: it knows nothing about your meeting, your team or yesterday. Remi\'s meeting notes:</p><pre><code>Flag the late ones, the usual way, like we said.\nYuna\'s thing about Fridays. Don\'t mess up her stuff.</code></pre><p>Every phrase depends on being there:</p><ul><li><strong>"the late ones"</strong>: late how? Already late, or likely to be?</li><li><strong>"the usual way"</strong>: whose usual?</li><li><strong>"like we said"</strong>: the agent wasn\'t there.</li><li><strong>"Yuna\'s thing about Fridays"</strong>: what thing?</li><li><strong>"her stuff"</strong>: which files?</li></ul><p>The <strong>stranger test</strong>: could someone who joined Synergix this morning do the task from the brief alone? If not, rewrite until they could:</p><pre><code>Write is_at_risk in board/rules.py: True for deliveries likely to arrive late.\nAt risk: placed on Friday from 2 p.m., or on Saturday, or a route over 150 km.\nOnly change board/rules.py; board/report.py belongs to Yuna.</code></pre><p>Watch for words like <em>usual, normal, obvious, thing, stuff, like we said, as before</em>. They point at knowledge the reader doesn\'t have.</p>',
     },
     {
       kind: 'tryIt',
       title: 'Find the "you had to be there" words',
       caption: 'A simple check for words that hide missing context.',
-      code: 'notes = "Flag the late ones, the usual way, like we said. Zanele\'s thing about Fridays. Don\'t mess up her stuff."\nwarning_words = ["usual", "normal", "obvious", "thing", "stuff", "like we said", "as before"]\nprint([w for w in warning_words if w in notes.lower()])\n',
+      code: 'notes = "Flag the late ones, the usual way, like we said. Yuna\'s thing about Fridays. Don\'t mess up her stuff."\nwarning_words = ["usual", "normal", "obvious", "thing", "stuff", "like we said", "as before"]\nprint([w for w in warning_words if w in notes.lower()])\n',
       challenge: 'Run it on the rewritten brief. What does it find?',
     },
   ],
@@ -31,8 +31,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the warning words found in Remi\'s notes, as a list',
-        starter: 'notes = "Flag the late ones, the usual way, like we said. Zanele\'s thing about Fridays. Don\'t mess up her stuff."\nwarning_words = ["usual", "normal", "obvious", "thing", "stuff", "like we said", "as before"]\n',
-        solution: 'notes = "Flag the late ones, the usual way, like we said. Zanele\'s thing about Fridays. Don\'t mess up her stuff."\nwarning_words = ["usual", "normal", "obvious", "thing", "stuff", "like we said", "as before"]\nprint([w for w in warning_words if w in notes.lower()])\n',
+        starter: 'notes = "Flag the late ones, the usual way, like we said. Yuna\'s thing about Fridays. Don\'t mess up her stuff."\nwarning_words = ["usual", "normal", "obvious", "thing", "stuff", "like we said", "as before"]\n',
+        solution: 'notes = "Flag the late ones, the usual way, like we said. Yuna\'s thing about Fridays. Don\'t mess up her stuff."\nwarning_words = ["usual", "normal", "obvious", "thing", "stuff", "like we said", "as before"]\nprint([w for w in warning_words if w in notes.lower()])\n',
         hint: '[w for w in warning_words if w in notes.lower()]',
         checks: [{ message: "Print ['usual', 'thing', 'stuff', 'like we said']", outputEquals: "['usual', 'thing', 'stuff', 'like we said']" }],
       },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the phrase to its rewrite.',
         pairs: [
           ['"the late ones"', 'Deliveries likely to arrive late'],
-          ['"Zanele\'s thing about Fridays"', 'Placed on Friday from 2 p.m.'],
+          ['"Yuna\'s thing about Fridays"', 'Placed on Friday from 2 p.m.'],
           ['"her stuff"', 'board/report.py'],
         ],
       },

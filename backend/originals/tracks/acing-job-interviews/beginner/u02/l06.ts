@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'The video set-up',
-  summary: 'Mtaa Labs is a video interview. Remi\'s plan: laptop on his bed, flatmates in the background, phone hotspot. Ada sends him her checklist instead.',
+  summary: 'Block Labs is a video interview. Remi\'s plan: laptop on his bed, flatmates in the background, phone hotspot. Ada sends him her checklist instead.',
   minutes: 12,
   outcomes: [
     'Set up for a video interview',

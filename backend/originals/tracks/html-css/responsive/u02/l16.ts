@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Classes: myth or fact?',
-  summary: 'Clinton has a new list of "CSS rules everyone knows". Half of them would break Kofi\'s site. Sort the myths from the facts.',
+  summary: 'Clinton has a new list of "CSS rules everyone knows". Half of them would break Niko\'s site. Sort the myths from the facts.',
   minutes: 11,
   outcomes: ['Separate class and cascade myths from facts', 'Remember that class names are case-sensitive', 'Explain why order alone doesn\'t decide every winner'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Case matters',
       caption: 'The HTML says Featured, the CSS says featured. In a page that starts with <!DOCTYPE html>, like every real page, they don\'t match.',
-      code: '<!DOCTYPE html>\n<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .card { border: 2px solid #FF9600; padding: 16px; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card Featured"><h2>Sunrise in Osu</h2></article>\n',
+      code: '<!DOCTYPE html>\n<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .card { border: 2px solid #FF9600; padding: 16px; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card Featured"><h2>Sunrise in Rio</h2></article>\n',
       challenge: 'Change Featured to featured in the HTML. Now it turns pink.',
     },
   ],
@@ -43,8 +43,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Fix the case so the card turns pink: the HTML should say featured, in lowercase',
-        starter: '<!DOCTYPE html>\n<style>\n  .card { border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card Featured"><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<!DOCTYPE html>\n<style>\n  .card { border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card featured"><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<!DOCTYPE html>\n<style>\n  .card { border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card Featured"><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<!DOCTYPE html>\n<style>\n  .card { border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="card featured"><h2>Sunrise in Rio</h2></article>\n',
         hint: 'class="card featured"',
         checks: [
           { message: 'The card is pink', dom: { selector: '.card', style: 'border-top-color', styleValue: '#F0438A' } },

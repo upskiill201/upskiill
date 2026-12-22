@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: Ada\'s first week',
-  summary: 'Friday. Tunde corners Ada at the water cooler: "So? What\'s the pitch?" Ada says her one sentence. Tunde: "Oh. That\'s actually good." Time to check what you\'ve learned this week.',
+  summary: 'Friday. Timur corners Ada at the water cooler: "So? What\'s the pitch?" Ada says her one sentence. Timur: "Oh. That\'s actually good." Time to check what you\'ve learned this week.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use the five-part pitch and the one sentence without notes', 'Spot the lift mistakes in a new pitch'],
@@ -13,10 +13,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, the office water cooler',
       beats: [
-        { speaker: 'narrator', text: 'Tunde: "So, finalist. What\'s the pitch? Thirty floors of databases again?"' },
+        { speaker: 'narrator', text: 'Timur: "So, finalist. What\'s the pitch? Thirty floors of databases again?"' },
         { speaker: 'ada', text: '"I help office savings groups track who\'s paid, so nobody argues about money."' },
-        { speaker: 'narrator', text: 'Tunde: "Oh. That\'s... actually good. Short. Also, I\'d like to point out that I have paid on time for four months."' },
-        { speaker: 'ada', text: 'Thanks to the app, Tunde.' },
+        { speaker: 'narrator', text: 'Timur: "Oh. That\'s... actually good. Short. Also, I\'d like to point out that I have paid on time for four months."' },
+        { speaker: 'ada', text: 'Thanks to the app, Timur.' },
       ],
     },
   ],
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'She spoke too slowly', why: 'Speed wasn\'t the issue.' },
           { text: 'She explained how it\'s built, not what it does or who it\'s for' },
-          { text: 'She mentioned Tunde', why: 'The databases were the problem.' },
+          { text: 'She mentioned Timur', why: 'The databases were the problem.' },
         ],
         answer: 1,
       },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tunde\'s verdict.',
+        prompt: 'Build Timur\'s verdict.',
         tiles: ['That\'s', 'actually', 'good.', 'Short.'],
         distractors: ['databases'],
       },

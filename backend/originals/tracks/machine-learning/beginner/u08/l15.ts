@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'I scaled everything first, then split. Same result, right?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Exactly the same.', why: 'The averages differ (10.69 vs 10.73).' },
           { text: 'Scaling is optional.', why: 'The point is where it learns.' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Compounding for you, or against you',
-  summary: 'Compounding works the same on savings and on debt. Emmanuel\'s ₦90,000 loan app balance and Miracle\'s ₦90,000 long-term pot, side by side, a year later.',
+  summary: 'Compounding works the same on savings and on debt. Emmanuel\'s $900 loan app balance and Miracle\'s $900 long-term pot, side by side, a year later.',
   minutes: 11,
   outcomes: [
     'See how compounding grows debt as well as savings',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: '₦90,000, two directions, one year',
+      title: '$900, two directions, one year',
       before: {
         label: 'Emmanuel\'s loan app, left unpaid',
-        text: 'Starts at ₦90,000\nGrows at an example 10% a month in fees and interest\nAfter 6 months: about ₦159,000\nAfter 12 months: about ₦282,000\nMore than tripled. Working against him.',
+        text: 'Starts at $900\nGrows at an example 10% a month in fees and interest\nAfter 6 months: about $1,590\nAfter 12 months: about $2,820\nMore than tripled. Working against him.',
       },
       after: {
-        label: 'Miracle\'s ₦90,000, long-term',
-        text: 'Starts at ₦90,000\nGrows at an example 8% a year\nAfter 12 months: about ₦97,200\nAfter 10 years: about ₦194,000\nSlowly doubling. Working for her.',
+        label: 'Miracle\'s $900, long-term',
+        text: 'Starts at $900\nGrows at an example 8% a year\nAfter 12 months: about $972\nAfter 10 years: about $1,940\nSlowly doubling. Working for her.',
       },
       notes: [
         'Same starting number, same maths, opposite directions.',
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What happened to Emmanuel\'s ₦90,000 debt in a year, left unpaid?',
+        prompt: 'What happened to Emmanuel\'s $900 debt in a year, left unpaid?',
         options: [
           { text: 'It stayed the same', why: 'Fees and interest compounded.' },
           { text: 'It shrank', why: 'Unpaid debt grows.' },
@@ -51,8 +51,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦90,000 grows 8% in a year. Total? (Answer in naira.)',
-        answers: ['97200', '97,200', '₦97,200', '₦97200'],
+        prompt: '$900 grows 8% in a year. Total? (Answer in dollars.)',
+        answers: ['972', '$972'],
         placeholder: 'A number',
       },
       {
@@ -89,9 +89,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each amount to the time.',
         pairs: [
-          ['Debt after 6 months', 'About ₦159,000'],
-          ['Debt after 12 months', 'About ₦282,000'],
-          ['Savings after 10 years', 'About ₦194,000'],
+          ['Debt after 6 months', 'About $1,590'],
+          ['Debt after 12 months', 'About $2,820'],
+          ['Savings after 10 years', 'About $1,940'],
         ],
       },
       {

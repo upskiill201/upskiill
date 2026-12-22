@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: rehearsal two',
-  summary: 'Wednesday. Ada rehearses for three colleagues, phone in her pocket. She stumbles on one line, laughs, and carries on. 58 seconds. Tunde: "No hostages this time."',
+  summary: 'Wednesday. Ada rehearses for three colleagues, phone in her pocket. She stumbles on one line, laughs, and carries on. 58 seconds. Timur: "No hostages this time."',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use rehearsal, preparation and the excitement reframe without notes', 'Connect delivery to earlier chapters'],
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'ada', text: '(backstage, whispering) I\'m excited. I\'m excited. (breath out)' },
         { speaker: 'narrator', text: 'Phone in pocket. Eyes up. The hook lands; someone laughs at "What could possibly go wrong?" She forgets one word in the middle, smiles, and keeps going.' },
-        { speaker: 'narrator', text: '58 seconds. Tunde: "No hostages this time. And you looked at me during my bit. I felt seen."' },
+        { speaker: 'narrator', text: '58 seconds. Timur: "No hostages this time. And you looked at me during my bit. I felt seen."' },
       ],
     },
   ],
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tunde\'s review.',
+        prompt: 'Build Timur\'s review.',
         tiles: ['No', 'hostages', 'this', 'time.'],
         distractors: ['phone'],
       },

@@ -5,7 +5,7 @@ import { LR_FIT } from './code';
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Classifier bugs',
-  summary: 'Chidi\'s call list caught zero no-shows. The code ran without a single error. Five beliefs about classifier bugs, and the one-character mistake behind Chidi\'s list.',
+  summary: 'Cyrus\'s call list caught zero no-shows. The code ran without a single error. Five beliefs about classifier bugs, and the one-character mistake behind Cyrus\'s list.',
   minutes: 12,
   outcomes: [
     'Spot the common classifier bugs',
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         {
           text: 'If the code runs without errors, the model is working.',
           isFact: false,
-          explain: 'Myth. Chidi\'s list ran perfectly and caught 0 of 20. Python can\'t tell you you picked the wrong column.',
+          explain: 'Myth. Cyrus\'s list ran perfectly and caught 0 of 20. Python can\'t tell you you picked the wrong column.',
         },
         {
           text: 'Using predict_proba column 0 instead of column 1 ranks bookings backwards.',
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         {
           text: 'A quick look at the top of the list can catch big bugs.',
           isFact: true,
-          explain: 'Fact. If the "riskiest" patients have 0 past misses and got a reminder, something is wrong. Halima\'s sense check from lesson 11.',
+          explain: 'Fact. If the "riskiest" patients have 0 past misses and got a reminder, something is wrong. Yasmin\'s sense check from lesson 11.',
         },
         {
           text: 'Training on week 12 makes the model better at week 12, so it\'s fine.',
@@ -46,8 +46,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'The backwards list',
-      caption: 'Chidi\'s list next to Halima\'s.',
-      code: LR_FIT + '\nprobs = model.predict_proba(test[feats])\nchidi = test.assign(p=probs[:, 0]).nlargest(20, "p")\nhalima = test.assign(p=probs[:, 1]).nlargest(20, "p")\nprint("Chidi:", chidi["no_show"].sum(), "| past misses at the top:", chidi["previous_no_shows"].head(5).tolist())\nprint("Halima:", halima["no_show"].sum(), "| past misses at the top:", halima["previous_no_shows"].head(5).tolist())\n',
+      caption: 'Cyrus\'s list next to Yasmin\'s.',
+      code: LR_FIT + '\nprobs = model.predict_proba(test[feats])\ncyrus = test.assign(p=probs[:, 0]).nlargest(20, "p")\nyasmin = test.assign(p=probs[:, 1]).nlargest(20, "p")\nprint("Cyrus:", cyrus["no_show"].sum(), "| past misses at the top:", cyrus["previous_no_shows"].head(5).tolist())\nprint("Yasmin:", yasmin["no_show"].sum(), "| past misses at the top:", yasmin["previous_no_shows"].head(5).tolist())\n',
       challenge: 'Look at the past misses at the top of each list. Which would a nurse notice is wrong?',
     },
   ],
@@ -56,9 +56,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Rank week 12 by column 0 (Chidi\'s bug) and print how many of the top 20 really missed',
+        prompt: 'Rank week 12 by column 0 (Cyrus\'s bug) and print how many of the top 20 really missed',
         starter: LR_FIT + 'probs = model.predict_proba(test[feats])\n',
-        solution: LR_FIT + 'probs = model.predict_proba(test[feats])\nchidi = test.assign(p=probs[:, 0])\nprint(chidi.nlargest(20, "p")["no_show"].sum())\n',
+        solution: LR_FIT + 'probs = model.predict_proba(test[feats])\ncyrus = test.assign(p=probs[:, 0])\nprint(cyrus.nlargest(20, "p")["no_show"].sum())\n',
         hint: 'test.assign(p=probs[:, 0]).nlargest(20, "p")',
         checks: [{ message: 'Print 0', outputEquals: '0' }],
       },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Chidi\'s list caught 0 of 20. What gave it away fastest?',
+        prompt: 'Cyrus\'s list caught 0 of 20. What gave it away fastest?',
         options: [
           { text: 'An error message', why: 'There wasn\'t one.' },
           { text: 'The "riskiest" patients had no past misses: a nurse would spot it at once' },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         kind: 'writeCode',
         prompt: 'Fix it: rank by column 1 and print the top-20 score',
         starter: LR_FIT + 'probs = model.predict_proba(test[feats])\n',
-        solution: LR_FIT + 'probs = model.predict_proba(test[feats])\nhalima = test.assign(p=probs[:, 1])\nprint(halima.nlargest(20, "p")["no_show"].sum())\n',
+        solution: LR_FIT + 'probs = model.predict_proba(test[feats])\nyasmin = test.assign(p=probs[:, 1])\nprint(yasmin.nlargest(20, "p")["no_show"].sum())\n',
         hint: 'probs[:, 1]',
         checks: [{ message: 'Print 12', outputEquals: '12' }],
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'My list got zero. Is logistic regression broken?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, switch to a tree.', why: 'The model isn\'t the problem.' },
           { text: 'Zero is normal.', why: 'Random picking would get about 4.' },
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Run it again', why: 'It\'ll give the same list.' },
           { text: 'Read the top few rows and ask: would a nurse agree these are risky?' },
-          { text: 'Check the code has no errors', why: 'Chidi\'s had none.' },
+          { text: 'Check the code has no errors', why: 'Cyrus\'s had none.' },
         ],
         answer: 1,
       },

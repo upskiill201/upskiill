@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Studying on your phone',
-  summary: 'Forty minutes on a trotro every day. Kofi turns the ride home into a quiz, using his voice and a photo of his notes.',
+  summary: 'Forty minutes on a bus every day. Niko turns the ride home into a quiz, using his voice and a photo of his notes.',
   minutes: 11,
   outcomes: [
     'Use voice to explain what you know and find the gaps',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'On the trotro home',
+      title: 'On the bus home',
       before: {
         label: 'Before',
-        text: 'Kofi types a long recipe question with his thumbs, the trotro hits a bump, he gives up, and scrolls videos for 40 minutes.',
+        text: 'Niko types a long recipe question with his thumbs, the bus hits a bump, he gives up, and scrolls videos for 40 minutes.',
       },
       after: {
         label: 'After',
-        text: 'Kofi photographs today\'s Chemistry notes and says into his phone: "Final year. Turn these notes into 5 questions. Ask them one at a time and wait for my answer." He answers out loud, quietly, all the way home.',
+        text: 'Niko photographs today\'s Chemistry notes and says into his phone: "Final year. Turn these notes into 5 questions. Ask them one at a time and wait for my answer." He answers out loud, quietly, all the way home.',
       },
       notes: ['A photo replaces typing out notes.', 'Voice replaces typing with thumbs.', 'The ride becomes a quiz, not a scroll.'],
     },
@@ -31,13 +31,13 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Kofi photographs his notes. What should he check first?',
+      question: 'Niko photographs his notes. What should he check first?',
       options: ['That the photo looks nice', 'Nothing, photos are always read perfectly', 'That the AI read the numbers and words correctly'],
       answer: 2,
     },
   ],
   apply: {
-    scenario: 'Kofi studies on the way home.',
+    scenario: 'Niko studies on the way home.',
     items: [
       {
         kind: 'matchPairs',
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi has a photo of his notes on the trotro. Which request is best?',
+        prompt: 'Niko has a photo of his notes on the bus. Which request is best?',
         options: [
           { text: 'What is this?', why: 'No job, no level.' },
           { text: '[photo] Final year. Turn these notes into 5 questions. Ask one at a time and wait for my answer.' },
@@ -61,10 +61,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which photo should Kofi NOT send to an AI?',
-        lines: ['His own Chemistry notes', 'A page from his textbook', "Efua's notebook, without asking her"],
+        prompt: 'Which photo should Niko NOT send to an AI?',
+        lines: ['His own Chemistry notes', 'A page from his textbook', "Emma's notebook, without asking her"],
         bug: 2,
-        fix: 'Ask Efua first, or use his own notes.',
+        fix: 'Ask Emma first, or use his own notes.',
         explanation: "It's her work. Never share someone else's notes or details without asking.",
       },
       {
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'I took a photo of my Physics notes and the AI says the speed of light is 3 km/s. That seems slow?',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'It probably misread your handwriting. Check the numbers against your notes. Light is about 300,000 km/s.' },
           { text: 'The AI read it, so it must be right.', why: 'AI can misread handwriting, especially numbers.' },
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: "Put Kofi's trotro routine in order.",
+        prompt: "Put Niko's bus routine in order.",
         lines: ['Photograph today\'s notes', 'Check the AI read them right', 'Ask for 5 questions, one at a time', 'Answer each one quietly out loud'],
       },
     ],

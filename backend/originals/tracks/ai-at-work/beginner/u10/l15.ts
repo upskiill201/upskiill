@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'Checkpoint 3. A voice note, a new tool, and a settings check.', replies: ['Ready'] },
-        { tey: 'Warm-up: an urgent money request that sounds exactly like Tobi?', replies: ['Call him on his known number'] },
+        { tey: 'Warm-up: an urgent money request that sounds exactly like Toby?', replies: ['Call him on his known number'] },
         { tey: 'Second channel, always. Go.' },
       ],
     },

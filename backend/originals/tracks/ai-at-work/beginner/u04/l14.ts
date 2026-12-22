@@ -16,17 +16,17 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '"The AI said so"',
       beats: [
-        { speaker: 'narrator', text: 'Tuesday. Tobi, Ada\'s manager, forwards an email from Lucía\'s finance team. The invoice summary Ada sent had the wrong total.' },
+        { speaker: 'narrator', text: 'Tuesday. Toby, Ada\'s manager, forwards an email from Lucía\'s finance team. The invoice summary Ada sent had the wrong total.' },
         { speaker: 'ada', text: 'The AI added it up. I just copied it.' },
-        { speaker: 'narrator', text: 'Tobi doesn\'t look annoyed. Just patient. "Lucía\'s team doesn\'t know there was an AI. They know there was Ada."' },
+        { speaker: 'narrator', text: 'Toby doesn\'t look annoyed. Just patient. "Lucía\'s team doesn\'t know there was an AI. They know there was Ada."' },
         { speaker: 'tey', text: 'That\'s the rule. The tool helped you write it. Your name is what they read. You own it.' },
         { speaker: 'ada', text: 'So the fix isn\'t blaming the tool. It\'s checking before I send.' },
       ],
       choice: {
-        prompt: 'What should Ada say to Tobi?',
+        prompt: 'What should Ada say to Toby?',
         options: [
           { text: '"My mistake. I didn\'t recheck the total. I\'ve sent the correct one and I\'ll recalculate totals myself from now on."', outcome: 'Yes. Own it, fix it, and say what changes.', best: true },
-          { text: '"The AI made the mistake, not me."', outcome: 'True in a narrow way, and it makes Tobi trust her less, not more.' },
+          { text: '"The AI made the mistake, not me."', outcome: 'True in a narrow way, and it makes Toby trust her less, not more.' },
           { text: '"I\'ll stop using AI completely."', outcome: 'Overcorrecting. The problem was checking, not the tool.' },
         ],
       },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Ada\'s first sentence to Tobi.',
+        prompt: 'Build Ada\'s first sentence to Toby.',
         tiles: ['That', 'was', 'my', 'mistake'],
         distractors: ['AI\'s', 'tool\'s'],
       },
@@ -137,12 +137,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'Who is Ada\'s manager in this lesson? (name)',
-        answers: ['Tobi', 'tobi'],
+        answers: ['Toby', 'tobi'],
         placeholder: 'A name',
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Tobi say "they know there was Ada"?',
+        prompt: 'Why did Toby say "they know there was Ada"?',
         options: [
           { text: 'Because Ada wrote it all by hand', why: 'She used AI; it doesn\'t matter to the reader.' },
           { text: 'To embarrass her', why: 'He was being patient and clear.' },
@@ -157,7 +157,7 @@ const lesson: OriginalLesson = {
     starters: ['I\'d be embarrassed by...', 'So I\'ll always check...'],
   },
   deepen: { title: 'Try it today', summary: 'Write your own "always check" list: the three things you never want to get wrong under your name.' },
-  notes: 'Tobi is Ada\'s manager (narrated, CAST.md). Invoice details are fictional.',
+  notes: 'Toby is Ada\'s manager (narrated, CAST.md). Invoice details are fictional.',
 };
 
 export default lesson;

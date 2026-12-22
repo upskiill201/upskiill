@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'A week of food, two ways',
-  summary: 'Ada\'s food week before, and after one Sunday of cooking with Ngozi. Same Ada, same job, same late nights. Side by side.',
+  summary: 'Ada\'s food week before, and after one Sunday of cooking with Naomi. Same Ada, same job, same late nights. Side by side.',
   minutes: 11,
   outcomes: [
     'Plan a week of food that saves without feeling like sacrifice',
@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'Ada\'s food week',
       before: {
         label: 'Before: delivery by default',
-        text: 'Mon–Fri lunch: ordered to the office, ₦3,500 a day\nMon–Thu dinner: delivery, ₦4,000 a night\nFriday: dinner out with friends, ₦8,000\nWeekend: snacks and two more deliveries\nAbout ₦23,500 a week, nearly ₦95,000 a month',
+        text: 'Mon–Fri lunch: ordered to the office, $35 a day\nMon–Thu dinner: delivery, $40 a night\nFriday: dinner out with friends, $80\nWeekend: snacks and two more deliveries\nAbout $235 a week, nearly $950 a month',
       },
       after: {
-        label: 'After: Sunday cook-up with Ngozi',
-        text: 'Sunday: jollof, stew, beans and plantain, cooked together, about ₦14,000 shared\nMon–Thu lunch: leftovers in a flask\nMon–Wed dinner: home-cooked\nThursday: delivery after a late deadline (planned), ₦4,000\nFriday: dinner out with friends, kept, ₦8,000\nAbout ₦17,500 a week, about ₦70,000 a month',
+        label: 'After: Sunday cook-up with Naomi',
+        text: 'Sunday: fried rice, stew, beans and plantain, cooked together, about $140 shared\nMon–Thu lunch: leftovers in a flask\nMon–Wed dinner: home-cooked\nThursday: delivery after a late deadline (planned), $40\nFriday: dinner out with friends, kept, $80\nAbout $175 a week, about $700 a month',
       },
       notes: [
-        'One shared cooking session covers most of the week. Splitting with Ngozi halves the cost of ingredients and gas.',
+        'One shared cooking session covers most of the week. Splitting with Naomi halves the cost of ingredients and gas.',
         'Friday with friends stayed. It\'s her favourite meal of the week.',
         'The Thursday delivery is planned, not a surprise. Planned treats feel like treats.',
-        'About ₦25,000 a month saved, and Ada says the food is better.',
+        'About $250 a month saved, and Ada says the food is better.',
       ],
     },
     {
@@ -41,8 +41,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Before: about ₦95,000 a month. After: about ₦70,000. Monthly saving?',
-        answers: ['25000', '25,000', '₦25,000', '₦25000'],
+        prompt: 'Before: about $950 a month. After: about $700. Monthly saving?',
+        answers: ['250', '$250'],
         placeholder: 'A number',
       },
       {
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Friday dinner with friends', group: 0 },
           { text: 'Daily lunch delivery', group: 1 },
-          { text: 'Sunday cook-up with Ngozi', group: 2 },
+          { text: 'Sunday cook-up with Naomi', group: 2 },
           { text: 'Leftovers in a flask', group: 2 },
         ],
       },
@@ -69,10 +69,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Should I cut Friday dinner out too? It\'s ₦8,000.',
-        prompt: 'Ngozi\'s best reply? (She\'s blunt.)',
+        message: 'Should I cut Friday dinner out too? It\'s $80.',
+        prompt: 'Naomi\'s best reply? (She\'s blunt.)',
         options: [
-          { text: 'Don\'t you dare. That\'s the best night of your week. We already saved ₦25,000.' },
+          { text: 'Don\'t you dare. That\'s the best night of your week. We already saved $250.' },
           { text: 'Yes, cut it.', why: 'It\'s her favourite joy. Protect it.' },
           { text: 'Order delivery to the restaurant.', why: 'Nonsense, but funny.' },
         ],
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which plan will probably fail by Wednesday?',
         lines: [
-          'Cook on Sunday with Ngozi.',
+          'Cook on Sunday with Naomi.',
           'Take leftovers for lunch.',
           'Never order food again, even on deadline nights.',
         ],
@@ -109,15 +109,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Lunch delivery ₦3,500 × 5 days. How much a week?',
-        answers: ['17500', '17,500', '₦17,500', '₦17500'],
+        prompt: 'Lunch delivery $35 × 5 days. How much a week?',
+        answers: ['175', '$175'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why does splitting with Ngozi help so much?',
+        prompt: 'Why does splitting with Naomi help so much?',
         options: [
-          { text: 'Ngozi pays for everything', why: 'They split.' },
+          { text: 'Naomi pays for everything', why: 'They split.' },
           { text: 'It doesn\'t', why: 'Sharing halves the cost.' },
           { text: 'Ingredients and gas cost about half each, and cooking is more fun together' },
         ],
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order Ada\'s new food week.',
-        lines: ['Sunday cook-up with Ngozi', 'Leftovers for weekday lunches', 'Home-cooked dinners most nights', 'One planned delivery', 'Friday out with friends'],
+        lines: ['Sunday cook-up with Naomi', 'Leftovers for weekday lunches', 'Home-cooked dinners most nights', 'One planned delivery', 'Friday out with friends'],
       },
     ],
   },
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
     title: 'Batch cooking basics',
     summary: 'Cook two or three dishes that keep well (stews, beans, rice dishes) on one day, store them in portions, and you\'ve made most of a week\'s meals in a couple of hours. Cooking with someone else halves the cost and the work.',
   },
-  notes: 'Fictional Lagos food prices (₦): lunch delivery 3,500, dinner delivery 4,000, Friday out 8,000; shared cook-up 14,000 (Ada\'s half 7,000). Monthly ~95,000 → ~70,000.',
+  notes: 'Fictional Lagos food prices ($): lunch delivery 3,500, dinner delivery 4,000, Friday out 8,000; shared cook-up 14,000 (Ada\'s half 7,000). Monthly ~95,000 → ~70,000.',
 };
 
 export default lesson;

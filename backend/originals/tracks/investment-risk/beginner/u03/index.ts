@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u03',
   title: 'Time and goals',
   marker: 'When will I need it?',
-  story: 'Appa\'s operation needs ₹2.5 lakh in two months, and Mr Rao won\'t pay until after Diwali.',
+  story: 'Appa\'s operation needs $2,500 in two months, and Mr Rao won\'t pay until after Diwali.',
   goal: 'Split money into pots by date, match each pot\'s risk to its deadline, and use the lower of your risk tolerance and capacity.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

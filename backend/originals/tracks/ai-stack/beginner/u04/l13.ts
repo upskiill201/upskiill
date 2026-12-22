@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
         { phrase: 'Start with the prompt', note: 'The system prompt from Chapter 3: tone, length, "say you don\'t know". Change it in seconds and test again.' },
         { phrase: 'RAG', note: 'Retrieval-augmented generation: look up the matching facts (the vector store) and put them in the prompt. Change a price in the help page and the next answer uses it.' },
         { phrase: 'Fine-tuning', note: 'Extra training on hundreds or thousands of example conversations. It shifts how the model writes. It needs data, money and time, and must be redone for each new model.' },
-        { phrase: 'slow to update', note: 'Facts baked in by fine-tuning go stale. If delivery becomes free over ₹799, a fine-tuned model still says ₹999 until you train again.' },
+        { phrase: 'slow to update', note: 'Facts baked in by fine-tuning go stale. If delivery becomes free over $80, a fine-tuned model still says $100 until you train again.' },
         { phrase: 'Most shop assistants never need it', note: 'Prompt plus retrieval covers most help-desk jobs. Fine-tune only after testing shows the cheaper levers can\'t get there.' },
       ],
     },
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Chapter 6 is RAG',
     summary: 'Ask Rao misses 10 of 30 because it picks the wrong help-page line. Chapter 6 builds real retrieval: splitting the page, embedding, searching and checking.',
   },
-  notes: 'RAG = retrieval-augmented generation (Lewis et al., 2020). Common guidance from model providers: try prompting first, then retrieval for knowledge, fine-tune for style/format when you have enough examples. Delivery threshold ₹999 from rao_policies.md; ₹799 is hypothetical.',
+  notes: 'RAG = retrieval-augmented generation (Lewis et al., 2020). Common guidance from model providers: try prompting first, then retrieval for knowledge, fine-tune for style/format when you have enough examples. Delivery threshold $100 from rao_policies.md; $80 is hypothetical.',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Keeping it alive',
-  summary: 'Kofi worries the site will go stale while he\'s at uni. Tey explains how to keep a site alive in an hour a month: small updates, a list of changes, and a quick check.',
+  summary: 'Niko worries the site will go stale while he\'s at uni. Tey explains how to keep a site alive in an hour a month: small updates, a list of changes, and a quick check.',
   minutes: 11,
   outcomes: ['Plan small, regular updates', 'Keep a simple changelog of versions', 'Re-check the site after every change'],
   learn: [
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'A changelog page',
-      caption: 'A simple list of versions, newest first. It helps Kofi, and shows visitors the site is alive.',
+      caption: 'A simple list of versions, newest first. It helps Niko, and shows visitors the site is alive.',
       code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; padding: 16px; }\n  h2 { color: #FFC83D; margin-bottom: 0; }\n</style>\n<main>\n  <h1>What\'s changed</h1>\n  <h2>v2.1</h2>\n  <p>Two new beats and January gigs.</p>\n  <h2>v2.0</h2>\n  <p>The relaunch: a new layout, booking form, kinder motion, access for everyone, and search basics.</p>\n</main>\n',
       challenge: 'Add a v2.2 entry at the top with one change you\'d make.',
     },

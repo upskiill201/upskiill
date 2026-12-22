@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Pauline\'s CRM dashboard',
-      text: 'Synergix CRM, October. New leads: 42. Qualified prospects: 15. Pipeline: KSh 38M across 9 deals. Deal stage: proposal sent (4). Conversion rate: 18%. Churn: 3 accounts lost this quarter. Key account at risk: Mama Mboga Fresh (late deliveries).',
+      text: 'Synergix CRM, October. New leads: 42. Qualified prospects: 15. Pipeline: $38M across 9 deals. Deal stage: proposal sent (4). Conversion rate: 18%. Churn: 3 accounts lost this quarter. Key account at risk: Green Corner Fresh (late deliveries).',
       hotspots: [
         { phrase: 'CRM', note: 'Customer relationship management: the system where a company keeps every customer, every conversation and every deal.' },
         { phrase: 'leads', note: 'People or companies who MIGHT become customers: they filled in a form, called, or were met at an event.' },
@@ -94,14 +94,14 @@ const lesson: OriginalLesson = {
         groups: ['Lead', 'Customer'],
         items: [
           { text: 'A shop that filled in a contact form', group: 0 },
-          { text: 'Mama Mboga Fresh, signed for two years', group: 1 },
+          { text: 'Green Corner Fresh, signed for two years', group: 1 },
           { text: 'A factory met at a trade fair', group: 0 },
           { text: 'A supermarket paying monthly', group: 1 },
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Zanele\'s notes. Which one is wrong?',
+        prompt: 'Yuna\'s notes. Which one is wrong?',
         lines: [
           'Lead: someone who might become a customer.',
           'Key account: an important customer.',

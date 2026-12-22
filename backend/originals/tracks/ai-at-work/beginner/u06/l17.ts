@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'When plans change',
-  summary: 'Ten days before launch, the bank says settlement won\'t be ready until 15 September. Tolu panics. Ada shows him how to replan in an hour.',
+  summary: 'Ten days before launch, the bank says settlement won\'t be ready until 15 September. Toni panics. Ada shows him how to replan in an hour.',
   minutes: 12,
   outcomes: [
     'Replan calmly when something big changes',
@@ -19,14 +19,14 @@ const lesson: OriginalLesson = {
         { speaker: 'narrator', text: 'Tuesday. The bank emails: settlement for pilot shops won\'t be ready until 15 September, two weeks after launch.' },
         { speaker: 'ada', text: 'Paste the plan and the email in. Ask: "What tasks does this change affect, and what are our options?"' },
         { speaker: 'narrator', text: 'The AI lists 9 affected tasks and three options: delay launch two weeks; launch with daily manual settlement; launch with 10 shops instead of 20.' },
-        { speaker: 'ada', text: 'Now we check each option with the people who\'d do the work, and take two of them to Tobi today.' },
+        { speaker: 'ada', text: 'Now we check each option with the people who\'d do the work, and take two of them to Toby today.' },
         { speaker: 'tey', text: 'A change is just new information. Replan the parts it touches, and tell people early, with options, not just the problem.' },
       ],
       choice: {
-        prompt: 'What should Tolu send Tobi?',
+        prompt: 'What should Toni send Toby?',
         options: [
-          { text: 'The change, what it affects, two realistic options with their costs, and his recommendation', outcome: 'Yes. Tobi can decide in five minutes.', best: true },
-          { text: 'Just the bank\'s email, forwarded', outcome: 'Tobi has to do all the thinking.' },
+          { text: 'The change, what it affects, two realistic options with their costs, and his recommendation', outcome: 'Yes. Toby can decide in five minutes.', best: true },
+          { text: 'Just the bank\'s email, forwarded', outcome: 'Toby has to do all the thinking.' },
           { text: 'Nothing until the launch, in case it fixes itself', outcome: 'It won\'t, and the surprise will be worse.' },
         ],
       },
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'orderLines',
-        prompt: 'Order Tolu\'s replan.',
-        lines: ['Note what changed', 'Find what it affects', 'List options with costs', 'Check options with the people involved', 'Recommend one to Tobi'],
+        prompt: 'Order Toni\'s replan.',
+        lines: ['Note what changed', 'Find what it affects', 'List options with costs', 'Check options with the people involved', 'Recommend one to Toby'],
       },
       {
         kind: 'mcq',
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         prompt: 'Best reply from Ada?',
         options: [
           { text: 'Probably, yes.', why: 'There are real options.' },
-          { text: 'Not cancelled. We have two options with Tobi today: launch on time with manual daily settlement, or move it two weeks. Decision by tonight.' },
+          { text: 'Not cancelled. We have two options with Toby today: launch on time with manual daily settlement, or move it two weeks. Decision by tonight.' },
           { text: 'Nothing\'s changed.', why: 'Don\'t hide it.' },
         ],
         answer: 1,
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Tolu\'s message to Tobi is missing something?',
+        prompt: 'Which line in Toni\'s message to Toby is missing something?',
         lines: [
           'Change: bank settlement ready 15 Sept, not 1 Sept.',
           'Affects: 9 tasks, mainly launch-day payments.',
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         ],
         bug: 2,
         fix: 'Options: (a) manual daily settlement, extra work; (b) delay 2 weeks, shops wait.',
-        explanation: 'Tobi needs the options and their costs.',
+        explanation: 'Toby needs the options and their costs.',
       },
       {
         kind: 'typeAnswer',
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'When should Tolu tell Tobi?',
+        prompt: 'When should Toni tell Toby?',
         options: [
           { text: 'Today, with options' },
           { text: 'After the launch', why: 'Too late.' },

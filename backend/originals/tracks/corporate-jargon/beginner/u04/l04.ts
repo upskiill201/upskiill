@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Polite requests: "could you", "would you mind"',
-  summary: 'Remi needs things from people every day: numbers, access, time. "Send me the file" works with Zanele. It does not work with Finance. Tey teaches him the request ladder.',
+  summary: 'Remi needs things from people every day: numbers, access, time. "Send me the file" works with Yuna. It does not work with Finance. Tey teaches him the request ladder.',
   minutes: 12,
   outcomes: [
     'Make requests at the right level of politeness',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: "Monday, 11:00. Remi needs Wanjiku's October numbers. His first draft: \"Send me the October numbers.\" Grammatically perfect. How does it sound to you?",
+          tey: "Monday, 11:00. Remi needs Ingrid's October numbers. His first draft: \"Send me the October numbers.\" Grammatically perfect. How does it sound to you?",
           replies: ['A bit bossy?', 'Fine, it\'s clear.'],
         },
         {
@@ -33,10 +33,10 @@ const lesson: OriginalLesson = {
         },
         {
           tey: "Great question, because it depends on where you are. In Kenya, Nigeria, India and many other places, \"Kindly send the numbers\" is normal, polite business English. In the UK or the US, it can sound stiff, or even a little bossy. Neither is wrong. If your reader might be from elsewhere, \"Could you...?\" works everywhere.",
-          replies: ['So which do I use for Wanjiku?'],
+          replies: ['So which do I use for Ingrid?'],
         },
         {
-          tey: "\"Hi Wanjiku, could you send me the October numbers when you get a chance? They're for the KPI deck. Thanks!\" A polite question, a reason, and thanks. Three seconds longer to write. People say yes faster.",
+          tey: "\"Hi Ingrid, could you send me the October numbers when you get a chance? They're for the KPI deck. Thanks!\" A polite question, a reason, and thanks. Three seconds longer to write. People say yes faster.",
         },
       ],
     },
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Remi needs Wanjiku to stay late to finish numbers by 6 p.m. Which request fits?',
+        prompt: 'Remi needs Ingrid to stay late to finish numbers by 6 p.m. Which request fits?',
         options: [
           { text: 'Send them by 6.', why: 'A big ask phrased as an order.' },
           { text: 'Can u do 6?', why: 'Too casual for a difficult ask.' },
@@ -78,10 +78,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emeka',
         message: 'Kindly share the tracker link when convenient.',
-        prompt: 'Zanele whispers, "Is Emeka annoyed with you?" What does Remi say?',
+        prompt: 'Yuna whispers, "Is Enzo annoyed with you?" What does Remi say?',
         options: [
-          { text: 'No, in Nigeria "kindly" is just polite business English. I\'ll send it now.' },
-          { text: 'Yes, "kindly" means he\'s cross.', why: 'In Nigerian English, "kindly" is normal, polite business language.' },
+          { text: 'No, in many countries "kindly" is just polite business English. I\'ll send it now.' },
+          { text: 'Yes, "kindly" means he\'s cross.', why: 'In many places, India and Nigeria included, "kindly" is normal, polite business language.' },
           { text: 'I don\'t know, I\'ll ignore it.', why: 'It\'s a simple, polite request.' },
         ],
         answer: 0,
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s request to Finance. Which line makes it sound like an order?',
         lines: [
-          'Hi Wanjiku,',
+          'Hi Ingrid,',
           'Send me the October numbers now.',
           'They\'re for the KPI deck. Thanks!',
         ],
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
         prompt: 'Review.',
         pairs: [
           ['Kind regards', 'Polite, safe sign-off'],
-          ['Good morning, Mrs Achieng', 'Formal greeting'],
+          ['Good morning, Mrs Petrova', 'Formal greeting'],
           ['ETA', 'When it will arrive or be ready'],
         ],
       },

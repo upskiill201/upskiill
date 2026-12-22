@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
         prompt: 'Ada\'s cut. Which part should she NOT have cut?',
         lines: [
           'Cut: "So, um, hi, I\'m really excited to be here."',
-          'Cut: the second example about Tunde.',
+          'Cut: the second example about Timur.',
           'Cut: "I\'m looking for a mentor to reach 100 offices."',
         ],
         bug: 2,

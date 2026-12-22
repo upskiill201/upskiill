@@ -1,11 +1,11 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 import { SETUP } from './code';
 
-/** Chapter 4 · Lesson 18 — Explaining it to Folake: two slides. */
+/** Chapter 4 · Lesson 18 — Explaining it to Freya: two slides. */
 const lesson: OriginalLesson = {
   key: 'l18',
-  title: 'Explaining it to Folake',
-  summary: 'Chidi\'s draft slide says "97.5% accurate". Halima\'s says something smaller and truer. Side by side, which one would you trust, and which one would survive the board\'s first question?',
+  title: 'Explaining it to Freya',
+  summary: 'Cyrus\'s draft slide says "97.5% accurate". Yasmin\'s says something smaller and truer. Side by side, which one would you trust, and which one would survive the board\'s first question?',
   minutes: 12,
   outcomes: [
     'Compare a misleading slide with an honest one',
@@ -17,15 +17,15 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Two slides for the board',
       before: {
-        label: 'Chidi\'s draft',
+        label: 'Cyrus\'s draft',
         text: '"Our AI predicts no-shows with 97.5% accuracy"\nNo baseline\nUses confirmed_on_day, filled in after the appointment\nTested once, no range\nSounds amazing\nFails the first evening it\'s used',
       },
       after: {
-        label: 'Halima\'s slide',
-        text: '"Bisi\'s 20 evening calls would reach 12 of 37 no-shows, about three times as many as random calls"\nTested on a week the predictor never saw\nUses only what we know the evening before\nRandom weeks: between 6 and 13\nSounds modest\nWorks on real evenings',
+        label: 'Yasmin\'s slide',
+        text: '"Beth\'s 20 evening calls would reach 12 of 37 no-shows, about three times as many as random calls"\nTested on a week the predictor never saw\nUses only what we know the evening before\nRandom weeks: between 6 and 13\nSounds modest\nWorks on real evenings',
       },
       notes: [
-        'The first question a board member asks is "compared to what?" Halima\'s slide already answers it.',
+        'The first question a board member asks is "compared to what?" Yasmin\'s slide already answers it.',
         'Translate the score into an action: calls, patients, chairs filled.',
         'Say what it was tested on, in one short phrase.',
         'A modest true number builds trust. A big number that collapses later destroys it.',
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
       title: 'The slide\'s numbers',
       caption: 'Calls, catches, and what random would do.',
       code: SETUP + '\nt = test.assign(risk=knn_risk(train, test, feats))\ncaught = t.nlargest(20, "risk")["no_show"].sum()\nrandom_calls = 20 * t["no_show"].sum() / len(t)\nprint("Caught:", caught, "of", t["no_show"].sum())\nprint("Random calls would reach about", round(random_calls, 1))\nprint("That\'s", round(caught / random_calls, 1), "times as many")\n',
-      challenge: 'Rewrite Halima\'s headline for a clinic nurse instead of the board.',
+      challenge: 'Rewrite Yasmin\'s headline for a clinic nurse instead of the board.',
     },
   ],
   apply: {
@@ -52,8 +52,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Chidi\'s slide or Halima\'s?',
-        groups: ['Chidi\'s', 'Halima\'s'],
+        prompt: 'Cyrus\'s slide or Yasmin\'s?',
+        groups: ['Cyrus\'s', 'Yasmin\'s'],
         items: [
           { text: 'No baseline', group: 0 },
           { text: 'Compared with random calls', group: 1 },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: '"Three times as many" sounds less exciting than 97.5%.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Fine, use 97.5%.', why: 'It fails on real evenings.' },
           { text: 'It\'s less exciting and it\'s real. Imagine presenting 97.5%, then the first evening it fails. Which would you rather defend?' },
@@ -103,8 +103,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Halima\'s headline.',
-        template: 'Bisi\'s 20 calls would reach [[1]] of 37 no-shows, about [[2]] times as many as random calls.',
+        prompt: 'Yasmin\'s headline.',
+        template: 'Beth\'s 20 calls would reach [[1]] of 37 no-shows, about [[2]] times as many as random calls.',
         blanks: [['12'], ['three', '3']],
         distractors: ['19', 'ten'],
       },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Write Halima\'s headline in your own words, for someone who has never heard of machine learning.',
+    prompt: 'Write Yasmin\'s headline in your own words, for someone who has never heard of machine learning.',
     starters: ['My headline:'],
   },
   deepen: {

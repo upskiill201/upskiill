@@ -24,7 +24,7 @@ import l20 from './l20';
  * Course 2 (Responsive Web Design with CSS), Chapter 2 — Classes and the cascade.
  * Featured cards, class vs id, the cascade and specificity counting, the
  * !important trap, honest class names, base + extra classes, span tags,
- * inheritance, safe refactoring: Mensah Beats v1.2, restyled in one line.
+ * inheritance, safe refactoring: Mendes Beats v1.2, restyled in one line.
  * Outline: docs/originals/html-css-beginner-outline.md.
  */
 const unit: OriginalUnit = {

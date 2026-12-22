@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 9. Tap to explore: Remi's pilot proposal to Wanjiku, marked up. */
+/** Chapter 2 · Lesson 9. Tap to explore: Remi's pilot proposal to Ingrid, marked up. */
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Line check: the pilot proposal',
-  summary: 'Friday evening, Week 2. Remi sends Wanjiku a one-paragraph proposal. She forwards it to her boss, the Finance Director, with "I think we should try this." Tap through to see every Chapter 2 tool in one paragraph.',
+  summary: 'Friday evening, Week 2. Remi sends Ingrid a one-paragraph proposal. She forwards it to her boss, the Finance Director, with "I think we should try this." Tap through to see every Chapter 2 tool in one paragraph.',
   minutes: 11,
   outcomes: [
     'See every Chapter 2 tool in one short proposal',
@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Remi to Wanjiku, Week 2, Friday',
-      text: 'Wanjiku, here\'s your idea, written up. For two weeks, we sample-check one in five refunds under KSh 5,000, and you keep hand-checking everything bigger or flagged. Zanele will track every result, so audit sees more evidence than today, not less. Your team gets about three hours a week back. If any sampled refund is wrong, we stop and go back to full checks. Could you share this with your Director? I\'m happy to join if it helps.',
+      title: 'Remi to Ingrid, Week 2, Friday',
+      text: 'Ingrid, here\'s your idea, written up. For two weeks, we sample-check one in five refunds under $50, and you keep hand-checking everything bigger or flagged. Yuna will track every result, so audit sees more evidence than today, not less. Your team gets about three hours a week back. If any sampled refund is wrong, we stop and go back to full checks. Could you share this with your Director? I\'m happy to join if it helps.',
       hotspots: [
         { phrase: 'here\'s your idea, written up', note: 'It IS her idea, from Chapter 2 lesson 1. Credit makes it hers to defend.' },
         { phrase: 'For two weeks', note: 'A small test, not forever. Easier for a careful person to say yes to.' },
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did Wanjiku forward it to her Director?',
+        prompt: 'Why did Ingrid forward it to her Director?',
         options: [
           { text: 'Remi asked Brian to tell her to', why: 'No sponsor needed.' },
           { text: 'It was long and detailed', why: 'It\'s one paragraph.' },
@@ -64,8 +64,8 @@ const lesson: OriginalLesson = {
         message: 'The Director will ask: why should Finance take any risk for this?',
         prompt: 'Remi\'s best reply?',
         options: [
-          { text: 'Because Finance gets more evidence for audit, three hours back, and a stop rule. And Mama Mboga is our biggest customer.' },
-          { text: 'Because Kamau wants it.', why: 'Borrowed authority, again.' },
+          { text: 'Because Finance gets more evidence for audit, three hours back, and a stop rule. And Green Corner is our biggest customer.' },
+          { text: 'Because Berg wants it.', why: 'Borrowed authority, again.' },
           { text: 'There\'s no risk at all.', why: 'Not true, and the Director knows it.' },
         ],
         answer: 0,
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Draft 1. Which line would scare a cautious Director?',
         lines: [
-          'For two weeks, sample-check refunds under KSh 5,000.',
+          'For two weeks, sample-check refunds under $50.',
           'If it works, we\'ll roll it out to all refunds, any size, next month.',
           'If any sampled refund is wrong, we stop.',
         ],
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Wanjiku\'s forward.',
+        prompt: 'Build Ingrid\'s forward.',
         tiles: ['I', 'think', 'we', 'should', 'try', 'this.'],
         distractors: ['never'],
       },

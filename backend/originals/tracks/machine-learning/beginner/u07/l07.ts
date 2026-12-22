@@ -5,7 +5,7 @@ import { BASE, PRED, PROBS } from './code';
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Recall',
-  summary: 'Folake asks the other question: "Of all the patients who missed, how many did we warn about?" That\'s recall. Precision and recall side by side, on the same week 12.',
+  summary: 'Freya asks the other question: "Of all the patients who missed, how many did we warn about?" That\'s recall. Precision and recall side by side, on the same week 12.',
   minutes: 11,
   outcomes: [
     'Explain recall in plain words',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Two questions, one week',
       before: {
-        label: 'Precision (Bisi\'s question)',
+        label: 'Precision (Beth\'s question)',
         text: 'Of the bookings we flagged, how many missed?\nTrue positives ÷ flagged\n6 ÷ 11 = 0.545\nAbout wasted calls.',
       },
       after: {
-        label: 'Recall (Folake\'s question)',
+        label: 'Recall (Freya\'s question)',
         text: 'Of the patients who missed, how many did we flag?\nTrue positives ÷ all no-shows\n6 ÷ 37 = 0.162\nAbout empty chairs.',
       },
       notes: [
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print the recall of Bisi\'s top-20 list: no-shows in the top 20 divided by all week-12 no-shows, rounded to 3',
+        prompt: 'Print the recall of Beth\'s top-20 list: no-shows in the top 20 divided by all week-12 no-shows, rounded to 3',
         starter: PROBS + 't = test.assign(p=p)\ncaught = t.nlargest(20, "p")["no_show"].sum()\n',
         solution: PROBS + 't = test.assign(p=p)\ncaught = t.nlargest(20, "p")["no_show"].sum()\nprint(round(caught / y.sum(), 3))\n',
         hint: 'caught / y.sum()',
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Precision 0.55 sounds fine. Why are you worried?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'I\'m not.', why: 'Recall is very low.' },
           { text: 'Because recall is 0.16: we warn about only 6 of 37 no-shows. The calls are decent, but most empty chairs still surprise us.' },
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Flagging everyone gives recall 1.0. What\'s the catch?',
         options: [
-          { text: 'Precision falls to 0.185: Bisi would call 200 people to reach 37' },
+          { text: 'Precision falls to 0.185: Beth would call 200 people to reach 37' },
           { text: 'There\'s no catch', why: 'Look at the number of calls.' },
           { text: 'Recall can\'t be 1.0', why: 'Flag everyone and you catch everyone.' },
         ],

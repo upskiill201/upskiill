@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Final challenge: clinic 300',
-  summary: 'Week 8, Friday, 6:40 p.m. 299 clinics live. Clinic 300, in Sokoto, loses power mid-setup. Rollout is tomorrow at 9 a.m. The whole team wants to stay all night. "We\'re not stopping at 299!" Miracle\'s rules say home by 7.',
+  summary: 'Week 8, Friday, 6:40 p.m. 299 clinics live. Clinic 300, in Boise, loses power mid-setup. Rollout is tomorrow at 9 a.m. The whole team wants to stay all night. "We\'re not stopping at 299!" Miracle\'s rules say home by 7.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week 8, Friday, 6:40 p.m.',
       beats: [
-        { speaker: 'bisi', text: 'We\'re not stopping at 299! I\'ll order suya. We stay till it\'s done!' },
-        { speaker: 'chidi', text: 'Sokoto\'s power is out until morning. Even if we stay, nothing happens till then.' },
+        { speaker: 'bisi', text: 'We\'re not stopping at 299! I\'ll order kebab. We stay till it\'s done!' },
+        { speaker: 'chidi', text: 'Boise\'s power is out until morning. Even if we stay, nothing happens till then.' },
         { speaker: 'emmanuel', text: 'I\'m on call tomorrow anyway. I start at 7.' },
         { speaker: 'narrator', text: 'Eight weeks ago, nobody on this team would have stayed a minute late. Now they all want to. It\'s the best sign of motivation Miracle has seen. It\'s also the exact moment her rules were written for. You\'re with Miracle.' },
       ],
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What should Miracle say?',
         options: [
-          { text: '"I love that you want to stay. Sokoto has no power till morning. Emmanuel is on call at 7. Everyone else: home, and back for the bell at 9."' },
+          { text: '"I love that you want to stay. Boise has no power till morning. Emmanuel is on call at 7. Everyone else: home, and back for the bell at 9."' },
           { text: '"Yes! Everyone stays!"', why: 'Nothing can happen till the power returns, and the rule exists for this.' },
           { text: '"Go home, it\'s just one clinic."', why: 'It\'s clinic 300. Respect how much it matters to them.' },
         ],
@@ -77,17 +77,17 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why is the team wanting to stay a good sign?',
         options: [
-          { text: 'They\'re scared of Folake', why: 'Nobody mentioned Folake.' },
-          { text: 'They want overtime pay', why: 'Bisi offered to buy suya.' },
+          { text: 'They\'re scared of Freya', why: 'Nobody mentioned Freya.' },
+          { text: 'They want overtime pay', why: 'Beth offered to buy kebab.' },
           { text: 'They care about the goal now: motivation, not pressure' },
         ],
         answer: 2,
       },
       {
         kind: 'findBug',
-        prompt: 'Miracle\'s message to Folake. Which line forgets the course?',
+        prompt: 'Miracle\'s message to Freya. Which line forgets the course?',
         lines: [
-          '299 live. Sokoto has no power until morning.',
+          '299 live. Boise has no power until morning.',
           'The team will stay all night to be safe.',
           'Emmanuel on call from 7; bell at 9 a.m. for clinic 300.',
         ],
@@ -99,14 +99,14 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to their eight-week story.',
         pairs: [
-          ['Bisi', 'From sweepstake to "MY CLINICS"'],
-          ['Chidi', 'From bank offer to the northern 40'],
-          ['Halima', 'From outsider to Kano trainer'],
+          ['Beth', 'From sweepstake to "MY CLINICS"'],
+          ['Cyrus', 'From bank offer to the northern 40'],
+          ['Yasmin', 'From outsider to Iowa trainer'],
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Saturday, 8:52 a.m.: clinic 300 goes live. Chidi tells Miracle he\'s turned the bank down for good. What should she do?',
+        prompt: 'Saturday, 8:52 a.m.: clinic 300 goes live. Cyrus tells Miracle he\'s turned the bank down for good. What should she do?',
         options: [
           { text: 'Ask him to take on more tickets', why: 'More of the boring thing is what nearly lost him.' },
           { text: 'Thank him, ask what he wants to grow into next, and ring the bell with everyone' },

@@ -132,8 +132,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kavya\'s app shows ₹1,00,000 "up 40%". What does it claim the balance is?',
-        answers: ['140000', '1,40,000', '140,000', '₹1,40,000'],
+        prompt: 'Kavya\'s app shows $1,000 "up 40%". What does it claim the balance is?',
+        answers: ['1400', '1,400', '$1,400'],
         placeholder: 'A number',
       },
       {

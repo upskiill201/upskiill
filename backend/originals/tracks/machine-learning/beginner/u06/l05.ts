@@ -5,7 +5,7 @@ import { LR_BASE, LR_FIT } from './code';
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the first classifier',
-  summary: 'Four lines of scikit-learn now match fifteen lines of hand-built neighbours. Check you can train a classifier, get its chances, read its coefficients and build Bisi\'s list.',
+  summary: 'Four lines of scikit-learn now match fifteen lines of hand-built neighbours. Check you can train a classifier, get its chances, read its coefficients and build Beth\'s list.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Train a classifier and use its probabilities', 'Read coefficients and build a call list'],
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'The model\'s average chance is 19%, and 18.5% of week 12 really missed. Is that a coincidence?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Pure coincidence.', why: 'Matching overall rates is a sign of sensible probabilities.' },
           { text: 'It means it\'s 100% accurate.', why: 'It means the chances are well sized, not perfect.' },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Explain predict and predict_proba to Bisi in one sentence each.',
+    prompt: 'Explain predict and predict_proba to Beth in one sentence each.',
     starters: ['predict tells you...', 'predict_proba tells you...'],
   },
   notes: 'Checkpoint for Chapter 6 lessons 1-4. classes_ [0, 1]; mean predicted no-show chance on week 12 0.192 (actual rate 0.185). Accuracy 0.82; 11 flagged at 0.5; top 20 12; top 40 19.',

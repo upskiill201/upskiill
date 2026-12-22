@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 3 · Chapter 1 · Lesson 20 — Chapter Challenge: day 90 with Ngozi. */
+/** Level 3 · Chapter 1 · Lesson 20 — Chapter Challenge: day 90 with Naomi. */
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: day 90',
-  summary: 'Day 90. Clinton\'s check-in with Ngozi. The retry button shipped yesterday. He has his notes, his plan for the growth area, and a question about what comes next. Everything from this chapter.',
+  summary: 'Day 90. Clinton\'s check-in with Naomi. The retry button shipped yesterday. He has his notes, his plan for the growth area, and a question about what comes next. Everything from this chapter.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use the whole first-90-days toolkit', 'Run a strong review conversation', 'Finish your first-90-days kit'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Day 90',
       beats: [
-        { speaker: 'narrator', text: 'Day 90. A small meeting room. Ngozi has her notes. Clinton has his: three wins, one growth plan, one question.' },
+        { speaker: 'narrator', text: 'Day 90. A small meeting room. Naomi has her notes. Clinton has his: three wins, one growth plan, one question.' },
         { speaker: 'ngozi', text: 'You learned fast, you shipped, and when you broke something you told me before I\'d had coffee. I\'d like you to own sync status for support. And in design meetings, I\'m going to call on you.' },
         { speaker: 'clinton', text: 'Deal. I\'ll bring one idea to every design meeting. Can I ask: what would "great" look like by month six?' },
         { speaker: 'ngozi', text: 'Good question. Let\'s write it down together.' },
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
       title: 'Your career-growth kit so far',
       steps: [
         { title: 'Piece 1 (this chapter)', body: 'A first-90-days kit: plan, glossary, standards list, people map, 1:1 doc.' },
-        { title: 'Next chapter: Worth more', body: 'Month three. Clinton is busy all day, every day. Ngozi asks a question he can\'t answer: "What did that change?"' },
+        { title: 'Next chapter: Worth more', body: 'Month three. Clinton is busy all day, every day. Naomi asks a question he can\'t answer: "What did that change?"' },
       ],
     },
   ],
@@ -154,7 +154,7 @@ const lesson: OriginalLesson = {
     title: 'Your kit, piece 1',
     summary: 'Finish your first-90-days kit. If you\'re in a role now, book a check-in and ask: "What would great look like in the next three months?"',
   },
-  notes: 'Chapter Challenge. Ngozi (CastId ngozi) speaks. Marker "Week 1" frames the start of a chapter that spans the first 90 days.',
+  notes: 'Chapter Challenge. Naomi (CastId naomi) speaks. Marker "Week 1" frames the start of a chapter that spans the first 90 days.',
 };
 
 export default lesson;

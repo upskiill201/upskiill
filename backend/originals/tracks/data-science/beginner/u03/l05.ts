@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: what\'s typical',
-  summary: '3 weeks to Kamau. Wednesday. Emeka sends his correction to the depot managers: "Typical delivery: 2 days (median). The middle half take 1 to 3." Remi frames it. Quick check before the late rates.',
+  summary: '3 weeks to Berg. Wednesday. Enzo sends his correction to the depot managers: "Typical delivery: 2 days (median). The middle half take 1 to 3." Remi frames it. Quick check before the late rates.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Choose between mean and median, and describe spread', 'Find outliers with a rule, then judge them'],
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'Wednesday, 10:00 a.m.',
       beats: [
         { speaker: 'emeka', text: '(message to depot managers) Correction: the typical delivery takes 2 days (median), and the middle half take 1 to 3. My 2.7 included a typo. Sorry.' },
-        { speaker: 'remi', text: 'He wrote "median" in a message to depot managers. Zanele, you\'ve changed a man.' },
+        { speaker: 'remi', text: 'He wrote "median" in a message to depot managers. Yuna, you\'ve changed a man.' },
       ],
     },
   ],
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emeka',
         message: 'I wrote "median" to the depot managers. Do I get a certificate?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'No, you made a mistake.', why: 'He fixed it publicly. That deserves credit.' },
           { text: 'Only if you say "interquartile range" too.', why: 'Funny, but she\'s missing the moment to reinforce what he did well.' },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Emeka corrected his number publicly. When did someone correcting themselves make you trust them more?',
+    prompt: 'Enzo corrected his number publicly. When did someone correcting themselves make you trust them more?',
     starters: ['I trusted them more when...', 'Correcting myself is hard because...'],
   },
   notes: 'Checkpoint for Chapter 3 lessons 1-4. deliveries_clean.csv: distance mean 164.6 / median 130; actual_days median 2, q3 3, mode 2, std 1.26, 8 deliveries of exactly 6 days.',
