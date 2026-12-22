@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'So forests fix overfitting completely?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Completely.', why: 'The unlimited forest is still poor.' },
           { text: 'Not at all.', why: 'It cut 640 minutes of damage.' },

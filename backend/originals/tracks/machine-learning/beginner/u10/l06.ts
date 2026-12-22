@@ -7,7 +7,7 @@ const FIT = TEST_BASE + FOREST + 'forest.fit(train[feats], train["no_show"])\n';
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Feature importance',
-  summary: 'A forest can say how much each clue helped its trees split the bookings. Folake loves it: finally, a chart. Tey explains what the numbers mean, and what they don\'t.',
+  summary: 'A forest can say how much each clue helped its trees split the bookings. Freya loves it: finally, a chart. Tey explains what the numbers mean, and what they don\'t.',
   minutes: 12,
   outcomes: [
     'Read feature_importances_ from a forest',
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Distance is 0.28 and the reminder only 0.13. Should we stop sending reminders?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, they don\'t matter.', why: 'Importance isn\'t effect.' },
           { text: 'Send more reminders to far patients only.', why: 'The chart can\'t tell us that.' },

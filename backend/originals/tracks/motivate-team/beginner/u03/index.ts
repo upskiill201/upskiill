@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u03',
   title: 'Let them run with it',
   marker: 'Week 4',
-  story: 'Bisi rewrites the onboarding script over a weekend without asking. It\'s brilliant. Miracle\'s first instinct is to take control.',
+  story: 'Beth rewrites the onboarding script over a weekend without asking. It\'s brilliant. Miracle\'s first instinct is to take control.',
   goal: 'Give people real room to run and grow, safely, and keep them going when ideas fail.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Three words join conditions:</p><ul><li><code>a and b</code> is True only when <strong>both</strong> are True.</li><li><code>a or b</code> is True when <strong>at least one</strong> is True.</li><li><code>not a</code> flips it: True becomes False, and False becomes True.</li></ul><p>The ajo\'s late-fee rule: <code>if late and not excused:</code>. A member is excused <code>if on_holiday or on_sick_leave</code>.</p>',
+      html: '<p>Three words join conditions:</p><ul><li><code>a and b</code> is True only when <strong>both</strong> are True.</li><li><code>a or b</code> is True when <strong>at least one</strong> is True.</li><li><code>not a</code> flips it: True becomes False, and False becomes True.</li></ul><p>The club\'s late-fee rule: <code>if late and not excused:</code>. A member is excused <code>if on_holiday or on_sick_leave</code>.</p>',
     },
     {
       kind: 'text',

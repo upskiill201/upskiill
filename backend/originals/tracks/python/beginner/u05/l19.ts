@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         {
           title: '1. The rules, as constants',
           body: 'Everything from the whiteboard, named once at the top.',
-          code: 'SHARE = 30000\nPAY_DAY = 25\nGRACE_END = 28',
+          code: 'SHARE = 300\nPAY_DAY = 25\nGRACE_END = 28',
           language: 'python',
         },
         {
@@ -45,10 +45,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'The checker',
-      caption: 'Kemi pays 30,000 on the 27th.',
-      code: 'SHARE = 30000\nPAY_DAY = 25\nGRACE_END = 28\n\nraw = input("Amount paid: ").strip().replace(",", "")\nday = int(input("Day of the month: "))\n\nif not raw.isdigit():\n    print("Numbers only, please")\nelse:\n    paid = int(raw)\n    if day <= PAY_DAY:\n        fee = 0\n    elif day <= GRACE_END:\n        fee = SHARE * 5 // 100\n    else:\n        fee = SHARE * 10 // 100\n    owed = SHARE + fee - paid\n    if owed <= 0:\n        print("All settled")\n    else:\n        print(f"Still owed: {owed:,}")\n',
-      stdin: ['30,000', '27'],
-      challenge: 'Try 31,500 on the 27th. And 30000 on the 20th.',
+      caption: 'Kira pays 300 on the 27th.',
+      code: 'SHARE = 300\nPAY_DAY = 25\nGRACE_END = 28\n\nraw = input("Amount paid: ").strip().replace(",", "")\nday = int(input("Day of the month: "))\n\nif not raw.isdigit():\n    print("Numbers only, please")\nelse:\n    paid = int(raw)\n    if day <= PAY_DAY:\n        fee = 0\n    elif day <= GRACE_END:\n        fee = SHARE * 5 // 100\n    else:\n        fee = SHARE * 10 // 100\n    owed = SHARE + fee - paid\n    if owed <= 0:\n        print("All settled")\n    else:\n        print(f"Still owed: {owed:,}")\n',
+      stdin: ['300', '27'],
+      challenge: 'Try 315 on the 27th. And 300 on the 20th.',
     },
   ],
   apply: {
@@ -56,21 +56,21 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Kemi pays 30,000 on the 27th. What does the checker say?',
+        prompt: 'Kira pays 300 on the 27th. What does the checker say?',
         options: [
-          { text: 'All settled', why: 'The 27th adds a 1,500 fee.' },
-          { text: 'Still owed: 3,000', why: 'That\'s the after-the-28th fee.' },
-          { text: 'Still owed: 1,500' },
+          { text: 'All settled', why: 'The 27th adds a 15 fee.' },
+          { text: 'Still owed: 30', why: 'That\'s the after-the-28th fee.' },
+          { text: 'Still owed: 15' },
         ],
         answer: 2,
       },
       {
         kind: 'writeCode',
-        prompt: 'Work out what\'s owed: SHARE + fee - paid. Print Still owed: 1,500',
-        starter: 'SHARE = 30000\nfee = 1500\npaid = 30000\n',
-        solution: 'SHARE = 30000\nfee = 1500\npaid = 30000\nowed = SHARE + fee - paid\nif owed <= 0:\n    print("All settled")\nelse:\n    print(f"Still owed: {owed:,}")\n',
+        prompt: 'Work out what\'s owed: SHARE + fee - paid. Print Still owed: 15',
+        starter: 'SHARE = 300\nfee = 15\npaid = 300\n',
+        solution: 'SHARE = 300\nfee = 15\npaid = 300\nowed = SHARE + fee - paid\nif owed <= 0:\n    print("All settled")\nelse:\n    print(f"Still owed: {owed:,}")\n',
         hint: 'owed = SHARE + fee - paid, then if/else.',
-        checks: [{ message: 'Print Still owed: 1,500', outputEquals: 'Still owed: 1,500' }],
+        checks: [{ message: 'Print Still owed: 15', outputEquals: 'Still owed: 15' }],
       },
       {
         kind: 'orderLines',
@@ -79,11 +79,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Run the full checker for 30000 paid on the 20th. It should say All settled',
-        starter: 'SHARE = 30000\nPAY_DAY = 25\nGRACE_END = 28\npaid = int(input("Amount paid: "))\nday = int(input("Day: "))\n',
-        solution: 'SHARE = 30000\nPAY_DAY = 25\nGRACE_END = 28\npaid = int(input("Amount paid: "))\nday = int(input("Day: "))\nif day <= PAY_DAY:\n    fee = 0\nelif day <= GRACE_END:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nowed = SHARE + fee - paid\nif owed <= 0:\n    print("All settled")\nelse:\n    print(f"Still owed: {owed:,}")\n',
+        prompt: 'Run the full checker for 300 paid on the 20th. It should say All settled',
+        starter: 'SHARE = 300\nPAY_DAY = 25\nGRACE_END = 28\npaid = int(input("Amount paid: "))\nday = int(input("Day: "))\n',
+        solution: 'SHARE = 300\nPAY_DAY = 25\nGRACE_END = 28\npaid = int(input("Amount paid: "))\nday = int(input("Day: "))\nif day <= PAY_DAY:\n    fee = 0\nelif day <= GRACE_END:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nowed = SHARE + fee - paid\nif owed <= 0:\n    print("All settled")\nelse:\n    print(f"Still owed: {owed:,}")\n',
         hint: 'The fee chain, then the owed check.',
-        stdin: ['30000', '20'],
+        stdin: ['300', '20'],
         checks: [{ message: 'Print All settled', outputIncludes: 'All settled' }],
       },
       {
@@ -91,17 +91,17 @@ const lesson: OriginalLesson = {
         prompt: 'What does the checker say?',
         groups: ['All settled', 'Still owed'],
         items: [
-          { text: '30,000 on the 20th', group: 0 },
-          { text: '30,000 on the 27th', group: 1 },
-          { text: '31,500 on the 27th', group: 0 },
-          { text: '30,000 on the 29th', group: 1 },
+          { text: '300 on the 20th', group: 0 },
+          { text: '300 on the 27th', group: 1 },
+          { text: '315 on the 27th', group: 0 },
+          { text: '300 on the 29th', group: 1 },
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Which line gives the wrong amount owed?',
         language: 'python',
-        lines: ['fee = 1500', 'paid = 30000', 'owed = SHARE - fee - paid'],
+        lines: ['fee = 15', 'paid = 300', 'owed = SHARE - fee - paid'],
         bug: 2,
         fix: 'owed = SHARE + fee - paid',
         explanation: 'The fee is added to what they owe, not taken away.',
@@ -138,8 +138,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'SHARE = 30000, fee = 3000, paid = 30000. What is owed?',
-        answers: ['3000', '3,000'],
+        prompt: 'SHARE = 300, fee = 30, paid = 300. What is owed?',
+        answers: ['30', '$30'],
         placeholder: 'A number',
       },
     ],

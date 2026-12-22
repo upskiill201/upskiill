@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'Let\'s add week too. More features, better model.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, always add everything.', why: 'Irrelevant features can mislead. Chapter 8 shows how.' },
           { text: 'Week is a leak.', why: 'It\'s known in advance. It\'s just unlikely to help here.' },

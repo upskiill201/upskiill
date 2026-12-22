@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The test plan',
       beats: [
-        { speaker: 'narrator', text: 'Ada writes a table: day, on leave, expected fee. Day 24: 0. Day 25: 0. Day 26: 1500. Day 28: 1500. Day 29: 3000. On leave, day 30: 0.' },
-        { speaker: 'narrator', text: 'She runs each one. Day 28 gives 3000. Her code says day < 28 where the whiteboard says "to the 28th".' },
+        { speaker: 'narrator', text: 'Ada writes a table: day, on leave, expected fee. Day 24: 0. Day 25: 0. Day 26: 15. Day 28: 15. Day 29: 30. On leave, day 30: 0.' },
+        { speaker: 'narrator', text: 'She runs each one. Day 28 gives 30. Her code says day < 28 where the whiteboard says "to the 28th".' },
         { speaker: 'arjun', text: '(on the call) That\'s why you test the edges. The middle of a rule is almost never where the bug is.' },
       ],
       choice: {
@@ -43,8 +43,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Find the edge bug',
       caption: 'Change day to 25, 26, 28 and 29. Which one disagrees with the whiteboard?',
-      code: 'SHARE = 30000\nday = 28\n\nif day <= 25:\n    fee = 0\nelif day < 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\n\nprint(f"Day {day}: fee {fee}")\n',
-      challenge: 'Fix the bug so day 28 gives 1500.',
+      code: 'SHARE = 300\nday = 28\n\nif day <= 25:\n    fee = 0\nelif day < 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\n\nprint(f"Day {day}: fee {fee}")\n',
+      challenge: 'Fix the bug so day 28 gives 15.',
     },
   ],
   apply: {
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Rule: "26th to the 28th: ₦1,500". Which pair of tests checks the end of that rule?',
+        prompt: 'Rule: "26th to the 28th: $15". Which pair of tests checks the end of that rule?',
         options: [
           { text: 'Day 26 and day 27', why: 'That\'s the start, and the middle.' },
           { text: 'Day 28 and day 29' },
@@ -62,12 +62,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Fix the edge bug so day 28 prints Fee: 1500',
-        starter: 'SHARE = 30000\nday = 28\nif day <= 25:\n    fee = 0\nelif day < 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
-        solution: 'SHARE = 30000\nday = 28\nif day <= 25:\n    fee = 0\nelif day <= 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
+        prompt: 'Fix the edge bug so day 28 prints Fee: 15',
+        starter: 'SHARE = 300\nday = 28\nif day <= 25:\n    fee = 0\nelif day < 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
+        solution: 'SHARE = 300\nday = 28\nif day <= 25:\n    fee = 0\nelif day <= 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
         hint: '"To the 28th" includes the 28th: <=.',
         checks: [
-          { message: 'Print Fee: 1500', outputEquals: 'Fee: 1500' },
+          { message: 'Print Fee: 15', outputEquals: 'Fee: 15' },
           { message: 'Use <= 28', codeIncludes: '<= 28' },
         ],
       },
@@ -84,28 +84,28 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Test the fee for day 29 with the fixed rules and print Fee: 3000',
-        starter: 'SHARE = 30000\nday = 29\n',
-        solution: 'SHARE = 30000\nday = 29\nif day <= 25:\n    fee = 0\nelif day <= 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
+        prompt: 'Test the fee for day 29 with the fixed rules and print Fee: 30',
+        starter: 'SHARE = 300\nday = 29\n',
+        solution: 'SHARE = 300\nday = 29\nif day <= 25:\n    fee = 0\nelif day <= 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
         hint: 'Same chain, day 29.',
-        checks: [{ message: 'Print Fee: 3000', outputEquals: 'Fee: 3000' }],
+        checks: [{ message: 'Print Fee: 30', outputEquals: 'Fee: 30' }],
       },
       {
         kind: 'matchPairs',
         prompt: 'Match the test day to the expected fee.',
         pairs: [
           ['Day 25', '0'],
-          ['Day 26', '1500'],
-          ['Day 28', '1500 too'],
-          ['Day 29', '3000'],
+          ['Day 26', '15'],
+          ['Day 28', '15 too'],
+          ['Day 29', '30'],
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Which line in Ada\'s test plan is wrong, according to the whiteboard?',
-        lines: ['Day 25, not on leave: fee 0', 'Day 28, not on leave: fee 3000', 'Day 30, on leave: fee 0'],
+        lines: ['Day 25, not on leave: fee 0', 'Day 28, not on leave: fee 30', 'Day 30, on leave: fee 0'],
         bug: 1,
-        fix: 'Day 28, not on leave: fee 1500',
+        fix: 'Day 28, not on leave: fee 15',
         explanation: '"From the 26th to the 28th" includes the 28th. A wrong expected value makes a test useless.',
       },
       {

@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The manager',
       caption: 'Ola joins.',
-      code: 'SHARE = 30000\nmembers = ["Ada", "Tunde", "Bisi", "Kemi", "Ngozi", "Yusuf",\n           "Ifeoma", "Segun", "Amaka", "Dayo", "Tobi", "Chika"]\n\naction = input("join or leave: ").strip().lower()\nname = input("Name: ").strip().title()\n\nif action == "join":\n    if name in members:\n        print(f"{name} is already a member")\n    else:\n        members.append(name)\nelif action == "leave":\n    if name in members:\n        members.remove(name)\n    else:\n        print(f"{name} is not a member")\nelse:\n    print("Type join or leave")\n\nprint(f"Members: {len(members)}")\nprint(f"Pot: {len(members) * SHARE:,}")\n',
+      code: 'SHARE = 300\nmembers = ["Ada", "Timur", "Beth", "Kira", "Naomi", "Yusuf",\n           "Ivanna", "Soren", "Alina", "Drew", "Toby", "Chris"]\n\naction = input("join or leave: ").strip().lower()\nname = input("Name: ").strip().title()\n\nif action == "join":\n    if name in members:\n        print(f"{name} is already a member")\n    else:\n        members.append(name)\nelif action == "leave":\n    if name in members:\n        members.remove(name)\n    else:\n        print(f"{name} is not a member")\nelse:\n    print("Type join or leave")\n\nprint(f"Members: {len(members)}")\nprint(f"Pot: {len(members) * SHARE:,}")\n',
       stdin: ['join', ' ola'],
       challenge: 'Run it again with leave and yusuf.',
     },
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'If action is "join", append name. Then print len(members)',
-        starter: 'members = ["Ada", "Tunde", "Bisi"]\naction = input("Action: ")\nname = input("Name: ")\n',
-        solution: 'members = ["Ada", "Tunde", "Bisi"]\naction = input("Action: ")\nname = input("Name: ")\nif action == "join":\n    members.append(name)\nprint(len(members))\n',
+        starter: 'members = ["Ada", "Timur", "Beth"]\naction = input("Action: ")\nname = input("Name: ")\n',
+        solution: 'members = ["Ada", "Timur", "Beth"]\naction = input("Action: ")\nname = input("Name: ")\nif action == "join":\n    members.append(name)\nprint(len(members))\n',
         hint: 'if action == "join":',
         stdin: ['join', 'Ola'],
         checks: [
@@ -69,12 +69,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'If action is "leave" and name is a member, remove them. Then print the list',
-        starter: 'members = ["Ada", "Tunde", "Yusuf"]\naction = input("Action: ")\nname = input("Name: ")\n',
-        solution: 'members = ["Ada", "Tunde", "Yusuf"]\naction = input("Action: ")\nname = input("Name: ")\nif action == "leave" and name in members:\n    members.remove(name)\nprint(members)\n',
+        starter: 'members = ["Ada", "Timur", "Yusuf"]\naction = input("Action: ")\nname = input("Name: ")\n',
+        solution: 'members = ["Ada", "Timur", "Yusuf"]\naction = input("Action: ")\nname = input("Name: ")\nif action == "leave" and name in members:\n    members.remove(name)\nprint(members)\n',
         hint: 'if action == "leave" and name in members:',
         stdin: ['leave', 'Yusuf'],
         checks: [
-          { message: "Print ['Ada', 'Tunde']", outputIncludes: "['Ada', 'Tunde']" },
+          { message: "Print ['Ada', 'Timur']", outputIncludes: "['Ada', 'Timur']" },
           { message: 'Yusuf is gone', expr: '"Yusuf" not in members' },
         ],
       },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Typing leave and Femi crashes it. Which line?',
+        prompt: 'Typing leave and Finn crashes it. Which line?',
         language: 'python',
         lines: ['if action == "leave":', '    members.remove(name)', 'print(members)'],
         bug: 1,
@@ -105,20 +105,20 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'members = ["Ada", "Tunde"]. What does the manager do?',
+        prompt: 'members = ["Ada", "Timur"]. What does the manager do?',
         groups: ['Changes the list', 'Prints a message only'],
         items: [
           { text: 'join, Ola', group: 0 },
           { text: 'join, Ada', group: 1 },
-          { text: 'leave, Tunde', group: 0 },
-          { text: 'leave, Femi', group: 1 },
+          { text: 'leave, Timur', group: 0 },
+          { text: 'leave, Finn', group: 1 },
         ],
       },
       {
         kind: 'writeCode',
         prompt: 'Clean the name with .strip().title(), append it, and print the last member',
-        starter: 'members = ["Ada", "Tunde"]\nname = input("Name: ")\n',
-        solution: 'members = ["Ada", "Tunde"]\nname = input("Name: ").strip().title()\nmembers.append(name)\nprint(members[-1])\n',
+        starter: 'members = ["Ada", "Timur"]\nname = input("Name: ")\n',
+        solution: 'members = ["Ada", "Timur"]\nname = input("Name: ").strip().title()\nmembers.append(name)\nprint(members[-1])\n',
         hint: 'input("Name: ").strip().title()',
         stdin: ['  ola '],
         checks: [

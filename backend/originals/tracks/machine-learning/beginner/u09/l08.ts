@@ -7,7 +7,7 @@ const DEPTH = (d: number) => `tree = DecisionTreeClassifier(max_depth=${d}, rand
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Tuning one setting',
-  summary: 'Choosing a setting like depth is called tuning. With cross-validation, each depth gets 11 weeks of evidence instead of two. Five beliefs about tuning, and the depth Chidi should have picked.',
+  summary: 'Choosing a setting like depth is called tuning. With cross-validation, each depth gets 11 weeks of evidence instead of two. Five beliefs about tuning, and the depth Cyrus should have picked.',
   minutes: 12,
   outcomes: [
     'Tune a setting with cross-validation',
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
         {
           text: 'You should tune on week 12 to get the best final model.',
           isFact: false,
-          explain: 'Myth. Then week 12 isn\'t a test any more. Chidi tries it in lesson 16.',
+          explain: 'Myth. Then week 12 isn\'t a test any more. Cyrus tries it in lesson 16.',
         },
       ],
     },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'Fine, depth 5. Now the tree is tuned, it beats logistic regression, right?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Still no: 601 minutes a week against v0.8\'s 578. Tuning made it the best tree, not the best model.' },
           { text: 'Yes, tuned always wins.', why: 'The numbers say otherwise.' },

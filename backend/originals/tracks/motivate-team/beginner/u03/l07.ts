@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 1: Progress is the big one</h3><p>Bisi's seven clinics in a day. Chidi's caching working. Small wins on work that matters made more of a difference to people's inner work life than anything else in the diaries.</p><h3>Card 2: Catalysts help the work</h3><p>Clear goals, autonomy, resources, enough time, help with problems, learning from failure. Getting Chidi a Kaduna clinic was a catalyst.</p><h3>Card 3: Inhibitors block it</h3><p>The opposite: unclear goals, a crashing ticket system, no time, constant interruptions. Wednesday's flatness? IT went down for three hours.</p>",
+      html: "<h3>Card 1: Progress is the big one</h3><p>Beth's seven clinics in a day. Cyrus's caching working. Small wins on work that matters made more of a difference to people's inner work life than anything else in the diaries.</p><h3>Card 2: Catalysts help the work</h3><p>Clear goals, autonomy, resources, enough time, help with problems, learning from failure. Getting Cyrus a Albany clinic was a catalyst.</p><h3>Card 3: Inhibitors block it</h3><p>The opposite: unclear goals, a crashing ticket system, no time, constant interruptions. Wednesday's flatness? IT went down for three hours.</p>",
     },
     {
       kind: 'text',
-      html: "<h3>Card 4: Nourishers help the person</h3><p>Respect, encouragement, emotional support, recognition, friendship. Bisi writing \"MY CLINICS\" and the team cheering.</p><h3>Card 5: Toxins hurt the person</h3><p>Disrespect, discouragement, ignoring emotions, conflict. One sarcastic comment in a meeting can poison a whole afternoon.</p><h3>Card 6: The leader's daily job</h3><p>Amabile and Kramer's advice for managers is simple: every day, ask what you can do to help your team make progress, add catalysts and nourishers, and remove inhibitors and toxins.</p>",
+      html: "<h3>Card 4: Nourishers help the person</h3><p>Respect, encouragement, emotional support, recognition, friendship. Beth writing \"MY CLINICS\" and the team cheering.</p><h3>Card 5: Toxins hurt the person</h3><p>Disrespect, discouragement, ignoring emotions, conflict. One sarcastic comment in a meeting can poison a whole afternoon.</p><h3>Card 6: The leader's daily job</h3><p>Amabile and Kramer's advice for managers is simple: every day, ask what you can do to help your team make progress, add catalysts and nourishers, and remove inhibitors and toxins.</p>",
     },
     {
       kind: 'check',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What did Amabile and Kramer call the main driver of good workdays?',
         options: [
-          { text: 'The pizza principle', why: 'Folake would like that.' },
+          { text: 'The pizza principle', why: 'Freya would like that.' },
           { text: 'The progress principle' },
           { text: 'The bonus principle', why: 'Not money.' },
         ],
@@ -55,9 +55,9 @@ const lesson: OriginalLesson = {
         prompt: 'Catalyst, inhibitor or nourisher?',
         groups: ['Catalyst', 'Inhibitor', 'Nourisher'],
         items: [
-          { text: 'A Kaduna test clinic for Chidi', group: 0 },
+          { text: 'A Albany test clinic for Cyrus', group: 0 },
           { text: 'IT down for three hours', group: 1 },
-          { text: 'The team cheering Bisi', group: 2 },
+          { text: 'The team cheering Beth', group: 2 },
           { text: 'A clear goal', group: 0 },
           { text: 'Constant interruptions', group: 1 },
           { text: 'Encouragement on a hard day', group: 2 },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         message: 'Wednesday was rubbish. The ticket system died and I got nothing done.',
         prompt: 'Miracle\'s best reply?',
         options: [
-          { text: 'That\'s an inhibitor, and it\'s on me to chase. I\'ll ask IT what failed. Tomorrow, want to start with Dr Bello\'s follow-up? An easy win.' },
+          { text: 'That\'s an inhibitor, and it\'s on me to chase. I\'ll ask IT what failed. Tomorrow, want to start with Dr Bruno\'s follow-up? An easy win.' },
           { text: 'Everyone had the same problem.', why: 'True, and it doesn\'t help.' },
           { text: 'You should have found other work.', why: 'Blames him for an inhibitor.' },
         ],

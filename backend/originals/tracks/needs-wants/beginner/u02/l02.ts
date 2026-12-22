@@ -17,10 +17,10 @@ const lesson: OriginalLesson = {
       title: 'Testing Ada\'s rides',
       steps: [
         { title: '1. How often do I truly need it?', body: 'Not "how often do I use it", but "how often would things go wrong without it?" Ada: late nights after 9 p.m. (about 6 a month) and heavy rain (about 4). Ten rides, not thirty.' },
-        { title: '2. What\'s the basic alternative?', body: 'For the other 20 trips: the bus and keke. Slower and more crowded, but safe in daylight and dry weather.' },
+        { title: '2. What\'s the basic alternative?', body: 'For the other 20 trips: the bus and rideshare. Slower and more crowded, but safe in daylight and dry weather.' },
         { title: '3. What happens if I use the alternative?', body: 'About 25 minutes longer each way. She can listen to design podcasts. Nothing breaks.' },
         { title: '4. How much joy does the upgrade bring?', body: 'Some, on bad days. On ordinary sunny mornings, honestly, not much: she\'s on her phone either way.' },
-        { title: 'Put it together', body: 'Rides on 10 trips (late nights and rain), bus on the rest. Transport goes from ₦75,000 to about ₦55,000. The "need part" of the upgrade stays; the rest goes.' },
+        { title: 'Put it together', body: 'Rides on 10 trips (late nights and rain), bus on the rest. Transport goes from $750 to about $550. The "need part" of the upgrade stays; the rest goes.' },
       ],
     },
     {
@@ -45,8 +45,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Transport goes from ₦75,000 to about ₦55,000. How much is saved?',
-        answers: ['20000', '20,000', '₦20,000', '₦20000'],
+        prompt: 'Transport goes from $750 to about $550. How much is saved?',
+        answers: ['200', '$200'],
         placeholder: 'A number',
       },
       {
@@ -77,8 +77,8 @@ const lesson: OriginalLesson = {
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Time doesn\'t matter.', why: 'Time matters. The question is what it\'s worth.' },
-          { text: 'True. Is that worth ₦1,000 a trip to you on an ordinary morning? Podcasts on the bus might make the 25 minutes useful.' },
-          { text: 'Then ride every day.', why: 'Then the ₦130,000 gap stays.' },
+          { text: 'True. Is that worth $10 a trip to you on an ordinary morning? Podcasts on the bus might make the 25 minutes useful.' },
+          { text: 'Then ride every day.', why: 'Then the $1,300 gap stays.' },
         ],
         answer: 1,
       },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         prompt: 'Apply the four questions to food. Match each answer.',
         pairs: [
           ['Truly need delivery', 'After 10 p.m. work nights'],
-          ['Basic alternative', 'Cooking with Ngozi'],
+          ['Basic alternative', 'Cooking with Naomi'],
           ['What happens', '30 minutes cooking'],
           ['Joy', 'High on Fridays, low on Mondays'],
         ],
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Safety is never a want',
     summary: 'If the basic alternative isn\'t safe, the upgrade is a need. Late-night travel, unsafe neighbourhoods, health conditions: these are good reasons to pay more. The four questions never ask you to trade safety for savings.',
   },
-  notes: 'Ada transport (fictional): 10 needed rides; transport 75,000 → ~55,000 in Ch2 (further to 45,000 by Ch5 with trades). Ride vs bus difference ~₦1,000/trip.',
+  notes: 'Ada transport (fictional): 10 needed rides; transport 75,000 → ~55,000 in Ch2 (further to 45,000 by Ch5 with trades). Ride vs bus difference ~$10/trip.',
 };
 
 export default lesson;

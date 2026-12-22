@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the late-fee month',
-  summary: 'The first month of the late-fee rule. Two people pay late, the tracker adds 5% to each, and the summary reads ₦333,000 collected. Quick check before the payout calculator.',
+  summary: 'The first month of the late-fee rule. Two people pay late, the tracker adds 5% to each, and the summary reads $3,330 collected. Quick check before the payout calculator.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Keep running totals, percentages and averages', 'Format money for people to read'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The 28th',
       beats: [
-        { speaker: 'narrator', text: 'Tunde and one other member pay on the 27th, two days late. The tracker adds ₦1,500 to each.' },
-        { speaker: 'narrator', text: 'Ada\'s summary: "Collected: ₦333,000. Late fees: ₦3,000." Tunde pays the fee, grumbling, and is on time the next month.' },
+        { speaker: 'narrator', text: 'Timur and one other member pay on the 27th, two days late. The tracker adds $15 to each.' },
+        { speaker: 'narrator', text: 'Ada\'s summary: "Collected: $3,330. Late fees: $30." Timur pays the fee, grumbling, and is on time the next month.' },
       ],
     },
   ],
@@ -23,12 +23,12 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Start collected_kobo at 0 and add three shares of 3000000 with +=. Print the total',
+        prompt: 'Start collected_cents at 0 and add three shares of 30000 with +=. Print the total',
         starter: '',
-        solution: 'collected_kobo = 0\ncollected_kobo += 3000000\ncollected_kobo += 3000000\ncollected_kobo += 3000000\nprint(collected_kobo)\n',
-        hint: 'collected_kobo = 0, then += three times.',
+        solution: 'collected_cents = 0\ncollected_cents += 30000\ncollected_cents += 30000\ncollected_cents += 30000\nprint(collected_cents)\n',
+        hint: 'collected_cents = 0, then += three times.',
         checks: [
-          { message: 'Print 9000000', outputEquals: '9000000' },
+          { message: 'Print 90000', outputEquals: '90000' },
           { message: 'Use +=', codeIncludes: '+=' },
         ],
       },
@@ -36,22 +36,22 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print(f"{333000:,}")',
+        code: 'print(f"{3330:,}")',
         language: 'python',
         options: [
-          { text: '333,000' },
-          { text: '333000', why: ':, adds commas.' },
-          { text: '333.000', why: 'Python uses commas, not dots, for thousands.' },
+          { text: '3,330' },
+          { text: '3330', why: ':, adds commas.' },
+          { text: '3.330', why: 'Python uses commas, not dots, for thousands.' },
         ],
         answer: 0,
       },
       {
         kind: 'writeCode',
-        prompt: 'Work out a 5% late fee on 3000000 kobo, and print it in naira',
-        starter: 'SHARE_KOBO = 3000000\nLATE_FEE_PERCENT = 5\n',
-        solution: 'SHARE_KOBO = 3000000\nLATE_FEE_PERCENT = 5\nfee_kobo = SHARE_KOBO * LATE_FEE_PERCENT // 100\nprint(fee_kobo // 100)\n',
-        hint: 'Fee in kobo, then // 100 for naira.',
-        checks: [{ message: 'Print 1500', outputEquals: '1500' }],
+        prompt: 'Work out a 5% late fee on 30000 cents, and print it in dollars',
+        starter: 'SHARE_CENTS = 30000\nLATE_FEE_PERCENT = 5\n',
+        solution: 'SHARE_CENTS = 30000\nLATE_FEE_PERCENT = 5\nfee_cents = SHARE_CENTS * LATE_FEE_PERCENT // 100\nprint(fee_cents // 100)\n',
+        hint: 'Fee in cents, then // 100 for dollars.',
+        checks: [{ message: 'Print 15', outputEquals: '15' }],
       },
       {
         kind: 'matchPairs',
@@ -66,9 +66,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line wipes out the running total?',
         language: 'python',
-        lines: ['late_fees = 0', 'late_fees += 1500', 'late_fees = 1500', 'print(late_fees)'],
+        lines: ['late_fees = 0', 'late_fees += 15', 'late_fees = 15', 'print(late_fees)'],
         bug: 2,
-        fix: 'late_fees += 1500',
+        fix: 'late_fees += 15',
         explanation: '= replaces the total. += adds to it.',
       },
       {
@@ -92,9 +92,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Show the collected total as ₦333,000.',
+        prompt: 'Show the collected total as $3,330.',
         language: 'python',
-        template: 'print(f"₦{collected_kobo // 100[[1]]}")',
+        template: 'print(f"${collected_cents // 100[[1]]}")',
         blanks: [[':,']],
         distractors: [':.2', ','],
       },
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Order the late-fee program.',
         language: 'python',
-        lines: ['SHARE_KOBO = 3000000', 'LATE_FEE_PERCENT = 5', 'fee_kobo = SHARE_KOBO * LATE_FEE_PERCENT // 100', 'owed_kobo = SHARE_KOBO + fee_kobo', 'print(f"₦{owed_kobo // 100:,}")'],
+        lines: ['SHARE_CENTS = 30000', 'LATE_FEE_PERCENT = 5', 'fee_cents = SHARE_CENTS * LATE_FEE_PERCENT // 100', 'owed_cents = SHARE_CENTS + fee_cents', 'print(f"${owed_cents // 100:,}")'],
       },
       {
         kind: 'typeAnswer',
@@ -135,10 +135,10 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Tunde was on time the month after paying a late fee. Why do small, clear rules change behaviour?',
+    prompt: 'Timur was on time the month after paying a late fee. Why do small, clear rules change behaviour?',
     starters: ['Small rules work because...', 'I changed when...'],
   },
-  notes: 'Checkpoint for Chapter 3 lessons 11-14. Collected 11 x 30000 + 2 x 1500 = 333000. 3000000 * 5 // 100 = 150000 kobo = 1500 naira; 1500 / 4 = 375.0.',
+  notes: 'Checkpoint for Chapter 3 lessons 11-14. Collected 11 x 30000 + 2 x 1500 = 333000. 3000000 * 5 // 100 = 150000 cents = 1500 dollars; 1500 / 4 = 375.0.',
 };
 
 export default lesson;

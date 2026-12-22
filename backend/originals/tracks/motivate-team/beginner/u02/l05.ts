@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: my clinics',
-  summary: 'Week 2, Thursday. Something has changed on the whiteboard. The ticket counts are gone. In their place, five columns, one per person, with clinic names. Bisi wrote "MY CLINICS" at the top of hers. Quick check.',
+  summary: 'Week 2, Thursday. Something has changed on the whiteboard. The ticket counts are gone. In their place, five columns, one per person, with clinic names. Beth wrote "MY CLINICS" at the top of hers. Quick check.',
   minutes: 11,
   milestone: 'CHECKPOINT',
   outcomes: ['Use purpose and job-design tools without notes', 'Connect them to Chapter 1'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week 2, Thursday, 4:00 p.m.',
       beats: [
-        { speaker: 'bisi', text: 'My clinics. Twelve. I know every nurse\'s name. Ikorodu is my favourite, don\'t tell the others.' },
-        { speaker: 'halima', text: 'I took the Kano clinics. I speak Hausa. Two of them called me today just to say hello.' },
+        { speaker: 'bisi', text: 'My clinics. Twelve. I know every nurse\'s name. Quincy is my favourite, don\'t tell the others.' },
+        { speaker: 'halima', text: 'I took the Iowa clinics. I speak Spanish. Two of them called me today just to say hello.' },
         { speaker: 'chidi', text: '(not looking up) The northern 40 are mine. I found out why they drop off. It\'s the power cuts.' },
       ],
     },
@@ -42,11 +42,11 @@ const lesson: OriginalLesson = {
         prompt: 'Which job feature is it?',
         groups: ['Task identity', 'Task significance', 'Autonomy'],
         items: [
-          { text: 'Bisi\'s 12 clinics', group: 0 },
-          { text: 'Nurse Adaeze\'s thank-you', group: 1 },
-          { text: 'Chidi investigating his own way', group: 2 },
-          { text: 'Halima\'s Kano clinics', group: 0 },
-          { text: 'Mrs Lawal\'s two-hour result', group: 1 },
+          { text: 'Beth\'s 12 clinics', group: 0 },
+          { text: 'Nurse Adriana\'s thank-you', group: 1 },
+          { text: 'Cyrus investigating his own way', group: 2 },
+          { text: 'Yasmin\'s Iowa clinics', group: 0 },
+          { text: 'Mrs Lang\'s two-hour result', group: 1 },
           { text: 'Choosing how to onboard', group: 2 },
         ],
       },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Good. Back to the queue.', why: 'He just found his challenge. Feed it.' },
-          { text: 'I\'ll tell the developers.', why: 'Let Chidi own it, with help.' },
+          { text: 'I\'ll tell the developers.', why: 'Let Cyrus own it, with help.' },
           { text: 'Nobody has figured that out in a year. What would you need to fix it?' },
         ],
         answer: 2,
@@ -82,9 +82,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s Friday plan. Which line breaks Chapter 2?',
         lines: [
-          'Monday: a new clinic story from Halima\'s Kano clinics.',
+          'Monday: a new clinic story from Yasmin\'s Iowa clinics.',
           'Put the ticket counts back up, next to the clinic names.',
-          'Ask Chidi what he needs for the power-cut fix.',
+          'Ask Cyrus what he needs for the power-cut fix.',
         ],
         bug: 1,
         fix: 'Add each clinic\'s status: live, stuck or happy.',
@@ -101,9 +101,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is Halima taking the Kano clinics a big deal?',
+        prompt: 'Why is Yasmin taking the Iowa clinics a big deal?',
         options: [
-          { text: 'Kano is easy', why: 'It\'s about her strengths.' },
+          { text: 'Iowa is easy', why: 'It\'s about her strengths.' },
           { text: 'It uses what makes her different, which builds belonging' },
           { text: 'Nobody else wanted them', why: 'She chose them.' },
         ],
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build what Bisi wrote.',
+        prompt: 'Build what Beth wrote.',
         tiles: ['MY', 'CLINICS'],
         distractors: ['TICKETS'],
       },

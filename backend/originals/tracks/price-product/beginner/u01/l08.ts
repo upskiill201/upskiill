@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Two kinds of cost',
-      html: '<p><strong>Variable costs</strong> come with every bag: Mama Rose 1,000, bag and tag 50, Mobile Money 30. Total <strong>1,080 FCFA a bag</strong>.</p><p><strong>Fixed costs</strong> stay the same whatever happens: bike repairs and phone data, about <strong>3,600 FCFA a month</strong>.</p><p>Each bag sold at 1,500 leaves 1,500 − 1,080 = <strong>420 FCFA</strong> to pay the fixed costs. That\'s the bag\'s <em>contribution</em>.</p><p><strong>Break-even</strong>: fixed costs ÷ contribution = 3,600 ÷ 420 ≈ 8.6. So WashDay needs <strong>9 bags a month</strong> before it earns a single franc for Clinton.</p><p><strong>A target</strong>: Clinton wants WashDay to pay him 30,000 FCFA a month. Add that to the fixed costs: (3,600 + 30,000) ÷ 420 = <strong>80 bags a month</strong>. That\'s 20 every weekend, and Mama Rose can only wash 25 on a Saturday.</p><p>Break-even tells you the minimum. The target tells you whether the price and your capacity can get you where you want to go.</p>',
+      html: '<p><strong>Variable costs</strong> come with every bag: Mama Rose 10, bag and tag $0.50, mobile payment $0.30. Total <strong>$10.80 a bag</strong>.</p><p><strong>Fixed costs</strong> stay the same whatever happens: bike repairs and phone data, about <strong>$36 a month</strong>.</p><p>Each bag sold at 15 leaves 15 − 10.80 = <strong>$4.20</strong> to pay the fixed costs. That\'s the bag\'s <em>contribution</em>.</p><p><strong>Break-even</strong>: fixed costs ÷ contribution = 36 ÷ 4.20 ≈ 8.6. So WashDay needs <strong>9 bags a month</strong> before it earns a single dollar for Clinton.</p><p><strong>A target</strong>: Clinton wants WashDay to pay him $300 a month. Add that to the fixed costs: (36 + 300) ÷ 4.20 = <strong>80 bags a month</strong>. That\'s 20 every weekend, and Mama Rose can only wash 25 on a Saturday.</p><p>Break-even tells you the minimum. The target tells you whether the price and your capacity can get you where you want to go.</p>',
     },
     {
       kind: 'callout',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
         prompt: 'Fixed or variable cost?',
         groups: ['Fixed', 'Variable'],
         items: [
-          { text: 'Mama Rose\'s 1,000 a bag', group: 1 },
+          { text: 'Mama Rose\'s 10 a bag', group: 1 },
           { text: 'Monthly phone data', group: 0 },
           { text: 'Bag and name tag', group: 1 },
           { text: 'Bike repairs each month', group: 0 },
@@ -39,17 +39,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Price 1,500, variable cost 1,080. What is the contribution per bag, in FCFA?',
-        answers: ['420'],
+        prompt: 'Price 15, variable cost $10.80. What is the contribution per bag, in dollars?',
+        answers: ['4.20', '4.2', '$4.20'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Fixed costs 3,600 ÷ contribution 420 ≈ 8.6. How many bags a month to break even?',
+        prompt: 'Fixed costs 36 ÷ contribution 4.20 ≈ 8.6. How many bags a month to break even?',
         options: [
           { text: '9 bags (you can\'t sell part of a bag)' },
-          { text: '8 bags', why: '8 × 420 = 3,360, still short of 3,600.' },
-          { text: '3,600 bags', why: 'Divide by the contribution per bag.' },
+          { text: '8 bags', why: '8 × 4.20 = 33.60, still short of 36.' },
+          { text: '36 bags', why: 'Divide by the contribution per bag.' },
         ],
         answer: 0,
       },
@@ -70,14 +70,14 @@ const lesson: OriginalLesson = {
         prompt: "David's best reply?",
         options: [
           { text: 'Yes, rich after 9.', why: 'Break-even means zero profit, not riches.' },
-          { text: 'After 9 bags you\'ve covered the fixed costs. Every bag after that earns 420. To earn 30,000, you need 80 bags a month.' },
+          { text: 'After 9 bags you\'ve covered the fixed costs. Every bag after that earns $4.20. To earn $300, you need 80 bags a month.' },
           { text: 'You never break even.', why: 'He breaks even at 9 bags a month.' },
         ],
         answer: 1,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'To earn 30,000 a month: (3,600 + 30,000) ÷ 420. How many bags a month?',
+        prompt: 'To earn $300 a month: (36 + 300) ÷ 4.20. How many bags a month?',
         answers: ['80'],
         placeholder: 'A number',
       },
@@ -102,13 +102,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of this break-even sum is wrong?',
         lines: [
-          'Variable cost per bag: 1,080.',
-          'Contribution: 1,500 − 1,080 = 420.',
-          'Break-even: 3,600 ÷ 1,500 = 2.4 bags.',
+          'Variable cost per bag: $10.80.',
+          'Contribution: 15 − 10.80 = 4.20.',
+          'Break-even: 36 ÷ 15 = 2.4 bags.',
           'Round up to whole bags.',
         ],
         bug: 2,
-        fix: 'Break-even: 3,600 ÷ 420 ≈ 8.6, so 9 bags.',
+        fix: 'Break-even: 36 ÷ 4.20 ≈ 8.6, so 9 bags.',
         explanation: 'Divide by the contribution, not the price.',
       },
       {
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Price changes move break-even',
-    summary: 'At 1,800 FCFA, contribution jumps to 720 and break-even falls to 5 bags; the 30,000 target needs only about 47 bags. Price changes capacity problems too.',
+    summary: 'At $18, contribution jumps to $7.20 and break-even falls to 5 bags; the $300 target needs only about 47 bags. Price changes capacity problems too.',
   },
   notes: 'Fictional: variable 1,080 (1,000 + 50 + 30); fixed 3,600/month; contribution at 1,500 = 420; break-even 3,600/420 ≈ 8.6 → 9 bags; target (3,600 + 30,000)/420 = 80 bags. At 1,800: contribution 720, break-even 5, target ≈ 46.7 → 47.',
 };

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Lists hold many things',
-  summary: 'Ada\'s tracker has member1 = "Ada", member2 = "Tunde"... all the way to member11. Then Chika joins and she needs a twelfth variable. Arjun: "You need one box that holds many things."',
+  summary: 'Ada\'s tracker has member1 = "Ada", member2 = "Timur"... all the way to member11. Then Chris joins and she needs a twelfth variable. Arjun: "You need one box that holds many things."',
   minutes: 11,
   outcomes: [
     'Make a list with square brackets',
@@ -16,16 +16,16 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'member12',
       beats: [
-        { speaker: 'narrator', text: 'Ada\'s file has eleven lines: member1 = "Ada", member2 = "Tunde", and so on. Chika joins. Ada types member12 = "Chika" and sighs.' },
+        { speaker: 'narrator', text: 'Ada\'s file has eleven lines: member1 = "Ada", member2 = "Timur", and so on. Chris joins. Ada types member12 = "Chris" and sighs.' },
         { speaker: 'arjun', text: '(on the call) What happens when you want to print everyone? Eleven prints? Twelve? Put them in a list.' },
-        { speaker: 'ada', text: 'members = ["Ada", "Tunde", "Bisi", ...]' },
+        { speaker: 'ada', text: 'members = ["Ada", "Timur", "Beth", ...]' },
         { speaker: 'arjun', text: 'One name, all the members, in order. When someone joins, the list grows. No new variables.' },
       ],
       choice: {
         prompt: 'How should the tracker store the members?',
         options: [
           {
-            text: 'One list: members = ["Ada", "Tunde", "Bisi", ...].',
+            text: 'One list: members = ["Ada", "Timur", "Beth", ...].',
             outcome: 'Twelve members, one variable. This chapter teaches everything you can do with it.',
             best: true,
           },
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
             outcome: 'Every new member means editing the code in several places. It doesn\'t scale.',
           },
           {
-            text: 'One long string: "Ada, Tunde, Bisi..."',
+            text: 'One long string: "Ada, Timur, Beth..."',
             outcome: 'You can split it, but every change means rebuilding the string. A list is made for this.',
           },
         ],
@@ -42,13 +42,13 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>A <strong>list</strong> holds many values, in order, in one variable. Write it with <strong>square brackets</strong> and commas between the items:</p><p><code>members = ["Ada", "Tunde", "Bisi"]</code></p><p><code>print(members)</code> shows the whole list, brackets and quotes included: <code>[\'Ada\', \'Tunde\', \'Bisi\']</code>. Lists can hold numbers too: <code>payments = [30000, 30000, 15000]</code>. You met one by accident in Chapter 4: <code>.split()</code> gives a list.</p>',
+      html: '<p>A <strong>list</strong> holds many values, in order, in one variable. Write it with <strong>square brackets</strong> and commas between the items:</p><p><code>members = ["Ada", "Timur", "Beth"]</code></p><p><code>print(members)</code> shows the whole list, brackets and quotes included: <code>[\'Ada\', \'Timur\', \'Beth\']</code>. Lists can hold numbers too: <code>payments = [300, 300, 150]</code>. You met one by accident in Chapter 4: <code>.split()</code> gives a list.</p>',
     },
     {
       kind: 'tryIt',
       title: 'The member list',
       caption: 'Twelve members, one variable.',
-      code: 'members = ["Ada", "Tunde", "Bisi", "Kemi", "Ngozi", "Yusuf",\n           "Ifeoma", "Segun", "Amaka", "Dayo", "Tobi", "Chika"]\n\nprint(members)\nprint(type(members))\n',
+      code: 'members = ["Ada", "Timur", "Beth", "Kira", "Naomi", "Yusuf",\n           "Ivanna", "Soren", "Alina", "Drew", "Toby", "Chris"]\n\nprint(members)\nprint(type(members))\n',
       challenge: 'Make a list called payments with three amounts and print it.',
     },
   ],
@@ -59,21 +59,21 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which line makes a list?',
         options: [
-          { text: 'members = ("Ada" "Tunde")', why: 'Lists use square brackets and commas.' },
-          { text: 'members = ["Ada", "Tunde"]' },
-          { text: 'members = "Ada", "Tunde"', why: 'That makes a tuple; a list needs [ ].' },
+          { text: 'members = ("Ada" "Timur")', why: 'Lists use square brackets and commas.' },
+          { text: 'members = ["Ada", "Timur"]' },
+          { text: 'members = "Ada", "Timur"', why: 'That makes a tuple; a list needs [ ].' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
-        prompt: 'Make a list called members with "Ada", "Tunde" and "Bisi", then print it',
+        prompt: 'Make a list called members with "Ada", "Timur" and "Beth", then print it',
         starter: '',
-        solution: 'members = ["Ada", "Tunde", "Bisi"]\nprint(members)\n',
-        hint: 'members = ["Ada", "Tunde", "Bisi"]',
+        solution: 'members = ["Ada", "Timur", "Beth"]\nprint(members)\n',
+        hint: 'members = ["Ada", "Timur", "Beth"]',
         checks: [
-          { message: "Print ['Ada', 'Tunde', 'Bisi']", outputEquals: "['Ada', 'Tunde', 'Bisi']" },
-          { message: 'Make the list', expr: 'members == ["Ada", "Tunde", "Bisi"]' },
+          { message: "Print ['Ada', 'Timur', 'Beth']", outputEquals: "['Ada', 'Timur', 'Beth']" },
+          { message: 'Make the list', expr: 'members == ["Ada", "Timur", "Beth"]' },
         ],
       },
       {
@@ -81,10 +81,10 @@ const lesson: OriginalLesson = {
         prompt: 'A list, or not?',
         groups: ['A list', 'Not a list'],
         items: [
-          { text: '["Ada", "Tunde"]', group: 0 },
-          { text: '"Ada, Tunde"', group: 1 },
-          { text: '[30000, 15000]', group: 0 },
-          { text: '30000', group: 1 },
+          { text: '["Ada", "Timur"]', group: 0 },
+          { text: '"Ada, Timur"', group: 1 },
+          { text: '[300, 150]', group: 0 },
+          { text: '300', group: 1 },
         ],
       },
       {
@@ -102,17 +102,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make a list called payments with 30000, 30000 and 15000, then print it',
+        prompt: 'Make a list called payments with 300, 300 and 150, then print it',
         starter: '',
-        solution: 'payments = [30000, 30000, 15000]\nprint(payments)\n',
+        solution: 'payments = [300, 300, 150]\nprint(payments)\n',
         hint: 'Numbers go in without quotes.',
-        checks: [{ message: 'Print [30000, 30000, 15000]', outputEquals: '[30000, 30000, 15000]' }],
+        checks: [{ message: 'Print [300, 300, 150]', outputEquals: '[300, 300, 150]' }],
       },
       {
         kind: 'findBug',
         prompt: 'Which line is a SyntaxError?',
         language: 'python',
-        lines: ['members = ["Ada", "Tunde"]', 'payments = [30000, 15000]', 'months = ["Jan" "Feb", "Mar"'],
+        lines: ['members = ["Ada", "Timur"]', 'payments = [300, 150]', 'months = ["Jan" "Feb", "Mar"'],
         bug: 2,
         fix: 'months = ["Jan", "Feb", "Mar"]',
         explanation: 'A missing comma (Python glues "Jan" "Feb" into "JanFeb") and a missing closing bracket.',
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'A list of two members.',
         language: 'python',
-        template: 'members = [[1]]"Ada"[[2]] "Tunde"[[3]]',
+        template: 'members = [[1]]"Ada"[[2]] "Timur"[[3]]',
         blanks: [['['], [','], [']']],
         distractors: ['(', ';'],
       },
@@ -162,7 +162,7 @@ const lesson: OriginalLesson = {
     title: 'Lists are everywhere',
     summary: 'A contact list, a playlist, a queue at the bank: most programs are lists of things plus rules for them. You\'re about to write one.',
   },
-  notes: 'Lists (Python tutorial §3.1.3, §5.1). Adjacent string literals concatenate ("Jan" "Feb" == "JanFeb"). "a", "b" without brackets makes a tuple. From Chapter 6 the ajo has 12 members: Ada, Tunde, Bisi, Kemi, Ngozi, Yusuf, Ifeoma, Segun, Amaka, Dayo, Tobi and Chika (newest).',
+  notes: 'Lists (Python tutorial §3.1.3, §5.1). Adjacent string literals concatenate ("Jan" "Feb" == "JanFeb"). "a", "b" without brackets makes a tuple. From Chapter 6 the club has 12 members: Ada, Timur, Beth, Kira, Naomi, Yusuf, Ifeoma, Segun, Amaka, Dayo, Tobi and Chika (newest).',
 };
 
 export default lesson;

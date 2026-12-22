@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'What "small payments" really cost',
-  summary: 'Yaw\'s cousin\'s laptop deal, written two ways: the poster in the shop window, and the same deal written honestly. Same laptop, same numbers. Very different story.',
+  summary: 'Max\'s cousin\'s laptop deal, written two ways: the poster in the shop window, and the same deal written honestly. Same laptop, same numbers. Very different story.',
   minutes: 11,
   outcomes: [
     'Rewrite any instalment offer as a total cost',
@@ -17,15 +17,15 @@ const lesson: OriginalLesson = {
       title: 'The poster vs the truth',
       before: {
         label: 'The shop poster',
-        text: 'TAKE IT HOME TODAY!\nOnly GH₵480 a month\nNo big payment\nEasy approval, any student',
+        text: 'TAKE IT HOME TODAY!\nOnly $480 a month\nNo big payment\nEasy approval, any student',
       },
       after: {
         label: 'The same deal, honestly',
-        text: 'Laptop cash price: GH₵3,500\nYou pay: GH₵480 × 12 months = GH₵5,760\nExtra cost of having it today: GH₵2,260\nThat\'s 65% more than the cash price\nMiss a payment: late fee, and the laptop can be taken back',
+        text: 'Laptop cash price: $3,500\nYou pay: $480 × 12 months = $5,760\nExtra cost of having it today: $2,260\nThat\'s 65% more than the cash price\nMiss a payment: late fee, and the laptop can be taken back',
       },
       notes: [
         'Posters lead with the monthly number because it sounds small. Always multiply it out.',
-        'The extra GH₵2,260 is the price of getting it 16 weeks earlier.',
+        'The extra $2,260 is the price of getting it 16 weeks earlier.',
         'Ask what happens if you miss a payment. With some deals, you lose the laptop and the money already paid.',
         'Paying monthly can make sense when the item is urgent and the total extra is small. Here it\'s neither.',
       ],
@@ -41,8 +41,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Total GH₵5,760 minus cash price GH₵3,500. What\'s the extra?',
-        answers: ['2260', '2,260', 'GH₵2,260', 'GH₵2260'],
+        prompt: 'Total $5,760 minus cash price $3,500. What\'s the extra?',
+        answers: ['2260', '2,260', '$2,260', '$2260'],
         placeholder: 'A number',
       },
       {
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why do posters lead with the monthly price?',
         options: [
           { text: 'Because it\'s the law', why: 'Rules vary, but the choice to lead with it is marketing.' },
-          { text: 'Because the total is cheaper', why: 'The total is GH₵2,260 more.' },
+          { text: 'Because the total is cheaper', why: 'The total is $2,260 more.' },
           { text: 'Because it sounds small, even when the total is large' },
         ],
         answer: 2,
@@ -60,8 +60,8 @@ const lesson: OriginalLesson = {
         prompt: 'Poster words or honest words?',
         groups: ['Poster', 'Honest'],
         items: [
-          { text: '"Only GH₵480 a month"', group: 0 },
-          { text: '"Total: GH₵5,760"', group: 1 },
+          { text: '"Only $480 a month"', group: 0 },
+          { text: '"Total: $5,760"', group: 1 },
           { text: '"Take it home today!"', group: 0 },
           { text: '"Late payment: laptop can be taken back"', group: 1 },
         ],
@@ -77,17 +77,17 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'But you get it 16 weeks earlier! That\'s worth something.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'You\'re right, time is money.', why: 'True in general. GH₵2,260 for 16 weeks is a very high price for it.' },
-          { text: 'It\'s worth something, but not GH₵2,260. Efua\'s old laptop covers me until then.' },
+          { text: 'You\'re right, time is money.', why: 'True in general. $2,260 for 16 weeks is a very high price for it.' },
+          { text: 'It\'s worth something, but not $2,260. Emma\'s old laptop covers me until then.' },
           { text: 'Nothing is worth anything.', why: 'Getting things sooner has value. The question is how much.' },
         ],
         answer: 1,
       },
       {
         kind: 'mcq',
-        prompt: 'GH₵2,260 extra on a GH₵3,500 laptop is roughly what percent more?',
+        prompt: '$2,260 extra on a $3,500 laptop is roughly what percent more?',
         options: [
           { text: 'About 25%', why: '25% of 3,500 is 875.' },
           { text: 'About 65%' },
@@ -97,9 +97,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which question did Yaw forget to ask the shop?',
+        prompt: 'Which question did Max forget to ask the shop?',
         lines: [
-          'How much a month? GH₵480.',
+          'How much a month? $480.',
           'Can I take it today? Yes.',
           'Do I need ID? Student ID is fine.',
           'What happens if I miss a payment? Didn\'t ask.',
@@ -112,9 +112,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Rewrite each poster honestly. Match the offer to its total.',
         pairs: [
-          ['GH₵100 a month for 6 months', 'GH₵600 total'],
-          ['GH₵250 a month for 10 months', 'GH₵2,500 total'],
-          ['GH₵60 a week for 20 weeks', 'GH₵1,200 total'],
+          ['$100 a month for 6 months', '$600 total'],
+          ['$250 a month for 10 months', '$2,500 total'],
+          ['$60 a week for 20 weeks', '$1,200 total'],
         ],
       },
       {
@@ -129,8 +129,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A phone costs GH₵1,200 cash, or GH₵110 a month for 12 months. What\'s the extra?',
-        answers: ['120', 'GH₵120', '120 cedis'],
+        prompt: 'A phone costs $1,200 cash, or $110 a month for 12 months. What\'s the extra?',
+        answers: ['120', '$120'],
         placeholder: 'A number',
         explanation: '110 × 12 = 1,320. 1,320 − 1,200 = 120. Much smaller than the laptop deal. Still check what happens if you miss a month.',
       },

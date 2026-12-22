@@ -15,15 +15,15 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s line v3: the values map',
-      text: 'FAMILY (score 10): Support to Mum ₦40,000. Aso-ebi ₦55,000 (once). GROWTH (score 10): Art class ₦15,000. Laptop fix ₦40,000 (once). CONNECTION (score 9): Friday dinners ₦32,000. Send-forth ₦15,000 (once). GIVING (score 8): Church ₦20,000. ADVENTURE (score 10): Mexico City fund ₦125,000 a month. NO VALUE (cut or trimmed): Online shopping ₦35,000 to ₦10,000. Clothes and beauty ₦45,000 to ₦30,000. Gym ₦12,000 to ₦0. Team trip ₦60,000, said no. STILL TO FIND: ₦25,000 a month.',
+      text: 'FAMILY (score 10): Support to Mum $400. Wedding outfit $550 (once). GROWTH (score 10): Art class $150. Laptop fix $400 (once). CONNECTION (score 9): Friday dinners $320. Farewell $150 (once). GIVING (score 8): Church $200. ADVENTURE (score 10): Mexico City fund $1,250 a month. NO VALUE (cut or trimmed): Online shopping $350 to $100. Clothes and beauty $450 to $300. Gym $120 to $0. Team trip $600, said no. STILL TO FIND: $250 a month.',
       hotspots: [
-        { phrase: 'FAMILY (score 10)', note: 'Her top value, fully funded, even in a saving year. The aso-ebi was done the smart way.' },
-        { phrase: 'Art class ₦15,000', note: 'Growth. Protected through every cut, and backed by her mum.' },
-        { phrase: 'Friday dinners ₦32,000', note: 'Connection. Kept because it scores 9: a treat, not a daily habit.' },
-        { phrase: 'ADVENTURE (score 10): Mexico City fund ₦125,000 a month', note: 'Saving is spending on a value too. Up from ₦20,000 three chapters ago.' },
+        { phrase: 'FAMILY (score 10)', note: 'Her top value, fully funded, even in a saving year. The wedding outfit was done the smart way.' },
+        { phrase: 'Art class $150', note: 'Growth. Protected through every cut, and backed by her mum.' },
+        { phrase: 'Friday dinners $320', note: 'Connection. Kept because it scores 9: a treat, not a daily habit.' },
+        { phrase: 'ADVENTURE (score 10): Mexico City fund $1,250 a month', note: 'Saving is spending on a value too. Up from $200 three chapters ago.' },
         { phrase: 'NO VALUE (cut or trimmed)', note: 'Everything that served none of her values. This is where the money came from.' },
-        { phrase: 'Team trip ₦60,000, said no', note: 'An assumed expectation, not a real obligation. A warm no.' },
-        { phrase: 'STILL TO FIND: ₦25,000 a month', note: 'Close. The last piece needs hard choices: Chapter 4.' },
+        { phrase: 'Team trip $600, said no', note: 'An assumed expectation, not a real obligation. A warm no.' },
+        { phrase: 'STILL TO FIND: $250 a month', note: 'Close. The last piece needs hard choices: Chapter 4.' },
       ],
     },
     {
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
         prompt: 'Serves a value, or no value?',
         groups: ['Serves a value', 'No value'],
         items: [
-          { text: 'Send-forth for a close colleague', group: 0 },
+          { text: 'Farewell for a close colleague', group: 0 },
           { text: 'Gym she never used', group: 1 },
           { text: 'Random online shopping', group: 1 },
           { text: 'Laptop fix for work', group: 0 },
@@ -69,18 +69,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Saving was ₦20,000 three chapters ago, now ₦125,000. How much more each month?',
-        answers: ['105000', '105,000', '₦105,000', '₦105000'],
+        prompt: 'Saving was $200 three chapters ago, now $1,250. How much more each month?',
+        answers: ['1050', '1,050', '$1,050', '$1050'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'I\'m ₦25,000 a month short. Should I cut Friday dinners?',
+        message: 'I\'m $250 a month short. Should I cut Friday dinners?',
         prompt: 'Lucía\'s best reply?',
         options: [
           { text: 'Yes, cut them.', why: 'High-scoring lines are protected.' },
-          { text: 'Give up on Mexico.', why: 'She\'s ₦25,000 away.' },
+          { text: 'Give up on Mexico.', why: 'She\'s $250 away.' },
           { text: 'They score 9. Look for one more thing with no value tag first, or a bigger choice. Next chapter is about exactly that.' },
         ],
         answer: 2,
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At ₦125,000 a month for 6 months, how much would Ada have?',
-        answers: ['750000', '750,000', '₦750,000', '₦750000'],
+        prompt: 'At $1,250 a month for 6 months, how much would Ada have?',
+        answers: ['7500', '7,500', '$7,500', '$7500'],
         placeholder: 'A number',
       },
       {
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order Ada\'s line versions.',
-        lines: ['v1: where the raise went', 'v2: the first ₦65,000', 'v3: the values map'],
+        lines: ['v1: where the raise went', 'v2: the first $650', 'v3: the values map'],
       },
     ],
   },

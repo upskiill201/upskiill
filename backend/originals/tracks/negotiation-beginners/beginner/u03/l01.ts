@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"So what\'s your number?"',
-  summary: 'The rent meeting starts well. Then Mr Adeyemi asks for her number, and Ada freezes. Two hours later Mrs Okon asks the same thing about the logo. This time Ada is ready to try.',
+  summary: 'The rent meeting starts well. Then Mr Romano asks for her number, and Ada freezes. Two hours later Mrs Costa asks the same thing about the logo. This time Ada is ready to try.',
   minutes: 11,
   outcomes: [
     'See what happens when you can\'t say your number',
@@ -16,19 +16,19 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The freeze',
       beats: [
-        { speaker: 'narrator', text: 'Saturday, noon. Ada opens well: she wants to stay, she\'s always paid on time. Mr Adeyemi nods. Then he asks.' },
+        { speaker: 'narrator', text: 'Saturday, noon. Ada opens well: she wants to stay, she\'s always paid on time. Mr Romano nods. Then he asks.' },
         { speaker: 'narrator', text: '"So, what\'s your number?" Ada\'s mind goes blank. She says: "Um... whatever is fair?"' },
-        { speaker: 'narrator', text: '"₦1,450,000 then," he says. "Final." Ada says she\'ll think about it. They agree to talk again next Saturday.' },
-        { speaker: 'ada', text: 'I had ₦1,300,000 written on my card! I just couldn\'t say it.' },
-        { speaker: 'narrator', text: 'Two hours later, Mrs Okon texts: "Ada, so what do you charge for the logo?"' },
+        { speaker: 'narrator', text: '"$14,500 then," he says. "Final." Ada says she\'ll think about it. They agree to talk again next Saturday.' },
+        { speaker: 'ada', text: 'I had $13,000 written on my card! I just couldn\'t say it.' },
+        { speaker: 'narrator', text: 'Two hours later, Mrs Costa texts: "Ada, so what do you charge for the logo?"' },
         { speaker: 'tey', text: 'This chapter: why the first number matters, how to say it with a reason, ranges, silence, and scripts that don\'t feel awkward.' },
       ],
       choice: {
-        prompt: 'How should Ada reply to Mrs Okon?',
+        prompt: 'How should Ada reply to Mrs Costa?',
         options: [
           { text: '"Thanks for asking! I\'ll send you a proper quote with options by tomorrow evening."', outcome: 'Good. She buys time to prepare, and promises something concrete.', best: true },
-          { text: '"Whatever you think is fair."', outcome: 'The same freeze again, and it hands the first number to Mrs Okon.' },
-          { text: '"₦20,000?"', outcome: 'A panicked number, far below what logos cost. It\'s hard to go up from there.' },
+          { text: '"Whatever you think is fair."', outcome: 'The same freeze again, and it hands the first number to Mrs Costa.' },
+          { text: '"$200?"', outcome: 'A panicked number, far below what logos cost. It\'s hard to go up from there.' },
         ],
       },
     },
@@ -45,16 +45,16 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What happened when Ada said "whatever is fair"?',
         options: [
-          { text: 'He offered ₦1,300,000', why: 'He picked a number that suits him.' },
-          { text: 'Mr Adeyemi named his own number: ₦1,450,000' },
+          { text: 'He offered $13,000', why: 'He picked a number that suits him.' },
+          { text: 'Mr Romano named his own number: $14,500' },
           { text: 'Nothing changed', why: 'He took the chance to set the number.' },
         ],
         answer: 1,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s card said ₦1,300,000. He said ₦1,450,000. What\'s the gap, in naira?',
-        answers: ['150000', '150,000'],
+        prompt: 'Ada\'s card said $13,000. He said $14,500. What\'s the gap, in dollars?',
+        answers: ['1500', '1,500'],
         placeholder: 'A number',
       },
       {
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good reply to "What\'s your number?", or a freeze?',
         groups: ['Good reply', 'Freeze'],
         items: [
-          { text: '"₦1,300,000, because similar flats rent for that."', group: 0 },
+          { text: '"$13,000, because similar flats rent for that."', group: 0 },
           { text: '"Um... whatever is fair?"', group: 1 },
           { text: '"I\'ll send a quote by tomorrow."', group: 0 },
           { text: '"I don\'t know, you tell me."', group: 1 },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'You\'re not bad, you\'re new. You prepared the number; you just haven\'t practised saying it. That\'s this chapter.' },
           { text: 'Yes, give up on the rent.', why: 'They meet again next Saturday.' },
-          { text: 'Just accept ₦1,450,000.', why: 'That\'s her walk-away, not a good deal.' },
+          { text: 'Just accept $14,500.', why: 'That\'s her walk-away, not a good deal.' },
         ],
         answer: 0,
       },
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"What\'s your number?" (prepared)', 'Say it, with the reason'],
           ['"What do you charge?" (not prepared)', 'Say when you\'ll send a quote'],
-          ['"₦1,450,000, final."', 'Say you\'ll think about it'],
+          ['"$14,500, final."', 'Say you\'ll think about it'],
         ],
       },
       {
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why was "I\'ll think about it" a good move after "₦1,450,000, final"?',
+        prompt: 'Why was "I\'ll think about it" a good move after "$14,500, final"?',
         options: [
           { text: 'It was rude', why: 'It was calm and honest.' },
           { text: 'It avoided a rushed yes and kept the talk open for next week' },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Ada\'s reply to Mrs Okon is a mistake?',
+        prompt: 'Which line of Ada\'s reply to Mrs Costa is a mistake?',
         lines: [
           'Thanks for thinking of me!',
           'I\'ll send a quote with options.',
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'In how many days will Ada and Mr Adeyemi talk again?',
+        prompt: 'In how many days will Ada and Mr Romano talk again?',
         answers: ['7', 'seven'],
         placeholder: 'A number',
       },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: '"Whatever is fair"',
     summary: 'Leaving the number to the other side feels polite, but it hands them the most powerful move in the negotiation: the first number. Lesson 2 shows why.',
   },
-  notes: 'Fictional: Ada\'s goal ₦1,300,000; landlord anchors ₦1,450,000 "final"; second meeting next Saturday. Mrs Okon asks for a logo quote.',
+  notes: 'Fictional: Ada\'s goal $13,000; landlord anchors $14,500 "final"; second meeting next Saturday. Mrs Okon asks for a logo quote.',
 };
 
 export default lesson;

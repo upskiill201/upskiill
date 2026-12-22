@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: '"Never go first"?',
-  summary: 'Ngozi says you should never name a number first. Remi says always go first. Ada\'s about to quote Mrs Okon. Who\'s right? It depends on one thing.',
+  summary: 'Naomi says you should never name a number first. Remi says always go first. Ada\'s about to quote Mrs Costa. Who\'s right? It depends on one thing.',
   minutes: 11,
   outcomes: [
     'Know when going first helps and when it doesn\'t',
@@ -72,21 +72,21 @@ const lesson: OriginalLesson = {
         prompt: 'For Ada\'s logo quote: ambitious and defensible, or extreme?',
         groups: ['Ambitious', 'Extreme'],
         items: [
-          { text: '₦150,000, with hours and examples', group: 0 },
-          { text: '₦1,000,000 for a small bakery', group: 1 },
-          { text: '₦170,000 including two revisions', group: 0 },
-          { text: '₦5,000, "just to get the job"', group: 1 },
+          { text: '$1,500, with hours and examples', group: 0 },
+          { text: '$10,000 for a small bakery', group: 1 },
+          { text: '$1,700 including two revisions', group: 0 },
+          { text: '$50, "just to get the job"', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Logos for small businesses here go for ₦80,000 to ₦200,000. Should I go first?',
+        message: 'Logos for small businesses here go for $800 to $2,000. Should I go first?',
         prompt: "Lucía's best reply?",
         options: [
-          { text: 'No, wait for her to say ₦20,000.', why: 'Then her low anchor pulls everything down.' },
+          { text: 'No, wait for her to say $200.', why: 'Then her low anchor pulls everything down.' },
           { text: 'Yes. You know the range. Quote above your goal with a reason: your hours and what\'s included.' },
-          { text: 'Quote ₦1,000,000 to be safe.', why: 'Extreme offers damage trust.' },
+          { text: 'Quote $10,000 to be safe.', why: 'Extreme offers damage trust.' },
         ],
         answer: 1,
       },
@@ -118,15 +118,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The logo range is ₦80,000 to ₦200,000. What\'s the middle, in naira?',
-        answers: ['140000', '140,000'],
+        prompt: 'The logo range is $800 to $2,000. What\'s the middle, in dollars?',
+        answers: ['1400', '1,400'],
         placeholder: 'A number',
       },
       {
         kind: 'findBug',
         prompt: 'Which line in Ada\'s quote plan is a myth?',
         lines: [
-          'I know the range: ₦80,000 to ₦200,000.',
+          'I know the range: $800 to $2,000.',
           'I\'ll quote a bit above my goal.',
           'I\'ll explain my hours and what\'s included.',
           'But I must wait for her number first.',
@@ -150,7 +150,7 @@ const lesson: OriginalLesson = {
     title: 'When not to go first',
     summary: 'Research on first offers suggests the advantage shrinks when you\'re unsure of the value, because you might anchor too low. Ask questions until you can estimate the range.',
   },
-  notes: 'Fictional logo range for small Lagos businesses: ₦80,000–₦200,000 (illustrative). First-mover advantage with information: Galinsky & Mussweiler (2001); limits when uncertain discussed in Loschelder, Trötschel, Swaab, Friese & Galinsky (2016), JPSP.',
+  notes: 'Fictional logo range for small Lagos businesses: $800–$2,000 (illustrative). First-mover advantage with information: Galinsky & Mussweiler (2001); limits when uncertain discussed in Loschelder, Trötschel, Swaab, Friese & Galinsky (2016), JPSP.',
 };
 
 export default lesson;

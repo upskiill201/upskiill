@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Reading someone\'s neighbour code',
-  summary: 'Emmanuel has been quietly writing his own predictor at lunch. He asks Halima to review it. She reads it line by line, predicting what each part does before she runs anything.',
+  summary: 'Emmanuel has been quietly writing his own predictor at lunch. He asks Yasmin to review it. She reads it line by line, predicting what each part does before she runs anything.',
   minutes: 12,
   outcomes: [
     'Read nearest-neighbour code someone else wrote',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         { speaker: 'miracle', text: 'That\'s a good review: say what works, ask about one thing, explain why. Not "this is wrong".' },
       ],
       choice: {
-        prompt: 'How should Halima start her review?',
+        prompt: 'How should Yasmin start her review?',
         options: [
           { text: 'With what works, then one specific question and the reason for it.', outcome: 'Emmanuel improves the code and keeps building. Reviews are for the code, not against the person.', best: true },
           { text: '"This is wrong: you\'re missing features."', outcome: 'Accurate, but he hears "you\'re bad at this" and stops trying.' },
@@ -35,8 +35,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Emmanuel\'s code',
       caption: 'Predict the output, then run it.',
-      code: 'notebook = [\n    ["Amina", 3, 2, 0], ["Tolu", 21, 9, 1], ["Musa", 5, 4, 0], ["Chioma", 30, 12, 1],\n    ["Bello", 2, 3, 0], ["Ireti", 18, 6, 0], ["Sani", 25, 15, 1], ["Kelechi", 7, 5, 0],\n    ["Hauwa", 16, 8, 1], ["Dapo", 4, 1, 0], ["Zainab", 20, 10, 0], ["Obi", 9, 14, 1],\n]\ndists = []\nfor p in notebook:\n    dists.append([((p[1] - 19) ** 2 + (p[2] - 4) ** 2) ** 0.5, p[3]])\ndists.sort()\nvotes = 0\nfor n in dists[:5]:\n    votes = votes + n[1]\nprint(votes / 5)\n',
-      challenge: 'Before running: Kunle\'s 5 nearest are Ireti, Hauwa, Tolu, Zainab and Kelechi. What will it print?',
+      code: 'notebook = [\n    ["Amina", 3, 2, 0], ["Toni", 21, 9, 1], ["Milo", 5, 4, 0], ["Camila", 30, 12, 1],\n    ["Bruno", 2, 3, 0], ["Irina", 18, 6, 0], ["Saul", 25, 15, 1], ["Kelsey", 7, 5, 0],\n    ["Heidi", 16, 8, 1], ["Dino", 4, 1, 0], ["Zainab", 20, 10, 0], ["Oli", 9, 14, 1],\n]\ndists = []\nfor p in notebook:\n    dists.append([((p[1] - 19) ** 2 + (p[2] - 4) ** 2) ** 0.5, p[3]])\ndists.sort()\nvotes = 0\nfor n in dists[:5]:\n    votes = votes + n[1]\nprint(votes / 5)\n',
+      challenge: 'Before running: Kenji\'s 5 nearest are Irina, Heidi, Toni, Zainab and Kelsey. What will it print?',
     },
   ],
   apply: {
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Kunle\'s 5 nearest answers are [0, 1, 1, 0, 0]. What does Emmanuel\'s code print?',
+        prompt: 'Kenji\'s 5 nearest answers are [0, 1, 1, 0, 0]. What does Emmanuel\'s code print?',
         code: 'votes = 0\nfor n in [0, 1, 1, 0, 0]:\n    votes = votes + n\nprint(votes / 5)',
         language: 'python',
         options: [
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Work out the risk from Kunle\'s 5 nearest answers and print it',
+        prompt: 'Work out the risk from Kenji\'s 5 nearest answers and print it',
         starter: 'nearest5 = [0, 1, 1, 0, 0]\n',
         solution: 'nearest5 = [0, 1, 1, 0, 0]\nprint(sum(nearest5) / len(nearest5))\n',
         hint: 'sum(nearest5) / len(nearest5)',
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Is my version as good as yours?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Let\'s test both on the same week 12 bookings and see. That\'s the only fair way to compare.' },
           { text: 'No, mine is better.', why: 'You don\'t know until you test both the same way.' },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does Emmanuel\'s code leave out that Halima\'s v0.3 includes?',
+        prompt: 'What does Emmanuel\'s code leave out that Yasmin\'s v0.3 includes?',
         options: [
           { text: 'The loop', why: 'He has a loop.' },
           { text: 'The sort', why: 'He sorts the distances.' },

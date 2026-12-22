@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Make numbers people can feel',
-  summary: 'Arjun\'s report says the crash cost "₹1.84 million in gross merchandise value". Mr Rao nods politely. Tey: "Producer, that number is in a language nobody speaks. Let\'s translate it, step by step."',
+  summary: 'Arjun\'s report says the crash cost "$18,400 in gross merchandise value". Mr Rao nods politely. Tey: "Producer, that number is in a language nobody speaks. Let\'s translate it, step by step."',
   minutes: 11,
   outcomes: [
     'Turn percentages into "1 in X" frequencies',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         {
           title: '1. Round it',
-          body: '"₹1.84 million" becomes "almost two million rupees". "23.7%" becomes "about a quarter". Keep the exact figure in the written details; say the round one out loud.',
+          body: '"$18,400" becomes "almost twenty thousand dollars". "23.7%" becomes "about a quarter". Keep the exact figure in the written details; say the round one out loud.',
         },
         {
           title: '2. Make it "1 in X"',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         },
         {
           title: '3. Shrink it to something human',
-          body: 'Big totals are hard to feel. Divide them down: per hour, per day, per customer. "The crash cost about ₹300,000 an hour, for six hours."',
+          body: 'Big totals are hard to feel. Divide them down: per hour, per day, per customer. "The crash cost about $3,000 an hour, for six hours."',
         },
         {
           title: '4. Compare it to something they know',
@@ -39,14 +39,14 @@ const lesson: OriginalLesson = {
       title: 'The same number, translated',
       before: {
         label: 'Arjun\'s report',
-        text: 'The outage resulted in an estimated ₹1.84M loss in gross merchandise value, with a 23.7% checkout failure rate during peak.',
+        text: 'The outage resulted in an estimated $0.01.84M loss in gross merchandise value, with a 23.7% checkout failure rate during peak.',
       },
       after: {
         label: 'Arjun on the phone',
-        text: 'About one in four customers couldn\'t pay. For six hours, we lost around three lakh rupees every hour. That\'s more than your whole Diwali ad budget.',
+        text: 'About one in four customers couldn\'t pay. For six hours, we lost around three thousand dollars every hour. That\'s more than your whole Diwali ad budget.',
       },
       notes: [
-        'Rounded: "about one in four", "around three lakh".',
+        'Rounded: "about one in four", "around three thousand dollars".',
         'Shrunk: per hour, not one giant total.',
         'Compared: to a budget Mr Rao already knows by heart.',
       ],
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the raw number to its translation.',
         pairs: [
           ['25%', 'One in four'],
-          ['₹1.8 million over six hours', 'About ₹300,000 an hour'],
+          ['$18,000 over six hours', 'About $3,000 an hour'],
           ['10% of users', 'One in ten'],
         ],
       },
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         prompt: 'Raw, or translated?',
         groups: ['Raw', 'Translated'],
         items: [
-          { text: '₹1.84M in gross merchandise value', group: 0 },
+          { text: '$0.01.84M in gross merchandise value', group: 0 },
           { text: 'More than your Diwali ad budget', group: 1 },
           { text: '23.7% checkout failure rate', group: 0 },
           { text: 'About one in four customers couldn\'t pay', group: 1 },
@@ -128,11 +128,11 @@ const lesson: OriginalLesson = {
         prompt: 'Arjun\'s spoken update. Which line isn\'t translated?',
         lines: [
           'About one in four customers couldn\'t pay.',
-          'Gross merchandise value variance was negative 1.84 million.',
+          'Gross merchandise value variance was negative 18,400.',
           'That\'s more than your whole Diwali ad budget.',
         ],
         bug: 1,
-        fix: 'We lost around three lakh rupees every hour for six hours.',
+        fix: 'We lost around three thousand dollars every hour for six hours.',
         explanation: 'Finance-speak in the middle of a plain update. Shrink it to an hour.',
       },
       {
@@ -147,7 +147,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Arjun\'s translation.',
-        template: 'About one in [[1]] customers couldn\'t pay. We lost around three lakh rupees every [[2]]. That\'s more than your Diwali ad [[3]].',
+        template: 'About one in [[1]] customers couldn\'t pay. We lost around three thousand dollars every [[2]]. That\'s more than your Diwali ad [[3]].',
         blanks: [['four'], ['hour'], ['budget']],
         distractors: ['percent', 'quarter'],
       },
@@ -165,9 +165,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'The per-day trick',
-    summary: 'Next time you mention a big yearly number (a cost, a saving, a total), divide it by 365 too. "₹36,500 a year" becomes "about ₹100 a day". Notice which version gets a reaction.',
+    summary: 'Next time you mention a big yearly number (a cost, a saving, a total), divide it by 365 too. "$365 a year" becomes "about $1 a day". Notice which version gets a reaction.',
   },
-  notes: 'Natural frequencies vs percentages: Gigerenzer & Hoffrage (1995) and later risk-communication work (stated with "suggests", "often"). Rounding, per-unit framing and familiar comparisons are standard data-storytelling advice. 1 lakh = 100,000 rupees; ₹1.84M / 6h ≈ ₹307,000/h ("around three lakh"). Figures are fictional.',
+  notes: 'Natural frequencies vs percentages: Gigerenzer & Hoffrage (1995) and later risk-communication work (stated with "suggests", "often"). Rounding, per-unit framing and familiar comparisons are standard data-storytelling advice. 1 lakh = $1,000; $0.01.84M / 6h ≈ $3,070/h ("around three thousand dollars"). Figures are fictional.',
 };
 
 export default lesson;

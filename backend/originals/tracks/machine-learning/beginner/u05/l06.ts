@@ -5,7 +5,7 @@ import { BASE } from './code';
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Mean absolute error',
-  summary: '96 test weeks, 96 errors, some positive, some negative. Folake wants one number: "how far off is it, usually?" That number has a name, and it\'s the most honest way to report a forecast.',
+  summary: '96 test weeks, 96 errors, some positive, some negative. Freya wants one number: "how far off is it, usually?" That number has a name, and it\'s the most honest way to report a forecast.',
   minutes: 12,
   outcomes: [
     'Work out mean absolute error (MAE)',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'One number for "how far off"',
-      html: '<p>Every test week has an error: actual minus predicted. To sum them up, you can\'t just average them. A miss of +5 and a miss of -5 would average to 0, as if the line were perfect.</p><p>So first make every error positive (its <strong>absolute</strong> value: -3 becomes 3), then take the average. That\'s the <strong>mean absolute error</strong>, or <strong>MAE</strong>.</p><p>For Halima\'s line on the 96 test weeks (41 to 52): <strong>MAE = 3.8</strong>. In plain English: <em>the line is usually off by about 4 bookings a week</em>.</p><p>Now the baseline from lesson 1: predict the training average (27.8) for every week. Its MAE on the same test weeks is <strong>5.3</strong>.</p><p>So the line beats the baseline: 3.8 vs 5.3. That\'s the first honest proof that opening hours help.</p><p>Why MAE? It\'s in the same units as the thing you predict (bookings), so anyone can understand it. There are other ways to measure error, and you\'ll meet one later, but MAE is the clearest to explain to a board.</p>',
+      html: '<p>Every test week has an error: actual minus predicted. To sum them up, you can\'t just average them. A miss of +5 and a miss of -5 would average to 0, as if the line were perfect.</p><p>So first make every error positive (its <strong>absolute</strong> value: -3 becomes 3), then take the average. That\'s the <strong>mean absolute error</strong>, or <strong>MAE</strong>.</p><p>For Yasmin\'s line on the 96 test weeks (41 to 52): <strong>MAE = 3.8</strong>. In plain English: <em>the line is usually off by about 4 bookings a week</em>.</p><p>Now the baseline from lesson 1: predict the training average (27.8) for every week. Its MAE on the same test weeks is <strong>5.3</strong>.</p><p>So the line beats the baseline: 3.8 vs 5.3. That\'s the first honest proof that opening hours help.</p><p>Why MAE? It\'s in the same units as the thing you predict (bookings), so anyone can understand it. There are other ways to measure error, and you\'ll meet one later, but MAE is the clearest to explain to a board.</p>',
     },
     {
       kind: 'check',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Print the MAE of Halima\'s line (0.7 x open_hours - 3) on the test weeks, rounded to 2 places',
+        prompt: 'Print the MAE of Yasmin\'s line (0.7 x open_hours - 3) on the test weeks, rounded to 2 places',
         starter: BASE + 'line = 0.7 * test["open_hours"] - 3\n',
         solution: BASE + 'line = 0.7 * test["open_hours"] - 3\nprint(round((test["bookings"] - line).abs().mean(), 2))\n',
         hint: '(test["bookings"] - line).abs().mean()',
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the prediction to its test MAE.',
         pairs: [
           ['Training average for every week', '5.3'],
-          ['Halima\'s line', '3.8'],
+          ['Yasmin\'s line', '3.8'],
           ['A perfect forecast', '0'],
         ],
       },
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'What does "MAE 3.8" mean, in English?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'The forecast is usually off by about 4 bookings a week. Guessing the average is off by about 5.' },
           { text: 'It\'s 3.8% wrong.', why: 'MAE is in bookings, not percent.' },

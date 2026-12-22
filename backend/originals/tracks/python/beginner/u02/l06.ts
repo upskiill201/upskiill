@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'type(): what is this?',
-  summary: "Tunde's bug is fixed, but Ada wants to know before it happens again. Python has a built-in way to ask any value: what are you?",
+  summary: "Timur's bug is fixed, but Ada wants to know before it happens again. Python has a built-in way to ask any value: what are you?",
   minutes: 11,
   outcomes: [
     'Ask Python a value\'s type with type()',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Three questions, three answers',
-      text: 'print(type(25000)) shows <class \'int\'>. print(type(2500.5)) shows <class \'float\'>. print(type("25000")) shows <class \'str\'>. The word after class is the type\'s name.',
+      text: 'print(type(250)) shows <class \'int\'>. print(type(250.5)) shows <class \'float\'>. print(type("250")) shows <class \'str\'>. The word after class is the type\'s name.',
       hotspots: [
-        { phrase: 'type(25000)', note: 'type() is a built-in function. Put any value or variable inside its brackets.' },
+        { phrase: 'type(250)', note: 'type() is a built-in function. Put any value or variable inside its brackets.' },
         { phrase: "<class 'int'>", note: 'int: a whole number, positive or negative, as big as you like.' },
-        { phrase: "<class 'float'>", note: 'float: a number with a decimal point. 25000.0 is a float too, even though it\'s whole.' },
+        { phrase: "<class 'float'>", note: 'float: a number with a decimal point. 250.0 is a float too, even though it\'s whole.' },
         { phrase: "<class 'str'>", note: 'str, short for string: text. Anything in quotes.' },
         { phrase: 'The word after class', note: 'In Python every type is a class. That idea matters much later; for now, just read the name.' },
       ],
@@ -28,8 +28,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Ask the values',
       caption: 'Run it, then try type(10 / 2). Is the answer a surprise?',
-      code: 'share = 25000\nname = "Bisi"\nhalf_share = share / 2\n\nprint(type(share))\nprint(type(name))\nprint(type(half_share))\n',
-      challenge: 'Add print(type("25000")) and compare it with type(share).',
+      code: 'share = 250\nname = "Beth"\nhalf_share = share / 2\n\nprint(type(share))\nprint(type(name))\nprint(type(half_share))\n',
+      challenge: 'Add print(type("250")) and compare it with type(share).',
     },
   ],
   apply: {
@@ -39,20 +39,20 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print(type("Tunde"))',
+        code: 'print(type("Timur"))',
         language: 'python',
         options: [
           { text: "<class 'name'>", why: 'There\'s no name type. Text is str.' },
           { text: "<class 'str'>" },
-          { text: 'Tunde', why: 'type() tells you the type, not the value.' },
+          { text: 'Timur', why: 'type() tells you the type, not the value.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
         prompt: 'Print the type of share',
-        starter: 'share = 25000\n',
-        solution: 'share = 25000\nprint(type(share))\n',
+        starter: 'share = 250\n',
+        solution: 'share = 250\nprint(type(share))\n',
         hint: 'print(type(share))',
         checks: [
           { message: "Print <class 'int'>", outputIncludes: "<class 'int'>" },
@@ -76,16 +76,16 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the value to what type() says.',
         pairs: [
-          ['25000', "<class 'int'>"],
-          ['25000.0', "<class 'float'>"],
-          ['"25000"', "<class 'str'>"],
+          ['250', "<class 'int'>"],
+          ['250.0', "<class 'float'>"],
+          ['"250"', "<class 'str'>"],
         ],
       },
       {
         kind: 'writeCode',
         prompt: 'Find the sneaky one: print the type of all three',
-        starter: 'members = 11\nshare = "25000"\nfee = 50\n# Print type() of each\n',
-        solution: 'members = 11\nshare = "25000"\nfee = 50\nprint(type(members))\nprint(type(share))\nprint(type(fee))\n',
+        starter: 'members = 11\nshare = "250"\nfee = 50\n# Print type() of each\n',
+        solution: 'members = 11\nshare = "250"\nfee = 50\nprint(type(members))\nprint(type(share))\nprint(type(fee))\n',
         hint: 'Three lines: print(type(members)), print(type(share)), print(type(fee)).',
         checks: [
           { message: "Print int, str, int in that order", outputEquals: "<class 'int'>\n<class 'str'>\n<class 'int'>" },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Finding the value',
-  summary: 'What exactly does a WashDay bag give a student? David and Clinton list it in four steps and put a rough number on each part. The total is far above 1,500 FCFA.',
+  summary: 'What exactly does a WashDay bag give a student? David and Clinton list it in four steps and put a rough number on each part. The total is far above $15.',
   minutes: 12,
   outcomes: [
     'List what your service saves or gives customers',
@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'What a bag is worth to a student',
       steps: [
-        { title: '1. The next-best option', body: 'Most students\' alternative is hand-washing: free in money, about 3 hours every Saturday. Some pay Mama Rose 2,400 a basket.' },
-        { title: '2. Time saved', body: 'WashDay saves about 3 hours. If a student values an hour like a campus job pays, about 1,000 FCFA, that\'s around 3,000 FCFA of time.' },
+        { title: '1. The next-best option', body: 'Most students\' alternative is hand-washing: free in money, about 3 hours every Saturday. Some pay Mama Rose 24 a basket.' },
+        { title: '2. Time saved', body: 'WashDay saves about 3 hours. If a student values an hour like a campus job pays, about $10, that\'s around $30 of time.' },
         { title: '3. Hassle saved', body: 'No carrying baskets up the hill. No damp jeans on Monday. No buying extra clothes to wash less. Hard to price, but real: Brenda would "pay more" just for this.' },
-        { title: '4. Compare with the price', body: 'Compared with Mama Rose: WashDay is 900 cheaper AND collects. Compared with washing by hand: it saves about 3,000 FCFA of time for 1,500. Either way, 1,500 is well below the value.' },
+        { title: '4. Compare with the price', body: 'Compared with Mama Rose: WashDay is 9 cheaper AND collects. Compared with washing by hand: it saves about $30 of time for 15. Either way, 15 is well below the value.' },
         { title: 'Value isn\'t price', body: 'You don\'t charge the full value; customers need a good deal too. But knowing the value shows how much room you have.' },
       ],
     },
@@ -39,17 +39,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '3 hours saved, valued at 1,000 FCFA an hour. What is that time worth, in FCFA?',
-        answers: ['3000', '3,000'],
+        prompt: '3 hours saved, valued at $10 an hour. What is that time worth, in dollars?',
+        answers: ['30'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'If a bag saves about 3,000 FCFA of time, why not charge 3,000?',
+        prompt: 'If a bag saves about $30 of time, why not charge 30?',
         options: [
           { text: 'Customers need a good deal too; you price below the value, not at it' },
           { text: 'Time has no value', why: 'It does; that\'s the point.' },
-          { text: 'Because 3,000 is below cost', why: 'It\'s far above cost.' },
+          { text: 'Because 30 is below cost', why: 'It\'s far above cost.' },
         ],
         answer: 0,
       },
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         groups: ['Time', 'Money', 'Hassle'],
         items: [
           { text: 'No three-hour Saturday wash', group: 0 },
-          { text: '900 less than Mama Rose', group: 1 },
+          { text: '9 less than Mama Rose', group: 1 },
           { text: 'No carrying baskets up the hill', group: 2 },
           { text: 'No damp jeans on Monday', group: 2 },
         ],
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'You can\'t, so ignore it.', why: 'Hard-to-price value is still value.' },
           { text: 'You don\'t need an exact number. Notice what people do to avoid it: Esther bought extra clothes. That shows it\'s worth something real.' },
-          { text: 'Charge 5,000 for it.', why: 'Don\'t invent precise numbers; watch behaviour.' },
+          { text: 'Charge 50 for it.', why: 'Don\'t invent precise numbers; watch behaviour.' },
         ],
         answer: 1,
       },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the student to the value she gets.',
         pairs: [
           ['Brenda', 'No carrying up the hill'],
-          ['Ama', 'Her Saturday back'],
+          ['Zoe', 'Her Saturday back'],
           ['Esther', 'No extra clothes to buy'],
         ],
       },
@@ -94,11 +94,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Compared with Mama Rose\'s 2,400, how much does a student save in money with WashDay at 1,500?',
+        prompt: 'Compared with Mama Rose\'s 24, how much does a student save in money with WashDay at 15?',
         options: [
-          { text: '1,500 FCFA', why: 'That\'s WashDay\'s price.' },
+          { text: '$15', why: 'That\'s WashDay\'s price.' },
           { text: 'Nothing', why: 'WashDay is cheaper.' },
-          { text: '900 FCFA, and the carrying' },
+          { text: '$9, and the carrying' },
         ],
         answer: 2,
       },
@@ -117,8 +117,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A student values an hour at 600 FCFA. What are 3 hours worth to her, in FCFA?',
-        answers: ['1800', '1,800'],
+        prompt: 'A student values an hour at $6. What are 3 hours worth to her, in dollars?',
+        answers: ['18'],
         placeholder: 'A number',
       },
     ],
@@ -129,9 +129,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Different customers, different value',
-    summary: 'A student who values an hour at 600 FCFA and one who values it at 2,000 get very different value from the same bag. Chapter 3 uses that difference to design options.',
+    summary: 'A student who values an hour at $6 and one who values it at 20 get very different value from the same bag. Chapter 3 uses that difference to design options.',
   },
-  notes: 'Value estimate (fictional): hand-washing ~3 hours each Saturday; time valued at ~1,000 FCFA/hour (campus job rate in the story) ≈ 3,000 FCFA; Mama Rose 2,400 vs WashDay 1,500 (900 saved).',
+  notes: 'Value estimate (fictional): hand-washing ~3 hours each Saturday; time valued at ~$10/hour (campus job rate in the story) ≈ $30; Mama Rose 2,400 vs WashDay 1,500 (900 saved).',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: one Saturday each',
-  summary: 'Week 7, Monday. The new rota is on the wall: one Saturday each a month, built together. Clinic messages after 8 p.m. go to an on-call phone. Friday stand-up now ends with shout-outs. Halima gave her first one, to Bisi. Quick check.',
+  summary: 'Week 7, Monday. The new rota is on the wall: one Saturday each a month, built together. Clinic messages after 8 p.m. go to an on-call phone. Friday stand-up now ends with shout-outs. Yasmin gave her first one, to Beth. Quick check.',
   minutes: 11,
   milestone: 'CHECKPOINT',
   outcomes: ['Use fairness, recognition and workload tools without notes', 'Connect them to Chapters 1 to 3'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week 7, Monday, 9:10 a.m.',
       beats: [
-        { speaker: 'halima', text: 'I have a shout-out. Bisi, for teaching me the Ogun trick. I used it twice.' },
+        { speaker: 'halima', text: 'I have a shout-out. Beth, for teaching me the Vermont trick. I used it twice.' },
         { speaker: 'bisi', text: '(clearly delighted, pretending not to be) Ah, stop. Okay, don\'t stop.' },
         { speaker: 'emmanuel', text: 'And I\'m on Saturday the 20th. First weekend shift of my life. Pray for me.' },
       ],
@@ -43,10 +43,10 @@ const lesson: OriginalLesson = {
         groups: ['Fairness', 'Recognition', 'Workload'],
         items: [
           { text: 'One Saturday each a month', group: 0 },
-          { text: 'Halima\'s shout-out to Bisi', group: 1 },
+          { text: 'Yasmin\'s shout-out to Beth', group: 1 },
           { text: 'No messages after 8 p.m.', group: 2 },
           { text: 'Rota built together', group: 0 },
-          { text: 'Emmanuel\'s Dr Bello fix, named', group: 1 },
+          { text: 'Emmanuel\'s Dr Bruno fix, named', group: 1 },
           { text: 'Max 15 clinics a week', group: 2 },
         ],
       },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Okay, let\'s move on.', why: 'Let the moment land.' },
           { text: 'Don\'t let it go to your head.', why: 'A toxin dressed as a joke.' },
-          { text: 'Never stopping. And Folake heard about your 19 clinics from me on Friday.' },
+          { text: 'Never stopping. And Freya heard about your 19 clinics from me on Friday.' },
         ],
         answer: 2,
       },
@@ -118,8 +118,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Halima\'s first shout-out.',
-        tiles: ['Bisi,', 'for', 'the', 'Ogun', 'trick.'],
+        prompt: 'Build Yasmin\'s first shout-out.',
+        tiles: ['Beth,', 'for', 'the', 'Vermont', 'trick.'],
         distractors: ['nothing'],
       },
     ],

@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s line v5',
-      text: 'BASE (protected): Food ₦70,000. Transport ₦45,000. Utilities and data ₦30,000. Rent savings ₦55,000. FAMILY: Support ₦40,000. Family line ₦20,000. GROWTH: Art class ₦15,000. Course ₦10,000. Laptop fund ₦50,000. ADVENTURE: Car fund ₦50,000. Next trip ₦30,000. CONNECTION: Friday dinners ₦32,000. GIVING: Church ₦20,000. SECURITY: Emergency fund ₦13,000. CHECKS: 15 minutes on the 1st. Next raise: half to goals. Freelance: 50, 25, 25.',
+      text: 'BASE (protected): Food $700. Transport $450. Utilities and data $300. Rent savings $550. FAMILY: Support $400. Family line $200. GROWTH: Art class $150. Course $100. Laptop fund $500. ADVENTURE: Car fund $500. Next trip $300. CONNECTION: Friday dinners $320. GIVING: Church $200. SECURITY: Emergency fund $130. CHECKS: 15 minutes on the 1st. Next raise: half to goals. Freelance: 50, 25, 25.',
       hotspots: [
         { phrase: 'BASE (protected)', note: 'Must-haves at their basic versions. These never flex.' },
-        { phrase: 'Transport ₦45,000', note: 'Bus on dry days, rides at night and in rain. Down from ₦75,000.' },
-        { phrase: 'Family line ₦20,000', note: 'New after the freezer: family help, planned instead of panicked.' },
-        { phrase: 'Art class ₦15,000', note: 'Never cut. Generous where it matters.' },
-        { phrase: 'Car fund ₦50,000', note: '"Not now" became a real goal with a number and a date.' },
-        { phrase: 'Friday dinners ₦32,000', note: 'Joy per naira: 9 out of 10. Protected.' },
+        { phrase: 'Transport $450', note: 'Bus on dry days, rides at night and in rain. Down from $750.' },
+        { phrase: 'Family line $200', note: 'New after the freezer: family help, planned instead of panicked.' },
+        { phrase: 'Art class $150', note: 'Never cut. Generous where it matters.' },
+        { phrase: 'Car fund $500', note: '"Not now" became a real goal with a number and a date.' },
+        { phrase: 'Friday dinners $320', note: 'Joy per dollar: 9 out of 10. Protected.' },
         { phrase: 'Next raise: half to goals.', note: 'The creep lesson from Chapter 1, turned into a rule.' },
         { phrase: 'Freelance: 50, 25, 25.', note: 'Extra income gets a job before it lands.' },
       ],
@@ -38,8 +38,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Base: 70,000 + 45,000 + 30,000 + 55,000. Total?',
-        answers: ['200000', '200,000', '₦200,000', '₦200000'],
+        prompt: 'Base: 700 + 450 + 300 + 550. Total?',
+        answers: ['2000', '2,000', '$2,000', '$2000'],
         placeholder: 'A number',
       },
       {
@@ -96,24 +96,24 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line on a copy of v5 is wrong?',
         lines: [
-          'Art class ₦15,000.',
-          'Friday dinners ₦32,000.',
-          'Gym ₦12,000 (2 visits).',
+          'Art class $150.',
+          'Friday dinners $320.',
+          'Gym $120 (2 visits).',
         ],
         bug: 2,
-        fix: 'Gym cancelled; Saturday runs with Ngozi.',
+        fix: 'Gym cancelled; Saturday runs with Naomi.',
         explanation: 'The gym was cut in Chapter 2.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Family: support ₦40,000 + family line ₦20,000. Total?',
-        answers: ['60000', '60,000', '₦60,000', '₦60000'],
+        prompt: 'Family: support $400 + family line $200. Total?',
+        answers: ['600', '$600'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
         prompt: 'Order the five versions of Ada\'s line.',
-        lines: ['v1: where the raise went', 'v2: the first ₦65,000', 'v3: the values map', 'v4: the hard choices', 'v5: on purpose'],
+        lines: ['v1: where the raise went', 'v2: the first $650', 'v3: the values map', 'v4: the hard choices', 'v5: on purpose'],
       },
       {
         kind: 'mcq',

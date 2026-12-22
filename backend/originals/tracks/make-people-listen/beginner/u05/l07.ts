@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Producer\'s Notes: pick your moment',
-  summary: 'Miracle confesses: the first time she mentioned Lagos, Papa had just come home from a three-hour traffic jam, hungry, with the generator broken. Tey: "Producer\'s Notes on timing, please. Urgently."',
+  summary: 'Miracle confesses: the first time she mentioned Boston, Papa had just come home from a three-hour traffic jam, hungry, with the generator broken. Tey: "Producer\'s Notes on timing, please. Urgently."',
   minutes: 11,
   outcomes: [
     'Choose a time when people can actually listen',
@@ -46,9 +46,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did Miracle\'s first Lagos conversation go so badly?',
+        prompt: 'Why did Miracle\'s first Boston conversation go so badly?',
         options: [
-          { text: 'Lagos is a bad idea', why: 'The idea wasn\'t the issue. The timing was.' },
+          { text: 'Boston is a bad idea', why: 'The idea wasn\'t the issue. The timing was.' },
           { text: 'Papa was tired, hungry and stressed, so he couldn\'t really listen' },
           { text: 'She spoke too quietly', why: 'That was David\'s chapter.' },
         ],
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
         prompt: 'Miracle\'s plan. Which line ignores the Producer\'s Notes?',
         lines: [
           'Ask both parents to talk on Sunday after lunch.',
-          'Start the conversation in the car on the way to Auntie\'s wedding.',
+          'Start the conversation in the car on the way to Aunt\'s wedding.',
           'Allow a second conversation if they need time.',
         ],
         bug: 1,

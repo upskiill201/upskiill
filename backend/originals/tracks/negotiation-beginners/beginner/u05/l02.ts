@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       title: 'Five steps after a no',
       steps: [
         { title: '1. Thank them and stay calm', body: '"Thank you for being honest." A calm voice keeps the door open.' },
-        { title: '2. Find the real obstacle', body: '"Is it the amount, or the timing?" Tobi: "Both. The quarter\'s budget is set, and I need to justify a big jump."' },
-        { title: '3. Ask what would make it possible', body: '"What would you need to see to justify ₦480,000?" Tobi: "The design system shipped, and the new onboarding flow live."' },
+        { title: '2. Find the real obstacle', body: '"Is it the amount, or the timing?" Toby: "Both. The quarter\'s budget is set, and I need to justify a big jump."' },
+        { title: '3. Ask what would make it possible', body: '"What would you need to see to justify $4,800?" Toby: "The design system shipped, and the new onboarding flow live."' },
         { title: '4. Offer a staged or conditional deal', body: '"Could we do part now and the rest when those two goals are done?"' },
         { title: '5. Agree a date, in writing', body: '"Could we put the goals and a review date in an email today?"' },
       ],
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match Tobi\'s obstacle to Ada\'s answer.',
+        prompt: 'Match Toby\'s obstacle to Ada\'s answer.',
         pairs: [
           ['The quarter\'s budget is set', 'Part now, part next quarter'],
           ['He must justify a big jump', 'Tie the rest to two goals'],
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many goals did Tobi name to justify ₦480,000?',
+        prompt: 'How many goals did Toby name to justify $4,800?',
         answers: ['2', 'two'],
         placeholder: 'A number',
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why tie the rest of the raise to goals?',
         options: [
           { text: 'To make Ada work harder for free', why: 'The goals are her job; the raise rewards them.' },
-          { text: 'It gives Tobi a clear reason to justify it, and Ada a clear path' },
+          { text: 'It gives Toby a clear reason to justify it, and Ada a clear path' },
           { text: 'It doesn\'t help', why: 'It removes his main obstacle.' },
         ],
         answer: 1,

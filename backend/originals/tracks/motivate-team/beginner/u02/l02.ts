@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Meet the people you help',
-  summary: 'Monday, after Nurse Adaeze\'s call, the team closes more tickets than any day this quarter. Folake asks Miracle what she did. Miracle isn\'t sure it wasn\'t luck. Tey sends her the research.',
+  summary: 'Monday, after Nurse Adriana\'s call, the team closes more tickets than any day this quarter. Freya asks Miracle what she did. Miracle isn\'t sure it wasn\'t luck. Tey sends her the research.',
   minutes: 12,
   outcomes: [
     'Know the famous call-centre study on task significance',
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
         prompt: 'Match the call centre to Clinic Success.',
         pairs: [
           ['Callers', 'Clinic Success agents'],
-          ['Scholarship student', 'Mrs Lawal and her baby'],
-          ['Five-minute meeting', 'Nurse Adaeze on video'],
+          ['Scholarship student', 'Mrs Lang and her baby'],
+          ['Five-minute meeting', 'Nurse Adriana on video'],
         ],
       },
       {

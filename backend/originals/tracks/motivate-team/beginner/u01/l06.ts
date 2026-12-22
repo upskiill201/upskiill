@@ -15,8 +15,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'compare',
       title: 'Friday, end of Week 1',
-      before: { label: 'Speech and pizza', text: '"Great first week, team! I really believe in us. The rollout is going to be amazing. Pizza\'s here!" (Bisi, quietly: "Same speech. Different pizza.")' },
-      after: { label: 'You said, we did', text: '"You told me three things this week. Headsets: fixed today. Ticket system: IT fixes it Wednesday. Never seeing a clinic: I\'ve asked Folake for visits, answer Monday. Pizza\'s here too, as a thank-you for being honest."' },
+      before: { label: 'Speech and pizza', text: '"Great first week, team! I really believe in us. The rollout is going to be amazing. Pizza\'s here!" (Beth, quietly: "Same speech. Different pizza.")' },
+      after: { label: 'You said, we did', text: '"You told me three things this week. Headsets: fixed today. Ticket system: IT fixes it Wednesday. Never seeing a clinic: I\'ve asked Freya for visits, answer Monday. Pizza\'s here too, as a thank-you for being honest."' },
       notes: [
         'The speech asks for belief. The list earns it.',
         'Each item connects to something they said.',
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Broken headsets', 'Fixed today'],
           ['Crashing ticket system', 'IT fixes it Wednesday'],
-          ['Never seeing a clinic', 'Asked Folake; answer Monday'],
+          ['Never seeing a clinic', 'Asked Freya; answer Monday'],
         ],
       },
       {

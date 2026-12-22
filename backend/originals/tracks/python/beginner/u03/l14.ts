@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Averages',
-  summary: 'Four people paid late this month: 2, 5, 1 and 12 days late. Tunde says "on average we\'re only a few days late, it\'s fine." Ada works out the average, and then what it hides.',
+  summary: 'Four people paid late this month: 2, 5, 1 and 12 days late. Timur says "on average we\'re only a few days late, it\'s fine." Ada works out the average, and then what it hides.',
   minutes: 11,
   outcomes: [
     'Work out an average: total divided by how many',
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
       title: 'Days late',
       caption: 'The average, and the biggest value hiding inside it.',
       code: 'a, b, c, d = 2, 5, 1, 12\n\ntotal = a + b + c + d\ncount = 4\n\nprint(f"Average: {total / count} days late")\nprint(f"Without the 12: {(a + b + c) / 3:.1f}")\n',
-      challenge: 'Tunde, the 12, pays 2 days late next month. Change d and run it again.',
+      challenge: 'Timur, the 12, pays 2 days late next month. Change d and run it again.',
     },
   ],
   apply: {
@@ -63,12 +63,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print the average of the four payments in naira',
-        starter: 'a = 30000\nb = 30000\nc = 15000\nd = 25000\n',
-        solution: 'a = 30000\nb = 30000\nc = 15000\nd = 25000\nprint((a + b + c + d) / 4)\n',
+        prompt: 'Print the average of the four payments in dollars',
+        starter: 'a = 300\nb = 300\nc = 150\nd = 250\n',
+        solution: 'a = 300\nb = 300\nc = 150\nd = 250\nprint((a + b + c + d) / 4)\n',
         hint: 'Brackets around the sum, then / 4.',
         checks: [
-          { message: 'Print 25000.0', outputEquals: '25000.0' },
+          { message: 'Print 250.0', outputEquals: '250.0' },
           { message: 'Bracket the sum', codeIncludes: '(a + b + c + d)' },
         ],
       },
@@ -129,11 +129,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Tunde says "on average we\'re only 5 days late, it\'s fine". Is it?',
+        message: 'Timur says "on average we\'re only 5 days late, it\'s fine". Is it?',
         prompt: "Ada's best reply?",
         options: [
           { text: 'Yes, 5 is small.', why: 'The average hides the 12-day outlier.' },
-          { text: 'Three of us were 1 to 5 days late. One was 12. The average hides that. Tunde, it\'s you.' },
+          { text: 'Three of us were 1 to 5 days late. One was 12. The average hides that. Timur, it\'s you.' },
           { text: 'Averages don\'t apply to money.', why: 'They do. They just need care.' },
         ],
         answer: 1,
@@ -154,7 +154,7 @@ const lesson: OriginalLesson = {
     title: 'Median, the middle value',
     summary: 'The median is the middle value when you sort them: for 1, 2, 5, 12 it\'s 3.5. It ignores how big the outlier is. Python\'s statistics module has statistics.median().',
   },
-  notes: 'Arithmetic mean = sum / count. (2+5+1+12)/4 = 5.0; (2+5+1)/3 = 2.67; 20/11 = 1.818... (wrong count); (30000+30000+15000+25000)/4 = 25000.0; 2+5+1+12/4 = 11.0. statistics.median (Python docs, statistics module). The 12-day late payer is Tunde (story).',
+  notes: 'Arithmetic mean = sum / count. (2+5+1+12)/4 = 5.0; (2+5+1)/3 = 2.67; 20/11 = 1.818... (wrong count); (30000+30000+15000+25000)/4 = 25000.0; 2+5+1+12/4 = 11.0. statistics.median (Python docs, statistics module). The 12-day late payer is Timur (story).',
 };
 
 export default lesson;

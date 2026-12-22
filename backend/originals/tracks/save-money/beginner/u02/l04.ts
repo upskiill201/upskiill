@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Small cuts vs big cuts',
-  summary: 'Yaw\'s plan: cut every small thing. Efua\'s plan: look at the biggest lines first. Same goal, very different results. Which one finds more money with less misery?',
+  summary: 'Max\'s plan: cut every small thing. Emma\'s plan: look at the biggest lines first. Same goal, very different results. Which one finds more money with less misery?',
   minutes: 11,
   outcomes: [
     'Find your biggest spending lines',
@@ -14,17 +14,17 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Two ways to find GH₵250 a month',
+      title: 'Two ways to find $250 a month',
       before: {
         label: 'Cut every small thing',
-        text: 'No sweets: saves GH₵10\nNo Friday kelewele: saves GH₵48\nNo birthday gifts: saves GH₵30\nNo match tickets: saves GH₵40\nNo drinks with the team: saves GH₵32\nTotal: GH₵160 a month, and a miserable month',
+        text: 'No sweets: saves $10\nNo Friday loaded fries: saves $48\nNo birthday gifts: saves $30\nNo match tickets: saves $40\nNo drinks with the team: saves $32\nTotal: $160 a month, and a miserable month',
       },
       after: {
         label: 'Look at the big lines first',
-        text: 'Food out (GH₵440): pack lunch on two lab days a week, saves GH₵60\nStaples: one shared market trip a week instead of daily hall-shop buys, saves GH₵50\nSubscriptions and fees: saves GH₵110\nWater and drinks: filter bottle, saves GH₵40\nTotal: GH₵260 a month, and Friday kelewele stays',
+        text: 'Food out ($440): pack lunch on two lab days a week, saves $60\nStaples: one shared market trip a week instead of daily hall-shop buys, saves $50\nSubscriptions and fees: saves $110\nWater and drinks: filter bottle, saves $40\nTotal: $260 a month, and Friday loaded fries stays',
       },
       notes: [
-        'For most people the biggest lines are housing, transport and food. For Kofi, food is the biggest he controls.',
+        'For most people the biggest lines are housing, transport and food. For Niko, food is the biggest he controls.',
         'A 15% cut in a big line often beats a 100% cut in five small ones.',
         'Small cuts to joys feel huge. Big-line changes like packing lunch barely feel like anything after a week.',
         'Small cuts still help when they\'re leaks (the unused app). Keep the small joys that matter.',
@@ -41,17 +41,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Efua\'s cuts: 60 + 50 + 110 + 40. Total per month?',
-        answers: ['260', 'GH₵260', '260 cedis'],
+        prompt: 'Emma\'s cuts: 60 + 50 + 110 + 40. Total per month?',
+        answers: ['260', '$260'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
         prompt: 'Which approach saved more, and felt less painful?',
         options: [
-          { text: 'Cutting every small thing', why: 'GH₵160, with every joy gone.' },
+          { text: 'Cutting every small thing', why: '$160, with every joy gone.' },
           { text: 'Looking at the big lines first' },
-          { text: 'They were the same', why: 'GH₵260 vs GH₵160.' },
+          { text: 'They were the same', why: '$260 vs $160.' },
         ],
         answer: 1,
       },
@@ -69,15 +69,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A 15% cut on a GH₵400 food line saves how much?',
-        answers: ['60', 'GH₵60', '60 cedis'],
+        prompt: 'A 15% cut on a $400 food line saves how much?',
+        answers: ['60', '$60'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'yaw',
         message: 'I\'ll cut sweets, drinks, gifts, tickets, everything small. That\'s serious saving!',
-        prompt: 'Efua\'s best reply?',
+        prompt: 'Emma\'s best reply?',
         options: [
           { text: 'What are your three biggest lines? Start there. You might keep your match tickets and still save more.' },
           { text: 'Perfect plan.', why: 'Lots of pain for less money.' },
@@ -94,16 +94,16 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which cut costs Kofi something he values for very little money?',
+        prompt: 'Which cut costs Niko something he values for very little money?',
         lines: [
           'Pack lunch on two lab days.',
           'Shared weekly market trip.',
-          'Stop Friday drinks with the football team (GH₵32 a month).',
+          'Stop Friday drinks with the football team ($32 a month).',
           'Filter bottle instead of sachets.',
         ],
         bug: 2,
         fix: 'Keep Friday drinks: real value, small cost.',
-        explanation: 'GH₵32 a month buys friendship and fun. Big-line changes already found the money.',
+        explanation: '$32 a month buys friendship and fun. Big-line changes already found the money.',
       },
       {
         kind: 'matchPairs',

@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'I never set random_state. Every run gives a new score, and I report my favourite.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Smart: the best run is the real one.', why: 'That\'s picking a lucky draw, not measuring.' },
           { text: 'random_state makes the model better.', why: 'It makes the split repeatable, not the model better.' },

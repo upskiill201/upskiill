@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Win-win myths',
-  summary: 'Remi thinks win-win means "everyone gives a bit". Ngozi thinks it means being nice. Both miss the point. Fact or myth?',
+  summary: 'Remi thinks win-win means "everyone gives a bit". Naomi thinks it means being nice. Both miss the point. Fact or myth?',
   minutes: 11,
   outcomes: [
     'Know what win-win really means',
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         groups: ['Bigger deal', 'Claiming a share'],
         items: [
           { text: 'Adding a two-year lease', group: 0 },
-          { text: 'Opening at ₦1,300,000', group: 1 },
+          { text: 'Opening at $13,000', group: 1 },
           { text: 'Offering to fix the lock', group: 0 },
           { text: 'Using the market range', group: 1 },
         ],

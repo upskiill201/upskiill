@@ -7,7 +7,7 @@ const FIT4 = 'model = LinearRegression()\nmodel.fit(train[feats], train["booking
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Predictions vs certainty',
-  summary: 'Yaba\'s manager reads "34.2 bookings" and rosters for exactly 34. Then 30 turn up, and she blames the model. The forecast wasn\'t wrong: it was never that certain. How do you say how sure a forecast is?',
+  summary: 'York\'s manager reads "34.2 bookings" and rosters for exactly 34. Then 30 turn up, and she blames the model. The forecast wasn\'t wrong: it was never that certain. How do you say how sure a forecast is?',
   minutes: 12,
   outcomes: [
     'Express a forecast with its typical error',
@@ -19,17 +19,17 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '34.2',
       beats: [
-        { speaker: 'narrator', text: 'Yaba\'s manager, Mrs Okonkwo, on the phone to Bisi: "Your computer said 34.2. We got 30. I staffed for 34."' },
-        { speaker: 'bisi', text: '(to Halima) She thinks the decimal means it\'s precise.' },
+        { speaker: 'narrator', text: 'York\'s manager, Mrs Olsson, on the phone to Beth: "Your computer said 34.2. We got 30. I staffed for 34."' },
+        { speaker: 'bisi', text: '(to Yasmin) She thinks the decimal means it\'s precise.' },
         { speaker: 'halima', text: 'On the test weeks, the model was within 3 bookings 59 times out of 96: about 6 weeks in 10. 30 against 34 is a normal week.' },
         { speaker: 'miracle', text: 'So stop sending 34.2. Send "about 34, usually within 3, sometimes more".' },
-        { speaker: 'tey', text: 'A forecast is a best guess with a spread around it. How should Halima send forecasts from now on?' },
+        { speaker: 'tey', text: 'A forecast is a best guess with a spread around it. How should Yasmin send forecasts from now on?' },
       ],
       choice: {
-        prompt: 'How should Halima send forecasts?',
+        prompt: 'How should Yasmin send forecasts?',
         options: [
           { text: 'A rounded number with its usual spread: "about 34, usually within 3".', outcome: 'Yes. It\'s honest about uncertainty, and managers can plan for a range instead of a single number.', best: true },
-          { text: 'With more decimals, so it looks precise: 34.21.', outcome: 'More decimals make it look surer, not be surer. That\'s exactly what misled Mrs Okonkwo.' },
+          { text: 'With more decimals, so it looks precise: 34.21.', outcome: 'More decimals make it look surer, not be surer. That\'s exactly what misled Mrs Olsson.' },
           { text: 'Stop sending forecasts: they\'re sometimes wrong.', outcome: '"About 34, within 3" is far more useful than no forecast. Every forecast is sometimes off.' },
         ],
       },
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did "34.2" mislead Mrs Okonkwo?',
+        prompt: 'Why did "34.2" mislead Mrs Olsson?',
         options: [
           { text: 'The model was broken', why: '30 vs 34 is within the normal spread.' },
           { text: 'She can\'t read decimals', why: 'She read it right. It just didn\'t say how sure it was.' },
@@ -85,8 +85,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'bisi',
-        message: 'Mrs Okonkwo asks: how many weeks is it way off?',
-        prompt: 'Halima\'s best reply?',
+        message: 'Mrs Olsson asks: how many weeks is it way off?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Never.', why: 'The worst test week was off by 10.7.' },
           { text: '83 of 96 test weeks were within 5. The rest were further off, up to about 11, usually around holidays.' },
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of this message to Yaba is misleading?',
+        prompt: 'Which line of this message to York is misleading?',
         lines: ['Next week: about 34 bookings.', 'Usually within 3 either way.', 'Plan for exactly 34.2 patients.'],
         bug: 2,
         fix: 'Plan for 31 to 37, and a little more cover on rainy weeks.',
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Prediction intervals',
-    summary: 'Statisticians call a forecast\'s range a prediction interval. A simple honest version is the one Halima used: look at how far off the model was on test weeks, and quote that.',
+    summary: 'Statisticians call a forecast\'s range a prediction interval. A simple honest version is the one Yasmin used: look at how far off the model was on test weeks, and quote that.',
   },
   notes: 'Four-feature model, test weeks 41-52: |error| <= 3 in 59 of 96 (61%), <= 5 in 83 of 96; worst 10.7. Yaba next-week plan (50 h, 4 nurses, no holiday, 1 rain day) forecast 34.2. Mrs Okonkwo is narrated (Yaba clinic manager).',
 };

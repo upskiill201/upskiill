@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Your assumptions show',
-  summary: 'Folake has a rule: every Clinic Success agent must log what they\'re doing every 15 minutes. "Otherwise they slack." Bisi calls it "the babysitting sheet". Miracle wonders what it\'s teaching the team. Tey deals out the cards.',
+  summary: 'Freya has a rule: every Clinic Success agent must log what they\'re doing every 15 minutes. "Otherwise they slack." Beth calls it "the babysitting sheet". Miracle wonders what it\'s teaching the team. Tey deals out the cards.',
   minutes: 11,
   outcomes: [
     'Know how a leader\'s assumptions turn into rules',
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 4: Measure outcomes, not activity</h3><p>Instead of \"what are you doing every 15 minutes?\", ask \"how many clinics went live this week, and are they happy?\" Outcomes tell you what matters. Activity logs tell you who's good at filling in logs.</p><h3>Card 5: Deal with the exception directly</h3><p>If one person really isn't working, talk to that person. Don't build a rule that punishes everyone for one person's behaviour.</p><h3>Card 6: Change the rule with the boss, not around them</h3><p>Miracle can't just bin Folake's sheet. But she can propose a trial: \"Two weeks without the sheet, measured on clinics live. If it drops, we bring it back.\"</p>",
+      html: "<h3>Card 4: Measure outcomes, not activity</h3><p>Instead of \"what are you doing every 15 minutes?\", ask \"how many clinics went live this week, and are they happy?\" Outcomes tell you what matters. Activity logs tell you who's good at filling in logs.</p><h3>Card 5: Deal with the exception directly</h3><p>If one person really isn't working, talk to that person. Don't build a rule that punishes everyone for one person's behaviour.</p><h3>Card 6: Change the rule with the boss, not around them</h3><p>Miracle can't just bin Freya's sheet. But she can propose a trial: \"Two weeks without the sheet, measured on clinics live. If it drops, we bring it back.\"</p>",
     },
     {
       kind: 'check',
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Could we try two weeks without it, measured on clinics live? If the number drops, we bring the sheet back.' },
-          { text: 'They won\'t. Trust me.', why: 'Folake needs evidence, not trust.' },
+          { text: 'They won\'t. Trust me.', why: 'Freya needs evidence, not trust.' },
           { text: 'I\'ll quietly stop using it.', why: 'Going around your boss costs trust.' },
         ],
         answer: 0,

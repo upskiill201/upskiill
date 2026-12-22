@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '5% of ₦400,000. How much a month, in naira?',
-        answers: ['20000', '20,000'],
+        prompt: '5% of $4,000. How much a month, in dollars?',
+        answers: ['200'],
         placeholder: 'A number',
       },
       {
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in Ada\'s message is an awkwardness habit?',
         lines: [
-          'Good morning, Mr Adeyemi.',
+          'Good morning, Mr Romano.',
           'Sorry, sorry, I know this is annoying.',
           'I\'d like to stay in the flat.',
           'Can we talk about the new rent?',
@@ -91,8 +91,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦20,000 a month for a year. How much, in naira?',
-        answers: ['240000', '240,000'],
+        prompt: '$200 a month for a year. How much, in dollars?',
+        answers: ['2400', '2,400'],
         placeholder: 'A number',
       },
       {

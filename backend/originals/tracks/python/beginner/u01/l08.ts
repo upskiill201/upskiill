@@ -15,10 +15,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Arjun sent Ada this: print(200000 // 10). No note, nothing. What do you think it means?', replies: ['No idea', 'Something about money?'] },
+        { tey: 'Arjun sent Ada this: print(2000 // 10). No note, nothing. What do you think it means?', replies: ['No idea', 'Something about money?'] },
         { tey: "Exactly. Code tells Python what to do. It doesn't tell humans WHY. That's what comments are for." },
         { tey: 'A comment starts with #. Python ignores everything from the # to the end of the line. It is a note for people.', replies: ['Show me'] },
-        { tey: '# Each member\'s share of the pot\nprint(200000 // 10)\n\nNow it makes sense. The comment says why the line is there.' },
+        { tey: '# Each member\'s share of the pot\nprint(2000 // 10)\n\nNow it makes sense. The comment says why the line is there.' },
         { tey: 'Second trick: put # in front of a line of code and Python skips it. Programmers call this commenting out. Great for testing.', replies: ['Should I comment every line?'] },
         { tey: "No. print(\"Hello\") doesn't need a note saying \"prints hello\". Comment the WHY and the surprising bits, not the obvious." },
       ],
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Python skips comments',
       caption: 'Three lines start with #. Press Run and see which ones print.',
-      code: '# The office ajo, version 0.0\nprint("OFFICE AJO")\n# print("This line is switched off")\nprint("Members:", 10)  # a comment can go at the end of a line too\n',
+      code: '# The office club, version 0.0\nprint("OFFICE CLUB")\n# print("This line is switched off")\nprint("Members:", 10)  # a comment can go at the end of a line too\n',
       challenge: 'Remove the # in front of the switched-off line and run it again.',
     },
     {
@@ -87,11 +87,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Switch off the test line without deleting it',
-        starter: 'print("OFFICE AJO")\nprint("TEST - delete me later")\nprint("Members: 10")\n',
-        solution: 'print("OFFICE AJO")\n# print("TEST - delete me later")\nprint("Members: 10")\n',
+        starter: 'print("OFFICE CLUB")\nprint("TEST - delete me later")\nprint("Members: 10")\n',
+        solution: 'print("OFFICE CLUB")\n# print("TEST - delete me later")\nprint("Members: 10")\n',
         hint: 'Put # at the start of the TEST line.',
         checks: [
-          { message: 'Print OFFICE AJO, then Members: 10, and nothing else', outputEquals: 'OFFICE AJO\nMembers: 10' },
+          { message: 'Print OFFICE CLUB, then Members: 10, and nothing else', outputEquals: 'OFFICE CLUB\nMembers: 10' },
           { message: 'Keep the test line in the code, commented out', codeIncludes: 'TEST' },
         ],
       },
@@ -111,9 +111,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line will Python try to run as code, and fail?',
         language: 'python',
-        lines: ['# Ajo tracker by Ada', 'Ajo tracker version 0.0', 'print("OFFICE AJO")'],
+        lines: ['# Club tracker by Ada', 'Club tracker version 0.0', 'print("OFFICE CLUB")'],
         bug: 1,
-        fix: '# Ajo tracker version 0.0',
+        fix: '# Club tracker version 0.0',
         explanation: 'Without a #, Python reads the note as code and can\'t understand it.',
       },
       {

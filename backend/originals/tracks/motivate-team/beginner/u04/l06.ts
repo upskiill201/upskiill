@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Sharing the hard stuff',
-  summary: 'Before Monday\'s rota meeting, Miracle realises it isn\'t just Saturdays. Bisi gets every angry clinic. Halima gets every Hausa call. Chidi gets every "hard one". Tey helps her plan a fair way to share the work nobody wants.',
+  summary: 'Before Monday\'s rota meeting, Miracle realises it isn\'t just Saturdays. Beth gets every angry clinic. Yasmin gets every Spanish call. Cyrus gets every "hard one". Tey helps her plan a fair way to share the work nobody wants.',
   minutes: 12,
   outcomes: [
     'Share unpopular work fairly in five steps',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Make it visible', body: 'List the unpopular work: Saturdays, angry clinics, 8 p.m. on-call, data clean-up. Next to each, who\'s actually been doing it. Seeing it is often enough to shock everyone.' },
         { title: '2. Agree a clear rule together', body: '"One Saturday each a month. On-call rotates weekly. Angry clinics go to whoever owns the clinic." A clear rule, agreed together, is procedural fairness.' },
-        { title: '3. Respect strengths, but share the load', body: 'Halima is the only Hausa speaker, so Hausa calls are hers. That\'s fine, if something else comes off her plate in return. Fair doesn\'t mean identical tasks.' },
+        { title: '3. Respect strengths, but share the load', body: 'Yasmin is the only Spanish speaker, so Spanish calls are hers. That\'s fine, if something else comes off her plate in return. Fair doesn\'t mean identical tasks.' },
         { title: '4. Give something back', body: 'Saturday shifts earn a weekday off. On-call week means no 9 a.m. stand-up. Unpopular work should cost the same for everyone, and be paid back.' },
         { title: '5. Review it monthly', body: '"Is anyone carrying more than their share?" Two minutes, once a month. Rotas drift back to "whoever\'s free" if nobody checks.' },
       ],
@@ -26,9 +26,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'compare',
       title: 'The rota, before and after',
-      before: { label: 'Whoever\'s free', text: 'Halima: every Saturday. Bisi: every angry clinic. Chidi: every hard one. Emmanuel: never on-call. (Nobody planned it. It just happened.)' },
-      after: { label: 'Agreed rules', text: 'Saturdays: one each a month, with a weekday off. On-call: rotates weekly. Angry clinics: the clinic\'s owner, with Bisi as backup. Hausa calls: Halima, so her data clean-up moves to Emmanuel.' },
-      notes: ['The unfairness was nobody\'s plan, so nobody saw it.', 'Clear rules stop the drift.', 'Halima keeps Hausa, and loses something else.'],
+      before: { label: 'Whoever\'s free', text: 'Yasmin: every Saturday. Beth: every angry clinic. Cyrus: every hard one. Emmanuel: never on-call. (Nobody planned it. It just happened.)' },
+      after: { label: 'Agreed rules', text: 'Saturdays: one each a month, with a weekday off. On-call: rotates weekly. Angry clinics: the clinic\'s owner, with Beth as backup. Spanish calls: Yasmin, so her data clean-up moves to Emmanuel.' },
+      notes: ['The unfairness was nobody\'s plan, so nobody saw it.', 'Clear rules stop the drift.', 'Yasmin keeps Hausa, and loses something else.'],
     },
   ],
   apply: {
@@ -57,17 +57,17 @@ const lesson: OriginalLesson = {
           { text: 'On-call rotates weekly', group: 0 },
           { text: '"Whoever\'s free"', group: 1 },
           { text: 'Saturday earns a weekday off', group: 0 },
-          { text: '"Bisi\'s good with angry ones"', group: 1 },
+          { text: '"Beth\'s good with angry ones"', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'halima',
-        message: 'But I\'m the only one who speaks Hausa. I have to do those calls.',
+        message: 'But I\'m the only one who speaks Spanish. I have to do those calls.',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Then you\'ll just have more work.', why: 'That\'s the unfairness again.' },
-          { text: 'Let\'s stop Hausa support.', why: 'Clinics need it. Rebalance instead.' },
+          { text: 'Let\'s stop Spanish support.', why: 'Clinics need it. Rebalance instead.' },
           { text: 'You do, and you\'re brilliant at them. So your data clean-up moves to Emmanuel. Fair isn\'t identical tasks.' },
         ],
         answer: 2,

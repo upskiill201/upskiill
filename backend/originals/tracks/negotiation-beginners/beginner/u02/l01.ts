@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"What\'s your walk-away?"',
-  summary: 'Mr Adeyemi agrees to meet on Saturday. Ada is ready to "just talk". Then Lucía asks three questions Ada can\'t answer, and the meeting suddenly feels very close.',
+  summary: 'Mr Romano agrees to meet on Saturday. Ada is ready to "just talk". Then Lucía asks three questions Ada can\'t answer, and the meeting suddenly feels very close.',
   minutes: 11,
   outcomes: [
     'See why "just talking" isn\'t preparation',
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Look at what similar flats nearby cost, and what moving would really cost', outcome: 'Right. Facts first. Every other number comes from them.', best: true },
           { text: 'Practise sounding confident in the mirror', outcome: 'Confidence helps, but without facts she\'ll still guess.' },
-          { text: 'Decide to offer ₦1,000,000 and see what happens', outcome: 'A number with no reason behind it. He\'ll laugh, and she won\'t know why.' },
+          { text: 'Decide to offer $10,000 and see what happens', outcome: 'A number with no reason behind it. He\'ll laugh, and she won\'t know why.' },
         ],
       },
     },
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is offering ₦1,000,000 "to see what happens" a weak plan?',
+        prompt: 'Why is offering $10,000 "to see what happens" a weak plan?',
         options: [
           { text: 'It\'s too high', why: 'It\'s very low, with no facts behind it.' },
           { text: 'It has no reason behind it, so it\'s easy to dismiss' },

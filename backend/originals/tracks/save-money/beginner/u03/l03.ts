@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Distance helps',
-      html: '<p>In 2006, economists Nava Ashraf, Dean Karlan and Wendy Yin worked with a bank in the Philippines. They offered some customers a special savings account: you chose a goal or a date, and you couldn\'t take the money out until you reached it.</p><p>Not everyone wanted it. But the people who were offered it saved noticeably more after a year than similar customers who weren\'t. Many of them <em>chose</em> to tie their own hands, because they knew that money within reach gets spent.</p><p>That\'s called a <strong>commitment device</strong>: something you set up today that makes it harder for future-you to undo a good plan.</p><p><strong>Three levels of distance:</strong></p><ol><li><strong>A separate pot.</strong> A different wallet, account or envelope, named for the goal. Low friction: easy to reach in an emergency, but not mixed with spending money.</li><li><strong>Not linked to spending.</strong> No card, no app connection, no "pay from savings" option. Taking money out takes several steps and a little time.</li><li><strong>Locked until a date or amount.</strong> Some savings products don\'t allow withdrawals until a set date. Strongest, but only for money you\'re sure you won\'t need. Never lock your emergency fund.</li></ol><p><strong>Kofi\'s set-up:</strong> emergency fund in a separate pot he can reach in a day. Laptop jar in a place not linked to any app he pays with, and he\'s told Efua: "If I ask to take money out of the laptop jar, ask me why."</p>',
+      html: '<p>In 2006, economists Nava Ashraf, Dean Karlan and Wendy Yin worked with a bank in the Philippines. They offered some customers a special savings account: you chose a goal or a date, and you couldn\'t take the money out until you reached it.</p><p>Not everyone wanted it. But the people who were offered it saved noticeably more after a year than similar customers who weren\'t. Many of them <em>chose</em> to tie their own hands, because they knew that money within reach gets spent.</p><p>That\'s called a <strong>commitment device</strong>: something you set up today that makes it harder for future-you to undo a good plan.</p><p><strong>Three levels of distance:</strong></p><ol><li><strong>A separate pot.</strong> A different wallet, account or envelope, named for the goal. Low friction: easy to reach in an emergency, but not mixed with spending money.</li><li><strong>Not linked to spending.</strong> No card, no app connection, no "pay from savings" option. Taking money out takes several steps and a little time.</li><li><strong>Locked until a date or amount.</strong> Some savings products don\'t allow withdrawals until a set date. Strongest, but only for money you\'re sure you won\'t need. Never lock your emergency fund.</li></ol><p><strong>Niko\'s set-up:</strong> emergency fund in a separate pot he can reach in a day. Laptop jar in a place not linked to any app he pays with, and he\'s told Emma: "If I ask to take money out of the laptop jar, ask me why."</p>',
     },
     {
       kind: 'check',
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Laptop jar: not linked to spending apps.',
           'Emergency fund: locked until next year.',
-          'Efua asks "why?" before any laptop withdrawal.',
+          'Emma asks "why?" before any laptop withdrawal.',
         ],
         bug: 1,
         fix: 'Emergency fund: separate, reachable within a day.',
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Kofi ask Efua to ask "why?" before withdrawals?',
+        prompt: 'Why did Niko ask Emma to ask "why?" before withdrawals?',
         options: [
           { text: 'He wants her to control his money', why: 'He keeps control; she just asks a question.' },
           { text: 'A small social check adds friction without handing her his money' },

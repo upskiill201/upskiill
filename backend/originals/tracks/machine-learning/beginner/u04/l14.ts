@@ -5,7 +5,7 @@ import { SETUP } from './code';
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Reporting a score honestly',
-  summary: 'A number on a slide gets repeated, quoted and remembered. Before Halima writes one down, she checks four things: compared to what, tested on what, how sure, and what it means for a person.',
+  summary: 'A number on a slide gets repeated, quoted and remembered. Before Yasmin writes one down, she checks four things: compared to what, tested on what, how sure, and what it means for a person.',
   minutes: 12,
   outcomes: [
     'Report a score next to a baseline',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Four questions before any number',
-      html: '<p>"82.5% accurate" sounds good. On its own, it\'s almost meaningless. Halima checks four things before a number goes on a slide.</p><p><strong>1. Compared to what?</strong> Always show a baseline. "Everyone comes" is right 81.5% of the time on week 12. So 82.5% is only 1 point better. That\'s the honest headline.</p><p><strong>2. Tested on what?</strong> Say which bookings: "week 12, 200 bookings the predictor never saw, with the leak removed and settings chosen on weeks 10 and 11".</p><p><strong>3. How sure?</strong> One small test set is partly luck. On random splits the same predictor\'s top 20 ranged from 6 to 13 no-shows. Say so.</p><p><strong>4. What does it mean for a person?</strong> Accuracy hides the useful part. The predictor flags 16 bookings as "will miss", and 9 of them do. Its top 20 catches 12 no-shows, where 20 random calls would reach about 4. That\'s what Bisi\'s evening looks like.</p><p>Put together: <em>"On a week it had never seen, v0.4\'s 20 riskiest bookings included 12 of the 37 no-shows, about three times as many as random calls. Overall accuracy is barely above guessing, because most patients come anyway."</em></p>',
+      html: '<p>"82.5% accurate" sounds good. On its own, it\'s almost meaningless. Yasmin checks four things before a number goes on a slide.</p><p><strong>1. Compared to what?</strong> Always show a baseline. "Everyone comes" is right 81.5% of the time on week 12. So 82.5% is only 1 point better. That\'s the honest headline.</p><p><strong>2. Tested on what?</strong> Say which bookings: "week 12, 200 bookings the predictor never saw, with the leak removed and settings chosen on weeks 10 and 11".</p><p><strong>3. How sure?</strong> One small test set is partly luck. On random splits the same predictor\'s top 20 ranged from 6 to 13 no-shows. Say so.</p><p><strong>4. What does it mean for a person?</strong> Accuracy hides the useful part. The predictor flags 16 bookings as "will miss", and 9 of them do. Its top 20 catches 12 no-shows, where 20 random calls would reach about 4. That\'s what Beth\'s evening looks like.</p><p>Put together: <em>"On a week it had never seen, v0.4\'s 20 riskiest bookings included 12 of the 37 no-shows, about three times as many as random calls. Overall accuracy is barely above guessing, because most patients come anyway."</em></p>',
     },
     {
       kind: 'check',
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Halima\'s four questions.',
+        prompt: 'Order Yasmin\'s four questions.',
         lines: ['Compared to what?', 'Tested on what?', 'How sure?', 'What does it mean for a person?'],
       },
       {
@@ -82,11 +82,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Just say 82.5%. Nobody will ask about baselines.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Fine, 82.5% it is.', why: 'Without the baseline it misleads.' },
           { text: 'Let\'s say 90% to be safe.', why: 'Never round up a score.' },
-          { text: 'Someone will, and then we look like we hid it. Better: "12 of the 37 no-shows in the 20 calls Bisi makes, three times random." That\'s the real win.' },
+          { text: 'Someone will, and then we look like we hid it. Better: "12 of the 37 no-shows in the 20 calls Beth makes, three times random." That\'s the real win.' },
         ],
         answer: 2,
       },
@@ -115,11 +115,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which sentence would Bisi find most useful?',
+        prompt: 'Which sentence would Beth find most useful?',
         options: [
           { text: '"The model is 82.5% accurate."', why: 'True, but it doesn\'t tell her what her evening looks like.' },
           { text: '"Your 20 calls will reach about 12 people who\'d miss, instead of about 4."' },
-          { text: '"k = 15 with min-max scaling."', why: 'Accurate, but it\'s for Miracle, not Bisi.' },
+          { text: '"k = 15 with min-max scaling."', why: 'Accurate, but it\'s for Miracle, not Beth.' },
         ],
         answer: 1,
       },

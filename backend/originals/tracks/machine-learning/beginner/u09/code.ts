@@ -1,5 +1,5 @@
 /**
- * Chapter 9's shared starter code: v0.8 and Chidi's trees, now judged with
+ * Chapter 9's shared starter code: v0.8 and Cyrus's trees, now judged with
  * cross-validation. Weeks 1-11 are the learning data; week 12 stays the
  * one-time test. Leave-one-week-out gives every one of the 11 weeks a turn as
  * validation.
@@ -15,7 +15,7 @@ export const DATA = 'df = pd.read_csv("appointments.csv")\ndf["monday"] = (df["w
 
 export const F6 = 'feats = ["wait_days", "distance_km", "previous_no_shows", "sms_reminder", "rain", "monday"]\n';
 
-/** Chidi's "every number column": v0.8's six plus hour. */
+/** Cyrus's "every number column": v0.8's six plus hour. */
 export const F7 = 'feats = ["wait_days", "distance_km", "previous_no_shows", "sms_reminder", "rain", "monday", "hour"]\n';
 
 export const SPLIT = 'train = df[df["week"] <= 11]\ntest = df[df["week"] == 12]\n';

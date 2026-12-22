@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 10 — Chapter Challenge: Chidi shows Miracle the bank offer. */
+/** Chapter 1 · Lesson 10 — Chapter Challenge: Cyrus shows Miracle the bank offer. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the bank offer',
-  summary: 'Week 2, Monday, 8:30 a.m. Chidi asks for five minutes. He shows Miracle his phone: an offer from a bank in Victoria Island. Thirty percent more. "I\'m telling you because you actually asked me stuff last week. I have until Friday."',
+  summary: 'Week 2, Monday, 8:30 a.m. Cyrus asks for five minutes. He shows Miracle his phone: an offer from a bank in Victoria Island. Thirty percent more. "I\'m telling you because you actually asked me stuff last week. I have until Friday."',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       title: 'Week 2, Monday, 8:30 a.m.',
       beats: [
         { speaker: 'chidi', text: 'Thirty percent more. Bigger office. I\'m only telling you because you actually asked me stuff last week. I have until Friday.' },
-        { speaker: 'narrator', text: 'Chidi is the best agent on the team. If he leaves seven weeks before rollout, the northern clinics plan goes with him. Miracle\'s first instinct is to run to Folake for a counter-offer.' },
+        { speaker: 'narrator', text: 'Cyrus is the best agent on the team. If he leaves seven weeks before rollout, the northern clinics plan goes with him. Miracle\'s first instinct is to run to Freya for a counter-offer.' },
         { speaker: 'narrator', text: 'Her second thought: he told her. He didn\'t have to. He\'s giving her a chance. You\'re with Miracle.' },
       ],
     },
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Miracle say first?',
         options: [
           { text: '"Thank you for telling me. That means a lot. Can I ask: is it mainly the money, or is it something else?"' },
-          { text: '"I\'ll get Folake to match it."', why: 'Before knowing if money is even the reason.' },
+          { text: '"I\'ll get Freya to match it."', why: 'Before knowing if money is even the reason.' },
           { text: '"You can\'t leave before rollout."', why: 'Pressure. He\'ll leave sooner.' },
         ],
         answer: 0,
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Chidi\'s hungriest need is ___. (one word)',
+        prompt: 'Cyrus\'s hungriest need is ___. (one word)',
         answers: ['competence', 'Competence', 'growth', 'challenge'],
         placeholder: 'One word',
       },
@@ -84,9 +84,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Miracle\'s message to Folake. Which line breaks Chapter 1?',
+        prompt: 'Miracle\'s message to Freya. Which line breaks Chapter 1?',
         lines: [
-          'Chidi has a bank offer; he told me himself.',
+          'Cyrus has a bank offer; he told me himself.',
           'Let\'s offer him 40% more, today, to beat it.',
           'His pay looks below market; can we review it fairly?',
         ],
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Chidi says he\'ll think about it until Friday. What should Miracle do this week?',
+        prompt: 'Cyrus says he\'ll think about it until Friday. What should Miracle do this week?',
         options: [
           { text: 'Remind him daily that Friday is coming', why: 'Pressure pushes him out.' },
           { text: 'Make the challenge real: brief him on the northern clinics and get the pay review started' },
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Next: Week 2',
-    summary: 'Chidi says he\'ll decide by Friday. Meanwhile, Miracle notices something: the team talks about clinics as "tickets", never as people. Nobody on Clinic Success has ever seen what Afiya does for a patient. Chapter 2: Why does this matter?',
+    summary: 'Cyrus says he\'ll decide by Friday. Meanwhile, Miracle notices something: the team talks about clinics as "tickets", never as people. Nobody on Clinic Success has ever seen what Afiya does for a patient. Chapter 2: Why does this matter?',
   },
   notes: 'Chapter 1 challenge. Responding to resignation risk with stay-interview questions, fair-pay checks and competence-building challenge rather than reactive counter-offers. Fictional events.',
 };

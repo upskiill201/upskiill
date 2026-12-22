@@ -5,7 +5,7 @@ import { BASE, PRED } from './code';
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The accuracy trap',
-  summary: 'v0.6 is 82% accurate. A "model" that says everyone comes is 81.5% accurate, and catches nobody. Folake wants to know what the team has been measuring. This chapter answers her.',
+  summary: 'v0.6 is 82% accurate. A "model" that says everyone comes is 81.5% accurate, and catches nobody. Freya wants to know what the team has been measuring. This chapter answers her.',
   minutes: 12,
   outcomes: [
     'Explain why accuracy can mislead when one answer is rare',
@@ -21,10 +21,10 @@ const lesson: OriginalLesson = {
         { speaker: 'halima', text: 'Of 200 bookings in week 12, 163 came and 37 missed. Saying "everyone comes" is right 163 times without thinking.' },
         { speaker: 'miracle', text: 'When one answer is rare, accuracy is mostly a measure of how rare it is. It barely sees the thing we care about.' },
         { speaker: 'chidi', text: 'So our model is basically "everyone comes" with extra steps?' },
-        { speaker: 'tey', text: 'Not at all: Bisi\'s list reached 12 no-shows in 20 calls. "Everyone comes" reaches zero. Accuracy just can\'t see the difference. What should Halima do?' },
+        { speaker: 'tey', text: 'Not at all: Beth\'s list reached 12 no-shows in 20 calls. "Everyone comes" reaches zero. Accuracy just can\'t see the difference. What should Yasmin do?' },
       ],
       choice: {
-        prompt: 'How should Halima answer Folake?',
+        prompt: 'How should Yasmin answer Freya?',
         options: [
           { text: 'Count the four kinds of right and wrong, and measure how many no-shows the model actually catches.', outcome: 'Yes. That\'s exactly this chapter: confusion matrices, precision and recall.', best: true },
           { text: 'Train a bigger model to push accuracy to 90%.', outcome: 'The measure is the problem, not the model. A bigger number on the wrong measure helps nobody.' },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So is 82% good or bad?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Good: anything above 80% is good.', why: 'Doing nothing is above 80% here.' },
           { text: 'Bad: we should scrap it.', why: 'It catches no-shows that doing nothing misses.' },

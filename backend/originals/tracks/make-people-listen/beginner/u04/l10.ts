@@ -157,7 +157,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Coming up next on Tey FM: Caller 5',
-    summary: 'Tey: "Line 5, back home in Buea. Miracle! Clinton and David\'s old mentor!" Miracle: "Hi Tey. I have a job offer from a startup in Lagos that I love. My parents want me to take the bank job here. Every time I bring it up, they stop listening. I need them to hear me. Dinner\'s on Sunday."',
+    summary: 'Tey: "Line 5, back home in Eugene. Miracle! Clinton and David\'s old mentor!" Miracle: "Hi Tey. I have a job offer from a startup in Boston that I love. My parents want me to take the bank job here. Every time I bring it up, they stop listening. I need them to hear me. Dinner\'s on Sunday."',
   },
   notes: 'Unit Challenge: reviews Chapter 4. The director, Sofía and the meeting are fictional.',
 };

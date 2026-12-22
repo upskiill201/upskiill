@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'On air: "They took my idea"',
-  summary: 'Line 3, Buea. David, a first-year Medicine student, had the best idea in his group project. He said it quietly, into his notebook. Five minutes later, Junior said the same idea, loudly. The whole group cheered. For Junior.',
+  summary: 'Line 3, Eugene. David, a first-year Medicine student, had the best idea in his group project. He said it quietly, into his notebook. Five minutes later, Junior said the same idea, loudly. The whole group cheered. For Junior.',
   minutes: 12,
   outcomes: [
     'See why good ideas get lost when they\'re said quietly',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Tey FM, 11:40 p.m.',
       beats: [
         { speaker: 'tey', text: "Line 3. Hello? Line 3, you're on Tey FM... I think?" },
-        { speaker: 'david', text: 'Hi. Sorry. It\'s David. From Buea. I\'m a bit quiet. Sorry.' },
+        { speaker: 'david', text: 'Hi. Sorry. It\'s David. From Eugene. I\'m a bit quiet. Sorry.' },
         { speaker: 'tey', text: "Two sorries in six seconds! Welcome, David. What happened?" },
         { speaker: 'david', text: 'Group project for Community Health. We have to get more students to donate blood. I said, "Maybe... people could sign up with a friend? Like donor buddies?" Nobody reacted. Five minutes later Junior stood up and said, "GUYS. Donor. Buddies." Everyone cheered. The professor wrote "Junior\'s idea" on the board.' },
         { speaker: 'narrator', text: '(Silence on the line.)' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Reading someone else\'s results',
-  summary: 'A company emails Folake: "Our no-show AI has 90% precision!" It sounds better than v0.6. A short reading on how to question someone else\'s numbers, using everything in this chapter.',
+  summary: 'A company emails Freya: "Our no-show AI has 90% precision!" It sounds better than v0.6. A short reading on how to question someone else\'s numbers, using everything in this chapter.',
   minutes: 11,
   outcomes: [
     'Question a reported metric',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Ninety per cent',
-      html: '<p>The email is short. "<strong>90% precision</strong> on a real clinic network. Book a demo."</p><p>Halima doesn\'t reply yet. She writes five questions.</p><p><strong>1. 90% of what?</strong> Precision means: of the bookings flagged, 9 in 10 really missed. It says nothing about how many no-shows were caught.</p><p><strong>2. How many flags?</strong> The small print says: 10 flags out of 1,000 bookings. 9 were right.</p><p><strong>3. How many no-shows were there?</strong> In that network, about 1 in 5 missed: around 200. So recall was 9 ÷ 200 = <strong>0.045</strong>. It warned about fewer than 1 no-show in 20.</p><p><strong>4. Tested how?</strong> On bookings the model had never seen? Chosen settings on the same data? The email doesn\'t say.</p><p><strong>5. Compared with what?</strong> No baseline anywhere.</p><p>Halima\'s reply to Folake: "Their model makes very few, very good calls. Ours makes more calls and reaches far more no-shows: 26 of 37 on our test week, recall 0.70. Ask them for their recall, how they tested it, and their baseline."</p>',
+      html: '<p>The email is short. "<strong>90% precision</strong> on a real clinic network. Book a demo."</p><p>Yasmin doesn\'t reply yet. She writes five questions.</p><p><strong>1. 90% of what?</strong> Precision means: of the bookings flagged, 9 in 10 really missed. It says nothing about how many no-shows were caught.</p><p><strong>2. How many flags?</strong> The small print says: 10 flags out of 1,000 bookings. 9 were right.</p><p><strong>3. How many no-shows were there?</strong> In that network, about 1 in 5 missed: around 200. So recall was 9 ÷ 200 = <strong>0.045</strong>. It warned about fewer than 1 no-show in 20.</p><p><strong>4. Tested how?</strong> On bookings the model had never seen? Chosen settings on the same data? The email doesn\'t say.</p><p><strong>5. Compared with what?</strong> No baseline anywhere.</p><p>Yasmin\'s reply to Freya: "Their model makes very few, very good calls. Ours makes more calls and reaches far more no-shows: 26 of 37 on our test week, recall 0.70. Ask them for their recall, how they tested it, and their baseline."</p>',
     },
     {
       kind: 'check',
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Their 90% beats our 41%. Should we buy it?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, 90 is bigger.', why: 'Different measures, different call volumes.' },
           { text: 'Their 90% is precision from 10 calls; they reached 9 of about 200 no-shows. We reach 26 of 37. Ask for their recall before comparing.' },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Halima\'s reply.',
+        prompt: 'Yasmin\'s reply.',
         template: 'Please send your [[1]], how you [[2]] it, and your baseline.',
         blanks: [['recall'], ['tested']],
         distractors: ['logo', 'sold'],
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Find a claim with a percentage in an advert or headline this week. Which of Halima\'s five questions does it fail?',
+    prompt: 'Find a claim with a percentage in an advert or headline this week. Which of Yasmin\'s five questions does it fail?',
     starters: ['The claim was...', 'It fails...'],
   },
   deepen: {

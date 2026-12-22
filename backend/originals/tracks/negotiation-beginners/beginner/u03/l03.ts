@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       title: 'Five steps to an ask',
       steps: [
         { title: '1. Start on the same side', body: '"I\'d like to stay, and I want this to work for both of us."' },
-        { title: '2. One specific number', body: '"I\'d like to propose ₦1,300,000 a year." Not "a bit lower". Specific numbers sound researched.' },
-        { title: '3. One clear reason', body: '"Similar flats on this street rent for ₦1,300,000 to ₦1,350,000." One strong reason beats five weak ones.' },
+        { title: '2. One specific number', body: '"I\'d like to propose $13,000 a year." Not "a bit lower". Specific numbers sound researched.' },
+        { title: '3. One clear reason', body: '"Similar flats on this street rent for $13,000 to $13,500." One strong reason beats five weak ones.' },
         { title: '4. Stop talking', body: 'Silence. Don\'t explain again, don\'t add "but I could go higher". Let him think.' },
         { title: '5. Listen, then respond', body: 'Whatever he says, ask a question before you answer: "What would make that hard for you?"' },
       ],
@@ -42,9 +42,9 @@ const lesson: OriginalLesson = {
         prompt: 'Specific or vague?',
         groups: ['Specific', 'Vague'],
         items: [
-          { text: '"₦1,300,000 a year"', group: 0 },
+          { text: '"$13,000 a year"', group: 0 },
           { text: '"A bit lower, maybe?"', group: 1 },
-          { text: '"Similar flats rent for ₦1,300,000"', group: 0 },
+          { text: '"Similar flats rent for $13,000"', group: 0 },
           { text: '"Prices are high these days"', group: 1 },
         ],
       },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         message: '(silence on the practice call)',
         prompt: 'Remi stays silent for five seconds. What should Ada do?',
         options: [
-          { text: 'Say "Or ₦1,400,000 is fine too!"', why: 'She just lowered her own offer for nothing.' },
+          { text: 'Say "Or $14,000 is fine too!"', why: 'She just lowered her own offer for nothing.' },
           { text: 'Explain the reason again', why: 'Repeating it sounds unsure.' },
           { text: 'Wait. Let him speak first.' },
         ],
@@ -74,8 +74,8 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'The ask.',
         template: '"I\'d like to propose [[1]] a year. Similar flats on this street rent for that." Then: [[2]].',
-        blanks: [['₦1,300,000', '1,300,000', '1300000'], ['silence', 'wait']],
-        distractors: ['apologise', '₦1,000,000'],
+        blanks: [['$13,000', '13,000', '13000'], ['silence', 'wait']],
+        distractors: ['apologise', '$10,000'],
       },
       {
         kind: 'matchPairs',
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'He says "That\'s too low." What should Ada say first?',
         options: [
-          { text: '"OK, ₦1,450,000."', why: 'She\'s jumped to her walk-away.' },
+          { text: '"OK, $14,500."', why: 'She\'s jumped to her walk-away.' },
           { text: '"What would make it hard for you?"' },
           { text: '"No it isn\'t."', why: 'Arguing teaches her nothing.' },
         ],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Ada\'s practice ask breaks a step?',
         lines: [
           'I\'d like to stay, and I want this to work for us both.',
-          'I\'d like to propose ₦1,300,000 a year.',
+          'I\'d like to propose $13,000 a year.',
           'Similar flats on this street rent for that.',
           'But if that\'s too low, I can go higher, no problem.',
         ],
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which step is this line?',
         groups: ['Number', 'Reason', 'Response'],
         items: [
-          { text: '"I\'d like to propose ₦1,300,000."', group: 0 },
+          { text: '"I\'d like to propose $13,000."', group: 0 },
           { text: '"Similar flats rent for that."', group: 1 },
           { text: '"What would make that hard for you?"', group: 2 },
         ],
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Precise numbers',
-    summary: 'Studies by Malia Mason and colleagues found that precise first offers (₦1,315,000 rather than ₦1,300,000) can seem better researched, so people adjust them less. Use them only if you can explain them.',
+    summary: 'Studies by Malia Mason and colleagues found that precise first offers ($13,150 rather than $13,000) can seem better researched, so people adjust them less. Use them only if you can explain them.',
   },
   notes: 'Five-step ask is a teaching synthesis. Precise offers: Mason, Lee, Wiley & Ames (2013), "Precise offers are potent anchors", Journal of Experimental Social Psychology 49(4).',
 };

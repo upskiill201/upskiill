@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Changing a variable',
-  summary: 'Bisi joins the ajo, and the member count goes from 10 to 11. Ada changes the box, and learns that Python only cares what is in it right now.',
+  summary: 'Beth joins the club, and the member count goes from 10 to 11. Ada changes the box, and learns that Python only cares what is in it right now.',
   minutes: 11,
   outcomes: [
     'Give a variable a new value',
@@ -44,14 +44,14 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Bisi joins',
-      caption: 'Watch the pot change after Bisi joins.',
-      code: 'members = 10\nshare = 25000\nprint("Pot before:", members * share)\n\nmembers = members + 1  # Bisi joins\nprint("Pot after:", members * share)\n',
+      title: 'Beth joins',
+      caption: 'Watch the pot change after Beth joins.',
+      code: 'members = 10\nshare = 250\nprint("Pot before:", members * share)\n\nmembers = members + 1  # Beth joins\nprint("Pot after:", members * share)\n',
       challenge: 'Two more people join next month. Add a line that adds 2 to members, then print the new pot.',
     },
   ],
   apply: {
-    scenario: 'Bisi joins the ajo.',
+    scenario: 'Beth joins the club.',
     items: [
       {
         kind: 'mcq',
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Bisi joins: add 1 to members, then print it',
+        prompt: 'Beth joins: add 1 to members, then print it',
         starter: 'members = 10\n# Add one to members\n\nprint(members)\n',
         solution: 'members = 10\nmembers = members + 1\nprint(members)\n',
         hint: 'members = members + 1',
@@ -87,12 +87,12 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'share = 25000\nshare = share - 5000\nprint(share)',
+        code: 'share = 250\nshare = share - 50\nprint(share)',
         language: 'python',
         options: [
-          { text: '25000', why: 'The second line changed share.' },
-          { text: '20000' },
-          { text: '-5000', why: 'The right side uses the current value: 25000 - 5000.' },
+          { text: '250', why: 'The second line changed share.' },
+          { text: '200' },
+          { text: '-50', why: 'The right side uses the current value: 250 - 50.' },
         ],
         answer: 1,
       },
@@ -106,11 +106,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print the pot before and after the share rises to 30000',
-        starter: 'members = 11\nshare = 25000\nprint(members * share)\n# Change share to 30000, then print the pot again\n',
-        solution: 'members = 11\nshare = 25000\nprint(members * share)\nshare = 30000\nprint(members * share)\n',
-        hint: 'share = 30000, then the same print line again.',
-        checks: [{ message: 'Print 275000, then 330000', outputEquals: '275000\n330000' }],
+        prompt: 'Print the pot before and after the share rises to 300',
+        starter: 'members = 11\nshare = 250\nprint(members * share)\n# Change share to 300, then print the pot again\n',
+        solution: 'members = 11\nshare = 250\nprint(members * share)\nshare = 300\nprint(members * share)\n',
+        hint: 'share = 300, then the same print line again.',
+        checks: [{ message: 'Print 2750, then 3300', outputEquals: '2750\n3300' }],
       },
       {
         kind: 'findBug',

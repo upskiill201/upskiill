@@ -19,8 +19,8 @@ const lesson: OriginalLesson = {
       hotspots: [
         { phrase: 'Notice', note: 'Chapter 1: four yeses Ada never saw as negotiations.' },
         { phrase: 'Prepare', note: 'Chapter 2: goal, walk-away and an honestly costed BATNA.' },
-        { phrase: 'number, because, silence', note: 'Chapter 3: the bakery quote, ₦120,000 with half upfront.' },
-        { phrase: 'Trade', note: 'Chapter 4: the rent, ₦1,350,000 for two years.' },
+        { phrase: 'number, because, silence', note: 'Chapter 3: the bakery quote, $1,200 with half upfront.' },
+        { phrase: 'Trade', note: 'Chapter 4: the rent, $13,500 for two years.' },
         { phrase: 'summary in writing the same day', note: 'Chapter 5: "Matches my notes."' },
         { phrase: 'keep my promises, visibly', note: 'Lesson 8: the next negotiation starts now.' },
       ],
@@ -43,9 +43,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the part to its result in Ada\'s story.',
         pairs: [
-          ['Ask', 'Bakery logo at ₦120,000'],
-          ['Trade', 'Rent at ₦1,350,000 for two years'],
-          ['Close', '₦420,000 now, ₦480,000 in writing'],
+          ['Ask', 'Bakery logo at $1,200'],
+          ['Trade', 'Rent at $13,500 for two years'],
+          ['Close', '$4,200 now, $4,800 in writing'],
         ],
       },
       {

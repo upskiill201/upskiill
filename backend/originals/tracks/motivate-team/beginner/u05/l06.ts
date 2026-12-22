@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Two minutes on Wednesday',
       before: { label: 'Push harder', text: '"Okay team, we\'re behind. I need 110% from everyone today. No excuses. Let\'s go!"' },
-      after: { label: 'Why, how far, what\'s next', text: '"Nurse Adaeze texted: Ikorodu sent 400 results this week. Us: 255 live, 45 to go, ahead of plan. Today\'s 13: here\'s who has which. Lunch is at one, away from screens. Bisi, the bell is yours."' },
+      after: { label: 'Why, how far, what\'s next', text: '"Nurse Adriana texted: Quincy sent 400 results this week. Us: 255 live, 45 to go, ahead of plan. Today\'s 13: here\'s who has which. Lunch is at one, away from screens. Beth, the bell is yours."' },
       notes: [
         '"110%" asks for more. It doesn\'t say why or how.',
-        'Purpose (Ikorodu), progress (ahead of plan), plan (who has which).',
+        'Purpose (Quincy), progress (ahead of plan), plan (who has which).',
         'It even protects lunch.',
       ],
     },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         groups: ['Push harder', 'Purpose, progress, plan'],
         items: [
           { text: '"I need 110%."', group: 0 },
-          { text: '"Ikorodu sent 400 results."', group: 1 },
+          { text: '"Quincy sent 400 results."', group: 1 },
           { text: '"No excuses."', group: 0 },
           { text: '"45 to go, ahead of plan."', group: 1 },
         ],
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the part of the talk to its chapter.',
         pairs: [
-          ['Ikorodu\'s 400 results', 'Chapter 2: purpose'],
+          ['Quincy\'s 400 results', 'Chapter 2: purpose'],
           ['Ahead of plan', 'Chapter 3: progress'],
           ['Lunch at one', 'Chapter 4: workload'],
         ],
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s draft talk. Which line slips into the cliché?',
         lines: [
-          'Ikorodu sent 400 results this week.',
+          'Quincy sent 400 results this week.',
           'Failure is not an option, people!',
           'Today\'s 13: here\'s who has which.',
         ],

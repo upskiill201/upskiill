@@ -8,7 +8,7 @@ const TOP20 = 't = test.assign(p=model.predict_proba(test[feats])[:, 1])\nprint(
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Features matter more than models',
-  summary: 'Bisi says the model ignores half the spreadsheet. Before adding anything, Halima checks how much the features already matter: one clue reaches 8 no-shows in 20 calls, four clues reach 12. Same model each time.',
+  summary: 'Beth says the model ignores half the spreadsheet. Before adding anything, Yasmin checks how much the features already matter: one clue reaches 8 no-shows in 20 calls, four clues reach 12. Same model each time.',
   minutes: 12,
   outcomes: [
     'Explain what a feature is and why it matters',
@@ -22,17 +22,17 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'bisi', text: 'Visit type, age group, weekday, hour, rain. You\'re using four columns out of fourteen.' },
         { speaker: 'halima', text: 'Fair. First, let me see how much the columns we use matter. Same model, logistic regression, different clues.' },
-        { speaker: 'narrator', text: 'With only wait_days, Bisi\'s top 20 reaches 8 no-shows. With all four clues, 12.' },
+        { speaker: 'narrator', text: 'With only wait_days, Beth\'s top 20 reaches 8 no-shows. With all four clues, 12.' },
         { speaker: 'miracle', text: 'Same model, 50% more no-shows reached. That\'s why people say features matter more than models.' },
         { speaker: 'chidi', text: 'So add all fourteen columns. Done by lunch.' },
-        { speaker: 'tey', text: 'Some of those columns are words, one is a leak, and one is just an ID. How should Halima add new features?' },
+        { speaker: 'tey', text: 'Some of those columns are words, one is a leak, and one is just an ID. How should Yasmin add new features?' },
       ],
       choice: {
-        prompt: 'How should Halima add Bisi\'s columns?',
+        prompt: 'How should Yasmin add Beth\'s columns?',
         options: [
           { text: 'One idea at a time, turned into numbers properly, kept only if it helps on validation and makes sense on the clinic floor.', outcome: 'Yes. That\'s this chapter: encoding, scaling, filling gaps, pipelines, and a rule for which features earn their place.', best: true },
           { text: 'All fourteen at once, and see what happens on week 12.', outcome: 'You\'d include a leak and an ID, and you\'d be choosing on the test week. Two Chapter 4 mistakes at once.' },
-          { text: 'None: four is enough.', outcome: 'Maybe, but Bisi knows things the data might confirm. Test them before deciding.' },
+          { text: 'None: four is enough.', outcome: 'Maybe, but Beth knows things the data might confirm. Test them before deciding.' },
         ],
       },
     },

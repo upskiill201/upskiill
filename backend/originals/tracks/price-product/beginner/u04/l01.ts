@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 1. Story: Auntie Bih's price. */
+/** Chapter 4 · Lesson 1. Story: Aunt Bea's price. */
 const lesson: OriginalLesson = {
   key: 'l01',
-  title: 'Auntie Bih\'s price',
-  summary: 'Rainy-season Saturdays now bring 30 bags, and Mama Rose stops at 25. Her sister, Auntie Bih, will wash the rest, for 1,100 FCFA a bag. At 1,500, those bags barely pay. The price has to rise.',
+  title: 'Aunt Bea\'s price',
+  summary: 'Rainy-season Saturdays now bring 30 bags, and Mama Rose stops at 25. Her sister, Aunt Bea, will wash the rest, for $11 a bag. At 15, those bags barely pay. The price has to rise.',
   minutes: 11,
   outcomes: [
     'See how a rising cost forces a price decision',
@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thirty bags',
       beats: [
-        { speaker: 'narrator', text: 'Thirty bags booked for Saturday. Mama Rose can wash 25. "Ask my sister," she says. "Bih washes well, but she won\'t do it for my price."' },
-        { speaker: 'narrator', text: 'Auntie Bih: 1,100 FCFA a bag, paid when Clinton collects the clean bags.' },
-        { speaker: 'david', text: 'At 1,500, a Bih bag costs you 1,225 and leaves 275. At 1,800, it leaves 575.' },
+        { speaker: 'narrator', text: 'Thirty bags booked for Saturday. Mama Rose can wash 25. "Ask my sister," she says. "Bea washes well, but she won\'t do it for my price."' },
+        { speaker: 'narrator', text: 'Aunt Bea: $11 a bag, paid when Clinton collects the clean bags.' },
+        { speaker: 'david', text: 'At 15, a Bea bag costs you $12.25 and leaves $2.75. At 18, it leaves $5.75.' },
         { speaker: 'clinton', text: 'So I have to switch to the new prices. But what if the regulars leave? And three friends just asked for "a small discount".' },
         { speaker: 'miracle', text: 'Then this chapter is for you: what discounts really cost, how to raise a price without losing your best customers, and how to test it first.' },
         { speaker: 'tey', text: 'Raising prices is scary because it feels personal. Done well, with notice, reasons and a test, most good customers stay.' },
@@ -27,8 +27,8 @@ const lesson: OriginalLesson = {
         prompt: 'What should Clinton do about the price?',
         options: [
           { text: 'Plan the rise to the new price card: test it, give notice, look after regulars.', outcome: 'Right. That\'s exactly this chapter.', best: true },
-          { text: 'Keep 1,500 and use only Mama Rose.', outcome: 'Then he turns away 5 bags every Saturday, and still earns under the library rate.' },
-          { text: 'Switch everyone to 1,800 tonight, without telling anyone.', outcome: 'A surprise rise is the fastest way to lose regulars.' },
+          { text: 'Keep 15 and use only Mama Rose.', outcome: 'Then he turns away 5 bags every Saturday, and still earns under the library rate.' },
+          { text: 'Switch everyone to 18 tonight, without telling anyone.', outcome: 'A surprise rise is the fastest way to lose regulars.' },
         ],
       },
     },
@@ -43,34 +43,34 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Thirty bags booked, Mama Rose washes 25. How many go to Auntie Bih?',
+        prompt: 'Thirty bags booked, Mama Rose washes 25. How many go to Aunt Bea?',
         answers: ['5', 'five'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'A Bih bag costs 1,100 + 50 + 30 + 45. What is the full cost?',
+        prompt: 'A Bea bag costs 11 + 0.50 + 0.30 + 0.45. What is the full cost?',
         options: [
-          { text: '1,125 FCFA', why: 'That\'s a Mama Rose bag.' },
-          { text: '1,225 FCFA' },
-          { text: '1,100 FCFA', why: 'Add the bag, fees and running costs.' },
+          { text: '$11.25', why: 'That\'s a Mama Rose bag.' },
+          { text: '$12.25' },
+          { text: '$11', why: 'Add the bag, fees and running costs.' },
         ],
         answer: 1,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At 1,500, what margin does a Bih bag (cost 1,225) leave, in FCFA?',
-        answers: ['275'],
+        prompt: 'At 15, what margin does a Bea bag (cost $12.25) leave, in dollars?',
+        answers: ['2.75', '$2.75'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match the washer and price to the margin.',
         pairs: [
-          ['Mama Rose bag at 1,500', '375'],
-          ['Bih bag at 1,500', '275'],
-          ['Mama Rose bag at 1,800', '675'],
-          ['Bih bag at 1,800', '575'],
+          ['Mama Rose bag at 15', '$3.75'],
+          ['Bea bag at 15', '$2.75'],
+          ['Mama Rose bag at 18', '$6.75'],
+          ['Bea bag at 18', '$5.75'],
         ],
       },
       {
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         groups: ['Risk', 'Reason'],
         items: [
           { text: 'Some regulars may leave', group: 0 },
-          { text: 'Bih bags barely pay at 1,500', group: 1 },
+          { text: 'Bea bags barely pay at 15', group: 1 },
           { text: 'Friends may feel it\'s unfair', group: 0 },
           { text: 'Clinton earns under the library rate', group: 1 },
         ],
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does Clinton lose if he keeps 1,500 and turns away 5 bags each Saturday?',
+        prompt: 'What does Clinton lose if he keeps 15 and turns away 5 bags each Saturday?',
         options: [
           { text: 'Nothing', why: 'Turned-away customers often don\'t return.' },
           { text: 'Those customers, who may go elsewhere and not come back' },
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     title: 'Margins leak quietly',
     summary: 'Rising supplier prices, fees and fuel slowly eat margins if prices never move. Many small businesses review prices once a year at least for this reason (Chapter 5).',
   },
-  notes: 'Fictional: Saturday demand 30 bags; Mama Rose capacity 25; Auntie Bih 1,100 FCFA/bag; Bih bag full cost 1,225 (margin 275 at 1,500, 575 at 1,800); Mama Rose bag margins 375 / 675.',
+  notes: 'Fictional: Saturday demand 30 bags; Mama Rose capacity 25; Aunt Bih $11/bag; Bih bag full cost 1,225 (margin 275 at 1,500, 575 at 1,800); Mama Rose bag margins 375 / 675.',
 };
 
 export default lesson;

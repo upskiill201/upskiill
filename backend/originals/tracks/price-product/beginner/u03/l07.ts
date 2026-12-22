@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'The Saturday Plan: four Standard bags a month for 6,400 FCFA, paid on the 1st. That\'s 1,600 a bag instead of 1,800.', replies: ['Why give a discount?'] },
-        { tey: 'Because Clinton gets something too: money he can count on, washer slots he can book in advance, and customers who don\'t drift away. Each plan bag still earns 1,600 − 1,125 = 475.', replies: ['And for Brenda?'] },
-        { tey: 'She saves 800 a month and never thinks about paying again. Research on the "pain of paying" suggests that paying once, ahead of time, makes each use feel free.', replies: ['What if she misses a week?'] },
+        { tey: 'The Saturday Plan: four Standard bags a month for $64, paid on the 1st. That\'s 16 a bag instead of 18.', replies: ['Why give a discount?'] },
+        { tey: 'Because Clinton gets something too: money he can count on, washer slots he can book in advance, and customers who don\'t drift away. Each plan bag still earns 16 − 11.25 = 4.75.', replies: ['And for Brenda?'] },
+        { tey: 'She saves 8 a month and never thinks about paying again. Research on the "pain of paying" suggests that paying once, ahead of time, makes each use feel free.', replies: ['What if she misses a week?'] },
         { tey: 'Be fair: one unused bag rolls over to next month. That keeps trust. And write it down clearly, so nobody feels tricked.' },
       ],
     },
@@ -32,24 +32,24 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'The plan is 6,400 FCFA for 4 bags. What is that per bag, in FCFA?',
-        answers: ['1600', '1,600'],
+        prompt: 'The plan is $64 for 4 bags. What is that per bag, in dollars?',
+        answers: ['16'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Four Standard bags would normally cost 7,200. How much does a plan member save each month?',
+        prompt: 'Four Standard bags would normally cost 72. How much does a plan member save each month?',
         options: [
-          { text: '1,600 FCFA', why: '7,200 − 6,400 = 800.' },
-          { text: '200 FCFA', why: 'That\'s the saving per bag.' },
-          { text: '800 FCFA' },
+          { text: '$16', why: '72 − 64 = 8.' },
+          { text: '$2', why: 'That\'s the saving per bag.' },
+          { text: '$8' },
         ],
         answer: 2,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Each plan bag earns 475 margin. What does one member earn Clinton in a month (4 bags), in FCFA?',
-        answers: ['1900', '1,900'],
+        prompt: 'Each plan bag earns $4.75 margin. What does one member earn Clinton in a month (4 bags), in dollars?',
+        answers: ['19'],
         placeholder: 'A number',
       },
       {
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         prompt: 'Who does this part of the plan help most?',
         groups: ['Customer', 'Clinton'],
         items: [
-          { text: 'Saves 800 a month', group: 0 },
+          { text: 'Saves 8 a month', group: 0 },
           { text: 'Money arrives on the 1st', group: 1 },
           { text: 'Never thinks about paying', group: 0 },
           { text: 'Can book washer slots ahead', group: 1 },
@@ -79,9 +79,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the plan term to its meaning.',
         pairs: [
-          ['6,400 a month', 'The plan price'],
-          ['1,600 a bag', 'Price per use'],
-          ['475 a bag', 'Clinton\'s margin per use'],
+          ['64 a month', 'The plan price'],
+          ['16 a bag', 'Price per use'],
+          ['$4.75 a bag', 'Clinton\'s margin per use'],
           ['Rollover', 'One unused bag moves to next month'],
         ],
       },
@@ -96,9 +96,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: '10 students join the plan. How much margin is Clinton sure of each month?',
         options: [
-          { text: '64,000 FCFA', why: 'That\'s total plan money in, not margin.' },
-          { text: '4,750 FCFA', why: '10 × 1,900 = 19,000.' },
-          { text: '19,000 FCFA' },
+          { text: '$640', why: 'That\'s total plan money in, not margin.' },
+          { text: '$47.50', why: '10 × 19 = 190.' },
+          { text: '$190' },
         ],
         answer: 2,
       },
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of the plan\'s rules is unfair?',
         lines: [
-          'Four Standard bags a month for 6,400.',
-          'Paid on the 1st by Mobile Money.',
+          'Four Standard bags a month for 64.',
+          'Paid on the 1st by mobile payment.',
           'Unused bags are lost, and we don\'t mention this anywhere.',
           'Cancel any time before the 1st.',
         ],
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     title: 'The pain of paying',
     summary: 'Prelec and Loewenstein found that how and when we pay changes how much a purchase "hurts". Paying ahead makes each use feel free, one reason plans and memberships are popular.',
   },
-  notes: 'Fictional plan: 4 Standard bags for 6,400 FCFA/month (1,600/bag vs 1,800); saving 800; margin 475/bag, 1,900/member/month; 10 members = 19,000. Pain of paying: Prelec & Loewenstein (1998), Marketing Science 17(1).',
+  notes: 'Fictional plan: 4 Standard bags for $64/month (1,600/bag vs 1,800); saving 800; margin 475/bag, 1,900/member/month; 10 members = 19,000. Pain of paying: Prelec & Loewenstein (1998), Marketing Science 17(1).',
 };
 
 export default lesson;

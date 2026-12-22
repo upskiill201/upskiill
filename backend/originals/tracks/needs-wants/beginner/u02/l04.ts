@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       turns: [
         { tey: 'Ada: "My laptop is slow. I\'m a designer. I need a new one." Is that a need?', replies: ['Yes, for her job.'] },
         { tey: 'A working laptop is a must-have for a designer. But is it a need now? Her laptop still runs her design software. It takes 20 seconds longer to export. Annoying, not broken.', replies: ['So it\'s a later need?'] },
-        { tey: 'Exactly. A "later need". It\'s real, it\'s coming, but not this month. Buying it now would cost about ₦900,000: the whole Mexico City fund.', replies: ['What should she do instead?'] },
-        { tey: 'Two things. First, a cheap fix now: Ngozi\'s cousin can clean it and add memory for about ₦40,000. That might buy her a year. Second, a sinking fund for the next laptop, starting after Mexico.', replies: ['How do you know if it\'s "now"?'] },
+        { tey: 'Exactly. A "later need". It\'s real, it\'s coming, but not this month. Buying it now would cost about $9,000: the whole Mexico City fund.', replies: ['What should she do instead?'] },
+        { tey: 'Two things. First, a cheap fix now: Naomi\'s cousin can clean it and add memory for about $400. That might buy her a year. Second, a sinking fund for the next laptop, starting after Mexico.', replies: ['How do you know if it\'s "now"?'] },
         { tey: 'Ask: is it broken, or just old? Is something going wrong right now because of it, or am I tired of waiting for it? If it still does the job, it\'s probably "later".', replies: ['What if she just really wants a new one?'] },
         { tey: 'That\'s honest, and fine. Then it\'s a want that also happens to be a later need. Plan it, save for it, enjoy it when it comes. Just don\'t call impatience a need.' },
       ],
@@ -55,8 +55,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A cheap fix costs ₦40,000; a new laptop ₦900,000. How much does the fix save, for now?',
-        answers: ['860000', '860,000', '₦860,000', '₦860000'],
+        prompt: 'A cheap fix costs $400; a new laptop $9,000. How much does the fix save, for now?',
+        answers: ['8600', '8,600', '$8,600', '$8600'],
         placeholder: 'A number',
       },
       {
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Buy it now, deserve it.', why: 'That empties the Mexico fund.' },
           { text: 'Professionals use old laptops forever.', why: 'Not true. It\'s about timing.' },
-          { text: 'You do, and you\'ll have one. Fix this one for ₦40,000, go to Mexico, then start a laptop fund. A professional plans her tools.' },
+          { text: 'You do, and you\'ll have one. Fix this one for $400, go to Mexico, then start a laptop fund. A professional plans her tools.' },
         ],
         answer: 2,
       },
@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A laptop fund of ₦900,000 over 18 months. How much a month?',
-        answers: ['50000', '50,000', '₦50,000', '₦50000'],
+        prompt: 'A laptop fund of $9,000 over 18 months. How much a month?',
+        answers: ['500', '$500'],
         placeholder: 'A number',
       },
       {
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     title: 'Repair first',
     summary: 'For electronics and clothes, a repair or upgrade (cleaning, more memory, a new battery, a cobbler) often adds a year or more of life for a small fraction of the price. It\'s also better for the planet.',
   },
-  notes: 'Fictional: laptop fix ₦40,000 (cleaning + memory upgrade) by Ngozi\'s cousin (narrated); new laptop ~₦900,000. The fix cost is paid from flexible lines in Ch2, not the Mexico fund.',
+  notes: 'Fictional: laptop fix $400 (cleaning + memory upgrade) by Naomi\'s cousin (narrated); new laptop ~$9,000. The fix cost is paid from flexible lines in Ch2, not the Mexico fund.',
 };
 
 export default lesson;

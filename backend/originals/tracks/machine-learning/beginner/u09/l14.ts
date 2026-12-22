@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Two lines',
-      html: '<p>A learning curve has two lines: the training score and the validation score, as the training data grows.</p><p><strong>v0.8\'s curve.</strong> Trained on 1 week, it gets 83.0% of its own training bookings right and 81.0% of weeks 10 and 11. On 9 weeks: 83.3% and 79.7%. The two lines start close and stay close.</p><p><strong>What close lines mean.</strong> The model isn\'t memorising: it does about as well on new weeks as on old ones. More data steadies it (minutes lost fell from 1,405 to 1,225), but it won\'t suddenly become brilliant: it\'s already learned roughly what four to six clues can tell.</p><p><strong>What a wide gap would mean.</strong> Chidi\'s tree is the opposite: 99.5% on training, 71.3% on validation. A gap that wide says "memorising". For that model, more data or less depth would help most.</p><p><strong>So, what next for v0.8?</strong> Close lines suggest the limit is the information in the features, not the amount of data. The next big step would be new kinds of clues (Chapter 8\'s lesson), or a model that can combine clues in more flexible ways without memorising. Chapter 10 tries the second.</p>',
+      html: '<p>A learning curve has two lines: the training score and the validation score, as the training data grows.</p><p><strong>v0.8\'s curve.</strong> Trained on 1 week, it gets 83.0% of its own training bookings right and 81.0% of weeks 10 and 11. On 9 weeks: 83.3% and 79.7%. The two lines start close and stay close.</p><p><strong>What close lines mean.</strong> The model isn\'t memorising: it does about as well on new weeks as on old ones. More data steadies it (minutes lost fell from 1,405 to 1,225), but it won\'t suddenly become brilliant: it\'s already learned roughly what four to six clues can tell.</p><p><strong>What a wide gap would mean.</strong> Cyrus\'s tree is the opposite: 99.5% on training, 71.3% on validation. A gap that wide says "memorising". For that model, more data or less depth would help most.</p><p><strong>So, what next for v0.8?</strong> Close lines suggest the limit is the information in the features, not the amount of data. The next big step would be new kinds of clues (Chapter 8\'s lesson), or a model that can combine clues in more flexible ways without memorising. Chapter 10 tries the second.</p>',
     },
     {
       kind: 'check',
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Close, flat lines (v0.8)', group: 0 },
           { text: 'Underfitting stump', group: 0 },
-          { text: 'Wide gap (Chidi\'s tree)', group: 1 },
+          { text: 'Wide gap (Cyrus\'s tree)', group: 1 },
           { text: '100% training, 80% validation', group: 1 },
         ],
       },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'If more data barely helps v0.8, what will?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Nothing, it\'s finished.', why: 'There are things to try.' },
           { text: 'Ten times more weeks.', why: 'The curve says the gain would be small.' },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which reading is wrong?',
-        lines: ['v0.8\'s lines are close: it isn\'t memorising.', 'Chidi\'s gap is wide: it\'s memorising.', 'v0.8 needs less depth.'],
+        lines: ['v0.8\'s lines are close: it isn\'t memorising.', 'Cyrus\'s gap is wide: it\'s memorising.', 'v0.8 needs less depth.'],
         bug: 2,
         fix: 'v0.8 needs new clues or a more flexible model.',
         explanation: 'Logistic regression has no depth, and it isn\'t overfitting.',

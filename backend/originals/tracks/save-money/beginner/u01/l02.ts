@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: '"You can\'t save on a small income"',
-  summary: 'Kofi\'s first thought: "Saving is for people with money." Then Miracle reminds him she saved her first laptop on a student stipend. Five myths about saving with little, tested.',
+  summary: 'Niko\'s first thought: "Saving is for people with money." Then Miracle reminds him she saved her first laptop on a student stipend. Five myths about saving with little, tested.',
   minutes: 10,
   outcomes: [
     'Bust five myths about saving on a low income',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Small amounts saved regularly add up to large amounts.',
           isFact: true,
-          explain: 'Fact. GH₵20 a week is GH₵1,040 a year. Most of Kofi\'s savings in Budgeting for Beginners came from steady GH₵200 months.',
+          explain: 'Fact. $20 a week is $1,040 a year. Most of Niko\'s savings in Budgeting for Beginners came from steady $200 months.',
         },
         {
           text: 'You should only start saving once your income goes up.',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Saving means never enjoying anything.',
           isFact: false,
-          explain: 'Myth. Kofi still has a fun line. Saving is choosing what matters most, not giving up everything.',
+          explain: 'Myth. Niko still has a fun line. Saving is choosing what matters most, not giving up everything.',
         },
       ],
     },
@@ -46,8 +46,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Miracle\'s first laptop',
       beats: [
-        { speaker: 'kofi', text: 'Saving GH₵3,500 on an allowance? That\'s for people with money.' },
-        { speaker: 'miracle', text: 'My first laptop: GH₵3,000 equivalent, saved over five months from a GH₵900 stipend. I was not "people with money". I was people with a jar.' },
+        { speaker: 'kofi', text: 'Saving $3,500 on an allowance? That\'s for people with money.' },
+        { speaker: 'miracle', text: 'My first laptop: $3,000 equivalent, saved over five months from a $900 stipend. I was not "people with money". I was people with a jar.' },
       ],
     },
     {
@@ -72,8 +72,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵20 a week for 52 weeks. How much is that?',
-        answers: ['1040', '1,040', 'GH₵1,040', 'GH₵1040'],
+        prompt: '$20 a week for 52 weeks. How much is that?',
+        answers: ['1040', '1,040', '$1,040', '$1040'],
         placeholder: 'A number',
       },
       {
@@ -89,10 +89,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'GH₵3,500 on an allowance is impossible.',
+        message: '$3,500 on an allowance is impossible.',
         prompt: 'Miracle\'s best reply?',
         options: [
-          { text: 'You\'re right, take the payment plan.', why: 'That costs GH₵2,260 more.' },
+          { text: 'You\'re right, take the payment plan.', why: 'That costs $2,260 more.' },
           { text: 'Hard isn\'t impossible. Let\'s find out exactly how short you are, then close the gap piece by piece.' },
           { text: 'Ask your mum for it.', why: 'She\'s already stretching. And he can do more than he thinks.' },
         ],
@@ -109,16 +109,16 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each weekly amount to its yearly total.',
         pairs: [
-          ['GH₵10 a week', 'GH₵520 a year'],
-          ['GH₵20 a week', 'GH₵1,040 a year'],
-          ['GH₵50 a week', 'GH₵2,600 a year'],
+          ['$10 a week', '$520 a year'],
+          ['$20 a week', '$1,040 a year'],
+          ['$50 a week', '$2,600 a year'],
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Which belief will stop Kofi before he starts?',
+        prompt: 'Which belief will stop Niko before he starts?',
         lines: [
-          'I already save GH₵200 a month.',
+          'I already save $200 a month.',
           'Saving is only for people with money.',
           'Miracle saved on a stipend.',
         ],
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which statement about saving is true?',
         options: [
-          { text: 'It means no fun', why: 'Kofi still has a fun line.' },
+          { text: 'It means no fun', why: 'Niko still has a fun line.' },
           { text: 'It\'s choosing what matters most' },
           { text: 'It only works with big amounts', why: 'Small amounts add up fast.' },
         ],
@@ -143,8 +143,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Miracle saved GH₵3,000 over 5 months. How much per month?',
-        answers: ['600', 'GH₵600', '600 cedis'],
+        prompt: 'Miracle saved $3,000 over 5 months. How much per month?',
+        answers: ['600', '$600'],
         placeholder: 'A number',
       },
     ],
@@ -157,7 +157,7 @@ const lesson: OriginalLesson = {
     title: 'Saving around the world',
     summary: 'Savings groups, from susu in Ghana and tontines in Cameroon to chamas in Kenya and committees in South Asia, let people with small incomes save together. The World Bank\'s Global Findex surveys show that many adults in lower-income countries save, even without bank accounts. Chapter 3 looks at savings groups.',
   },
-  notes: 'Miracle\'s first laptop: figures given in cedi equivalent for consistency (she\'s Cameroonian; stated as "equivalent"). Financial stress and emergency savings: e.g. CFPB, Vanguard and FINRA surveys link liquid savings with lower financial stress; kept qualitative. Global Findex (World Bank, 2021/2025 editions) on saving behaviour; kept qualitative.',
+  notes: 'Miracle\'s first laptop: figures given in dollar equivalent for consistency (she\'s Cameroonian; stated as "equivalent"). Financial stress and emergency savings: e.g. CFPB, Vanguard and FINRA surveys link liquid savings with lower financial stress; kept qualitative. Global Findex (World Bank, 2021/2025 editions) on saving behaviour; kept qualitative.',
 };
 
 export default lesson;

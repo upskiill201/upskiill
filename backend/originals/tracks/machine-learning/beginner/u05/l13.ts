@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
         {
           text: 'A good baseline can be smarter than one number for everything.',
           isFact: true,
-          explain: 'Fact. Each clinic\'s own training average is a stronger baseline: Gumel and Yaba are very different. A model should beat that too.',
+          explain: 'Fact. Each clinic\'s own training average is a stronger baseline: Dover and York are very different. A model should beat that too.',
         },
         {
           text: 'If a model beats the baseline, it\'s good enough to use.',
@@ -78,24 +78,24 @@ const lesson: OriginalLesson = {
         prompt: 'Each clinic\'s own average misses by 4.08, one average for all by 5.3. Why is it stronger?',
         options: [
           { text: 'It uses the test weeks', why: 'It uses training weeks only.' },
-          { text: 'Clinics differ a lot: Gumel averages about 15, Yaba about 32' },
+          { text: 'Clinics differ a lot: Dover averages about 15, York about 32' },
           { text: 'It\'s more complicated', why: 'It\'s barely more complicated. It\'s stronger because clinics differ.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
-        prompt: 'Print Gumel\'s training average, rounded to 1 place',
+        prompt: 'Print Dover\'s training average, rounded to 1 place',
         starter: BASE,
-        solution: BASE + 'print(round(train[train["clinic"] == "Gumel"]["bookings"].mean(), 1))\n',
-        hint: 'train[train["clinic"] == "Gumel"]["bookings"].mean()',
+        solution: BASE + 'print(round(train[train["clinic"] == "Dover"]["bookings"].mean(), 1))\n',
+        hint: 'train[train["clinic"] == "Dover"]["bookings"].mean()',
         checks: [{ message: 'Print 15.1', outputEquals: '15.1' }],
       },
       {
         kind: 'chatReply',
         from: 'chidi',
         message: 'My fancy model beat the average baseline by 0.1. Ship it?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, any win counts.', why: 'A tiny gain may not be worth the complexity.' },
           { text: 'Baselines don\'t count.', why: 'They\'re the whole reason we know it\'s 0.1.' },

@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Next week\'s export will have blanks again. Do I need to clean it by hand?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, delete them every week.', why: 'Those patients still need predictions.' },
           { text: 'Not the blanks: the imputer fills them with the training median. Lesson 11 puts all the steps in one pipeline so nothing is forgotten.' },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which feature plan breaks the rule?',
-        lines: ['Bisi suspects Mondays; test monday.', 'Halima suspects rain; test rain.', 'Try all 22 one-hot columns; keep whichever win.'],
+        lines: ['Beth suspects Mondays; test monday.', 'Yasmin suspects rain; test rain.', 'Try all 22 one-hot columns; keep whichever win.'],
         bug: 2,
         fix: 'Test ideas with a reason, one at a time.',
         explanation: 'Keeping whatever wins a search is data dredging.',
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Which part of Halima\'s rule would be hardest to stick to under pressure?',
+    prompt: 'Which part of Yasmin\'s rule would be hardest to stick to under pressure?',
     starters: ['The hardest part...'],
   },
   notes: 'Checkpoint for Chapter 8 lessons 6-9. Raw training median distance 10.0. Dry-day no-show 0.172. Validation five features 1245.',

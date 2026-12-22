@@ -20,8 +20,8 @@ const lesson: OriginalLesson = {
         { title: '2. Check: must-have or nice-to-have?', body: 'A freezer for Mum\'s shop: must-have, her income depends on it. A cousin\'s new phone: probably not Ada\'s to fund.' },
         { title: '3. Check who else can help', body: 'Siblings, other relatives, savings groups, the person\'s own savings. One person rarely needs to carry it alone.' },
         { title: '4. Decide your share', body: 'Based on what you can give without breaking your own must-haves or emergency fund. Say a clear number.' },
-        { title: '5. Give from a planned line', body: 'Ada now keeps a "family line" of ₦20,000 a month on top of her regular support, building up for exactly these moments.' },
-        { title: '6. Say it kindly and clearly', body: '"I can do ₦70,000 now. I love you and I want to help, and this is what I can give without wrecking my own plans."' },
+        { title: '5. Give from a planned line', body: 'Ada now keeps a "family line" of $200 a month on top of her regular support, building up for exactly these moments.' },
+        { title: '6. Say it kindly and clearly', body: '"I can do $700 now. I love you and I want to help, and this is what I can give without wrecking my own plans."' },
       ],
     },
     {
@@ -51,8 +51,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A family line of ₦20,000 a month. How much after 6 months?',
-        answers: ['120000', '120,000', '₦120,000', '₦120000'],
+        prompt: 'A family line of $200 a month. How much after 6 months?',
+        answers: ['1200', '1,200', '$1,200', '$1200'],
         placeholder: 'A number',
       },
       {
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'My cousin wants ₦100,000 for a new phone. I feel bad saying no.',
+        message: 'My cousin wants $1,000 for a new phone. I feel bad saying no.',
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Give it; family first.', why: 'Family first doesn\'t mean funding every want.' },
@@ -80,9 +80,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'The kind and clear line.',
-        template: '"I can do ₦[[1]] now. I love you, and this is what I can give without [[2]] my own plans."',
-        blanks: [['70,000', '70000'], ['wrecking', 'breaking']],
-        distractors: ['200,000', 'making'],
+        template: '"I can do $[[1]] now. I love you, and this is what I can give without [[2]] my own plans."',
+        blanks: [['700', '700'], ['wrecking', 'breaking']],
+        distractors: ['2,000', 'making'],
       },
       {
         kind: 'matchPairs',
@@ -117,8 +117,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If the freezer request came after 6 months of the family line (₦120,000), how much would Ada still need to find for her ₦70,000 share?',
-        answers: ['0', 'zero', 'nothing', '₦0'],
+        prompt: 'If the freezer request came after 6 months of the family line ($1,200), how much would Ada still need to find for her $700 share?',
+        answers: ['0', 'zero', 'nothing', '$0'],
         placeholder: 'A number',
       },
     ],
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Talk about it before the crisis',
     summary: 'A calm family conversation about who helps with what, when nobody is in crisis, makes the hard moments easier. Some families keep a shared emergency pot that everyone adds to monthly.',
   },
-  notes: 'Family line ₦20,000/month added after Mexico (not in the 6-month numbers; story frames it as the new plan going forward).',
+  notes: 'Family line $200/month added after Mexico (not in the 6-month numbers; story frames it as the new plan going forward).',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the rent package',
-  summary: 'Round two with Mr Adeyemi. Questions first, then the fair standard, then three packages. He picks one and adds a twist. Everything from Chapter 4.',
+  summary: 'Round two with Mr Romano. Questions first, then the fair standard, then three packages. He picks one and adds a twist. Everything from Chapter 4.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Run a trading negotiation from questions to agreement', 'Use everything from Chapter 4 together'],
@@ -12,13 +12,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Saturday, round two',
-      html: '<p><strong>Questions:</strong> he explains the service charge went up ₦120,000 this year, and his last tenant left with two months\' notice. The flat sat empty for ten weeks.</p><p><strong>Standard:</strong> Ada shows the three listings and her neighbour\'s ₦1,350,000 renewal. He nods: "Your neighbour\'s landlord is my cousin."</p><p><strong>Packages:</strong> A, B and C. He likes B, two years at ₦1,350,000, but asks: "Can you fix that gate lock? It keeps breaking."</p><p><strong>Deal:</strong> ₦1,350,000 a year for two years, and Ada fixes the gate lock herself (about ₦35,000). They shake hands. He says he\'ll send the agreement on Monday.</p>',
+      html: '<p><strong>Questions:</strong> he explains the service charge went up $1,200 this year, and his last tenant left with two months\' notice. The flat sat empty for ten weeks.</p><p><strong>Standard:</strong> Ada shows the three listings and her neighbour\'s $13,500 renewal. He nods: "Your neighbour\'s landlord is my cousin."</p><p><strong>Packages:</strong> A, B and C. He likes B, two years at $13,500, but asks: "Can you fix that gate lock? It keeps breaking."</p><p><strong>Deal:</strong> $13,500 a year for two years, and Ada fixes the gate lock herself (about $350). They shake hands. He says he\'ll send the agreement on Monday.</p>',
     },
     {
       kind: 'story',
       title: 'Walking home',
       beats: [
-        { speaker: 'ada', text: '₦1,350,000 for two years! And he thanked ME.' },
+        { speaker: 'ada', text: '$13,500 for two years! And he thanked ME.' },
         { speaker: 'lucia', text: 'Because he got what he needed most: no empty months. Now the big one. Your review is in nine days.' },
         { speaker: 'tey', text: 'That\'s Chapter 4: interests over positions, trades over splits, packages and fair standards. Next: closing well.' },
       ],
@@ -39,14 +39,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Two years at ₦1,350,000, against two years at ₦1,500,000. How much does Ada save, in naira?',
-        answers: ['300000', '300,000'],
+        prompt: 'Two years at $13,500, against two years at $15,000. How much does Ada save, in dollars?',
+        answers: ['3000', '3,000'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Minus about ₦35,000 for the gate lock. Net saving, in naira?',
-        answers: ['265000', '265,000'],
+        prompt: 'Minus about $350 for the gate lock. Net saving, in dollars?',
+        answers: ['2650', '2,650'],
         placeholder: 'A number',
       },
       {
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         prompt: 'What did each side get?',
         groups: ['Ada got', 'He got'],
         items: [
-          { text: '₦1,350,000 a year', group: 0 },
+          { text: '$13,500 a year', group: 0 },
           { text: 'Two years without empty months', group: 1 },
           { text: 'A stable budget', group: 0 },
           { text: 'The gate lock fixed', group: 1 },
@@ -92,11 +92,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'How does ₦1,350,000 compare with Ada\'s goal and walk-away?',
+        prompt: 'How does $13,500 compare with Ada\'s goal and walk-away?',
         options: [
-          { text: 'Above her walk-away', why: '₦1,350,000 is below ₦1,450,000.' },
-          { text: 'Just above her ₦1,300,000 goal, well below her ₦1,450,000 walk-away' },
-          { text: 'Below her goal', why: 'It\'s ₦50,000 above her goal.' },
+          { text: 'Above her walk-away', why: '$13,500 is below $14,500.' },
+          { text: 'Just above her $13,000 goal, well below her $14,500 walk-away' },
+          { text: 'Below her goal', why: 'It\'s $500 above her goal.' },
         ],
         answer: 1,
       },
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     title: 'The last small ask',
     summary: 'Small asks at the very end are common. One cheap, reasonable extra can close a deal well. A string of them is a tactic called nibbling, covered in How to Handle Difficult Negotiations.',
   },
-  notes: 'Chapter 4 challenge (fictional): service charge +₦120,000; flat empty 10 weeks; deal ₦1,350,000 × 2 years + Ada fixes gate lock (~₦35,000); saving ₦300,000 over 2 years, net ₦265,000. Review in nine days.',
+  notes: 'Chapter 4 challenge (fictional): service charge +$1,200; flat empty 10 weeks; deal $13,500 × 2 years + Ada fixes gate lock (~$350); saving $3,000 over 2 years, net $2,650. Review in nine days.',
 };
 
 export default lesson;

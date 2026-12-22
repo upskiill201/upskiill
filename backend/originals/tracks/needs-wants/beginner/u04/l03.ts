@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: '10/10/10 on the car',
       steps: [
-        { title: '1. Write the choice', body: '"Buy Emeka-Obi\'s car for ₦150,000 a month for 24 months."' },
+        { title: '1. Write the choice', body: '"Buy Enzo-Oli\'s car for $1,500 a month for 24 months."' },
         { title: '2. In 10 minutes?', body: 'Thrilled. Air conditioning, no bus, her teenage dream. Maybe a little nervous.' },
         { title: '3. In 10 months?', body: 'Mexico City missed. Savings at zero. Probably one big repair bill. Traffic is still traffic. The thrill has faded (the treadmill).' },
         { title: '4. In 10 years?', body: 'She won\'t remember this particular car. She would remember Mexico City, and the career it might have opened.' },

@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u04',
   title: 'Working with words',
   marker: 'v0.3',
-  story: 'The bank lists Tunde three ways: "TUNDE ", "tunde" and " Tunde". To Python, that\'s three people.',
+  story: 'The bank lists Timur three ways: "TIMUR ", "timur" and " Timur". To Python, that\'s three people.',
   goal: 'Clean up, slice and format text, and ask the user for input.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

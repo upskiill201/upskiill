@@ -8,7 +8,7 @@ const BOOT = (seed: number) =>
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Why one tree wobbles',
-  summary: 'Miracle reshuffles the training weeks five times and grows the same depth-5 tree on each. Five trees, five different scores. Chidi\'s idea starts here: if one tree wobbles, maybe many trees won\'t.',
+  summary: 'Miracle reshuffles the training weeks five times and grows the same depth-5 tree on each. Five trees, five different scores. Cyrus\'s idea starts here: if one tree wobbles, maybe many trees won\'t.',
   minutes: 12,
   outcomes: [
     'Explain why a single tree is unstable',
@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Five shuffles',
       beats: [
-        { speaker: 'miracle', text: 'Chidi, take the 1,800 training bookings and draw 1,800 at random, with replacement: some twice, some not at all. Grow a depth-5 tree. Then do it again with a fresh draw.' },
+        { speaker: 'miracle', text: 'Cyrus, take the 1,800 training bookings and draw 1,800 at random, with replacement: some twice, some not at all. Grow a depth-5 tree. Then do it again with a fresh draw.' },
         { speaker: 'chidi', text: 'Same data, same depth. Should be the same tree.' },
         { speaker: 'narrator', text: 'Five draws. Validation minutes lost: 1,285, 1,280, 1,335, 1,275, 1,330.' },
         { speaker: 'chidi', text: 'Sixty minutes apart, from tiny changes in the data.' },
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
       choice: {
         prompt: 'What should the team try?',
         options: [
-          { text: 'Grow many trees on different draws and average their answers, so the individual wobbles cancel out.', outcome: 'Yes. That\'s Chidi\'s idea, and it\'s a random forest. This chapter builds one and judges it honestly.', best: true },
+          { text: 'Grow many trees on different draws and average their answers, so the individual wobbles cancel out.', outcome: 'Yes. That\'s Cyrus\'s idea, and it\'s a random forest. This chapter builds one and judges it honestly.', best: true },
           { text: 'Keep the luckiest of the five trees.', outcome: 'That\'s choosing by luck: the "best" draw on these weeks won\'t be best on the next ones.' },
           { text: 'Give up on trees.', outcome: 'Too early. Averaging many might fix exactly this problem.' },
         ],

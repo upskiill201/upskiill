@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Lucía\'s lines. Short enough to remember, plain enough not to sound rehearsed:</p><table><tr><th>Moment</th><th>Say</th><th>Instead of</th></tr><tr><td>Opening</td><td>"I\'d like to talk about..."</td><td>"Sorry to bother you, but..."</td></tr><tr><td>The ask</td><td>"I\'d like to propose ₦X, because..."</td><td>"Would it maybe be possible to..."</td></tr><tr><td>"That\'s too much"</td><td>"What part feels too much?"</td><td>"OK, how about less?"</td></tr><tr><td>Not ready</td><td>"Let me think and come back to you by Friday."</td><td>"Er... fine."</td></tr><tr><td>Saying no</td><td>"That doesn\'t work for me. Here\'s what could..."</td><td>"I\'m so sorry, I just can\'t..."</td></tr></table><p>By message, the same rules apply, plus one: <strong>put the ask in the first two lines.</strong> Busy people read the start.</p><p>Hedging words ("maybe", "just", "sorry", "a bit") make an ask sound unsure. One "please" is polite; four "sorry"s are not.</p>',
+      html: '<p>Lucía\'s lines. Short enough to remember, plain enough not to sound rehearsed:</p><table><tr><th>Moment</th><th>Say</th><th>Instead of</th></tr><tr><td>Opening</td><td>"I\'d like to talk about..."</td><td>"Sorry to bother you, but..."</td></tr><tr><td>The ask</td><td>"I\'d like to propose $X, because..."</td><td>"Would it maybe be possible to..."</td></tr><tr><td>"That\'s too much"</td><td>"What part feels too much?"</td><td>"OK, how about less?"</td></tr><tr><td>Not ready</td><td>"Let me think and come back to you by Friday."</td><td>"Er... fine."</td></tr><tr><td>Saying no</td><td>"That doesn\'t work for me. Here\'s what could..."</td><td>"I\'m so sorry, I just can\'t..."</td></tr></table><p>By message, the same rules apply, plus one: <strong>put the ask in the first two lines.</strong> Busy people read the start.</p><p>Hedging words ("maybe", "just", "sorry", "a bit") make an ask sound unsure. One "please" is polite; four "sorry"s are not.</p>',
     },
     {
       kind: 'callout',
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
         prompt: 'Clear or hedging?',
         groups: ['Clear', 'Hedging'],
         items: [
-          { text: '"I\'d like to propose ₦150,000."', group: 0 },
+          { text: '"I\'d like to propose $1,500."', group: 0 },
           { text: '"Would it maybe be possible to just..."', group: 1 },
           { text: '"Let me come back to you by Friday."', group: 0 },
           { text: '"Sorry, sorry, I know..."', group: 1 },
@@ -48,9 +48,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Mrs Okon says "That\'s too much." What\'s Ada\'s best first line?',
+        prompt: 'Mrs Costa says "That\'s too much." What\'s Ada\'s best first line?',
         options: [
-          { text: '"OK, ₦80,000 then."', why: 'An instant discount.' },
+          { text: '"OK, $800 then."', why: 'An instant discount.' },
           { text: '"It\'s not too much."', why: 'Arguing learns nothing.' },
           { text: '"What part feels too much?"' },
         ],
@@ -79,8 +79,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in Ada\'s quote message hedges?',
         lines: [
-          'Hello Mrs Okon, here\'s my quote for the logo.',
-          'It\'s ₦150,000 to ₦180,000, depending on revisions.',
+          'Hello Mrs Costa, here\'s my quote for the logo.',
+          'It\'s $1,500 to $1,800, depending on revisions.',
           'Sorry if that\'s maybe a bit much, I just thought...',
           'Happy to talk it through this week.',
         ],

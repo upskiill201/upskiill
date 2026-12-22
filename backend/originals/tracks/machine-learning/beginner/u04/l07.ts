@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'When the answer leaks in',
-      html: '<p><strong>Data leakage</strong> happens when a model learns from information it won\'t have at the moment it\'s used. It scores brilliantly in testing, then fails in real life.</p><p>Chidi\'s column is the classic kind: <strong>a column filled in after the answer is known</strong>. confirmed_on_day is written by reception once the patient has turned up or not. Of the bookings where it\'s 0, 88.7% were no-shows. Where it\'s 1, just 0.4%. It doesn\'t predict the answer; it nearly <em>is</em> the answer.</p><p>Other ways leakage sneaks in:</p><ul><li><strong>The answer itself as a feature.</strong> Put no_show in the feature list by mistake and the predictor gets 100%.</li><li><strong>Test bookings in the training set.</strong> Chidi\'s 50 out of 50 in Chapter 3.</li><li><strong>Rulers made from all the data.</strong> Scaling with the test set\'s min and max lets a little of it in.</li><li><strong>The same booking twice.</strong> Duplicates that land on both sides of a split (lesson 11).</li><li><strong>The future teaching the past.</strong> Random splits that let week 12 help predict week 3 (lesson 9).</li></ul><p><strong>How to catch it:</strong></p><ul><li>For every column, ask: <em>would I know this the evening before the appointment?</em></li><li>Be suspicious of any jump that looks too good.</li><li>Check each column\'s no-show rate. If one value means "almost always missed" and the other "almost never", find out why.</li></ul>',
+      html: '<p><strong>Data leakage</strong> happens when a model learns from information it won\'t have at the moment it\'s used. It scores brilliantly in testing, then fails in real life.</p><p>Cyrus\'s column is the classic kind: <strong>a column filled in after the answer is known</strong>. confirmed_on_day is written by reception once the patient has turned up or not. Of the bookings where it\'s 0, 88.7% were no-shows. Where it\'s 1, just 0.4%. It doesn\'t predict the answer; it nearly <em>is</em> the answer.</p><p>Other ways leakage sneaks in:</p><ul><li><strong>The answer itself as a feature.</strong> Put no_show in the feature list by mistake and the predictor gets 100%.</li><li><strong>Test bookings in the training set.</strong> Cyrus\'s 50 out of 50 in Chapter 3.</li><li><strong>Rulers made from all the data.</strong> Scaling with the test set\'s min and max lets a little of it in.</li><li><strong>The same booking twice.</strong> Duplicates that land on both sides of a split (lesson 11).</li><li><strong>The future teaching the past.</strong> Random splits that let week 12 help predict week 3 (lesson 9).</li></ul><p><strong>How to catch it:</strong></p><ul><li>For every column, ask: <em>would I know this the evening before the appointment?</em></li><li>Be suspicious of any jump that looks too good.</li><li>Check each column\'s no-show rate. If one value means "almost always missed" and the other "almost never", find out why.</li></ul>',
     },
     {
       kind: 'check',
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'sms_reminder also changes the no-show rate. Is that a leak too?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, drop every column that changes the rate.', why: 'Then the model has nothing to learn from.' },
           { text: 'No: we know about the reminder before the appointment, and the gap is a real pattern (26% vs 12%). confirmed_on_day is 89% vs 0.4%, and written afterwards.' },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Column from after', 'confirmed_on_day'],
           ['The answer itself', 'no_show in the features'],
-          ['Test in training', 'Chidi\'s 50 out of 50'],
+          ['Test in training', 'Cyrus\'s 50 out of 50'],
           ['Shared ruler', 'Scaling with all the data'],
         ],
       },

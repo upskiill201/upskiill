@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'round()',
-  summary: 'Bisi wants to know her share in naira and kobo if the pot were split seven ways: 47142.857142857145. Ada needs it to two decimal places. Python rounds, with one surprise.',
+  summary: 'Beth wants to know her share in dollars and cents if the pot were split seven ways: 471.42857142857144. Ada needs it to two decimal places. Python rounds, with one surprise.',
   minutes: 11,
   outcomes: [
     'Round to a whole number with round(x)',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Before and after round()',
       before: {
         label: 'Raw',
-        text: '330000 / 7 → 47142.857142857145. Fifteen digits nobody can pay.',
+        text: '3300 / 7 → 471.42857142857144. Fifteen digits nobody can pay.',
       },
       after: {
         label: 'Rounded',
-        text: 'round(330000 / 7, 2) → 47142.86. round(330000 / 7) → 47143. Readable, and close enough to talk about.',
+        text: 'round(3300 / 7, 2) → 471.43. round(3300 / 7) → 471. Readable, and close enough to talk about.',
       },
       notes: [
         'round(x) gives the nearest whole number, as an int.',
@@ -31,36 +31,36 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: "Bisi's share",
+      title: "Beth's share",
       caption: 'Try both kinds of rounding, then the halves.',
-      code: 'share = 330000 / 7\n\nprint(share)\nprint(round(share, 2))\nprint(round(share))\nprint(round(2.5), round(3.5))\n',
+      code: 'share = 3300 / 7\n\nprint(share)\nprint(round(share, 2))\nprint(round(share))\nprint(round(2.5), round(3.5))\n',
       challenge: 'What is round(share, 1)?',
     },
   ],
   apply: {
-    scenario: "Rounding Bisi's share.",
+    scenario: "Rounding Beth's share.",
     items: [
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print(round(47142.857, 2))',
+        code: 'print(round(471.429, 2))',
         language: 'python',
         options: [
-          { text: '47142.85', why: 'The next digit is 7, so it rounds up.' },
-          { text: '47143', why: 'That\'s round() with no places.' },
-          { text: '47142.86' },
+          { text: '471.42', why: 'The next digit is 9, so it rounds up.' },
+          { text: '471', why: 'That\'s round() with no places.' },
+          { text: '471.43' },
         ],
         answer: 2,
       },
       {
         kind: 'writeCode',
         prompt: 'Print the seven-way share rounded to 2 decimal places',
-        starter: 'share = 330000 / 7\n',
-        solution: 'share = 330000 / 7\nprint(round(share, 2))\n',
+        starter: 'share = 3300 / 7\n',
+        solution: 'share = 3300 / 7\nprint(round(share, 2))\n',
         hint: 'round(share, 2)',
         checks: [
-          { message: 'Print 47142.86', outputEquals: '47142.86' },
+          { message: 'Print 471.43', outputEquals: '471.43' },
           { message: 'Use round()', codeIncludes: 'round(' },
         ],
       },
@@ -90,18 +90,18 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the share as a whole number with round()',
-        starter: 'share = 330000 / 7\n',
-        solution: 'share = 330000 / 7\nprint(round(share))\n',
+        starter: 'share = 3300 / 7\n',
+        solution: 'share = 3300 / 7\nprint(round(share))\n',
         hint: 'round(share) with no second number.',
-        checks: [{ message: 'Print 47143', outputEquals: '47143' }],
+        checks: [{ message: 'Print 471', outputEquals: '471' }],
       },
       {
         kind: 'sortGroups',
         prompt: 'What type does it give?',
         groups: ['int', 'float'],
         items: [
-          { text: 'round(47142.857)', group: 0 },
-          { text: 'round(47142.857, 2)', group: 1 },
+          { text: 'round(471.429)', group: 0 },
+          { text: 'round(471.429, 2)', group: 1 },
           { text: 'round(2.5)', group: 0 },
           { text: 'round(9.99, 1)', group: 1 },
         ],
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line rounds to a whole number, when Ada wanted 2 places?',
         language: 'python',
-        lines: ['share = 330000 / 7', 'print(round(share))', 'print(round(share, 2))'],
+        lines: ['share = 3300 / 7', 'print(round(share))', 'print(round(share, 2))'],
         bug: 1,
         fix: 'print(round(share, 2))',
         explanation: 'Without the second number, round() gives a whole number.',
@@ -144,12 +144,12 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Rounding is fine for talking, risky for paying. When is "about 47,143" good enough, and when isn\'t it?',
+    prompt: 'Rounding is fine for talking, risky for paying. When is "about 471" good enough, and when isn\'t it?',
     starters: ['Close enough when...', 'Not good enough when...'],
   },
   deepen: {
     title: 'Rounding money properly',
-    summary: 'Floats can round in surprising ways: round(2.675, 2) gives 2.67, not 2.68. Lesson 9 shows the reliable way to handle money: whole kobo.',
+    summary: 'Floats can round in surprising ways: round(2.675, 2) gives 2.67, not 2.68. Lesson 9 shows the reliable way to handle money: whole cents.',
   },
   notes: 'round() uses round-half-to-even (Built-in Functions: round, "values are rounded to the closest multiple of 10 to the power minus ndigits; if two multiples are equally close, rounding is done toward the even choice"). round(2.675, 2) == 2.67 is the documented float example. 330000 / 7 = 47142.857142857145; round(…, 2) = 47142.86; round(…) = 47143.',
 };

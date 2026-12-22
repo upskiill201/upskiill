@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Per item vs per bag',
       before: {
         label: 'Per item (like Mama Rose)',
-        text: '150 FCFA an item.\n12 items = 1,800; 6 items = 900.\nFair for small loads.\nBut students count every sock, and Clinton has to count too.',
+        text: '$1.50 an item.\n12 items = 18; 6 items = 9.\nFair for small loads.\nBut students count every sock, and Clinton has to count too.',
       },
       after: {
         label: 'Per bag (WashDay)',
-        text: '1,800 FCFA a bag, up to 12 items.\nSimple: one bag, one price.\nStudents fill the bag to get their money\'s worth.\nClinton\'s costs are per bag anyway, so it matches.',
+        text: '$18 a bag, up to 12 items.\nSimple: one bag, one price.\nStudents fill the bag to get their money\'s worth.\nClinton\'s costs are per bag anyway, so it matches.',
       },
       notes: [
         'Per month is the third way: a plan of four bags for a fixed monthly price (lesson 7).',
@@ -40,17 +40,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'At 150 FCFA an item, what do 6 items cost, in FCFA?',
-        answers: ['900'],
+        prompt: 'At $1.50 an item, what do 6 items cost, in dollars?',
+        answers: ['9'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'A student has only 6 items. Which is cheaper for her: per item at 150, or 1,800 a bag?',
+        prompt: 'A student has only 6 items. Which is cheaper for her: per item at $1.50, or 18 a bag?',
         options: [
-          { text: 'Per bag: 1,800 FCFA', why: 'Per item is 900 for 6.' },
-          { text: 'Per item: 900 FCFA' },
-          { text: 'The same', why: '900 vs 1,800.' },
+          { text: 'Per bag: $18', why: 'Per item is 9 for 6.' },
+          { text: 'Per item: $9' },
+          { text: 'The same', why: '9 vs 18.' },
         ],
         answer: 1,
       },
@@ -104,27 +104,27 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A 12-item bag at 1,800 FCFA. What is that per item, in FCFA?',
-        answers: ['150'],
+        prompt: 'A 12-item bag at $18. What is that per item, in dollars?',
+        answers: ['1.50', '1.5', '$1.50'],
         placeholder: 'A number',
       },
       {
         kind: 'findBug',
         prompt: 'Which line of this pricing plan mixes up units?',
         lines: [
-          'Standard: 1,800 a bag, up to 12 items.',
-          'Express: 2,500 a bag.',
-          'Ironing: 15 FCFA per second of ironing.',
-          'Hill zone: +500 a bag.',
+          'Standard: 18 a bag, up to 12 items.',
+          'Express: 25 a bag.',
+          'Ironing: $0.15 per second of ironing.',
+          'Hill zone: +5 a bag.',
         ],
         bug: 2,
-        fix: 'Ironing: +200 a bag.',
+        fix: 'Ironing: +2 a bag.',
         explanation: 'Nobody can work out a price per second. Use the same unit as the rest.',
       },
       {
         kind: 'orderLines',
         prompt: 'Order these prices for 12 items, lowest to highest.',
-        lines: ['WashDay per bag: 1,800', 'Mama Rose per item: 2,400', 'Express bag: 2,500'],
+        lines: ['WashDay per bag: 18', 'Mama Rose per item: 24', 'Express bag: 25'],
       },
     ],
   },
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
     title: 'The unit shapes behaviour',
     summary: 'Unlimited data makes people stream more; per-text pricing made people text less. The unit you charge for quietly changes what customers do.',
   },
-  notes: 'Fictional: 150 FCFA/item equivalent at 1,800 per 12-item bag; Mama Rose 200/item (2,400 per 12). Pricing units ("price metrics") are a standard pricing design choice.',
+  notes: 'Fictional: $1.50/item equivalent at 1,800 per 12-item bag; Mama Rose 200/item (2,400 per 12). Pricing units ("price metrics") are a standard pricing design choice.',
 };
 
 export default lesson;

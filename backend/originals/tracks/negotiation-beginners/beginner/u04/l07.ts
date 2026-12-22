@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Fair standards',
-  summary: 'What if Mr Adeyemi says, "Rents are going up everywhere, that\'s just how it is"? Ada needs something both sides can agree is fair. Fisher and Ury call it objective criteria.',
+  summary: 'What if Mr Romano says, "Rents are going up everywhere, that\'s just how it is"? Ada needs something both sides can agree is fair. Fisher and Ury call it objective criteria.',
   minutes: 12,
   outcomes: [
     'Use outside standards instead of willpower',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Not my number, not yours: a fair one',
-      html: '<p>When two people just push their own numbers, it becomes a contest of will. <em>Getting to Yes</em> suggests a better question: <strong>"What would be fair here, and how would we know?"</strong></p><p>Fair standards are things outside both of you:</p><ul><li><strong>Market prices:</strong> what similar flats nearby rent for (₦1,300,000 to ₦1,450,000).</li><li><strong>Recent deals:</strong> her neighbour renewed at ₦1,350,000 last month.</li><li><strong>Costs:</strong> how much his service charge actually went up.</li><li><strong>Fair procedure:</strong> "Let\'s each check two listings and look at them together."</li></ul><p>When he says "Rents are going up everywhere", Ada doesn\'t argue. She agrees and uses the standard: <em>"They are. Similar flats on this street are now ₦1,300,000 to ₦1,450,000. ₦1,500,000 is above all of them. Could we look at where we sit in that range?"</em></p><p>Standards also help the other side say yes without losing face. Agreeing to "the market rate" is easier than giving in to you.</p>',
+      html: '<p>When two people just push their own numbers, it becomes a contest of will. <em>Getting to Yes</em> suggests a better question: <strong>"What would be fair here, and how would we know?"</strong></p><p>Fair standards are things outside both of you:</p><ul><li><strong>Market prices:</strong> what similar flats nearby rent for ($13,000 to $14,500).</li><li><strong>Recent deals:</strong> her neighbour renewed at $13,500 last month.</li><li><strong>Costs:</strong> how much his service charge actually went up.</li><li><strong>Fair procedure:</strong> "Let\'s each check two listings and look at them together."</li></ul><p>When he says "Rents are going up everywhere", Ada doesn\'t argue. She agrees and uses the standard: <em>"They are. Similar flats on this street are now $13,000 to $14,500. $15,000 is above all of them. Could we look at where we sit in that range?"</em></p><p>Standards also help the other side say yes without losing face. Agreeing to "the market rate" is easier than giving in to you.</p>',
     },
     {
       kind: 'callout',
@@ -51,8 +51,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the standard to an example.',
         pairs: [
-          ['Market price', 'Similar flats: ₦1,300,000 to ₦1,450,000'],
-          ['Recent deal', 'Neighbour renewed at ₦1,350,000'],
+          ['Market price', 'Similar flats: $13,000 to $14,500'],
+          ['Recent deal', 'Neighbour renewed at $13,500'],
           ['Costs', 'How much his service charge rose'],
           ['Fair procedure', 'Both check listings together'],
         ],
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         prompt: "Lucía's best reply?",
         options: [
           { text: 'Tell him he\'s wrong.', why: 'He\'s partly right; use the market.' },
-          { text: 'Agree, then use the standard: "They are. Similar flats here are ₦1,300,000 to ₦1,450,000. Where should we sit in that range?"' },
+          { text: 'Agree, then use the standard: "They are. Similar flats here are $13,000 to $14,500. Where should we sit in that range?"' },
           { text: 'Give in.', why: 'The market range supports her.' },
         ],
         answer: 1,
@@ -88,8 +88,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At what rent did Ada\'s neighbour renew, in naira?',
-        answers: ['1350000', '1,350,000'],
+        prompt: 'At what rent did Ada\'s neighbour renew, in dollars?',
+        answers: ['13500', '13,500'],
         placeholder: 'A number',
       },
       {
@@ -112,8 +112,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What is the top of the market range, in naira?',
-        answers: ['1450000', '1,450,000'],
+        prompt: 'What is the top of the market range, in dollars?',
+        answers: ['14500', '14,500'],
         placeholder: 'A number',
       },
     ],

@@ -7,7 +7,7 @@ const FIT = TEST_BASE + V9 + 'v9.fit(train[feats], train["no_show"])\nweights = 
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'What drives no-shows?',
-  summary: 'Folake wants one chart for the clinic managers: what makes a no-show more likely. Halima builds it from v0.9, checks it against the forest, and words it carefully. A story about a chart that tells the truth.',
+  summary: 'Freya wants one chart for the clinic managers: what makes a no-show more likely. Yasmin builds it from v0.9, checks it against the forest, and words it carefully. A story about a chart that tells the truth.',
   minutes: 12,
   outcomes: [
     'Build a ranked "drivers" chart from a model',
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Why can\'t I call it "Why patients miss"?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'You can.', why: 'It would claim causes.' },
           { text: 'Because the chart is wrong.', why: 'The chart is right; the title would overclaim.' },

@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Small upgrades don\'t add up to much.',
           isFact: false,
-          explain: 'Myth. Ada\'s five small upgrades add up to ₦100,000 a month: more than her whole raise.',
+          explain: 'Myth. Ada\'s five small upgrades add up to $1,000 a month: more than her whole raise.',
         },
         {
           text: 'Once you\'re used to an upgrade, it starts to feel like a need.',
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       title: 'Show-offs',
       beats: [
         { speaker: 'ada', text: 'Lifestyle creep is for people with designer bags. I take rides and order food. That\'s just normal life.' },
-        { speaker: 'narrator', text: 'Ngozi, folding fabric: "Three months ago your normal life was the bus and my jollof."' },
+        { speaker: 'narrator', text: 'Naomi, folding fabric: "Three months ago your normal life was the bus and my fried rice."' },
       ],
     },
     {
@@ -82,8 +82,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s five upgrades add up to ₦100,000 a month. Her raise is ₦60,000. How much more than the raise is that?',
-        answers: ['40000', '40,000', '₦40,000', '₦40000'],
+        prompt: 'Ada\'s five upgrades add up to $1,000 a month. Her raise is $600. How much more than the raise is that?',
+        answers: ['400', '$400'],
         placeholder: 'A number',
       },
       {
@@ -143,11 +143,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Ngozi\'s comment show?',
+        prompt: 'What did Naomi\'s comment show?',
         options: [
           { text: 'Ada\'s "normal life" was very different three months ago' },
-          { text: 'Ngozi doesn\'t like Ada', why: 'She\'s being honest, not unkind.' },
-          { text: 'Jollof is better than rides', why: 'Funny, but she meant the change in "normal".' },
+          { text: 'Naomi doesn\'t like Ada', why: 'She\'s being honest, not unkind.' },
+          { text: 'Fried rice is better than rides', why: 'Funny, but she meant the change in "normal".' },
         ],
         answer: 0,
       },

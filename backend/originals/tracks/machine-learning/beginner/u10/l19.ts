@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
         { title: '2. The verdict', body: 'v0.9 6,340 minutes. Vote 6,435, boosting 6,470, best forest 6,505. v0.9 stays the predictor.' },
         { title: '3. The cross-check', body: 'The forest agrees past misses is the strongest clue. Where they disagree (the reminder), we know why.' },
         { title: '4. The drivers chart', body: '"What predicts a missed appointment", ranked from v0.9, with the forest\'s agreement noted. The reminder flagged as worth a fair test.' },
-        { title: '5. Week 12, for the record', body: 'After the decision: v0.9 520 minutes, forest 575. Both reach 12 in Bisi\'s top 20.', code: 'flags = (forest.predict_proba(test[feats])[:, 1] >= 0.2).astype(int)', language: 'python' },
+        { title: '5. Week 12, for the record', body: 'After the decision: v0.9 520 minutes, forest 575. Both reach 12 in Beth\'s top 20.', code: 'flags = (forest.predict_proba(test[feats])[:, 1] >= 0.2).astype(int)', language: 'python' },
         { title: '6. Write it down', body: 'v0.95: v0.9\'s model, now tested against forests and boosting over 11 weeks, plus the drivers chart. Re-run the comparison when the data grows.' },
       ],
     },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'In Bisi\'s week-12 top 20, how many no-shows do both models reach?',
+        prompt: 'In Beth\'s week-12 top 20, how many no-shows do both models reach?',
         answers: ['12', 'twelve'],
         placeholder: 'A number',
       },

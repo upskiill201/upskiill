@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"That\'s too expensive"',
-  summary: 'The new card has been live for a week. Then Joseph messages: "1,800? That\'s too expensive, bro." Clinton\'s thumb hovers over "OK, 1,500 for you." Miracle stops him.',
+  summary: 'The new card has been live for a week. Then Joseph messages: "18? That\'s too expensive, bro." Clinton\'s thumb hovers over "OK, 15 for you." Miracle stops him.',
   minutes: 11,
   outcomes: [
     'See why a quick discount is the wrong first answer',
@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thumb on the button',
       beats: [
-        { speaker: 'narrator', text: 'Friday night. A message from Joseph, a second-year who used WashDay twice: "1,800? That\'s too expensive, bro."' },
-        { speaker: 'clinton', text: 'I\'ll just give him 1,500. He\'s a nice guy.' },
+        { speaker: 'narrator', text: 'Friday night. A message from Joseph, a second-year who used WashDay twice: "18? That\'s too expensive, bro."' },
+        { speaker: 'clinton', text: 'I\'ll just give him 15. He\'s a nice guy.' },
         { speaker: 'miracle', text: 'Wait. "Too expensive" compared with what? Ask him. Then you\'ll know if he needs a cheaper option, or a better explanation.' },
         { speaker: 'narrator', text: 'Clinton asks. Joseph: "Compared with last month. I only have a few shirts, though. And I walk past the stand anyway."' },
         { speaker: 'clinton', text: 'So he doesn\'t need a discount. He needs Saver.' },
@@ -26,8 +26,8 @@ const lesson: OriginalLesson = {
       choice: {
         prompt: 'What should Clinton reply to Joseph?',
         options: [
-          { text: '"Fair! Since you pass the stand, Saver is 1,400: drop it there, back in two days."', outcome: 'Right. The right option, not a discount, and Joseph saves 400.', best: true },
-          { text: '"OK, 1,500 for you."', outcome: 'A secret discount: unfair to everyone paying 1,800, and it trains people to complain.' },
+          { text: '"Fair! Since you pass the stand, Saver is $14: drop it there, back in two days."', outcome: 'Right. The right option, not a discount, and Joseph saves $4.', best: true },
+          { text: '"OK, 15 for you."', outcome: 'A secret discount: unfair to everyone paying 18, and it trains people to complain.' },
           { text: '"Take it or leave it."', outcome: 'He might leave. Understand the objection first.' },
         ],
       },
@@ -53,8 +53,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Joseph moves from Standard (1,800) to Saver (1,400). How much does he save, in FCFA?',
-        answers: ['400'],
+        prompt: 'Joseph moves from Standard (18) to Saver (14). How much does he save, in dollars?',
+        answers: ['4'],
         placeholder: 'A number',
       },
       {
@@ -74,18 +74,18 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"Compared with last month"', 'Explain the reasons'],
           ['"I only have a few shirts"', 'Suggest Saver'],
-          ['"Compared with Mama Rose"', 'Show it\'s 600 cheaper'],
+          ['"Compared with Mama Rose"', 'Show it\'s 6 cheaper'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'Why not just give Joseph 1,500? It\'s only one person.',
+        message: 'Why not just give Joseph 15? It\'s only one person.',
         prompt: "Miracle's best reply?",
         options: [
           { text: 'Yes, one discount doesn\'t matter.', why: 'Secret discounts spread and feel unfair.' },
           { text: 'Ban Joseph.', why: 'He\'s a customer with a fair point; serve him well.' },
-          { text: 'Everyone else pays 1,800. If word spreads that complaining gets 1,500, everyone complains. Saver gives him a real saving that\'s fair to all.' },
+          { text: 'Everyone else pays 18. If word spreads that complaining gets 15, everyone complains. Saver gives him a real saving that\'s fair to all.' },
         ],
         answer: 2,
       },
@@ -98,9 +98,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Saver still earns Clinton 275 a bag. Why is that better than a 1,500 Standard for Joseph?',
+        prompt: 'Saver still earns Clinton $2.75 a bag. Why is that better than a 15 Standard for Joseph?',
         options: [
-          { text: 'It earns more per bag', why: '1,500 Standard would earn 375; Saver is better for other reasons.' },
+          { text: 'It earns more per bag', why: '15 Standard would earn $3.75; Saver is better for other reasons.' },
           { text: 'It\'s fair to everyone, takes Clinton less time, and doesn\'t set a "complain to save" pattern' },
           { text: 'It isn\'t better', why: 'It\'s fairer and uses less of Clinton\'s time.' },
         ],
@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Clinton\'s reply to Joseph is the mistake?',
         lines: [
           'Thanks for telling me!',
-          'Since you pass the stand, Saver might suit you: 1,400.',
-          'Or for you only, 1,500 for Standard, don\'t tell anyone.',
+          'Since you pass the stand, Saver might suit you: 14.',
+          'Or for you only, 15 for Standard, don\'t tell anyone.',
           'Either way, back in good time.',
         ],
         bug: 2,

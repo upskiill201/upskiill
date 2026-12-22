@@ -24,9 +24,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Always an answer',
-      caption: 'Change paid between 30000 and 15000.',
-      code: 'SHARE = 30000\npaid = 15000\n\nif paid >= SHARE:\n    print("Paid in full")\nelse:\n    print(f"Not yet: {SHARE - paid} to go")\n',
-      challenge: 'Make it print "Paid in full" for 30000 and "Not yet" for 29999.',
+      caption: 'Change paid between 300 and 150.',
+      code: 'SHARE = 300\npaid = 150\n\nif paid >= SHARE:\n    print("Paid in full")\nelse:\n    print(f"Not yet: {SHARE - paid} to go")\n',
+      challenge: 'Make it print "Paid in full" for 300 and "Not yet" for 299.',
     },
   ],
   apply: {
@@ -35,11 +35,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'paid = 15000. What does this print?',
-        code: 'if paid >= 30000:\n    print("Paid")\nelse:\n    print("Not yet")',
+        prompt: 'paid = 150. What does this print?',
+        code: 'if paid >= 300:\n    print("Paid")\nelse:\n    print("Not yet")',
         language: 'python',
         options: [
-          { text: 'Paid', why: '15000 >= 30000 is False, so else runs.' },
+          { text: 'Paid', why: '150 >= 300 is False, so else runs.' },
           { text: 'Not yet' },
           { text: 'Paid then Not yet', why: 'Only one of the two blocks ever runs.' },
         ],
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print Paid in full if paid covers SHARE, otherwise print Not yet',
-        starter: 'SHARE = 30000\npaid = 20000\n',
-        solution: 'SHARE = 30000\npaid = 20000\nif paid >= SHARE:\n    print("Paid in full")\nelse:\n    print("Not yet")\n',
+        starter: 'SHARE = 300\npaid = 200\n',
+        solution: 'SHARE = 300\npaid = 200\nif paid >= SHARE:\n    print("Paid in full")\nelse:\n    print("Not yet")\n',
         hint: 'if ...: block, then else: block.',
         checks: [
           { message: 'Print Not yet', outputEquals: 'Not yet' },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line is a SyntaxError?',
         language: 'python',
-        lines: ['if paid >= 30000:', '    print("Paid")', 'else', '    print("Not yet")'],
+        lines: ['if paid >= 300:', '    print("Paid")', 'else', '    print("Not yet")'],
         bug: 2,
         fix: 'else:',
         explanation: 'else needs its colon too.',
@@ -81,13 +81,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'paid = 30000. Which block runs?',
+        prompt: 'paid = 300. Which block runs?',
         groups: ['The if block', 'The else block'],
         items: [
-          { text: 'if paid >= 30000:', group: 0 },
-          { text: 'if paid > 30000:', group: 1 },
-          { text: 'if paid == 30000:', group: 0 },
-          { text: 'if paid < 30000:', group: 1 },
+          { text: 'if paid >= 300:', group: 0 },
+          { text: 'if paid > 300:', group: 1 },
+          { text: 'if paid == 300:', group: 0 },
+          { text: 'if paid < 300:', group: 1 },
         ],
       },
       {
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Can else have its own condition, like else paid < 30000?',
+        message: 'Can else have its own condition, like else paid < 300?',
         prompt: "Arjun's best reply?",
         options: [
           { text: 'Yes, any condition.', why: 'else takes no condition; that\'s a SyntaxError.' },
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: '"Not yet: 5000 to go" is kinder and more useful than silence. Where would you like a system to tell you what\'s left, not just "no"?',
+    prompt: '"Not yet: 50 to go" is kinder and more useful than silence. Where would you like a system to tell you what\'s left, not just "no"?',
     starters: ['I\'d like to know...', 'Instead of just "no"...'],
   },
   deepen: {

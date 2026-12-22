@@ -5,7 +5,7 @@ import { BASE, SK_BASE } from './code';
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'When a line is the wrong shape',
-  summary: 'Bisi, who knows every clinic, says: "Going from 2 nurses to 3 changes everything. Going from 5 to 6? Nothing." The averages agree with her. A straight line can\'t bend, so it gets both ends wrong. Tey explains what to do about it.',
+  summary: 'Beth, who knows every clinic, says: "Going from 2 nurses to 3 changes everything. Going from 5 to 6? Nothing." The averages agree with her. A straight line can\'t bend, so it gets both ends wrong. Tey explains what to do about it.',
   minutes: 12,
   outcomes: [
     'Spot a pattern that curves or levels off',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Bisi\'s right. Average bookings by number of nurses, training weeks: 2 nurses: 22.9. 3: 28.0. 4: 30.7. Then 5: 28.4 and 6: 29.5. Rising, then flat.', replies: ['And the line?'] },
+        { tey: 'Beth\'s right. Average bookings by number of nurses, training weeks: 2 nurses: 22.9. 3: 28.0. 4: 30.7. Then 5: 28.4 and 6: 29.5. Rising, then flat.', replies: ['And the line?'] },
         { tey: 'A line on nurses alone says 25.1, 26.4, 27.8, 29.2, 30.5. It rises the same amount every time, because that\'s all a line can do.', replies: ['Where does it go wrong?'] },
         { tey: 'Too high at 2 nurses (25.1 vs 22.9), too low at 3 and 4, then too high again at 6. It averages the steep start and the flat end into one slope.', replies: ['What can we do?'] },
         { tey: 'Three options. Use the numbers as groups instead of a line ("2 nurses", "3 or more"). Make a new feature that captures the bend, like "nurses, capped at 4". Or use a model that can bend, like the decision trees in Chapter 6.', replies: ['How do I spot this?'] },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So should every clinic hire a sixth nurse?',
-        prompt: 'Bisi\'s best reply?',
+        prompt: 'Beth\'s best reply?',
         options: [
           { text: 'Not for bookings. Going from 2 to 3 nurses helps a lot; after 4, last year\'s numbers barely move.' },
           { text: 'Yes, the line says +1.37 each.', why: 'The line hides the levelling off.' },

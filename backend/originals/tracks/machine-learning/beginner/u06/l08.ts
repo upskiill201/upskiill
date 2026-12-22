@@ -7,7 +7,7 @@ const TREE2 = 'tree = DecisionTreeClassifier(max_depth=2, random_state=42)\ntree
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Reading a tree',
-  summary: 'A depth-2 tree is short enough to print and pin to the wall. Halima prints it and finds two questions about past misses and distance, the same things Bisi asks. Tap through what each branch means.',
+  summary: 'A depth-2 tree is short enough to print and pin to the wall. Yasmin prints it and finds two questions about past misses and distance, the same things Beth asks. Tap through what each branch means.',
   minutes: 12,
   outcomes: [
     'Print a tree\'s rules with export_text',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       text: 'Question 1: previous_no_shows <= 2.5? If yes, Question 2: distance_km <= 40.5? Yes: predict come. No: predict miss. If no (3 or more past misses), Question 2: distance_km <= 8.5? Yes: predict come. No: predict miss.',
       hotspots: [
         { phrase: 'previous_no_shows <= 2.5?', note: 'The first, most useful question: has the patient missed 3 or more times before? (2.5 just sits between 2 and 3.)' },
-        { phrase: 'distance_km <= 40.5?', note: 'For patients with few past misses, only a very long trip (over 40 km, almost always Gumel) tips the prediction to "miss".' },
+        { phrase: 'distance_km <= 40.5?', note: 'For patients with few past misses, only a very long trip (over 40 km, almost always Dover) tips the prediction to "miss".' },
         { phrase: 'distance_km <= 8.5?', note: 'For frequent missers, even a moderate trip is enough: anyone more than 8.5 km away is predicted to miss.' },
         { phrase: 'predict come', note: 'Each end point (leaf) predicts the majority answer of the training bookings that landed there.' },
       ],
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'callout',
       tone: 'tip',
-      text: 'A small tree is a set of rules anyone can check against their experience. Bisi read this one and said: "Yes. That\'s who I worry about."',
+      text: 'A small tree is a set of rules anyone can check against their experience. Beth read this one and said: "Yes. That\'s who I worry about."',
     },
     {
       kind: 'tryIt',
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Why does the tree ignore reminders and waiting?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'They don\'t matter.', why: 'They do. Two questions just aren\'t enough to include them.' },
           { text: 'With only two questions, it picks the two that split best. Reminders matter too; a deeper tree, or logistic regression, uses them.' },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Bisi trust this tree quickly?',
+        prompt: 'Why did Beth trust this tree quickly?',
         options: [
           { text: 'It scored 100%', why: 'It scored 83.5% on week 12.' },
           { text: 'It was printed', why: 'Printing helped her read it. Matching her experience built the trust.' },

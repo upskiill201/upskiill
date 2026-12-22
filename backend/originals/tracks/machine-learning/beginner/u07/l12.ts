@@ -5,7 +5,7 @@ import { PRED, PROBS } from './code';
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'One number? F1, honestly',
-  summary: 'Chidi wants one number for the leaderboard. F1 combines precision and recall into one. A short reading on what it\'s good for, and what it quietly assumes.',
+  summary: 'Cyrus wants one number for the leaderboard. F1 combines precision and recall into one. A short reading on what it\'s good for, and what it quietly assumes.',
   minutes: 11,
   outcomes: [
     'Explain what F1 combines',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The F1 score',
-      html: '<p>Chidi\'s complaint is fair: two numbers are hard to rank. <strong>F1</strong> squeezes precision and recall into one, using the <em>harmonic mean</em>:</p><p><code>F1 = 2 × precision × recall ÷ (precision + recall)</code></p><p>The harmonic mean punishes imbalance. Chidi\'s "flag only the surest booking" has precision 1.0 but recall 0.027: its F1 is just 0.05. A normal average would say 0.51, which flatters it badly.</p><p>On week 12, v0.6\'s F1 is <strong>0.25</strong> at 0.5, <strong>0.54</strong> at 0.3 and <strong>0.52</strong> at 0.2. On the validation weeks, F1 is highest at 0.2, the same threshold Halima\'s minutes picked.</p><p><strong>The catch:</strong> F1 treats a wasted call and an empty chair as if they mattered about equally. For Bisi they don\'t: one costs 5 minutes, the other 20. Here F1 and minutes happen to agree. If they disagreed, the minutes would win, because they describe the clinic.</p><p><strong>Use F1</strong> to compare models quickly when you don\'t know the costs. <strong>Use costs</strong> when you do.</p>',
+      html: '<p>Cyrus\'s complaint is fair: two numbers are hard to rank. <strong>F1</strong> squeezes precision and recall into one, using the <em>harmonic mean</em>:</p><p><code>F1 = 2 × precision × recall ÷ (precision + recall)</code></p><p>The harmonic mean punishes imbalance. Cyrus\'s "flag only the surest booking" has precision 1.0 but recall 0.027: its F1 is just 0.05. A normal average would say 0.51, which flatters it badly.</p><p>On week 12, v0.6\'s F1 is <strong>0.25</strong> at 0.5, <strong>0.54</strong> at 0.3 and <strong>0.52</strong> at 0.2. On the validation weeks, F1 is highest at 0.2, the same threshold Yasmin\'s minutes picked.</p><p><strong>The catch:</strong> F1 treats a wasted call and an empty chair as if they mattered about equally. For Beth they don\'t: one costs 5 minutes, the other 20. Here F1 and minutes happen to agree. If they disagreed, the minutes would win, because they describe the clinic.</p><p><strong>Use F1</strong> to compare models quickly when you don\'t know the costs. <strong>Use costs</strong> when you do.</p>',
     },
     {
       kind: 'check',

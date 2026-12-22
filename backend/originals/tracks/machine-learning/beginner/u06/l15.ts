@@ -5,7 +5,7 @@ import { DATA, IMPORTS, LR_FIT, VAL_SPLIT } from './code';
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: choosing a classifier',
-  summary: 'Two models, one rule, one sentence for Mrs Okonkwo, and a three-way staffing forecast. Check you can compare classifiers fairly, explain one prediction and handle more than two classes.',
+  summary: 'Two models, one rule, one sentence for Mrs Olsson, and a three-way staffing forecast. Check you can compare classifiers fairly, explain one prediction and handle more than two classes.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Compare classifiers fairly and explain a prediction', 'Work with three classes'],
@@ -67,8 +67,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'bisi',
-        message: 'Mrs Okonkwo is asking why A12323 is first on the list. What do I tell her?',
-        prompt: 'Halima\'s best reply?',
+        message: 'Mrs Olsson is asking why A12323 is first on the list. What do I tell her?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Her chance is 0.733.', why: 'A number isn\'t a reason.' },
           { text: 'The computer said so.', why: 'That builds no trust.' },

@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Prepare in five steps',
       steps: [
-        { title: '1. Your goal', body: 'An ambitious but realistic result. Ada: "₦1,300,000 a year, the low end of what similar flats cost."' },
+        { title: '1. Your goal', body: 'An ambitious but realistic result. Ada: "$13,000 a year, the low end of what similar flats cost."' },
         { title: '2. Your reasons', body: 'Why that matters to you. Ada: "I want to stay near work, keep my budget, and not pay to move."' },
-        { title: '3. Your alternative', body: 'What you\'ll do if there\'s no deal. Ada: "A flat near work at ₦1,350,000, plus about ₦200,000 in fees to move."' },
-        { title: '4. Your walk-away', body: 'The worst deal you\'ll still accept. It comes from your alternative. Ada: "Above ₦1,450,000 a year, moving is cheaper."' },
+        { title: '3. Your alternative', body: 'What you\'ll do if there\'s no deal. Ada: "A flat near work at $13,500, plus about $2,000 in fees to move."' },
+        { title: '4. Your walk-away', body: 'The worst deal you\'ll still accept. It comes from your alternative. Ada: "Above $14,500 a year, moving is cheaper."' },
         { title: '5. Their side', body: 'What he wants, why, and his alternative. Ada: "He wants more money and a reliable tenant. If I leave, the flat may sit empty."' },
       ],
     },
@@ -41,9 +41,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the step to Ada\'s answer.',
         pairs: [
-          ['Goal', '₦1,300,000 a year'],
-          ['Alternative', 'A flat at ₦1,350,000 plus fees'],
-          ['Walk-away', 'Above ₦1,450,000, move'],
+          ['Goal', '$13,000 a year'],
+          ['Alternative', 'A flat at $13,500 plus fees'],
+          ['Walk-away', 'Above $14,500, move'],
           ['Their side', 'He wants a reliable tenant'],
         ],
       },
@@ -64,8 +64,8 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'What you hope to get', group: 0 },
           { text: 'The worst you\'ll still accept', group: 1 },
-          { text: '₦1,300,000', group: 0 },
-          { text: '₦1,450,000', group: 1 },
+          { text: '$13,000', group: 0 },
+          { text: '$14,500', group: 1 },
         ],
       },
       {
@@ -82,8 +82,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s walk-away is ₦1,450,000 and her goal is ₦1,300,000. What\'s the gap, in naira?',
-        answers: ['150000', '150,000'],
+        prompt: 'Ada\'s walk-away is $14,500 and her goal is $13,000. What\'s the gap, in dollars?',
+        answers: ['1500', '1,500'],
         placeholder: 'A number',
       },
       {
@@ -107,13 +107,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which step in this preparation is wrong?',
         lines: [
-          'Goal: ₦1,300,000.',
+          'Goal: $13,000.',
           'Reasons: stay near work, keep my budget.',
           'Walk-away: whatever he says.',
           'Their side: he wants a reliable tenant.',
         ],
         bug: 2,
-        fix: 'Walk-away: above ₦1,450,000, I move.',
+        fix: 'Walk-away: above $14,500, I move.',
         explanation: '"Whatever he says" isn\'t a walk-away.',
       },
       {
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
     title: 'Target and reservation point',
     summary: 'In negotiation research, your goal is called a target, and your walk-away is your reservation point. People who set ambitious, specific targets tend to get better results.',
   },
-  notes: 'Fictional figures: goal ₦1,300,000; alternative flat ₦1,350,000 + ~₦200,000 fees; walk-away ₦1,450,000/yr (worked out in Lesson 4). Specific, ambitious goals improve outcomes: goal-setting research (e.g. Locke & Latham) applied to negotiation (Thompson).',
+  notes: 'Fictional figures: goal $13,000; alternative flat $13,500 + ~$2,000 fees; walk-away $14,500/yr (worked out in Lesson 4). Specific, ambitious goals improve outcomes: goal-setting research (e.g. Locke & Latham) applied to negotiation (Thompson).',
 };
 
 export default lesson;

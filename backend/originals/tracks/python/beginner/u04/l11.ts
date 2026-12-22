@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'input(): asking the user',
-  summary: 'Until now Ada typed every name into the code herself. Bisi asks: "Can I just type my own name in?" For the first time, the tracker is going to ask a question and wait for an answer.',
+  summary: 'Until now Ada typed every name into the code herself. Beth asks: "Can I just type my own name in?" For the first time, the tracker is going to ask a question and wait for an answer.',
   minutes: 11,
   outcomes: [
     'Ask a question with input()',
@@ -14,9 +14,9 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Monday, Bisi\'s idea',
+      title: 'Monday, Beth\'s idea',
       beats: [
-        { speaker: 'narrator', text: 'Bisi watches Ada type "Bisi" into the code for the fourth time.' },
+        { speaker: 'narrator', text: 'Beth watches Ada type "Beth" into the code for the fourth time.' },
         { speaker: 'narrator', text: '"Can\'t it just ask me my name?"' },
         { speaker: 'arjun', text: '(on the call) It can. input("Your name: ") shows the question, waits, and gives back whatever was typed. Store it like any value.' },
         { speaker: 'ada', text: 'So the program stops and waits for a person. That\'s new.' },
@@ -26,16 +26,16 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'input("Your name: "), with a space after the colon.',
-            outcome: 'The answer appears neatly after the question: Your name: Bisi.',
+            outcome: 'The answer appears neatly after the question: Your name: Beth.',
             best: true,
           },
           {
             text: 'input("name")',
-            outcome: 'It works, but the answer runs into the prompt: nameBisi. Hard to read.',
+            outcome: 'It works, but the answer runs into the prompt: nameBeth. Hard to read.',
           },
           {
             text: 'input() with no question.',
-            outcome: 'The program waits silently. Bisi has no idea it wants something.',
+            outcome: 'The program waits silently. Beth has no idea it wants something.',
           },
         ],
       },
@@ -47,9 +47,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'The tracker asks',
-      caption: 'The answer "Bisi" is typed in for you. The prompt and the answer both appear in the output.',
-      code: 'name = input("Your name: ")\nprint(f"Welcome to the ajo, {name}!")\n',
-      stdin: ['Bisi'],
+      caption: 'The answer "Beth" is typed in for you. The prompt and the answer both appear in the output.',
+      code: 'name = input("Your name: ")\nprint(f"Welcome to the club, {name}!")\n',
+      stdin: ['Beth'],
       challenge: 'Change the prompt to "What is your first name? " and run it again.',
     },
   ],
@@ -68,13 +68,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Ask for a name with the prompt "Your name: ", then print Welcome, Tunde!',
+        prompt: 'Ask for a name with the prompt "Your name: ", then print Welcome, Timur!',
         starter: '',
         solution: 'name = input("Your name: ")\nprint(f"Welcome, {name}!")\n',
         hint: 'name = input("Your name: "), then an f-string.',
-        stdin: ['Tunde'],
+        stdin: ['Timur'],
         checks: [
-          { message: 'Print Welcome, Tunde!', outputIncludes: 'Welcome, Tunde!' },
+          { message: 'Print Welcome, Timur!', outputIncludes: 'Welcome, Timur!' },
           { message: 'Use input()', codeIncludes: 'input(' },
         ],
       },
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'input("Your name: ")', group: 0 },
           { text: 'input()', group: 1 },
-          { text: 'input("Amount paid (naira): ")', group: 0 },
+          { text: 'input("Amount paid (dollars): ")', group: 0 },
           { text: 'input("x")', group: 1 },
         ],
       },
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Python requires it.', why: 'It runs without one; it just looks squashed.' },
           { text: 'It doesn\'t matter.', why: 'It matters to the person using it.' },
-          { text: 'The user\'s typing starts right after the prompt. Without the space you get "Your name:Bisi".' },
+          { text: 'The user\'s typing starts right after the prompt. Without the space you get "Your name:Beth".' },
         ],
         answer: 2,
       },

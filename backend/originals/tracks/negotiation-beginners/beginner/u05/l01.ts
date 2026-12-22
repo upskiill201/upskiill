@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"The budget is tight"',
-  summary: 'Review day. Ada makes her ask perfectly: ₦480,000, because her role has grown and the market range supports it. Tobi smiles, and says the sentence she dreaded.',
+  summary: 'Review day. Ada makes her ask perfectly: $4,800, because her role has grown and the market range supports it. Toby smiles, and says the sentence she dreaded.',
   minutes: 11,
   outcomes: [
     'See that a first "no" is often not the end',
@@ -16,18 +16,18 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Review day',
       beats: [
-        { speaker: 'narrator', text: 'Tobi praises her work. Ada says: "I\'d like to propose ₦480,000 a month, because my role now includes the design system."' },
-        { speaker: 'narrator', text: 'She adds: "Similar roles in Lagos pay ₦400,000 to ₦550,000." Then she stops talking. Five long seconds.' },
-        { speaker: 'narrator', text: 'Tobi: "You deserve more, honestly. But the budget is tight this quarter. I can\'t do ₦480,000."' },
+        { speaker: 'narrator', text: 'Toby praises her work. Ada says: "I\'d like to propose $4,800 a month, because my role now includes the design system."' },
+        { speaker: 'narrator', text: 'She adds: "Similar roles in Boston pay $4,000 to $5,500." Then she stops talking. Five long seconds.' },
+        { speaker: 'narrator', text: 'Toby: "You deserve more, honestly. But the budget is tight this quarter. I can\'t do $4,800."' },
         { speaker: 'ada', text: '(inside her head) He said no. Say "OK, no problem" and leave.' },
-        { speaker: 'tey', text: 'Wait. He said "this quarter" and "₦480,000". That\'s not "no". That\'s "not like this, not now".' },
+        { speaker: 'tey', text: 'Wait. He said "this quarter" and "$4,800". That\'s not "no". That\'s "not like this, not now".' },
         { speaker: 'tey', text: 'This chapter: handling no, conceding well, getting it in writing, asking without backlash, and what happens after the deal.' },
       ],
       choice: {
         prompt: 'What should Ada say next?',
         options: [
           { text: '"Thank you for being honest. Is it the amount, or the timing? What could work this quarter?"', outcome: 'Right. She treats the no as information and keeps the talk open.', best: true },
-          { text: '"OK, no problem."', outcome: 'She leaves with nothing, when Tobi just said she deserves more.' },
+          { text: '"OK, no problem."', outcome: 'She leaves with nothing, when Toby just said she deserves more.' },
           { text: '"Then I\'ll take the other job."', outcome: 'A threat, in the first minute. It turns a talk into a standoff.' },
         ],
       },
@@ -43,11 +43,11 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What did Tobi\'s "no" actually mean?',
+        prompt: 'What did Toby\'s "no" actually mean?',
         options: [
           { text: 'Never', why: 'He said she deserves more.' },
-          { text: 'Yes', why: 'He said he can\'t do ₦480,000 now.' },
-          { text: 'Not ₦480,000, and not this quarter' },
+          { text: 'Yes', why: 'He said he can\'t do $4,800 now.' },
+          { text: 'Not $4,800, and not this quarter' },
         ],
         answer: 2,
       },
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the words to what they invite.',
         pairs: [
           ['"This quarter"', 'Ask about next quarter'],
-          ['"Not ₦480,000"', 'Ask what amount could work'],
+          ['"Not $4,800"', 'Ask what amount could work'],
           ['"You deserve more"', 'Ask how to get there'],
         ],
       },
@@ -92,8 +92,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada asked for ₦480,000. She earns ₦350,000. What rise was that, in naira a month?',
-        answers: ['130000', '130,000'],
+        prompt: 'Ada asked for $4,800. She earns $3,500. What rise was that, in dollars a month?',
+        answers: ['1300', '1,300'],
         placeholder: 'A number',
       },
       {
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why is "Then I\'ll take the other job" a bad move here?',
         options: [
           { text: 'It\'s always wrong to mention alternatives', why: 'Calm context can be fine; threats aren\'t.' },
-          { text: 'It\'s a good move', why: 'Tobi was open; a threat closes him down.' },
+          { text: 'It\'s a good move', why: 'Toby was open; a threat closes him down.' },
           { text: 'It\'s a threat in the first minute, and it turns a talk into a standoff' },
         ],
         answer: 2,
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'No is often "not yet"',
     summary: 'In many negotiations the first answer is a starting position. Treat it as information: what exactly is the obstacle, and what would remove it?',
   },
-  notes: 'Fictional review: ask ₦480,000 (from ₦350,000); Tobi: budget tight this quarter. Range ₦400,000–₦550,000 (illustrative).',
+  notes: 'Fictional review: ask $4,800 (from $3,500); Tobi: budget tight this quarter. Range $4,000–$5,500 (illustrative).',
 };
 
 export default lesson;

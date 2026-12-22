@@ -11,16 +11,16 @@ import l09 from './l09';
 import l10 from './l10';
 
 /**
- * Chapter 1 — Saving when there's nothing left. The dead laptop and Yaw's
+ * Chapter 1 — Saving when there's nothing left. The dead laptop and Max's
  * payment plan, saving myths, goals with weekly targets, total cost of
  * instalments, present bias, emergency fund first, saving words, and the jar
- * v1. Challenge: the plan. Cliffhanger: where will GH₵2,130 come from?
+ * v1. Challenge: the plan. Cliffhanger: where will $2,130 come from?
  */
 const unit: OriginalUnit = {
   key: 'u01',
   title: 'Saving when there\'s nothing left',
-  marker: 'GH₵490 of GH₵3,500',
-  story: 'The laptop is dead. GH₵3,500 in 16 weeks, on an allowance that already feels tight.',
+  marker: '$490 of $3,500',
+  story: 'The laptop is dead. $3,500 in 16 weeks, on an allowance that already feels tight.',
   goal: 'Set a savings goal with a weekly target, and build a starter emergency fund first.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Saving words, in plain language',
-  summary: 'Buffer, goal savings, interest, inflation. Kofi hears these words everywhere and half-understands them. Five cards, one idea each, with cedi examples.',
+  summary: 'Buffer, goal savings, interest, inflation. Niko hears these words everywhere and half-understands them. Five cards, one idea each, with dollar examples.',
   minutes: 10,
   outcomes: [
     'Explain buffer, emergency fund and goal savings',
@@ -14,19 +14,19 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Buffer.</strong> A little extra money that absorbs small bumps: GH₵20 more than a month needs. Kofi\'s "surprises" line works as a monthly buffer.</p><p><strong>Emergency fund.</strong> A bigger, separate cushion for urgent, necessary, unexpected costs. Kofi\'s: GH₵300.</p><p><strong>Goal savings.</strong> Money for something planned: the laptop. It has an amount and a date.</p>',
+      html: '<p><strong>Buffer.</strong> A little extra money that absorbs small bumps: $20 more than a month needs. Niko\'s "surprises" line works as a monthly buffer.</p><p><strong>Emergency fund.</strong> A bigger, separate cushion for urgent, necessary, unexpected costs. Niko\'s: $300.</p><p><strong>Goal savings.</strong> Money for something planned: the laptop. It has an amount and a date.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Interest.</strong> What a bank or savings product may pay you for keeping your money there, usually a percentage per year. GH₵1,000 at 5% a year earns about GH₵50 in a year.</p><p>It works the other way for loans: interest is what <em>you</em> pay to borrow.</p>',
+      html: '<p><strong>Interest.</strong> What a bank or savings product may pay you for keeping your money there, usually a percentage per year. $1,000 at 5% a year earns about $50 in a year.</p><p>It works the other way for loans: interest is what <em>you</em> pay to borrow.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Inflation.</strong> Prices rising over time. If prices rise 20% in a year, GH₵1,000 buys what GH₵833 bought a year earlier.</p><p>For a 16-week goal like Kofi\'s, inflation matters a little: the laptop might cost more by then, so pricing honestly (with a margin) helps. For money kept for <em>years</em>, it matters a lot. Money that earns less interest than inflation slowly buys less.</p>',
+      html: '<p><strong>Inflation.</strong> Prices rising over time. If prices rise 20% in a year, $1,000 buys what $833 bought a year earlier.</p><p>For a 16-week goal like Niko\'s, inflation matters a little: the laptop might cost more by then, so pricing honestly (with a margin) helps. For money kept for <em>years</em>, it matters a lot. Money that earns less interest than inflation slowly buys less.</p>',
     },
     {
       kind: 'check',
-      question: 'Kofi\'s GH₵300 "do not touch" money for clinic visits is a...',
+      question: 'Niko\'s $300 "do not touch" money for clinic visits is a...',
       options: ['Goal savings', 'Emergency fund', 'Buffer'],
       answer: 1,
       explanation: 'Separate, for urgent, necessary, unexpected costs.',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The words Kofi keeps hearing.',
+    scenario: 'The words Niko keeps hearing.',
     items: [
       {
         kind: 'matchPairs',
@@ -53,8 +53,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵1,000 earning 5% a year. About how much interest after one year?',
-        answers: ['50', 'GH₵50', '50 cedis'],
+        prompt: '$1,000 earning 5% a year. About how much interest after one year?',
+        answers: ['50', '$50'],
         placeholder: 'A number',
       },
       {
@@ -63,14 +63,14 @@ const lesson: OriginalLesson = {
         groups: ['Emergency fund', 'Goal savings'],
         items: [
           { text: 'The laptop jar', group: 1 },
-          { text: 'GH₵300 "do not touch"', group: 0 },
+          { text: '$300 "do not touch"', group: 0 },
           { text: 'Bus home at mid-semester', group: 1 },
           { text: 'Money for a sudden clinic visit', group: 0 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Prices rise 20% this year. What happens to GH₵1,000 kept in a drawer?',
+        prompt: 'Prices rise 20% this year. What happens to $1,000 kept in a drawer?',
         options: [
           { text: 'It buys less than it did a year ago' },
           { text: 'It grows by 20%', why: 'Money in a drawer doesn\'t grow. Prices do.' },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'Why save at all if inflation eats it?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'True, spend it all now.', why: 'Then every surprise becomes a loan, which costs far more than inflation.' },
           { text: 'Inflation chips away slowly. Not saving means having nothing when the laptop dies, or the clinic bill comes.' },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'For Kofi\'s 16-week laptop goal, what\'s the sensible inflation move?',
+        prompt: 'For Niko\'s 16-week laptop goal, what\'s the sensible inflation move?',
         options: [
           { text: 'Ignore prices completely', why: 'Prices could rise a little in 16 weeks.' },
           { text: 'Invest it to beat inflation', why: 'For a short goal, steady saving matters more than investing. (Investment risk is its own course.)' },
@@ -121,8 +121,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Prices rise 10%. Something that cost GH₵200 now costs how much?',
-        answers: ['220', 'GH₵220', '220 cedis'],
+        prompt: 'Prices rise 10%. Something that cost $200 now costs how much?',
+        answers: ['220', '$220'],
         placeholder: 'A number',
       },
       {

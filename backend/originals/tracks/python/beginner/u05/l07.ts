@@ -26,8 +26,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Full, part or nothing',
-      caption: 'Try paid = 30000, 12000 and 0.',
-      code: 'SHARE = 30000\npaid = 12000\n\nif paid >= SHARE:\n    print("Paid in full")\nelif paid > 0:\n    print(f"Part paid: {SHARE - paid} to go")\nelse:\n    print("Nothing yet")\n',
+      caption: 'Try paid = 300, 120 and 0.',
+      code: 'SHARE = 300\npaid = 120\n\nif paid >= SHARE:\n    print("Paid in full")\nelif paid > 0:\n    print(f"Part paid: {SHARE - paid} to go")\nelse:\n    print("Nothing yet")\n',
       challenge: 'Add an elif for paying more than the share, printing "Overpaid". Where must it go?',
     },
   ],
@@ -37,11 +37,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'paid = 12000. What does this print?',
-        code: 'if paid >= 30000:\n    print("Full")\nelif paid > 0:\n    print("Part")\nelse:\n    print("None")',
+        prompt: 'paid = 120. What does this print?',
+        code: 'if paid >= 300:\n    print("Full")\nelif paid > 0:\n    print("Part")\nelse:\n    print("None")',
         language: 'python',
         options: [
-          { text: 'Full', why: '12000 >= 30000 is False.' },
+          { text: 'Full', why: '120 >= 300 is False.' },
           { text: 'Part then None', why: 'Python stops at the first True.' },
           { text: 'Part' },
         ],
@@ -50,8 +50,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print Paid in full, Part paid or Nothing yet, using if, elif and else',
-        starter: 'SHARE = 30000\npaid = 0\n',
-        solution: 'SHARE = 30000\npaid = 0\nif paid >= SHARE:\n    print("Paid in full")\nelif paid > 0:\n    print("Part paid")\nelse:\n    print("Nothing yet")\n',
+        starter: 'SHARE = 300\npaid = 0\n',
+        solution: 'SHARE = 300\npaid = 0\nif paid >= SHARE:\n    print("Paid in full")\nelif paid > 0:\n    print("Part paid")\nelse:\n    print("Nothing yet")\n',
         hint: 'if paid >= SHARE, elif paid > 0, else.',
         checks: [
           { message: 'Print Nothing yet', outputEquals: 'Nothing yet' },
@@ -60,22 +60,22 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'A full payment of 30000 prints "Part paid". Which line is in the wrong place?',
+        prompt: 'A full payment of 300 prints "Part paid". Which line is in the wrong place?',
         language: 'python',
-        lines: ['if paid > 0:', '    print("Part paid")', 'elif paid >= 30000:', '    print("Paid in full")'],
+        lines: ['if paid > 0:', '    print("Part paid")', 'elif paid >= 300:', '    print("Paid in full")'],
         bug: 0,
-        fix: 'Check paid >= 30000 first',
-        explanation: '30000 > 0 is True, so the first branch wins. Put the most specific condition first.',
+        fix: 'Check paid >= 300 first',
+        explanation: '300 > 0 is True, so the first branch wins. Put the most specific condition first.',
       },
       {
         kind: 'sortGroups',
-        prompt: 'Which branch runs? (if >= 30000, elif > 0, else)',
+        prompt: 'Which branch runs? (if >= 300, elif > 0, else)',
         groups: ['if', 'elif', 'else'],
         items: [
-          { text: 'paid = 30000', group: 0 },
-          { text: 'paid = 5000', group: 1 },
+          { text: 'paid = 300', group: 0 },
+          { text: 'paid = 50', group: 1 },
           { text: 'paid = 0', group: 2 },
-          { text: 'paid = 45000', group: 0 },
+          { text: 'paid = 450', group: 0 },
         ],
       },
       {
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Order the branches so every payment gets the right message.',
         language: 'python',
-        lines: ['if paid > 30000:', '    print("Overpaid")', 'elif paid == 30000:', '    print("Exact")', 'else:', '    print("Short")'],
+        lines: ['if paid > 300:', '    print("Overpaid")', 'elif paid == 300:', '    print("Exact")', 'else:', '    print("Short")'],
       },
       {
         kind: 'fillBlank',

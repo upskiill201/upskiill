@@ -7,7 +7,7 @@ const BASE = IMPORTS + PIPE_IMPORTS + RAW + 'train = raw[raw["week"] <= 11]\n';
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Filling missing values',
-  summary: 'Emmanuel\'s raw export has 10 bookings with no distance. In Chapter 2 Halima deleted them. But next Monday, a patient with no distance still needs a prediction. Tey explains filling gaps instead.',
+  summary: 'Emmanuel\'s raw export has 10 bookings with no distance. In Chapter 2 Yasmin deleted them. But next Monday, a patient with no distance still needs a prediction. Tey explains filling gaps instead.',
   minutes: 12,
   outcomes: [
     'Explain why deleting rows doesn\'t work at prediction time',
@@ -21,9 +21,9 @@ const lesson: OriginalLesson = {
         { tey: 'appointments_raw.csv has 10 bookings with a blank distance. What did you do in Chapter 2?', replies: ['Dropped them.'] },
         { tey: 'Fine for cleaning old data. But on Monday morning, a patient with no distance is still booked. You can\'t drop her from the call list; you still need a guess.', replies: ['So what do we put there?'] },
         { tey: 'A sensible stand-in. The usual choice is the median: the middle value. In the training weeks, the median distance is 10 km.', replies: ['Why not the average?'] },
-        { tey: 'The average is pulled up by Gumel\'s 60 km patients. The median isn\'t. Here they\'re close (10.69 vs 10), but the median is the safer habit.', replies: ['Is there a tool for it?'] },
+        { tey: 'The average is pulled up by Dover\'s 60 km patients. The median isn\'t. Here they\'re close (10.69 vs 10), but the median is the safer habit.', replies: ['Is there a tool for it?'] },
         { tey: 'SimpleImputer(strategy="median"). It learns the median when you fit it and fills blanks when you transform. Learn it from the training weeks only: Chapter 4\'s rule.', replies: ['Does filling hide anything?'] },
-        { tey: 'It can. A blank might itself be a clue: maybe walk-ins never give a distance. Some people add a "was missing" yes/no column too. With 10 blanks out of 2,412, Halima keeps it simple.' },
+        { tey: 'It can. A blank might itself be a clue: maybe walk-ins never give a distance. Some people add a "was missing" yes/no column too. With 10 blanks out of 2,412, Yasmin keeps it simple.' },
       ],
     },
     {
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'Why not fill blanks with 0?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Zero is fine.', why: 'It\'s a strong, wrong claim.' },
           { text: 'Fill with 60, to be safe.', why: 'That\'s the opposite wrong claim.' },

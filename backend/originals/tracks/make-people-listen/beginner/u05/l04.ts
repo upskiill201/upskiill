@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         {
           title: '1. Write down the positions',
-          body: 'Miracle: "Lagos." Parents: "The bank." These are positions: the answers each side has already chosen. Arguing positions goes in circles.',
+          body: 'Miracle: "Boston." Parents: "The bank." These are positions: the answers each side has already chosen. Arguing positions goes in circles.',
         },
         {
           title: '2. Dig for the interests underneath',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
         },
         {
           title: '4. Build options that meet both',
-          body: 'Not "Lagos or bank", but options: a six-month savings buffer before moving; checking the startup\'s funding; a cousin in Lagos she can stay with at first; a video call every Sunday; a promise to review after a year.',
+          body: 'Not "Boston or bank", but options: a six-month savings buffer before moving; checking the startup\'s funding; a cousin in Boston she can stay with at first; a video call every Sunday; a promise to review after a year.',
         },
       ],
     },
@@ -39,11 +39,11 @@ const lesson: OriginalLesson = {
       title: 'Arguing positions vs meeting interests',
       before: {
         label: 'Positions',
-        text: 'Miracle: "Lagos." Papa: "The bank." Miracle: "LAGOS." Papa: "THE BANK." (Papa leaves the table.)',
+        text: 'Miracle: "Boston." Papa: "The bank." Miracle: "BOSTON." Papa: "THE BANK." (Papa leaves the table.)',
       },
       after: {
         label: 'Interests',
-        text: 'Miracle: "You want me safe and not alone. I want that too. What if I save six months of money first, stay with Auntie Ngozi\'s family to start, and we call every Sunday?"',
+        text: 'Miracle: "You want me safe and not alone. I want that too. What if I save six months of money first, stay with Aunt Naomi\'s family to start, and we call every Sunday?"',
       },
       notes: [
         'It names their interest first: safety, not being alone.',
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Take the bank job."', group: 0 },
           { text: 'Wanting Miracle to be financially secure', group: 1 },
-          { text: '"I\'m going to Lagos."', group: 0 },
+          { text: '"I\'m going to Boston."', group: 0 },
           { text: 'Wanting meaningful work and fast learning', group: 1 },
           { text: 'Wanting the family to stay close', group: 1 },
         ],
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Miracle being secure and the family staying close' },
           { text: 'Working at the bank', why: 'That\'s her parents\' position.' },
-          { text: 'Moving to Lagos', why: 'That\'s Miracle\'s position.' },
+          { text: 'Moving to Boston', why: 'That\'s Miracle\'s position.' },
         ],
         answer: 0,
       },
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
         prompt: 'Miracle\'s option list. Which one doesn\'t answer any of her parents\' worries?',
         lines: [
           'Save six months of money before moving.',
-          'Stay with Auntie Ngozi\'s family at first.',
+          'Stay with Aunt Naomi\'s family at first.',
           'Buy a nicer phone so I look successful.',
           'Call home every Sunday.',
         ],
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the worry to an option.',
         pairs: [
           ['"Startups fail"', 'Check the funding; save six months first'],
-          ['"Who will look after you?"', 'Stay with Auntie Ngozi at first'],
+          ['"Who will look after you?"', 'Stay with Aunt Naomi at first'],
           ['"We\'ll never see you"', 'A call every Sunday, home at Christmas'],
         ],
       },
@@ -148,7 +148,7 @@ const lesson: OriginalLesson = {
         kind: 'tapBuild',
         prompt: 'Build the bridge.',
         tiles: ['You', 'want', 'me', 'safe.', 'I', 'want', 'that', 'too.'],
-        distractors: ['Lagos'],
+        distractors: ['Boston'],
       },
     ],
   },
@@ -160,7 +160,7 @@ const lesson: OriginalLesson = {
     title: 'The sheet of paper',
     summary: 'Before a hard conversation, draw two columns: your interests and theirs (your best guess). Circle anything in both. Start the conversation from the circle.',
   },
-  notes: 'Positions vs interests and inventing options for mutual gain: Fisher, Ury & Patton, Getting to Yes (1981). Auntie Ngozi is a named extra.',
+  notes: 'Positions vs interests and inventing options for mutual gain: Fisher, Ury & Patton, Getting to Yes (1981). Aunt Naomi is a named extra.',
 };
 
 export default lesson;

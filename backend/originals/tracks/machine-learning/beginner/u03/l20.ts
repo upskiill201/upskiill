@@ -66,15 +66,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print the distance between Kunle (19 days, 4 km) and Tolu (21 days, 9 km), rounded to 2 places',
-        starter: 'kunle = [19, 4]\ntolu = [21, 9]\n',
-        solution: 'kunle = [19, 4]\ntolu = [21, 9]\nd = ((kunle[0] - tolu[0]) ** 2 + (kunle[1] - tolu[1]) ** 2) ** 0.5\nprint(round(d, 2))\n',
+        prompt: 'Print the distance between Kenji (19 days, 4 km) and Toni (21 days, 9 km), rounded to 2 places',
+        starter: 'kenji = [19, 4]\ntoni = [21, 9]\n',
+        solution: 'kenji = [19, 4]\ntoni = [21, 9]\nd = ((kenji[0] - toni[0]) ** 2 + (kenji[1] - toni[1]) ** 2) ** 0.5\nprint(round(d, 2))\n',
         hint: 'Gaps 2 and 5',
         checks: [{ message: 'Print 5.39', outputEquals: '5.39' }],
       },
       {
         kind: 'findBug',
-        prompt: 'Spot the problem in Chidi\'s version of the challenge.',
+        prompt: 'Spot the problem in Cyrus\'s version of the challenge.',
         language: 'python',
         lines: [
           'train = df[df["week"] <= 11]',
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So v0.3 is ready for all 300 clinics?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, roll it out tomorrow.', why: 'One test week is promising, not proof.' },
           { text: 'Not yet. It did well on one week at 8 pilot clinics. Next I check it\'s not fooling us: other weeks, leaks, and a proper score.' },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order everything Halima did this chapter.',
+        prompt: 'Order everything Yasmin did this chapter.',
         lines: [
           'Measure the distance between two patients',
           'Find the nearest neighbours',
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'v0.3 beat the sticky note, but Halima still wants more tests. What would convince YOU that a predictor is ready for real patients?',
+    prompt: 'v0.3 beat the sticky note, but Yasmin still wants more tests. What would convince YOU that a predictor is ready for real patients?',
     starters: ['I\'d need to see...', 'Before real patients...'],
   },
   notes: 'Chapter 3 challenge. Week 12 (200 rows, 37 no-shows). Rule v0.1 (wait > 14 & sms 0): 18 flagged, 8 missed. v0.3 (4 scaled features) top 20 missed by k: 1 -> 7, 5 -> 9, 15 -> 12, 51 -> 10. Kunle (19, 4) to Tolu (21, 9): sqrt(4 + 25) = 5.39.',

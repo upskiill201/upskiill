@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Powers **',
-  summary: 'Someone forwards the group a "savings chain": each member recruits 2 more, every month. Ada uses Python\'s power operator to see where it goes. Within about a year and a half it would need more people than live in Lagos.',
+  summary: 'Someone forwards the group a "savings chain": each member recruits 2 more, every month. Ada uses Python\'s power operator to see where it goes. Within about a year and a half it would need more people than live in Boston.',
   minutes: 11,
   outcomes: [
     'Raise a number to a power with **',

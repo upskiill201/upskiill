@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: '99%! Can I tell the board?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, 99% is the number.', why: 'It\'s a memory score. The board needs the test score.' },
           { text: 'That\'s the score on bookings it already knew. On new bookings this version gets 73%, worse than guessing "everyone comes".' },

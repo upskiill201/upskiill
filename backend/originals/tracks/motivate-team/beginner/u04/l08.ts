@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Making people belong',
-  summary: 'Halima eats lunch alone most days. The others speak Yoruba or Pidgin at lunch; she\'s from Kano. Nobody means anything by it. Halima told Miracle she sometimes wonders if she\'s "really part of the team". Miracle asks Tey what she can do.',
+  summary: 'Yasmin eats lunch alone most days. The others trade old Boston jokes at lunch; she\'s from Iowa. Nobody means anything by it. Yasmin told Miracle she sometimes wonders if she\'s "really part of the team". Miracle asks Tey what she can do.',
   minutes: 11,
   outcomes: [
     'Know why belonging matters for motivation',
@@ -28,11 +28,11 @@ const lesson: OriginalLesson = {
           replies: ['So what can I do here?'],
         },
         {
-          tey: "Small things, done on purpose. Switch the team chat to English, which everyone shares. Invite her to lunch, in a group. Ask her expertise in meetings: \"Halima, how would a nurse see this?\" Tell her it's normal to feel new for a while. And never let her be the only one who adapts.",
-          replies: ['What about the jokes in Yoruba?'],
+          tey: "Small things, done on purpose. Switch the team chat to English, which everyone shares. Invite her to lunch, in a group. Ask her expertise in meetings: \"Yasmin, how would a nurse see this?\" Tell her it's normal to feel new for a while. And never let her be the only one who adapts.",
+          replies: ['What about the Boston jokes?'],
         },
         {
-          tey: "Don't ban them: they're part of who Bisi is. Just make sure Halima's in the joke too, sometimes. Ask Bisi to teach her one Yoruba phrase. Ask Halima to teach everyone one in Hausa. Belonging works both ways.",
+          tey: "Don't ban them: they're part of who Beth is. Just make sure Yasmin's in the joke too, sometimes. Ask Beth to teach her one Boston phrase. Ask Yasmin to teach everyone one in Spanish. Belonging works both ways.",
         },
       ],
     },
@@ -43,11 +43,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tey and Miracle, about Halima.',
+    scenario: 'Tey and Miracle, about Yasmin.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why does Halima feel left out, if nobody is unkind?',
+        prompt: 'Why does Yasmin feel left out, if nobody is unkind?',
         options: [
           { text: 'She\'s too sensitive', why: 'Her feeling is a real signal.' },
           { text: 'She doesn\'t try', why: 'She\'s trying hard.' },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Team chat in a shared language', group: 0 },
           { text: 'Lunch plans she never hears about', group: 1 },
-          { text: '"Halima, how would a nurse see this?"', group: 0 },
+          { text: '"Yasmin, how would a nurse see this?"', group: 0 },
           { text: 'Inside jokes she\'s never in on', group: 1 },
         ],
       },
@@ -105,15 +105,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Miracle\'s belonging plan. Which line puts it all on Halima?',
+        prompt: 'Miracle\'s belonging plan. Which line puts it all on Yasmin?',
         lines: [
           'Switch the team chat to English.',
-          'Suggest Halima learns Yoruba so she can join in.',
+          'Suggest Yasmin learns the Boston jokes so she can join in.',
           'Ask for her nursing view in meetings.',
         ],
         bug: 1,
-        fix: 'Bisi teaches her a phrase; she teaches everyone one in Hausa.',
-        explanation: 'If only Halima adapts, it\'s not belonging. It\'s fitting in.',
+        fix: 'Beth teaches her a phrase; she teaches everyone one in Spanish.',
+        explanation: 'If only Yasmin adapts, it\'s not belonging. It\'s fitting in.',
       },
       {
         kind: 'orderLines',

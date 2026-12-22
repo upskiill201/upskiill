@@ -7,7 +7,7 @@ const MINUTES = 'def minutes(flags, answers):\n    missed = ((flags == 0) & (ans
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Which mistake costs more?',
-  summary: 'An empty chair wastes a 20-minute slot. A reminder call takes 5 minutes. Halima turns that into one number, minutes lost, and lets it choose the threshold on the validation weeks.',
+  summary: 'An empty chair wastes a 20-minute slot. A reminder call takes 5 minutes. Yasmin turns that into one number, minutes lost, and lets it choose the threshold on the validation weeks.',
   minutes: 13,
   outcomes: [
     'Put a cost on each kind of mistake',
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Minutes',
       beats: [
-        { speaker: 'halima', text: 'Bisi, what does a no-show cost you?' },
+        { speaker: 'halima', text: 'Beth, what does a no-show cost you?' },
         { speaker: 'bisi', text: 'A 20-minute slot with a nurse sitting there. If I know the day before, I can usually give it to someone on the waiting list.' },
         { speaker: 'halima', text: 'And a call?' },
         { speaker: 'bisi', text: 'Five minutes, whether they were coming or not.' },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why is a missed no-show costed at 20 minutes but a call at 5?',
         options: [
-          { text: 'The numbers are random', why: 'They come from Bisi.' },
+          { text: 'The numbers are random', why: 'They come from Beth.' },
           { text: 'An empty slot wastes a nurse\'s 20 minutes; a call takes 5' },
           { text: 'To make the model look good', why: 'They\'re agreed before looking.' },
         ],
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Why not just maximise recall? Empty chairs are what I hate.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Good idea.', why: 'Flagging everyone costs more than it saves.' },
           { text: 'Recall doesn\'t matter.', why: 'It does; it just isn\'t the only thing.' },

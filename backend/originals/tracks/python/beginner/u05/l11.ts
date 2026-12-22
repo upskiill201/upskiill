@@ -43,8 +43,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'An if inside an if',
-      caption: 'Try paid 30000 / day 24, then 30000 / day 27, then 10000.',
-      code: 'SHARE = 30000\nPAY_DAY = 25\npaid = 30000\nday = 27\n\nif paid >= SHARE:\n    if day <= PAY_DAY:\n        print("Paid in full, on time")\n    else:\n        print("Paid in full, but late")\nelse:\n    print(f"Short by {SHARE - paid}")\n',
+      caption: 'Try paid 300 / day 24, then 300 / day 27, then 100.',
+      code: 'SHARE = 300\nPAY_DAY = 25\npaid = 300\nday = 27\n\nif paid >= SHARE:\n    if day <= PAY_DAY:\n        print("Paid in full, on time")\n    else:\n        print("Paid in full, but late")\nelse:\n    print(f"Short by {SHARE - paid}")\n',
       challenge: 'Count the spaces before each print. Which block is each one in?',
     },
   ],
@@ -54,8 +54,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'paid = 30000, day = 27. What does this print?',
-        code: 'if paid >= 30000:\n    if day <= 25:\n        print("On time")\n    else:\n        print("Late")\nelse:\n    print("Short")',
+        prompt: 'paid = 300, day = 27. What does this print?',
+        code: 'if paid >= 300:\n    if day <= 25:\n        print("On time")\n    else:\n        print("Late")\nelse:\n    print("Short")',
         language: 'python',
         options: [
           { text: 'On time', why: '27 <= 25 is False.' },
@@ -67,8 +67,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'If paid in full: print On time or Late depending on day. Otherwise print Short',
-        starter: 'SHARE = 30000\nPAY_DAY = 25\npaid = 30000\nday = 24\n',
-        solution: 'SHARE = 30000\nPAY_DAY = 25\npaid = 30000\nday = 24\nif paid >= SHARE:\n    if day <= PAY_DAY:\n        print("On time")\n    else:\n        print("Late")\nelse:\n    print("Short")\n',
+        starter: 'SHARE = 300\nPAY_DAY = 25\npaid = 300\nday = 24\n',
+        solution: 'SHARE = 300\nPAY_DAY = 25\npaid = 300\nday = 24\nif paid >= SHARE:\n    if day <= PAY_DAY:\n        print("On time")\n    else:\n        print("Late")\nelse:\n    print("Short")\n',
         hint: 'The inner if/else is indented 4 more spaces, inside the outer if.',
         checks: [{ message: 'Print On time', outputEquals: 'On time' }],
       },
@@ -77,17 +77,17 @@ const lesson: OriginalLesson = {
         prompt: 'Which message for each case? (nested as in the Try it card)',
         groups: ['On time', 'Late', 'Short'],
         items: [
-          { text: 'paid 30000, day 20', group: 0 },
-          { text: 'paid 30000, day 28', group: 1 },
-          { text: 'paid 10000, day 20', group: 2 },
-          { text: 'paid 10000, day 28', group: 2 },
+          { text: 'paid 300, day 20', group: 0 },
+          { text: 'paid 300, day 28', group: 1 },
+          { text: 'paid 100, day 20', group: 2 },
+          { text: 'paid 100, day 28', group: 2 },
         ],
       },
       {
         kind: 'findBug',
         prompt: 'The inner else belongs to the inner if. Which line is indented wrong?',
         language: 'python',
-        lines: ['if paid >= 30000:', '    if day <= 25:', '        print("On time")', 'else:', '        print("Late")'],
+        lines: ['if paid >= 300:', '    if day <= 25:', '        print("On time")', 'else:', '        print("Late")'],
         bug: 3,
         fix: '    else:',
         explanation: 'At the left margin, else pairs with the outer if. Indent it to match the inner if.',
@@ -95,9 +95,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Flatten it: print Perfect if paid in full AND on time, with one if and and',
-        starter: 'paid = 30000\nday = 25\n',
-        solution: 'paid = 30000\nday = 25\nif paid >= 30000 and day <= 25:\n    print("Perfect")\n',
-        hint: 'if paid >= 30000 and day <= 25:',
+        starter: 'paid = 300\nday = 25\n',
+        solution: 'paid = 300\nday = 25\nif paid >= 300 and day <= 25:\n    print("Perfect")\n',
+        hint: 'if paid >= 300 and day <= 25:',
         checks: [
           { message: 'Print Perfect', outputEquals: 'Perfect' },
           { message: 'Use and', codeIncludes: ' and ' },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Order the nested decision.',
         language: 'python',
-        lines: ['if paid >= 30000:', '    if day <= 25:', '        print("On time")', '    else:', '        print("Late")', 'else:', '    print("Short")'],
+        lines: ['if paid >= 300:', '    if day <= 25:', '        print("On time")', '    else:', '        print("Late")', 'else:', '    print("Short")'],
       },
       {
         kind: 'chatReply',

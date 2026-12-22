@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Positions vs interests',
-  summary: '"₦1,500,000" and "lower" are positions. They can only clash. Underneath are interests: why each of them wants what they want. That\'s where the deal is.',
+  summary: '"$15,000" and "lower" are positions. They can only clash. Underneath are interests: why each of them wants what they want. That\'s where the deal is.',
   minutes: 12,
   outcomes: [
     'Tell a position from an interest',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Arguing positions vs exploring interests',
       before: {
         label: 'Positions',
-        text: 'Mr Adeyemi: "₦1,500,000."\nAda: "That\'s too much. Lower."\nHe: "Prices are going up everywhere."\nShe: "Not by 25%!"\nTwo numbers, pulling against each other.',
+        text: 'Mr Romano: "$15,000."\nAda: "That\'s too much. Lower."\nHe: "Prices are going up everywhere."\nShe: "Not by 25%!"\nTwo numbers, pulling against each other.',
       },
       after: {
         label: 'Interests',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         prompt: 'Position or interest?',
         groups: ['Position', 'Interest'],
         items: [
-          { text: '"₦1,500,000 a year."', group: 0 },
+          { text: '"$15,000 a year."', group: 0 },
           { text: 'He hates empty months', group: 1 },
           { text: '"Lower, please."', group: 0 },
           { text: 'Ada wants to stay near work', group: 1 },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'From ₦1,200,000 to ₦1,500,000 is a rise of what percent?',
+        prompt: 'From $12,000 to $15,000 is a rise of what percent?',
         answers: ['25', '25%'],
         placeholder: 'A number',
       },
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Ada\'s plan is stuck on positions?',
         lines: [
-          'Ask why he chose ₦1,500,000.',
+          'Ask why he chose $15,000.',
           'Ask what worries him about tenants.',
           'Repeat "lower" until he gives in.',
           'Offer a longer lease if it helps him.',
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'sortGroups',
         prompt: 'Whose interest is it?',
-        groups: ['Ada\'s', 'Mr Adeyemi\'s'],
+        groups: ['Ada\'s', 'Mr Romano\'s'],
         items: [
           { text: 'Avoid moving costs', group: 0 },
           { text: 'Cover rising repair costs', group: 1 },

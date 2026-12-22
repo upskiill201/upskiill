@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Motivation myths',
-  summary: 'Folake isn\'t joking about the pizza. "And if pizza doesn\'t work, a bonus will. People work for money, Miracle." Miracle isn\'t sure. Tey: "Let\'s look at what the research actually says."',
+  summary: 'Freya isn\'t joking about the pizza. "And if pizza doesn\'t work, a bonus will. People work for money, Miracle." Miracle isn\'t sure. Tey: "Let\'s look at what the research actually says."',
   minutes: 11,
   outcomes: [
     'Know what research says about money and motivation',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         { text: 'Pay is the main thing that keeps people motivated at work.', isFact: false, explain: 'Myth, mostly. Pay matters a lot, especially when it feels unfair or too low. But a review of 92 studies by Timothy Judge and colleagues (2010) found that how much people earned was only weakly related to how satisfied they were with their job. Above "fair", more money buys less motivation than you\'d think.' },
         { text: 'Unfair or too-low pay can seriously demotivate people.', isFact: true, explain: 'Fact. Pay that feels unfair, compared with others or with the work, is a classic demotivator. Fix that first. Just don\'t expect money alone to make people care.' },
         { text: 'Most people are naturally lazy and need pressure to work.', isFact: false, explain: 'Myth. Douglas McGregor (1960) called this assumption "Theory X". The research since then suggests most people want to do good work when it\'s meaningful and they have what they need. What looks like laziness is often a broken system.' },
-        { text: 'Different people are motivated by different things.', isFact: true, explain: 'Fact. Chidi wants a challenge. Halima wants to feel she belongs. Bisi wants her four years to count. The same speech lands three different ways.' },
+        { text: 'Different people are motivated by different things.', isFact: true, explain: 'Fact. Cyrus wants a challenge. Yasmin wants to feel she belongs. Beth wants her four years to count. The same speech lands three different ways.' },
         { text: 'Motivation is a fixed personality trait: you either have it or you don\'t.', isFact: false, explain: 'Myth. Motivation changes with the situation. The same person can be bored in one team and brilliant in another. That\'s good news: the situation is something a leader can change.' },
       ],
     },
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Myth or fact, after Folake\'s bonus idea.',
+    scenario: 'Myth or fact, after Freya\'s bonus idea.',
     items: [
       {
         kind: 'mcq',
@@ -74,9 +74,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to what likely motivates them.',
         pairs: [
-          ['Chidi', 'A real challenge'],
-          ['Halima', 'Feeling she belongs'],
-          ['Bisi', 'Her four years counting'],
+          ['Cyrus', 'A real challenge'],
+          ['Yasmin', 'Feeling she belongs'],
+          ['Beth', 'Her four years counting'],
         ],
       },
       {

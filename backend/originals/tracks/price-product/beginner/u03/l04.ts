@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>The hill zone.</strong> Hostels at the top of the hill need moto-taxis: about 1,200 FCFA for collecting and returning (four rides). Clinton changes how hill pickups work:</p><ul><li>One <strong>hill run at 10 a.m.</strong> on Saturday, so hill bags share the rides. On average, 3 bags per run: 1,200 ÷ 3 = <strong>400 FCFA a bag</strong>.</li><li>A <strong>hill zone fee of +500</strong> on every hill bag, rain or shine. Standard hill bag: 1,800 + 500 = <strong>2,300</strong>. Cost 1,125 + 400 = 1,525. Margin <strong>775</strong>.</li></ul><p>The fee is the same in all weather, so it\'s predictable, and it\'s explained: "Hill hostels: +500 for the moto-taxi up the hill."</p><p><strong>Ironing.</strong> Some regulars pay Mama Rose extra to iron shirts before exams. She\'ll iron a WashDay bag for <strong>100 FCFA</strong> more. Clinton offers ironing for <strong>+200</strong>: margin +100, and it\'s still far cheaper than ironing at the stand.</p><p>Extras work when they cost little to add and some customers value them a lot.</p>',
+      html: '<p><strong>The hill zone.</strong> Hostels at the top of the hill need rideshares: about $12 for collecting and returning (four rides). Clinton changes how hill pickups work:</p><ul><li>One <strong>hill run at 10 a.m.</strong> on Saturday, so hill bags share the rides. On average, 3 bags per run: 12 ÷ 3 = <strong>$4 a bag</strong>.</li><li>A <strong>hill zone fee of +5</strong> on every hill bag, rain or shine. Standard hill bag: 18 + 5 = <strong>23</strong>. Cost 11.25 + 4 = 15.25. Margin <strong>$7.75</strong>.</li></ul><p>The fee is the same in all weather, so it\'s predictable, and it\'s explained: "Hill hostels: +5 for the rideshare up the hill."</p><p><strong>Ironing.</strong> Some regulars pay Mama Rose extra to iron shirts before exams. She\'ll iron a WashDay bag for <strong>$1</strong> more. Clinton offers ironing for <strong>+2</strong>: margin +1, and it\'s still far cheaper than ironing at the stand.</p><p>Extras work when they cost little to add and some customers value them a lot.</p>',
     },
     {
       kind: 'callout',
@@ -27,17 +27,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'The hill run costs 1,200 FCFA in rides and carries 3 bags. What is the ride cost per bag, in FCFA?',
-        answers: ['400'],
+        prompt: 'The hill run costs $12 in rides and carries 3 bags. What is the ride cost per bag, in dollars?',
+        answers: ['4'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'A Standard hill bag: price 2,300, cost 1,525. What is the margin?',
+        prompt: 'A Standard hill bag: price 23, cost $15.25. What is the margin?',
         options: [
-          { text: '675 FCFA', why: 'That\'s a nearby Standard bag.' },
-          { text: '775 FCFA' },
-          { text: '500 FCFA', why: 'That\'s the zone fee, not the margin.' },
+          { text: '$6.75', why: 'That\'s a nearby Standard bag.' },
+          { text: '$7.75' },
+          { text: '$5', why: 'That\'s the zone fee, not the margin.' },
         ],
         answer: 1,
       },
@@ -46,9 +46,9 @@ const lesson: OriginalLesson = {
         prompt: 'Match the change to the problem it solves.',
         pairs: [
           ['One hill run at 10 a.m.', 'Bags share the rides'],
-          ['+500 hill zone fee', 'Covers the moto-taxi cost'],
+          ['+5 hill zone fee', 'Covers the rideshare cost'],
           ['Same fee in all weather', 'Predictable for customers'],
-          ['Ironing +200', 'Value for exam weeks'],
+          ['Ironing +2', 'Value for exam weeks'],
         ],
       },
       {
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
         prompt: 'A good extra to offer, or not?',
         groups: ['Good extra', 'Not a good extra'],
         items: [
-          { text: 'Ironing: costs 100, worth a lot before exams', group: 0 },
-          { text: 'Scented bags: cost 300, nobody asked', group: 1 },
+          { text: 'Ironing: costs 1, worth a lot before exams', group: 0 },
+          { text: 'Scented bags: cost 3, nobody asked', group: 1 },
           { text: 'Name-tag photo on WhatsApp when collected: free, reassuring', group: 0 },
         ],
       },
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         prompt: "David's best reply?",
         options: [
           { text: 'Yes, rain-only is fairer.', why: 'Price jumps in bad weather often feel unfair.' },
-          { text: 'Charge 2,000 when it rains.', why: 'That would feel like price gouging.' },
+          { text: 'Charge 20 when it rains.', why: 'That would feel like price gouging.' },
           { text: 'A rain-only fee feels like taking advantage of bad weather. A small all-year fee is predictable and easier to explain. Lesson 7 of Chapter 4 looks at fairness.' },
         ],
         answer: 2,
@@ -82,17 +82,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ironing costs 100 and sells for +200. How much extra margin per bag, in FCFA?',
-        answers: ['100'],
+        prompt: 'Ironing costs 1 and sells for +2. How much extra margin per bag, in dollars?',
+        answers: ['1'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
         prompt: 'What happens to the ride cost per bag if 6 bags share the hill run?',
         options: [
-          { text: 'It stays 400', why: '1,200 ÷ 6 = 200.' },
-          { text: 'It drops to 200 FCFA a bag' },
-          { text: 'It rises to 600', why: 'More bags share it, so it falls.' },
+          { text: 'It stays 4', why: '12 ÷ 6 = 2.' },
+          { text: 'It drops to $2 a bag' },
+          { text: 'It rises to 6', why: 'More bags share it, so it falls.' },
         ],
         answer: 1,
       },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of the hill plan is the old mistake?',
         lines: [
           'One hill run at 10 a.m. on Saturday.',
-          'Hill zone fee: +500 a bag.',
+          'Hill zone fee: +5 a bag.',
           'Any hill bag picked up whenever it\'s ordered, one at a time.',
           'Same fee rain or shine.',
         ],

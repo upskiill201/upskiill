@@ -17,15 +17,15 @@ const lesson: OriginalLesson = {
       title: 'Ada, month 3 after the raise vs month 6 of the plan',
       before: {
         label: 'Month 3 after the raise',
-        text: 'Saving: ₦20,000\nTransport: ₦75,000 (rides every day)\nFood: ₦95,000 (delivery by default)\nGym: ₦12,000 (2 visits)\nOnline shopping: ₦35,000\nClothes and beauty: ₦45,000\nGoals: none written down\nFeeling: "Where does it all go?"',
+        text: 'Saving: $200\nTransport: $750 (rides every day)\nFood: $950 (delivery by default)\nGym: $120 (2 visits)\nOnline shopping: $350\nClothes and beauty: $450\nGoals: none written down\nFeeling: "Where does it all go?"',
       },
       after: {
         label: 'Month 6 of the plan',
-        text: 'Saving: ₦135,000, plus freelance split\nTransport: ₦45,000 (bus, rides at night and in rain)\nFood: ₦70,000 (cook-ups, Friday dinners kept)\nGym: ₦0 (Saturday runs with Ngozi)\nOnline shopping: ₦10,000 (one chosen thing)\nClothes and beauty: ₦30,000\nGoals: Mexico (done), car in 3 years, laptop in 18 months\nFeeling: "I know exactly where it goes."',
+        text: 'Saving: $1,350, plus freelance split\nTransport: $450 (bus, rides at night and in rain)\nFood: $700 (cook-ups, Friday dinners kept)\nGym: $0 (Saturday runs with Naomi)\nOnline shopping: $100 (one chosen thing)\nClothes and beauty: $300\nGoals: Mexico (done), car in 3 years, laptop in 18 months\nFeeling: "I know exactly where it goes."',
       },
       notes: [
-        'The biggest single changes were in the big three: transport and food, about ₦55,000 together.',
-        'Values work found ₦40,000 in things that served no value at all.',
+        'The biggest single changes were in the big three: transport and food, about $550 together.',
+        'Values work found $400 in things that served no value at all.',
         'Nothing she loves was cut: art class, family support, Friday dinners, giving.',
         'One-off decisions (no car, sell unused things, share the freezer, freelance) closed the last gap.',
       ],
@@ -41,14 +41,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Transport ₦75,000 → ₦45,000. How much saved?',
-        answers: ['30000', '30,000', '₦30,000', '₦30000'],
+        prompt: 'Transport $750 → $450. How much saved?',
+        answers: ['300', '$300'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Food ₦95,000 → ₦70,000. How much saved?',
-        answers: ['25000', '25,000', '₦25,000', '₦25000'],
+        prompt: 'Food $950 → $700. How much saved?',
+        answers: ['250', '$250'],
         placeholder: 'A number',
       },
       {
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
           'She needed a much higher salary to do it.',
         ],
         bug: 2,
-        fix: 'Same salary: ₦480,000 throughout.',
+        fix: 'Same salary: $4,800 throughout.',
         explanation: 'Her income didn\'t change. Her choices did (plus one freelance job).',
       },
       {
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Saving ₦20,000 → ₦135,000. How many times more is that? (Round to one decimal.)',
-        answers: ['6.8', '6.75', '7'],
+        prompt: 'Saving $200 → $1,350. How many times more is that? (Round to one decimal.)',
+        answers: ['6.8', '6.75', '7', '$6.75'],
         placeholder: 'A number',
       },
       {

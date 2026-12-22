@@ -15,31 +15,31 @@ const lesson: OriginalLesson = {
       title: 'Mexico City',
       beats: [
         { speaker: 'narrator', text: 'Mexico City. A conference hall full of designers from forty countries. The Nopal booth, bright green, chili-lime packets stacked like a tower.' },
-        { speaker: 'lucia', text: '¡Ada! You made it. Six months ago you were saving ₦20,000 a month. Look at you.' },
+        { speaker: 'lucia', text: '¡Ada! You made it. Six months ago you were saving $200 a month. Look at you.' },
         { speaker: 'narrator', text: 'On day two, a design director from a São Paulo agency stops at the booth, looks at Ada\'s portfolio for a long time, and asks for her email.' },
-        { speaker: 'narrator', text: 'That night, on the hotel roof, Ada sends a voice note to Lagos: Mum, Ngozi, Obinna, Chidinma. "I\'m here. I\'m actually here. Thank you."' },
-        { speaker: 'narrator', text: 'Ngozi replies first: "Tunde saved ₦30,000 this month. He says it\'s your fault. Bring me chili-lime."' },
+        { speaker: 'narrator', text: 'That night, on the hotel roof, Ada sends a voice note to Boston: Mum, Naomi, Oliver, Claudia. "I\'m here. I\'m actually here. Thank you."' },
+        { speaker: 'narrator', text: 'Naomi replies first: "Timur saved $300 this month. He says it\'s your fault. Bring me chili-lime."' },
         { speaker: 'tey', text: 'That\'s Ada\'s six months: find the creep, draw the line, spend on what matters, make the hard choices, and choose on purpose. Not one thing she loves was cut to get here. Now, your final challenge.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Final challenge. Practise on Femi\'s cousin Bola (26, nurse in Ibadan, ₦320,000 a month, got a ₦50,000 raise and is saving less than before). Then build your own line.',
+    scenario: 'Final challenge. Practise on Finn\'s cousin Blair (26, nurse in Edison, $3,200 a month, got a $500 raise and is saving less than before). Then build your own line.',
     items: [
       {
         kind: 'orderLines',
-        prompt: 'Order Bola\'s plan.',
+        prompt: 'Order Blair\'s plan.',
         lines: ['Compare before and after the raise', 'Draw the need–want line', 'Cut in the right order', 'Find her values', 'Make hard choices with total cost', 'Write rules for the next raise'],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Bola\'s raise ₦50,000; her saving dropped from ₦40,000 to ₦15,000. How much more is she spending?',
-        answers: ['75000', '75,000', '₦75,000', '₦75000'],
+        prompt: 'Blair\'s raise $500; her saving dropped from $400 to $150. How much more is she spending?',
+        answers: ['750', '$750'],
         placeholder: 'A number',
       },
       {
         kind: 'sortGroups',
-        prompt: 'Bola\'s spending: must-have, nice-to-have, or want?',
+        prompt: 'Blair\'s spending: must-have, nice-to-have, or want?',
         groups: ['Must-have', 'Nice-to-have', 'Want'],
         items: [
           { text: 'Transport to night shifts', group: 0 },
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Bola\'s night-shift rides: must-have or want?',
+        prompt: 'Blair\'s night-shift rides: must-have or want?',
         options: [
           { text: 'Want: she could walk', why: 'Safety first, always.' },
           { text: 'Nice-to-have', why: 'At night, it\'s a safety need.' },
@@ -61,35 +61,35 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Bola wants to cut her weekly call-and-cook night with her sisters. It\'s ₦8,000.',
+        message: 'Blair wants to cut her weekly call-and-cook night with her sisters. It\'s $80.',
         prompt: 'Your best advice?',
         options: [
-          { text: 'Cut it; every naira counts.', why: 'Cutting joys first breaks plans.' },
-          { text: 'Check joy per naira first. If it scores high (family, connection), protect it. Cut what gives nothing.' },
+          { text: 'Cut it; every dollar counts.', why: 'Cutting joys first breaks plans.' },
+          { text: 'Check joy per dollar first. If it scores high (family, connection), protect it. Cut what gives nothing.' },
           { text: 'Double it.', why: 'Protect, not necessarily double.' },
         ],
         answer: 1,
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each of Bola\'s problems to the course tool.',
+        prompt: 'Match each of Blair\'s problems to the course tool.',
         pairs: [
           ['Raise vanished', 'Before-and-after comparison'],
           ['"I need delivery after shifts"', 'The four questions'],
-          ['Spending on things she doesn\'t value', 'Values map and joy per naira'],
+          ['Spending on things she doesn\'t value', 'Values map and joy per dollar'],
           ['A car offer on instalments', 'Total cost and 10/10/10'],
           ['Next raise coming', 'Half to goals, before it lands'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Bola\'s next raise will be ₦40,000. Half to goals is how much?',
-        answers: ['20000', '20,000', '₦20,000', '₦20000'],
+        prompt: 'Blair\'s next raise will be $400. Half to goals is how much?',
+        answers: ['200', '$200'],
         placeholder: 'A number',
       },
       {
         kind: 'findBug',
-        prompt: 'Bola\'s draft plan. Which line will break it?',
+        prompt: 'Blair\'s draft plan. Which line will break it?',
         lines: [
           'Night-shift rides: kept.',
           'Unused gym: cancelled.',
@@ -98,11 +98,11 @@ const lesson: OriginalLesson = {
         ],
         bug: 2,
         fix: 'Sisters\' cook night: protected (high joy, family).',
-        explanation: '"Fun" doesn\'t mean "cut". Values and joy per naira decide.',
+        explanation: '"Fun" doesn\'t mean "cut". Values and joy per dollar decide.',
       },
       {
         kind: 'mcq',
-        prompt: 'Bola\'s aunt asks for help with school fees for a cousin. What\'s the first step?',
+        prompt: 'Blair\'s aunt asks for help with school fees for a cousin. What\'s the first step?',
         options: [
           { text: 'Listen and understand the need before promising anything' },
           { text: 'Pay it all immediately', why: 'Understand first; check who else can help.' },
@@ -146,9 +146,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Your project, step by step',
-    summary: 'This week: compare two months (Ch1). Run the four questions on your three biggest costs (Ch2). Do Lucía\'s values exercise and score joy per naira (Ch3). Write total costs for any big purchase you\'re considering (Ch4). Write your values-first plan and your raise rule (Ch5). Pin it where you\'ll see it.',
+    summary: 'This week: compare two months (Ch1). Run the four questions on your three biggest costs (Ch2). Do Lucía\'s values exercise and score joy per dollar (Ch3). Write total costs for any big purchase you\'re considering (Ch4). Write your values-first plan and your raise rule (Ch5). Pin it where you\'ll see it.',
   },
-  notes: 'Final challenge. Mexico City conference ending (fictional São Paulo agency director). Bola (practice persona: Femi\'s cousin, nurse in Ibadan; narrated, no speaker id; Femi per CAST is Kinwell\'s Lagos-born developer). Bola numbers fictional.',
+  notes: 'Final challenge. Mexico City conference ending (fictional São Paulo agency director). Bola (practice persona: Finn\'s cousin, nurse in Ibadan; narrated, no speaker id; Finn per CAST is Kinwell\'s Lagos-born developer). Bola numbers fictional.',
 };
 
 export default lesson;

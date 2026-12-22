@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 2: messy text.</strong> In the raw export, "Kano City", "kano city" and "Kano City " are three different values to an encoder. One clinic becomes three columns, each with fewer rows. Fix: clean text first (strip spaces, fix case), as in Chapter 2.</p>',
+      html: '<p><strong>Card 2: messy text.</strong> In the raw export, "Iowa City", "iowa city" and "Iowa City " are three different values to an encoder. One clinic becomes three columns, each with fewer rows. Fix: clean text first (strip spaces, fix case), as in Chapter 2.</p>',
     },
     {
       kind: 'text',
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Three Kano Cities',
+      title: 'Three Iowa Cities',
       caption: 'How messy text multiplies categories.',
       code: IMPORTS + RAW + '\nprint("Clinic values, raw:", raw["clinic"].nunique())\nclean = raw["clinic"].str.strip().str.title()\nprint("After cleaning:", clean.nunique())\n',
       challenge: 'Print raw["clinic"].unique() to see the messy versions.',
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'get_dummies on each new batch', group: 0 },
           { text: 'OneHotEncoder fitted on training', group: 1 },
-          { text: '"Kano City " with a space', group: 0 },
+          { text: '"Iowa City " with a space', group: 0 },
           { text: 'Same feats list for fit and predict', group: 1 },
         ],
       },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'A brand-new clinic opens next month. Will the encoder crash?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'With handle_unknown="ignore", it gives the new clinic all zeros instead of crashing. The model treats it like an average clinic until we retrain.' },
           { text: 'Yes, always.', why: 'handle_unknown="ignore" prevents it.' },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the bug to its fix.',
         pairs: [
           ['Fewer one-hot columns in a batch', 'OneHotEncoder in the pipeline'],
-          ['"kano city" vs "Kano City"', 'Strip and fix case first'],
+          ['"iowa city" vs "Iowa City"', 'Strip and fix case first'],
           ['Columns in a different order', 'Select by the same feats list'],
           ['New category next month', 'handle_unknown="ignore"'],
         ],

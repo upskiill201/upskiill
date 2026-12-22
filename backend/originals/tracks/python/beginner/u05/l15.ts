@@ -4,17 +4,17 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the whiteboard rules',
-  summary: 'The tracker follows every rule on the whiteboard, refuses "thirty thousand" politely, and spots empty answers. Kemi tests all four rules and it passes. Quick check before Ada reads someone else\'s decisions.',
+  summary: 'The tracker follows every rule on the whiteboard, refuses "three hundred" politely, and spots empty answers. Kira tests all four rules and it passes. Quick check before Ada reads someone else\'s decisions.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Turn written rules into ordered conditions', 'Check input before using it'],
   learn: [
     {
       kind: 'story',
-      title: 'Kemi\'s test',
+      title: 'Kira\'s test',
       beats: [
-        { speaker: 'narrator', text: 'Kemi tries a payment on the 25th, the 27th, the 30th and one on leave. No fee, ₦1,500, ₦3,000, no fee.' },
-        { speaker: 'narrator', text: 'Then she types nothing at all. The tracker: "Please type the amount in numbers." Kemi nods slowly.' },
+        { speaker: 'narrator', text: 'Kira tries a payment on the 25th, the 27th, the 30th and one on leave. No fee, $15, $30, no fee.' },
+        { speaker: 'narrator', text: 'Then she types nothing at all. The tracker: "Please type the amount in numbers." Kira nods slowly.' },
       ],
     },
   ],
@@ -23,17 +23,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Apply the whiteboard rules for day = 26, not on leave, and print Fee: 1500',
-        starter: 'SHARE = 30000\nday = 26\non_leave = False\n',
-        solution: 'SHARE = 30000\nday = 26\non_leave = False\nif on_leave:\n    fee = 0\nelif day <= 25:\n    fee = 0\nelif day <= 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
+        prompt: 'Apply the whiteboard rules for day = 26, not on leave, and print Fee: 15',
+        starter: 'SHARE = 300\nday = 26\non_leave = False\n',
+        solution: 'SHARE = 300\nday = 26\non_leave = False\nif on_leave:\n    fee = 0\nelif day <= 25:\n    fee = 0\nelif day <= 28:\n    fee = SHARE * 5 // 100\nelse:\n    fee = SHARE * 10 // 100\nprint(f"Fee: {fee}")\n',
         hint: 'Leave first, then the days in order.',
-        checks: [{ message: 'Print Fee: 1500', outputEquals: 'Fee: 1500' }],
+        checks: [{ message: 'Print Fee: 15', outputEquals: 'Fee: 15' }],
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'paid = 10000, day = 20. What does this print?',
-        code: 'if paid >= 30000:\n    if day <= 25:\n        print("On time")\n    else:\n        print("Late")\nelse:\n    print("Short")',
+        prompt: 'paid = 100, day = 20. What does this print?',
+        code: 'if paid >= 300:\n    if day <= 25:\n        print("On time")\n    else:\n        print("Late")\nelse:\n    print("Short")',
         language: 'python',
         options: [
           { text: 'On time', why: 'The outer if is False, so the inner one never runs.' },
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
           { text: '"0"', group: 0 },
           { text: '0', group: 1 },
           { text: '"".strip()', group: 1 },
-          { text: '1500', group: 0 },
+          { text: '15', group: 0 },
         ],
       },
       {
@@ -59,8 +59,8 @@ const lesson: OriginalLesson = {
         starter: '',
         solution: 'raw = input("Amount: ").strip()\nif raw.isdigit():\n    print(f"Recorded {int(raw)}")\nelse:\n    print("Numbers only")\n',
         hint: 'Check with .isdigit() before int().',
-        stdin: ['30000'],
-        checks: [{ message: 'Print Recorded 30000', outputIncludes: 'Recorded 30000' }],
+        stdin: ['300'],
+        checks: [{ message: 'Print Recorded 300', outputIncludes: 'Recorded 300' }],
       },
       {
         kind: 'findBug',
@@ -96,9 +96,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Flatten the nested check: print Perfect if paid >= 30000 and day <= 25',
-        starter: 'paid = 30000\nday = 22\n',
-        solution: 'paid = 30000\nday = 22\nif paid >= 30000 and day <= 25:\n    print("Perfect")\n',
+        prompt: 'Flatten the nested check: print Perfect if paid >= 300 and day <= 25',
+        starter: 'paid = 300\nday = 22\n',
+        solution: 'paid = 300\nday = 22\nif paid >= 300 and day <= 25:\n    print("Perfect")\n',
         hint: 'One if with and.',
         checks: [{ message: 'Print Perfect', outputEquals: 'Perfect' }],
       },
@@ -113,12 +113,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Kemi tested four rules plus an empty answer. Was that enough?',
+        message: 'Kira tested four rules plus an empty answer. Was that enough?',
         prompt: "Ada's best answer?",
         options: [
           { text: 'Almost: I should also test the edges, the 25th, 28th and 29th exactly, where the rules change.' },
           { text: 'Yes, it passed.', why: 'Passing four cases doesn\'t mean the edges work.' },
-          { text: 'Testing is Kemi\'s job.', why: 'It\'s everyone\'s job, especially the author\'s.' },
+          { text: 'Testing is Kira\'s job.', why: 'It\'s everyone\'s job, especially the author\'s.' },
         ],
         answer: 0,
       },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Kemi tested the tracker like an auditor. Who in your life checks your work that carefully, and what do they catch?',
+    prompt: 'Kira tested the tracker like an auditor. Who in your life checks your work that carefully, and what do they catch?',
     starters: ['The person who checks is...', 'They catch...'],
   },
   notes: 'Checkpoint for Chapter 5 lessons 11-14. bool("False") is True (non-empty string). "".isdigit() is False.',

@@ -14,7 +14,7 @@ const EASTER =
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: the Easter forecast',
-  summary: 'The board meets on Monday, and Easter week is coming: a holiday, with two rainy days forecast. Folake needs one honest forecast slide. Use the whole chapter. Then she asks the question everyone has been waiting for.',
+  summary: 'The board meets on Monday, and Easter week is coming: a holiday, with two rainy days forecast. Freya needs one honest forecast slide. Use the whole chapter. Then she asks the question everyone has been waiting for.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Produce and present an honest forecast', 'Use every Chapter 5 skill together'],
@@ -24,15 +24,15 @@ const lesson: OriginalLesson = {
       title: 'Easter week',
       beats: [
         { speaker: 'folake', text: 'Easter week. Every clinic open its normal hours, four nurses each, rain forecast for two days. How many patients?' },
-        { speaker: 'halima', text: 'The model knows holidays cost about 7.5 and rain about 0.8 a day. I\'ll show the forecast, the usual miss, and the Gumel warning.' },
-        { speaker: 'narrator', text: 'The board takes the slide without a single question about it. Then Folake turns to Halima.' },
+        { speaker: 'halima', text: 'The model knows holidays cost about 7.5 and rain about 0.8 a day. I\'ll show the forecast, the usual miss, and the Dover warning.' },
+        { speaker: 'narrator', text: 'The board takes the slide without a single question about it. Then Freya turns to Yasmin.' },
         { speaker: 'folake', text: 'Good. Now the real one. Not how many patients: which ones won\'t come. You\'ve got scikit-learn now. Build me the no-show predictor.' },
         { speaker: 'tey', text: 'That\'s Chapter 5: regression, lines, slopes, errors, MAE, scikit-learn\'s fit and predict, more features, coefficients, baselines, shapes, uncertainty and forecasts. Chapter 6 brings scikit-learn back to the yes-or-no question. First, Easter.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter 5 challenge: the Easter week forecast for Folake\'s board slide.',
+    scenario: 'Chapter 5 challenge: the Easter week forecast for Freya\'s board slide.',
     items: [
       {
         kind: 'writeCode',
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Total: about 173, each clinic usually within 3', group: 0 },
           { text: '"Exactly 173.2"', group: 1 },
-          { text: 'Gumel likely forecast too high', group: 0 },
+          { text: 'Dover likely forecast too high', group: 0 },
           { text: 'The training MAE', group: 1 },
         ],
       },
@@ -78,14 +78,14 @@ const lesson: OriginalLesson = {
           ['Coefficients', 'Holiday costs about 7.5'],
           ['MAE', 'Usually within 3'],
           ['Baseline', 'Beats each clinic\'s average'],
-          ['Errors by clinic', 'The Gumel warning'],
+          ['Errors by clinic', 'The Dover warning'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'chidi',
         message: 'Easter is a one-off. Can we trust a forecast for a holiday?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Fully, like any week.', why: 'Holiday test weeks had bigger misses (3.59 vs 2.69).' },
           { text: 'Last year\'s data had 6 holiday weeks, so the model has seen some. Holiday weeks miss a bit more, so I\'ll say "within about 4" for Easter.' },
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print Yaba\'s Easter forecast (the first row), rounded to 1 place',
+        prompt: 'Print York\'s Easter forecast (the first row), rounded to 1 place',
         starter: SK_BASE + FEATS + FIT4 + EASTER,
         solution: SK_BASE + FEATS + FIT4 + EASTER + 'print(round(model.predict(easter[feats])[0], 1))\n',
         hint: 'model.predict(easter[feats])[0]',
@@ -120,11 +120,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order the challenge.',
-        lines: ['Fit the four-feature model on weeks 1 to 40', 'Check its test MAE on weeks 41 to 52', 'Forecast Easter for all clinics', 'Flag Gumel and quote the spread'],
+        lines: ['Fit the four-feature model on weeks 1 to 40', 'Check its test MAE on weeks 41 to 52', 'Forecast Easter for all clinics', 'Flag Dover and quote the spread'],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What did Folake ask for next?',
+        prompt: 'What did Freya ask for next?',
         answers: ['no-show predictor', 'a no-show predictor', 'the no-show predictor', 'no show predictor', 'which patients will miss', 'who will miss'],
         placeholder: 'A few words',
       },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
     prompt: 'You built a model that forecasts a number, read its coefficients, and said honestly where it\'s weak. Which part would you explain to a friend first?',
     starters: ['I\'d explain...', 'Because...'],
   },
-  notes: 'Chapter 5 challenge. Easter plan (normal hours, 4 nurses, holiday 1, 2 rain days): total 173.2 (normal week 239.4); Yaba 25.9. Test MAE 2.76; holiday test weeks MAE 3.59 vs 2.69 non-holiday. clinic_weeks has 6 holiday weeks (1, 14, 15, 22, 40, 52). Cliffhanger: Folake asks for the no-show classifier -> Chapter 6.',
+  notes: 'Chapter 5 challenge. Easter plan (normal hours, 4 nurses, holiday 1, 2 rain days): total 173.2 (normal week 239.4); Yaba 25.9. Test MAE 2.76; holiday test weeks MAE 3.59 vs 2.69 non-holiday. clinic_weeks has 6 holiday weeks (1, 14, 15, 22, 40, 52). Cliffhanger: Freya asks for the no-show classifier -> Chapter 6.',
 };
 
 export default lesson;

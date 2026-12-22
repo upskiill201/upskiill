@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Checking input is valid',
-  summary: 'Tunde types "thirty thousand" into the amount box, just to see. The tracker crashes with a ValueError. Ada decides it should check the answer first and say something helpful instead.',
+  summary: 'Timur types "three hundred" into the amount box, just to see. The tracker crashes with a ValueError. Ada decides it should check the answer first and say something helpful instead.',
   minutes: 12,
   outcomes: [
     'Check text is all digits with .isdigit()',
@@ -16,12 +16,12 @@ const lesson: OriginalLesson = {
       kind: 'myth',
       statements: [
         {
-          text: '"30000".isdigit() is True.',
+          text: '"300".isdigit() is True.',
           isFact: true,
           explain: 'Fact. .isdigit() is True when every character is a digit. Then int() is safe.',
         },
         {
-          text: '"30,000".isdigit() is True.',
+          text: '"300".isdigit() is True.',
           isFact: false,
           explain: 'Myth. The comma isn\'t a digit. Clean it with .replace(",", "") first, then check.',
         },
@@ -33,17 +33,17 @@ const lesson: OriginalLesson = {
         {
           text: 'Checking before converting lets the program explain the problem instead of crashing.',
           isFact: true,
-          explain: 'Fact. "Please type the amount in numbers, like 30000" is much kinder than a ValueError. (Chapter 10 has another way: try and except.)',
+          explain: 'Fact. "Please type the amount in numbers, like 300" is much kinder than a ValueError. (Chapter 10 has another way: try and except.)',
         },
       ],
     },
     {
       kind: 'tryIt',
       title: 'Check, then convert',
-      caption: 'Tunde types "thirty thousand".',
-      code: 'raw = input("Amount paid: ").strip().replace(",", "")\n\nif raw.isdigit():\n    amount = int(raw)\n    print(f"Recorded {amount}")\nelse:\n    print("Please type the amount in numbers, like 30000")\n',
-      stdin: ['thirty thousand'],
-      challenge: 'Change the answer to "30,000". Does it pass now?',
+      caption: 'Timur types "three hundred".',
+      code: 'raw = input("Amount paid: ").strip().replace(",", "")\n\nif raw.isdigit():\n    amount = int(raw)\n    print(f"Recorded {amount}")\nelse:\n    print("Please type the amount in numbers, like 300")\n',
+      stdin: ['three hundred'],
+      challenge: 'Change the answer to "300". Does it pass now?',
     },
   ],
   apply: {
@@ -54,8 +54,8 @@ const lesson: OriginalLesson = {
         prompt: 'What does .isdigit() say?',
         groups: ['True', 'False'],
         items: [
-          { text: '"30000"', group: 0 },
-          { text: '"30,000"', group: 1 },
+          { text: '"300"', group: 0 },
+          { text: '"300"', group: 1 },
           { text: '""', group: 1 },
           { text: '"007"', group: 0 },
           { text: '"N500"', group: 1 },
@@ -77,23 +77,23 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print("12500.50".isdigit())',
+        code: 'print("125.00".isdigit())',
         language: 'python',
         options: [
           { text: 'True', why: 'The dot isn\'t a digit.' },
           { text: 'False' },
-          { text: '12500.5', why: '.isdigit() gives True or False.' },
+          { text: '125.0', why: '.isdigit() gives True or False.' },
         ],
         answer: 1,
       },
       {
         kind: 'writeCode',
-        prompt: 'Clean the commas first, then check and convert. Print Recorded 30000',
+        prompt: 'Clean the commas first, then check and convert. Print Recorded 300',
         starter: 'raw = input("Amount paid: ").strip()\n',
         solution: 'raw = input("Amount paid: ").strip().replace(",", "")\nif raw.isdigit():\n    print(f"Recorded {int(raw)}")\nelse:\n    print("Numbers only, please")\n',
         hint: 'Add .replace(",", "") before checking.',
-        stdin: ['30,000'],
-        checks: [{ message: 'Print Recorded 30000', outputIncludes: 'Recorded 30000' }],
+        stdin: ['300'],
+        checks: [{ message: 'Print Recorded 300', outputIncludes: 'Recorded 300' }],
       },
       {
         kind: 'findBug',
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Tunde typed "thirty thousand" on purpose. Annoying?',
+        message: 'Timur typed "three hundred" on purpose. Annoying?',
         prompt: "Ada's best reply?",
         options: [
           { text: 'Useful! He found a crash before a real member did. Now the tracker explains what to type.' },
@@ -149,7 +149,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'A helpful error message ("numbers only, like 30000") beats a crash. What\'s the most helpful error message you\'ve ever seen, and the worst?',
+    prompt: 'A helpful error message ("numbers only, like 300") beats a crash. What\'s the most helpful error message you\'ve ever seen, and the worst?',
     starters: ['The best was...', 'The worst was...'],
   },
   deepen: {

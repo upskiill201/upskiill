@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Ada\'s ask card v3: the logo',
-      text: 'Goal: ₦150,000. Range: logos for small businesses here cost ₦80,000 to ₦200,000. Time: about 15 hours. Walk-away (private): ₦90,000. BATNA: spend those weekends on my own portfolio. Opening: ₦150,000 to ₦180,000, depending on revisions and files. Because: it includes concepts, two revisions and every file she needs. Then: silence. If "too much": "What part feels too much?"',
+      text: 'Goal: $1,500. Range: logos for small businesses here cost $800 to $2,000. Time: about 15 hours. Walk-away (private): $900. BATNA: spend those weekends on my own portfolio. Opening: $1,500 to $1,800, depending on revisions and files. Because: it includes concepts, two revisions and every file she needs. Then: silence. If "too much": "What part feels too much?"',
       hotspots: [
-        { phrase: 'Range: logos for small businesses here cost ₦80,000 to ₦200,000', note: 'Lesson 4: she knows the range, so she goes first.' },
-        { phrase: 'Walk-away (private): ₦90,000', note: '15 hours at about ₦6,000 an hour. Below that, her weekend is worth more.' },
-        { phrase: 'Opening: ₦150,000 to ₦180,000', note: 'Lesson 6: a bolstering range. The bottom is her goal.' },
+        { phrase: 'Range: logos for small businesses here cost $800 to $2,000', note: 'Lesson 4: she knows the range, so she goes first.' },
+        { phrase: 'Walk-away (private): $900', note: '15 hours at about $60 an hour. Below that, her weekend is worth more.' },
+        { phrase: 'Opening: $1,500 to $1,800', note: 'Lesson 6: a bolstering range. The bottom is her goal.' },
         { phrase: 'Because:', note: 'Lesson 7: a real reason makes the ask feel fair.' },
         { phrase: 'Then: silence.', note: 'Lesson 3: don\'t fill it with a discount.' },
         { phrase: '"What part feels too much?"', note: 'Lesson 8: ask a question instead of dropping the price.' },
@@ -46,13 +46,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Walk-away ₦90,000 for 15 hours. What hourly rate is that, in naira?',
-        answers: ['6000', '6,000'],
+        prompt: 'Walk-away $900 for 15 hours. What hourly rate is that, in dollars?',
+        answers: ['60'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why does Ada go first with Mrs Okon?',
+        prompt: 'Why does Ada go first with Mrs Costa?',
         options: [
           { text: 'It\'s polite to go first', why: 'It\'s about information and anchoring.' },
           { text: 'She knows the range, so her number sets the anchor' },
@@ -65,8 +65,8 @@ const lesson: OriginalLesson = {
         prompt: 'On the quote she sends, or private?',
         groups: ['On the quote', 'Private'],
         items: [
-          { text: '₦150,000 to ₦180,000', group: 0 },
-          { text: 'Walk-away ₦90,000', group: 1 },
+          { text: '$1,500 to $1,800', group: 0 },
+          { text: 'Walk-away $900', group: 1 },
           { text: 'Two revisions included', group: 0 },
           { text: 'Her BATNA', group: 1 },
         ],
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'What if she says her budget is lower than ₦150,000?',
+        message: 'What if she says her budget is lower than $1,500?',
         prompt: "Lucía's best reply?",
         options: [
           { text: 'Don\'t just drop the price. Change what\'s included: fewer revisions or files for less. That\'s the challenge.' },
@@ -104,13 +104,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of this copy of the card is wrong?',
         lines: [
-          'Goal: ₦150,000.',
-          'Opening: ₦90,000 to ₦150,000.',
+          'Goal: $1,500.',
+          'Opening: $900 to $1,500.',
           'Because: concepts, two revisions, all files.',
           'Then: silence.',
         ],
         bug: 1,
-        fix: 'Opening: ₦150,000 to ₦180,000.',
+        fix: 'Opening: $1,500 to $1,800.',
         explanation: 'That\'s a backdown range starting at her walk-away.',
       },
       {
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     prompt: 'Add an opening offer, a "because" and an answer to "too much" to your own ask card.',
     starters: ['Opening:...', 'Because:...'],
   },
-  notes: 'Ask card v3 (fictional): logo goal ₦150,000; range ₦80,000–₦200,000 (illustrative); ~15 hours; walk-away ₦90,000 (₦6,000/hour); opening ₦150,000–₦180,000.',
+  notes: 'Ask card v3 (fictional): logo goal $1,500; range $800–$2,000 (illustrative); ~15 hours; walk-away $900 ($60/hour); opening $1,500–$1,800.',
 };
 
 export default lesson;

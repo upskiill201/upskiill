@@ -8,7 +8,7 @@ const MINUTES = 'def minutes(flags, answers):\n    missed = ((flags == 0) & (ans
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: the honest scorecard',
-  summary: 'The board wants a one-page scorecard for v0.7 before it goes to all eight clinics. Use the whole chapter. Then Bisi asks why the model ignores half the columns in the spreadsheet.',
+  summary: 'The board wants a one-page scorecard for v0.7 before it goes to all eight clinics. Use the whole chapter. Then Beth asks why the model ignores half the columns in the spreadsheet.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build an honest scorecard for a classifier', 'Use every Chapter 7 skill together'],
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'folake', text: 'One page. Baseline, what it catches, what it costs, what it misses. The board signs off on Friday.' },
         { speaker: 'halima', text: 'Confusion matrix, precision, recall, minutes, per-clinic counts. All on week 12, all next to doing nothing.' },
-        { speaker: 'narrator', text: 'The board signs. Then Bisi stops by with a printout of the bookings spreadsheet.' },
+        { speaker: 'narrator', text: 'The board signs. Then Beth stops by with a printout of the bookings spreadsheet.' },
         { speaker: 'bisi', text: 'Your model uses four columns. What about visit type? Vaccinations hardly ever miss. And age group, and the weekday: Mondays are terrible.' },
         { speaker: 'halima', text: 'Those columns are words: "Vaccination", "18-34", "Mon". Logistic regression only reads numbers.' },
         { speaker: 'miracle', text: 'Then the next version isn\'t a new model. It\'s better ingredients.' },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
           { text: '26 no-shows reached', group: 0 },
           { text: '205 minutes saved', group: 0 },
           { text: '11 no-shows with no warning', group: 1 },
-          { text: 'Lekki: 1 of 3', group: 1 },
+          { text: 'Logan: 1 of 3', group: 1 },
         ],
       },
       {
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'A board member asked for "the accuracy". Do I give it?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'No, refuse.', why: 'Answer, with context.' },
           { text: 'Yes, with "doing nothing" next to it: 76% against 81.5%. Then explain that the flag still saves 205 minutes, which is why accuracy isn\'t our measure.' },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
           ['Baseline', 'Doing nothing: 740 minutes'],
           ['Recall', '26 of 37 no-shows reached'],
           ['Precision', '26 of 63 calls useful'],
-          ['Per-clinic counts', 'Lekki: 1 of 3'],
+          ['Per-clinic counts', 'Logan: 1 of 3'],
         ],
       },
       {
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Bisi\'s question: print the names of the text columns in appointments.csv as a list',
+        prompt: 'Beth\'s question: print the names of the text columns in appointments.csv as a list',
         starter: IMPORTS + DATA,
         solution: IMPORTS + DATA + 'print(df.select_dtypes("object").columns.tolist())\n',
         hint: 'df.select_dtypes("object").columns.tolist()',
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why can\'t v0.7 use visit_type as it is?',
         options: [
           { text: 'It\'s words, and logistic regression only reads numbers: Chapter 8 fixes that' },
-          { text: 'It isn\'t useful', why: 'Bisi says vaccinations rarely miss.' },
+          { text: 'It isn\'t useful', why: 'Beth says vaccinations rarely miss.' },
           { text: 'It\'s a leak', why: 'It\'s known when the booking is made.' },
         ],
         answer: 0,

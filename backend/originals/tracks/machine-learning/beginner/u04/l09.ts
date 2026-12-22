@@ -5,7 +5,7 @@ import { LOAD } from './code';
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Splitting by time',
-  summary: 'A random split puts bookings from all 12 weeks in the test set. That means the predictor learns from week 12 to "predict" week 3. Bisi will never have next week\'s data. Here\'s why time matters.',
+  summary: 'A random split puts bookings from all 12 weeks in the test set. That means the predictor learns from week 12 to "predict" week 3. Beth will never have next week\'s data. Here\'s why time matters.',
   minutes: 12,
   outcomes: [
     'Compare a random split with a split by time',
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Split by time',
-        text: 'Learn from weeks 1 to 11, test on week 12\nTest set: only the newest week\nThe predictor never sees the future\nMatches real life: Bisi only has the past\nThe honest choice when the world changes over time',
+        text: 'Learn from weeks 1 to 11, test on week 12\nTest set: only the newest week\nThe predictor never sees the future\nMatches real life: Beth only has the past\nThe honest choice when the world changes over time',
       },
       notes: [
         'A model is used on the future, so the fairest test is a later period it has never seen.',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is a split by time more honest for Bisi\'s call list?',
+        prompt: 'Why is a split by time more honest for Beth\'s call list?',
         options: [
           { text: 'It has more rows', why: 'It has the same number of rows overall.' },
           { text: 'Random splits are illegal', why: 'They\'re fine when time doesn\'t matter.' },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'Random splits are what every tutorial uses. Why are we different?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Tutorial data often has no time order. Ours does, and the model will always predict next week from past weeks. The test should do the same.' },
           { text: 'Tutorials are always wrong.', why: 'They\'re fine for their data. Ours has dates.' },

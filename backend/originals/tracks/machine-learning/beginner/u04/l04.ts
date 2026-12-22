@@ -5,7 +5,7 @@ import { SETUP } from './code';
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Never peek at the test set',
-  summary: 'Chidi tries five values of k on week 12 and keeps the best. It feels like good practice. It\'s actually peeking: the test set has quietly become part of the training. Five beliefs about test sets, tested.',
+  summary: 'Cyrus tries five values of k on week 12 and keeps the best. It feels like good practice. It\'s actually peeking: the test set has quietly become part of the training. Five beliefs about test sets, tested.',
   minutes: 11,
   outcomes: [
     'Explain how choosing settings on the test set makes its score too hopeful',
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Looking at the test bookings is harmless if you don\'t train on them.',
           isFact: false,
-          explain: 'Myth. Even reading them can steer your choices: "Gumel looks different in week 12, let\'s add a Gumel rule." That\'s peeking.',
+          explain: 'Myth. Even reading them can steer your choices: "Dover looks different in week 12, let\'s add a Dover rule." That\'s peeking.',
         },
         {
           text: 'Scaling with the min and max of the whole table can leak test information.',
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'story',
-      title: 'Chidi\'s five tries',
+      title: 'Cyrus\'s five tries',
       beats: [
         { speaker: 'chidi', text: 'I tried k = 1, 5, 15, 31 and 51 on week 12. 15 wins with 12 of 20. Tuned!' },
         { speaker: 'miracle', text: 'You picked the winner by looking at the exam. So "12 of 20" is now the best of five tries, not a fair test.' },
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Chidi keeps k = 15 because it scored best on week 12. What\'s wrong with then reporting "12 of 20"?',
+        prompt: 'Cyrus keeps k = 15 because it scored best on week 12. What\'s wrong with then reporting "12 of 20"?',
         options: [
           { text: 'Nothing: 12 is the real score', why: 'It\'s the winner of a contest held on the test set.' },
           { text: 'k = 15 is a bad choice', why: 'The choice may be fine. The problem is how it was made.' },
@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many different values of k did Chidi try on week 12?',
+        prompt: 'How many different values of k did Cyrus try on week 12?',
         answers: ['5', 'five'],
         placeholder: 'A number',
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The clinic visit',
-  summary: 'Week 2, Wednesday. Folake said yes. Miracle takes Bisi and Halima to a clinic in Ikorodu that went live last month. Nurse Adaeze shows them a mother getting her baby\'s test results on her phone in two hours instead of two weeks. Bisi goes very quiet.',
+  summary: 'Week 2, Wednesday. Freya said yes. Miracle takes Beth and Yasmin to a clinic in Quincy that went live last month. Nurse Adriana shows them a mother getting her baby\'s test results on her phone in two hours instead of two weeks. Beth goes very quiet.',
   minutes: 11,
   outcomes: [
     'See why people lose motivation when they can\'t see their impact',
@@ -14,35 +14,35 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Week 2, Wednesday, Ikorodu',
+      title: 'Week 2, Wednesday, Quincy',
       beats: [
-        { speaker: 'narrator', text: 'Nurse Adaeze shows them her phone: a mother, Mrs Lawal, got her baby\'s malaria test result in two hours. Before Afiya, it took two weeks and three bus rides. "She cried in the waiting room," Adaeze says. "Good crying."' },
-        { speaker: 'bisi', text: '(quietly) I onboarded this clinic. I remember the ticket. "Ikorodu, slow login." That was this.' },
+        { speaker: 'narrator', text: 'Nurse Adriana shows them her phone: a mother, Mrs Lang, got her baby\'s malaria test result in two hours. Before Afiya, it took two weeks and three bus rides. "She cried in the waiting room," Adriana says. "Good crying."' },
+        { speaker: 'bisi', text: '(quietly) I onboarded this clinic. I remember the ticket. "Quincy, slow login." That was this.' },
         { speaker: 'halima', text: 'Four years, and nobody showed you this?' },
-        { speaker: 'narrator', text: 'On the bus back, Bisi doesn\'t make a single joke. Miracle wonders how to bring this feeling back to the three people who weren\'t there.' },
+        { speaker: 'narrator', text: 'On the bus back, Beth doesn\'t make a single joke. Miracle wonders how to bring this feeling back to the three people who weren\'t there.' },
       ],
       choice: {
         prompt: 'What should Miracle do with what they saw?',
         options: [
           {
-            text: 'Ask Nurse Adaeze if she\'d join Monday\'s stand-up on video for five minutes, to say thank you herself.',
-            outcome: 'Adaeze agrees. On Monday, Emmanuel stops eating mid-chin-chin. Chidi asks three questions. Nobody calls it a ticket for the rest of the day.',
+            text: 'Ask Nurse Adriana if she\'d join Monday\'s stand-up on video for five minutes, to say thank you herself.',
+            outcome: 'Adriana agrees. On Monday, Emmanuel stops eating mid-chin-chin. Cyrus asks three questions. Nobody calls it a ticket for the rest of the day.',
             best: true,
           },
           {
             text: 'Write a long email to the team about the visit.',
-            outcome: 'Nice email. Chidi skims it. Emmanuel doesn\'t open it. A story told second-hand loses most of its power.',
+            outcome: 'Nice email. Cyrus skims it. Emmanuel doesn\'t open it. A story told second-hand loses most of its power.',
           },
           {
-            text: 'Keep it as a nice memory for Bisi and Halima.',
-            outcome: 'Bisi feels it for a week. The rest of the team stays exactly where it was.',
+            text: 'Keep it as a nice memory for Beth and Yasmin.',
+            outcome: 'Beth feels it for a week. The rest of the team stays exactly where it was.',
           },
         ],
       },
     },
     {
       kind: 'text',
-      html: "<p>Clinic Success had never seen a single patient. Their work looked like tickets, complaints and login problems. But on the other end of every ticket was a clinic, and on the other end of every clinic were mothers like Mrs Lawal. People work harder, and feel better, when they can see who their work helps. <strong>This chapter:</strong> why seeing your impact matters, what makes a job motivating, meaningful goals, and how to connect everyday work to purpose without cheesy speeches.</p>",
+      html: "<p>Clinic Success had never seen a single patient. Their work looked like tickets, complaints and login problems. But on the other end of every ticket was a clinic, and on the other end of every clinic were mothers like Mrs Lang. People work harder, and feel better, when they can see who their work helps. <strong>This chapter:</strong> why seeing your impact matters, what makes a job motivating, meaningful goals, and how to connect everyday work to purpose without cheesy speeches.</p>",
     },
   ],
   apply: {
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What changed for Bisi on the visit?',
+        prompt: 'What changed for Beth on the visit?',
         options: [
           { text: 'She got a raise', why: 'No money involved.' },
           { text: 'She saw the person behind one of her tickets' },
@@ -63,10 +63,10 @@ const lesson: OriginalLesson = {
         prompt: 'A ticket, or the person behind it?',
         groups: ['Ticket', 'Person'],
         items: [
-          { text: '"Ikorodu, slow login"', group: 0 },
-          { text: 'Mrs Lawal and her baby', group: 1 },
+          { text: '"Quincy, slow login"', group: 0 },
+          { text: 'Mrs Lang and her baby', group: 1 },
           { text: '"Ticket #4471 closed"', group: 0 },
-          { text: 'Nurse Adaeze saying thank you', group: 1 },
+          { text: 'Nurse Adriana saying thank you', group: 1 },
         ],
       },
       {
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Well, now you know.', why: 'A moment, not a habit.' },
-          { text: 'It\'s just a job, Bisi.', why: 'She just found out it isn\'t.' },
+          { text: 'It\'s just a job, Beth.', why: 'She just found out it isn\'t.' },
           { text: 'Then let\'s make sure everyone knows, every week. Would you help me find a clinic story for each Monday?' },
         ],
         answer: 2,
@@ -106,12 +106,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s Monday plan. Which line weakens it?',
         lines: [
-          'Five minutes: Nurse Adaeze on video.',
+          'Five minutes: Nurse Adriana on video.',
           'Then a 20-minute talk from me about why purpose matters.',
           'Then normal stand-up.',
         ],
         bug: 1,
-        fix: 'Then Bisi shares which ticket that clinic was.',
+        fix: 'Then Beth shares which ticket that clinic was.',
         explanation: 'A lecture about purpose right after the real thing smothers it.',
       },
       {
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Bisi\'s realisation.',
+        prompt: 'Build Beth\'s realisation.',
         tiles: ['That', 'ticket', 'was', 'this.'],
         distractors: ['nothing.'],
       },

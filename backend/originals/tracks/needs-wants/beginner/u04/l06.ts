@@ -16,11 +16,11 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'One question for everything Ada owns: knowing what you know now, would you buy it again? Let\'s start with the tablet.', replies: ['She hasn\'t touched it in months.'] },
-        { tey: 'So: no. It\'s worth about ₦30,000 to someone who\'d use it. Sitting in a drawer, it\'s worth ₦0 to Ada and losing value every month.', replies: ['And the old phone?'] },
-        { tey: 'Would she buy the old phone again? Actually, yes; it was fine. But she doesn\'t need two. Sold, it\'s about ₦60,000. Together that\'s ₦90,000 for the Mexico fund.', replies: ['What about the ring light?'] },
+        { tey: 'So: no. It\'s worth about $300 to someone who\'d use it. Sitting in a drawer, it\'s worth $0 to Ada and losing value every month.', replies: ['And the old phone?'] },
+        { tey: 'Would she buy the old phone again? Actually, yes; it was fine. But she doesn\'t need two. Sold, it\'s about $600. Together that\'s $900 for the Mexico fund.', replies: ['What about the ring light?'] },
         { tey: 'She uses it for every client video call. Would she buy it again? Absolutely. Keep. Same for her drawing tablet and the art supplies.', replies: ['And the handbags?'] },
-        { tey: 'Two she uses, one she doesn\'t. Would she buy the third again? No. Ngozi knows someone who\'ll buy it. The point isn\'t to feel bad about the past. It\'s to learn: "I don\'t really use tablets" is useful next time.', replies: ['Does this stop her buying things?'] },
-        { tey: 'It makes her better at buying. Next time she\'s tempted by a tablet, she\'ll remember this one in the drawer. That\'s a lesson that cost ₦0 to learn the second time.' },
+        { tey: 'Two she uses, one she doesn\'t. Would she buy the third again? No. Naomi knows someone who\'ll buy it. The point isn\'t to feel bad about the past. It\'s to learn: "I don\'t really use tablets" is useful next time.', replies: ['Does this stop her buying things?'] },
+        { tey: 'It makes her better at buying. Next time she\'s tempted by a tablet, she\'ll remember this one in the drawer. That\'s a lesson that cost $0 to learn the second time.' },
       ],
     },
     {
@@ -45,8 +45,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Old phone ₦60,000 + tablet ₦30,000. How much for the Mexico fund?',
-        answers: ['90000', '90,000', '₦90,000', '₦90000'],
+        prompt: 'Old phone $600 + tablet $300. How much for the Mexico fund?',
+        answers: ['900', '$900'],
         placeholder: 'A number',
       },
       {
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which response to an unused item wastes the most value?',
         lines: [
           'Sell the tablet this week.',
-          'Give the handbag to Ngozi\'s contact.',
+          'Give the handbag to Naomi\'s contact.',
           'Keep the old phone "as a backup" for three more years.',
         ],
         bug: 2,
@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s fund saves ₦125,000 a month. How much of a month does ₦90,000 from selling cover? (Answer in naira.)',
-        answers: ['90000', '90,000', '₦90,000', '₦90000'],
+        prompt: 'Ada\'s fund saves $1,250 a month. How much of a month does $900 from selling cover? (Answer in dollars.)',
+        answers: ['900', '$900'],
         placeholder: 'A number',
       },
       {

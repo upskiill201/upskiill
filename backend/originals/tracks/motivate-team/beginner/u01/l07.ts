@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Three needs everyone has',
-  summary: 'Saturday. Miracle reads her stay-interview notes again. Chidi is bored. Halima feels like an outsider. Bisi wants her experience to count. Three different people, three different problems. Or are they? She asks Tey.',
+  summary: 'Saturday. Miracle reads her stay-interview notes again. Cyrus is bored. Yasmin feels like an outsider. Beth wants her experience to count. Three different people, three different problems. Or are they? She asks Tey.',
   minutes: 11,
   outcomes: [
     'Know the three psychological needs behind motivation',
@@ -17,18 +17,18 @@ const lesson: OriginalLesson = {
       turns: [
         {
           tey: 'What do your notes say about each person?',
-          replies: ['Chidi\'s bored. Halima feels like an outsider. Bisi wants her four years to count.'],
+          replies: ['Cyrus\'s bored. Yasmin feels like an outsider. Beth wants her four years to count.'],
         },
         {
           tey: "Psychologists Richard Ryan and Edward Deci spent decades on this, in what's called self-determination theory. They found people have three basic needs at work. When they're met, people tend to be more motivated, do better work and feel better. Your three notes are those three needs.",
           replies: ['What are they?'],
         },
         {
-          tey: "Competence: feeling good at something and getting better. That's Chidi: he's mastered the job and there's nothing left to grow into. Relatedness: feeling you belong and people care. That's Halima. Autonomy: having some choice in how you work. That's Bisi: four years of ideas, nobody asking.",
+          tey: "Competence: feeling good at something and getting better. That's Cyrus: he's mastered the job and there's nothing left to grow into. Relatedness: feeling you belong and people care. That's Yasmin. Autonomy: having some choice in how you work. That's Beth: four years of ideas, nobody asking.",
           replies: ['So each person needs a different one?'],
         },
         {
-          tey: "Everyone needs all three. Each person is hungriest for a different one right now. Chidi might need a harder problem: the 40 clinics in the north that nobody has cracked. Halima might need someone to say, \"You understand clinics better than any of us.\" Bisi might need to own the onboarding script.",
+          tey: "Everyone needs all three. Each person is hungriest for a different one right now. Cyrus might need a harder problem: the 40 clinics in the north that nobody has cracked. Yasmin might need someone to say, \"You understand clinics better than any of us.\" Beth might need to own the onboarding script.",
           replies: ['That sounds like a lot to manage.'],
         },
         {
@@ -60,9 +60,9 @@ const lesson: OriginalLesson = {
         prompt: 'Which need is it?',
         groups: ['Competence', 'Relatedness', 'Autonomy'],
         items: [
-          { text: 'Chidi\'s hard problem in the north', group: 0 },
-          { text: 'Halima feeling she belongs', group: 1 },
-          { text: 'Bisi owning the onboarding script', group: 2 },
+          { text: 'Cyrus\'s hard problem in the north', group: 0 },
+          { text: 'Yasmin feeling she belongs', group: 1 },
+          { text: 'Beth owning the onboarding script', group: 2 },
           { text: 'Learning a new skill', group: 0 },
           { text: 'A team that cares about you', group: 1 },
           { text: 'Choosing how to do the work', group: 2 },
@@ -90,9 +90,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to their hungriest need.',
         pairs: [
-          ['Chidi', 'Competence'],
-          ['Halima', 'Relatedness'],
-          ['Bisi', 'Autonomy'],
+          ['Cyrus', 'Competence'],
+          ['Yasmin', 'Relatedness'],
+          ['Beth', 'Autonomy'],
         ],
       },
       {
@@ -109,13 +109,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s plan. Which line ignores the three needs?',
         lines: [
-          'Give Chidi the northern clinics problem.',
-          'Tell Halima to try harder to fit in.',
-          'Ask Bisi to rewrite the onboarding script.',
+          'Give Cyrus the northern clinics problem.',
+          'Tell Yasmin to try harder to fit in.',
+          'Ask Beth to rewrite the onboarding script.',
         ],
         bug: 1,
-        fix: 'Tell Halima what her nursing experience adds that nobody else has.',
-        explanation: 'Belonging isn\'t Halima\'s job alone. The team and leader build it.',
+        fix: 'Tell Yasmin what her nursing experience adds that nobody else has.',
+        explanation: 'Belonging isn\'t Yasmin\'s job alone. The team and leader build it.',
       },
       {
         kind: 'orderLines',

@@ -13,14 +13,14 @@ import l10 from './l10';
 /**
  * Chapter 2 — The space between. The first cut, four questions for any cost,
  * the big three, need now vs need later, a week of food two ways, needs are
- * flexible, the 10-second check, and Ada's line v2. Challenge: Tunde's first
- * job. Cliffhanger: the ₦85,000 aso-ebi message.
+ * flexible, the 10-second check, and Ada's line v2. Challenge: Timur's first
+ * job. Cliffhanger: the $850 wedding outfit message.
  */
 const unit: OriginalUnit = {
   key: 'u02',
   title: 'The space between',
-  marker: '₦130,000 to find',
-  story: 'Ada needs ₦130,000 a month for Mexico City. Her flatmate says cut the art class. Ada says it\'s the only thing she loves.',
+  marker: '$1,300 to find',
+  story: 'Ada needs $1,300 a month for Mexico City. Her flatmate says cut the art class. Ada says it\'s the only thing she loves.',
   goal: 'Find the basic version of every need and cut in the right order.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

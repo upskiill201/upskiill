@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Where most money goes',
-      html: '<p>Household spending surveys in many countries find the same pattern: <strong>housing, transport and food</strong> make up the biggest share of what people spend, often well over half.</p><p>That means the biggest savings usually come from small changes to these three, not from giving up chocolate.</p><p><strong>Housing.</strong> Ada\'s rent is paid up for now. But when it\'s next due, the choice of where to live will matter more than any month of rides. A flatmate, a slightly smaller place, or a different neighbourhood can change the next two years. Housing decisions are rare, so they deserve real thought.</p><p><strong>Transport.</strong> Lagos traffic makes transport a huge cost in time and money. Ada\'s choice between rides and the bus is worth ₦20,000 to ₦35,000 a month. For people with cars, fuel, parking and repairs often cost far more than they realise.</p><p><strong>Food.</strong> The difference between cooking and eating out is one of the most reliable savings anywhere. Ada and Ngozi\'s shared Sunday cooking, with leftovers for lunch, beats ordering most days by about ₦25,000 a month.</p><p><strong>The lesson:</strong> before you cut a small joy, check whether one change to a big-three line would do the same job. Usually it would, with far less pain.</p>',
+      html: '<p>Household spending surveys in many countries find the same pattern: <strong>housing, transport and food</strong> make up the biggest share of what people spend, often well over half.</p><p>That means the biggest savings usually come from small changes to these three, not from giving up chocolate.</p><p><strong>Housing.</strong> Ada\'s rent is paid up for now. But when it\'s next due, the choice of where to live will matter more than any month of rides. A flatmate, a slightly smaller place, or a different neighbourhood can change the next two years. Housing decisions are rare, so they deserve real thought.</p><p><strong>Transport.</strong> Boston traffic makes transport a huge cost in time and money. Ada\'s choice between rides and the bus is worth $200 to $350 a month. For people with cars, fuel, parking and repairs often cost far more than they realise.</p><p><strong>Food.</strong> The difference between cooking and eating out is one of the most reliable savings anywhere. Ada and Naomi\'s shared Sunday cooking, with leftovers for lunch, beats ordering most days by about $250 a month.</p><p><strong>The lesson:</strong> before you cut a small joy, check whether one change to a big-three line would do the same job. Usually it would, with far less pain.</p>',
     },
     {
       kind: 'check',
       question: 'Which change probably saves Ada more each month?',
-      options: ['No more ₦500 sweets', 'Rides only on late nights and in rain', 'Skipping one coffee a week'],
+      options: ['No more $5 sweets', 'Rides only on late nights and in rain', 'Skipping one coffee a week'],
       answer: 1,
-      explanation: 'Transport is a big-three line: about ₦20,000 a month, far more than small treats.',
+      explanation: 'Transport is a big-three line: about $200 a month, far more than small treats.',
     },
     {
       kind: 'callout',
@@ -65,8 +65,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Transport saving ₦20,000 + food saving ₦25,000. Together?',
-        answers: ['45000', '45,000', '₦45,000', '₦45000'],
+        prompt: 'Transport saving $200 + food saving $250. Together?',
+        answers: ['450', '$450'],
         placeholder: 'A number',
       },
       {
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Good start.', why: 'Small joys aren\'t where the money is.' },
-          { text: 'Keep the chocolate. Cooking with Ngozi and bussing on dry mornings saves about ₦45,000. Chocolate saves maybe ₦3,000.' },
+          { text: 'Keep the chocolate. Cooking with Naomi and bussing on dry mornings saves about $450. Chocolate saves maybe $30.' },
           { text: 'Give up food.', why: 'A joke, but no.' },
         ],
         answer: 1,
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which plan ignores the big three?',
         lines: [
-          'Cook with Ngozi on Sundays, leftovers for lunch.',
+          'Cook with Naomi on Sundays, leftovers for lunch.',
           'Rides on late nights and rainy days only.',
           'Stop buying gum to save money.',
         ],
@@ -112,8 +112,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Ada saves ₦45,000 a month for 6 months, how much is that?',
-        answers: ['270000', '270,000', '₦270,000', '₦270000'],
+        prompt: 'If Ada saves $450 a month for 6 months, how much is that?',
+        answers: ['2700', '2,700', '$2,700', '$2700'],
         placeholder: 'A number',
       },
       {

@@ -45,8 +45,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Paid in full?',
-      caption: 'Run it, then change paid to 15000. Which lines still print?',
-      code: 'SHARE = 30000\npaid = 30000\n\nif paid >= SHARE:\n    print("Paid in full")\n    print("Thank you!")\nprint("Checked")\n',
+      caption: 'Run it, then change paid to 150. Which lines still print?',
+      code: 'SHARE = 300\npaid = 300\n\nif paid >= SHARE:\n    print("Paid in full")\n    print("Thank you!")\nprint("Checked")\n',
       challenge: 'Add a second if that prints "Short" when paid < SHARE.',
     },
   ],
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'paid = 15000. What does this print?',
-        code: 'if paid >= 30000:\n    print("Paid")\nprint("Done")',
+        prompt: 'paid = 150. What does this print?',
+        code: 'if paid >= 300:\n    print("Paid")\nprint("Done")',
         language: 'python',
         options: [
           { text: 'Paid then Done', why: 'The condition is False, so the indented line is skipped.' },
@@ -69,8 +69,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'If paid is at least SHARE, print Paid in full',
-        starter: 'SHARE = 30000\npaid = 30000\n',
-        solution: 'SHARE = 30000\npaid = 30000\nif paid >= SHARE:\n    print("Paid in full")\n',
+        starter: 'SHARE = 300\npaid = 300\n',
+        solution: 'SHARE = 300\npaid = 300\nif paid >= SHARE:\n    print("Paid in full")\n',
         hint: 'if paid >= SHARE: then an indented print.',
         checks: [
           { message: 'Print Paid in full', outputEquals: 'Paid in full' },
@@ -81,15 +81,15 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Order the lines so "Short" prints only when paid is too little.',
         language: 'python',
-        lines: ['paid = 15000', 'if paid < 30000:', '    print("Short")', 'print("Checked")'],
+        lines: ['paid = 150', 'if paid < 300:', '    print("Short")', 'print("Checked")'],
       },
       {
         kind: 'findBug',
         prompt: 'Which line is a SyntaxError?',
         language: 'python',
-        lines: ['paid = 30000', 'if paid >= 30000', '    print("Paid")'],
+        lines: ['paid = 300', 'if paid >= 300', '    print("Paid")'],
         bug: 1,
-        fix: 'if paid >= 30000:',
+        fix: 'if paid >= 300:',
         explanation: 'Every if line ends with a colon.',
       },
       {
@@ -102,13 +102,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'paid = 30000. Does the indented print run?',
+        prompt: 'paid = 300. Does the indented print run?',
         groups: ['Runs', 'Skipped'],
         items: [
-          { text: 'if paid >= 30000:', group: 0 },
-          { text: 'if paid < 30000:', group: 1 },
-          { text: 'if paid == 30000:', group: 0 },
-          { text: 'if paid != 30000:', group: 1 },
+          { text: 'if paid >= 300:', group: 0 },
+          { text: 'if paid < 300:', group: 1 },
+          { text: 'if paid == 300:', group: 0 },
+          { text: 'if paid != 300:', group: 1 },
         ],
       },
       {

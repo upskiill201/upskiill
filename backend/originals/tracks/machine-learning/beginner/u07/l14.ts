@@ -7,7 +7,7 @@ const PER_WEEK = VAL + 'v = val.assign(p=pv)\n';
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Choosing the metric before the model',
-  summary: 'Chidi has found a measure where the depth-8 tree wins. Miracle asks one question: "Did you choose that measure before or after you saw the scores?" Tey explains why the order matters.',
+  summary: 'Cyrus has found a measure where the depth-8 tree wins. Miracle asks one question: "Did you choose that measure before or after you saw the scores?" Tey explains why the order matters.',
   minutes: 12,
   outcomes: [
     'Explain why metrics are chosen before comparing models',
@@ -18,9 +18,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Chidi tried six measures until the tree won one. What\'s wrong with that?', replies: ['It sounds like peeking.'] },
+        { tey: 'Cyrus tried six measures until the tree won one. What\'s wrong with that?', replies: ['It sounds like peeking.'] },
         { tey: 'It is. Try enough measures and one will favour any model by luck. The measure has to be chosen first, from how the model will be used.', replies: ['So how will it be used?'] },
-        { tey: 'Two ways. Bisi calls 20 people a week from a central list. And each clinic\'s receptionist calls the bookings flagged above a threshold.', replies: ['So two measures?'] },
+        { tey: 'Two ways. Beth calls 20 people a week from a central list. And each clinic\'s receptionist calls the bookings flagged above a threshold.', replies: ['So two measures?'] },
         { tey: 'Yes, written down today: (1) no-shows reached by the top 20 each week; (2) minutes lost from the clinic flag, at 20 per missed no-show and 5 per call.', replies: ['And then compare?'] },
         { tey: 'Then compare on validation. On the top-20 measure, logistic regression reaches 12 in week 10 and 12 in week 11. The depth-8 tree reaches 14 and 13. Recorded honestly, both.', replies: ['So the tree wins?'] },
         { tey: 'On that measure, yes, by a little. Miracle\'s rule from Chapter 6 still applies: managers must understand it. The metric tells you the score; the rule tells you the decision.' },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the use to its agreed measure.',
         pairs: [
-          ['Bisi\'s central list', 'No-shows reached by the top 20'],
+          ['Beth\'s central list', 'No-shows reached by the top 20'],
           ['The clinic flag', 'Minutes lost'],
           ['The board slide', 'Both, next to a baseline'],
         ],

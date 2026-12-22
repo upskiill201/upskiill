@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Three messages',
       beats: [
-        { speaker: 'narrator', text: 'Clinton has decided on 1,800 for a standard bag. Then three messages arrive.' },
-        { speaker: 'narrator', text: 'Esther, first-year, tight budget: "1,800 is a lot at the end of the month. Is there a cheaper way? I don\'t mind waiting or walking to the gate."' },
+        { speaker: 'narrator', text: 'Clinton has decided on 18 for a standard bag. Then three messages arrive.' },
+        { speaker: 'narrator', text: 'Esther, first-year, tight budget: "18 is a lot at the end of the month. Is there a cheaper way? I don\'t mind waiting or walking to the gate."' },
         { speaker: 'narrator', text: 'Two third-years with weekend jobs: "Can we get it back the same evening? We\'d pay extra."' },
         { speaker: 'narrator', text: 'A student at the top of the hill: "Do you even come up here when it rains?"' },
         { speaker: 'clinton', text: 'One wants cheaper, two want faster, one costs me more. What price works for all of them?' },
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why can\'t one price fit all three?',
         options: [
           { text: 'They value different things, and the hill costs more to serve' },
-          { text: 'Because 1,800 is wrong', why: 'It may be right for the standard bag; others need something different.' },
+          { text: 'Because 18 is wrong', why: 'It may be right for the standard bag; others need something different.' },
           { text: 'Because they\'re rude', why: 'They\'re clear about what they want.' },
         ],
         answer: 0,
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         groups: ['What they value', 'What it costs'],
         items: [
           { text: 'Esther doesn\'t mind waiting', group: 0 },
-          { text: 'The hill needs moto-taxis', group: 1 },
+          { text: 'The hill needs rideshares', group: 1 },
           { text: 'Third-years want it the same day', group: 0 },
           { text: 'Same-day washing costs Mama Rose more', group: 1 },
         ],
@@ -74,10 +74,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'Should I just drop to 1,500 for everyone so Esther stays?',
+        message: 'Should I just drop to 15 for everyone so Esther stays?',
         prompt: "Miracle's best reply?",
         options: [
-          { text: 'Yes, lower it for everyone.', why: 'That gives away margin on customers happy at 1,800.' },
+          { text: 'Yes, lower it for everyone.', why: 'That gives away margin on customers happy at 18.' },
           { text: 'Give Esther a cheaper option that costs you less to run, like dropping her bag at the gate. Don\'t lower the price for people who value it more.' },
           { text: 'Tell Esther to wash by hand.', why: 'She\'s a customer worth keeping with the right option.' },
         ],
@@ -102,8 +102,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At the standard 1,800 price, what margin does a nearby bag make (cost 1,125)?',
-        answers: ['675'],
+        prompt: 'At the standard 18 price, what margin does a nearby bag make (cost $11.25)?',
+        answers: ['6.75', '$6.75'],
         placeholder: 'A number',
       },
       {

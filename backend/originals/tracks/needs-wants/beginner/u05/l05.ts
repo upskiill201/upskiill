@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 5. Checkpoint 1: lessons 1–4, plus review. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: ₦900,000',
-  summary: 'Month 6. Ada opens her Mexico fund: ₦900,000. Exactly. Mum\'s freezer is humming in Surulere. Check what you know: third options, family requests, values-first plans and extra income.',
+  title: 'Checkpoint: $9,000',
+  summary: 'Month 6. Ada opens her Mexico fund: $9,000. Exactly. Mum\'s freezer is humming in Stamford. Check what you know: third options, family requests, values-first plans and extra income.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Handle family requests with a plan', 'Give extra income a job'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Exactly',
       beats: [
-        { speaker: 'ada', text: '₦900,000. I\'m going to Mexico City.' },
+        { speaker: 'ada', text: '$9,000. I\'m going to Mexico City.' },
         { speaker: 'narrator', text: 'Lucía, by voice note, shouting: "¡Sí! Bring your best portfolio and your most comfortable shoes!"' },
       ],
     },
@@ -38,8 +38,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦845,000 + ₦125,000 (café) − ₦70,000 (freezer share). What\'s in the fund?',
-        answers: ['900000', '900,000', '₦900,000', '₦900000'],
+        prompt: '$8,450 + $1,250 (café) − $700 (freezer share). What\'s in the fund?',
+        answers: ['9000', '9,000', '$9,000', '$9000'],
         placeholder: 'A number',
       },
       {
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'A cousin wants ₦50,000 for a party. Must-have?',
+        message: 'A cousin wants $500 for a party. Must-have?',
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Must-have, pay it.', why: 'A party isn\'t a must-have.' },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Review, Chapter 3: what does joy per naira measure?',
+        prompt: 'Review, Chapter 3: what does joy per dollar measure?',
         options: [
           { text: 'How much a spending line adds to your life, compared with its cost' },
           { text: 'How cheap something is', why: 'It\'s value for joy.' },
@@ -114,8 +114,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 1: Ada\'s saving went from ₦20,000 to ₦135,000 a month. How much more?',
-        answers: ['115000', '115,000', '₦115,000', '₦115000'],
+        prompt: 'Review, Chapter 1: Ada\'s saving went from $200 to $1,350 a month. How much more?',
+        answers: ['1150', '1,150', '$1,150', '$1150'],
         placeholder: 'A number',
       },
     ],

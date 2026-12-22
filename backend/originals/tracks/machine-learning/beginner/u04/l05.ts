@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
       title: 'Four words',
       beats: [
         { speaker: 'miracle', text: '"Test once. Test new." If a score breaks either rule, it doesn\'t go on a slide.' },
-        { speaker: 'halima', text: 'So Emmanuel\'s table breaks "new", and Chidi\'s five tries break "once".' },
+        { speaker: 'halima', text: 'So Emmanuel\'s table breaks "new", and Cyrus\'s five tries break "once".' },
       ],
     },
   ],
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'My table is 93% right on the past. Why won\'t you use it?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Because 84 of the 200 new bookings aren\'t in it at all. We need something that can answer bookings it has never seen.' },
           { text: 'Tables are always wrong.', why: 'It\'s right on what it remembers. That\'s the problem: only on what it remembers.' },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         prompt: 'Review, Chapter 3: why did the call list use the top 20 by risk instead of the 0.5 vote?',
         options: [
           { text: 'The vote is illegal', why: 'It\'s fine, just less useful for her job.' },
-          { text: 'Bisi can make about 20 calls, so she needs the riskiest first' },
+          { text: 'Beth can make about 20 calls, so she needs the riskiest first' },
           { text: 'Risks can\'t be compared', why: 'They can: that\'s how the list is sorted.' },
         ],
         answer: 1,

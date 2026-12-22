@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 1. Story: the same "great job" for everyone, and Halima doing every Saturday. Fairness. */
+/** Chapter 4 · Lesson 1. Story: the same "great job" for everyone, and Yasmin doing every Saturday. Fairness. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"Great job, everyone"',
-  summary: 'Week 6, Friday stand-up. Miracle says, warmly: "Great job, everyone!" Bisi onboarded 19 clinics this week. Emmanuel onboarded four. Same words. Then Bisi notices the weekend rota: Halima has done every Saturday since she joined.',
+  summary: 'Week 6, Friday stand-up. Miracle says, warmly: "Great job, everyone!" Beth onboarded 19 clinics this week. Emmanuel onboarded four. Same words. Then Beth notices the weekend rota: Yasmin has done every Saturday since she joined.',
   minutes: 11,
   outcomes: [
     'See how unfairness quietly drains motivation',
@@ -17,25 +17,25 @@ const lesson: OriginalLesson = {
       title: 'Week 6, Friday, 9:05 a.m.',
       beats: [
         { speaker: 'miracle', text: 'Great job, everyone! What a week.' },
-        { speaker: 'bisi', text: '(after stand-up, quietly) Nineteen clinics. Emmanuel did four. "Great job, everyone." And have you seen the Saturday rota? Halima\'s done every one since she started. Because she\'s new and won\'t say no.' },
-        { speaker: 'narrator', text: 'Miracle checks the rota. It\'s true. Nobody planned it. It just happened, because the old rule was "whoever\'s free", and Halima always says she\'s free.' },
+        { speaker: 'bisi', text: '(after stand-up, quietly) Nineteen clinics. Emmanuel did four. "Great job, everyone." And have you seen the Saturday rota? Yasmin\'s done every one since she started. Because she\'s new and won\'t say no.' },
+        { speaker: 'narrator', text: 'Miracle checks the rota. It\'s true. Nobody planned it. It just happened, because the old rule was "whoever\'s free", and Yasmin always says she\'s free.' },
         { speaker: 'halima', text: '(later) It\'s fine. I don\'t mind Saturdays.' },
       ],
       choice: {
         prompt: 'What should Miracle do?',
         options: [
           {
-            text: 'Thank Bisi for telling her, recognise each person\'s week specifically, and fix the rota with the whole team.',
-            outcome: 'Monday: a new rota, built together, one Saturday each a month. Bisi\'s 19 clinics get named at stand-up. Halima says, very quietly, "Thank you."',
+            text: 'Thank Beth for telling her, recognise each person\'s week specifically, and fix the rota with the whole team.',
+            outcome: 'Monday: a new rota, built together, one Saturday each a month. Beth\'s 19 clinics get named at stand-up. Yasmin says, very quietly, "Thank you."',
             best: true,
           },
           {
-            text: 'Take Halima at her word: she said she doesn\'t mind.',
-            outcome: 'Halima keeps doing Saturdays. In Week 9 she stops saying she\'s free for anything.',
+            text: 'Take Yasmin at her word: she said she doesn\'t mind.',
+            outcome: 'Yasmin keeps doing Saturdays. In Week 9 she stops saying she\'s free for anything.',
           },
           {
-            text: 'Tell Emmanuel he needs to catch up to Bisi.',
-            outcome: 'Emmanuel feels singled out. Bisi still hasn\'t been recognised. The rota still isn\'t fixed.',
+            text: 'Tell Emmanuel he needs to catch up to Beth.',
+            outcome: 'Emmanuel feels singled out. Beth still hasn\'t been recognised. The rota still isn\'t fixed.',
           },
         ],
       },
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did "Great job, everyone!" bother Bisi?',
+        prompt: 'Why did "Great job, everyone!" bother Beth?',
         options: [
           { text: 'She doesn\'t like praise', why: 'She wanted her work seen.' },
           { text: 'Very different weeks got identical praise, so her work went unseen' },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Miracle\'s fix in order.',
-        lines: ['Thank Bisi for telling her', 'Check the facts', 'Recognise each week specifically', 'Build a fair rota together'],
+        lines: ['Thank Beth for telling her', 'Check the facts', 'Recognise each week specifically', 'Build a fair rota together'],
       },
       {
         kind: 'mcq',
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         ],
         bug: 1,
         fix: 'Extra weekend cover rotates too, and is paid back with time off.',
-        explanation: '"Whoever\'s free" will land on Halima again.',
+        explanation: '"Whoever\'s free" will land on Yasmin again.',
       },
       {
         kind: 'matchPairs',
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Miracle\'s promise to Halima.',
+        prompt: 'Build Miracle\'s promise to Yasmin.',
         tiles: ['It', 'shouldn\'t', 'all', 'fall', 'on', 'you.'],
         distractors: ['me.'],
       },

@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 4 · Lesson 8. Myth or Fact: price psychology, 1,800 or 1,750? */
 const lesson: OriginalLesson = {
   key: 'l08',
-  title: '1,800 or 1,750?',
-  summary: 'Clinton has read that prices ending in 9 sell better. Should Standard be 1,799? 1,750? David checks what the research really says, and what works with Mobile Money. Fact or myth?',
+  title: '18 or $17.50?',
+  summary: 'Clinton has read that prices ending in 9 sell better. Should Standard be $17.99? $17.50? David checks what the research really says, and what works with mobile payment. Fact or myth?',
   minutes: 11,
   outcomes: [
     'Know what charm pricing is and how strong the evidence is',
@@ -23,17 +23,17 @@ const lesson: OriginalLesson = {
         {
           text: 'Simple round prices are easier for customers to remember and pay.',
           isFact: true,
-          explain: 'Fact. "1,800 a bag" is easy to say, remember and send on Mobile Money. In markets where coins are rarely used for small change, round prices are normal and trusted.',
+          explain: 'Fact. "18 a bag" is easy to say, remember and send by phone. In markets where coins are rarely used for small change, round prices are normal and trusted.',
         },
         {
           text: 'The last digits matter more than value, options and fairness.',
           isFact: false,
-          explain: 'Myth. Getting the value, options and explanation right matters far more than 1,799 vs 1,800.',
+          explain: 'Myth. Getting the value, options and explanation right matters far more than $17.99 vs 18.',
         },
         {
           text: 'People notice price changes against the price they knew before.',
           isFact: true,
-          explain: 'Fact. Regulars compare 1,800 with 1,500. That\'s why the explanation and the regular-customer offer matter more than the exact number.',
+          explain: 'Fact. Regulars compare 18 with 15. That\'s why the explanation and the regular-customer offer matter more than the exact number.',
         },
       ],
     },
@@ -69,28 +69,28 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Standard were 1,750 instead of 1,800 (cost 1,125), what would the margin be, in FCFA?',
-        answers: ['625'],
+        prompt: 'If Standard were $17.50 instead of 18 (cost $11.25), what would the margin be, in dollars?',
+        answers: ['6.25', '$6.25'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match the price to its likely effect.',
         pairs: [
-          ['1,800', 'Simple to say and pay'],
-          ['1,799', 'Awkward for Mobile Money, little gain'],
-          ['1,750', '50 less margin on every bag'],
+          ['18', 'Simple to say and pay'],
+          ['$17.99', 'Awkward for mobile payment, little gain'],
+          ['$17.50', '50 less margin on every bag'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'Should I make Standard 1,799 to "look cheaper"?',
+        message: 'Should I make Standard $17.99 to "look cheaper"?',
         prompt: "David's best reply?",
         options: [
-          { text: 'Here, 1,800 is simpler, and students compare with Mama Rose and your old price, not the last digit. Keep it round.' },
+          { text: 'Here, 18 is simpler, and students compare with Mama Rose and your old price, not the last digit. Keep it round.' },
           { text: 'Yes, always use 99.', why: 'The evidence is mixed, and here it\'s awkward.' },
-          { text: 'Make it 1,801 to stand out.', why: 'Odd for no reason.' },
+          { text: 'Make it $18.01 to stand out.', why: 'Odd for no reason.' },
         ],
         answer: 0,
       },
@@ -103,11 +103,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Across 80 bags a month, how much margin would 1,750 give up compared with 1,800?',
+        prompt: 'Across 80 bags a month, how much margin would $17.50 give up compared with 18?',
         options: [
-          { text: '50 FCFA', why: 'That\'s per bag: 80 × 50.' },
-          { text: '400 FCFA', why: '80 × 50 = 4,000.' },
-          { text: '4,000 FCFA' },
+          { text: '$0.50', why: 'That\'s per bag: 80 × 50.' },
+          { text: '$4', why: '80 × 0.50 = 40.' },
+          { text: '$40' },
         ],
         answer: 2,
       },
@@ -116,18 +116,18 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Clinton\'s pricing notes gets priorities wrong?',
         lines: [
           'Explain the rise: two washers, no bag turned away.',
-          'Keep regulars at 1,600 until month end.',
-          'Spend a week deciding between 1,799 and 1,800.',
+          'Keep regulars at 16 until month end.',
+          'Spend a week deciding between $17.99 and 18.',
           'Test the card on Hostel A first.',
         ],
         bug: 2,
-        fix: 'Pick 1,800 and move on.',
+        fix: 'Pick 18 and move on.',
         explanation: 'The last digit matters far less than the rest of the list.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Regulars compare the new 1,800 with which old price, in FCFA?',
-        answers: ['1500', '1,500'],
+        prompt: 'Regulars compare the new 18 with which old price, in dollars?',
+        answers: ['15'],
         placeholder: 'A number',
       },
       {

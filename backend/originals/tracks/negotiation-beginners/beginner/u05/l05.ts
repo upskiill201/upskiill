@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Sent',
       beats: [
-        { speaker: 'narrator', text: 'Ada sends the summary at 4:12 p.m. At 4:30, Tobi replies: "Matches my notes. Well done today."' },
+        { speaker: 'narrator', text: 'Ada sends the summary at 4:12 p.m. At 4:30, Toby replies: "Matches my notes. Well done today."' },
         { speaker: 'ada', text: 'Two words I\'ll frame: "Matches my notes."' },
       ],
     },
@@ -50,12 +50,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'He offered ₦430,000. Should I just say yes?',
+        message: 'He offered $4,300. Should I just say yes?',
         prompt: "Tey's best reply?",
         options: [
           { text: 'Yes, and say nothing else.', why: 'She can get the review terms too.' },
-          { text: 'Link it: "If we agree ₦430,000 now, could we put ₦480,000 after the goals in writing?"' },
-          { text: 'No, demand ₦480,000.', why: 'A staged deal works for both.' },
+          { text: 'Link it: "If we agree $4,300 now, could we put $4,800 after the goals in writing?"' },
+          { text: 'No, demand $4,800.', why: 'A staged deal works for both.' },
         ],
         answer: 1,
       },
@@ -68,8 +68,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A raise from ₦420,000 to ₦480,000 is how much a year, in naira? (12 months)',
-        answers: ['720000', '720,000'],
+        prompt: 'A raise from $4,200 to $4,800 is how much a year, in dollars? (12 months)',
+        answers: ['7200', '7,200'],
         placeholder: 'A number',
       },
       {
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the vague phrase to the clear version.',
         pairs: [
           ['"Soon"', 'On 1 February'],
-          ['"More"', '₦480,000 a month'],
+          ['"More"', '$4,800 a month'],
           ['"If it goes well"', 'Two named goals done'],
         ],
       },
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At what time did Tobi reply "Matches my notes"? (Type like 4:30)',
-        answers: ['4:30', '4.30', '430', '4:30 pm', '4:30 p.m.'],
+        prompt: 'At what time did Toby reply "Matches my notes"? (Type like 4:30)',
+        answers: ['4:30', '4.30', '430', '4:30 pm', '4:30 p.m.', '4.3', '$4.30'],
         placeholder: 'A time',
       },
     ],

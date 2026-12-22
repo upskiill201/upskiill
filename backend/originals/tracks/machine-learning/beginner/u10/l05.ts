@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Why does the forest need random_state?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'The draws and feature choices are random. Fixing random_state means we all get the same forest, so results can be checked.' },
           { text: 'It makes it more accurate.', why: 'It makes it repeatable.' },

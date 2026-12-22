@@ -7,7 +7,7 @@ const T = LR_FIT + 't = test.assign(p=model.predict_proba(test[feats])[:, 1])\n'
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Version 0.6',
-  summary: 'The rule is written, the comparison is done, the explanation is ready. Halima opens week 12 once for the chosen model and writes version 0.6 in the notebook. Six steps, start to finish.',
+  summary: 'The rule is written, the comparison is done, the explanation is ready. Yasmin opens week 12 once for the chosen model and writes version 0.6 in the notebook. Six steps, start to finish.',
   minutes: 12,
   outcomes: [
     'Run the full honest classifier workflow end to end',
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'The tree only got 11 on week 12. Lucky we didn\'t pick it, eh?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, we were clever.', why: 'Knowing it afterwards isn\'t evidence for the choice.' },
           { text: 'One point on one week is mostly luck. We picked by the rule, not by week 12. If the tree had got 13, we\'d still ship logistic regression.' },
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Model cards',
-    summary: 'Many teams publish a short "model card" for each version: what it does, the data, how it was tested, the results and its limits. Halima\'s notebook line is a tiny one.',
+    summary: 'Many teams publish a short "model card" for each version: what it does, the data, how it was tested, the results and its limits. Yasmin\'s notebook line is a tiny one.',
   },
   notes: 'v0.6 = LogisticRegression on weeks 1-11, four features: week 12 top 20 = 12, top 40 = 19. Depth-8 tree on week 12 top 20 = 11 (checked after the decision). v0.4 k-NN (k=15) top 20 = 12.',
 };

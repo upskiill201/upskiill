@@ -14,15 +14,15 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Start with the base.</strong> Must-haves first: food, transport, utilities, rent savings. Ada: about ₦200,000. These are non-negotiable, at their basic versions.</p>',
+      html: '<p><strong>Start with the base.</strong> Must-haves first: food, transport, utilities, rent savings. Ada: about $2,000. These are non-negotiable, at their basic versions.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Then your values, in order.</strong> Each gets a monthly amount:</p><ul><li><strong>Family:</strong> support ₦40,000 + family line ₦20,000.</li><li><strong>Growth:</strong> art class ₦15,000 + online course ₦10,000 + laptop fund ₦50,000.</li><li><strong>Adventure:</strong> next trip fund ₦30,000 + car goal ₦50,000.</li><li><strong>Connection:</strong> Friday dinners ₦32,000.</li><li><strong>Giving:</strong> church ₦20,000.</li></ul>',
+      html: '<p><strong>Then your values, in order.</strong> Each gets a monthly amount:</p><ul><li><strong>Family:</strong> support $400 + family line $200.</li><li><strong>Growth:</strong> art class $150 + online course $100 + laptop fund $500.</li><li><strong>Adventure:</strong> next trip fund $300 + car goal $500.</li><li><strong>Connection:</strong> Friday dinners $320.</li><li><strong>Giving:</strong> church $200.</li></ul>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Then security.</strong> Emergency fund ₦13,000 a month until it reaches three months of must-haves.</p><p><strong>Then the rest.</strong> Personal care, clothes, small fun: what\'s left, about ₦0 to spare. If it doesn\'t fit, the values at the bottom of the list shrink first, never the base.</p>',
+      html: '<p><strong>Then security.</strong> Emergency fund $130 a month until it reaches three months of must-haves.</p><p><strong>Then the rest.</strong> Personal care, clothes, small fun: what\'s left, about $0 to spare. If it doesn\'t fit, the values at the bottom of the list shrink first, never the base.</p>',
     },
     {
       kind: 'check',
@@ -47,14 +47,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Family: support ₦40,000 + family line ₦20,000. Total?',
-        answers: ['60000', '60,000', '₦60,000', '₦60000'],
+        prompt: 'Family: support $400 + family line $200. Total?',
+        answers: ['600', '$600'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Growth: art class ₦15,000 + course ₦10,000 + laptop fund ₦50,000. Total?',
-        answers: ['75000', '75,000', '₦75,000', '₦75000'],
+        prompt: 'Growth: art class $150 + course $100 + laptop fund $500. Total?',
+        answers: ['750', '$750'],
         placeholder: 'A number',
       },
       {
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         prompt: 'Lucía\'s best reply?',
         options: [
           { text: 'No reason; it\'s the same.', why: 'Values tell you what to protect.' },
-          { text: 'Because then every naira has a reason you care about. When something has to give, you already know what.' },
+          { text: 'Because then every dollar has a reason you care about. When something has to give, you already know what.' },
           { text: 'Categories are illegal.', why: 'Nonsense; values are just more useful.' },
         ],
         answer: 1,
@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Adventure: next trip ₦30,000 + car goal ₦50,000. Total?',
-        answers: ['80000', '80,000', '₦80,000', '₦80000'],
+        prompt: 'Adventure: next trip $300 + car goal $500. Total?',
+        answers: ['800', '$800'],
         placeholder: 'A number',
       },
       {
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'Percentages help too',
     summary: 'Some people set values as percentages of income ("family 12%, growth 15%") so the plan grows with each raise. That\'s the opposite of lifestyle creep: when income rises, your values get more, not your habits.',
   },
-  notes: 'Ada post-Mexico plan (fictional, ₦/month, total 480,000): base ~200,000; family 60,000; growth 75,000; adventure 80,000; connection 32,000; giving 20,000; emergency fund 13,000 → 480,000.',
+  notes: 'Ada post-Mexico plan (fictional, $/month, total 480,000): base ~200,000; family 60,000; growth 75,000; adventure 80,000; connection 32,000; giving 20,000; emergency fund 13,000 → 480,000.',
 };
 
 export default lesson;

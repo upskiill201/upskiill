@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Stronger baselines',
-    summary: 'A baseline can also be a simple rule, like Halima\'s sticky note from Chapter 1. Beating "everyone comes" is the minimum; beating the nurse\'s rule of thumb is the real test.',
+    summary: 'A baseline can also be a simple rule, like Yasmin\'s sticky note from Chapter 1. Beating "everyone comes" is the minimum; beating the nurse\'s rule of thumb is the real test.',
   },
   notes: 'DummyClassifier(most_frequent) fit on weeks 1-11: week 12 accuracy 0.815, predicts 0 no-shows. v0.6 accuracy 0.82.',
 };

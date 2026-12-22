@@ -3,11 +3,11 @@ import { LR_FIT } from './code';
 
 const T = LR_FIT + 't = test.assign(p=model.predict_proba(test[feats])[:, 1])\n';
 
-/** Chapter 6 · Lesson 16 — Bisi's call list: from chances to a morning's work. */
+/** Chapter 6 · Lesson 16 — Beth's call list: from chances to a morning's work. */
 const lesson: OriginalLesson = {
   key: 'l16',
-  title: 'Bisi\'s call list',
-  summary: 'Bisi has one morning and a phone. How many calls is enough? Ten calls reach 6 no-shows, twenty reach 12, forty reach 19. A story about turning chances into a list a real person can work through.',
+  title: 'Beth\'s call list',
+  summary: 'Beth has one morning and a phone. How many calls is enough? Ten calls reach 6 no-shows, twenty reach 12, forty reach 19. A story about turning chances into a list a real person can work through.',
   minutes: 12,
   outcomes: [
     'Turn predicted chances into a ranked call list',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'bisi', text: 'I get about two hours on Monday morning. Five minutes a call, with the ones who don\'t answer. That\'s twenty calls, maybe thirty if I skip tea.' },
         { speaker: 'halima', text: 'Then the threshold isn\'t really the question. The question is: who are your twenty?' },
-        { speaker: 'narrator', text: 'Halima sorts week 12 by the model\'s chance, highest first, and counts down the list.' },
+        { speaker: 'narrator', text: 'Yasmin sorts week 12 by the model\'s chance, highest first, and counts down the list.' },
         { speaker: 'halima', text: 'Ten calls reach 6 people who would have missed. Twenty reach 12. Thirty reach 15. Forty reach 19.' },
         { speaker: 'bisi', text: 'So the first ten are the richest. After that, every extra ten calls finds fewer.' },
         { speaker: 'halima', text: 'Exactly. And picking at random, twenty calls would reach about 4 of the 37 who missed.' },
@@ -38,11 +38,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Bisi\'s call list.',
+    scenario: 'Beth\'s call list.',
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Print how many no-shows Bisi\'s top 30 calls would reach',
+        prompt: 'Print how many no-shows Beth\'s top 30 calls would reach',
         starter: T,
         solution: T + 'print(t.nlargest(30, "p")["no_show"].sum())\n',
         hint: 't.nlargest(30, "p")["no_show"].sum()',
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why might Bisi prefer "top 20" over "everyone above 0.3"?',
+        prompt: 'Why might Beth prefer "top 20" over "everyone above 0.3"?',
         options: [
           { text: '0.3 is too low to be useful', why: 'It catches 22. The issue is that it flags 44, more than she can call.' },
           { text: 'Thresholds are wrong', why: 'Both are valid; it depends on the limit.' },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'Twenty calls and I still miss 25 people. Is it worth it?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'No, stop calling.', why: 'The list clearly helps.' },
           { text: 'Picking at random, twenty calls would reach about 4. The list reaches 12. It doesn\'t catch everyone, but it makes your morning three times as useful.' },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
         prompt: 'Going from 10 calls to 20 adds 6 no-shows. Going from 30 to 40 adds 4. Why fewer?',
         options: [
           { text: 'The list is sorted riskiest first, so each extra call is a bit less likely to be a no-show' },
-          { text: 'Bisi gets tired', why: 'This is about the list, not Bisi.' },
+          { text: 'Beth gets tired', why: 'This is about the list, not Beth.' },
           { text: 'The model breaks after 30', why: 'It\'s working as intended.' },
         ],
         answer: 0,
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Lift',
-    summary: 'Comparing a list\'s catch with what random picking would get is called lift. Bisi\'s top 20 catches 12 where random would get about 4: a lift of about 3. Marketing teams use the same idea to decide whom to contact.',
+    summary: 'Comparing a list\'s catch with what random picking would get is called lift. Beth\'s top 20 catches 12 where random would get about 4: a lift of about 3. Marketing teams use the same idea to decide whom to contact.',
   },
   notes: 'Week 12 LR ranked: top 10 -> 6, 20 -> 12, 30 -> 15, 40 -> 19 no-shows; 37 no-shows of 200; random 20 calls ~3.7. Top 20 misses 25.',
 };

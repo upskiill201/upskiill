@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Line check: the rollout note',
-  summary: 'Saturday, 9:30 a.m. Rollout is done. Before the dinner, Miracle sends the team a short note. Bisi prints it and sticks it next to the "MY CLINICS" column. Tap through to see the whole course in one note.',
+  summary: 'Saturday, 9:30 a.m. Rollout is done. Before the dinner, Miracle sends the team a short note. Beth prints it and sticks it next to the "MY CLINICS" column. Tap through to see the whole course in one note.',
   minutes: 11,
   outcomes: [
     'See the whole course in one short note',
@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Miracle to Clinic Success, Saturday 9:30 a.m.',
-      text: 'Eight weeks ago our motivation score was 2.1 and we had six broken headsets. This morning, 300 clinics are live. Nurse Adaeze says Ikorodu sent 400 results this week. Chidi kept 40 northern clinics online through power cuts nobody else could beat. Halima trained Kano in Hausa. Bisi\'s script took 7 clinics live in one day. Emmanuel went from 4 clinics a week to 16 in a day. You did this in normal hours. Monday morning is off. Friday\'s survey said 4.6 out of 5. Thank you.',
+      text: 'Eight weeks ago our motivation score was 2.1 and we had six broken headsets. This morning, 300 clinics are live. Nurse Adriana says Quincy sent 400 results this week. Cyrus kept 40 northern clinics online through power cuts nobody else could beat. Yasmin trained Iowa in Spanish. Beth\'s script took 7 clinics live in one day. Emmanuel went from 4 clinics a week to 16 in a day. You did this in normal hours. Monday morning is off. Friday\'s survey said 4.6 out of 5. Thank you.',
       hotspots: [
         { phrase: 'our motivation score was 2.1 and we had six broken headsets', note: 'Telling the story back: the ending means more when you remember the start.' },
         { phrase: 'This morning, 300 clinics are live.', note: 'The outcome goal, met. Clinics, not tickets.' },
-        { phrase: 'Ikorodu sent 400 results this week', note: 'Task significance: the people helped, at the very end of the work.' },
-        { phrase: 'Chidi kept 40 northern clinics online', note: 'Competence: the hard problem that kept him from leaving.' },
-        { phrase: 'Halima trained Kano in Hausa.', note: 'Belonging and self-efficacy: what made her different became her strength.' },
+        { phrase: 'Quincy sent 400 results this week', note: 'Task significance: the people helped, at the very end of the work.' },
+        { phrase: 'Cyrus kept 40 northern clinics online', note: 'Competence: the hard problem that kept him from leaving.' },
+        { phrase: 'Yasmin trained Iowa in Spanish.', note: 'Belonging and self-efficacy: what made her different became her strength.' },
         { phrase: 'Emmanuel went from 4 clinics a week to 16 in a day.', note: 'Growth, named. Theory Y, proved.' },
         { phrase: 'You did this in normal hours.', note: 'A hard week, run humanely. Proof it didn\'t need midnight.' },
         { phrase: 'Monday morning is off.', note: 'Rest after the peak: the effort was seen, and won\'t become the new normal.' },
@@ -38,10 +38,10 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did Bisi stick it next to "MY CLINICS"?',
+        prompt: 'Why did Beth stick it next to "MY CLINICS"?',
         options: [
           { text: 'It was short', why: 'Short helped. Specific mattered more.' },
-          { text: 'Folake told her to', why: 'She chose to.' },
+          { text: 'Freya told her to', why: 'She chose to.' },
           { text: 'It saw every person, specifically, and told the team\'s story' },
         ],
         answer: 2,
@@ -52,10 +52,10 @@ const lesson: OriginalLesson = {
         groups: ['Chapters 1 and 2', 'Chapter 3', 'Chapters 4 and 5'],
         items: [
           { text: 'Six broken headsets fixed', group: 0 },
-          { text: 'Chidi\'s hard problem', group: 1 },
+          { text: 'Cyrus\'s hard problem', group: 1 },
           { text: 'Normal hours, Monday off', group: 2 },
-          { text: 'Ikorodu\'s 400 results', group: 0 },
-          { text: 'Bisi\'s script, owned', group: 1 },
+          { text: 'Quincy\'s 400 results', group: 0 },
+          { text: 'Beth\'s script, owned', group: 1 },
           { text: 'Every person named', group: 2 },
         ],
       },
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         message: 'You put the power cuts in. Nobody\'s ever written down anything I did before.',
         prompt: 'Miracle\'s best reply?',
         options: [
-          { text: 'It deserved writing down. That fix is the reason 40 clinics are live. Thank you for staying, Chidi.' },
+          { text: 'It deserved writing down. That fix is the reason 40 clinics are live. Thank you for staying, Cyrus.' },
           { text: 'It was nothing.', why: 'It was everything. Don\'t shrink it.' },
           { text: 'Don\'t get a big head.', why: 'A toxin on a perfect day.' },
         ],
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         lines: [
           'This morning, 300 clinics are live.',
           'Great job, everyone!',
-          'Halima trained Kano in Hausa.',
+          'Yasmin trained Iowa in Spanish.',
         ],
         bug: 1,
         fix: 'Emmanuel went from 4 clinics a week to 16 in a day.',
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the line to the research.',
         pairs: [
-          ['"Ikorodu sent 400 results"', 'Grant: task significance'],
+          ['"Quincy sent 400 results"', 'Grant: task significance'],
           ['"4 a week to 16 in a day"', 'Bandura: mastery'],
           ['"Monday morning is off"', 'Peak-end: end well'],
         ],

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Preparation myths',
-  summary: 'Remi is sure that good negotiators just "read the room". Ngozi thinks you should never share anything. Ada sorts what\'s true from what\'s myth before Saturday.',
+  summary: 'Remi is sure that good negotiators just "read the room". Naomi thinks you should never share anything. Ada sorts what\'s true from what\'s myth before Saturday.',
   minutes: 11,
   outcomes: [
     'Avoid common preparation mistakes',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'You should keep your walk-away point to yourself.',
           isFact: true,
-          explain: 'Fact. If he knows your limit is ₦1,450,000, that\'s what he\'ll ask for. Share your interests; keep your walk-away private.',
+          explain: 'Fact. If he knows your limit is $14,500, that\'s what he\'ll ask for. Share your interests; keep your walk-away private.',
         },
         {
           text: 'Never share any information in a negotiation.',
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         groups: ['Share', 'Keep private'],
         items: [
           { text: '"I\'d like to stay."', group: 0 },
-          { text: '"My limit is ₦1,450,000."', group: 1 },
+          { text: '"My limit is $14,500."', group: 1 },
           { text: '"A stable budget matters to me."', group: 0 },
           { text: '"I\'d pay anything to avoid moving."', group: 1 },
         ],
@@ -122,17 +122,17 @@ const lesson: OriginalLesson = {
         lines: [
           'I\'d really like to stay here.',
           'A stable budget matters to me.',
-          'Honestly, I could go up to ₦1,450,000.',
+          'Honestly, I could go up to $14,500.',
           'Could we look at a two-year lease?',
         ],
         bug: 2,
         fix: 'Delete it: that\'s her walk-away.',
-        explanation: 'Now ₦1,450,000 becomes the deal.',
+        explanation: 'Now $14,500 becomes the deal.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada\'s walk-away is a secret. What is it, in naira a year?',
-        answers: ['1450000', '1,450,000'],
+        prompt: 'Ada\'s walk-away is a secret. What is it, in dollars a year?',
+        answers: ['14500', '14,500'],
         placeholder: 'A number',
       },
       {
@@ -150,7 +150,7 @@ const lesson: OriginalLesson = {
     title: 'Information in negotiation',
     summary: 'Research on negotiation shows that sharing priorities and asking questions helps both sides find better deals, while revealing your bottom line mostly helps the other side.',
   },
-  notes: 'Sharing interests vs reservation price: standard negotiation teaching (Thompson; Getting to Yes). Fictional walk-away ₦1,450,000.',
+  notes: 'Sharing interests vs reservation price: standard negotiation teaching (Thompson; Getting to Yes). Fictional walk-away $14,500.',
 };
 
 export default lesson;

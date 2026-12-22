@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'Which mistake hurts my clinic more?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'They\'re the same.', why: 'Their costs are very different.' },
           { text: 'A false negative: an empty chair with no warning. A false positive costs you a five-minute call to someone who was coming anyway.' },

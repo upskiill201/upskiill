@@ -16,16 +16,16 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Yes, yes, yes, yes',
       beats: [
-        { speaker: 'narrator', text: 'Monday. Ada\'s manager, Tobi, asks her to take on a second project. Same pay. She says "Of course!" in two seconds.' },
-        { speaker: 'narrator', text: 'Tuesday. Her landlord texts: rent goes from ₦1,200,000 to ₦1,500,000 a year. She replies "OK sir" in four minutes.' },
-        { speaker: 'narrator', text: 'Thursday. Mrs Okon, who runs a bakery, wants a logo. Ada says: "Pay whatever you think is fair."' },
-        { speaker: 'narrator', text: 'Friday. Her flatmate Ngozi asks her to cover the generator fuel this month. Ada says yes. Again.' },
+        { speaker: 'narrator', text: 'Monday. Ada\'s manager, Toby, asks her to take on a second project. Same pay. She says "Of course!" in two seconds.' },
+        { speaker: 'narrator', text: 'Tuesday. Her landlord texts: rent goes from $12,000 to $15,000 a year. She replies "OK sir" in four minutes.' },
+        { speaker: 'narrator', text: 'Thursday. Mrs Costa, who runs a bakery, wants a logo. Ada says: "Pay whatever you think is fair."' },
+        { speaker: 'narrator', text: 'Friday. Her flatmate Naomi asks her to cover the generator fuel this month. Ada says yes. Again.' },
         { speaker: 'lucia', text: 'Your work for us is excellent. Can I ask something? This week, did you ask for anything back?' },
         { speaker: 'ada', text: '...No. Asking feels so awkward. And what if they say no?' },
         { speaker: 'tey', text: 'Four negotiations, and Ada didn\'t notice any of them. This course: notice them, prepare, ask, find deals where both sides win, and close well.' },
       ],
       choice: {
-        prompt: 'Tobi messages again: "Can you also own the design system? It\'s a big job." What should Ada say?',
+        prompt: 'Toby messages again: "Can you also own the design system? It\'s a big job." What should Ada say?',
         options: [
           { text: '"I\'d like to. Can we talk about what comes off my plate, and about my role, at my review?"', outcome: 'Good. A yes with a question attached. She stays helpful and opens a conversation.', best: true },
           { text: '"Of course!"', outcome: 'A fifth free yes. Her work grows; nothing else does.' },
@@ -54,8 +54,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Rent went from ₦1,200,000 to ₦1,500,000 a year. How much more is that a year, in naira?',
-        answers: ['300000', '300,000'],
+        prompt: 'Rent went from $12,000 to $15,000 a year. How much more is that a year, in dollars?',
+        answers: ['3000', '3,000'],
         placeholder: 'A number',
       },
       {
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which of Ada\'s replies to Tobi gives everything away?',
+        prompt: 'Which of Ada\'s replies to Toby gives everything away?',
         lines: [
           'Thanks for trusting me with this.',
           'I\'d like to own the design system.',
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
     title: 'Everyday negotiation',
     summary: 'Getting to Yes (Fisher, Ury and Patton) starts from the idea that everyone negotiates every day: with family, landlords, bosses and clients. Seeing it is the first skill.',
   },
-  notes: 'Fictional storyline: Ada (Lagos, junior product designer), manager Tobi, landlord rent ₦1,200,000 → ₦1,500,000/yr, Mrs Okon (bakery), flatmate Ngozi. Everyday negotiation framing from Fisher, Ury & Patton, Getting to Yes (1981/2011).',
+  notes: 'Fictional storyline: Ada (Lagos, junior product designer), manager Tobi, landlord rent $12,000 → $15,000/yr, Mrs Okon (bakery), flatmate Naomi. Everyday negotiation framing from Fisher, Ury & Patton, Getting to Yes (1981/2011).',
 };
 
 export default lesson;

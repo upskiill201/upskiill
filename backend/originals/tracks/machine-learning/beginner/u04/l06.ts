@@ -1,11 +1,11 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 import { SETUP } from './code';
 
-/** Chapter 4 · Lesson 6 — Chidi's 97.5%: the leaky feature. */
+/** Chapter 4 · Lesson 6 — Cyrus's 97.5%: the leaky feature. */
 const lesson: OriginalLesson = {
   key: 'l06',
-  title: 'Chidi\'s 97.5%',
-  summary: 'Chidi adds one more column to the predictor and the score leaps from 82.5% to 97.5%. Folake wants to tell the board tonight. Miracle asks one question: when is that column filled in?',
+  title: 'Cyrus\'s 97.5%',
+  summary: 'Cyrus adds one more column to the predictor and the score leaps from 82.5% to 97.5%. Freya wants to tell the board tonight. Miracle asks one question: when is that column filled in?',
   minutes: 13,
   outcomes: [
     'Reproduce a score that is too good to be true',
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Chidi\'s jump',
+      title: 'Cyrus\'s jump',
       caption: 'Same predictor, one extra column.',
       code: SETUP + '\nfor cols in [feats, feats + ["confirmed_on_day"]]:\n    t = test.assign(risk=knn_risk(train, test, cols))\n    right = ((t["risk"] > 0.5).astype(int) == t["no_show"]).mean()\n    print(len(cols), "features:", right)\n',
       challenge: 'Try ["confirmed_on_day"] on its own. How much of the jump is that one column?',
@@ -85,10 +85,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: '97.5% is so much better. Can\'t we keep it?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, keep it.', why: 'It would fail every time it\'s actually used.' },
-          { text: 'It\'s only that good because the column is written after the patient arrives. The evening before, when Bisi calls, it\'s blank.' },
+          { text: 'It\'s only that good because the column is written after the patient arrives. The evening before, when Beth calls, it\'s blank.' },
           { text: 'Let\'s average it with the honest one.', why: 'Half a leak is still a leak.' },
         ],
         answer: 1,
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Chidi\'s feature list. Which feature isn\'t known when Bisi makes her calls?',
+        prompt: 'Cyrus\'s feature list. Which feature isn\'t known when Beth makes her calls?',
         language: 'python',
         lines: ['feats = ["wait_days", "distance_km"]', 'feats += ["previous_no_shows", "sms_reminder"]', 'feats += ["confirmed_on_day"]'],
         bug: 2,

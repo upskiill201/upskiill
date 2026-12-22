@@ -5,7 +5,7 @@ import { BASE } from './code';
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'A line through the points',
-  summary: 'Halima notices that clinics open longer get more bookings. Not exactly, but roughly. Roughly is enough to draw a line, and a line is a model: give it the hours, it gives you a number.',
+  summary: 'Yasmin notices that clinics open longer get more bookings. Not exactly, but roughly. Roughly is enough to draw a line, and a line is a model: give it the hours, it gives you a number.',
   minutes: 12,
   outcomes: [
     'See a rough straight-line pattern in data',
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. One question', body: 'Do clinics open longer get more bookings? Look at the training weeks (1 to 40).', code: 'train = cw[cw["week"] <= 40]\ntest = cw[cw["week"] > 40]', language: 'python' },
         { title: '2. Average by hours', body: 'Weeks open 32 hours averaged 17 bookings. 40 hours: about 27. 50 hours: 32. 55 hours: about 37. Rising, but not perfectly.', code: 'train.groupby("open_hours")["bookings"].mean()', language: 'python' },
-        { title: '3. Draw a line by eye', body: 'Halima pencils one in: every extra hour adds about 0.7 bookings, and the line is 3 below zero at 0 hours. bookings = 0.7 x hours - 3.' },
+        { title: '3. Draw a line by eye', body: 'Yasmin pencils one in: every extra hour adds about 0.7 bookings, and the line is 3 below zero at 0 hours. bookings = 0.7 x hours - 3.' },
         { title: '4. Use it', body: '50 hours: 0.7 x 50 - 3 = 32. 40 hours: 0.7 x 40 - 3 = 25.', code: 'def line(hours):\n    return 0.7 * hours - 3', language: 'python' },
         { title: '5. Compare', body: 'At 50 hours the real training average is 32.3; the line says 32. Close. At 40 hours: 26.7 real, 25 from the line. A bit low.' },
         { title: '6. That\'s a model', body: 'A line takes an input (hours) and gives a prediction (bookings). It will never be exactly right, but it captures the pattern. Next: how to measure "not exactly right".' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Halima\'s line',
+      title: 'Yasmin\'s line',
       caption: 'The line next to the real averages.',
       code: BASE + '\ndef line(hours):\n    return 0.7 * hours - 3\n\navg = train.groupby("open_hours")["bookings"].mean()\nfor hours in [32, 40, 50, 55]:\n    print(hours, "hours: real", round(avg[hours], 1), " line", round(line(hours), 1))\n',
       challenge: 'Try a slope of 0.8 and a start of -6. Better or worse?',
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'Your line is wrong at 40 hours: it says 25, the real average is 26.7.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Then lines are useless.', why: 'A slightly-off line is still far better than one number for everything.' },
           { text: 'Every line will be off somewhere. The question is how far off on average, and whether another line does better. Let\'s measure it.' },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Halima\'s line.',
+        prompt: 'Yasmin\'s line.',
         language: 'python',
         template: 'def line(hours):\n    return [[1]] * hours [[2]] 3',
         blanks: [['0.7'], ['-']],
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which weeks did Halima use to draw the line?',
+        prompt: 'Which weeks did Yasmin use to draw the line?',
         options: [
           { text: 'The training weeks, 1 to 40' },
           { text: 'All 52 weeks', why: 'Weeks 41 to 52 are kept for testing.' },

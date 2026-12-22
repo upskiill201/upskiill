@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Burnout isn\'t a personal failing',
-  summary: 'Bisi did 19 clinics this week. She also answered clinic messages at 11 p.m. four nights running. Folake suggests a "resilience workshop" for the team. Miracle isn\'t sure that\'s the fix. Myth or fact?',
+  summary: 'Beth did 19 clinics this week. She also answered clinic messages at 11 p.m. four nights running. Freya suggests a "resilience workshop" for the team. Miracle isn\'t sure that\'s the fix. Myth or fact?',
   minutes: 11,
   outcomes: [
     'Know what causes burnout at work',
@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       statements: [
         { text: 'Burnout is mainly caused by people not being resilient enough.', isFact: false, explain: 'Myth. Researchers like Christina Maslach, who has studied burnout for decades, point mainly to the job: too much work, too little control, too little recognition, unfairness, a poor community or values that clash. The World Health Organization also describes burnout as coming from chronic workplace stress that hasn\'t been well managed.' },
         { text: 'Burnout depends on the balance between job demands and job resources.', isFact: true, explain: 'Fact. In the job demands–resources model (Arnold Bakker and Evangelia Demerouti, 2007), high demands (workload, pressure) wear people down, while resources (support, autonomy, feedback, recognition) protect them. Too many demands and too few resources lead to burnout.' },
-        { text: 'A resilience workshop will fix a team that\'s overloaded.', isFact: false, explain: 'Myth, mostly. Coping skills can help a bit, but they don\'t remove the cause. Teaching Bisi to cope better with 11 p.m. messages is less useful than stopping 11 p.m. messages.' },
-        { text: 'Your best people are often the most at risk.', isFact: true, explain: 'Fact, broadly. The most capable and committed people tend to get given more, say yes more, and care more, so they can burn out first. Bisi\'s 19 clinics are a warning sign as much as a win.' },
+        { text: 'A resilience workshop will fix a team that\'s overloaded.', isFact: false, explain: 'Myth, mostly. Coping skills can help a bit, but they don\'t remove the cause. Teaching Beth to cope better with 11 p.m. messages is less useful than stopping 11 p.m. messages.' },
+        { text: 'Your best people are often the most at risk.', isFact: true, explain: 'Fact, broadly. The most capable and committed people tend to get given more, say yes more, and care more, so they can burn out first. Beth\'s 19 clinics are a warning sign as much as a win.' },
         { text: 'Resources like autonomy and recognition can protect people from high demands.', isFact: true, explain: 'Fact. That\'s why the earlier chapters matter: autonomy, feedback, recognition and support are resources, not extras. They help people handle demanding work.' },
       ],
     },
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Great idea, that\'ll fix it.', why: 'It treats the symptom, not the cause.' },
           { text: 'Workshops are useless.', why: 'Too strong. Lead with the real fix.' },
-          { text: 'Happy to, if they want it. But the bigger fix is workload: Bisi did 19 clinics and 11 p.m. messages. Can we set out-of-hours rules first?' },
+          { text: 'Happy to, if they want it. But the bigger fix is workload: Beth did 19 clinics and 11 p.m. messages. Can we set out-of-hours rules first?' },
         ],
         answer: 2,
       },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is Bisi\'s 19-clinic week a warning sign?',
+        prompt: 'Why is Beth\'s 19-clinic week a warning sign?',
         options: [
           { text: 'The most committed people often get given more and burn out first' },
           { text: 'She\'s showing off', why: 'She\'s committed.' },
@@ -94,11 +94,11 @@ const lesson: OriginalLesson = {
         prompt: 'Miracle\'s workload plan. Which line treats the symptom, not the cause?',
         lines: [
           'Clinic messages after 8 p.m. go to an on-call rota.',
-          'Teach Bisi breathing exercises for late-night stress.',
+          'Teach Beth breathing exercises for late-night stress.',
           'No one carries more than 15 clinics a week.',
         ],
         bug: 1,
-        fix: 'Spread Bisi\'s clinics so her load matches everyone\'s.',
+        fix: 'Spread Beth\'s clinics so her load matches everyone\'s.',
         explanation: 'Breathing exercises help with stress. They don\'t stop the 11 p.m. messages.',
       },
       {

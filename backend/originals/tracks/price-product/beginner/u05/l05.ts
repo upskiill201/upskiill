@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Month end',
       beats: [
-        { speaker: 'narrator', text: '30 November. The new prices have run for a month. Joseph uses Saver. Bih has her 8 bags every Saturday.' },
+        { speaker: 'narrator', text: '30 November. The new prices have run for a month. Joseph uses Saver. Bea has her 8 bags every Saturday.' },
         { speaker: 'david', text: 'Now the real question: did it work? I\'ve got the numbers.' },
       ],
     },
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A supplier cuts their rate from 2,000 to 1,900 for guaranteed weekly orders of 10. What do you save each week, in FCFA?',
-        answers: ['1000', '1,000'],
+        prompt: 'A supplier cuts their rate from 20 to 19 for guaranteed weekly orders of 10. What do you save each week, in dollars?',
+        answers: ['10'],
         placeholder: 'A number',
       },
       {
@@ -60,12 +60,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'A student wants to pay 1,500 because her friend got 1,500 last month.',
+        message: 'A student wants to pay 15 because her friend got 15 last month.',
         prompt: "Miracle's best reply?",
         options: [
-          { text: 'Give her 1,500 too.', why: 'Then every customer has a different price.' },
+          { text: 'Give her 15 too.', why: 'Then every customer has a different price.' },
           { text: 'Tell her the friend is lying.', why: 'The friend was right about last month.' },
-          { text: 'Last month\'s price changed for everyone, with notice. If money\'s tight, Saver is 1,400. Same rules for all.' },
+          { text: 'Last month\'s price changed for everyone, with notice. If money\'s tight, Saver is 14. Same rules for all.' },
         ],
         answer: 2,
       },
@@ -81,18 +81,18 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of this reply to an objection is the discount reflex?',
         lines: [
           'Thanks, fair question.',
-          'Compared with the stand, it\'s 600 less and comes to you.',
-          'But fine, take it for 1,300.',
-          'Saver is 1,400 if you pass the stand.',
+          'Compared with the stand, it\'s 6 less and comes to you.',
+          'But fine, take it for 13.',
+          'Saver is 14 if you pass the stand.',
         ],
         bug: 2,
         fix: 'Delete it: offer Saver, not a below-Saver discount.',
-        explanation: '1,300 is below every option, and barely above cost.',
+        explanation: '13 is below every option, and barely above cost.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A hill student books Saver. Saver is dropped at the stand, so is there a hill fee? Type the total in FCFA.',
-        answers: ['1400', '1,400'],
+        prompt: 'A hill student books Saver. Saver is dropped at the stand, so is there a hill fee? Type the total in dollars.',
+        answers: ['14'],
         placeholder: 'A number',
       },
       {
@@ -102,10 +102,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Bih accept 1,050 instead of 1,100?',
+        prompt: 'Why did Bea accept $10.50 instead of 11?',
         options: [
           { text: 'Clinton threatened her', why: 'It was a fair trade.' },
-          { text: 'Guaranteed bags and same-day payment are worth more to her than 50 a bag' },
+          { text: 'Guaranteed bags and same-day payment are worth more to her than $0.50 a bag' },
           { text: 'She had no choice', why: 'She chose the steadier deal.' },
         ],
         answer: 1,

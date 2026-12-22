@@ -15,8 +15,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Check 1: estimate. 11 people, about 30000 each: roughly 330000. If the program says 33000 or 3300000, something\'s wrong before you even look at the code.', replies: ['Check 2?'] },
-        { tey: 'Work backwards. If each of 7 people gets 47142 with 6 left over, then 47142 * 7 + 6 must give the pot. Reverse the sum and see if you get back where you started.', replies: ['And check 3?'] },
+        { tey: 'Check 1: estimate. 11 people, about 300 each: roughly 3300. If the program says 330 or 33000, something\'s wrong before you even look at the code.', replies: ['Check 2?'] },
+        { tey: 'Work backwards. If each of 7 people gets 471 with 3 left over, then 471 * 7 + 3 must give the pot. Reverse the sum and see if you get back where you started.', replies: ['And check 3?'] },
         { tey: 'Let Python say it: print(each * 7 + left == pot). If it prints True, the pieces add up. == compares and gives True or False.', replies: ['Why bother if it runs?'] },
         { tey: 'Because "it runs" only means there was no error. Last lesson\'s five bugs all ran. A check that prints True is evidence.' },
       ],
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Three checks on the payout',
       caption: 'Run it. Every check should print True.',
-      code: 'pot_kobo = 33000000\npeople = 7\neach_kobo = pot_kobo // people\nleft_kobo = pot_kobo % people\n\n# 1. Estimate: about 47,000 naira each?\nprint(40000 < each_kobo // 100 < 50000)\n# 2 and 3. Work backwards, let Python check\nprint(each_kobo * people + left_kobo == pot_kobo)\n',
+      code: 'pot_cents = 330000\npeople = 7\neach_cents = pot_cents // people\nleft_cents = pot_cents % people\n\n# 1. Estimate: about 470 dollars each?\nprint(400 < each_cents // 100 < 500)\n# 2 and 3. Work backwards, let Python check\nprint(each_cents * people + left_cents == pot_cents)\n',
       challenge: 'Break it on purpose: change // to /. What does the check print now?',
     },
   ],
@@ -34,10 +34,10 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: '11 members pay ₦30,000. The program says the pot is ₦33,000. What\'s your first reaction?',
+        prompt: '11 members pay $300. The program says the pot is $330. What\'s your first reaction?',
         options: [
           { text: 'Fine, the program ran', why: 'Running isn\'t the same as being right.' },
-          { text: 'Wrong: the estimate is about ₦330,000, ten times more' },
+          { text: 'Wrong: the estimate is about $3,300, ten times more' },
           { text: 'The members must have paid less', why: 'Check the code before blaming people.' },
         ],
         answer: 1,
@@ -45,8 +45,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Check the seven-way split works backwards: print each * 7 + left == pot',
-        starter: 'pot = 330000\neach = pot // 7\nleft = pot % 7\n',
-        solution: 'pot = 330000\neach = pot // 7\nleft = pot % 7\nprint(each * 7 + left == pot)\n',
+        starter: 'pot = 3300\neach = pot // 7\nleft = pot % 7\n',
+        solution: 'pot = 3300\neach = pot // 7\nleft = pot % 7\nprint(each * 7 + left == pot)\n',
         hint: 'print(each * 7 + left == pot)',
         checks: [
           { message: 'Print True', outputEquals: 'True' },
@@ -57,11 +57,11 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print(11 * 30000 == 330000)',
+        code: 'print(11 * 300 == 3300)',
         language: 'python',
         options: [
-          { text: '330000', why: '== compares and gives True or False.' },
-          { text: 'False', why: '11 * 30000 is 330000.' },
+          { text: '3300', why: '== compares and gives True or False.' },
+          { text: 'False', why: '11 * 300 is 3300.' },
           { text: 'True' },
         ],
         answer: 2,
@@ -77,10 +77,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Check the payout: shares + late fees - bank fee == 33295000',
-        starter: 'shares_kobo = 33000000\nlate_fees_kobo = 300000\nBANK_FEE_KOBO = 5000\npayout_kobo = shares_kobo + late_fees_kobo - BANK_FEE_KOBO\n',
-        solution: 'shares_kobo = 33000000\nlate_fees_kobo = 300000\nBANK_FEE_KOBO = 5000\npayout_kobo = shares_kobo + late_fees_kobo - BANK_FEE_KOBO\nprint(payout_kobo == 33295000)\n',
-        hint: 'print(payout_kobo == 33295000)',
+        prompt: 'Check the payout: shares + late fees - bank fee == 332500',
+        starter: 'shares_cents = 330000\nlate_fees_cents = 3000\nBANK_FEE_CENTS = 500\npayout_cents = shares_cents + late_fees_cents - BANK_FEE_CENTS\n',
+        solution: 'shares_cents = 330000\nlate_fees_cents = 3000\nBANK_FEE_CENTS = 500\npayout_cents = shares_cents + late_fees_cents - BANK_FEE_CENTS\nprint(payout_cents == 332500)\n',
+        hint: 'print(payout_cents == 332500)',
         checks: [{ message: 'Print True', outputEquals: 'True' }],
       },
       {
@@ -88,19 +88,19 @@ const lesson: OriginalLesson = {
         prompt: 'True or False?',
         groups: ['True', 'False'],
         items: [
-          { text: '47142 * 7 + 6 == 330000', group: 0 },
-          { text: '330000 / 7 == 47142', group: 1 },
+          { text: '471 * 7 + 3 == 3300', group: 0 },
+          { text: '3300 / 7 == 471', group: 1 },
           { text: '0.1 + 0.2 == 0.3', group: 1 },
-          { text: '3000000 // 100 == 30000', group: 0 },
+          { text: '30000 // 100 == 300', group: 0 },
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Which check uses = instead of ==?',
         language: 'python',
-        lines: ['print(each * 7 + left == pot)', 'print(payout = 33295000)', 'print(11 * 30000 == 330000)'],
+        lines: ['print(each * 7 + left == pot)', 'print(payout = 332500)', 'print(11 * 300 == 3300)'],
         bug: 1,
-        fix: 'print(payout == 33295000)',
+        fix: 'print(payout == 332500)',
         explanation: '= stores; == compares. Inside print() a single = is an error here.',
       },
       {
@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
     title: 'assert',
     summary: 'In Chapter 10, Ada uses assert to make a failing check stop the program: assert each * 7 + left == pot.',
   },
-  notes: 'Comparison == returns bool (Python Language Reference §6.10). Chained comparison 40000 < x < 50000 is valid Python. 47142 * 7 + 6 = 330000; 330000 / 7 != 47142; 10 // 3 * 3 + 10 % 3 = 9 + 1 = 10. print(payout = 33295000) raises TypeError (unexpected keyword argument).',
+  notes: 'Comparison == returns bool (Python Language Reference §6.10). Chained comparison 40000 < x < 50000 is valid Python. 47142 * 7 + 3 = 330000; 330000 / 7 != 47142; 10 // 3 * 3 + 10 % 3 = 9 + 1 = 10. print(payout = 33295000) raises TypeError (unexpected keyword argument).',
 };
 
 export default lesson;

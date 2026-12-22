@@ -7,7 +7,7 @@ const BASE = IMPORTS + DATA;
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Importance isn\'t cause',
-  summary: 'Folake wants to move patients closer to clinics because distance is "important". Five beliefs about what importance can and can\'t tell you, tested against the data.',
+  summary: 'Freya wants to move patients closer to clinics because distance is "important". Five beliefs about what importance can and can\'t tell you, tested against the data.',
   minutes: 12,
   outcomes: [
     'Separate "helps predict" from "causes"',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
         {
           text: 'A highly important feature causes the outcome.',
           isFact: false,
-          explain: 'Myth. Importance means "helps this model guess". Distance helps partly because it stands in for being at Gumel, the rural clinic: all bookings over 18 km are Gumel\'s.',
+          explain: 'Myth. Importance means "helps this model guess". Distance helps partly because it stands in for being at Dover, the rural clinic: all bookings over 18 km are Dover\'s.',
         },
         {
           text: 'A feature can help predict without causing anything.',
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Distance or Gumel?',
+      title: 'Distance or Dover?',
       caption: 'Who has the long distances?',
       code: BASE + '\nfar = df[df["distance_km"] > 18]\nprint("Bookings over 18 km:", len(far))\nprint(far["clinic"].value_counts())\nprint(df.groupby("sms_reminder")["no_show"].mean().round(3))\n',
       challenge: 'Is distance still linked to no-shows within the city clinics alone?',
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Distance is the only cause', why: 'It stands in for several things.' },
           { text: 'A bug', why: 'It\'s a real, mixed-up signal.' },
-          { text: 'It also tells the model "this is Gumel", with its buses, roads and fewer reminders' },
+          { text: 'It also tells the model "this is Dover", with its buses, roads and fewer reminders' },
         ],
         answer: 2,
       },
@@ -97,9 +97,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Distance is important. Let\'s move patients to closer clinics!',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
-          { text: 'The chart can\'t tell us that would work: distance partly stands for Gumel itself. If we want to know, we\'d test a change on some patients and compare.' },
+          { text: 'The chart can\'t tell us that would work: distance partly stands for Dover itself. If we want to know, we\'d test a change on some patients and compare.' },
           { text: 'Great idea.', why: 'Importance isn\'t cause.' },
           { text: 'Distance doesn\'t matter.', why: 'It helps predict; the question is why.' },
         ],
@@ -127,12 +127,12 @@ const lesson: OriginalLesson = {
         lines: ['Past misses help the forest most.', 'Patients with reminders miss less often.', 'So reminders cut no-shows in half.'],
         bug: 2,
         fix: 'So reminders might help; a fair test would show how much.',
-        explanation: 'Who gets reminders isn\'t random: Gumel gets fewer.',
+        explanation: 'Who gets reminders isn\'t random: Dover gets fewer.',
       },
       {
         kind: 'typeAnswer',
         prompt: 'All bookings over 18 km come from which clinic?',
-        answers: ['Gumel', 'gumel'],
+        answers: ['Dover', 'dover'],
         placeholder: 'A clinic',
       },
       {

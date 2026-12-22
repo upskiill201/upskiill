@@ -22,17 +22,17 @@ import l20 from './l20';
 
 /**
  * Chapter 4 — Fair tests. Memorising vs learning, train and test sets,
- * random splits, never peeking, Chidi's leaky 97.5%, data leakage, the column
+ * random splits, never peeking, Cyrus's leaky 97.5%, data leakage, the column
  * round, splitting by time, duplicates, a validation set, seeds, honest
  * reports, the leak check, common mistakes, the board slide, and v0.4 (same
- * predictions, an honest process). Challenge: Chidi's rain. Cliffhanger:
- * Folake asks how many patients each clinic will get next week (Chapter 5).
+ * predictions, an honest process). Challenge: Cyrus's rain. Cliffhanger:
+ * Freya asks how many patients each clinic will get next week (Chapter 5).
  */
 const unit: OriginalUnit = {
   key: 'u04',
   title: 'Fair tests',
   marker: 'v0.4',
-  story: 'Chidi\'s predictor scores 97.5%. Miracle doesn\'t celebrate: she asks when one column gets filled in.',
+  story: 'Cyrus\'s predictor scores 97.5%. Miracle doesn\'t celebrate: she asks when one column gets filled in.',
   goal: 'Split data into train and test sets, catch leakage, and report a score honestly.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>What a regular is worth.</strong> A typical regular books about 8 Standard bags a semester. At 675 margin each, that\'s about <strong>5,400 FCFA</strong> of margin. A deal that turns a new student into a regular can be worth a lot.</p><p><strong>1. A free first bag.</strong> Costs Clinton the full 1,125 FCFA. Generous, but it attracts people who only want the free one. Expensive way to find regulars.</p><p><strong>2. Half price first bag (900 FCFA).</strong> Costs 225 below cost. Cheaper than free, and people still pay something, so they\'re more serious.</p><p><strong>3. Bring a friend.</strong> When a regular brings a new customer, each gets 300 off their next bag. Cost: 600 for a new customer who already trusts WashDay, because a friend recommended it. If even one in nine referred friends becomes a regular, it pays back (9 × 600 = 5,400).</p><p><strong>4. Slow-week Saver.</strong> In dry weeks, demand drops. A Saver at 1,200 still earns 75 a bag and keeps Mama Rose and Bih busy.</p><p>A good deal has a reason, a limit, and a cost you\'ve worked out.</p>',
+      html: '<p><strong>What a regular is worth.</strong> A typical regular books about 8 Standard bags a semester. At $6.75 margin each, that\'s about <strong>$54</strong> of margin. A deal that turns a new student into a regular can be worth a lot.</p><p><strong>1. A free first bag.</strong> Costs Clinton the full $11.25. Generous, but it attracts people who only want the free one. Expensive way to find regulars.</p><p><strong>2. Half price first bag ($9).</strong> Costs $2.25 below cost. Cheaper than free, and people still pay something, so they\'re more serious.</p><p><strong>3. Bring a friend.</strong> When a regular brings a new customer, each gets 3 off their next bag. Cost: 6 for a new customer who already trusts WashDay, because a friend recommended it. If even one in nine referred friends becomes a regular, it pays back (9 × 6 = 54).</p><p><strong>4. Slow-week Saver.</strong> In dry weeks, demand drops. A Saver at 12 still earns 75 a bag and keeps Mama Rose and Bea busy.</p><p>A good deal has a reason, a limit, and a cost you\'ve worked out.</p>',
     },
     {
       kind: 'callout',
@@ -27,17 +27,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'A regular books 8 Standard bags a semester at 675 margin. What are they worth, in FCFA?',
-        answers: ['5400', '5,400'],
+        prompt: 'A regular books 8 Standard bags a semester at $6.75 margin. What are they worth, in dollars?',
+        answers: ['54'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
         prompt: 'What does a free first bag cost Clinton?',
         options: [
-          { text: 'The full cost: 1,125 FCFA' },
+          { text: 'The full cost: $11.25' },
           { text: 'Nothing', why: 'He still pays Mama Rose and the rest.' },
-          { text: '675 FCFA', why: 'That\'s the margin he gives up on a paid bag; a free bag costs the whole 1,125.' },
+          { text: '$6.75', why: 'That\'s the margin he gives up on a paid bag; a free bag costs the whole $11.25.' },
         ],
         answer: 0,
       },
@@ -45,10 +45,10 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the deal to its cost to Clinton.',
         pairs: [
-          ['Free first bag', '1,125'],
-          ['Half-price first bag (900)', '225 below cost'],
-          ['Bring a friend (300 + 300)', '600 per new customer'],
-          ['Slow-week Saver at 1,200', 'Still earns 75'],
+          ['Free first bag', '$11.25'],
+          ['Half-price first bag (9)', '$2.25 below cost'],
+          ['Bring a friend (3 + 3)', '6 per new customer'],
+          ['Slow-week Saver at 12', 'Still earns 75'],
         ],
       },
       {
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
         prompt: 'A deal with a reason, or just a giveaway?',
         groups: ['Has a reason', 'Just a giveaway'],
         items: [
-          { text: 'Bring a friend, both save 300', group: 0 },
+          { text: 'Bring a friend, both save 3', group: 0 },
           { text: 'Everyone 20% off this month', group: 1 },
           { text: 'Cheaper Saver in dry weeks', group: 0 },
           { text: 'Free bags for anyone who asks', group: 1 },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, free is always best.', why: 'Free attracts bargain hunters.' },
           { text: 'Never do any deals.', why: 'Some deals pay for themselves.' },
-          { text: 'And many who only wanted the free one. Each costs 1,125. Bring-a-friend costs 600 and brings people who already trust you.' },
+          { text: 'And many who only wanted the free one. Each costs $11.25. Bring-a-friend costs 6 and brings people who already trust you.' },
         ],
         answer: 2,
       },
@@ -83,17 +83,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A Saver at 1,200 with a 1,125 cost. What margin is left, in FCFA?',
+        prompt: 'A Saver at 12 with a $11.25 cost. What margin is left, in dollars?',
         answers: ['75'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Bring-a-friend costs 600. How many referred friends can Clinton pay for with one regular\'s 5,400?',
+        prompt: 'Bring-a-friend costs 6. How many referred friends can Clinton pay for with one regular\'s 54?',
         options: [
-          { text: '5', why: '5,400 ÷ 600 = 9.' },
+          { text: '5', why: '54 ÷ 6 = 9.' },
           { text: '9' },
-          { text: '600', why: 'Divide 5,400 by 600.' },
+          { text: '6', why: 'Divide 54 by 6.' },
         ],
         answer: 1,
       },
@@ -101,19 +101,19 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Clinton\'s deals list loses money with no reason?',
         lines: [
-          'Bring a friend: both 300 off next bag.',
-          'Dry-week Saver: 1,200.',
-          'Exam week: Express at 1,000 for everyone.',
-          'Plan: 1,600 a bag for four bags a month.',
+          'Bring a friend: both 3 off next bag.',
+          'Dry-week Saver: 12.',
+          'Exam week: Express at 10 for everyone.',
+          'Plan: 16 a bag for four bags a month.',
         ],
         bug: 2,
         fix: 'Keep Express at its price; exam weeks are when it\'s most valued.',
-        explanation: '1,000 is far below Express\'s 1,425 cost, at its busiest time.',
+        explanation: '10 is far below Express\'s $14.25 cost, at its busiest time.',
       },
       {
         kind: 'orderLines',
         prompt: 'Order these first-bag deals from most costly to least.',
-        lines: ['Free first bag (costs 1,125)', 'Half-price first bag (225 below cost)', 'Bring a friend (300 off each, from a paid bag)'],
+        lines: ['Free first bag (costs $11.25)', 'Half-price first bag ($2.25 below cost)', 'Bring a friend (3 off each, from a paid bag)'],
       },
     ],
   },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
     title: 'Customer lifetime value',
     summary: 'What a customer is worth over all their purchases is called customer lifetime value. Comparing it with what it costs to win a customer is one of the most useful sums in business.',
   },
-  notes: 'Fictional: regular ≈ 8 Standard bags/semester × 675 = 5,400 FCFA margin; free bag costs 1,125; half price 900 (225 below cost); referral 300 + 300 = 600; dry-week Saver 1,200 (margin 75). Customer lifetime value is a standard marketing metric.',
+  notes: 'Fictional: regular ≈ 8 Standard bags/semester × 675 = $54 margin; free bag costs 1,125; half price 900 (225 below cost); referral 300 + 300 = 600; dry-week Saver 1,200 (margin 75). Customer lifetime value is a standard marketing metric.',
 };
 
 export default lesson;

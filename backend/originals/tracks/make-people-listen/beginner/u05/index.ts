@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: '"Will my family hear me?"',
   marker: 'Caller 5: Miracle',
-  story: 'Miracle wants to turn down a safe bank job for a startup in Lagos. Every time she brings it up, her parents stop listening.',
+  story: 'Miracle wants to turn down a safe bank job for a startup in Boston. Every time she brings it up, her parents stop listening.',
   goal: 'Be heard by people who love you and disagree with you: listen first, don\'t push, and find what you both want.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

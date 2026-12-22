@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So is v0.8 better than v0.7 or not?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Across all 11 learning weeks, yes: 185 minutes fewer lost, about 17 a week. Better in 6 weeks, worse in 4. Modest, but now it\'s evidence, not one week\'s luck.' },
           { text: 'No: they tied on week 12.', why: 'One week was too small to tell.' },

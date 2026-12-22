@@ -7,7 +7,7 @@ const FLAGS = 'flags = (tree.predict_proba(val[feats])[:, 1] >= 0.2).astype(int)
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'The sweet spot',
-  summary: 'Between the stump and Chidi\'s tree there\'s a depth that learns the most pattern and the least noise. On weeks 10 and 11 it\'s depth 6. Tap through the curve, and the catch hiding in it.',
+  summary: 'Between the stump and Cyrus\'s tree there\'s a depth that learns the most pattern and the least noise. On weeks 10 and 11 it\'s depth 6. Tap through the curve, and the catch hiding in it.',
   minutes: 12,
   outcomes: [
     'Find the best setting on validation',

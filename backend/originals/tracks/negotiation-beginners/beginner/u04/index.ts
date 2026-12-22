@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u04',
   title: 'Make the pie bigger',
   marker: 'Ask card v4',
-  story: 'Ada and Ngozi both claim the spare room, and the rent talk is heading for "meet in the middle". There\'s a better way.',
+  story: 'Ada and Naomi both claim the spare room, and the rent talk is heading for "meet in the middle". There\'s a better way.',
   goal: 'Find interests with open questions, trade issues you value differently, make several offers at once and use fair standards.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

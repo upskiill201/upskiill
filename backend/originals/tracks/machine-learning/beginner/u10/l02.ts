@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So the forest asks 100 small committees and takes the average?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'No, it picks the best tree.', why: 'It averages all of them.' },
           { text: 'Exactly. Each committee saw slightly different patients and different clues, so their mistakes differ and the average is steadier.' },

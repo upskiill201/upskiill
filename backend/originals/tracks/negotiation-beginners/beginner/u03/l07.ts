@@ -105,10 +105,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in Ada\'s review ask is the empty reason?',
         lines: [
-          'I\'d like to propose ₦480,000 a month.',
+          'I\'d like to propose $4,800 a month.',
           'Because my role now includes the design system.',
           'And because I just really want it.',
-          'Similar roles in Lagos pay ₦400,000 to ₦550,000.',
+          'Similar roles in Boston pay $4,000 to $5,500.',
         ],
         bug: 2,
         fix: 'Delete it.',

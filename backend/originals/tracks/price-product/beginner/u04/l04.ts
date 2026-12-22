@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       turns: [
         { tey: 'Four things help a price rise go well. First, notice: tell people two weeks before, not on the day.', replies: ['Second?'] },
         { tey: 'Reasons: say why, honestly. "We now pay two washers fairly so your bag is never turned away, and we\'ve added Saver for tighter budgets."', replies: ['Third?'] },
-        { tey: 'Thanks to regulars: keep them at 1,600 until the end of the month, or offer the Saturday Plan at 1,600 a bag. Loyal customers should feel the change last, not first.', replies: ['And fourth?'] },
+        { tey: 'Thanks to regulars: keep them at 16 until the end of the month, or offer the Saturday Plan at 16 a bag. Loyal customers should feel the change last, not first.', replies: ['And fourth?'] },
         { tey: 'Something better: make the service visibly better at the same time. Clinton adds a WhatsApp photo of each bag when it\'s collected, so nobody worries. A rise that comes with something new feels fair.' },
       ],
     },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Notice', '"From 1 November..."'],
           ['Reason', '"So your bag is never turned away"'],
-          ['Thanks', '"Regulars keep 1,600 until month end"'],
+          ['Thanks', '"Regulars keep 16 until month end"'],
           ['Something better', '"Photo of your bag on collection"'],
         ],
       },
@@ -87,11 +87,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A regular stays at 1,600 for one more month instead of 1,800. How much margin per bag does Clinton give up?',
+        prompt: 'A regular stays at 16 for one more month instead of 18. How much margin per bag does Clinton give up?',
         options: [
-          { text: '675 FCFA', why: 'He still earns 475; he gives up 200.' },
-          { text: 'Nothing', why: '1,800 − 1,600 = 200.' },
-          { text: '200 FCFA' },
+          { text: '$6.75', why: 'He still earns $4.75; he gives up 2.' },
+          { text: 'Nothing', why: '18 − 16 = 2.' },
+          { text: '$2' },
         ],
         answer: 2,
       },
@@ -99,10 +99,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Clinton\'s draft message should change?',
         lines: [
-          'From 1 November, Standard bags are 1,800.',
+          'From 1 November, Standard bags are 18.',
           'We now pay two washers fairly, so no bag is turned away.',
           'Prices may go up again any time without warning.',
-          'Regulars: you keep 1,600 until 30 November. Thank you!',
+          'Regulars: you keep 16 until 30 November. Thank you!',
         ],
         bug: 2,
         fix: 'Delete it: promise notice for any future change.',

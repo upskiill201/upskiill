@@ -7,7 +7,7 @@ const TREE2 = 'tree = DecisionTreeClassifier(max_depth=2, random_state=42)\ntree
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'How sure is each model?',
-  summary: 'Logistic regression gives almost every booking its own chance: 187 different values on week 12. The depth-2 tree gives only 4. That difference decides how good each one is at ranking Bisi\'s calls.',
+  summary: 'Logistic regression gives almost every booking its own chance: 187 different values on week 12. The depth-2 tree gives only 4. That difference decides how good each one is at ranking Beth\'s calls.',
   minutes: 12,
   outcomes: [
     'Explain where a tree\'s probabilities come from',
@@ -23,8 +23,8 @@ const lesson: OriginalLesson = {
         { title: '2. Logistic regression\'s chance', body: 'Every booking gets its own score and its own chance. On week 12: 187 different values, from 0.036 to 0.733.' },
         { title: '3. Why it matters for ranking', body: 'With only 4 values, many bookings tie. Which tied booking gets call 20? The tree can\'t say. Logistic regression can.' },
         { title: '4. The result', body: 'Top 20 on week 12: depth-2 tree 11, logistic regression 12. Finer chances, slightly better list.' },
-        { title: '5. The riskiest booking', body: 'Logistic regression\'s highest chance, 0.733, goes to A12323: Gumel, 4 past misses, 15 km, no reminder. She did miss.', code: 't.nlargest(1, "p")', language: 'python' },
-        { title: '6. Sense check', body: 'Look at the top booking and ask: would a nurse agree? Here, Halima would.' },
+        { title: '5. The riskiest booking', body: 'Logistic regression\'s highest chance, 0.733, goes to A12323: Dover, 4 past misses, 15 km, no reminder. She did miss.', code: 't.nlargest(1, "p")', language: 'python' },
+        { title: '6. Sense check', body: 'Look at the top booking and ask: would a nurse agree? Here, Yasmin would.' },
       ],
     },
     {
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'bisi',
         message: 'The tree says 0.711 for a lot of my patients. Who do I call first?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Call in alphabetical order.', why: 'That ignores risk.' },
           { text: 'The tree can\'t tell them apart: they all landed in the same leaf. Logistic regression ranks them, so use its order for ties.' },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which statement about the riskiest booking is wrong?',
-        lines: ['She is at Gumel.', 'She has 4 past misses and no reminder.', 'The model is 100% sure she\'ll miss.'],
+        lines: ['She is at Dover.', 'She has 4 past misses and no reminder.', 'The model is 100% sure she\'ll miss.'],
         bug: 2,
         fix: 'The model gives a 73% chance.',
         explanation: 'Even the riskiest booking is a chance, not a certainty.',

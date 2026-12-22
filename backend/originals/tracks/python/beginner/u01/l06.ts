@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: "Ada's code. Tap each part.",
-      text: 'print("Ada\'s ajo")   print(\'Pay day\')   print("5" + "5")   print(5 + 5)',
+      text: 'print("Ada\'s club")   print(\'Pay day\')   print("5" + "5")   print(5 + 5)',
       hotspots: [
-        { phrase: '"Ada\'s ajo"', note: 'Text in quotes is called a string. Double quotes here, because the text has an apostrophe in it.' },
+        { phrase: '"Ada\'s club"', note: 'Text in quotes is called a string. Double quotes here, because the text has an apostrophe in it.' },
         { phrase: "'Pay day'", note: "Single quotes work too. Python doesn't mind which, as long as the start and end match." },
         { phrase: '"5" + "5"', note: 'These are strings that happen to contain digits. Adding strings joins them: this prints 55.' },
         { phrase: '5 + 5', note: 'Real numbers, no quotes. Python adds them: this prints 10.' },
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>A piece of text in quotes is called a <strong>string</strong> (a string of characters). Three rules:</p><ol><li><strong>Single or double quotes</strong>, but the same at both ends: <code>"hi"</code> or <code>\'hi\'</code>, never <code>"hi\'</code>.</li><li><strong>Apostrophe inside? Use double quotes:</strong> <code>"Ada\'s ajo"</code>.</li><li><strong>No quotes means it isn\'t text.</strong> <code>print(Hello)</code> makes Python look for something <em>named</em> Hello, and fail.</li></ol>',
+      html: '<p>A piece of text in quotes is called a <strong>string</strong> (a string of characters). Three rules:</p><ol><li><strong>Single or double quotes</strong>, but the same at both ends: <code>"hi"</code> or <code>\'hi\'</code>, never <code>"hi\'</code>.</li><li><strong>Apostrophe inside? Use double quotes:</strong> <code>"Ada\'s club"</code>.</li><li><strong>No quotes means it isn\'t text.</strong> <code>print(Hello)</code> makes Python look for something <em>named</em> Hello, and fail.</li></ol>',
     },
     {
       kind: 'tryIt',
@@ -53,20 +53,20 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: "Print Ada's ajo (with the apostrophe)",
+        prompt: "Print Ada's club (with the apostrophe)",
         starter: '',
-        solution: 'print("Ada\'s ajo")\n',
+        solution: 'print("Ada\'s club")\n',
         hint: "Text with an apostrophe goes in double quotes: \"...'s...\"",
-        checks: [{ message: "Print Ada's ajo", outputIncludes: "Ada's ajo" }],
+        checks: [{ message: "Print Ada's club", outputIncludes: "Ada's club" }],
       },
       {
         kind: 'sortGroups',
         prompt: 'String or number?',
         groups: ['String (text)', 'Number'],
         items: [
-          { text: '"20000"', group: 0 },
-          { text: '20000', group: 1 },
-          { text: "'Tunde'", group: 0 },
+          { text: '"200"', group: 0 },
+          { text: '200', group: 1 },
+          { text: "'Timur'", group: 0 },
           { text: '3.5', group: 1 },
           { text: '"3.5"', group: 0 },
         ],
@@ -127,10 +127,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: "Build a line that prints Tunde's turn",
+        prompt: "Build a line that prints Timur's turn",
         language: 'python',
-        tiles: ['print(', '"Tunde\'s turn"', ')'],
-        distractors: ["'Tunde's turn'", 'Tunde'],
+        tiles: ['print(', '"Timur\'s turn"', ')'],
+        distractors: ["'Timur's turn'", 'Timur'],
       },
     ],
   },

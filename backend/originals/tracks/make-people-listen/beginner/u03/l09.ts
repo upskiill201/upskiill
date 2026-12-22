@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'David\'s notes card',
-      text: 'BREATHE. Look up. Headline: 214 students signed up to donate blood. PAUSE. Donor buddies: sign up with a friend. Slow. Story: Ama brought four friends. Number: about one in three donors came with a buddy. PAUSE. Ask: run it every term? Stop. No sorry.',
+      text: 'BREATHE. Look up. Headline: 214 students signed up to donate blood. PAUSE. Donor buddies: sign up with a friend. Slow. Story: Zoe brought four friends. Number: about one in three donors came with a buddy. PAUSE. Ask: run it every term? Stop. No sorry.',
       hotspots: [
         { phrase: 'BREATHE. Look up.', note: 'The first two words on the card are about delivery, not content. A full breath and eyes up before speaking.' },
         { phrase: 'Headline: 214 students signed up to donate blood.', note: 'The headline first. The best news of the project in one sentence.' },
         { phrase: 'PAUSE. Donor buddies: sign up with a friend. Slow.', note: 'The key idea, with a pause before it and a reminder to slow down. This is the moment that was stolen last time.' },
-        { phrase: 'Story: Ama brought four friends.', note: 'A story about one person. People remember stories (Chapter 2).' },
+        { phrase: 'Story: Zoe brought four friends.', note: 'A story about one person. People remember stories (Chapter 2).' },
         { phrase: 'about one in three donors came with a buddy', note: 'A number people can feel: rounded, "1 in X" (Chapter 2).' },
         { phrase: 'Ask: run it every term?', note: 'One clear next step for the professor.' },
         { phrase: 'Stop. No sorry.', note: 'The ending. No "that\'s it, I guess, sorry". Just stop and let it land.' },
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '214 students signed up', group: 0 },
           { text: 'PAUSE', group: 1 },
-          { text: 'Ama brought four friends', group: 0 },
+          { text: 'Zoe brought four friends', group: 0 },
           { text: 'Slow', group: 1 },
           { text: 'No sorry', group: 1 },
         ],
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put David\'s talk in order.',
-        lines: ['Breathe, look up', 'The headline: 214 students', 'The key idea: donor buddies', 'A story: Ama', 'A number: one in three', 'The ask, then stop'],
+        lines: ['Breathe, look up', 'The headline: 214 students', 'The key idea: donor buddies', 'A story: Zoe', 'A number: one in three', 'The ask, then stop'],
       },
       {
         kind: 'chatReply',
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     title: 'The index card test',
     summary: 'For your next talk or important conversation, fit all your notes on one small card. If they don\'t fit, you probably have too many points (remember: three, not twelve).',
   },
-  notes: 'Synthesis of Chapter 3 tools on a speaking-notes card, plus Chapter 2 callbacks (story, natural frequency). Keyword notes vs scripts is standard public-speaking advice. Ama is a named extra. Explore hotspot phrases appear verbatim in the text.',
+  notes: 'Synthesis of Chapter 3 tools on a speaking-notes card, plus Chapter 2 callbacks (story, natural frequency). Keyword notes vs scripts is standard public-speaking advice. Zoe is a named extra. Explore hotspot phrases appear verbatim in the text.',
 };
 
 export default lesson;

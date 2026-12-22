@@ -11,15 +11,15 @@ import l09 from './l09';
 import l10 from './l10';
 
 /**
- * Chapter 1 — Busy and broke. The 500-franc problem, what a price has to cover,
- * the cost of one bag (1,125 FCFA), margin vs markup, your time as a cost,
+ * Chapter 1 — Busy and broke. The 500-dollar problem, what a price has to cover,
+ * the cost of one bag ($11.25), margin vs markup, your time as a cost,
  * pricing myths, break-even, and price card v1. Challenge: the rainy-day hill
- * pickup that loses 825 FCFA. Outline: docs/originals/price-a-product-or-service-outline.md.
+ * pickup that loses $8.25. Outline: docs/originals/price-a-product-or-service-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u01',
   title: 'Busy and broke',
-  marker: '1,500, guessed',
+  marker: '15, guessed',
   story: 'WashDay is busy, but Clinton guessed his price. David adds up every cost of one bag, and some orders lose money.',
   goal: 'Work out the full cost of one sale, your margin, your hourly pay and your break-even.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],

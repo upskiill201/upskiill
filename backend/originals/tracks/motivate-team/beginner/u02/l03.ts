@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'What makes a job motivating',
-  summary: 'Chidi\'s job: answer the next ticket in the queue, any clinic, any problem, all day. He never sees a clinic from start to finish. Tey says there\'s a famous model that explains exactly why that\'s so draining. The cards.',
+  summary: 'Cyrus\'s job: answer the next ticket in the queue, any clinic, any problem, all day. He never sees a clinic from start to finish. Tey says there\'s a famous model that explains exactly why that\'s so draining. The cards.',
   minutes: 11,
   outcomes: [
     'Know the five parts of the job characteristics model',
@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 1: Skill variety</h3><p>Using different skills, not the same one all day. Chidi only does login problems. Variety would mix in training, troubleshooting and visits.</p><h3>Card 2: Task identity</h3><p>Doing a whole, visible piece of work from start to finish. \"Any ticket, any clinic\" has none. \"Your 12 clinics, from sign-up to going live\" has lots.</p><h3>Card 3: Task significance</h3><p>Knowing the work matters to other people. Mrs Lawal and her baby. Lesson 2's research.</p>",
+      html: "<h3>Card 1: Skill variety</h3><p>Using different skills, not the same one all day. Cyrus only does login problems. Variety would mix in training, troubleshooting and visits.</p><h3>Card 2: Task identity</h3><p>Doing a whole, visible piece of work from start to finish. \"Any ticket, any clinic\" has none. \"Your 12 clinics, from sign-up to going live\" has lots.</p><h3>Card 3: Task significance</h3><p>Knowing the work matters to other people. Mrs Lang and her baby. Lesson 2's research.</p>",
     },
     {
       kind: 'text',
-      html: "<h3>Card 4: Autonomy</h3><p>Some freedom in how and when you do the work. Chidi has a script and a queue. Could he choose how to onboard his own clinics?</p><h3>Card 5: Feedback from the job</h3><p>Seeing directly how well you're doing. A dashboard showing \"your clinics: 11 live, 1 stuck\" tells Chidi more than any review.</p><h3>Card 6: Small redesigns, big effects</h3><p>A review of hundreds of studies by Stephen Humphrey and colleagues (2007) found these job features were linked to more motivation and satisfaction. Miracle can't change Afiya. She can change how Clinic Success shares its work.</p>",
+      html: "<h3>Card 4: Autonomy</h3><p>Some freedom in how and when you do the work. Cyrus has a script and a queue. Could he choose how to onboard his own clinics?</p><h3>Card 5: Feedback from the job</h3><p>Seeing directly how well you're doing. A dashboard showing \"your clinics: 11 live, 1 stuck\" tells Cyrus more than any review.</p><h3>Card 6: Small redesigns, big effects</h3><p>A review of hundreds of studies by Stephen Humphrey and colleagues (2007) found these job features were linked to more motivation and satisfaction. Miracle can't change Afiya. She can change how Clinic Success shares its work.</p>",
     },
     {
       kind: 'check',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chidi\'s job, card by card.',
+    scenario: 'Cyrus\'s job, card by card.',
     items: [
       {
         kind: 'mcq',
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which features does "any ticket, any clinic, all day" lack most?',
         options: [
           { text: 'Task identity and feedback' },
-          { text: 'None; it\'s a great design', why: 'It\'s why Chidi is bored.' },
+          { text: 'None; it\'s a great design', why: 'It\'s why Cyrus is bored.' },
           { text: 'Only pay', why: 'Pay isn\'t in the model.' },
         ],
         answer: 0,
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Chidi\'s new job.',
+        prompt: 'Build Cyrus\'s new job.',
         tiles: ['Your', 'clinics,', 'start', 'to', 'finish.'],
         distractors: ['queue'],
       },

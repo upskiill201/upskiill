@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Top to bottom',
-      caption: "Ada's ajo, in three steps. Press Run and watch the order.",
+      caption: "Ada's club, in three steps. Press Run and watch the order.",
       code: 'print("1. Everyone pays in")\nprint("2. One person collects the pot")\nprint("3. Next month, someone else collects")\n',
       challenge: 'Swap the first two lines and run it again. The output order changes with them.',
     },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print the three ajo steps',
+        prompt: 'Print the three club steps',
         starter: '# Print these three lines, in this order:\n# Step 1: pay in\n# Step 2: wait your turn\n# Step 3: collect the pot\n',
         solution: 'print("Step 1: pay in")\nprint("Step 2: wait your turn")\nprint("Step 3: collect the pot")\n',
         hint: 'One print( ) per line, each with its text in quotes, in the right order.',
@@ -145,11 +145,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print Ada on one line, then Lagos on the next',
+        prompt: 'Print Ada on one line, then Boston on the next',
         starter: '',
-        solution: 'print("Ada")\nprint("Lagos")\n',
+        solution: 'print("Ada")\nprint("Boston")\n',
         hint: 'Two print( ) lines, one after the other.',
-        checks: [{ message: 'Print Ada, then Lagos on its own line', outputEquals: 'Ada\nLagos' }],
+        checks: [{ message: 'Print Ada, then Boston on its own line', outputEquals: 'Ada\nBoston' }],
       },
     ],
   },

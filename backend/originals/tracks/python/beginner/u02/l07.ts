@@ -4,29 +4,29 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Joining text',
-  summary: 'Ada wants the tracker to say "This month: Tunde" using a variable for the name. She tries + and gets "This month:Tunde". Spaces, it turns out, are her job.',
+  summary: 'Ada wants the tracker to say "This month: Timur" using a variable for the name. She tries + and gets "This month:Timur". Spaces, it turns out, are her job.',
   minutes: 11,
   outcomes: [
     'Join strings with +',
     'Add the spaces yourself',
-    'Know why "Pot: " + 200000 fails',
+    'Know why "Pot: " + 2000 fails',
   ],
   learn: [
     {
       kind: 'chat',
       turns: [
-        { tey: 'To join two strings, use +. "This month: " + "Tunde" gives "This month: Tunde". Joining text is called concatenation.', replies: ['Mine came out squashed'] },
+        { tey: 'To join two strings, use +. "This month: " + "Timur" gives "This month: Timur". Joining text is called concatenation.', replies: ['Mine came out squashed'] },
         { tey: '+ adds nothing in between. If you want a space, it has to be inside the quotes: "This month: " with a space before the closing quote.', replies: ['Can I join a variable?'] },
-        { tey: 'Yes, as long as it holds text. name = "Tunde" then "This month: " + name. Python looks inside the box and joins what it finds.', replies: ['What about the pot?'] },
-        { tey: '"Pot: " + 200000 is a TypeError: + can\'t join text to a number. You could write str(200000) to turn the number into text, but f-strings, next lesson, make all of this much easier.' },
+        { tey: 'Yes, as long as it holds text. name = "Timur" then "This month: " + name. Python looks inside the box and joins what it finds.', replies: ['What about the pot?'] },
+        { tey: '"Pot: " + 2000 is a TypeError: + can\'t join text to a number. You could write str(2000) to turn the number into text, but f-strings, next lesson, make all of this much easier.' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'Whose turn?',
       caption: 'Run it. Then delete the space after the colon and run it again.',
-      code: 'name = "Tunde"\nprint("This month: " + name)\nprint("Next: " + "Bisi")\n',
-      challenge: 'Make it print Thank you, Tunde! using + twice.',
+      code: 'name = "Timur"\nprint("This month: " + name)\nprint("Next: " + "Beth")\n',
+      challenge: 'Make it print Thank you, Timur! using + twice.',
     },
   ],
   apply: {
@@ -36,23 +36,23 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print("Ada" + "Tunde")',
+        code: 'print("Ada" + "Timur")',
         language: 'python',
         options: [
-          { text: 'Ada Tunde', why: '+ adds no space by itself.' },
+          { text: 'Ada Timur', why: '+ adds no space by itself.' },
           { text: 'An error', why: 'Joining two strings is fine.' },
-          { text: 'AdaTunde' },
+          { text: 'AdaTimur' },
         ],
         answer: 2,
       },
       {
         kind: 'writeCode',
-        prompt: 'Print This month: Tunde, joining text and the name variable with +',
-        starter: 'name = "Tunde"\n',
-        solution: 'name = "Tunde"\nprint("This month: " + name)\n',
+        prompt: 'Print This month: Timur, joining text and the name variable with +',
+        starter: 'name = "Timur"\n',
+        solution: 'name = "Timur"\nprint("This month: " + name)\n',
         hint: 'Put the space inside the quotes: "This month: " + name',
         checks: [
-          { message: 'Print This month: Tunde', outputEquals: 'This month: Tunde' },
+          { message: 'Print This month: Timur', outputEquals: 'This month: Timur' },
           { message: 'Join with +', codeIncludes: '+ name' },
         ],
       },
@@ -60,9 +60,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line causes a TypeError?',
         language: 'python',
-        lines: ['name = "Bisi"', 'print("Next: " + name)', 'print("Pot: " + 275000)'],
+        lines: ['name = "Beth"', 'print("Next: " + name)', 'print("Pot: " + 2750)'],
         bug: 2,
-        fix: 'print("Pot: " + str(275000))',
+        fix: 'print("Pot: " + str(2750))',
         explanation: '+ can\'t join text and a number. Turn the number into text first, or use an f-string (next lesson).',
       },
       {
@@ -75,18 +75,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print Thank you, Tunde! using + twice',
-        starter: 'name = "Tunde"\n',
-        solution: 'name = "Tunde"\nprint("Thank you, " + name + "!")\n',
+        prompt: 'Print Thank you, Timur! using + twice',
+        starter: 'name = "Timur"\n',
+        solution: 'name = "Timur"\nprint("Thank you, " + name + "!")\n',
         hint: '"Thank you, " + name + "!"',
         checks: [
-          { message: 'Print Thank you, Tunde!', outputEquals: 'Thank you, Tunde!' },
+          { message: 'Print Thank you, Timur!', outputEquals: 'Thank you, Timur!' },
           { message: 'Use the name variable', codeIncludes: 'name' },
         ],
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build a line that prints Next: Bisi',
+        prompt: 'Build a line that prints Next: Beth',
         language: 'python',
         tiles: ['print(', '"Next: "', '+', 'name', ')'],
         distractors: ['"name"', '-'],
@@ -96,8 +96,8 @@ const lesson: OriginalLesson = {
         prompt: 'Works, or TypeError?',
         groups: ['Works', 'TypeError'],
         items: [
-          { text: '"Ajo " + "v0.1"', group: 0 },
-          { text: '"Pot: " + 200000', group: 1 },
+          { text: '"Club " + "v0.1"', group: 0 },
+          { text: '"Pot: " + 2000', group: 1 },
           { text: '"Members: " + str(11)', group: 0 },
           { text: '11 + " members"', group: 1 },
         ],
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'My output says This month:Tunde. Where did the space go?',
+        message: 'My output says This month:Timur. Where did the space go?',
         prompt: "Arjun's best reply?",
         options: [
           { text: '+ never adds a space. Put one inside the quotes: "This month: ".' },
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'str() turns numbers into text',
-    summary: 'str(275000) gives "275000", which + can join. You\'ll use str() and int() properly in lesson 11.',
+    summary: 'str(2750) gives "2750", which + can join. You\'ll use str() and int() properly in lesson 11.',
   },
   notes: 'String concatenation with + (Python tutorial §3.1.2 Text). str + int raises TypeError: can only concatenate str (not "int") to str. str() converts to text (Built-in Functions: str).',
 };

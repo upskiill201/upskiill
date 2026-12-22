@@ -3,30 +3,30 @@ import { FEATS, KNN, LOAD } from './code';
 
 const PILES = 'train = df[df["week"] <= 9]\nval = df[df["week"].isin([10, 11])]\n';
 
-/** Chapter 4 · Lesson 20 — Chapter Challenge: Chidi's rain idea. Cliffhanger: Folake's easier question. */
+/** Chapter 4 · Lesson 20 — Chapter Challenge: Cyrus's rain idea. Cliffhanger: Freya's easier question. */
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: Predictor v0.4',
-  summary: 'Chidi has a new idea: add rain. It nudges the validation score up. Is it a better feature or a small leak? Use the whole chapter to decide. Then Folake brings a different question to the next meeting.',
+  summary: 'Cyrus has a new idea: add rain. It nudges the validation score up. Is it a better feature or a small leak? Use the whole chapter to decide. Then Freya brings a different question to the next meeting.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Test a new feature with an honest process', 'Decide whether a feature is fair to use'],
   learn: [
     {
       kind: 'story',
-      title: 'Chidi\'s rain',
+      title: 'Cyrus\'s rain',
       beats: [
         { speaker: 'chidi', text: 'Rain! Patients miss more when it rains. I added it: validation goes from 24 to 25 of 40. Honest process, no peeking.' },
         { speaker: 'halima', text: 'Good process. One question first: when does the clinic know it rained?' },
         { speaker: 'chidi', text: '...On the day.' },
-        { speaker: 'halima', text: 'And Bisi calls the evening before. The forecast would be fair. The real rain is a small leak.' },
-        { speaker: 'narrator', text: 'At the next meeting, Folake doesn\'t mention no-shows at all. "Before we predict who misses, I need something simpler for the board: how many patients will each clinic get next week? Yaba had 32 this week. What about next?"' },
-        { speaker: 'tey', text: 'That\'s Chapter 4: memorising vs learning, train and test sets, peeking, leaks, splitting by time, duplicates, validation, seeds and honest reports. Folake\'s question needs a number, not a yes or no. That\'s Chapter 5, and scikit-learn. First, Chidi\'s rain.' },
+        { speaker: 'halima', text: 'And Beth calls the evening before. The forecast would be fair. The real rain is a small leak.' },
+        { speaker: 'narrator', text: 'At the next meeting, Freya doesn\'t mention no-shows at all. "Before we predict who misses, I need something simpler for the board: how many patients will each clinic get next week? York had 32 this week. What about next?"' },
+        { speaker: 'tey', text: 'That\'s Chapter 4: memorising vs learning, train and test sets, peeking, leaks, splitting by time, duplicates, validation, seeds and honest reports. Freya\'s question needs a number, not a yes or no. That\'s Chapter 5, and scikit-learn. First, Cyrus\'s rain.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter 4 challenge: Chidi adds rain to v0.4. Decide, with an honest process, whether it stays.',
+    scenario: 'Chapter 4 challenge: Cyrus adds rain to v0.4. Decide, with an honest process, whether it stays.',
     items: [
       {
         kind: 'writeCode',
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Fair feature for Bisi\'s calls, or not?',
+        prompt: 'Fair feature for Beth\'s calls, or not?',
         groups: ['Fair', 'Not fair'],
         items: [
           { text: 'Tomorrow\'s rain forecast', group: 0 },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'The leak check says rain\'s gap is tiny. So it can\'t be a leak!',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Right, use it.', why: 'A small gap doesn\'t make a future column fair.' },
           { text: 'Rain is worse than confirmed_on_day.', why: 'Far smaller. It\'s still the same kind of problem.' },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each Chapter 4 idea to Chidi\'s rain.',
+        prompt: 'Match each Chapter 4 idea to Cyrus\'s rain.',
         pairs: [
           ['Validation set', 'Where 24 became 25'],
           ['The timing question', 'Rain is known on the day'],
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Chidi\'s write-up. Which line is the mistake?',
+        prompt: 'Cyrus\'s write-up. Which line is the mistake?',
         lines: ['Process: weeks 1-9 to learn, 10-11 to choose.', 'Rain lifts validation from 24 to 25.', 'So rain is safe: the process was honest.'],
         bug: 2,
         fix: 'Rain is only fair as a forecast: the real rain isn\'t known the evening before.',
@@ -117,13 +117,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Folake\'s new question: Yaba had how many bookings in week 12?',
+        prompt: 'Freya\'s new question: York had how many bookings in week 12?',
         answers: ['32', 'thirty-two'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: '"How many patients will Yaba get next week?" What kind of answer is that?',
+        prompt: '"How many patients will York get next week?" What kind of answer is that?',
         options: [
           { text: 'A yes or no', why: 'It\'s a count: 28, 32, 35...' },
           { text: 'A number, not a yes or no' },
@@ -134,10 +134,10 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Chidi\'s idea was good and his process was honest, and the feature still wasn\'t fair. What does that teach you about checking your own good ideas?',
+    prompt: 'Cyrus\'s idea was good and his process was honest, and the feature still wasn\'t fair. What does that teach you about checking your own good ideas?',
     starters: ['It teaches me...', 'Next time I\'ll...'],
   },
-  notes: 'Chapter 4 challenge. Validation (train weeks 1-9, val 10-11), k = 15, top 40: 4 features 24; + rain 25; + confirmed_on_day 39. Test week 12 top 20: + rain 12 (accuracy 0.835). Rain gap 0.043 (0.215 vs 0.172). Validation no-shows 86. Yaba week 12: 32 bookings (weeks 10, 11: 38, 31). Cliffhanger: Folake asks for next week\'s bookings per clinic -> Chapter 5 regression with scikit-learn.',
+  notes: 'Chapter 4 challenge. Validation (train weeks 1-9, val 10-11), k = 15, top 40: 4 features 24; + rain 25; + confirmed_on_day 39. Test week 12 top 20: + rain 12 (accuracy 0.835). Rain gap 0.043 (0.215 vs 0.172). Validation no-shows 86. Yaba week 12: 32 bookings (weeks 10, 11: 38, 31). Cliffhanger: Freya asks for next week\'s bookings per clinic -> Chapter 5 regression with scikit-learn.',
 };
 
 export default lesson;

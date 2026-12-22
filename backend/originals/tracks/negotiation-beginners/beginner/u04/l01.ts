@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The spare room',
-  summary: 'The flat\'s tiny spare room is suddenly free. Ada wants it as an office. Ngozi wants it for her fabric stock. "I want the room" against "I want the room". One of them has to lose... or do they?',
+  summary: 'The flat\'s tiny spare room is suddenly free. Ada wants it as an office. Naomi wants it for her fabric stock. "I want the room" against "I want the room". One of them has to lose... or do they?',
   minutes: 11,
   outcomes: [
     'See how two clashing demands can both be met',
@@ -16,20 +16,20 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Two claims, one room',
       beats: [
-        { speaker: 'narrator', text: 'The cousin who used the spare room has moved out. Ada and Ngozi both claim it on the same evening.' },
+        { speaker: 'narrator', text: 'The cousin who used the spare room has moved out. Ada and Naomi both claim it on the same evening.' },
         { speaker: 'ada', text: 'I need it as an office. I can\'t do Friday video calls in the living room.' },
-        { speaker: 'narrator', text: 'Ngozi sells ankara fabric online. Her rolls are stacked in her bedroom and getting dusty. She wants the room too.' },
+        { speaker: 'narrator', text: 'Naomi sells vintage fabric online. Her rolls are stacked in her bedroom and getting dusty. She wants the room too.' },
         { speaker: 'remi', text: 'So flip a coin? Or split the week?' },
         { speaker: 'ada', text: 'Wait. What do we each actually need from it? I need a quiet desk on Friday mornings.' },
-        { speaker: 'narrator', text: 'Ngozi needs dry shelves for the fabric, and a place to pack orders, usually in the evenings.' },
+        { speaker: 'narrator', text: 'Naomi needs dry shelves for the fabric, and a place to pack orders, usually in the evenings.' },
         { speaker: 'tey', text: 'This chapter: stop splitting, start trading. Find what each side really needs, and build a deal bigger than either demand.' },
       ],
       choice: {
         prompt: 'What could work for both of them?',
         options: [
-          { text: 'Shelves along one wall for Ngozi\'s fabric, a desk by the window for Ada, and Friday mornings kept quiet', outcome: 'Yes. Both needs fit in one room, because they need different things at different times.', best: true },
+          { text: 'Shelves along one wall for Naomi\'s fabric, a desk by the window for Ada, and Friday mornings kept quiet', outcome: 'Yes. Both needs fit in one room, because they need different things at different times.', best: true },
           { text: 'Flip a coin', outcome: 'Fair, but one of them loses completely, and both needs could have been met.' },
-          { text: 'Ada gets it Monday to Wednesday, Ngozi Thursday to Sunday', outcome: 'A split. Ngozi\'s fabric still has nowhere to live, and Ada loses Fridays.' },
+          { text: 'Ada gets it Monday to Wednesday, Naomi Thursday to Sunday', outcome: 'A split. Naomi\'s fabric still has nowhere to live, and Ada loses Fridays.' },
         ],
       },
     },
@@ -67,10 +67,10 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the need to the part of the deal.',
         pairs: [
-          ['Ngozi\'s fabric', 'Shelves on one wall'],
+          ['Naomi\'s fabric', 'Shelves on one wall'],
           ['Ada\'s calls', 'Desk by the window'],
           ['Quiet for calls', 'Friday mornings kept quiet'],
-          ['Packing orders', 'Evenings for Ngozi'],
+          ['Packing orders', 'Evenings for Naomi'],
         ],
       },
       {
@@ -94,9 +94,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What\'s wrong with "Ada Monday to Wednesday, Ngozi Thursday to Sunday"?',
+        prompt: 'What\'s wrong with "Ada Monday to Wednesday, Naomi Thursday to Sunday"?',
         options: [
-          { text: 'Nothing', why: 'Ngozi\'s fabric still has nowhere to live.' },
+          { text: 'Nothing', why: 'Naomi\'s fabric still has nowhere to live.' },
           { text: 'It splits the room without meeting either need' },
           { text: 'It\'s too generous', why: 'It\'s just a split, not a solution.' },
         ],
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line of Ada\'s first message to Ngozi starts a fight?',
+        prompt: 'Which line of Ada\'s first message to Naomi starts a fight?',
         lines: [
           'About the spare room.',
           'I need a quiet place for Friday calls.',
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
         ],
         bug: 2,
         fix: 'Delete it, and ask about her needs.',
-        explanation: 'It dismisses Ngozi\'s interest before hearing it.',
+        explanation: 'It dismisses Naomi\'s interest before hearing it.',
       },
       {
         kind: 'orderLines',
@@ -147,7 +147,7 @@ const lesson: OriginalLesson = {
     title: 'Integrative negotiation',
     summary: 'Researchers call deals that meet both sides\' interests "integrative", as opposed to "distributive" deals that just divide a fixed amount. Many negotiations that look fixed aren\'t.',
   },
-  notes: 'Fictional: spare room; Ngozi sells ankara fabric online. Integrative vs distributive negotiation: Walton & McKersie (1965), A Behavioral Theory of Labor Negotiations; Pruitt (1981).',
+  notes: 'Fictional: spare room; Naomi sells ankara fabric online. Integrative vs distributive negotiation: Walton & McKersie (1965), A Behavioral Theory of Labor Negotiations; Pruitt (1981).',
 };
 
 export default lesson;

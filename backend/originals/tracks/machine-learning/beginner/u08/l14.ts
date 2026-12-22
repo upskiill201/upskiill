@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
         {
           text: 'If a feature improves the score a lot, keep it.',
           isFact: false,
-          explain: 'Myth. confirmed_on_day cuts validation minutes from 1,245 to 480. It\'s filled in at the desk on the day: it\'s nearly the answer. In real use you won\'t have it when Bisi calls.',
+          explain: 'Myth. confirmed_on_day cuts validation minutes from 1,245 to 480. It\'s filled in at the desk on the day: it\'s nearly the answer. In real use you won\'t have it when Beth calls.',
         },
         {
           text: 'A feature is safe if it\'s known before the call is made.',
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'It\'s text', why: 'It\'s 0 or 1.' },
           { text: 'It\'s unfair', why: 'The problem is timing: it\'s a leak.' },
-          { text: 'It\'s filled in on the day, after Bisi\'s calls: in real use it doesn\'t exist yet' },
+          { text: 'It\'s filled in on the day, after Beth\'s calls: in real use it doesn\'t exist yet' },
         ],
         answer: 2,
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Age group predicts no-shows. Why not use it?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Age is illegal.', why: 'It\'s about fairness and evidence, not a blanket ban.' },
           { text: 'It didn\'t earn its place on validation, and even if it had, using age to decide who gets help needs a fairness check first. Chapter 12.' },

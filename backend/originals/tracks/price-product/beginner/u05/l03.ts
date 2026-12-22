@@ -15,8 +15,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: '"Mama Rose is cheaper." She isn\'t: 2,400 a basket you carry, against 1,800 to your door. Facts answer that one.', replies: ['"I can wash it myself."'] },
-        { tey: 'True, and free in money. So talk about time: "It\'s about three hours every Saturday. Is your Saturday worth 1,800?" Some will say no, and that\'s fine.', replies: ['"Why did it go up?"'] },
+        { tey: '"Mama Rose is cheaper." She isn\'t: 24 a basket you carry, against 18 to your door. Facts answer that one.', replies: ['"I can wash it myself."'] },
+        { tey: 'True, and free in money. So talk about time: "It\'s about three hours every Saturday. Is your Saturday worth 18?" Some will say no, and that\'s fine.', replies: ['"Why did it go up?"'] },
         { tey: 'Be honest and short: "We now pay two washers fairly, so no bag is ever turned away, and you get a photo when we collect." Reasons, not apologies.', replies: ['And if they still say no?'] },
         { tey: 'Let them go kindly, and offer the cheapest option that still earns: Saver. Not every customer has to be yours. A discount that kills your margin keeps the customer and loses the business.' },
       ],
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the objection to the best answer.',
         pairs: [
-          ['"Mama Rose is cheaper"', 'Show it\'s 600 cheaper, delivered'],
+          ['"Mama Rose is cheaper"', 'Show it\'s 6 cheaper, delivered'],
           ['"I can wash it myself"', 'Ask what three hours are worth'],
           ['"Why did it go up?"', 'Give the honest reason'],
           ['"I just can\'t afford it"', 'Offer Saver'],
@@ -52,8 +52,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Mama Rose: 2,400 a basket. WashDay Standard: 1,800. How much cheaper is WashDay, in FCFA?',
-        answers: ['600'],
+        prompt: 'Mama Rose: 24 a basket. WashDay Standard: 18. How much cheaper is WashDay, in dollars?',
+        answers: ['6'],
         placeholder: 'A number',
       },
       {
@@ -61,9 +61,9 @@ const lesson: OriginalLesson = {
         prompt: 'Value-based answer, or a discount reflex?',
         groups: ['Value-based', 'Discount reflex'],
         items: [
-          { text: '"It comes to your door, 600 less than the stand"', group: 0 },
-          { text: '"OK, OK, 1,500 then"', group: 1 },
-          { text: '"Saver is 1,400 if you pass the stand"', group: 0 },
+          { text: '"It comes to your door, 6 less than the stand"', group: 0 },
+          { text: '"OK, OK, 15 then"', group: 1 },
+          { text: '"Saver is 14 if you pass the stand"', group: 0 },
           { text: '"Fine, first bag free"', group: 1 },
         ],
       },
@@ -101,12 +101,12 @@ const lesson: OriginalLesson = {
         prompt: 'Which line in Clinton\'s reply to "Mama Rose is cheaper" is wrong?',
         lines: [
           'Thanks for asking!',
-          'At the stand it\'s 2,400 a basket and you carry it.',
-          'You\'re right, she\'s cheaper, so 1,200 for you.',
-          'WashDay is 1,800 and comes to your room.',
+          'At the stand it\'s 24 a basket and you carry it.',
+          'You\'re right, she\'s cheaper, so 12 for you.',
+          'WashDay is 18 and comes to your room.',
         ],
         bug: 2,
-        fix: 'Delete it: she isn\'t cheaper, and 1,200 is a loss-making discount.',
+        fix: 'Delete it: she isn\'t cheaper, and 12 is a loss-making discount.',
         explanation: 'He agrees with a false claim and discounts anyway.',
       },
       {

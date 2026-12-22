@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Ask why they stay',
-  summary: 'Most companies ask people why they\'re leaving, on their last day, when it\'s too late. Tey suggests the opposite: ask why they stay, now, while there\'s still time to act. Miracle tries it with Bisi first.',
+  summary: 'Most companies ask people why they\'re leaving, on their last day, when it\'s too late. Tey suggests the opposite: ask why they stay, now, while there\'s still time to act. Miracle tries it with Beth first.',
   minutes: 12,
   outcomes: [
     'Run a stay interview in five steps',
@@ -17,22 +17,22 @@ const lesson: OriginalLesson = {
       title: 'A stay interview in five steps',
       steps: [
         { title: '1. Say why you\'re asking', body: '"I want to understand what keeps you here, and what might make you leave, so I can do more of the first and less of the second." Richard Finnegan, who popularised stay interviews, recommends saying the purpose plainly.' },
-        { title: '2. Ask why they stay', body: '"What keeps you working here?" Then wait. Bisi, after a long pause: "Honestly? The clinics. Some of those nurses call me \'Aunty Bisi\'."' },
-        { title: '3. Ask what might make them leave', body: '"What might tempt you to leave?" It\'s a brave question. Asked kindly, people answer. Bisi: "Being ignored. Three managers, and none of them asked me anything."' },
-        { title: '4. Ask what they\'d change', body: '"If you ran this team, what\'s one thing you\'d change?" Bisi: "I\'d let us visit clinics. We\'ve never seen one."' },
-        { title: '5. Agree one action, and do it', body: '"I\'ll ask Folake about clinic visits by Friday." A stay interview with no action is worse than none: it proves nobody listens.' },
+        { title: '2. Ask why they stay', body: '"What keeps you working here?" Then wait. Beth, after a long pause: "Honestly? The clinics. Some of those nurses call me \'Aunt Beth\'."' },
+        { title: '3. Ask what might make them leave', body: '"What might tempt you to leave?" It\'s a brave question. Asked kindly, people answer. Beth: "Being ignored. Three managers, and none of them asked me anything."' },
+        { title: '4. Ask what they\'d change', body: '"If you ran this team, what\'s one thing you\'d change?" Beth: "I\'d let us visit clinics. We\'ve never seen one."' },
+        { title: '5. Agree one action, and do it', body: '"I\'ll ask Freya about clinic visits by Friday." A stay interview with no action is worse than none: it proves nobody listens.' },
       ],
     },
     {
       kind: 'compare',
       title: 'Exit interview vs stay interview',
-      before: { label: 'Exit interview', text: 'Bisi\'s last day: "Why are you leaving?" "Nobody ever asked me anything." (Too late.)' },
+      before: { label: 'Exit interview', text: 'Beth\'s last day: "Why are you leaving?" "Nobody ever asked me anything." (Too late.)' },
       after: { label: 'Stay interview', text: 'Week 1: "What keeps you here, and what might make you leave?" "The clinics keep me. Being ignored might not." (Time to act.)' },
       notes: ['Same answers, months apart.', 'One is a post-mortem. The other is a chance.', 'Asking at all already answers "being ignored".'],
     },
   ],
   apply: {
-    scenario: 'Miracle\'s stay interview with Bisi.',
+    scenario: 'Miracle\'s stay interview with Beth.',
     items: [
       {
         kind: 'orderLines',
@@ -80,9 +80,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What keeps Bisi at Afiya?',
+        prompt: 'What keeps Beth at Afiya?',
         options: [
-          { text: 'The clinics and the nurses who call her "Aunty Bisi"' },
+          { text: 'The clinics and the nurses who call her "Aunt Beth"' },
           { text: 'The pay', why: 'She didn\'t mention it.' },
           { text: 'The headsets', why: 'Those are what frustrate her.' },
         ],
@@ -97,12 +97,12 @@ const lesson: OriginalLesson = {
           'Action: think about clinic visits sometime.',
         ],
         bug: 2,
-        fix: 'Action: ask Folake about clinic visits by Friday.',
+        fix: 'Action: ask Freya about clinic visits by Friday.',
         explanation: '"Sometime" proves, again, that nobody listens.',
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the question to Bisi\'s answer.',
+        prompt: 'Match the question to Beth\'s answer.',
         pairs: [
           ['Why do you stay?', 'The clinics'],
           ['What might make you leave?', 'Being ignored'],

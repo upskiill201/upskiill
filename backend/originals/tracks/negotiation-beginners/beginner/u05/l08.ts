@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'After the deal',
-  summary: 'Ada thinks the hard part is over. Lucía says the next three months decide whether she gets ₦480,000 in February. Here\'s Ada\'s plan for after the deal.',
+  summary: 'Ada thinks the hard part is over. Lucía says the next three months decide whether she gets $4,800 in February. Here\'s Ada\'s plan for after the deal.',
   minutes: 12,
   outcomes: [
     'Keep your side of an agreement visibly',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Lucía\'s rule: <strong>a deal is a promise both ways.</strong> Ada\'s plan for November to February:</p><table><tr><th>When</th><th>What Ada does</th></tr><tr><td>Today</td><td>Summary sent and confirmed ("Matches my notes").</td></tr><tr><td>Every 2 weeks</td><td>A three-line update to Tobi: progress on the design system and the onboarding flow.</td></tr><tr><td>December</td><td>Books the design course with the ₦150,000 budget, and shares one idea from it with the team.</td></tr><tr><td>Mid-January</td><td>Checks both goals are on track. If something is slipping, she tells Tobi early, with a plan.</td></tr><tr><td>Late January</td><td>Sends a short "review pack": the two goals, done, with links, plus the agreed ₦480,000.</td></tr></table><p>The same goes for the rent: she fixes the gate lock in the first week, and pays on the 1st. The bakery logo: delivered on time, both rounds of changes done.</p><p>Kept promises are the best preparation for the next negotiation.</p>',
+      html: '<p>Lucía\'s rule: <strong>a deal is a promise both ways.</strong> Ada\'s plan for November to February:</p><table><tr><th>When</th><th>What Ada does</th></tr><tr><td>Today</td><td>Summary sent and confirmed ("Matches my notes").</td></tr><tr><td>Every 2 weeks</td><td>A three-line update to Toby: progress on the design system and the onboarding flow.</td></tr><tr><td>December</td><td>Books the design course with the $1,500 budget, and shares one idea from it with the team.</td></tr><tr><td>Mid-January</td><td>Checks both goals are on track. If something is slipping, she tells Toby early, with a plan.</td></tr><tr><td>Late January</td><td>Sends a short "review pack": the two goals, done, with links, plus the agreed $4,800.</td></tr></table><p>The same goes for the rent: she fixes the gate lock in the first week, and pays on the 1st. The bakery logo: delivered on time, both rounds of changes done.</p><p>Kept promises are the best preparation for the next negotiation.</p>',
     },
     {
       kind: 'callout',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why send a short update every two weeks?',
         options: [
           { text: 'To annoy him', why: 'Three short lines aren\'t annoying.' },
-          { text: 'Tobi sees the progress, so February\'s decision is easy' },
+          { text: 'Toby sees the progress, so February\'s decision is easy' },
           { text: 'It\'s not needed', why: 'Visible progress makes the raise easy to justify.' },
         ],
         answer: 1,
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         message: 'The onboarding flow might be late because of another team. Should I keep quiet?',
         prompt: "Lucía's best reply?",
         options: [
-          { text: 'Tell Tobi early, with a plan. Surprises in January hurt more than honesty in December.' },
+          { text: 'Tell Toby early, with a plan. Surprises in January hurt more than honesty in December.' },
           { text: 'Keep quiet and hope.', why: 'Late surprises damage trust.' },
           { text: 'Blame the other team loudly.', why: 'Bring a plan, not blame.' },
         ],
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many lines should each update to Tobi be?',
+        prompt: 'How many lines should each update to Toby be?',
         answers: ['3', 'three'],
         placeholder: 'A number',
       },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should go in the late-January review pack?',
         options: [
           { text: 'A new, bigger ask', why: 'First, close the deal you made.' },
-          { text: 'Both goals, done, with links, and the agreed ₦480,000' },
+          { text: 'Both goals, done, with links, and the agreed $4,800' },
           { text: 'Nothing; he\'ll remember', why: 'Make the decision easy.' },
         ],
         answer: 1,
@@ -110,8 +110,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What raise will the review pack ask Tobi to confirm, in naira a month?',
-        answers: ['480000', '480,000'],
+        prompt: 'What raise will the review pack ask Toby to confirm, in dollars a month?',
+        answers: ['4800', '4,800'],
         placeholder: 'A number',
       },
     ],
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
     title: 'Your next negotiation starts now',
     summary: 'Every negotiation is shaped by your reputation from the last one. People who keep their promises find the next "yes" easier to get.',
   },
-  notes: 'Fictional plan: updates every two weeks; ₦150,000 course in December; review pack late January for ₦480,000 on 1 February.',
+  notes: 'Fictional plan: updates every two weeks; $1,500 course in December; review pack late January for $4,800 on 1 February.',
 };
 
 export default lesson;

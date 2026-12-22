@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'Five normal things',
       beats: [
         { speaker: 'ada', text: 'Five things. Each one felt normal. Together they ate my raise.' },
-        { speaker: 'narrator', text: 'Ngozi, from the doorway: "Welcome to the club. I did the same with my first big fabric order."' },
+        { speaker: 'narrator', text: 'Naomi, from the doorway: "Welcome to the club. I did the same with my first big fabric order."' },
       ],
     },
   ],
@@ -43,8 +43,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A raise of ₦50,000 and saving dropped by ₦30,000. How much more is being spent?',
-        answers: ['80000', '80,000', '₦80,000', '₦80000'],
+        prompt: 'A raise of $500 and saving dropped by $300. How much more is being spent?',
+        answers: ['800', '$800'],
         placeholder: 'A number',
       },
       {
@@ -55,12 +55,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Transport is a need, so all ₦75,000 is a need.',
+        message: 'Transport is a need, so all $750 is a need.',
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Yes, it\'s all a need.', why: 'Only the basic version is.' },
           { text: 'Transport is a want.', why: 'Getting to work is a must-have.' },
-          { text: 'The basic version, the bus at ₦40,000, is the need. The other ₦35,000 is a choice on top.' },
+          { text: 'The basic version, the bus at $400, is the need. The other $350 is a choice on top.' },
         ],
         answer: 2,
       },
@@ -94,8 +94,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Food basic version ₦70,000; Ada spends ₦95,000. How much is the want on top?',
-        answers: ['25000', '25,000', '₦25,000', '₦25000'],
+        prompt: 'Food basic version $700; Ada spends $950. How much is the want on top?',
+        answers: ['250', '$250'],
         placeholder: 'A number',
       },
       {

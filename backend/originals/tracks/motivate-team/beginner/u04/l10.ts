@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 10 — Chapter Challenge: Folake's bonus for the top ticket-closer. */
+/** Chapter 4 · Lesson 10 — Chapter Challenge: Freya's bonus for the top ticket-closer. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the bonus',
-  summary: 'Week 7, Friday afternoon. Folake has budget. "₦200,000 bonus for whoever closes the most tickets before rollout! That\'ll fire them up!" It would almost certainly go to Chidi. And it would reward exactly the ticket-chasing the team has spent seven weeks moving away from.',
+  summary: 'Week 7, Friday afternoon. Freya has budget. "$2,000 bonus for whoever closes the most tickets before rollout! That\'ll fire them up!" It would almost certainly go to Cyrus. And it would reward exactly the ticket-chasing the team has spent seven weeks moving away from.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -17,9 +17,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week 7, Friday, 2:00 p.m.',
       beats: [
-        { speaker: 'folake', text: '₦200,000 for the top ticket-closer before rollout! You\'ve all been brilliant, let\'s reward it.' },
-        { speaker: 'narrator', text: 'Miracle does the maths in her head. Chidi would win. Halima, who spends an hour per Kano clinic, would come last. Bisi would quietly stop teaching people the Ogun trick, because that takes time from her own tickets.' },
-        { speaker: 'narrator', text: 'And everyone would start closing easy tickets again. Folake is generous, and she\'s trying to do something nice. You\'re with Miracle.' },
+        { speaker: 'folake', text: '$2,000 for the top ticket-closer before rollout! You\'ve all been brilliant, let\'s reward it.' },
+        { speaker: 'narrator', text: 'Miracle does the maths in her head. Cyrus would win. Yasmin, who spends an hour per Iowa clinic, would come last. Beth would quietly stop teaching people the Vermont trick, because that takes time from her own tickets.' },
+        { speaker: 'narrator', text: 'And everyone would start closing easy tickets again. Freya is generous, and she\'s trying to do something nice. You\'re with Miracle.' },
       ],
     },
   ],
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Thank you, that\'s generous and they\'ll love it. Can I suggest a design that rewards what we\'re trying to do?"' },
           { text: '"No, bonuses are bad."', why: 'Turns down money and a kind boss.' },
-          { text: '"Great, Chidi will win."', why: 'Accepts a design that undoes seven weeks.' },
+          { text: '"Great, Cyrus will win."', why: 'Accepts a design that undoes seven weeks.' },
         ],
         answer: 0,
       },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which earlier tool explains the risk?',
         groups: ['Fairness', 'Rewards', 'Outcome goals'],
         items: [
-          { text: 'Halima\'s harder clinics would rank last', group: 0 },
+          { text: 'Yasmin\'s harder clinics would rank last', group: 0 },
           { text: 'Competing for cash can crowd out helping', group: 1 },
           { text: 'Tickets aren\'t the goal; clinics live are', group: 2 },
           { text: 'One winner, five losers', group: 0 },
@@ -55,8 +55,8 @@ const lesson: OriginalLesson = {
         message: 'What\'s wrong with rewarding the hardest worker?',
         prompt: 'Miracle\'s best reply?',
         options: [
-          { text: 'Chidi doesn\'t need more money.', why: 'Not her call, and not the point.' },
-          { text: 'It\'s unfair to Halima.', why: 'True, but offer the better design too.' },
+          { text: 'Cyrus doesn\'t need more money.', why: 'Not her call, and not the point.' },
+          { text: 'It\'s unfair to Yasmin.', why: 'True, but offer the better design too.' },
           { text: 'Nothing, if we measure the right thing. Tickets would reward easy ones and stop people helping each other. What if it\'s a team bonus if we hit 300 clinics live?' },
         ],
         answer: 2,
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Miracle\'s response in order.',
-        lines: ['Thank Folake for the generosity', 'Name the risk with one example', 'Offer a better design', 'Agree how it\'s announced'],
+        lines: ['Thank Freya for the generosity', 'Name the risk with one example', 'Offer a better design', 'Agree how it\'s announced'],
       },
       {
         kind: 'mcq',
@@ -105,10 +105,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Folake says: "Fine, team bonus. But what about Chidi? He\'s the best." What now?',
+        prompt: 'Freya says: "Fine, team bonus. But what about Cyrus? He\'s the best." What now?',
         options: [
           { text: 'Give him a secret extra bonus', why: 'Secret extras destroy fairness when found out.' },
-          { text: 'Recognise Chidi specifically, his way: the northern clinics, and a bigger problem next quarter' },
+          { text: 'Recognise Cyrus specifically, his way: the northern clinics, and a bigger problem next quarter' },
           { text: 'Ignore it', why: 'His work deserves recognition, just not a race.' },
         ],
         answer: 1,

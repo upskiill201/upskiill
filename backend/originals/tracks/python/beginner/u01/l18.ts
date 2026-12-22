@@ -1,9 +1,9 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 18 — Ada's plan for the Ajo Tracker: features, versions, and the road map for the course. */
+/** Chapter 1 · Lesson 18 — Ada's plan for the Club Tracker: features, versions, and the road map for the course. */
 const lesson: OriginalLesson = {
   key: 'l18',
-  title: "Ada's plan for the Ajo Tracker",
+  title: "Ada's plan for the Club Tracker",
   summary: "Ada turns the battered notebook into a feature list, and each feature into a version. It's also the map of everything you'll learn in this course.",
   minutes: 12,
   outcomes: [
@@ -42,12 +42,12 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: "Ada's road map, printed",
       caption: 'The plan for the whole course, as a program. Press Run.',
-      code: 'print("AJO TRACKER ROAD MAP")\nprint("v0.1  Welcome screen")\nprint("v0.2  Money maths")\nprint("v0.4  Who has paid?")\nprint("v0.5  The member list")\nprint("v1.0  The whole office uses it")\n',
+      code: 'print("CLUB TRACKER ROAD MAP")\nprint("v0.1  Welcome screen")\nprint("v0.2  Money maths")\nprint("v0.4  Who has paid?")\nprint("v0.5  The member list")\nprint("v1.0  The whole office uses it")\n',
       challenge: 'Add one feature you would want in your own version, with a version number.',
     },
   ],
   apply: {
-    scenario: 'Ada plans the Ajo Tracker.',
+    scenario: 'Ada plans the Club Tracker.',
     items: [
       {
         kind: 'matchPairs',
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What is the very first version number of the Ajo Tracker that Ada ships?',
+        prompt: 'What is the very first version number of the Club Tracker that Ada ships?',
         answers: ['0.1', 'v0.1'],
         placeholder: 'Version',
       },

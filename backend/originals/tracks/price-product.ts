@@ -9,7 +9,7 @@ import u05 from './price-product/beginner/u05';
  * How to Price a Product or Service — storyline "Clinton's Price Card".
  * A SHORT Original (founder, 2026-10-20): one level, 5 chapters × 10 lessons.
  * Course 2 of 3 in the Business set. WashDay works, but Clinton guessed his
- * price (1,500 FCFA a bag) and is busy and nearly broke. He goes from a
+ * price ($15 a bag) and is busy and nearly broke. He goes from a
  * guessed price to a price card that pays him and that customers accept.
  * Lesson 9 of every chapter is the price card. Outline and research:
  * docs/originals/price-a-product-or-service-outline.md.

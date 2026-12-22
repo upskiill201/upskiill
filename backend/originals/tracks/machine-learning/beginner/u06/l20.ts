@@ -7,7 +7,7 @@ const T = LR_FIT + 't = test.assign(p=model.predict_proba(test[feats])[:, 1])\n'
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: Monday\'s call list',
-  summary: 'Bisi\'s first real Monday with v0.6. Build the list, check it, explain the top booking, and give Folake the honest numbers. Then the regional office sends an email that makes everyone look again at "82% accurate".',
+  summary: 'Beth\'s first real Monday with v0.6. Build the list, check it, explain the top booking, and give Freya the honest numbers. Then the regional office sends an email that makes everyone look again at "82% accurate".',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build, check and explain a real call list', 'Use every Chapter 6 skill together'],
@@ -22,16 +22,16 @@ const lesson: OriginalLesson = {
         { speaker: 'emmanuel', text: 'The regional office says another region\'s model is "80% accurate" too. Their model predicts that everyone comes.' },
         { speaker: 'halima', text: 'Everyone comes? On week 12, that would be right for 163 of 200 bookings. 81.5%.' },
         { speaker: 'folake', text: 'So a model that does nothing scores 81.5%, and ours scores 82%? What have we been measuring?' },
-        { speaker: 'tey', text: 'That\'s Chapter 6: classification, predict_proba, coefficients, call lists, thresholds, trees, depth, fair comparisons, explanation, three classes and bugs. Chapter 7 answers Folake: why accuracy lies, and what to measure instead.' },
+        { speaker: 'tey', text: 'That\'s Chapter 6: classification, predict_proba, coefficients, call lists, thresholds, trees, depth, fair comparisons, explanation, three classes and bugs. Chapter 7 answers Freya: why accuracy lies, and what to measure instead.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter 6 challenge: Bisi\'s Monday call list.',
+    scenario: 'Chapter 6 challenge: Beth\'s Monday call list.',
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Build Bisi\'s list: print how many of the top 20 week-12 bookings really missed',
+        prompt: 'Build Beth\'s list: print how many of the top 20 week-12 bookings really missed',
         starter: LR_FIT,
         solution: T + 'print(t.nlargest(20, "p")["no_show"].sum())\n',
         hint: 'Column 1 of predict_proba, then nlargest(20)',
@@ -39,9 +39,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Before sending the list, what should Halima check?',
+        prompt: 'Before sending the list, what should Yasmin check?',
         options: [
-          { text: 'That the code ran', why: 'Chidi\'s ran too, and caught 0.' },
+          { text: 'That the code ran', why: 'Cyrus\'s ran too, and caught 0.' },
           { text: 'That the top bookings look risky to a nurse: past misses, no reminder' },
           { text: 'Nothing; the model is tested', why: 'A quick look catches big bugs.' },
         ],
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         starter: T,
         solution: T + 'print(t.nlargest(1, "p")["clinic"].iloc[0])\n',
         hint: 't.nlargest(1, "p")["clinic"].iloc[0]',
-        checks: [{ message: 'Print Gumel', outputEquals: 'Gumel' }],
+        checks: [{ message: 'Print Dover', outputEquals: 'Dover' }],
       },
       {
         kind: 'sortGroups',
@@ -78,9 +78,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Ours is 82%. "Everyone comes" is 81.5%. Is our model useless?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
-          { text: 'Yes, scrap it.', why: 'It clearly helps Bisi.' },
+          { text: 'Yes, scrap it.', why: 'It clearly helps Beth.' },
           { text: 'No, 82 is bigger.', why: 'Half a point isn\'t the real story.' },
           { text: 'No: "everyone comes" catches zero no-shows, our top 20 catches 12. Accuracy can\'t see that difference. We need a better measure.' },
         ],
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does Folake\'s question set up for Chapter 7?',
+        prompt: 'What does Freya\'s question set up for Chapter 7?',
         options: [
           { text: 'Better ways to measure a classifier than accuracy' },
           { text: 'A bigger dataset', why: 'The problem is the measure, not the data.' },

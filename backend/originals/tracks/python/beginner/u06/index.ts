@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u06',
   title: 'The member list',
   marker: 'v0.5',
-  story: 'Chika joins and Ada types member12 = "Chika". Twelve variables for twelve people. There has to be a better way.',
+  story: 'Chris joins and Ada types member12 = "Chris". Twelve variables for twelve people. There has to be a better way.',
   goal: 'Store and change many items with lists.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

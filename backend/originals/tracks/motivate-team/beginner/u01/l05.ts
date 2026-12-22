@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'Week 1, Friday, 10:15 a.m.',
       beats: [
         { speaker: 'bisi', text: 'New headsets. In week one. The last manager promised headsets in January.' },
-        { speaker: 'narrator', text: 'Emmanuel puts his on, calls a clinic in Ibadan, and doesn\'t get cut off for the first time in a month. He says, surprised: "Oh. It works."' },
+        { speaker: 'narrator', text: 'Emmanuel puts his on, calls a clinic in Edison, and doesn\'t get cut off for the first time in a month. He says, surprised: "Oh. It works."' },
         { speaker: 'folake', text: '(to Miracle, later) I heard about the headsets. Still think you should buy pizza.' },
       ],
     },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Ask IT for the ticket-system fix by Wednesday.',
           'Hold a motivational speech to launch Week 2.',
-          'Ask Folake about clinic visits.',
+          'Ask Freya about clinic visits.',
         ],
         bug: 1,
         fix: 'Tell the team what\'s been fixed and what\'s next.',

@@ -33,9 +33,9 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'True or false enough?',
       caption: 'bool() shows how an if would see each value.',
-      code: 'print(bool("Tunde"))\nprint(bool(""))\nprint(bool(30000))\nprint(bool(0))\n\nname = input("Your name: ").strip()\nif name:\n    print(f"Thanks, {name}")\nelse:\n    print("You didn\'t type a name")\n',
+      code: 'print(bool("Timur"))\nprint(bool(""))\nprint(bool(300))\nprint(bool(0))\n\nname = input("Your name: ").strip()\nif name:\n    print(f"Thanks, {name}")\nelse:\n    print("You didn\'t type a name")\n',
       stdin: [''],
-      challenge: 'Change the typed answer to Bisi. Which branch runs now?',
+      challenge: 'Change the typed answer to Beth. Which branch runs now?',
     },
   ],
   apply: {
@@ -46,9 +46,9 @@ const lesson: OriginalLesson = {
         prompt: 'In an if, does it count as True or False?',
         groups: ['Truthy', 'Falsy'],
         items: [
-          { text: '"Tunde"', group: 0 },
+          { text: '"Timur"', group: 0 },
           { text: '""', group: 1 },
-          { text: '30000', group: 0 },
+          { text: '300', group: 0 },
           { text: '0', group: 1 },
           { text: '" " (one space)', group: 0 },
         ],

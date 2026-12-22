@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Pay yourself first',
-  summary: 'The oldest saving rule there is: the first bill you pay every month is to your future self. Here\'s how Kofi sets it up, step by step, so it happens without him.',
+  summary: 'The oldest saving rule there is: the first bill you pay every month is to your future self. Here\'s how Niko sets it up, step by step, so it happens without him.',
   minutes: 11,
   outcomes: [
     'Set up savings that come out first, on payday',
@@ -14,12 +14,12 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'steps',
-      title: 'Kofi\'s automatic system',
+      title: 'Niko\'s automatic system',
       steps: [
-        { title: '1. Pick the moment money arrives', body: 'Mum\'s GH₵1,500 lands on the 1st. That\'s the moment saving should happen, before any spending.' },
-        { title: '2. Decide the amount', body: 'From the budget: savings GH₵200 plus the phone and laptop line GH₵30 = GH₵230 on the 1st.' },
-        { title: '3. Schedule it', body: 'Many banks and mobile money services let you schedule a transfer or set a savings rule. Kofi sets GH₵230 to move to his savings place every month on the 1st. If yours can\'t, set an alarm for payday morning and do it before anything else.' },
-        { title: '4. Add the weekly piece', body: 'The leak money (GH₵70) appears week by week, so it gets its own weekly move every Sunday at 8 p.m., right after the money check.' },
+        { title: '1. Pick the moment money arrives', body: 'Mum\'s $1,500 lands on the 1st. That\'s the moment saving should happen, before any spending.' },
+        { title: '2. Decide the amount', body: 'From the budget: savings $200 plus the phone and laptop line $30 = $230 on the 1st.' },
+        { title: '3. Schedule it', body: 'Many banks and payment apps let you schedule a transfer or set a savings rule. Niko sets $230 to move to his savings place every month on the 1st. If yours can\'t, set an alarm for payday morning and do it before anything else.' },
+        { title: '4. Add the weekly piece', body: 'The leak money ($70) appears week by week, so it gets its own weekly move every Sunday at 8 p.m., right after the money check.' },
         { title: '5. Make it hard to reverse', body: 'The savings place is separate from his spending wallet and not linked to the apps he pays with. Taking money out takes a few steps on purpose.' },
         { title: '6. Check it worked', body: 'First Sunday after setting up: did the money arrive? Then once a month. Systems fail silently sometimes; a quick check catches it.' },
       ],
@@ -35,13 +35,13 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s set-up.',
+        prompt: 'Order Niko\'s set-up.',
         lines: ['Pick the moment money arrives', 'Decide the amount', 'Schedule it', 'Add the weekly piece', 'Make it hard to reverse', 'Check it worked'],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Savings GH₵200 + phone and laptop line GH₵30. How much moves on the 1st?',
-        answers: ['230', 'GH₵230', '230 cedis'],
+        prompt: 'Savings $200 + phone and laptop line $30. How much moves on the 1st?',
+        answers: ['230', '$230'],
         placeholder: 'A number',
       },
       {
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'My bank doesn\'t do scheduled transfers. So I can\'t pay myself first.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'True, you can\'t.', why: 'The rule works by hand too, as long as it\'s first.' },
           { text: 'Switch banks today.', why: 'Maybe later. An alarm works tonight.' },
@@ -78,9 +78,9 @@ const lesson: OriginalLesson = {
         prompt: 'Payday move or weekly move?',
         groups: ['On the 1st', 'Every Sunday'],
         items: [
-          { text: 'Budget savings GH₵200', group: 0 },
-          { text: 'Leak money GH₵70', group: 1 },
-          { text: 'Phone and laptop line GH₵30', group: 0 },
+          { text: 'Budget savings $200', group: 0 },
+          { text: 'Leak money $70', group: 1 },
+          { text: 'Phone and laptop line $30', group: 0 },
         ],
       },
       {
@@ -107,8 +107,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵230 on the 1st plus GH₵70 a week for 4 weeks. Monthly total saved?',
-        answers: ['510', 'GH₵510', '510 cedis'],
+        prompt: '$230 on the 1st plus $70 a week for 4 weeks. Monthly total saved?',
+        answers: ['510', '$510'],
         placeholder: 'A number',
       },
       {

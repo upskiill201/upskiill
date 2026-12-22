@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'What else could it buy?',
-  summary: 'Every naira can only be spent once. The car\'s ₦295,000 a month isn\'t just a price; it\'s everything else that money can no longer do. That\'s opportunity cost, and it\'s the most useful idea in this chapter.',
+  summary: 'Every dollar can only be spent once. The car\'s $2,950 a month isn\'t just a price; it\'s everything else that money can no longer do. That\'s opportunity cost, and it\'s the most useful idea in this chapter.',
   minutes: 10,
   outcomes: [
     'Explain opportunity cost in plain words',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Opportunity cost</strong> is what you give up when you choose something. Every naira spent on one thing is a naira not spent on something else.</p><p>The car\'s real cost isn\'t "₦295,000 a month". It\'s "Mexico City, plus my savings, plus any safety net, every month for two years".</p>',
+      html: '<p><strong>Opportunity cost</strong> is what you give up when you choose something. Every dollar spent on one thing is a dollar not spent on something else.</p><p>The car\'s real cost isn\'t "$2,950 a month". It\'s "Mexico City, plus my savings, plus any safety net, every month for two years".</p>',
     },
     {
       kind: 'text',
@@ -22,14 +22,14 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>It works for small things too.</strong> A ₦25,000 dress = one week of the Mexico fund. A ₦4,000 delivery on a relaxed night = a museum ticket in Mexico City. Not a reason to never buy; a reason to know the trade.</p>',
+      html: '<p><strong>It works for small things too.</strong> A $250 dress = one week of the Mexico fund. A $40 delivery on a relaxed night = a museum ticket in Mexico City. Not a reason to never buy; a reason to know the trade.</p>',
     },
     {
       kind: 'check',
-      question: 'What\'s the opportunity cost of Ada spending ₦125,000 on a weekend trip this month?',
+      question: 'What\'s the opportunity cost of Ada spending $1,250 on a weekend trip this month?',
       options: ['Nothing, it\'s her money', 'Only the hotel price', 'A whole month of Mexico City saving'],
       answer: 2,
-      explanation: 'She saves ₦125,000 a month for Mexico. That\'s what the trip would replace.',
+      explanation: 'She saves $1,250 a month for Mexico. That\'s what the trip would replace.',
     },
     {
       kind: 'callout',
@@ -62,13 +62,13 @@ const lesson: OriginalLesson = {
         prompt: 'Match each choice to its opportunity cost for Ada.',
         pairs: [
           ['The car', 'Mexico City and her savings'],
-          ['A ₦25,000 dress', 'One week of the Mexico fund'],
+          ['A $250 dress', 'One week of the Mexico fund'],
           ['A relaxed-night delivery', 'A museum ticket in Mexico City'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada saves about ₦31,000 a week for Mexico (₦125,000 a month). How many weeks is a ₦62,000 phone upgrade?',
+        prompt: 'Ada saves about $310 a week for Mexico ($1,250 a month). How many weeks is a $620 phone upgrade?',
         answers: ['2', 'two'],
         placeholder: 'A number',
       },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Not every time: for big or unplanned things. It doesn\'t stop you buying; it just makes sure you choose.' },
           { text: 'Then don\'t think about it.', why: 'That\'s how the raise disappeared.' },
-          { text: 'Think about it for every ₦100.', why: 'Too much. Save it for bigger choices.' },
+          { text: 'Think about it for every $1.', why: 'Too much. Save it for bigger choices.' },
         ],
         answer: 0,
       },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         groups: ['Worth checking', 'Not needed'],
         items: [
           { text: 'A car', group: 0 },
-          { text: 'A ₦500 bottle of water', group: 1 },
+          { text: 'A $5 bottle of water', group: 1 },
           { text: 'A new phone', group: 0 },
           { text: 'Bread for breakfast', group: 1 },
         ],
@@ -99,12 +99,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which thought ignores opportunity cost?',
         lines: [
-          'This dress is ₦25,000: one week of Mexico.',
+          'This dress is $250: one week of Mexico.',
           'I\'ll wait and decide on Sunday.',
-          'It\'s only ₦25,000, so it doesn\'t cost me anything.',
+          'It\'s only $250, so it doesn\'t cost me anything.',
         ],
         bug: 2,
-        fix: 'It costs ₦25,000, or one week of Mexico.',
+        fix: 'It costs $250, or one week of Mexico.',
         explanation: '"Only" hides the trade.',
       },
       {
@@ -119,8 +119,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The car for 24 months at ₦295,000. How much would that be in total?',
-        answers: ['7080000', '7,080,000', '₦7,080,000', '₦7080000'],
+        prompt: 'The car for 24 months at $2,950. How much would that be in total?',
+        answers: ['70800', '70,800', '$70,800', '$70800'],
         placeholder: 'A number',
       },
       {

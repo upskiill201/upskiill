@@ -8,7 +8,7 @@ const WEEKS = (k: number) => `small = df[df["week"] <= ${k}]\nmodel = make_pipel
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'More data vs a better model',
-  summary: 'Chidi wants a cleverer model. Miracle asks a different question: what if we just had more weeks? Same model, trained on 1 week, then 9. Side by side.',
+  summary: 'Cyrus wants a cleverer model. Miracle asks a different question: what if we just had more weeks? Same model, trained on 1 week, then 9. Side by side.',
   minutes: 12,
   outcomes: [
     'Measure how a model improves with more data',
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
           { text: 'Another 8 weeks of bookings', group: 0 },
           { text: 'Data from a ninth clinic', group: 0 },
           { text: 'Swap to a depth-5 tree', group: 1 },
-          { text: 'Chidi\'s unlimited tree', group: 1 },
+          { text: 'Cyrus\'s unlimited tree', group: 1 },
         ],
       },
       {

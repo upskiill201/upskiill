@@ -9,7 +9,7 @@ const SCORE = 'model.fit(train[feats], train["no_show"])\nflags = (model.predict
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'The rain feature',
-  summary: 'Halima\'s first hunch from her nursing days: when it rains, patients don\'t come. The rain column has been in the spreadsheet all along. A story about testing a hunch properly.',
+  summary: 'Yasmin\'s first hunch from her nursing days: when it rains, patients don\'t come. The rain column has been in the spreadsheet all along. A story about testing a hunch properly.',
   minutes: 12,
   outcomes: [
     'Turn a hunch into a feature and test it',
@@ -23,8 +23,8 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'halima', text: 'When I was on the wards, rainy days were empty days. Buses full, roads flooded, children kept home.' },
         { speaker: 'miracle', text: 'Then test it. First question: would we know about the rain before the appointment?' },
-        { speaker: 'halima', text: 'The forecast comes the evening before, when Bisi makes her calls. The data has the day\'s real rain; we\'ll treat that as a good forecast, and say so.' },
-        { speaker: 'narrator', text: 'Halima checks the rates. On rainy days, 21.5% of bookings missed. On dry days, 17.2%.' },
+        { speaker: 'halima', text: 'The forecast comes the evening before, when Beth makes her calls. The data has the day\'s real rain; we\'ll treat that as a good forecast, and say so.' },
+        { speaker: 'narrator', text: 'Yasmin checks the rates. On rainy days, 21.5% of bookings missed. On dry days, 17.2%.' },
         { speaker: 'miracle', text: 'A real gap. Now the rule we wrote down: it joins only if it saves at least 20 minutes on validation, one empty chair\'s worth.' },
         { speaker: 'halima', text: 'Without rain: 1,265 minutes. With rain: 1,245. Exactly 20. It\'s in, just.' },
         { speaker: 'tey', text: 'A hunch, a reason it\'s known in advance, a rule agreed first and a validation test. That\'s how a feature earns its place.' },
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
       title: 'Rain or dry',
       caption: 'The no-show rate both ways.',
       code: BASE + '\nprint(df.groupby("rain")["no_show"].mean().round(3))\nprint("Rainy-day bookings:", df["rain"].sum())\n',
-      challenge: 'Is rain worse at Gumel, the rural clinic?',
+      challenge: 'Is rain worse at Dover, the rural clinic?',
     },
   ],
   apply: {
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: '20 minutes is nothing. Why bother?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'It\'s one empty chair saved across two weeks: small but real, and it\'s exactly the bar we agreed. Rain has a clear reason too.' },
           { text: 'You\'re right, drop it.', why: 'It met the agreed rule.' },
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Halima\'s rule.',
+        prompt: 'Yasmin\'s rule.',
         template: 'A feature joins if it saves at least [[1]] validation minutes and is known [[2]] the appointment.',
         blanks: [['20'], ['before']],
         distractors: ['5', 'after'],

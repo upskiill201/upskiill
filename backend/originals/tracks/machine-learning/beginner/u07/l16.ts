@@ -8,7 +8,7 @@ const MINUTES = 'def minutes(flags, answers):\n    missed = ((flags == 0) & (ans
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'A slide for the board',
-  summary: 'Folake gets three minutes at the board meeting. Halima has to fit the whole chapter onto one slide, and survive the director who asks "compared with what?". A story about presenting a classifier.',
+  summary: 'Freya gets three minutes at the board meeting. Yasmin has to fit the whole chapter onto one slide, and survive the director who asks "compared with what?". A story about presenting a classifier.',
   minutes: 12,
   outcomes: [
     'Present a classifier\'s results in the audience\'s terms',
@@ -26,14 +26,14 @@ const lesson: OriginalLesson = {
         { speaker: 'halima', text: 'With the flag: 11 surprises left, plus the calls. 535 minutes. About three and a half hours saved, in one week, across eight clinics.' },
         { speaker: 'narrator', text: 'At the meeting, a director leans forward.' },
         { speaker: 'emmanuel', text: 'She\'s going to ask "compared with what?"' },
-        { speaker: 'halima', text: 'Compared with doing nothing, on a week the model had never seen, with costs Bisi set before we looked. It\'s on the slide.' },
+        { speaker: 'halima', text: 'Compared with doing nothing, on a week the model had never seen, with costs Beth set before we looked. It\'s on the slide.' },
         { speaker: 'tey', text: 'The slide uses the audience\'s words, puts the baseline next to the model, and says how it was tested. That\'s most of good reporting.' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'The slide\'s numbers',
-      caption: 'Everything on Halima\'s slide, from one run.',
+      caption: 'Everything on Yasmin\'s slide, from one run.',
       code: FLAG + MINUTES + '\nprint("Calls:", flags.sum())\nprint("No-shows reached:", ((flags == 1) & (y == 1)).sum(), "of", y.sum())\nprint("Minutes lost with the flag:", minutes(flags, y))\nprint("Minutes lost doing nothing:", 20 * y.sum())\n',
       challenge: 'Turn the minutes saved into hours.',
     },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'A director asked: "compared with what?" What do I say?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Compared with other AI companies.', why: 'We don\'t have that comparison.' },
           { text: 'Compared with 100%.', why: 'That\'s not a fair baseline.' },

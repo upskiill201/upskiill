@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Short-term and long-term regret',
-      html: '<p>Psychologists Thomas Gilovich and Victoria Medvec (1995) studied what people regret. They found a pattern:</p><ul><li><strong>In the short term</strong>, people tend to regret things they <em>did</em>: the purchase, the outburst, the wrong turn.</li><li><strong>In the long term</strong>, people tend to regret things they <em>didn\'t do</em>: the trip not taken, the course not started, the chance not seized.</li></ul><p>Why? Over time, we find ways to make peace with our actions ("at least I learned something"). But the things we never tried stay open: "What if?"</p><p><strong>What this means for Ada:</strong></p><ul><li>Saying no to the car might sting for a week. In ten years, she\'s unlikely to think "I wish I\'d bought Emeka-Obi\'s silver car in 2026."</li><li>Saying no to Mexico City, though, is exactly the kind of thing people wonder about for years: the conference, the people, the career that might have followed.</li></ul><p><strong>A useful question:</strong> "Which of these will 40-year-old me wonder about?" It usually points to experiences, growth and people, and away from things.</p><p><strong>A caution:</strong> this isn\'t a licence to say yes to every adventure on credit. Regret about debt is real too. It\'s a tie-breaker between options that fit your plan.</p>',
+      html: '<p>Psychologists Thomas Gilovich and Victoria Medvec (1995) studied what people regret. They found a pattern:</p><ul><li><strong>In the short term</strong>, people tend to regret things they <em>did</em>: the purchase, the outburst, the wrong turn.</li><li><strong>In the long term</strong>, people tend to regret things they <em>didn\'t do</em>: the trip not taken, the course not started, the chance not seized.</li></ul><p>Why? Over time, we find ways to make peace with our actions ("at least I learned something"). But the things we never tried stay open: "What if?"</p><p><strong>What this means for Ada:</strong></p><ul><li>Saying no to the car might sting for a week. In ten years, she\'s unlikely to think "I wish I\'d bought Enzo-Oli\'s silver car in 2026."</li><li>Saying no to Mexico City, though, is exactly the kind of thing people wonder about for years: the conference, the people, the career that might have followed.</li></ul><p><strong>A useful question:</strong> "Which of these will 40-year-old me wonder about?" It usually points to experiences, growth and people, and away from things.</p><p><strong>A caution:</strong> this isn\'t a licence to say yes to every adventure on credit. Regret about debt is real too. It\'s a tie-breaker between options that fit your plan.</p>',
     },
     {
       kind: 'check',
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which is 40-year-old Ada more likely to wonder about?',
         options: [
-          { text: 'Not buying Emeka-Obi\'s silver car', why: 'Things tend to fade from memory.' },
+          { text: 'Not buying Enzo-Oli\'s silver car', why: 'Things tend to fade from memory.' },
           { text: 'Not going to the Mexico City conference' },
           { text: 'Neither', why: 'Missed chances often stay with people.' },
         ],
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         lines: [
           'I\'ll choose Mexico over the car; I\'d regret missing it.',
           'I\'ll take the art course; I\'d wonder "what if".',
-          'I\'ll borrow ₦2 million for a holiday; I don\'t want regrets.',
+          'I\'ll borrow $20,000 for a holiday; I don\'t want regrets.',
         ],
         bug: 2,
         fix: 'Save for the holiday; debt brings its own regret.',

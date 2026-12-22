@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"I\'d pay more"',
-  summary: 'Clinton asks Brenda, his most loyal regular, whether 1,500 FCFA feels fair. Her answer stops him: "It\'s cheaper than Mama Rose, and you carry it. I\'d pay more."',
+  summary: 'Clinton asks Brenda, his most loyal regular, whether $15 feels fair. Her answer stops him: "It\'s cheaper than Mama Rose, and you carry it. I\'d pay more."',
   minutes: 11,
   outcomes: [
     'See that cost is only half of a price',
@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'Cheaper and better',
       beats: [
         { speaker: 'narrator', text: 'Sunday evening. Clinton hands Brenda her clean bag on the third floor of her hostel.' },
-        { speaker: 'clinton', text: 'Honest question: is 1,500 a fair price?' },
-        { speaker: 'narrator', text: 'Brenda laughs. "Clinton, Mama Rose charges 2,400 for a basket, and I have to carry it down the hill and back up. Yours comes to my door. I\'d pay more to never carry that basket again."' },
+        { speaker: 'clinton', text: 'Honest question: is 15 a fair price?' },
+        { speaker: 'narrator', text: 'Brenda laughs. "Clinton, Mama Rose charges 24 for a basket, and I have to carry it down the hill and back up. Yours comes to my door. I\'d pay more to never carry that basket again."' },
         { speaker: 'clinton', text: 'Wait. I\'m cheaper than Mama Rose AND I do more?' },
-        { speaker: 'david', text: 'Mama Rose gives you a bulk rate of 1,000 a bag. Students pay her 2,400. You set your price from your cost, not from what it\'s worth to them.' },
+        { speaker: 'david', text: 'Mama Rose gives you a bulk rate of 10 a bag. Students pay her 24. You set your price from your cost, not from what it\'s worth to them.' },
         { speaker: 'tey', text: 'That\'s this chapter: cost tells you the lowest you can charge. Value tells you what you could charge. The best price is somewhere between them.' },
       ],
       choice: {
         prompt: 'What should Clinton do with Brenda\'s comment?',
         options: [
           { text: 'Find out what WashDay is worth to students like her: what they pay and give up today.', outcome: 'Right. One regular\'s comment is a lead. The value to many customers sets the price.', best: true },
-          { text: 'Raise the price to 2,400 tomorrow.', outcome: 'Brenda is a keen regular. Others may feel differently. Measure the value first.' },
+          { text: 'Raise the price to 24 tomorrow.', outcome: 'Brenda is a keen regular. Others may feel differently. Measure the value first.' },
           { text: 'Ignore it: she\'s just being nice.', outcome: 'She compared real prices she pays. That\'s evidence, not politeness.' },
         ],
       },
@@ -43,8 +43,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Students pay Mama Rose 2,400 FCFA a basket. WashDay charges 1,500. How much cheaper is WashDay, in FCFA?',
-        answers: ['900'],
+        prompt: 'Students pay Mama Rose $24 a basket. WashDay charges 15. How much cheaper is WashDay, in dollars?',
+        answers: ['9'],
         placeholder: 'A number',
       },
       {
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why is Clinton\'s price so much lower than Mama Rose\'s?',
         options: [
           { text: 'His service is worse', why: 'It collects and delivers: it does more.' },
-          { text: 'Students can\'t pay more', why: 'They already pay her 2,400.' },
+          { text: 'Students can\'t pay more', why: 'They already pay her 24.' },
           { text: 'He set it from his own cost (her bulk rate), not from what students pay or value' },
         ],
         answer: 2,
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Collects from your room', group: 1 },
           { text: 'You carry the basket up the hill', group: 0 },
-          { text: '2,400 FCFA a basket', group: 0 },
+          { text: '$24 a basket', group: 0 },
           { text: 'Back by Sunday evening', group: 1 },
         ],
       },
@@ -72,9 +72,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the number to what it is.',
         pairs: [
-          ['1,000 FCFA', 'Mama Rose\'s bulk rate to Clinton'],
-          ['1,500 FCFA', 'What WashDay charges'],
-          ['2,400 FCFA', 'What students pay at the stand'],
+          ['$10', 'Mama Rose\'s bulk rate to Clinton'],
+          ['$15', 'What WashDay charges'],
+          ['$24', 'What students pay at the stand'],
         ],
       },
       {
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, everyone thinks like Brenda.', why: 'One regular isn\'t the whole market.' },
           { text: 'Not necessarily. Brenda is your keenest regular. Find out what the service is worth to most students, then test a price.' },
-          { text: 'No, nobody else will.', why: 'Many already pay Mama Rose 2,400.' },
+          { text: 'No, nobody else will.', why: 'Many already pay Mama Rose 24.' },
         ],
         answer: 1,
       },
@@ -98,11 +98,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'WashDay bags hold up to 12 items, like a basket. Per item, what does 1,500 FCFA work out to?',
+        prompt: 'WashDay bags hold up to 12 items, like a basket. Per item, what does $15 work out to?',
         options: [
-          { text: '200 FCFA an item', why: 'That\'s Mama Rose\'s price per item.' },
-          { text: '1,500 FCFA an item', why: 'That\'s per bag of 12.' },
-          { text: '125 FCFA an item' },
+          { text: '$2 an item', why: 'That\'s Mama Rose\'s price per item.' },
+          { text: '$15 an item', why: 'That\'s per bag of 12.' },
+          { text: '$1.25 an item' },
         ],
         answer: 2,
       },
@@ -110,25 +110,25 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Clinton\'s old pricing logic is the problem?',
         lines: [
-          'Mama Rose charges me 1,000 a bag.',
-          'I add 500 for my work.',
-          'So 1,500 is the right price.',
-          'Students pay her 2,400 at the stand.',
+          'Mama Rose charges me 10 a bag.',
+          'I add 5 for my work.',
+          'So 15 is the right price.',
+          'Students pay her 24 at the stand.',
         ],
         bug: 2,
-        fix: 'So 1,500 is my cost-based price; check what it\'s worth to students.',
+        fix: 'So 15 is my cost-based price; check what it\'s worth to students.',
         explanation: 'Cost-plus ignores what customers already pay elsewhere.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Mama Rose charges 200 FCFA an item. What does a basket of 12 items cost at the stand, in FCFA?',
-        answers: ['2400', '2,400'],
+        prompt: 'Mama Rose charges $2 an item. What does a basket of 12 items cost at the stand, in dollars?',
+        answers: ['24'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
         prompt: 'Order these from lowest to highest.',
-        lines: ['Clinton\'s cost per bag (1,125)', 'WashDay\'s price (1,500)', 'Mama Rose\'s basket (2,400)'],
+        lines: ['Clinton\'s cost per bag ($11.25)', 'WashDay\'s price (15)', 'Mama Rose\'s basket (24)'],
       },
     ],
   },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Underpricing hides in plain sight',
     summary: 'If customers say "that\'s cheap!" without being asked, or never compare you with anything, your price may be leaving money on the table. Brenda\'s comment is a classic sign.',
   },
-  notes: 'Fictional: Mama Rose retail 200 FCFA/item, 2,400/basket of 12; bulk rate to WashDay 1,000/bag; WashDay 1,500/bag of up to 12 items (125/item).',
+  notes: 'Fictional: Mama Rose retail $2/item, 2,400/basket of 12; bulk rate to WashDay 1,000/bag; WashDay 1,500/bag of up to 12 items (125/item).',
 };
 
 export default lesson;

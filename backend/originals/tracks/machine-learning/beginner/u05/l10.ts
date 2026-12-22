@@ -7,7 +7,7 @@ const FIT = 'model = LinearRegression()\nmodel.fit(train[["open_hours"]], train[
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: scikit-learn',
-  summary: 'Halima\'s pencil line came down from the wall; scikit-learn\'s line went up. Check you can measure a forecast with MAE, fit and predict, and explain why the new line is only a little better.',
+  summary: 'Yasmin\'s pencil line came down from the wall; scikit-learn\'s line went up. Check you can measure a forecast with MAE, fit and predict, and explain why the new line is only a little better.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Fit, predict and score a line with scikit-learn', 'Compare forecasts with MAE'],
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Why is the scikit-learn line barely better than your pencil?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'scikit-learn is broken.', why: 'It found the best line. The limit is having only one clue.' },
           { text: 'My pencil was already close to the best line. To do much better, the model needs more clues, like holidays and rain.' },

@@ -4,17 +4,17 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the wedding',
-  summary: 'Chiamaka\'s wedding. Ada in the aso-ebi, sewn by Ngozi\'s tailor, dancing in every photo. Nobody asks about the gele. Check what you know: values, joy per naira, and generous vs ruthless.',
+  summary: 'Cristina\'s wedding. Ada in the wedding outfit, sewn by Naomi\'s tailor, dancing in every photo. Nobody asks about the headpiece. Check what you know: values, joy per dollar, and generous vs ruthless.',
   minutes: 12,
   milestone: 'CHECKPOINT',
-  outcomes: ['Use your values to decide', 'Score spending by joy per naira'],
+  outcomes: ['Use your values to decide', 'Score spending by joy per dollar'],
   learn: [
     {
       kind: 'story',
       title: 'The dance floor',
       beats: [
         { speaker: 'narrator', text: 'Ada\'s aunt, mid-dance: "Ada! Where did you sew this? It\'s nicer than mine!"' },
-        { speaker: 'ada', text: 'A secret, Auntie. A ₦30,000 secret.' },
+        { speaker: 'ada', text: 'A secret, Aunt. A $300 secret.' },
       ],
     },
   ],
@@ -38,8 +38,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A ₦20,000 line scored 4 out of 10. Naira per joy point?',
-        answers: ['5000', '5,000', '₦5,000', '₦5000'],
+        prompt: 'A $200 line scored 4 out of 10. Dollars per joy point?',
+        answers: ['50', '$50'],
         placeholder: 'A number',
       },
       {
@@ -57,19 +57,19 @@ const lesson: OriginalLesson = {
         prompt: 'Match each happy-spending pattern to an example.',
         pairs: [
           ['Experiences', 'Mexico City'],
-          ['Spending on others', 'Aso-ebi for Chiamaka'],
+          ['Spending on others', 'Wedding outfit for Cristina'],
           ['Making it a treat', 'Friday dinner'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Is it wrong that I spent ₦55,000 on aso-ebi while saving for Mexico?',
+        message: 'Is it wrong that I spent $550 on a wedding outfit while saving for Mexico?',
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Yes, Mexico should come first.', why: 'Family ranks higher for her.' },
-          { text: 'You should have paid ₦85,000.', why: 'She found a better version.' },
-          { text: 'Not at all. Family is your top value. You honoured it and saved ₦30,000. That\'s exactly how values-based spending works.' },
+          { text: 'You should have paid $850.', why: 'She found a better version.' },
+          { text: 'Not at all. Family is your top value. You honoured it and saved $300. That\'s exactly how values-based spending works.' },
         ],
         answer: 2,
       },
@@ -82,15 +82,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which conclusion ignores joy per naira?',
+        prompt: 'Which conclusion ignores joy per dollar?',
         lines: [
-          'Art class: 10 out of 10 for ₦15,000. Keep.',
-          'Online shopping: 2 for ₦35,000. Cut most.',
-          'Family support: 10 for ₦40,000. Cut, it\'s the biggest.',
+          'Art class: 10 out of 10 for $150. Keep.',
+          'Online shopping: 2 for $350. Cut most.',
+          'Family support: 10 for $400. Cut, it\'s the biggest.',
         ],
         bug: 2,
         fix: 'Family support: keep. Top value, top score.',
-        explanation: 'Biggest isn\'t worst. Joy per naira decides.',
+        explanation: 'Biggest isn\'t worst. Joy per dollar decides.',
       },
       {
         kind: 'mcq',
@@ -114,8 +114,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 2: Ada\'s monthly saving after the first cuts, in naira.',
-        answers: ['85000', '85,000', '₦85,000', '₦85000'],
+        prompt: 'Review, Chapter 2: Ada\'s monthly saving after the first cuts, in dollars.',
+        answers: ['850', '$850'],
         placeholder: 'A number',
       },
     ],

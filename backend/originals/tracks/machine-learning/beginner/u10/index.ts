@@ -32,7 +32,7 @@ const unit: OriginalUnit = {
   key: 'u10',
   title: 'Many trees',
   marker: 'v0.95',
-  story: 'Chidi\'s idea: if one tree wobbles, let a hundred vote. The forest beats every tree, but can it beat v0.9?',
+  story: 'Cyrus\'s idea: if one tree wobbles, let a hundred vote. The forest beats every tree, but can it beat v0.9?',
   goal: 'Use random forests and feature importance, and judge them against a simple model honestly.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

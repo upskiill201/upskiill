@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'Give me v0.9\'s case in one sentence.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'It\'s logistic regression.', why: 'Give the reasons.' },
           { text: 'It beats every forest and booster over 11 weeks, it\'s 200 times smaller, and every clinic can see why a patient is on the list.' },

@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'My test set has 2,000 bookings now, so my score is definitely right.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, size fixes everything.', why: 'Size can\'t fix a leak.' },
           { text: 'Make it 4,000.', why: 'Check for leaks first.' },

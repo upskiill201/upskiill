@@ -134,9 +134,9 @@ const lesson: OriginalLesson = {
         prompt: 'Keep the option, or drop it?',
         groups: ['Keep', 'Drop'],
         items: [
-          { text: 'Express: third-years asked, margin 1,075', group: 0 },
+          { text: 'Express: third-years asked, margin $10.75', group: 0 },
           { text: 'Scented bags: nobody asked', group: 1 },
-          { text: 'Saver: Esther asked, margin 275', group: 0 },
+          { text: 'Saver: Esther asked, margin $2.75', group: 0 },
         ],
       },
     ],
@@ -147,7 +147,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'The jam study, carefully',
-    summary: 'Iyengar and Lepper\'s 2000 study is famous, but later research found choice overload doesn\'t always happen. The safe lesson: make options easy to compare and don\'t add them for their own sake.',
+    summary: 'Iyengar and Lepper\'s 20 study is famous, but later research found choice overload doesn\'t always happen. The safe lesson: make options easy to compare and don\'t add them for their own sake.',
   },
   notes: 'Iyengar & Lepper (2000), Journal of Personality and Social Psychology: 24 vs 6 jams (about 3% vs 30% purchased). Meta-analysis Scheibehenne, Greifeneder & Todd (2010) found mixed effects. Compromise effect: Simonson (1989).',
 };

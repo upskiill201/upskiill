@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The first cut',
-  summary: 'Ada needs to find ₦130,000 a month. Her line has five creep items and one thing she loves. Where should the first cut come from? You choose.',
+  summary: 'Ada needs to find $1,300 a month. Her line has five creep items and one thing she loves. Where should the first cut come from? You choose.',
   minutes: 11,
   outcomes: [
     'Choose the easiest, least painful cuts first',
@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       title: 'Sunday night',
       beats: [
         { speaker: 'narrator', text: 'Sunday night. Ada\'s line is on the fridge, held up by a Nopal magnet Lucía sent her.' },
-        { speaker: 'ada', text: 'Rides ₦35,000 on top. Delivery ₦25,000. Phone ₦20,000. Gym ₦12,000. Subscriptions ₦8,000. And my art class, ₦15,000.' },
-        { speaker: 'narrator', text: 'Ngozi, eating jollof from the pot: "Cut the art class. It\'s the most expensive thing that isn\'t food."' },
+        { speaker: 'ada', text: 'Rides $350 on top. Delivery $250. Phone $200. Gym $120. Subscriptions $80. And my art class, $150.' },
+        { speaker: 'narrator', text: 'Naomi, eating fried rice from the pot: "Cut the art class. It\'s the most expensive thing that isn\'t food."' },
         { speaker: 'ada', text: 'But it\'s the only thing on here I actually love.' },
         { speaker: 'tey', text: 'This is where most people cut the wrong thing first: the joy, instead of the stuff that gives nothing. Which one should Ada cut tonight?' },
       ],
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Ada cut first?',
         options: [
           { text: 'The art class: it\'s the biggest single "extra".', outcome: 'It\'s also the one she values most. Cutting joy first makes the whole plan feel like punishment, and plans that feel like punishment don\'t last.' },
-          { text: 'The gym (2 visits) and the extra subscriptions: ₦20,000 for almost nothing.', outcome: 'Yes. Ten minutes to cancel, no loss she\'ll feel, ₦20,000 a month back. Quick wins first build momentum. The art class stays.', best: true },
+          { text: 'The gym (2 visits) and the extra subscriptions: $200 for almost nothing.', outcome: 'Yes. Ten minutes to cancel, no loss she\'ll feel, $200 a month back. Quick wins first build momentum. The art class stays.', best: true },
           { text: 'Everything at once, starting tomorrow.', outcome: 'All five at once is a shock. She\'d last a week. Easy wins first, then the harder ones.' },
         ],
       },
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Gym ₦12,000 + subscriptions ₦8,000. How much does the first cut free up?',
-        answers: ['20000', '20,000', '₦20,000', '₦20000'],
+        prompt: 'Gym $120 + subscriptions $80. How much does the first cut free up?',
+        answers: ['200', '$200'],
         placeholder: 'A number',
       },
       {
@@ -64,9 +64,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why not cut the art class first, even though it\'s ₦15,000?',
+        prompt: 'Why not cut the art class first, even though it\'s $150?',
         options: [
-          { text: 'It\'s free', why: 'It costs ₦15,000.' },
+          { text: 'It\'s free', why: 'It costs $150.' },
           { text: 'It\'s what she values most; cutting joy first makes the plan feel like punishment' },
           { text: 'Lucía said so', why: 'It\'s about Ada\'s values.' },
         ],
@@ -75,12 +75,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Ngozi says cut the art class. It\'s the biggest extra.',
+        message: 'Naomi says cut the art class. It\'s the biggest extra.',
         prompt: 'Tey\'s best reply?',
         options: [
-          { text: 'Ngozi\'s right.', why: 'Price alone doesn\'t decide what to cut.' },
-          { text: 'Don\'t cut anything.', why: 'She needs ₦130,000 a month.' },
-          { text: 'Biggest isn\'t the test. Value is. The gym and subscriptions give you almost nothing for ₦20,000. Start there.' },
+          { text: 'Naomi\'s right.', why: 'Price alone doesn\'t decide what to cut.' },
+          { text: 'Don\'t cut anything.', why: 'She needs $1,300 a month.' },
+          { text: 'Biggest isn\'t the test. Value is. The gym and subscriptions give you almost nothing for $200. Start there.' },
         ],
         answer: 2,
       },
@@ -105,8 +105,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada needs ₦130,000 more a month. After the first ₦20,000 cut, how much more does she still need?',
-        answers: ['110000', '110,000', '₦110,000', '₦110000'],
+        prompt: 'Ada needs $1,300 more a month. After the first $200 cut, how much more does she still need?',
+        answers: ['1100', '1,100', '$1,100', '$1100'],
         placeholder: 'A number',
       },
       {

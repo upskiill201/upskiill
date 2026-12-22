@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: 'The review',
   marker: 'Ask card v5',
-  story: 'Review day. Ada makes her ask perfectly, and Tobi says the budget is tight. It isn\'t over.',
+  story: 'Review day. Ada makes her ask perfectly, and Toby says the budget is tight. It isn\'t over.',
   goal: 'Turn a no into a staged deal, concede in shrinking steps, close in writing, ask without backlash and follow through.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

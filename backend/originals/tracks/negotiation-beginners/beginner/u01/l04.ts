@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Why it feels awkward',
-  summary: 'Ada\'s heart races at the thought of asking Mr Adeyemi about the rent. Tey explains where the awkwardness comes from, and three things that make it smaller.',
+  summary: 'Ada\'s heart races at the thought of asking Mr Romano about the rent. Tey explains where the awkwardness comes from, and three things that make it smaller.',
   minutes: 11,
   outcomes: [
     'Name the fears that make asking feel awkward',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         { tey: 'Most awkwardness comes from three fears: "they\'ll say no", "they\'ll think I\'m greedy", and "it\'ll hurt the relationship". Which is yours?', replies: ['All three, honestly.'] },
         { tey: 'Normal. Here\'s the surprise: research finds people say yes to direct requests more often than askers expect. Your brain is guessing too low.', replies: ['But my heart still races.'] },
         { tey: 'Then don\'t fight it. In one study, people who told themselves "I\'m excited" before a stressful task did better than people who said "I\'m calm". Same racing heart, a better label.', replies: ['What else helps?'] },
-        { tey: 'Write the first sentence down, and say it out loud twice. "Mr Adeyemi, I\'d like to stay. Can we talk about the new rent?" Once it\'s rehearsed, it\'s just a sentence.' },
+        { tey: 'Write the first sentence down, and say it out loud twice. "Mr Romano, I\'d like to stay. Can we talk about the new rent?" Once it\'s rehearsed, it\'s just a sentence.' },
       ],
     },
     {
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Ada\'s first line.',
-        template: '"Mr Adeyemi, I\'d like to [[1]]. Can we [[2]] about the new rent?"',
+        template: '"Mr Romano, I\'d like to [[1]]. Can we [[2]] about the new rent?"',
         blanks: [['stay'], ['talk']],
         distractors: ['leave', 'fight'],
       },

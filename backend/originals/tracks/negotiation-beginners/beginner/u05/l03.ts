@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Concessions: slowly, and in return',
-  summary: 'Still outside the meeting room. Ada is ready to say "₦400,000 is fine". Tey explains how to move from ₦480,000 without giving away everything at once.',
+  summary: 'Still outside the meeting room. Ada is ready to say "$4,000 is fine". Tey explains how to move from $4,800 without giving away everything at once.',
   minutes: 12,
   outcomes: [
     'Make concessions in shrinking steps',
@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'You asked for ₦480,000. If you jump to ₦400,000, what does Tobi learn?', replies: ['That I didn\'t mean ₦480,000?'] },
-        { tey: 'Exactly. Big jumps say "there\'s lots more room". Move in smaller and smaller steps: maybe ₦450,000, then ₦430,000. Each step says "we\'re getting close".', replies: ['And I give something each time?'] },
-        { tey: 'Never give without getting. Use "if... then": "If I can do ₦420,000 this quarter, then could we agree ₦480,000 in writing once the two goals are done?"', replies: ['What else could I ask for?'] },
+        { tey: 'You asked for $4,800. If you jump to $4,000, what does Toby learn?', replies: ['That I didn\'t mean $4,800?'] },
+        { tey: 'Exactly. Big jumps say "there\'s lots more room". Move in smaller and smaller steps: maybe $4,500, then $4,300. Each step says "we\'re getting close".', replies: ['And I give something each time?'] },
+        { tey: 'Never give without getting. Use "if... then": "If I can do $4,200 this quarter, then could we agree $4,800 in writing once the two goals are done?"', replies: ['What else could I ask for?'] },
         { tey: 'Things that are cheap for him and valuable to you: a training budget, a title, a review date. Don\'t give all your moves at once. Keep one for the end.' },
       ],
     },
@@ -28,11 +28,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Moving from ₦480,000.',
+    scenario: 'Moving from $4,800.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'What does a big jump from ₦480,000 to ₦400,000 signal?',
+        prompt: 'What does a big jump from $4,800 to $4,000 signal?',
         options: [
           { text: 'There\'s a lot more room to move' },
           { text: 'Ada is being generous', why: 'It mainly signals her first number wasn\'t real.' },
@@ -53,15 +53,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'From ₦480,000 to ₦450,000 is a step of how much, in naira?',
-        answers: ['30000', '30,000'],
+        prompt: 'From $4,800 to $4,500 is a step of how much, in dollars?',
+        answers: ['300'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match what Ada gives to what she asks for in return.',
         pairs: [
-          ['₦420,000 this quarter', '₦480,000 after two goals, in writing'],
+          ['$4,200 this quarter', '$4,800 after two goals, in writing'],
           ['Waiting three months', 'A fixed review date'],
           ['Leading the design system', 'A course budget'],
         ],
@@ -74,14 +74,14 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'That\'s fine.', why: 'She\'d leave value behind.' },
           { text: 'Then you get one thing and give up the rest. Link every move: "If I accept X, then could we agree Y?"' },
-          { text: 'Refuse anything below ₦480,000.', why: 'Rigid; there\'s a good staged deal available.' },
+          { text: 'Refuse anything below $4,800.', why: 'Rigid; there\'s a good staged deal available.' },
         ],
         answer: 1,
       },
       {
         kind: 'fillBlank',
         prompt: 'The linking words.',
-        template: '"[[1]] I can do ₦420,000 this quarter, [[2]] could we agree ₦480,000 in writing?"',
+        template: '"[[1]] I can do $4,200 this quarter, [[2]] could we agree $4,800 in writing?"',
         blanks: [['If'], ['then']],
         distractors: ['Sorry', 'never'],
       },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Ada\'s plan gives something for nothing?',
         lines: [
-          'If ₦420,000 now, then ₦480,000 after the goals.',
+          'If $4,200 now, then $4,800 after the goals.',
           'If I wait three months, then a fixed review date.',
           'And I\'ll also take on hiring the new intern.',
           'If I lead the design system, then a course budget.',
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ada set her walk-away at ₦420,000 now, if there is a written path to more. Is ₦420,000 now, with that path, acceptable? (yes or no)',
+        prompt: 'Ada set her walk-away at $4,200 now, if there is a written path to more. Is $4,200 now, with that path, acceptable? (yes or no)',
         answers: ['yes', 'Yes'],
         placeholder: 'yes or no',
       },
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     title: 'The pattern of concessions',
     summary: 'Negotiation research suggests the size and timing of concessions shape what the other side expects. Shrinking concessions signal you\'re near your limit, so they stop pushing.',
   },
-  notes: 'Concession patterns: e.g. Yukl (1974); standard teaching in Thompson, The Mind and the Heart of the Negotiator. Fictional figures: ask ₦480,000; walk-away ₦420,000 (BATNA offer elsewhere).',
+  notes: 'Concession patterns: e.g. Yukl (1974); standard teaching in Thompson, The Mind and the Heart of the Negotiator. Fictional figures: ask $4,800; walk-away $4,200 (BATNA offer elsewhere).',
 };
 
 export default lesson;

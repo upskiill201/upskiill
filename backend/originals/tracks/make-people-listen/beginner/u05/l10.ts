@@ -34,8 +34,8 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Lunch is finished. Papa looks relaxed. What should Miracle open with?',
         options: [
-          { text: 'Thanks, the shared interest, then: "Before I say anything about Lagos, what worries you most?"' },
-          { text: '"I\'m going to Lagos and that\'s final."', why: 'Reactance, live on air.' },
+          { text: 'Thanks, the shared interest, then: "Before I say anything about Boston, what worries you most?"' },
+          { text: '"I\'m going to Boston and that\'s final."', why: 'Reactance, live on air.' },
           { text: 'The twenty-slide PowerPoint, resurrected', why: 'Let it rest in peace.' },
         ],
         answer: 0,
@@ -90,9 +90,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Mama asks: "Who will look after you?" Which reply answers her real worry?',
         options: [
-          { text: '"I\'ll stay with Auntie Ngozi\'s family at first. And you can meet my manager on a video call. Would that help?"' },
+          { text: '"I\'ll stay with Aunt Naomi\'s family at first. And you can meet my manager on a video call. Would that help?"' },
           { text: '"I can look after myself."', why: 'True, but it dismisses her worry.' },
-          { text: '"Lagos has lots of people."', why: 'People aren\'t the same as someone looking after her.' },
+          { text: '"Boston has lots of people."', why: 'People aren\'t the same as someone looking after her.' },
         ],
         answer: 0,
       },
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
           'Can we keep talking this week?',
         ],
         bug: 2,
-        fix: 'Here\'s how I\'d handle each one: savings, Auntie Ngozi, and a call every Sunday.',
+        fix: 'Here\'s how I\'d handle each one: savings, Aunt Naomi, and a call every Sunday.',
         explanation: 'Gloating turns understanding into a fight. Show how you\'ll handle each worry.',
       },
       {
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'miracle',
-        message: '(back on the line, voice shaking) Papa said: "I am still afraid. But I understand now. If you save the money first and stay with Ngozi, you have my blessing. And you will call every Sunday." Mama is crying. I\'m crying. Everyone\'s crying.',
+        message: '(back on the line, voice shaking) Papa said: "I am still afraid. But I understand now. If you save the money first and stay with Naomi, you have my blessing. And you will call every Sunday." Mama is crying. I\'m crying. Everyone\'s crying.',
         prompt: 'Tey\'s response?',
         options: [
           { text: 'Finally, you won!', why: 'It was never about winning.' },

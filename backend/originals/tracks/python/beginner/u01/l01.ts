@@ -21,8 +21,8 @@ const lesson: OriginalLesson = {
         { speaker: 'narrator', text: 'He wants it to be easy to read and fun to use, building on ideas from ABC, a teaching language he had worked on. It needs a name.' },
         { speaker: 'narrator', text: "He's a big fan of a British comedy show, Monty Python's Flying Circus. So he calls it Python. Not after the snake." },
         { speaker: 'narrator', text: 'In February 1991 he shares the first version with the world. Today, millions of people use it.' },
-        { speaker: 'narrator', text: 'Lagos, today. Ada runs the savings group at her office: ten colleagues pay in every month, and one takes the whole pot. She tracks it all in a battered notebook.' },
-        { speaker: 'ada', text: "Tunde says he paid in March. The notebook says he didn't. This is the third argument this year." },
+        { speaker: 'narrator', text: 'Boston, today. Ada runs the savings group at her office: ten colleagues pay in every month, and one takes the whole pot. She tracks it all in a battered notebook.' },
+        { speaker: 'ada', text: "Timur says he paid in March. The notebook says he didn't. This is the third argument this year." },
         { speaker: 'arjun', text: "You need a program, not a notebook. Learn Python. And start where Python started: with one line." },
       ],
       choice: {
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Learn what Python is, and run one line of it today',
-            outcome: 'Ten minutes later, her phone prints "Hello, Ajo!". It is a tiny start, and it is real code.',
+            outcome: 'Ten minutes later, her phone prints "Hello, Club!". It is a tiny start, and it is real code.',
             best: true,
           },
           {
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Your first line of Python',
       caption: 'This is a complete Python program: one line. Press Run.',
-      code: 'print("Hello, Ajo!")\n',
+      code: 'print("Hello, Club!")\n',
       challenge: 'Change the words inside the quotes to your own name and run it again.',
     },
   ],
@@ -115,12 +115,12 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'print("Ajo")',
+        code: 'print("Club")',
         language: 'python',
         options: [
-          { text: '"Ajo"', why: 'The quotes tell Python where the text starts and ends. They are not printed.' },
-          { text: 'print("Ajo")', why: 'Python runs the code. It does not print the code itself.' },
-          { text: 'Ajo' },
+          { text: '"Club"', why: 'The quotes tell Python where the text starts and ends. They are not printed.' },
+          { text: 'print("Club")', why: 'Python runs the code. It does not print the code itself.' },
+          { text: 'Club' },
         ],
         answer: 2,
       },
@@ -138,9 +138,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete the line so it prints Hello, Ajo!',
+        prompt: 'Complete the line so it prints Hello, Club!',
         language: 'python',
-        template: '[[1]]("Hello, Ajo!")',
+        template: '[[1]]("Hello, Club!")',
         blanks: [['print']],
         distractors: ['Print', 'say', 'show'],
       },

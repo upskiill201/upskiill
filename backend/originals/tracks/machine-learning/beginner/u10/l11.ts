@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'The clinic phones are old. Does it matter which model we pick?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'No difference at all.', why: 'Size differs a lot.' },
           { text: 'The forest is smaller.', why: 'It\'s far bigger.' },

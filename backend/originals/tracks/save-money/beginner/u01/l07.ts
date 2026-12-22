@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Emergency fund first',
-  summary: 'Kofi wants every cedi on the laptop. Miracle sends a voice note: "Before the laptop, put GH₵300 aside you never touch." He thinks she\'s wrong. Tey explains why she isn\'t.',
+  summary: 'Niko wants every dollar on the laptop. Miracle sends a voice note: "Before the laptop, put $300 aside you never touch." He thinks she\'s wrong. Tey explains why she isn\'t.',
   minutes: 11,
   outcomes: [
     'Explain what an emergency fund is for',
@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Kofi has GH₵790 he can use. He wants all of it in the laptop jar. Miracle says: GH₵300 in an emergency fund first. Who\'s right?', replies: ['Kofi? The laptop is urgent.'] },
-        { tey: 'Here\'s the problem. Imagine week 9, the jar has GH₵1,350, and Kofi needs GH₵250 for a clinic visit. Where does it come from?', replies: ['The laptop jar?'] },
-        { tey: 'Right. And now the laptop is GH₵250 further away, and he\'s stressed. Or worse, he takes a fast loan to protect the jar. An emergency fund stops one bad week from undoing months of saving.', replies: ['How big should it be?'] },
-        { tey: 'For a start: enough for a typical surprise. For Kofi, GH₵300 covers a clinic visit, a phone repair or an urgent bus home. Later it can grow. Many people aim for one month of essential costs, then three.', replies: ['And what counts as an emergency?'] },
-        { tey: 'Something urgent, necessary and unexpected. Illness, a safety problem, a broken thing you can\'t study or work without. Not a sale, a party or a laptop you\'ve planned for.', replies: ['So the GH₵300 is separate?'] },
-        { tey: 'Completely. Different place, different name: "Emergency. Do not touch." Then the laptop jar starts at GH₵490 instead of GH₵790. Slower, but it can\'t be knocked over by one bad week.' },
+        { tey: 'Niko has $790 he can use. He wants all of it in the laptop jar. Miracle says: $300 in an emergency fund first. Who\'s right?', replies: ['Niko? The laptop is urgent.'] },
+        { tey: 'Here\'s the problem. Imagine week 9, the jar has $1,350, and Niko needs $250 for a clinic visit. Where does it come from?', replies: ['The laptop jar?'] },
+        { tey: 'Right. And now the laptop is $250 further away, and he\'s stressed. Or worse, he takes a fast loan to protect the jar. An emergency fund stops one bad week from undoing months of saving.', replies: ['How big should it be?'] },
+        { tey: 'For a start: enough for a typical surprise. For Niko, $300 covers a clinic visit, a phone repair or an urgent bus home. Later it can grow. Many people aim for one month of essential costs, then three.', replies: ['And what counts as an emergency?'] },
+        { tey: 'Something urgent, necessary and unexpected. Illness, a safety problem, a broken thing you can\'t study or work without. Not a sale, a party or a laptop you\'ve planned for.', replies: ['So the $300 is separate?'] },
+        { tey: 'Completely. Different place, different name: "Emergency. Do not touch." Then the laptop jar starts at $490 instead of $790. Slower, but it can\'t be knocked over by one bad week.' },
       ],
     },
     {
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi has GH₵790. GH₵300 goes to the emergency fund. What\'s left for the laptop jar?',
-        answers: ['490', 'GH₵490', '490 cedis'],
+        prompt: 'Niko has $790. $300 goes to the emergency fund. What\'s left for the laptop jar?',
+        answers: ['490', '$490'],
         placeholder: 'A number',
       },
       {
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'Why not put all GH₵790 in the laptop jar and use it if there\'s an emergency?',
+        message: 'Why not put all $790 in the laptop jar and use it if there\'s an emergency?',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Because then every emergency eats your laptop, and you start borrowing to protect it. Separate jars, separate jobs.' },
@@ -89,9 +89,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which part of Kofi\'s set-up undoes the point?',
+        prompt: 'Which part of Niko\'s set-up undoes the point?',
         lines: [
-          'Emergency fund: GH₵300.',
+          'Emergency fund: $300.',
           'Kept in a separate place, named "Do not touch".',
           'Also used for anything that feels urgent, like sales ending soon.',
         ],
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Starting the jar at GH₵490 instead of GH₵790 makes the goal slower. Why is it still worth it?',
+        prompt: 'Starting the jar at $490 instead of $790 makes the goal slower. Why is it still worth it?',
         options: [
           { text: 'It isn\'t worth it', why: 'Without it, week 9 would have cost him the laptop money.' },
           { text: 'Because emergency funds earn more', why: 'It\'s about protection, not earnings.' },
@@ -111,14 +111,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s essential costs are about GH₵900 a month. How much would a one-month emergency fund be?',
-        answers: ['900', 'GH₵900', '900 cedis'],
+        prompt: 'Niko\'s essential costs are about $900 a month. How much would a one-month emergency fund be?',
+        answers: ['900', '$900'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s money set-up.',
-        lines: ['Build a GH₵300 emergency fund', 'Keep it separate and named', 'Start the laptop jar with the rest', 'Save toward the laptop weekly'],
+        prompt: 'Order Niko\'s money set-up.',
+        lines: ['Build a $300 emergency fund', 'Keep it separate and named', 'Start the laptop jar with the rest', 'Save toward the laptop weekly'],
       },
     ],
   },
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     title: 'Why the first one is small',
     summary: 'Many people never start an emergency fund because "three months of costs" sounds impossible. Starting with one typical surprise makes it reachable, and the first small fund is the one that changes how money stress feels.',
   },
-  notes: 'Emergency fund staging (starter → 1 month → 3–6 months) is common guidance from consumer finance bodies; stated generally. Kofi\'s essentials ~900/month (from Budgeting: needs ~860). EF 300, jar starts 490 (Course 2 running numbers).',
+  notes: 'Emergency fund staging (starter → 1 month → 3–6 months) is common guidance from consumer finance bodies; stated generally. Niko\'s essentials ~900/month (from Budgeting: needs ~860). EF 300, jar starts 490 (Course 2 running numbers).',
 };
 
 export default lesson;

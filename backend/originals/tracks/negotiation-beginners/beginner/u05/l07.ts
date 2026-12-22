@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Closing myths',
-  summary: 'Remi says you should get everything in one go. Ngozi says the handshake is the deal. Ada checks each belief against what happened at her review. Fact or myth?',
+  summary: 'Remi says you should get everything in one go. Naomi says the handshake is the deal. Ada checks each belief against what happened at her review. Fact or myth?',
   minutes: 11,
   outcomes: [
     'Avoid common mistakes at the end of a negotiation',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Once they say no, the negotiation is over.',
           isFact: false,
-          explain: 'Myth. Tobi\'s no became a staged deal in ten minutes. Many first nos mean "not like this" or "not now".',
+          explain: 'Myth. Toby\'s no became a staged deal in ten minutes. Many first nos mean "not like this" or "not now".',
         },
         {
           text: 'The deal is done at the handshake.',
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         {
           text: 'A good deal you can live with beats holding out for a perfect one.',
           isFact: true,
-          explain: 'Fact. ₦420,000 now with a written path to ₦480,000 is above Ada\'s walk-away. Holding out for ₦480,000 today might have got nothing.',
+          explain: 'Fact. $4,200 now with a written path to $4,800 is above Ada\'s walk-away. Holding out for $4,800 today might have got nothing.',
         },
         {
           text: 'How the other side feels at the end affects whether the deal works.',
@@ -79,10 +79,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'remi',
-        message: 'You should have pushed for ₦480,000 today. Never settle!',
+        message: 'You should have pushed for $4,800 today. Never settle!',
         prompt: "Ada's best reply?",
         options: [
-          { text: '₦420,000 is above my walk-away, and ₦480,000 is written down for February. Pushing harder might have got nothing.' },
+          { text: '$4,200 is above my walk-away, and $4,800 is written down for February. Pushing harder might have got nothing.' },
           { text: 'You\'re right, I failed.', why: 'It was a good deal.' },
           { text: 'I\'ll go back and demand it now.', why: 'That would damage the trust she built.' },
         ],
@@ -97,13 +97,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many minutes did it take to turn Tobi\'s no into a staged deal?',
+        prompt: 'How many minutes did it take to turn Toby\'s no into a staged deal?',
         answers: ['10', 'ten'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why does it matter that Tobi felt good at the end?',
+        prompt: 'Why does it matter that Toby felt good at the end?',
         options: [
           { text: 'It doesn\'t matter', why: 'He decides her next review.' },
           { text: 'So he gives her a gift', why: 'It\'s about the working relationship.' },

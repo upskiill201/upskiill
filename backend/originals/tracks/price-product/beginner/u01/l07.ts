@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         {
           text: 'A small price rise can change profit a lot.',
           isFact: true,
-          explain: 'Fact. Raise 1,500 to 1,600 and the margin goes from 375 to 475: 27% more per bag, from a price rise of under 7%.',
+          explain: 'Fact. Raise 15 to 16 and the margin goes from $3.75 to $4.75: 27% more per bag, from a price rise of under 7%.',
         },
         {
           text: 'The right price is your cost plus a little bit.',
@@ -48,17 +48,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'At 1,600 FCFA with a 1,125 cost, what is the margin per bag?',
-        answers: ['475'],
+        prompt: 'At $16 with a $11.25 cost, what is the margin per bag?',
+        answers: ['4.75', '$4.75'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Margin rises from 375 to 475. By about what percent?',
+        prompt: 'Margin rises from $3.75 to $4.75. By about what percent?',
         options: [
           { text: 'About 27%' },
           { text: 'About 7%', why: 'That\'s the price rise; the margin rises much more.' },
-          { text: '100%', why: '100 more on 375 is about 27%.' },
+          { text: '100%', why: '1 more on $3.75 is about 27%.' },
         ],
         answer: 0,
       },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'If I\'m the cheapest in Buea, everyone will use me!',
+        message: 'If I\'m the cheapest in Eugene, everyone will use me!',
         prompt: "David's best reply?",
         options: [
           { text: 'Yes, be the cheapest.', why: 'That\'s how he got busy and broke.' },
@@ -96,11 +96,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The price goes from 1,500 to 1,600. By roughly what percent is that?',
+        prompt: 'The price goes from 15 to 16. By roughly what percent is that?',
         options: [
           { text: 'About 27%', why: 'That\'s the margin rise.' },
           { text: 'About 7%' },
-          { text: '100%', why: '100 more on 1,500 is under 7%.' },
+          { text: '100%', why: '1 more on 15 is under 7%.' },
         ],
         answer: 1,
       },
@@ -126,14 +126,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What is the lowest price WashDay can charge without losing money on an ordinary bag, in FCFA?',
-        answers: ['1125', '1,125'],
+        prompt: 'What is the lowest price WashDay can charge without losing money on an ordinary bag, in dollars?',
+        answers: ['11.25', '$11.25'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
         prompt: 'Order these prices for a standard bag, lowest to highest.',
-        lines: ['1,125 (the floor)', '1,500 (today\'s guess)', '1,725 (pays Clinton like the library)'],
+        lines: ['$11.25 (the floor)', '15 (today\'s guess)', '$17.25 (pays Clinton like the library)'],
       },
     ],
   },

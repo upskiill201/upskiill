@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: 'Instead of one offer, give him three at once. Each one should be equally good for you, just built differently.', replies: ['Like what?'] },
-        { tey: 'A: ₦1,400,000 for one year. B: ₦1,350,000 for two years. C: ₦1,320,000 for two years, and you handle small repairs up to ₦50,000 a year.', replies: ['Why three?'] },
+        { tey: 'A: $14,000 for one year. B: $13,500 for two years. C: $13,200 for two years, and you handle small repairs up to $500 a year.', replies: ['Why three?'] },
         { tey: 'Researchers call these MESOs: multiple equivalent simultaneous offers. People like having a choice, and they look flexible. Studies found they often lead to better deals for both sides.', replies: ['And his choice tells me something.'] },
         { tey: 'Exactly. If he picks B, the lease length matters most to him. If he picks A, he wants the money now. Either way, you\'re happy, because you built all three.' },
       ],
@@ -34,9 +34,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the offer to what it gives him.',
         pairs: [
-          ['A: ₦1,400,000, one year', 'More money now'],
-          ['B: ₦1,350,000, two years', 'No empty months'],
-          ['C: ₦1,320,000, two years, repairs', 'Less hassle'],
+          ['A: $14,000, one year', 'More money now'],
+          ['B: $13,500, two years', 'No empty months'],
+          ['C: $13,200, two years, repairs', 'Less hassle'],
         ],
       },
       {
@@ -87,8 +87,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Offer B over two years: ₦1,350,000 × 2. Total rent, in naira?',
-        answers: ['2700000', '2,700,000'],
+        prompt: 'Offer B over two years: $13,500 × 2. Total rent, in dollars?',
+        answers: ['27000', '27,000'],
         placeholder: 'A number',
       },
       {
@@ -105,13 +105,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which of Ada\'s offers breaks the MESO rule?',
         lines: [
-          'A: ₦1,400,000 for one year.',
-          'B: ₦1,350,000 for two years.',
-          'C: ₦1,500,000 for one year, which I\'d hate.',
+          'A: $14,000 for one year.',
+          'B: $13,500 for two years.',
+          'C: $15,000 for one year, which I\'d hate.',
           'Each one works for me.',
         ],
         bug: 2,
-        fix: 'C: ₦1,320,000 for two years, with small repairs.',
+        fix: 'C: $13,200 for two years, with small repairs.',
         explanation: 'Every offer must be one she\'s happy with.',
       },
       {

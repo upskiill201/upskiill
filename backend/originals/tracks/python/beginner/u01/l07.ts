@@ -25,13 +25,13 @@ const lesson: OriginalLesson = {
         {
           title: 'Mix text and numbers freely',
           body: 'With commas, numbers and text can sit side by side. Python even works out sums first.',
-          code: 'print("Pot:", 10 * 20000)\n# Pot: 200000',
+          code: 'print("Pot:", 10 * 200)\n# Pot: 2000',
           language: 'python',
         },
         {
           title: 'sep: what goes between',
           body: 'Add sep= at the end to choose the separator instead of a space.',
-          code: 'print("Ada", "Tunde", "Bisi", sep=" | ")\n# Ada | Tunde | Bisi',
+          code: 'print("Ada", "Timur", "Beth", sep=" | ")\n# Ada | Timur | Beth',
           language: 'python',
         },
         {
@@ -46,12 +46,12 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Ada\'s summary line',
       caption: 'Text and numbers in one line. Press Run.',
-      code: 'print("Members:", 10)\nprint("Monthly share:", 20000)\nprint("Pot:", 10 * 20000)\nprint("Ada", "Tunde", "Bisi", sep=" | ")\n',
-      challenge: 'Add a line that prints Next up: Tunde, using a comma between the two parts.',
+      code: 'print("Members:", 10)\nprint("Monthly share:", 200)\nprint("Pot:", 10 * 200)\nprint("Ada", "Timur", "Beth", sep=" | ")\n',
+      challenge: 'Add a line that prints Next up: Timur, using a comma between the two parts.',
     },
   ],
   apply: {
-    scenario: 'Ada prints her ajo summary.',
+    scenario: 'Ada prints her club summary.',
     items: [
       {
         kind: 'mcq',
@@ -69,11 +69,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the pot with a label',
-        starter: '# Print: Pot: followed by 10 * 20000\n',
-        solution: 'print("Pot:", 10 * 20000)\n',
-        hint: 'Text, a comma, then the sum: print("Pot:", 10 * 20000)',
+        starter: '# Print: Pot: followed by 10 * 200\n',
+        solution: 'print("Pot:", 10 * 200)\n',
+        hint: 'Text, a comma, then the sum: print("Pot:", 10 * 200)',
         checks: [
-          { message: 'Print Pot: 200000', outputIncludes: 'Pot: 200000' },
+          { message: 'Print Pot: 2000', outputIncludes: 'Pot: 2000' },
           { message: 'Let Python do the sum', codeIncludes: '*' },
         ],
       },
@@ -92,9 +92,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Make the names print as Ada, Tunde',
+        prompt: 'Make the names print as Ada, Timur',
         language: 'python',
-        template: 'print("Ada", "Tunde", [[1]]=", ")',
+        template: 'print("Ada", "Timur", [[1]]=", ")',
         blanks: [['sep']],
         distractors: ['end', 'gap'],
       },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Put the lines in order to print a summary: title, then members, then pot.',
         language: 'python',
-        lines: ['print("AJO SUMMARY")', 'print("Members:", 10)', 'print("Pot:", 200000)'],
+        lines: ['print("CLUB SUMMARY")', 'print("Members:", 10)', 'print("Pot:", 2000)'],
       },
       {
         kind: 'typeAnswer',
@@ -113,21 +113,21 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Print the members separated by commas',
-        starter: '# Print exactly: Ada, Tunde, Bisi\n',
-        solution: 'print("Ada", "Tunde", "Bisi", sep=", ")\n',
+        starter: '# Print exactly: Ada, Timur, Beth\n',
+        solution: 'print("Ada", "Timur", "Beth", sep=", ")\n',
         hint: 'Three names as three items, then sep=", " at the end.',
         checks: [
-          { message: 'Print Ada, Tunde, Bisi', outputEquals: 'Ada, Tunde, Bisi' },
+          { message: 'Print Ada, Timur, Beth', outputEquals: 'Ada, Timur, Beth' },
           { message: 'Use sep instead of typing the commas into one string', codeIncludes: 'sep=' },
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Ada wants "Pot: 200000". Which line is wrong?',
+        prompt: 'Ada wants "Pot: 2000". Which line is wrong?',
         language: 'python',
-        lines: ['print("Members:", 10)', 'print("Pot:" 200000)'],
+        lines: ['print("Members:", 10)', 'print("Pot:" 2000)'],
         bug: 1,
-        fix: 'print("Pot:", 200000)',
+        fix: 'print("Pot:", 2000)',
         explanation: 'Each item needs a comma between it and the next.',
       },
       {
@@ -141,9 +141,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build: print("Next up:", "Tunde")',
+        prompt: 'Build: print("Next up:", "Timur")',
         language: 'python',
-        tiles: ['print(', '"Next up:"', ',', '"Tunde"', ')'],
+        tiles: ['print(', '"Next up:"', ',', '"Timur"', ')'],
         distractors: ['+', 'sep'],
       },
     ],

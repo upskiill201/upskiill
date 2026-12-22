@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: '"We can do this"',
-  summary: 'Tuesday. Fourteen clinics live by 5 p.m. Something has shifted. Halima says "we\'ll do 14 again tomorrow" like it\'s a fact. On the bus home, Tey sends Miracle a read on why a team\'s belief in itself matters so much.',
+  summary: 'Tuesday. Fourteen clinics live by 5 p.m. Something has shifted. Yasmin says "we\'ll do 14 again tomorrow" like it\'s a fact. On the bus home, Tey sends Miracle a read on why a team\'s belief in itself matters so much.',
   minutes: 12,
   outcomes: [
     'Know what collective efficacy is',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Team confidence',
-      html: "<p>Chapter 3 covered <strong>self-efficacy</strong>: one person's belief they can do something. Albert Bandura also described <strong>collective efficacy</strong>: a group's shared belief that, together, it can do what it needs to do.</p><h3>Why it matters</h3><p>A review of many studies by <strong>Stanley Gully</strong> and colleagues (2002) found that team efficacy was clearly linked to team performance, especially when team members really depended on each other. Teams that believe they can do it tend to try harder, plan better and recover faster from setbacks. Teams that believe they can't often give up before they've really tried.</p><h3>Where it comes from</h3><p>The same sources as individual confidence, applied to the group:</p><ul><li><strong>Past wins together:</strong> \"We did 15 last Thursday.\" The strongest source.</li><li><strong>Seeing similar teams succeed:</strong> \"The Accra team launched 80 clinics in a week last year.\"</li><li><strong>Credible encouragement:</strong> from someone who knows the work and doesn't exaggerate.</li><li><strong>The mood in the room:</strong> calm planning, not panic.</li></ul><h3>Keep it honest</h3><p>Collective efficacy built on false hope collapses at the first setback. Built on real evidence (yesterday's 14, Chidi's fix holding), it grows each day. Miracle's job is to make the team's real progress visible, every day, so belief has something to stand on.</p>",
+      html: "<p>Chapter 3 covered <strong>self-efficacy</strong>: one person's belief they can do something. Albert Bandura also described <strong>collective efficacy</strong>: a group's shared belief that, together, it can do what it needs to do.</p><h3>Why it matters</h3><p>A review of many studies by <strong>Stanley Gully</strong> and colleagues (2002) found that team efficacy was clearly linked to team performance, especially when team members really depended on each other. Teams that believe they can do it tend to try harder, plan better and recover faster from setbacks. Teams that believe they can't often give up before they've really tried.</p><h3>Where it comes from</h3><p>The same sources as individual confidence, applied to the group:</p><ul><li><strong>Past wins together:</strong> \"We did 15 last Thursday.\" The strongest source.</li><li><strong>Seeing similar teams succeed:</strong> \"The Denver team launched 80 clinics in a week last year.\"</li><li><strong>Credible encouragement:</strong> from someone who knows the work and doesn't exaggerate.</li><li><strong>The mood in the room:</strong> calm planning, not panic.</li></ul><h3>Keep it honest</h3><p>Collective efficacy built on false hope collapses at the first setback. Built on real evidence (yesterday's 14, Cyrus's fix holding), it grows each day. Miracle's job is to make the team's real progress visible, every day, so belief has something to stand on.</p>",
     },
     {
       kind: 'check',
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"We did 14 today."', group: 0 },
           { text: '"Easy, we\'ll smash it!"', group: 1 },
-          { text: '"The Accra team did 80 in a week."', group: 0 },
+          { text: '"The Denver team did 80 in a week."', group: 0 },
           { text: '"Nothing can go wrong now."', group: 1 },
         ],
       },
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the source to Miracle\'s example.',
         pairs: [
           ['Past wins together', '"We did 15 last Thursday."'],
-          ['Similar teams', '"Accra did 80 in a week."'],
+          ['Similar teams', '"Denver did 80 in a week."'],
           ['The mood in the room', 'Calm planning, not panic'],
         ],
       },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Yesterday: 14 live. Total: 255.',
           'Nothing can stop us now!',
-          'Chidi\'s power-cut fix held through two outages.',
+          'Cyrus\'s power-cut fix held through two outages.',
         ],
         bug: 1,
         fix: 'Today\'s target: 14 again. We know we can.',

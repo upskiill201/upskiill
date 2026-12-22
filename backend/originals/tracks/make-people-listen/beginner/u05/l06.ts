@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Rewind: ask, don\'t tell',
-  summary: 'The producer replays a call from last month: Miracle telling Mama all the reasons Lagos is safe. Then Tey replays it with questions instead of statements. Same facts. Very different Mama.',
+  summary: 'The producer replays a call from last month: Miracle telling Mama all the reasons Boston is safe. Then Tey replays it with questions instead of statements. Same facts. Very different Mama.',
   minutes: 11,
   outcomes: [
     'Swap statements for open questions in a disagreement',
@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Rewind: Miracle and Mama',
       before: {
         label: 'Telling',
-        text: '"Mama, Lagos is safe. Lots of people live there. The company has funding. You\'re worrying for nothing. You need to stop worrying."',
+        text: '"Mama, Boston is safe. Lots of people live there. The company has funding. You\'re worrying for nothing. You need to stop worrying."',
       },
       after: {
         label: 'Asking',
-        text: '"Mama, what would you need to know to feel okay about Lagos? ... What if you could meet the founder on a video call? ... What would make you feel I\'m looked after?"',
+        text: '"Mama, what would you need to know to feel okay about Boston? ... What if you could meet the founder on a video call? ... What would make you feel I\'m looked after?"',
       },
       notes: [
         'Telling dismisses her worry: "for nothing", "stop worrying".',
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
           { text: 'What would help you feel okay about it?', group: 0 },
           { text: 'Don\'t you think you\'re overreacting?', group: 1 },
           { text: 'What worries you most?', group: 0 },
-          { text: 'Isn\'t it obvious Lagos is fine?', group: 1 },
+          { text: 'Isn\'t it obvious Boston is fine?', group: 1 },
         ],
       },
       {
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Miracle\'s question.',
-        template: 'Mama, [[1]] would you need to [[2]] to feel [[3]] about Lagos?',
+        template: 'Mama, [[1]] would you need to [[2]] to feel [[3]] about Boston?',
         blanks: [['what'], ['know', 'see'], ['okay', 'better', 'safe']],
         distractors: ['why', 'stop'],
       },

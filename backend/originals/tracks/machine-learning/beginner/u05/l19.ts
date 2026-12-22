@@ -4,7 +4,7 @@ import { FEATS, SK_BASE } from './code';
 const FIT4 = 'model = LinearRegression()\nmodel.fit(train[feats], train["bookings"])\n';
 const PLAN =
   'plan = pd.DataFrame({\n' +
-  '    "clinic": ["Yaba", "Surulere", "Ikeja", "Lekki", "Ibadan North", "Wuse", "Kano City", "Gumel"],\n' +
+  '    "clinic": ["York", "Stamford", "Essex", "Logan", "Edison North", "Troy", "Iowa City", "Dover"],\n' +
   '    "open_hours": [50, 48, 48, 44, 42, 44, 45, 32],\n' +
   '    "nurses": [4, 4, 4, 4, 4, 4, 4, 4],\n' +
   '    "holiday": [0, 0, 0, 0, 0, 0, 0, 0],\n' +
@@ -15,7 +15,7 @@ const PLAN =
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'The weekly forecast',
-  summary: 'Friday afternoon. Each clinic sends its plan for next week: hours, nurses, any holiday, the rain forecast. Halima\'s program turns the eight plans into eight forecasts and a total for Folake. Step by step.',
+  summary: 'Friday afternoon. Each clinic sends its plan for next week: hours, nurses, any holiday, the rain forecast. Yasmin\'s program turns the eight plans into eight forecasts and a total for Freya. Step by step.',
   minutes: 14,
   outcomes: [
     'Build a forecast table for every clinic at once',
@@ -30,9 +30,9 @@ const lesson: OriginalLesson = {
         { title: '1. Fit on last year\'s weeks', body: 'The four-feature model, learned from weeks 1 to 40 and tested on 41 to 52 (MAE 2.76).', code: 'model = LinearRegression()\nmodel.fit(train[feats], train["bookings"])', language: 'python' },
         { title: '2. The plans as a table', body: 'One row per clinic, the same four columns the model learned: hours, nurses, holiday, rain forecast.', code: 'plan = pd.DataFrame({"clinic": [...], "open_hours": [...], ...})', language: 'python' },
         { title: '3. Predict all eight', body: 'One call gives eight forecasts.', code: 'plan = plan.assign(forecast=model.predict(plan[feats]).round(1))', language: 'python' },
-        { title: '4. Add it up', body: 'Next week, across all eight: about 239 bookings. Yaba: 34.2, Gumel: 21.1.' },
-        { title: '5. Sanity check', body: 'Gumel at 21? Its usual week is about 15. The model doesn\'t know which clinic a row is, so it treats Gumel\'s plan like any other clinic\'s. Flag it.' },
-        { title: '6. Send it honestly', body: '"About 239 bookings next week, each clinic usually within 3. Gumel\'s figure is likely too high; plan for about 15 to 18 there."' },
+        { title: '4. Add it up', body: 'Next week, across all eight: about 239 bookings. York: 34.2, Dover: 21.1.' },
+        { title: '5. Sanity check', body: 'Dover at 21? Its usual week is about 15. The model doesn\'t know which clinic a row is, so it treats Dover\'s plan like any other clinic\'s. Flag it.' },
+        { title: '6. Send it honestly', body: '"About 239 bookings next week, each clinic usually within 3. Dover\'s figure is likely too high; plan for about 15 to 18 there."' },
       ],
     },
     {
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Print Gumel\'s forecast (the last row), rounded to 1 place',
+        prompt: 'Print Dover\'s forecast (the last row), rounded to 1 place',
         starter: SK_BASE + FEATS + FIT4 + PLAN + 'forecast = model.predict(plan[feats])\n',
         solution: SK_BASE + FEATS + FIT4 + PLAN + 'forecast = model.predict(plan[feats])\nprint(round(forecast[-1], 1))\n',
         hint: 'forecast[-1] is the last forecast',
@@ -82,21 +82,21 @@ const lesson: OriginalLesson = {
         prompt: 'Looks right, or worth flagging?',
         groups: ['Looks right', 'Flag it'],
         items: [
-          { text: 'Yaba 34.2 (usual: about 32)', group: 0 },
-          { text: 'Gumel 21.1 (usual: about 15)', group: 1 },
-          { text: 'Ikeja 32.7 (usual: about 32)', group: 0 },
+          { text: 'York 34.2 (usual: about 32)', group: 0 },
+          { text: 'Dover 21.1 (usual: about 15)', group: 1 },
+          { text: 'Essex 32.7 (usual: about 32)', group: 0 },
           { text: 'A negative forecast', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'folake',
-        message: 'Why flag Gumel? The model said 21.',
-        prompt: 'Halima\'s best reply?',
+        message: 'Why flag Dover? The model said 21.',
+        prompt: 'Yasmin\'s best reply?',
         options: [
-          { text: 'The model doesn\'t know which clinic a row is. Gumel is always much quieter than its hours suggest, and its forecasts miss the most.' },
-          { text: 'Gumel is lying about its plan.', why: 'The plan is fine. The model lacks a clue.' },
-          { text: 'No reason, just a feeling.', why: 'There\'s a reason: the biggest test errors are at Gumel.' },
+          { text: 'The model doesn\'t know which clinic a row is. Dover is always much quieter than its hours suggest, and its forecasts miss the most.' },
+          { text: 'Dover is lying about its plan.', why: 'The plan is fine. The model lacks a clue.' },
+          { text: 'No reason, just a feeling.', why: 'There\'s a reason: the biggest test errors are at Dover.' },
         ],
         answer: 0,
       },
@@ -104,10 +104,10 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the clinic to its forecast.',
         pairs: [
-          ['Yaba', '34.2'],
-          ['Lekki', '29.8'],
-          ['Ibadan North', '28.4'],
-          ['Gumel', '21.1'],
+          ['York', '34.2'],
+          ['Logan', '29.8'],
+          ['Edison North', '28.4'],
+          ['Dover', '21.1'],
         ],
       },
       {
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Halima flagged a number her own model produced. When have you double-checked a result because it didn\'t match what you knew?',
+    prompt: 'Yasmin flagged a number her own model produced. When have you double-checked a result because it didn\'t match what you knew?',
     starters: ['I double-checked...', 'It didn\'t match because...'],
   },
   deepen: {

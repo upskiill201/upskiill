@@ -1,18 +1,18 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 import { LOAD, SETUP } from './code';
 
-/** Chapter 4 · Lesson 10 — Checkpoint 2: Chidi's jump, leakage, the column round, splitting by time. */
+/** Chapter 4 · Lesson 10 — Checkpoint 2: Cyrus's jump, leakage, the column round, splitting by time. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: the leak',
-  summary: 'Folake has heard the word "leak" three times this week and wants to know if she should worry. Check you can find a leak, explain it, and choose a split that matches real life.',
+  summary: 'Freya has heard the word "leak" three times this week and wants to know if she should worry. Check you can find a leak, explain it, and choose a split that matches real life.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Find and explain a data leak', 'Choose between a random split and a split by time'],
   learn: [
     {
       kind: 'story',
-      title: 'Folake\'s question',
+      title: 'Freya\'s question',
       beats: [
         { speaker: 'folake', text: 'Is a leak like a data breach? Should I call legal?' },
         { speaker: 'halima', text: 'No. It\'s the model accidentally seeing the answer. It makes scores look better than they are. We found ours.' },
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Chidi\'s score jumped from 82.5% to 97.5% after adding one column. What should you ask first?',
+        prompt: 'Cyrus\'s score jumped from 82.5% to 97.5% after adding one column. What should you ask first?',
         options: [
           { text: 'Can we add two more columns?', why: 'First find out why one column did so much.' },
           { text: 'When is that column filled in?' },
@@ -63,9 +63,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So is the honest model useless? 82.5% is barely above guessing.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
-          { text: 'Its accuracy is close to guessing, but its call list isn\'t: 12 of the top 20 missed, against about 4 if Bisi called at random.' },
+          { text: 'Its accuracy is close to guessing, but its call list isn\'t: 12 of the top 20 missed, against about 4 if Beth called at random.' },
           { text: 'Yes, scrap it.', why: 'Its call list is three times better than random.' },
           { text: 'Let\'s put the leak back.', why: 'The leak can\'t work the evening before.' },
         ],
@@ -94,17 +94,17 @@ const lesson: OriginalLesson = {
         lines: ['feats = ["wait_days", "sms_reminder"]', 'feats += ["confirmed_on_day"]', 't = test.assign(risk=knn_risk(train, test, feats))'],
         bug: 1,
         fix: 'Delete it: leave confirmed_on_day out',
-        explanation: 'It\'s filled in after the appointment, so it isn\'t there when Bisi calls.',
+        explanation: 'It\'s filled in after the appointment, so it isn\'t there when Beth calls.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Bisi phoned 20 random week-12 bookings, how many no-shows would she reach on average? (20 x 37 / 200, one decimal place.)',
+        prompt: 'If Beth phoned 20 random week-12 bookings, how many no-shows would she reach on average? (20 x 37 / 200, one decimal place.)',
         answers: ['3.7'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Review, lesson 4: Chidi chose k by trying five values on week 12. What\'s that called?',
+        prompt: 'Review, lesson 4: Cyrus chose k by trying five values on week 12. What\'s that called?',
         options: [
           { text: 'Tuning fairly', why: 'Tuning is fine, but not on the test set.' },
           { text: 'Peeking at the test set' },
@@ -114,13 +114,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Halima\'s leak check.',
+        prompt: 'Order Yasmin\'s leak check.',
         lines: ['Notice a score that looks too good', 'Find the column that caused the jump', 'Ask when that column is filled in', 'Drop it and report the honest score'],
       },
     ],
   },
   reflect: {
-    prompt: 'Explain data leakage to Folake in two sentences, with no jargon.',
+    prompt: 'Explain data leakage to Freya in two sentences, with no jargon.',
     starters: ['A leak is when...', 'We found ours by...'],
   },
   notes: 'Checkpoint for Chapter 4 lessons 6-9. Honest v0.3 week 12: top 20 12; random 20 expected 3.7. sms_reminder no-show rates [0.262, 0.124].',

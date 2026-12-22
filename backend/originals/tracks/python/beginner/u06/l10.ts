@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: people come and go',
-  summary: 'Ola joined, Yusuf left, Femi was turned away politely, and Kemi got her alphabetical board without breaking the payout order. Quick check before slicing.',
+  summary: 'Ola joined, Yusuf left, Finn was turned away politely, and Kira got her alphabetical board without breaking the payout order. Quick check before slicing.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Add, remove and check members without notes', 'Choose between sorted() and .sort()'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'A busy week',
       beats: [
-        { speaker: 'narrator', text: 'Monday: Ola joins at the back. Wednesday: Yusuf moves to Abuja. Friday: Femi asks for his turn, and the tracker says, kindly, that he isn\'t a member.' },
+        { speaker: 'narrator', text: 'Monday: Ola joins at the back. Wednesday: Yusuf moves to Denver. Friday: Finn asks for his turn, and the tracker says, kindly, that he isn\'t a member.' },
         { speaker: 'narrator', text: 'The list changed four times. The pot line never needed touching: it still says len(members) * SHARE.' },
       ],
     },
@@ -24,19 +24,19 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add "Ola" to the end, remove "Yusuf", then print the list',
-        starter: 'members = ["Ada", "Yusuf", "Bisi"]\n',
-        solution: 'members = ["Ada", "Yusuf", "Bisi"]\nmembers.append("Ola")\nmembers.remove("Yusuf")\nprint(members)\n',
+        starter: 'members = ["Ada", "Yusuf", "Beth"]\n',
+        solution: 'members = ["Ada", "Yusuf", "Beth"]\nmembers.append("Ola")\nmembers.remove("Yusuf")\nprint(members)\n',
         hint: '.append("Ola"), then .remove("Yusuf").',
-        checks: [{ message: "Print ['Ada', 'Bisi', 'Ola']", outputEquals: "['Ada', 'Bisi', 'Ola']" }],
+        checks: [{ message: "Print ['Ada', 'Beth', 'Ola']", outputEquals: "['Ada', 'Beth', 'Ola']" }],
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does this print?',
-        code: 'members = ["Ada", "Tunde", "Bisi"]\nx = members.pop()\nprint(x)',
+        code: 'members = ["Ada", "Timur", "Beth"]\nx = members.pop()\nprint(x)',
         language: 'python',
         options: [
-          { text: 'Bisi' },
+          { text: 'Beth' },
           { text: 'Ada', why: '.pop() with no number takes the LAST item.' },
           { text: 'None', why: '.pop() returns the item it removed.' },
         ],
@@ -54,9 +54,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'If name is a member print "Your turn is coming", otherwise "Not in this ajo"',
-        starter: 'members = ["Ada", "Tunde", "Bisi"]\nname = "Bisi"\n',
-        solution: 'members = ["Ada", "Tunde", "Bisi"]\nname = "Bisi"\nif name in members:\n    print("Your turn is coming")\nelse:\n    print("Not in this ajo")\n',
+        prompt: 'If name is a member print "Your turn is coming", otherwise "Not in this club"',
+        starter: 'members = ["Ada", "Timur", "Beth"]\nname = "Beth"\n',
+        solution: 'members = ["Ada", "Timur", "Beth"]\nname = "Beth"\nif name in members:\n    print("Your turn is coming")\nelse:\n    print("Not in this club")\n',
         hint: 'if name in members:',
         checks: [
           { message: 'Print Your turn is coming', outputEquals: 'Your turn is coming' },
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'The payout order is now alphabetical by mistake. Which line?',
         language: 'python',
-        lines: ['members = ["Tunde", "Ada", "Bisi"]', 'members.sort()', 'print("Board:", members)'],
+        lines: ['members = ["Timur", "Ada", "Beth"]', 'members.sort()', 'print("Board:", members)'],
         bug: 1,
         fix: 'board = sorted(members)',
         explanation: '.sort() changed the real list. sorted() gives a copy for the board.',
@@ -85,13 +85,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Insert "Funmi" at position 2, then print the length',
-        starter: 'members = ["Ada", "Tunde", "Bisi", "Kemi"]\n',
-        solution: 'members = ["Ada", "Tunde", "Bisi", "Kemi"]\nmembers.insert(2, "Funmi")\nprint(len(members))\n',
-        hint: 'members.insert(2, "Funmi")',
+        prompt: 'Insert "Fleur" at position 2, then print the length',
+        starter: 'members = ["Ada", "Timur", "Beth", "Kira"]\n',
+        solution: 'members = ["Ada", "Timur", "Beth", "Kira"]\nmembers.insert(2, "Fleur")\nprint(len(members))\n',
+        hint: 'members.insert(2, "Fleur")',
         checks: [
           { message: 'Print 5', outputEquals: '5' },
-          { message: 'Funmi is at position 2', expr: 'members[2] == "Funmi"' },
+          { message: 'Fleur is at position 2', expr: 'members[2] == "Fleur"' },
         ],
       },
       {
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'members.remove("Femi") and Femi isn\'t there. What happens?',
+        prompt: 'members.remove("Finn") and Finn isn\'t there. What happens?',
         options: [
           { text: 'Nothing', why: 'It crashes. Check with in first.' },
           { text: 'IndexError', why: 'IndexError is for positions. A missing value is ValueError.' },
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Order the lines: Ola joins, then the first person is paid out.',
         language: 'python',
-        lines: ['members = ["Ada", "Tunde"]', 'members.append("Ola")', 'next_up = members.pop(0)', 'print(f"Paying out to: {next_up}")'],
+        lines: ['members = ["Ada", "Timur"]', 'members.append("Ola")', 'next_up = members.pop(0)', 'print(f"Paying out to: {next_up}")'],
       },
       {
         kind: 'typeAnswer',

@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u03',
   title: 'Say the number',
   marker: 'Ask card v3',
-  story: '"So what\'s your number?" Ada freezes in front of her landlord, and two hours later Mrs Okon asks what the logo costs.',
+  story: '"So what\'s your number?" Ada freezes in front of her landlord, and two hours later Mrs Costa asks what the logo costs.',
   goal: 'Make a first offer with a reason, use anchors and ranges well, hold the silence, and answer "too much" without discounting.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

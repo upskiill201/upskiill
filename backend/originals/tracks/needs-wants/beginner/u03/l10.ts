@@ -4,10 +4,10 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: spend like you mean it',
-  summary: 'Lucía asks Ada to help Sofía, her quiet new hire in Mexico City, build a values map. Use everything from Chapter 3. Then Ngozi\'s cousin makes Ada an offer that sounds perfect: his car, ₦3.2 million, "pay small small".',
+  summary: 'Lucía asks Ada to help Sofía, her quiet new hire in Mexico City, build a values map. Use everything from Chapter 3. Then Naomi\'s cousin makes Ada an offer that sounds perfect: his car, $32,000, "pay small small".',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
-  outcomes: ['Build a values map for someone else', 'Use values, joy per naira and real vs assumed obligations together'],
+  outcomes: ['Build a values map for someone else', 'Use values, joy per dollars and real vs assumed obligations together'],
   learn: [
     {
       kind: 'story',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'A message from Lucía: "My newest hire, Sofía, just got her first salary. She\'s brilliant and quiet and already broke. Can you show her your values map? She\'ll listen to you."' },
         { speaker: 'ada', text: 'Me, the one who spent her whole raise on rides? Sure. Send her my way.' },
-        { speaker: 'narrator', text: 'That weekend, Ngozi\'s cousin Emeka-Obi pulls up outside in a shiny silver car.' },
-        { speaker: 'narrator', text: '"Ada! I\'m moving to Abuja. Take my car. ₦3.2 million, but for you, ₦150,000 a month for two years. No more buses in the rain!"' },
+        { speaker: 'narrator', text: 'That weekend, Naomi\'s cousin Enzo-Oli pulls up outside in a shiny silver car.' },
+        { speaker: 'narrator', text: '"Ada! I\'m moving to Denver. Take my car. $32,000, but for you, $1,500 a month for two years. No more buses in the rain!"' },
         { speaker: 'ada', text: 'No more buses... ever.' },
-        { speaker: 'narrator', text: 'Ngozi, from the doorway, raising an eyebrow: "Ada. Do the maths first."' },
-        { speaker: 'tey', text: 'That\'s Chapter 3: values, joy per naira, generous and ruthless, and real vs assumed obligations. But a car isn\'t a gym membership. It\'s a two-year decision. Chapter 4: hard choices. First, Sofía.' },
+        { speaker: 'narrator', text: 'Naomi, from the doorway, raising an eyebrow: "Ada. Do the maths first."' },
+        { speaker: 'tey', text: 'That\'s Chapter 3: values, joy per dollar, generous and ruthless, and real vs assumed obligations. But a car isn\'t a gym membership. It\'s a two-year decision. Chapter 4: hard choices. First, Sofía.' },
       ],
     },
   ],
@@ -59,8 +59,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Sofía\'s habit coffee: 400 pesos a week, scored 2. About how much a month (4 weeks)?',
-        answers: ['1600', '1,600', '1600 pesos'],
+        prompt: 'Sofía\'s habit coffee: $40 a week, scored 2. About how much a month (4 weeks)?',
+        answers: ['160', '$160'],
         placeholder: 'A number',
       },
       {
@@ -97,11 +97,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order how Ada helps Sofía.',
-        lines: ['List what she\'d do with extra money', 'Find her values', 'Tag her spending', 'Score joy per peso', 'Cut the untagged, protect the top'],
+        lines: ['List what she\'d do with extra money', 'Find her values', 'Tag her spending', 'Score joy per dollar', 'Cut the untagged, protect the top'],
       },
       {
         kind: 'mcq',
-        prompt: 'The car: ₦150,000 a month for 24 months. Before anything else, what should Ada do?',
+        prompt: 'The car: $1,500 a month for 24 months. Before anything else, what should Ada do?',
         options: [
           { text: 'Do the maths: the total, and all the running costs' },
           { text: 'Say yes, it\'s a good deal', why: 'She hasn\'t checked anything.' },
@@ -111,17 +111,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦150,000 a month for 24 months. What\'s the total?',
-        answers: ['3600000', '3,600,000', '₦3,600,000', '₦3600000'],
+        prompt: '$1,500 a month for 24 months. What\'s the total?',
+        answers: ['36000', '36,000', '$36,000', '$36000'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'The cash price is ₦3.2 million. How much more is the payment plan?',
+        prompt: 'The cash price is $32,000. How much more is the payment plan?',
         options: [
-          { text: 'The same', why: '3.6 million vs 3.2 million.' },
-          { text: '₦400,000 more' },
-          { text: '₦3.6 million more', why: 'That\'s the total, not the extra.' },
+          { text: 'The same', why: '36,000 vs 32,000.' },
+          { text: '$4,000 more' },
+          { text: '$36,000 more', why: 'That\'s the total, not the extra.' },
         ],
         answer: 1,
       },
@@ -129,9 +129,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'If Ada took the car, what would happen to the Mexico plan?',
         options: [
-          { text: 'Nothing', why: 'It\'s ₦150,000 every month.' },
+          { text: 'Nothing', why: 'It\'s $1,500 every month.' },
           { text: 'It would get easier', why: 'It would get impossible.' },
-          { text: '₦150,000 a month would go on the car, more than her whole Mexico saving' },
+          { text: '$1,500 a month would go on the car, more than her whole Mexico saving' },
         ],
         answer: 2,
       },
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     prompt: 'What big purchase are you tempted by right now? What\'s its total cost, not just the monthly price?',
     starters: ['I\'m tempted by...', 'The total would be...'],
   },
-  notes: 'Chapter 3 challenge. Sofía (Leadership track course-only cast: newest hire on Lucía\'s team at Nopal; speaker id sofia). Pesos for Sofía\'s numbers. Emeka-Obi: Ngozi\'s cousin (narrated; distinct from Synergix\'s Emeka). Car (fictional): cash ₦3.2M or ₦150,000 × 24 = ₦3.6M. Leads to Ch4 hard choices.',
+  notes: 'Chapter 3 challenge. Sofía (Leadership track course-only cast: newest hire on Lucía\'s team at Nopal; speaker id sofia). Dollars for Sofía\'s numbers. Enzo-Obi: Naomi\'s cousin (narrated; distinct from Synergix\'s Enzo). Car (fictional): cash $32,000 or $1,500 × 24 = $36,000. Leads to Ch4 hard choices.',
 };
 
 export default lesson;

@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 8. Side by side: "close more tickets" vs "get Dr Bello's clinic live". */
+/** Chapter 2 · Lesson 8. Side by side: "close more tickets" vs "get Dr Bruno's clinic live". */
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Tickets vs people',
-  summary: 'Two ways to ask Emmanuel to help with a stuck clinic in Abeokuta. One is about the queue. One is about Dr Bello, who has 60 patients waiting and a laptop that won\'t log in. Same task. Very different Emmanuel.',
+  summary: 'Two ways to ask Emmanuel to help with a stuck clinic in Salem. One is about the queue. One is about Dr Bruno, who has 60 patients waiting and a laptop that won\'t log in. Same task. Very different Emmanuel.',
   minutes: 11,
   outcomes: [
     'Frame a task around the person it helps',
@@ -16,16 +16,16 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Miracle asks Emmanuel for help',
       before: { label: 'About the queue', text: '"Emmanuel, can you take ticket #5102? The queue is getting long and we need to bring the numbers down."' },
-      after: { label: 'About the person', text: '"Emmanuel, Dr Bello in Abeokuta has 60 patients waiting and can\'t log in. You fixed the same thing in Ibadan last week. Could you call her now?"' },
+      after: { label: 'About the person', text: '"Emmanuel, Dr Bruno in Salem has 60 patients waiting and can\'t log in. You fixed the same thing in Edison last week. Could you call her now?"' },
       notes: [
-        'The first is about Miracle\'s numbers. The second is about Dr Bello\'s patients.',
+        'The first is about Miracle\'s numbers. The second is about Dr Bruno\'s patients.',
         '"You fixed the same thing last week" adds competence, honestly.',
         'No guilt: it\'s just the truth about who\'s waiting.',
       ],
     },
     {
       kind: 'text',
-      html: "<p>The same task can feel like a chore or a mission, depending on how it's framed. \"Bring the numbers down\" points at the manager's dashboard. \"Dr Bello has 60 patients waiting\" points at a person. Grant's research suggests the second framing taps into task significance: people work harder when they can picture who's on the other end.</p><p>The line between motivating and manipulating is honesty. It's true that Dr Bello is waiting. Don't exaggerate it, don't invent it, and don't use it to guilt people into overtime. Just tell them who the work is for.</p>",
+      html: "<p>The same task can feel like a chore or a mission, depending on how it's framed. \"Bring the numbers down\" points at the manager's dashboard. \"Dr Bruno has 60 patients waiting\" points at a person. Grant's research suggests the second framing taps into task significance: people work harder when they can picture who's on the other end.</p><p>The line between motivating and manipulating is honesty. It's true that Dr Bruno is waiting. Don't exaggerate it, don't invent it, and don't use it to guilt people into overtime. Just tell them who the work is for.</p>",
     },
     {
       kind: 'check',
@@ -44,14 +44,14 @@ const lesson: OriginalLesson = {
         groups: ['Queue', 'Person'],
         items: [
           { text: '"Take ticket #5102."', group: 0 },
-          { text: '"Dr Bello has 60 patients waiting."', group: 1 },
+          { text: '"Dr Bruno has 60 patients waiting."', group: 1 },
           { text: '"Bring the numbers down."', group: 0 },
           { text: '"Her laptop won\'t log in."', group: 1 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why add "You fixed the same thing in Ibadan last week"?',
+        prompt: 'Why add "You fixed the same thing in Edison last week"?',
         options: [
           { text: 'To flatter him', why: 'It\'s true, so it\'s not flattery.' },
           { text: 'To guilt him', why: 'It\'s encouragement.' },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emmanuel',
-        message: 'Dr Bello? On it. Was it the same password-reset bug?',
+        message: 'Dr Bruno? On it. Was it the same password-reset bug?',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Looks like it. Thank you. Tell me how she gets on.' },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the queue line to its person version.',
         pairs: [
-          ['"Take #5102."', '"Dr Bello can\'t log in."'],
+          ['"Take #5102."', '"Dr Bruno can\'t log in."'],
           ['"Bring numbers down."', '"60 patients are waiting."'],
           ['"Close it fast."', '"Tell me how she gets on."'],
         ],
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Miracle\'s message at 6:55 p.m. Which line crosses the line?',
         lines: [
-          'Dr Bello in Abeokuta can\'t log in.',
+          'Dr Bruno in Salem can\'t log in.',
           'If you go home now, those patients suffer because of you.',
           'Could someone take it first thing tomorrow?',
         ],
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'tapBuild',
         prompt: 'Build the person-framed opener.',
-        tiles: ['Dr', 'Bello', 'has', '60', 'patients', 'waiting.'],
+        tiles: ['Dr', 'Bruno', 'has', '60', 'patients', 'waiting.'],
         distractors: ['tickets'],
       },
     ],

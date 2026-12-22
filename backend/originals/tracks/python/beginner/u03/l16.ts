@@ -1,6 +1,6 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 16 — The payout calculator: shares + late fees - bank fee, all in kobo, formatted. */
+/** Chapter 3 · Lesson 16 — The payout calculator: shares + late fees - bank fee, all in cents, formatted. */
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'The payout calculator',
@@ -8,7 +8,7 @@ const lesson: OriginalLesson = {
   minutes: 13,
   outcomes: [
     'Combine several money rules in one program',
-    'Keep every step in kobo, format at the end',
+    'Keep every step in cents, format at the end',
     'Name each step so anyone can check it',
   ],
   learn: [
@@ -16,21 +16,21 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'A week before pay day',
       beats: [
-        { speaker: 'narrator', text: 'Ada writes the rules on a sticky note: 11 shares of ₦30,000. Two late fees of 5%. The bank takes ₦50 to send the pot.' },
-        { speaker: 'ada', text: 'Every one of those is a variable. Every step gets a name. Kemi has to be able to check it line by line.' },
-        { speaker: 'arjun', text: '(on the call) And all in kobo until the last line.' },
+        { speaker: 'narrator', text: 'Ada writes the rules on a sticky note: 11 shares of $300. Two late fees of 5%. The bank takes $5 to send the pot.' },
+        { speaker: 'ada', text: 'Every one of those is a variable. Every step gets a name. Kira has to be able to check it line by line.' },
+        { speaker: 'arjun', text: '(on the call) And all in cents until the last line.' },
       ],
       choice: {
         prompt: 'How should Ada write the calculator?',
         options: [
           {
             text: 'Inputs as constants at the top, one named step per line, format only in the final print.',
-            outcome: 'Kemi reads it top to bottom and checks every line against her own sums.',
+            outcome: 'Kira reads it top to bottom and checks every line against her own sums.',
             best: true,
           },
           {
             text: 'One long line that does everything.',
-            outcome: 'It might be right, but nobody can check it, and Tunde will ask.',
+            outcome: 'It might be right, but nobody can check it, and Timur will ask.',
           },
           {
             text: 'Work it out on a calculator and type the answer in.',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The payout, step by step',
       caption: 'Read each line out loud. Then run it.',
-      code: 'MEMBERS = 11\nSHARE_KOBO = 3000000\nLATE_FEE_PERCENT = 5\nlate_payers = 2\nBANK_FEE_KOBO = 5000\n\nshares_kobo = MEMBERS * SHARE_KOBO\nlate_fees_kobo = late_payers * SHARE_KOBO * LATE_FEE_PERCENT // 100\npayout_kobo = shares_kobo + late_fees_kobo - BANK_FEE_KOBO\n\nprint(f"Shares:    ₦{shares_kobo // 100:,}")\nprint(f"Late fees: ₦{late_fees_kobo // 100:,}")\nprint(f"Payout:    ₦{payout_kobo // 100:,}")\n',
+      code: 'MEMBERS = 11\nSHARE_CENTS = 30000\nLATE_FEE_PERCENT = 5\nlate_payers = 2\nBANK_FEE_CENTS = 500\n\nshares_cents = MEMBERS * SHARE_CENTS\nlate_fees_cents = late_payers * SHARE_CENTS * LATE_FEE_PERCENT // 100\npayout_cents = shares_cents + late_fees_cents - BANK_FEE_CENTS\n\nprint(f"Shares:    ${shares_cents // 100:,}")\nprint(f"Late fees: ${late_fees_cents // 100:,}")\nprint(f"Payout:    ${payout_cents // 100:,}")\n',
       challenge: 'Nobody is late next month. Change late_payers to 0. What\'s the payout?',
     },
   ],
@@ -52,25 +52,25 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Work out shares_kobo: MEMBERS times SHARE_KOBO. Print it',
-        starter: 'MEMBERS = 11\nSHARE_KOBO = 3000000\n',
-        solution: 'MEMBERS = 11\nSHARE_KOBO = 3000000\nshares_kobo = MEMBERS * SHARE_KOBO\nprint(shares_kobo)\n',
-        hint: 'shares_kobo = MEMBERS * SHARE_KOBO',
+        prompt: 'Work out shares_cents: MEMBERS times SHARE_CENTS. Print it',
+        starter: 'MEMBERS = 11\nSHARE_CENTS = 30000\n',
+        solution: 'MEMBERS = 11\nSHARE_CENTS = 30000\nshares_cents = MEMBERS * SHARE_CENTS\nprint(shares_cents)\n',
+        hint: 'shares_cents = MEMBERS * SHARE_CENTS',
         checks: [
-          { message: 'Print 33000000', outputEquals: '33000000' },
-          { message: 'Store it in shares_kobo', expr: 'shares_kobo == 33000000' },
+          { message: 'Print 330000', outputEquals: '330000' },
+          { message: 'Store it in shares_cents', expr: 'shares_cents == 330000' },
         ],
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'late_payers = 2, SHARE_KOBO = 3000000, 5% fee. What is late_fees_kobo?',
-        code: 'print(2 * 3000000 * 5 // 100)',
+        prompt: 'late_payers = 2, SHARE_CENTS = 30000, 5% fee. What is late_fees_cents?',
+        code: 'print(2 * 30000 * 5 // 100)',
         language: 'python',
         options: [
-          { text: '150000', why: 'That\'s one late fee. There are two.' },
-          { text: '300000' },
-          { text: '3000', why: 'That\'s in naira, for both.' },
+          { text: '1500', why: 'That\'s one late fee. There are two.' },
+          { text: '3000' },
+          { text: '30', why: 'That\'s in dollars, for both.' },
         ],
         answer: 1,
       },
@@ -79,22 +79,22 @@ const lesson: OriginalLesson = {
         prompt: 'Order the calculator.',
         language: 'python',
         lines: [
-          'SHARE_KOBO = 3000000',
-          'shares_kobo = 11 * SHARE_KOBO',
-          'late_fees_kobo = 2 * SHARE_KOBO * 5 // 100',
-          'payout_kobo = shares_kobo + late_fees_kobo - 5000',
-          'print(f"₦{payout_kobo // 100:,}")',
+          'SHARE_CENTS = 30000',
+          'shares_cents = 11 * SHARE_CENTS',
+          'late_fees_cents = 2 * SHARE_CENTS * 5 // 100',
+          'payout_cents = shares_cents + late_fees_cents - 500',
+          'print(f"${payout_cents // 100:,}")',
         ],
       },
       {
         kind: 'writeCode',
-        prompt: 'Work out payout_kobo and print it in naira with commas',
-        starter: 'shares_kobo = 33000000\nlate_fees_kobo = 300000\nBANK_FEE_KOBO = 5000\n',
-        solution: 'shares_kobo = 33000000\nlate_fees_kobo = 300000\nBANK_FEE_KOBO = 5000\npayout_kobo = shares_kobo + late_fees_kobo - BANK_FEE_KOBO\nprint(f"₦{payout_kobo // 100:,}")\n',
-        hint: 'Shares plus fees minus the bank fee, then f"₦{payout_kobo // 100:,}".',
+        prompt: 'Work out payout_cents and print it in dollars with commas',
+        starter: 'shares_cents = 330000\nlate_fees_cents = 3000\nBANK_FEE_CENTS = 500\n',
+        solution: 'shares_cents = 330000\nlate_fees_cents = 3000\nBANK_FEE_CENTS = 500\npayout_cents = shares_cents + late_fees_cents - BANK_FEE_CENTS\nprint(f"${payout_cents // 100:,}")\n',
+        hint: 'Shares plus fees minus the bank fee, then f"${payout_cents // 100:,}".',
         checks: [
-          { message: 'Print ₦332,950', outputEquals: '₦332,950' },
-          { message: 'Store payout_kobo', expr: 'payout_kobo == 33295000' },
+          { message: 'Print $3,325', outputEquals: '$3,325' },
+          { message: 'Store payout_cents', expr: 'payout_cents == 332500' },
         ],
       },
       {
@@ -103,42 +103,42 @@ const lesson: OriginalLesson = {
         groups: ['Input', 'Step'],
         items: [
           { text: 'LATE_FEE_PERCENT = 5', group: 0 },
-          { text: 'late_fees_kobo = ...', group: 1 },
-          { text: 'BANK_FEE_KOBO = 5000', group: 0 },
-          { text: 'payout_kobo = ...', group: 1 },
+          { text: 'late_fees_cents = ...', group: 1 },
+          { text: 'BANK_FEE_CENTS = 500', group: 0 },
+          { text: 'payout_cents = ...', group: 1 },
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Which line adds the bank fee instead of taking it away?',
         language: 'python',
-        lines: ['shares_kobo = 33000000', 'late_fees_kobo = 300000', 'payout_kobo = shares_kobo + late_fees_kobo + 5000'],
+        lines: ['shares_cents = 330000', 'late_fees_cents = 3000', 'payout_cents = shares_cents + late_fees_cents + 500'],
         bug: 2,
-        fix: 'payout_kobo = shares_kobo + late_fees_kobo - 5000',
+        fix: 'payout_cents = shares_cents + late_fees_cents - 500',
         explanation: 'The bank takes its fee: subtract it.',
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the step to its value in naira.',
+        prompt: 'Match the step to its value in dollars.',
         pairs: [
-          ['Shares', '330,000'],
-          ['Late fees', '3,000'],
-          ['Bank fee', '50'],
-          ['Payout', '332,950'],
+          ['Shares', '3,300'],
+          ['Late fees', '30'],
+          ['Bank fee', '5'],
+          ['Payout', '3,325'],
         ],
       },
       {
         kind: 'fillBlank',
         prompt: 'Complete the payout line.',
         language: 'python',
-        template: 'payout_kobo = shares_kobo [[1]] late_fees_kobo [[2]] BANK_FEE_KOBO',
+        template: 'payout_cents = shares_cents [[1]] late_fees_cents [[2]] BANK_FEE_CENTS',
         blanks: [['+'], ['-']],
         distractors: ['*', '//'],
       },
       {
         kind: 'chatReply',
         from: 'arjun',
-        message: 'Kemi wants to check your calculator. What makes that easy?',
+        message: 'Kira wants to check your calculator. What makes that easy?',
         prompt: "Ada's best answer?",
         options: [
           { text: 'Every rule is a named constant and every step is its own line, so she can check each one.' },
@@ -149,9 +149,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'With no late payers, what is the payout in naira? (330000 - 50)',
-        answers: ['329950', '329,950', '₦329,950'],
-        placeholder: 'Naira',
+        prompt: 'With no late payers, what is the payout in dollars? (3300 - 5)',
+        answers: ['3295', '3,295', '$3,295'],
+        placeholder: 'Dollars',
       },
     ],
   },
@@ -163,7 +163,7 @@ const lesson: OriginalLesson = {
     title: 'Functions are coming',
     summary: 'In Chapter 8 the payout calculator becomes a function: payout(members, late_payers), reusable every month.',
   },
-  notes: '11 x 3000000 = 33000000 kobo; 2 x 3000000 x 5 // 100 = 300000; 33000000 + 300000 - 5000 = 33295000 kobo = ₦332,950. With no late payers: 32995000 kobo = ₦329,950.',
+  notes: '11 x 3000000 = 33000000 cents; 2 x 3000000 x 5 // 100 = 300000; 33000000 + 300000 - 5000 = 33295000 cents = $332,950. With no late payers: 32995000 cents = $329,950.',
 };
 
 export default lesson;

@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 12 — Input is always text: "30000" from input() is a str, not a number. */
+/** Chapter 4 · Lesson 12 — Input is always text: "300" from input() is a str, not a number. */
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Input is always text',
-  summary: 'Ada asks "How much did you pay? ", Bisi types 30000, and the tracker adds the late fee. The answer: 300001500. The bank-export bug is back, and this time Bisi typed it herself.',
+  summary: 'Ada asks "How much did you pay? ", Beth types 300, and the tracker adds the late fee. The answer: 30015. The bank-export bug is back, and this time Beth typed it herself.',
   minutes: 11,
   outcomes: [
     'Know that input() always returns a str',
@@ -15,23 +15,23 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Everything typed is text',
-      html: '<p>A keyboard sends characters. When Bisi types 30000 and presses Enter, Python receives the five characters 3, 0, 0, 0, 0: the string <code>"30000"</code>. <code>input()</code> never guesses that you meant a number, because it can\'t know: "30000" might be an amount, a postcode or part of a password.</p><p>So <code>amount = input("How much? ")</code> then <code>amount + "1500"</code> joins two strings: <code>"300001500"</code>. And <code>amount + 1500</code>, with a number, is a TypeError.</p><p>It\'s the same rule Arjun gave in Chapter 2: <strong>everything from outside the program arrives as text</strong>. Files, forms, bank exports and the keyboard. Next lesson: converting it on the way in.</p>',
+      html: '<p>A keyboard sends characters. When Beth types 300 and presses Enter, Python receives the three characters 3, 0, 0: the string <code>"300"</code>. <code>input()</code> never guesses that you meant a number, because it can\'t know: "300" might be an amount, a postcode or part of a password.</p><p>So <code>amount = input("How much? ")</code> then <code>amount + "15"</code> joins two strings: <code>"30015"</code>. And <code>amount + 15</code>, with a number, is a TypeError.</p><p>It\'s the same rule Arjun gave in Chapter 2: <strong>everything from outside the program arrives as text</strong>. Files, forms, bank exports and the keyboard. Next lesson: converting it on the way in.</p>',
     },
     {
       kind: 'tryIt',
       title: 'The type of an answer',
-      caption: 'Bisi types 30000. Look at the type.',
-      code: 'amount = input("How much did you pay? ")\n\nprint(type(amount))\nprint(amount + "1500")\n',
-      stdin: ['30000'],
-      challenge: 'Try print(amount + 1500) with a number. Read the error.',
+      caption: 'Beth types 300. Look at the type.',
+      code: 'amount = input("How much did you pay? ")\n\nprint(type(amount))\nprint(amount + "15")\n',
+      stdin: ['300'],
+      challenge: 'Try print(amount + 15) with a number. Read the error.',
     },
   ],
   apply: {
-    scenario: 'The 300001500 bug.',
+    scenario: 'The 30015 bug.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Bisi types 30000. What type does input() give back?',
+        prompt: 'Beth types 300. What type does input() give back?',
         options: [
           { text: 'int', why: 'input() always returns text.' },
           { text: 'str' },
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
         starter: '',
         solution: 'amount = input("How much? ")\nprint(type(amount))\n',
         hint: 'print(type(amount))',
-        stdin: ['30000'],
+        stdin: ['300'],
         checks: [{ message: "Print <class 'str'>", outputIncludes: "<class 'str'>" }],
       },
       {
@@ -67,28 +67,28 @@ const lesson: OriginalLesson = {
         groups: ['str', 'int'],
         items: [
           { text: 'input("Amount: ")', group: 0 },
-          { text: '30000', group: 1 },
-          { text: 'An answer typed as 30000', group: 0 },
-          { text: 'len("30000")', group: 1 },
+          { text: '300', group: 1 },
+          { text: 'An answer typed as 300', group: 0 },
+          { text: 'len("300")', group: 1 },
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Which line joins text instead of adding?',
         language: 'python',
-        lines: ['amount = input("How much? ")', 'fee = "1500"', 'print(amount + fee)'],
+        lines: ['amount = input("How much? ")', 'fee = "15"', 'print(amount + fee)'],
         bug: 2,
         fix: 'print(int(amount) + int(fee))',
-        explanation: 'Both are strings, so + joins them: 300001500.',
+        explanation: 'Both are strings, so + joins them: 30015.',
       },
       {
         kind: 'writeCode',
-        prompt: 'Show the bug on purpose: ask "How much? " and print the answer joined with "1500"',
+        prompt: 'Show the bug on purpose: ask "How much? " and print the answer joined with "15"',
         starter: '',
-        solution: 'amount = input("How much? ")\nprint(amount + "1500")\n',
-        hint: 'amount + "1500"',
-        stdin: ['30000'],
-        checks: [{ message: 'Print 300001500', outputIncludes: '300001500' }],
+        solution: 'amount = input("How much? ")\nprint(amount + "15")\n',
+        hint: 'amount + "15"',
+        stdin: ['300'],
+        checks: [{ message: 'Print 30015', outputIncludes: '30015' }],
       },
       {
         kind: 'matchPairs',

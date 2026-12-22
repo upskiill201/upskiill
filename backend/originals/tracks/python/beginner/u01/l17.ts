@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'What you would paste',
       caption: "Run this broken code and look at the error. That error, plus the code, is what you'd give an AI to explain.",
-      code: 'print("OFFICE AJO")\nprint("Members:" 10)\n',
+      code: 'print("OFFICE CLUB")\nprint("Members:" 10)\n',
       challenge: 'Fix it yourself first: what is missing between "Members:" and 10?',
       expectError: true,
     },
@@ -110,10 +110,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'An AI suggested this code, but it has a bug. Fix it.',
-        starter: '# AI: "This prints the pot for 10 members paying 20000"\nprint("Pot:", 10 + 20000)\n',
-        solution: '# AI: "This prints the pot for 10 members paying 20000"\nprint("Pot:", 10 * 20000)\n',
+        starter: '# AI: "This prints the pot for 10 members paying 200"\nprint("Pot:", 10 + 200)\n',
+        solution: '# AI: "This prints the pot for 10 members paying 200"\nprint("Pot:", 10 * 200)\n',
         hint: 'A pot is everyone paying in. Should that be + or *?',
-        checks: [{ message: 'Print the correct pot: 200000', outputIncludes: 'Pot: 200000' }],
+        checks: [{ message: 'Print the correct pot: 2000', outputIncludes: 'Pot: 2000' }],
       },
       {
         kind: 'mcq',

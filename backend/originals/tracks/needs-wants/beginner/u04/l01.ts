@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The car',
-  summary: 'A shiny silver car, ₦150,000 a month, "no more buses in the rain". Ada has wanted a car since she was 15. Is this a need, a want, or something else? You decide.',
+  summary: 'A shiny silver car, $1,500 a month, "no more buses in the rain". Ada has wanted a car since she was 15. Is this a need, a want, or something else? You decide.',
   minutes: 12,
   outcomes: [
     'See that big decisions need the full cost, not the monthly price',
@@ -16,19 +16,19 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Silver',
       beats: [
-        { speaker: 'narrator', text: 'The car sits outside the gate. Clean, air-conditioned, the kind Ada used to point at from the danfo window when she was 15.' },
-        { speaker: 'ada', text: 'I\'d save ₦55,000 on transport. So really it\'s only ₦95,000 extra a month.' },
-        { speaker: 'narrator', text: 'Ngozi hands her a piece of paper. "My uncle drives in Lagos. These are his costs."' },
-        { speaker: 'narrator', text: 'Fuel: ₦90,000 a month in Lagos traffic. Insurance: ₦15,000 a month. Servicing and repairs: about ₦30,000 a month on average. Parking and fines: ₦10,000. Plus the ₦150,000 payment.' },
-        { speaker: 'ada', text: '...That\'s ₦295,000 a month. More than half my salary.' },
+        { speaker: 'narrator', text: 'The car sits outside the gate. Clean, air-conditioned, the kind Ada used to point at from the bus window when she was 15.' },
+        { speaker: 'ada', text: 'I\'d save $550 on transport. So really it\'s only $950 extra a month.' },
+        { speaker: 'narrator', text: 'Naomi hands her a piece of paper. "My uncle drives in Boston. These are his costs."' },
+        { speaker: 'narrator', text: 'Fuel: $900 a month in Boston traffic. Insurance: $150 a month. Servicing and repairs: about $300 a month on average. Parking and fines: $100. Plus the $1,500 payment.' },
+        { speaker: 'ada', text: '...That\'s $2,950 a month. More than half my salary.' },
         { speaker: 'tey', text: 'Big decisions hide their real cost in the running costs. Ada wants this car, and that\'s fine to admit. But what should she do?' },
       ],
       choice: {
         prompt: 'What should Ada decide?',
         options: [
-          { text: 'Take the car: she\'s wanted one since she was 15.', outcome: 'A real dream, at ₦295,000 a month. Mexico disappears, saving goes to zero, and one big repair would mean debt. The dream becomes a weight.' },
+          { text: 'Take the car: she\'s wanted one since she was 15.', outcome: 'A real dream, at $2,950 a month. Mexico disappears, saving goes to zero, and one big repair would mean debt. The dream becomes a weight.' },
           { text: 'Say no to this car now, and write "my own car" as a future goal with a real number.', outcome: 'Yes. She doesn\'t pretend she doesn\'t want it. She just sees it doesn\'t fit this year, and gives it a proper place on her goals list for later.', best: true },
-          { text: 'Take the car and drive for ride-hailing on weekends to pay for it.', outcome: 'It could earn something, but it turns her weekends into work, adds wear and fuel, and still might not cover ₦295,000. A side hustle should be chosen on its own merits, not to rescue a purchase.' },
+          { text: 'Take the car and drive for ride-hailing on weekends to pay for it.', outcome: 'It could earn something, but it turns her weekends into work, adds wear and fuel, and still might not cover $2,950. A side hustle should be chosen on its own merits, not to rescue a purchase.' },
         ],
       },
     },
@@ -43,17 +43,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Payment ₦150,000 + fuel ₦90,000 + insurance ₦15,000 + repairs ₦30,000 + parking ₦10,000. Total a month?',
-        answers: ['295000', '295,000', '₦295,000', '₦295000'],
+        prompt: 'Payment $1,500 + fuel $900 + insurance $150 + repairs $300 + parking $100. Total a month?',
+        answers: ['2950', '2,950', '$2,950', '$2950'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Ada spends ₦55,000 on transport now. How much more would the car cost each month?',
+        prompt: 'Ada spends $550 on transport now. How much more would the car cost each month?',
         options: [
-          { text: '₦95,000 more', why: 'That forgets fuel, insurance, repairs and parking.' },
-          { text: '₦240,000 more' },
-          { text: '₦150,000 more', why: 'Only the payment. Running costs add much more.' },
+          { text: '$950 more', why: 'That forgets fuel, insurance, repairs and parking.' },
+          { text: '$2,400 more' },
+          { text: '$1,500 more', why: 'Only the payment. Running costs add much more.' },
         ],
         answer: 1,
       },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         prompt: 'Payment, or running cost?',
         groups: ['Payment', 'Running cost'],
         items: [
-          { text: '₦150,000 a month to Emeka-Obi', group: 0 },
+          { text: '$1,500 a month to Enzo-Oli', group: 0 },
           { text: 'Fuel', group: 1 },
           { text: 'Insurance', group: 1 },
           { text: 'Repairs and servicing', group: 1 },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         message: 'But I\'ve wanted a car since I was 15!',
         prompt: 'Lucía\'s best reply?',
         options: [
-          { text: 'Then buy it.', why: '₦295,000 a month doesn\'t fit this year.' },
+          { text: 'Then buy it.', why: '$2,950 a month doesn\'t fit this year.' },
           { text: 'Forget about cars.', why: 'It\'s a real want; give it a place.' },
           { text: 'Then make it a real goal with a number and a date, for when it fits. Wanting it doesn\'t mean now.' },
         ],
@@ -91,22 +91,22 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each running cost to its amount.',
         pairs: [
-          ['Fuel', '₦90,000'],
-          ['Repairs and servicing', '₦30,000'],
-          ['Insurance', '₦15,000'],
-          ['Parking and fines', '₦10,000'],
+          ['Fuel', '$900'],
+          ['Repairs and servicing', '$300'],
+          ['Insurance', '$150'],
+          ['Parking and fines', '$100'],
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Which line in Ada\'s first calculation was wrong?',
         lines: [
-          'Car payment: ₦150,000.',
-          'Transport saved: ₦55,000.',
-          'So the car costs only ₦95,000 extra.',
+          'Car payment: $1,500.',
+          'Transport saved: $550.',
+          'So the car costs only $950 extra.',
         ],
         bug: 2,
-        fix: 'Add fuel, insurance, repairs and parking: about ₦240,000 extra.',
+        fix: 'Add fuel, insurance, repairs and parking: about $2,400 extra.',
         explanation: 'She compared the payment with transport and forgot every running cost.',
       },
       {
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦295,000 of Ada\'s ₦480,000 salary. About what percent? (Round to the nearest whole number.)',
+        prompt: '$2,950 of Ada\'s $4,800 salary. About what percent? (Round to the nearest whole number.)',
         answers: ['61', '61%', '61 percent'],
         placeholder: 'A percent',
       },

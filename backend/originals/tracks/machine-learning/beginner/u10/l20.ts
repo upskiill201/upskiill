@@ -7,7 +7,7 @@ const BOTH = TEST_BASE + V9 + FOREST + 'v9.fit(train[feats], train["no_show"])\n
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: the drivers slide',
-  summary: 'The board wants two answers: "Is there a better model?" and "What predicts a no-show?" Use the whole chapter. Then Bisi asks a question with no right answers to learn from.',
+  summary: 'The board wants two answers: "Is there a better model?" and "What predicts a no-show?" Use the whole chapter. Then Beth asks a question with no right answers to learn from.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Answer the board with evidence from two models', 'Use every Chapter 10 skill together'],
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'folake', text: 'Two questions from the board. Is there a better model than ours? And what predicts a no-show?' },
         { speaker: 'halima', text: 'No: forests and boosting lose to v0.9 over 11 weeks. And past misses predict most, in both models; reminders go with fewer misses, worth testing properly.' },
-        { speaker: 'narrator', text: 'The slide takes two minutes. Afterwards, Bisi lingers with a spreadsheet from head office: 300 clinics across the region.' },
+        { speaker: 'narrator', text: 'The slide takes two minutes. Afterwards, Beth lingers with a spreadsheet from head office: 300 clinics across the region.' },
         { speaker: 'bisi', text: 'These aren\'t our eight. Head office wants a reminder plan for all 300. But they\'re not all the same: some are huge and busy, some tiny, some miles from anywhere.' },
         { speaker: 'halima', text: 'And there\'s no "answer" column to learn from. Nobody\'s labelled what kind of clinic each one is.' },
         { speaker: 'miracle', text: 'Then we let the data find the kinds.' },
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Bisi\'s new file: load clinic_visits.csv and print how many clinics it has',
+        prompt: 'Beth\'s new file: load clinic_visits.csv and print how many clinics it has',
         starter: IMPORTS,
         solution: IMPORTS + 'clinics = pd.read_csv("clinic_visits.csv")\nprint(len(clinics))\n',
         hint: 'pd.read_csv("clinic_visits.csv"), then len',

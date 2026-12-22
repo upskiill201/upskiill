@@ -5,7 +5,7 @@ import { LR_FIT } from './code';
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Logistic regression',
-  summary: 'How does logistic regression turn four clues into a chance between 0 and 1? A score, then a squeeze. And its coefficients say something Halima already knew from the ward: reminders help, past misses predict future ones.',
+  summary: 'How does logistic regression turn four clues into a chance between 0 and 1? A score, then a squeeze. And its coefficients say something Yasmin already knew from the ward: reminders help, past misses predict future ones.',
   minutes: 12,
   outcomes: [
     'Explain logistic regression as a score turned into a chance',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'A score, then a squeeze',
-      html: '<p><strong>Step 1: a score.</strong> Like the line in Chapter 5, logistic regression adds up each feature times a number, plus a starting point. For Afiya\'s bookings it learned:</p><ul><li>wait_days: <strong>+0.050</strong> per day waited</li><li>distance_km: <strong>+0.043</strong> per km</li><li>previous_no_shows: <strong>+0.607</strong> per past miss</li><li>sms_reminder: <strong>-0.985</strong> with a reminder</li><li>starting point: <strong>-2.407</strong></li></ul><p><strong>Step 2: the squeeze.</strong> The score can be any number. An S-shaped curve squeezes it to between 0 and 1. A very negative score becomes a chance near 0; a very positive one, near 1; a score of 0 becomes exactly 0.5.</p><p><strong>Reading it:</strong> a <em>positive</em> coefficient pushes the chance of a no-show up; a <em>negative</em> one pushes it down. So: longer waits, longer trips and past misses raise the risk; a reminder lowers it, a lot.</p><p>Halima reads the list twice. "That\'s the ward. Patients who missed before miss again. A text the day before works." The model learned from 2,200 bookings what she learned from years of shifts. That\'s reassuring, not surprising.</p><p><strong>Careful:</strong> the sizes aren\'t directly comparable, because the units differ: one day, one km, one past miss. Chapter 8 puts them on the same ruler.</p>',
+      html: '<p><strong>Step 1: a score.</strong> Like the line in Chapter 5, logistic regression adds up each feature times a number, plus a starting point. For Afiya\'s bookings it learned:</p><ul><li>wait_days: <strong>+0.050</strong> per day waited</li><li>distance_km: <strong>+0.043</strong> per km</li><li>previous_no_shows: <strong>+0.607</strong> per past miss</li><li>sms_reminder: <strong>-0.985</strong> with a reminder</li><li>starting point: <strong>-2.407</strong></li></ul><p><strong>Step 2: the squeeze.</strong> The score can be any number. An S-shaped curve squeezes it to between 0 and 1. A very negative score becomes a chance near 0; a very positive one, near 1; a score of 0 becomes exactly 0.5.</p><p><strong>Reading it:</strong> a <em>positive</em> coefficient pushes the chance of a no-show up; a <em>negative</em> one pushes it down. So: longer waits, longer trips and past misses raise the risk; a reminder lowers it, a lot.</p><p>Yasmin reads the list twice. "That\'s the ward. Patients who missed before miss again. A text the day before works." The model learned from 2,200 bookings what she learned from years of shifts. That\'s reassuring, not surprising.</p><p><strong>Careful:</strong> the sizes aren\'t directly comparable, because the units differ: one day, one km, one past miss. Chapter 8 puts them on the same ruler.</p>',
     },
     {
       kind: 'check',
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'previous_no_shows is 0.607 and wait_days only 0.05. So past misses matter 12 times more?',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Yes, exactly 12 times.', why: 'Different units make raw sizes misleading.' },
           { text: 'Not directly: one past miss and one day of waiting are different units. 20 extra days add as much score as about 1.6 past misses. Chapter 8 compares them fairly.' },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why was Halima reassured, not surprised, by the coefficients?',
+        prompt: 'Why was Yasmin reassured, not surprised, by the coefficients?',
         options: [
           { text: 'They\'re all positive', why: 'The reminder is negative. They match the ward.' },
           { text: 'She didn\'t read them', why: 'She read them twice.' },

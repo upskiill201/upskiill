@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Purpose isn\'t just for charities',
-  summary: 'Emmanuel, half joking: "Purpose is for doctors and charities. We fix logins." Bisi, not joking: "Tell that to Mrs Lawal." Tey steps in with a round of myth or fact.',
+  summary: 'Emmanuel, half joking: "Purpose is for doctors and charities. We fix logins." Beth, not joking: "Tell that to Mrs Lang." Tey steps in with a round of myth or fact.',
   minutes: 11,
   outcomes: [
     'Know what research says about meaningful work',
@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       statements: [
         { text: 'Only jobs like doctors and teachers can feel meaningful.', isFact: false, explain: 'Myth. Research by Amy Wrzesniewski and colleagues found people in all kinds of jobs, including hospital cleaners, describe their work as meaningful when they see how it helps others. Meaning often comes from how people see the work, not just the job title.' },
         { text: 'People who find their work meaningful tend to be more engaged.', isFact: true, explain: 'Fact, broadly. Reviews of the research link meaningful work with higher engagement, commitment and well-being. It\'s one of the strongest predictors of how people feel about their jobs.' },
-        { text: 'A mission statement on the wall is enough to give people purpose.', isFact: false, explain: 'Myth. Purpose comes from experiences, like Nurse Adaeze\'s call, not from slogans. Posters can even backfire if they don\'t match what people see every day.' },
-        { text: 'People can reshape their own jobs to make them more meaningful.', isFact: true, explain: 'Fact. Wrzesniewski and Jane Dutton (2001) called it job crafting: people changing tasks, relationships or how they think about their work. Bisi calling clinics "my clinics" is job crafting.' },
+        { text: 'A mission statement on the wall is enough to give people purpose.', isFact: false, explain: 'Myth. Purpose comes from experiences, like Nurse Adriana\'s call, not from slogans. Posters can even backfire if they don\'t match what people see every day.' },
+        { text: 'People can reshape their own jobs to make them more meaningful.', isFact: true, explain: 'Fact. Wrzesniewski and Jane Dutton (2001) called it job crafting: people changing tasks, relationships or how they think about their work. Beth calling clinics "my clinics" is job crafting.' },
         { text: 'Talking about purpose once, at the start, is enough.', isFact: false, explain: 'Myth. Meaning fades in the daily grind of tickets. That\'s why the Monday clinic story matters: it reconnects people every week.' },
       ],
     },
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Myth or fact, with Emmanuel and Bisi.',
+    scenario: 'Myth or fact, with Emmanuel and Beth.',
     items: [
       {
         kind: 'mcq',

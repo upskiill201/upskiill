@@ -5,7 +5,7 @@ import { BASE, LOAD } from './code';
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: a line by hand',
-  summary: 'Halima\'s pencil line is taped above her desk: bookings = 0.7 x hours - 3. Before she lets a computer draw one, check you can read a line, use it, and measure where it misses.',
+  summary: 'Yasmin\'s pencil line is taped above her desk: bookings = 0.7 x hours - 3. Before she lets a computer draw one, check you can read a line, use it, and measure where it misses.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Use a line to predict a number', 'Work out errors and read slope and intercept'],
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: '"How many bookings will Ikeja get next week?" is...',
+        prompt: '"How many bookings will Essex get next week?" is...',
         options: [
           { text: 'Regression: the answer is a number' },
           { text: 'Classification', why: 'That\'s for yes/no or categories.' },
@@ -67,12 +67,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'chidi',
-        message: 'Lekki in week 52: the line said 20.8, they got 7. Your line is rubbish.',
-        prompt: 'Halima\'s best reply?',
+        message: 'Logan in week 52: the line said 20.8, they got 7. Your line is rubbish.',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'You\'re right, delete it.', why: 'A miss with a reason is useful information.' },
           { text: 'Week 52 was a holiday and the line only knows hours. That miss tells us which clue to add next.' },
-          { text: 'Lekki made a mistake.', why: 'Lekki was fine. The line was missing a clue.' },
+          { text: 'Logan made a mistake.', why: 'Logan was fine. The line was missing a clue.' },
         ],
         answer: 1,
       },
@@ -81,8 +81,8 @@ const lesson: OriginalLesson = {
         prompt: 'Negative or positive error?',
         groups: ['Negative (guessed too high)', 'Positive (guessed too low)'],
         items: [
-          { text: 'Lekki, week 52: line 20.8, actual 7', group: 0 },
-          { text: 'Yaba, week 50: line 25, actual 35', group: 1 },
+          { text: 'Logan, week 52: line 20.8, actual 7', group: 0 },
+          { text: 'York, week 50: line 25, actual 35', group: 1 },
           { text: 'Line 32, actual 29', group: 0 },
         ],
       },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Halima\'s steps so far.',
+        prompt: 'Order Yasmin\'s steps so far.',
         lines: ['Load last year\'s weeks', 'Split into training and test weeks', 'Draw a line from the training weeks', 'Work out the errors on test weeks'],
       },
     ],

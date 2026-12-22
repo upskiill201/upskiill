@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Listen to them first, really',
-  summary: 'Tey gives Miracle a strange assignment: at Wednesday\'s dinner, don\'t mention Lagos at all. Just ask Papa about his first job and listen. "Producer, this is the bravest thing we\'ve asked any caller to do."',
+  summary: 'Tey gives Miracle a strange assignment: at Wednesday\'s dinner, don\'t mention Boston at all. Just ask Papa about his first job and listen. "Producer, this is the bravest thing we\'ve asked any caller to do."',
   minutes: 12,
   outcomes: [
     'Listen to understand, not to reply',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: "Miracle, I have a weird request. At Wednesday's dinner, don't say the word \"Lagos\". Instead, ask Papa about his first job.",
+          tey: "Miracle, I have a weird request. At Wednesday's dinner, don't say the word \"Boston\". Instead, ask Papa about his first job.",
           replies: ['What? Why?', 'That has nothing to do with my decision.'],
         },
         {
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         },
         {
           tey: "Three things. One: ask an open question and let him talk. Two: don't plan your reply while he's talking. Three: say back what you heard: \"So when you started at the ministry, you had no safety net at all. That sounds frightening.\" Then ask: \"Did I get that right?\"",
-          replies: ['And then I bring up Lagos?'],
+          replies: ['And then I bring up Boston?'],
         },
         {
           tey: "Not on Wednesday. Wednesday is just for listening. You're building a bridge. Sunday is when you walk across it.",
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
       title: 'Thursday, on air',
       beats: [
         { speaker: 'miracle', text: 'Tey. I asked Papa about his first job. He talked for forty minutes. I never knew he slept at the office for his first month because he couldn\'t afford rent. He\'s never told me that.' },
-        { speaker: 'miracle', text: 'At the end, he said: "Why are you asking all this?" I said, "Because I want to understand why you worry about me." He went quiet. Then he said, "Tell me about this Lagos company. Properly. On Sunday."' },
+        { speaker: 'miracle', text: 'At the end, he said: "Why are you asking all this?" I said, "Because I want to understand why you worry about me." He went quiet. Then he said, "Tell me about this Boston company. Properly. On Sunday."' },
         { speaker: 'tey', text: "Producer, the Ignore-o-Meter just moved for the first time in this whole chapter." },
       ],
     },
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'miracle',
-        message: 'While Papa was talking I really wanted to say "But Lagos is different!"',
+        message: 'While Papa was talking I really wanted to say "But Boston is different!"',
         prompt: 'What does Tey say?',
         options: [
           { text: 'You should have said it.', why: 'Then Wednesday becomes another argument.' },
@@ -88,18 +88,18 @@ const lesson: OriginalLesson = {
         groups: ['Listening to understand', 'Waiting to reply'],
         items: [
           { text: '"So you had no safety net at all?"', group: 0 },
-          { text: '"Yes, but Lagos is different..."', group: 1 },
+          { text: '"Yes, but Boston is different..."', group: 1 },
           { text: '"What was that like?"', group: 0 },
           { text: 'Planning your next argument while they talk', group: 1 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Tey ask Miracle not to mention Lagos on Wednesday?',
+        prompt: 'Why did Tey ask Miracle not to mention Boston on Wednesday?',
         options: [
           { text: 'So the conversation is only about understanding Papa, which builds trust for Sunday' },
           { text: 'To trick Papa', why: 'It\'s genuine curiosity, not a trick.' },
-          { text: 'Because Lagos is a bad idea', why: 'Tey has no view on Lagos.' },
+          { text: 'Because Boston is a bad idea', why: 'Tey has no view on Boston.' },
         ],
         answer: 0,
       },
@@ -109,11 +109,11 @@ const lesson: OriginalLesson = {
         lines: [
           'Papa, what was your first job like?',
           'So you slept at the office? That sounds really hard.',
-          'See, that\'s exactly why I should take risks too, like Lagos!',
+          'See, that\'s exactly why I should take risks too, like Boston!',
         ],
         bug: 2,
         fix: 'Did I get that right?',
-        explanation: 'Turning his story into an argument for Lagos ends the listening. Save it for Sunday.',
+        explanation: 'Turning his story into an argument for Boston ends the listening. Save it for Sunday.',
       },
       {
         kind: 'matchPairs',
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
         kind: 'tapBuild',
         prompt: 'Build Miracle\'s question.',
         tiles: ['Papa,', 'what', 'was', 'your', 'first', 'job', 'like?'],
-        distractors: ['Lagos'],
+        distractors: ['Boston'],
       },
     ],
   },

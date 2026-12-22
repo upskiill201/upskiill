@@ -7,7 +7,7 @@ const FIT1 = 'model = LinearRegression()\nmodel.fit(train[["open_hours"]], train
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Common regression bugs',
-  summary: 'Emmanuel asks the line what happens if Yaba opens 100 hours a week. It happily answers 68.4. No clinic in the data opened more than 60. Five beliefs about regression, tested, starting with that one.',
+  summary: 'Emmanuel asks the line what happens if York opens 100 hours a week. It happily answers 68.4. No clinic in the data opened more than 60. Five beliefs about regression, tested, starting with that one.',
   minutes: 12,
   outcomes: [
     'Recognise extrapolation and why it\'s risky',
@@ -96,8 +96,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emmanuel',
-        message: 'The line says 100 hours gives 68 bookings. Let\'s open Yaba 100 hours!',
-        prompt: 'Halima\'s best reply?',
+        message: 'The line says 100 hours gives 68 bookings. Let\'s open York 100 hours!',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Great plan.', why: 'It\'s extrapolation. The line has no evidence past 60 hours.' },
           { text: 'Make it 200 for 140.', why: 'Even further from anything it learned.' },

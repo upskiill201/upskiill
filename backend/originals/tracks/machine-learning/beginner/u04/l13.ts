@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
         { tey: 'Seed 1: 13. Seed 7: 12. Seed 42: 9. Seed 99: 6. Seed 2024: 10. Same predictor, same data. Only the shuffle changed.', replies: ['That\'s a huge range.'] },
         { tey: 'Each test set is just 240 bookings, so luck plays a big part: some draws get more easy no-shows than others. One number on its own can\'t tell you much.', replies: ['So what do I report?'] },
         { tey: 'Two habits. First, always fix the seed, so anyone can rerun your code and get the same number. Second, try several seeds and report the range: "between 6 and 13 of the top 20, usually around 10".', replies: ['Isn\'t picking a seed cheating?'] },
-        { tey: 'Choosing the seed after seeing the scores is cheating: that\'s Chidi\'s favourite-run trick. Fixing it before, and showing several, is honest.' },
+        { tey: 'Choosing the seed after seeing the scores is cheating: that\'s Cyrus\'s favourite-run trick. Fixing it before, and showing several, is honest.' },
       ],
     },
     {
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'I need ONE number for the board, not a range.',
-        prompt: 'Halima\'s best reply?',
+        prompt: 'Yasmin\'s best reply?',
         options: [
           { text: 'Then 13, the best one.', why: 'That\'s the luckiest draw, not the typical one.' },
           { text: 'I can\'t give you a number.', why: 'You can: one honest number, with its range.' },
