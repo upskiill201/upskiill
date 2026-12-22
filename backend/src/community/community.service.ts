@@ -6,6 +6,9 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
+import { ProAccessService } from '../pro/pro-access.service';
+import { isProEnabled } from '../pro/pro.config';
+import { topicById, topicOf, type TopicId } from './community-topics';
 import {
   COMMUNITY_LEVELS,
   levelForPoints,
@@ -35,11 +38,12 @@ export type MemberRow = {
 
 /**
  * Payload for the community welcome moment, returned by completeLesson the
- * one time a learner is seated (see seatAfterSecondLesson).
+ * one time a learner is welcomed (see welcomeAfterLesson).
  */
 export interface CommunityUnlockPayload {
   communityId: string;
   courseId: string;
+  topic: string | null;
   name: string;
   courseTitle: string;
   thumbnailUrl: string | null;
@@ -65,74 +69,132 @@ const levelPointsCache = new Map<string, { points: Map<string, number>; expiresA
 /** Granted community access, reused for this long (see assertMember). */
 const ACCESS_CACHE_TTL_MS = 30_000;
 
-/**
- * A learner earns their seat in a course's community by finishing this many
- * of its lessons — they arrive with something to say, and the welcome scene
- * (seatAfterSecondLesson) plays the moment it happens.
- */
-export const COMMUNITY_UNLOCK_LESSONS = 2;
 type AccessResult = Awaited<ReturnType<CommunityService['resolveAccess']>>;
 const accessCache = new Map<string, { value: AccessResult; expiresAt: number }>();
-const creatorCache = new Map<string, { id: string | null; expiresAt: number }>();
+/** Checks under way, so one page's parallel requests seat a newcomer once. */
+const accessPending = new Map<string, Promise<AccessResult>>();
+
+/** A live course, as the communities need it: its topic and who teaches it. */
+interface TopicCourse {
+  id: string;
+  topic: TopicId;
+  instructorId: string;
+  isOriginal: boolean;
+}
+/** Every live course, reread this often (a new course joins its topic by then). */
+const CATALOG_TTL_MS = 60_000;
+
+const COURSE_SELECT = {
+  id: true,
+  title: true,
+  slug: true,
+  category: true,
+  thumbnailUrl: true,
+  instructorId: true,
+  isOriginal: true,
+  instructor: { select: { id: true, fullName: true, avatarUrl: true } },
+} as const;
 
 @Injectable()
 export class CommunityService {
   private readonly logger = new Logger(CommunityService.name);
 
-  constructor(private prisma: PrismaService) {}
+  private catalog: { at: number; courses: TopicCourse[] } | null = null;
+
+  constructor(
+    private prisma: PrismaService,
+    private pro: ProAccessService,
+  ) {}
+
+  // ── Topics ─────────────────────────────────────────────────────────────────
+
+  /** Every live course with its topic and teacher. */
+  private async courses(): Promise<TopicCourse[]> {
+    if (this.catalog && Date.now() - this.catalog.at < CATALOG_TTL_MS) return this.catalog.courses;
+    const rows = await this.prisma.course.findMany({
+      where: { published: true },
+      select: { id: true, title: true, category: true, instructorId: true, isOriginal: true },
+    });
+    const courses = rows.map((c) => ({
+      id: c.id,
+      topic: topicOf(c),
+      instructorId: c.instructorId,
+      isOriginal: !!c.isOriginal,
+    }));
+    this.catalog = { at: Date.now(), courses };
+    return courses;
+  }
+
+  /** The topic of each of these courses (drafts included). */
+  async topicsOf(courseIds: string[]): Promise<Map<string, TopicId>> {
+    const out = new Map<string, TopicId>();
+    const known = new Map((await this.courses()).map((c) => [c.id, c.topic]));
+    const missing: string[] = [];
+    for (const id of new Set(courseIds)) {
+      const topic = known.get(id);
+      if (topic) out.set(id, topic);
+      else missing.push(id);
+    }
+    if (missing.length > 0) {
+      const rows = await this.prisma.course.findMany({
+        where: { id: { in: missing } },
+        select: { id: true, title: true, category: true },
+      });
+      for (const c of rows) out.set(c.id, topicOf(c));
+    }
+    return out;
+  }
+
+  /** Everyone who teaches a live course in this community's topic (the Teacher badge). */
+  async teachersOf(communityId: string): Promise<Set<string>> {
+    const [community, courses] = await Promise.all([this.getCommunityById(communityId), this.courses()]);
+    return new Set(courses.filter((c) => c.topic === community.topic).map((c) => c.instructorId));
+  }
+
+  /** The topic's one community, made the first time anybody needs it. */
+  async communityForTopic(topic: TopicId) {
+    const found = await this.prisma.community.findUnique({ where: { topic } });
+    if (found) return found;
+    const t = topicById(topic)!;
+    return this.prisma.community.upsert({
+      where: { topic },
+      create: { topic, name: t.name, description: t.about },
+      update: {},
+    });
+  }
 
   /**
-   * Resolves the community attached to a course. Communities are created
-   * alongside courses (and backfilled), so a missing one is a 404.
+   * The community behind a link. Links carry a course id (the course the
+   * learner came from) or the topic itself; every course in a topic opens the
+   * same room. `course` is the one asked for, or null for a topic link.
    */
-  async getCommunityByCourseId(courseId: string) {
-    const community = await this.prisma.community.findUnique({
-      where: { courseId },
-      include: {
-        course: {
-          select: {
-            id: true,
-            title: true,
-            slug: true,
-            thumbnailUrl: true,
-            instructorId: true,
-            instructor: { select: { id: true, fullName: true, avatarUrl: true } },
-          },
-        },
-      },
+  async getCommunityByCourseId(ref: string) {
+    const topic = topicById(ref);
+    if (topic) return { ...(await this.communityForTopic(topic.id)), course: null };
+    const course = await this.prisma.course.findFirst({
+      where: { OR: [{ id: ref }, { slug: ref }] },
+      select: COURSE_SELECT,
     });
-    if (!community) throw new NotFoundException('Community not found.');
-    return community;
+    if (!course) throw new NotFoundException('Community not found.');
+    return { ...(await this.communityForTopic(topicOf(course))), course };
   }
 
   async getCommunityById(communityId: string) {
-    const community = await this.prisma.community.findUnique({
-      where: { id: communityId },
-      include: {
-        course: {
-          select: {
-            id: true,
-            title: true,
-            slug: true,
-            thumbnailUrl: true,
-            instructorId: true,
-            instructor: { select: { id: true, fullName: true, avatarUrl: true } },
-          },
-        },
-      },
-    });
+    const community = await this.prisma.community.findUnique({ where: { id: communityId } });
     if (!community) throw new NotFoundException('Community not found.');
     return community;
   }
 
+  // ── Access ─────────────────────────────────────────────────────────────────
+
   /**
    * Core access rule for every community surface:
-   *  1. platform ADMIN → in
-   *  2. course creator → in
-   *  3. existing membership → in
-   *  4. active enrollment/entitlement → lazily seat them, then in
-   *  5. otherwise → 403
-   * Returns the caller's effective membership row (null for platform admin).
+   *  1. platform ADMIN → in, and runs it
+   *  2. already seated → in
+   *  3. teaches a live course in the topic → in, and looks after the posts
+   *     from their own courses (Teyro's own account runs the whole topic)
+   *  4. enrolled in a course in the topic with a plan or free trial → in
+   *  5. otherwise → 403 COMMUNITY_LOCKED, saying which of the two is missing
    */
   async assertMember(communityId: string, userId: string, userRole?: string) {
     // Every like, comment, vote and page runs this first; on a distant DB its
@@ -143,7 +205,12 @@ export class CommunityService {
     const hit = accessCache.get(key);
     if (hit && hit.expiresAt > Date.now()) return hit.value;
 
-    const value = await this.resolveAccess(communityId, userId, userRole);
+    let pending = accessPending.get(key);
+    if (!pending) {
+      pending = this.resolveAccess(communityId, userId, userRole).finally(() => accessPending.delete(key));
+      accessPending.set(key, pending);
+    }
+    const value = await pending;
     accessCache.set(key, { value, expiresAt: Date.now() + ACCESS_CACHE_TTL_MS });
     if (accessCache.size > 5000) {
       const now = Date.now();
@@ -152,28 +219,15 @@ export class CommunityService {
     return value;
   }
 
-  /** The course creator of a community (for the CREATOR badge). Rarely changes, so cached. */
-  async creatorIdOf(communityId: string): Promise<string | null> {
-    const hit = creatorCache.get(communityId);
-    if (hit && hit.expiresAt > Date.now()) return hit.id;
-    const row = await this.prisma.community.findUnique({
-      where: { id: communityId },
-      select: { course: { select: { instructorId: true } } },
-    });
-    const id = row?.course?.instructorId ?? null;
-    creatorCache.set(communityId, { id, expiresAt: Date.now() + 10 * 60_000 });
-    return id;
-  }
-
   /**
    * A muted member can read, like and vote, but not post or comment until
-   * the creator's mute runs out. Moderators are never muted.
+   * a teacher's mute runs out. Moderators are never muted.
    */
   assertCanWrite(membership: { mutedUntil?: Date | null } | null, isModerator: boolean) {
     if (isModerator || !membership?.mutedUntil) return;
     if (membership.mutedUntil.getTime() > Date.now()) {
       throw new ForbiddenException({
-        message: `The creator has paused your posting here until ${membership.mutedUntil.toDateString()}.`,
+        message: `Your posting here is paused until ${membership.mutedUntil.toDateString()}.`,
         code: 'COMMUNITY_MUTED',
         mutedUntil: membership.mutedUntil,
       });
@@ -187,87 +241,129 @@ export class CommunityService {
 
   // Public only so the module-level cache can name its type.
   async resolveAccess(communityId: string, userId: string, userRole?: string) {
-    const [community, existing] = await Promise.all([
+    const [community, existing, courses] = await Promise.all([
       this.getCommunityById(communityId),
       this.prisma.communityMembership.findUnique({
         where: { userId_communityId: { userId, communityId } },
       }),
+      this.courses(),
     ]);
+    const mine = courses.filter((c) => c.topic === community.topic && c.instructorId === userId);
+    /** Courses in this topic the caller teaches: they moderate those posts. */
+    const teaches = mine.map((c) => c.id);
+    const runsIt = mine.some((c) => c.isOriginal);
 
-    if (userRole === 'ADMIN') return { community, membership: null, isModerator: true };
-    if (community.course && community.course.instructorId === userId) {
-      // The creator is always a moderator. Seat them only if they aren't
-      // already an ADMIN member — this used to run an upsert, a count and an
-      // update on every single request a creator made.
+    if (userRole === 'ADMIN') return { community, membership: existing, isModerator: true, teaches };
+    if (runsIt) {
+      // Seat them as ADMIN only once, not on every request they make.
       const membership =
         existing?.role === 'ADMIN' ? existing : await this.ensureMembership(communityId, userId, 'ADMIN');
-      return { community, membership, isModerator: true };
+      return { community, membership, isModerator: true, teaches };
+    }
+    if (existing) return { community, membership: existing, isModerator: existing.role === 'ADMIN', teaches };
+
+    const standing = teaches.length > 0 ? null : await this.standing(userId);
+    if (!standing || standing.topics.has(community.topic as TopicId)) {
+      const membership = await this.ensureMembership(communityId, userId, 'MEMBER');
+      return { community, membership, isModerator: false, teaches };
     }
 
-    if (existing) return { community, membership: existing, isModerator: existing.role === 'ADMIN' };
-
-    // Not seated yet: learners with access get in once they've finished
-    // enough lessons (normally seatAfterSecondLesson already seated them —
-    // this catches anyone who crossed the line before that existed).
-    // Before that, the page shows how close they are instead of a wall.
-    const access = await this.courseAccessProgress(userId, community.courseId);
-    if (access.hasAccess && access.lessonsDone >= COMMUNITY_UNLOCK_LESSONS) {
-      const created = await this.ensureMembership(communityId, userId, 'MEMBER');
-      return { community, membership: created, isModerator: false };
-    }
-    if (access.hasAccess) {
-      throw new ForbiddenException({
-        message: `Finish ${COMMUNITY_UNLOCK_LESSONS} lessons to join this community.`,
-        code: 'COMMUNITY_LOCKED',
-        lessonsDone: access.lessonsDone,
-        lessonsNeeded: COMMUNITY_UNLOCK_LESSONS,
-        courseId: community.courseId,
-        communityName: community.name,
-        memberCount: community.memberCount,
-      });
-    }
-
-    throw new ForbiddenException('You are not a member of this community.');
+    const enrolled = standing.enrolled.has(community.topic as TopicId);
+    throw new ForbiddenException({
+      message: enrolled
+        ? 'Start your free trial or a plan and you’re in.'
+        : `Pick a ${community.name} course and you’re in.`,
+      code: 'COMMUNITY_LOCKED',
+      /** What's missing: a course in this topic, or a running plan. */
+      reason: enrolled ? 'PLAN' : 'COURSE',
+      topic: community.topic,
+      communityName: community.name,
+      memberCount: community.memberCount,
+    });
   }
 
-  /** Moderator powers: course creator, community ADMIN membership, or platform admin. */
+  /** Powers over the whole room: Teyro's own account, a community ADMIN, or a platform admin. */
   async assertModerator(communityId: string, userId: string, userRole?: string) {
     const ctx = await this.assertMember(communityId, userId, userRole);
     if (!ctx.isModerator) {
-      throw new ForbiddenException('Only the course creator can do that.');
+      throw new ForbiddenException('Only the people who run this community can do that.');
     }
     return ctx;
   }
 
-  /**
-   * Whether the user can take the course (an enrollment or an unexpired
-   * access entitlement), and how many of its lessons they've finished.
-   */
-  private async courseAccessProgress(
+  /** Powers over one course's posts: whoever runs the room, or that course's teacher. */
+  async assertCanModerate(
+    post: { communityId: string | null; courseId: string | null },
     userId: string,
-    courseId: string | null,
-  ): Promise<{ hasAccess: boolean; lessonsDone: number }> {
-    if (!courseId) return { hasAccess: false, lessonsDone: 0 };
+    userRole?: string,
+  ) {
+    const ctx = await this.assertMember(post.communityId!, userId, userRole);
+    if (!canModerate(ctx, post.courseId)) {
+      throw new ForbiddenException('Only the course’s teacher can do that.');
+    }
+    return ctx;
+  }
 
-    const [enrollment, entitlement] = await Promise.all([
-      this.prisma.enrollment.findUnique({
-        where: { userId_courseId: { userId, courseId } },
-        select: { id: true, completedLessons: true },
+  // ── Joining: the moment they enroll with a plan ────────────────────────────
+
+  /**
+   * Which topics a learner belongs in. Enrolling means picking a course with
+   * a plan or free trial running (there is no free plan), so it takes both.
+   * Someone still on an old per-course plan belongs in that course's topic.
+   */
+  private async standing(userId: string) {
+    const [enrollments, entitlements, hasPro] = await Promise.all([
+      this.prisma.enrollment.findMany({
+        where: { userId },
+        orderBy: { updatedAt: 'desc' },
+        select: { course: { select: COURSE_SELECT } },
       }),
-      this.prisma.courseAccessEntitlement.findFirst({
-        where: {
-          userId,
-          courseId,
-          status: 'ACTIVE',
-          expiresAt: { gte: new Date() },
-        },
-        select: { id: true },
+      this.prisma.courseAccessEntitlement.findMany({
+        where: { userId, status: 'ACTIVE', expiresAt: { gte: new Date() } },
+        select: { course: { select: COURSE_SELECT } },
+      }),
+      this.pro.hasPro(userId),
+    ]);
+    const paidUp = hasPro || !isProEnabled();
+    const enrolled = new Set<TopicId>();
+    const topics = new Set<TopicId>();
+    /** The course they touched last in each topic: what its links open with. */
+    const latest = new Map<TopicId, (typeof enrollments)[number]['course']>();
+    for (const { course } of enrollments) {
+      const topic = topicOf(course);
+      enrolled.add(topic);
+      if (paidUp) topics.add(topic);
+      if (!latest.has(topic)) latest.set(topic, course);
+    }
+    for (const { course } of entitlements) {
+      const topic = topicOf(course);
+      enrolled.add(topic);
+      topics.add(topic);
+      if (!latest.has(topic)) latest.set(topic, course);
+    }
+    return { enrolled, topics, latest };
+  }
+
+  /**
+   * Seats a learner in every topic they belong in. Runs when they enroll,
+   * when their trial or plan starts, and whenever they open their
+   * communities (which catches everyone who enrolled before this rule).
+   */
+  async seatLearner(userId: string) {
+    const [standing, seats] = await Promise.all([
+      this.standing(userId),
+      this.prisma.communityMembership.findMany({
+        where: { userId, community: { topic: { not: null } } },
+        select: { community: { select: { topic: true } } },
       }),
     ]);
-    const done = Array.isArray(enrollment?.completedLessons)
-      ? (enrollment!.completedLessons as unknown[]).filter((id) => typeof id === 'string').length
-      : 0;
-    return { hasAccess: Boolean(enrollment || entitlement), lessonsDone: done };
+    const seated = new Set(seats.map((s) => s.community.topic));
+    const missing = [...standing.topics].filter((t) => !seated.has(t));
+    for (const topic of missing) {
+      const community = await this.communityForTopic(topic);
+      await this.ensureMembership(community.id, userId, 'MEMBER');
+    }
+    return { joined: missing, latest: standing.latest };
   }
 
   /** Idempotent membership creation; keeps the denormalized memberCount honest. */
@@ -293,68 +389,41 @@ export class CommunityService {
   }
 
   /**
-   * Unconditionally seats a learner in a course's community. Never throws.
-   * No longer fired by enrollment — that moved to the second completed lesson
-   * (seatAfterSecondLesson). Kept for admin/backfill callers that need to seat
-   * someone outright.
+   * Community landing payload: identity, stats, my role, faces preview.
+   * `course` is the one the link named; a topic link falls back to the
+   * learner's latest course in the topic.
    */
-  async joinCourseCommunity(courseId: string, userId: string): Promise<void> {
-    try {
-      const community = await this.prisma.community.findUnique({
-        where: { courseId },
-        select: { id: true },
-      });
-      if (!community) return;
-      await this.ensureMembership(community.id, userId, 'MEMBER');
-    } catch (err) {
-      this.logger.warn(`Auto-join failed for course ${courseId}`, err as Error);
-    }
-  }
-
-  /** Community landing payload: identity, stats, my role, faces preview. */
-  async getOverview(communityId: string, userId: string, userRole?: string) {
-    const community = await this.getCommunityById(communityId);
-
-    // One round trip for everything else — with a far-away DB each extra
-    // sequential query costs real seconds, so membership, the facepile and
-    // the post count all ride together. Access rules match assertMember.
-    const [membership, membersPreview, postsCount] = await Promise.all([
-      this.prisma.communityMembership.findUnique({
-        where: { userId_communityId: { userId, communityId } },
-      }),
+  async getOverview(
+    communityId: string,
+    userId: string,
+    userRole?: string,
+    course?: Awaited<ReturnType<CommunityService['getCommunityByCourseId']>>['course'],
+  ) {
+    // One round trip for everything that can ride together: with a far-away
+    // DB each extra sequential query costs real seconds.
+    const [access, membersPreview, postsCount, teachers, fallback] = await Promise.all([
+      this.assertMember(communityId, userId, userRole),
       this.prisma.communityMembership.findMany({
         where: { communityId },
-        orderBy: [{ role: 'desc' }, { joinedAt: 'asc' }], // ADMIN first, then seniors
+        orderBy: [{ role: 'asc' }, { joinedAt: 'asc' }], // ADMIN first, then seniors
         take: 14,
         include: { user: { select: MEMBER_SELECT } },
       }),
       this.prisma.post.count({
         where: { communityId, status: 'ACTIVE' },
       }),
+      this.teachersOf(communityId),
+      course ? Promise.resolve(null) : this.standing(userId),
     ]);
-
-    // Resolve the caller's standing (same precedence as assertMember).
-    let effective = membership;
-    let isModerator = false;
-    if (userRole === 'ADMIN') {
-      isModerator = true;
-    } else if (community.course && community.course.instructorId === userId) {
-      isModerator = true;
-      if (!membership) effective = await this.ensureMembership(communityId, userId, 'ADMIN');
-    } else if (membership) {
-      isModerator = membership.role === 'ADMIN';
-    } else {
-      // Not seated: the one access rule (lessons gate, COMMUNITY_LOCKED)
-      // lives in resolveAccess. Only non-members pay for the extra lookup.
-      effective = (await this.resolveAccess(communityId, userId, userRole)).membership;
-    }
+    const { community, membership: effective, isModerator, teaches } = access;
 
     return {
       id: community.id,
       name: community.name,
       description: community.description,
       memberCount: community.memberCount,
-      course: community.course,
+      topic: community.topic,
+      course: course ?? fallback?.latest.get(community.topic as TopicId) ?? null,
       stats: {
         totalPosts: postsCount,
         totalMembers: community.memberCount,
@@ -363,11 +432,14 @@ export class CommunityService {
         ? { role: effective.role, joinedAt: effective.joinedAt }
         : { role: 'ADMIN', joinedAt: null }, // platform admin viewer
       isModerator,
+      /** May post announcements and challenges: the room's host, or a teacher in it. */
+      canAnnounce: isModerator || teaches.length > 0,
+      teaches,
       membersPreview: membersPreview.map((m) => ({
         id: m.user.id,
         fullName: m.user.fullName,
         avatarUrl: m.user.avatarUrl,
-        isCreator: m.role === 'ADMIN',
+        isCreator: teachers.has(m.user.id),
         streakDays: m.user.studentProfile?.streakDays ?? 0,
         xp: m.user.studentProfile?.xp ?? 0,
       })),
@@ -375,55 +447,60 @@ export class CommunityService {
   }
 
   /**
-   * All communities the user belongs to, in one shot. This exists because the
-   * DB can be far away (staging Supabase ≈ 700ms per round trip from dev) —
-   * the old pattern of N per-course overview calls multiplied that latency by
-   * 4×N. Single round trip: memberships + course + live post count in one SQL.
+   * Every community the learner is in, with the course they last touched in
+   * each. Opening it also seats them anywhere they belong but aren't yet.
    */
   async getMyCommunities(userId: string) {
-    const rows = await this.prisma.$queryRaw<{
-      id: string;
-      name: string;
-      memberCount: number;
-      courseId: string | null;
-      courseTitle: string | null;
-      courseThumb: string | null;
-      instructorId: string | null;
-      isModerator: boolean;
-      totalPosts: number;
-    }[]>(Prisma.sql`
-      SELECT
-        cm."id", cm."name", cm."memberCount",
-        co."id" AS "courseId", co."title" AS "courseTitle",
-        co."thumbnailUrl" AS "courseThumb", co."instructorId",
-        (m."role" = 'ADMIN' OR co."instructorId" = ${userId}) AS "isModerator",
-        (
-          SELECT COUNT(*)::int FROM posts p
-          WHERE p."communityId" = cm."id" AND p."status" = 'ACTIVE'
-        ) AS "totalPosts"
-      FROM "community_memberships" m
-      JOIN "communities" cm ON cm."id" = m."communityId"
-      LEFT JOIN "Course" co ON co."id" = cm."courseId"
-      WHERE m."userId" = ${userId}
-      ORDER BY (m."role" = 'ADMIN') DESC, m."joinedAt" ASC
-    `);
+    const { latest } = await this.seatLearner(userId);
+    const [rows, courses] = await Promise.all([
+      this.prisma.$queryRaw<{
+        id: string;
+        name: string;
+        topic: TopicId;
+        memberCount: number;
+        role: string;
+        totalPosts: number;
+      }[]>(Prisma.sql`
+        SELECT
+          cm."id", cm."name", cm."topic", cm."memberCount", m."role",
+          (
+            SELECT COUNT(*)::int FROM posts p
+            WHERE p."communityId" = cm."id" AND p."status" = 'ACTIVE'
+          ) AS "totalPosts"
+        FROM "community_memberships" m
+        JOIN "communities" cm ON cm."id" = m."communityId"
+        WHERE m."userId" = ${userId} AND cm."topic" IS NOT NULL
+        ORDER BY m."joinedAt" ASC
+      `),
+      this.courses(),
+    ]);
+    // Most recently studied topic first; the rest keep the order they joined in.
+    const order = [...latest.keys()];
+    const rank = (t: TopicId) => (order.includes(t) ? order.indexOf(t) : order.length);
+    const teaching = new Set(courses.filter((c) => c.instructorId === userId).map((c) => c.topic));
 
     return {
-      communities: rows.map((r) => ({
-        id: r.id,
-        name: r.name,
-        memberCount: r.memberCount,
-        totalPosts: r.totalPosts,
-        isModerator: r.isModerator,
-        course: r.courseId
-          ? {
-              id: r.courseId,
-              title: r.courseTitle ?? '',
-              thumbnailUrl: r.courseThumb,
-              instructorId: r.instructorId ?? '',
-            }
-          : null,
-      })),
+      communities: [...rows]
+        .sort((a, b) => rank(a.topic) - rank(b.topic))
+        .map((r) => {
+          const course = latest.get(r.topic);
+          return {
+            id: r.id,
+            name: r.name,
+            topic: r.topic,
+            memberCount: r.memberCount,
+            totalPosts: r.totalPosts,
+            isModerator: r.role === 'ADMIN' || teaching.has(r.topic),
+            course: course
+              ? {
+                  id: course.id,
+                  title: course.title,
+                  thumbnailUrl: course.thumbnailUrl,
+                  instructorId: course.instructorId,
+                }
+              : null,
+          };
+        }),
     };
   }
 
@@ -438,10 +515,10 @@ export class CommunityService {
     else await this.getCommunityById(communityId);
     const page = Math.max(1, opts.page ?? 1);
     const pageSize = Math.min(50, Math.max(1, opts.pageSize ?? 20));
-    const where = {
+    const where: Prisma.CommunityMembershipWhereInput = {
       communityId,
       ...(opts.q
-        ? { user: { fullName: { contains: opts.q } } }
+        ? { user: { fullName: { contains: opts.q, mode: 'insensitive' } } }
         : {}),
     };
 
@@ -449,7 +526,7 @@ export class CommunityService {
       this.prisma.communityMembership.count({ where }),
       this.prisma.communityMembership.findMany({
         where,
-        orderBy: [{ role: 'desc' }, { joinedAt: 'asc' }],
+        orderBy: [{ role: 'asc' }, { joinedAt: 'asc' }], // ADMIN first
         skip: (page - 1) * pageSize,
         take: pageSize,
         include: { user: { select: MEMBER_SELECT } },
@@ -457,8 +534,9 @@ export class CommunityService {
     ]);
 
     const ids = rows.map((m) => m.user.id);
-    const [levels, follows] = await Promise.all([
+    const [levels, teachers, follows] = await Promise.all([
       this.levelsFor(communityId, ids),
+      this.teachersOf(communityId),
       viewer && ids.length > 0
         ? this.prisma.userFollow.findMany({
             where: { followerId: viewer.id, followingId: { in: ids } },
@@ -472,7 +550,7 @@ export class CommunityService {
       id: m.user.id,
       fullName: m.user.fullName,
       avatarUrl: m.user.avatarUrl,
-      isCreator: m.role === 'ADMIN',
+      isCreator: teachers.has(m.user.id),
       streakDays: m.user.studentProfile?.streakDays ?? 0,
       xp: m.user.studentProfile?.xp ?? 0,
       level: levels.get(m.user.id) ?? 1,
@@ -582,58 +660,37 @@ export class CommunityService {
     return empty;
   }
 
-  // ── Joining ────────────────────────────────────────────────────────────────
+  // ── The welcome ────────────────────────────────────────────────────────────
 
   /**
-   * The learner meets their course community after their SECOND lesson — not
-   * at enrollment. One lesson in they have nothing to say yet and the room is
-   * noise; two lessons in they have a question, a win, or a stuck point, and
-   * walking in has a point. Seating them at enrollment also inflated member
-   * counts with people who had never opened the course.
-   *
-   * Returns the payload for the welcome moment the first time it seats them,
-   * and null every other time (already a member, fewer than two lessons, or
-   * the course has no community).
+   * They joined when they enrolled; the first lesson they finish after that
+   * is when Tey shows them around, once per community. Returns the payload
+   * for that moment, and null every other time.
    */
-  async seatAfterSecondLesson(
-    courseId: string,
-    userId: string,
-    completedLessonCount: number,
-  ): Promise<CommunityUnlockPayload | null> {
-    if (completedLessonCount < COMMUNITY_UNLOCK_LESSONS) return null;
+  async welcomeAfterLesson(courseId: string, userId: string): Promise<CommunityUnlockPayload | null> {
     try {
-      const community = await this.prisma.community.findUnique({
-        where: { courseId },
-        select: {
-          id: true,
-          name: true,
-          memberCount: true,
-          course: {
-            select: {
-              id: true,
-              title: true,
-              thumbnailUrl: true,
-              instructor: { select: { id: true, fullName: true, avatarUrl: true } },
-            },
-          },
-        },
-      });
-      if (!community) return null;
+      const { course, ...community } = await this.getCommunityByCourseId(courseId);
+      if (!course) return null;
+      const seat =
+        (await this.prisma.communityMembership.findUnique({
+          where: { userId_communityId: { userId, communityId: community.id } },
+          select: { welcomedAt: true },
+        })) ??
+        // Enrolled with a plan but never seated (from before this rule).
+        ((await this.seatLearner(userId)).joined.includes(topicOf(course)) ? { welcomedAt: null } : null);
+      if (!seat || seat.welcomedAt) return null;
 
-      const existing = await this.prisma.communityMembership.findUnique({
-        where: { userId_communityId: { userId, communityId: community.id } },
-        select: { id: true },
+      const claimed = await this.prisma.communityMembership.updateMany({
+        where: { userId, communityId: community.id, welcomedAt: null },
+        data: { welcomedAt: new Date() },
       });
-      if (existing) return null; // already seated — the moment already happened
-
-      await this.ensureMembership(community.id, userId, 'MEMBER');
+      if (claimed.count === 0) return null; // two lessons finishing at once: one welcome
 
       // Faces + a real question make the welcome concrete rather than generic.
-      // Both are decorative: if either fails the moment still plays.
-      const [faces, sampleQuestion, postCount] = await Promise.all([
+      const [faces, sampleQuestion, postCount, fresh] = await Promise.all([
         this.prisma.communityMembership.findMany({
           where: { communityId: community.id, userId: { not: userId } },
-          orderBy: [{ role: 'desc' }, { joinedAt: 'asc' }],
+          orderBy: [{ role: 'asc' }, { joinedAt: 'desc' }],
           take: 6,
           select: { user: { select: { id: true, fullName: true, avatarUrl: true } } },
         }),
@@ -655,20 +712,19 @@ export class CommunityService {
           },
         }),
         this.prisma.post.count({ where: { communityId: community.id, status: 'ACTIVE' } }),
+        this.prisma.community.findUnique({ where: { id: community.id }, select: { memberCount: true } }),
       ]);
 
       return {
         communityId: community.id,
-        courseId,
+        courseId: course.id,
+        topic: community.topic,
         name: community.name,
-        courseTitle: community.course?.title ?? community.name,
-        thumbnailUrl: community.course?.thumbnailUrl ?? null,
-        // memberCount was refreshed by ensureMembership, so this includes them.
-        memberCount: await this.prisma.community
-          .findUnique({ where: { id: community.id }, select: { memberCount: true } })
-          .then((c) => c?.memberCount ?? community.memberCount + 1),
+        courseTitle: course.title,
+        thumbnailUrl: course.thumbnailUrl,
+        memberCount: fresh?.memberCount ?? community.memberCount,
         postCount,
-        instructor: community.course?.instructor ?? null,
+        instructor: course.instructor,
         members: faces.map((f) => ({
           id: f.user.id,
           fullName: f.user.fullName,
@@ -689,7 +745,7 @@ export class CommunityService {
       };
     } catch (err) {
       // Never let the community get in the way of finishing a lesson.
-      this.logger.warn(`Second-lesson seating failed for course ${courseId}`, err as Error);
+      this.logger.warn(`Community welcome failed for course ${courseId}`, err as Error);
       return null;
     }
   }
@@ -718,12 +774,12 @@ export class CommunityService {
     const limit = Math.min(100, Math.max(3, opts.limit ?? 30));
     const since = windowStart(window);
 
+    const teachers = await this.teachersOf(communityId);
     const rows = await this.prisma.$queryRaw<
       {
         userId: string;
         fullName: string;
         avatarUrl: string | null;
-        isCreator: boolean;
         streakDays: number | null;
         points: number;
       }[]
@@ -766,7 +822,6 @@ export class CommunityService {
         u."id"          AS "userId",
         u."fullName"    AS "fullName",
         u."avatarUrl"   AS "avatarUrl",
-        (m."role" = 'ADMIN') AS "isCreator",
         prof."streakDays" AS "streakDays",
         SUM(c.pts)::int AS "points"
       FROM contributions c
@@ -774,7 +829,7 @@ export class CommunityService {
       JOIN "community_memberships" m
         ON m."userId" = u."id" AND m."communityId" = ${communityId}
       LEFT JOIN "student_profiles" prof ON prof."userId" = u."id"
-      GROUP BY u."id", u."fullName", u."avatarUrl", m."role", prof."streakDays"
+      GROUP BY u."id", u."fullName", u."avatarUrl", prof."streakDays"
       HAVING SUM(c.pts) > 0
       ORDER BY "points" DESC, u."fullName" ASC
     `);
@@ -784,7 +839,7 @@ export class CommunityService {
       userId: r.userId,
       fullName: r.fullName,
       avatarUrl: r.avatarUrl,
-      isCreator: r.isCreator,
+      isCreator: teachers.has(r.userId),
       streakDays: r.streakDays ?? 0,
       points: r.points,
     }));
@@ -894,6 +949,14 @@ export class CommunityService {
     }
     return pct;
   }
+}
+
+/** Whether this caller looks after posts from `courseId` (see resolveAccess). */
+export function canModerate(
+  ctx: { isModerator: boolean; teaches?: string[] },
+  courseId: string | null | undefined,
+): boolean {
+  return ctx.isModerator || (!!courseId && !!ctx.teaches?.includes(courseId));
 }
 
 export type LeaderboardWindow = '7d' | '30d' | 'all';

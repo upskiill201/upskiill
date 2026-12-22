@@ -73,3 +73,45 @@ Confirm the app ID (`app.teyro`, permanent once published), screenshots, privacy
 - Bottom bar: a round floating bar, drawings only, bigger icons (`TabArt`), your face for You. Tab screens leave `useTabSpace()` room at the end.
 - Unlock: the next lesson shows locked, a light flies to it from the lesson just done, the lock shakes and bursts, the colour floods in, then the ring and START.
 - Celebrations are one flat colour: no rays, dust or glow behind the hero.
+
+## Launch + waiting screen (2026-12-21)
+- Native splash: Tey asleep on brand blue (assets/launch/asleep.png, both phones). LaunchCurtain starts from that same picture: he wakes, breathes in the name, and you go through his mouth into the app (timings in components/launch/wake.ts).
+- WaitingScreen replaces the old Tey-on-band overlay while the account is checked (after onboarding or sign-in): sky, clouds, Tey reading (assets/launch/tey-reading.mp4 from Teyro_loading.webm) in a white circle, rotating lines (WAIT_LINES), shown at least 2.2 s.
+- Needs a new EAS build to see the native splash.
+
+## Android (2026-12-21)
+
+One app, one set of screens. Android differences are small `Platform` branches in the shared files; the iPhone keeps its old values in every one of them. Never run on an Android phone or emulator yet (this computer has neither): checked by types, lint, tests, reading the Android code of the libraries, and bundling.
+
+### What was iPhone-only, and what Android does now
+
+- **Shadows:** `theme/shadow.ts` gives the iPhone its usual shadow and Android the same one painted as a box shadow. Use it for every new shadow; never `elevation`.
+- **Back button:** `lib/back.ts` (`useBack`). A page with its own close button gets the same behaviour from Android's back through `BackButton`, so writing, editing, duels and tests ask before leaving. Lessons ask with the quit sheet; back again means stay. Out of hearts goes back to the path. Results, prizes and streak moments wait for their own button. Sheets slide away. Any tab goes to the map first; only the map leaves the app.
+- **Pages** push in from the side, as on the iPhone (`_layout.tsx`).
+- **Keyboard:** Android no longer shrinks the page, so every screen with typing (and every sheet) moves up by itself.
+- **Edge to edge:** always on in SDK 58. `edgeToEdgeEnabled` is no longer a setting, so it isn't in `app.json`.
+- **Splash:** Android only shows a round picture, so sleeping Tey is sized to fit inside it (`assets/launch/asleep.png`); "Teyro" arrives once he wakes.
+- **Icon:** adaptive icon and one-colour themed icon in `assets/android`, redrawn with `node scripts/android-art.cjs`.
+- **Touch:** crisp Android touch effects in `lib/haptics.ts`. No ripple anywhere: buttons keep Teyro's press.
+- **Sounds:** Android can't hold 70 players open, so it keeps 18 and lets the oldest go (`lib/sounds.ts`).
+- **Video** is drawn as a texture, or Android would ignore the round corners.
+- **Letters:** no extra room above and below (`snug` in `Txt.tsx`), and a code font that exists on Android.
+- **Code practice:** the hidden browser recovers if Android takes its memory back, and still can't be sent to another page.
+- **Shapes** Android can't slant (the bubble's tail, the light on the lesson bar) are tilted instead.
+- **Sharing** pictures uses `expo-sharing` (`lib/shareSheet.android.ts`).
+- **Permissions:** background playback and drawing over other apps are blocked, and backups are off so the sign-in never leaves the phone.
+- **Words:** "Google Play" instead of "App Store" on the plan page and in "how did you find us" (HQ still counts both as `app-store`).
+
+### Still to do
+
+- **A real Android phone** (ideally one cheap and one recent): splash hand-off, scrolling the map, back in every screen above, typing in every screen and in the invite-code sheet, sounds during a quick run of answers, vibration, code practice, video corners, sharing.
+- **Google sign-in:** an Android client for `app.teyro` with the signing key's SHA-1.
+- **Payments:** a Play Console account ($25 once), the two plans in Google Play and in RevenueCat, then the steps at the top of `lib/purchases.ts`.
+- **Notifications:** `assets/android/notification.png` is ready; it goes into the `expo-notifications` plugin when push is added.
+- **Google Play:** listing, screenshots, data safety answers, a test account, and a production build profile (an `.aab`) in `eas.json`.
+- `expo-sharing` is new, so both phones need a new build.
+
+### Known limits
+
+- Android shares the picture without the words and the link, and never says whether it was really sent, so opening the share sheet counts for the Coins (the server still allows two a day).
+- `expo-audio` asks for background audio on the iPhone and the app doesn't use it. Apple can reject that. Left as it was.

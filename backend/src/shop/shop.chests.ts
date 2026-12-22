@@ -111,13 +111,36 @@ export interface ChestRollResult {
   rarity: ShopRarity;
 }
 
+/** What a roll needs to know about the learner, so it never pays in duds. */
+export interface ChestRollContext {
+  /** Hearts never run out for them, so anything that saves hearts is worthless. */
+  unlimitedHearts?: boolean;
+}
+
+/**
+ * Can this learner get anything out of the item? Refill Hearts and Streak
+ * Repair act the second they are bought and cannot be kept for later, so a
+ * chest never holds them. Charges (Lesson Retry, the shield) only save hearts.
+ */
+function isUsefulPrize(item: ShopItemDef, ctx: ChestRollContext): boolean {
+  switch (item.effect.kind) {
+    case 'REFILL_HEARTS':
+    case 'REPAIR_STREAK':
+      return false;
+    case 'CHARGES':
+      return !ctx.unlimitedHearts;
+    default:
+      return true;
+  }
+}
+
 /**
  * Items a chest may drop: cosmetics and consumable power-ups only. Prestige,
  * grant-only and event items are excluded — a Legendary that must be *earned*
  * (a 60-day streak, a completed collection) would mean nothing if a chest
  * could hand it over for coins.
  */
-function droppablePool(rarity: ShopRarity): ShopItemDef[] {
+function droppablePool(rarity: ShopRarity, ctx: ChestRollContext): ShopItemDef[] {
   return SHOP_ITEMS.filter(
     (i) =>
       i.rarity === rarity &&
@@ -126,7 +149,8 @@ function droppablePool(rarity: ShopRarity): ShopItemDef[] {
       !i.eventId &&
       i.category !== 'CHEST' &&
       // A chest that drops another chest is a loop with no payoff.
-      i.effect.kind !== 'CHEST',
+      i.effect.kind !== 'CHEST' &&
+      isUsefulPrize(i, ctx),
   );
 }
 
@@ -137,6 +161,7 @@ function droppablePool(rarity: ShopRarity): ShopItemDef[] {
 export function rollChest(
   tierDef: ChestTierDef,
   ownedItemIds: Set<string>,
+  ctx: ChestRollContext = {},
 ): ChestRollResult {
   const totalWeight = tierDef.slots.reduce((sum, s) => sum + s.weight, 0);
   const roll = randomInt(0, Math.max(1, totalWeight));
@@ -164,7 +189,7 @@ export function rollChest(
   }
 
   const rarity = slot.rarity ?? 'COMMON';
-  const pool = droppablePool(rarity);
+  const pool = droppablePool(rarity, ctx);
 
   // Duplicates only matter for one-time cosmetics; stackables stay eligible.
   const winnable = pool.filter((i) => !(i.oneTime && ownedItemIds.has(i.id)));

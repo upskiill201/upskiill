@@ -13,6 +13,7 @@ function setup(opts: {
   outgoing?: number;
   course?: { id: string } | null;
   notifyFails?: boolean;
+  blocked?: boolean;
 } = {}) {
   const counts = jest.fn().mockImplementation(({ where }: { where: { status: string; OR?: { requesterId?: string }[] } }) => {
     if (where.status === 'PENDING') return Promise.resolve(opts.outgoing ?? 0);
@@ -33,6 +34,7 @@ function setup(opts: {
     },
     course: { findUnique: jest.fn().mockResolvedValue(opts.course === undefined ? { id: 'c1' } : opts.course) },
     userDailyActivity: { findMany: jest.fn().mockResolvedValue([]) },
+    userBlock: { findFirst: jest.fn().mockResolvedValue(opts.blocked ? { blockerId: 'them' } : null) },
   };
   const hub = {
     notify: opts.notifyFails ? jest.fn().mockRejectedValue(new Error('down')) : jest.fn().mockResolvedValue({}),
@@ -44,6 +46,14 @@ function setup(opts: {
 }
 
 describe('BuddyService.request', () => {
+  it('asks nobody when either person has blocked the other', async () => {
+    const { service, prisma, hub } = setup({ blocked: true });
+    await expect(service.request('me', 'them')).rejects.toThrow("can't connect");
+    expect(prisma.studyBuddy.create).not.toHaveBeenCalled();
+    await flush();
+    expect(hub.notify).not.toHaveBeenCalled();
+  });
+
   it('sends a request with every lookup in one parallel batch', async () => {
     const { service, prisma, hub } = setup();
     const res = await service.request('me', 'them', 'c1');

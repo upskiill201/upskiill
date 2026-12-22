@@ -1,3 +1,4 @@
+import { knowsYou } from './match';
 import {
   BadRequestException,
   ConflictException,
@@ -20,6 +21,7 @@ import {
 } from './network.constants';
 import { sharedStreak } from './shared-streak';
 import { isPhoto } from '../avatar/avatar.constants';
+import { assertNotBlocked } from '../safety/blocks';
 
 const DAY_MS = 86_400_000;
 
@@ -226,6 +228,7 @@ export class BuddyService {
       courseId
         ? this.prisma.course.findUnique({ where: { id: courseId }, select: { id: true } })
         : Promise.resolve(null),
+      assertNotBlocked(this.prisma, userId, targetId),
     ]);
     if (!target) throw new NotFoundException('Learner not found.');
 
@@ -358,6 +361,9 @@ export class BuddyService {
         streak: number;
         lastActiveAt: Date | null;
         followsMe: boolean;
+        mutual: number;
+        answeredMe: boolean;
+        hourGap: number | null;
       }[]
     >(Prisma.sql`
       WITH mine AS (
@@ -368,16 +374,27 @@ export class BuddyService {
       linked AS (
         SELECT "requesterId" AS id FROM study_buddies WHERE "addresseeId" = ${userId}
         UNION SELECT "addresseeId" FROM study_buddies WHERE "requesterId" = ${userId}
+        UNION SELECT "blockedId" FROM user_blocks WHERE "blockerId" = ${userId}
+        UNION SELECT "blockerId" FROM user_blocks WHERE "blockedId" = ${userId}
+      ),
+      friends AS (
+        SELECT "requesterId" AS id FROM study_buddies WHERE status = 'ACCEPTED' AND "addresseeId" = ${userId}
+        UNION SELECT "addresseeId" FROM study_buddies WHERE status = 'ACCEPTED' AND "requesterId" = ${userId}
       )
       SELECT o."userId" AS id, o."courseId", o."createdAt", m."createdAt" AS "myCreatedAt", m.title AS "courseTitle",
              u."fullName", COALESCE(p."avatarUrl", u."avatarUrl") AS avatar,
              COALESCE(sp."streakDays", 0)::int AS streak, sp."lastActiveAt",
-             EXISTS (SELECT 1 FROM user_follows f WHERE f."followerId" = o."userId" AND f."followingId" = ${userId}) AS "followsMe"
+             EXISTS (SELECT 1 FROM user_follows f WHERE f."followerId" = o."userId" AND f."followingId" = ${userId}) AS "followsMe",
+             (SELECT COUNT(DISTINCT f.id) FROM study_buddies s JOIN friends f ON f.id IN (s."requesterId", s."addresseeId")
+               WHERE s.status = 'ACCEPTED' AND o."userId" IN (s."requesterId", s."addresseeId"))::int AS mutual,
+             EXISTS (SELECT 1 FROM comments k JOIN posts q ON q.id = k."postId" WHERE k."userId" = o."userId" AND q."userId" = ${userId} AND k.status = 'ACTIVE') AS "answeredMe",
+             ABS(tp."preferredHour" - (SELECT "preferredHour" FROM tey_notification_prefs WHERE "userId" = ${userId}))::int AS "hourGap"
       FROM "Enrollment" o
       JOIN mine m ON m."courseId" = o."courseId"
       JOIN "User" u ON u.id = o."userId"
       LEFT JOIN "Profile" p ON p."userId" = u.id
       LEFT JOIN student_profiles sp ON sp."userId" = u.id
+      LEFT JOIN tey_notification_prefs tp ON tp."userId" = u.id
       WHERE o."userId" <> ${userId} AND o."userId" NOT IN (SELECT id FROM linked)
       ORDER BY o."updatedAt" DESC
       LIMIT 400`);
@@ -385,7 +402,7 @@ export class BuddyService {
     const weekAgo = Date.now() - 7 * DAY_MS;
     const people = new Map<
       string,
-      { person: ReturnType<typeof rowView>; score: number; reason: string; courseId: string; lastActiveAt: Date | null; followsMe: boolean }
+      { person: ReturnType<typeof rowView>; score: number; reason: string; courseId: string; lastActiveAt: Date | null; followsMe: boolean; known: ReturnType<typeof knowsYou> }
     >();
     for (const e of others) {
       const cohort = Math.abs(e.createdAt.getTime() - e.myCreatedAt.getTime()) <= COHORT_WINDOW_DAYS * DAY_MS;
@@ -396,6 +413,7 @@ export class BuddyService {
         courseId: e.courseId,
         lastActiveAt: e.lastActiveAt,
         followsMe: e.followsMe,
+        known: knowsYou(e),
       };
       entry.score += cohort ? 3 : 1;
       if (cohort && !entry.reason.startsWith('Started')) {
@@ -411,6 +429,8 @@ export class BuddyService {
         entry.score += 2;
         entry.reason = 'Follows you';
       }
+      entry.score += entry.known.score;
+      entry.reason = entry.known.reason ?? entry.reason;
     }
     return {
       people: [...people.values()]

@@ -34,6 +34,7 @@ import {
 } from '../templates/learning/community-activity.template';
 import { resolveFocusCourseId } from '../../common/focus-course.util';
 import { firstName } from '../../tey/notify/community.copy';
+import { topicById, topicOf } from '../../community/community-topics';
 import {
   renderFirstLessonEmail,
   type FirstLessonStage,
@@ -384,7 +385,7 @@ export class EmailJobProcessorService {
 
     const course = await this.prisma.course.findUnique({
       where: { id: payload.courseId },
-      select: { title: true },
+      select: { title: true, category: true },
     });
     const latest = unread[0];
     // The row body is Tey's line; the quoted part is what the person wrote.
@@ -406,7 +407,7 @@ export class EmailJobProcessorService {
           kind,
           actor: firstName(latest.actor?.fullName),
           excerpt,
-          courseName: course?.title ?? 'your course',
+          courseName: course ? topicById(topicOf(course))!.name : 'your community',
           count: unread.length,
           postUrl: `${emailConfig.appUrl}/dashboard/community/${payload.courseId}/p/${payload.postId}?utm_source=email&utm_campaign=community`,
           unsubscribeUrl: this.unsubscribe.buildUnsubscribeUrl(user.id, 'COMMUNITY'),

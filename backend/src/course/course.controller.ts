@@ -151,6 +151,7 @@ export class CourseController {
     @Body('bestCombo') bestCombo?: number,
     @Body('hintsUsed') hintsUsed?: number,
     @Body('skipped') skipped?: number,
+    @Body('potTrace') potTrace?: string,
   ) {
     return await this.courseService.markLessonComplete(
       req.user.id as string,
@@ -167,6 +168,7 @@ export class CourseController {
         bestCombo: typeof bestCombo === 'number' ? bestCombo : undefined,
         hintsUsed: typeof hintsUsed === 'number' ? hintsUsed : undefined,
         skipped: typeof skipped === 'number' ? skipped : undefined,
+        potTrace: typeof potTrace === 'string' ? potTrace : undefined,
       },
     );
   }

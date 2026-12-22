@@ -285,7 +285,10 @@ export class AchievementsService {
    * - wildfire:     current day streak (StudentProfile)
    * - sage:         lifetime XP (StudentProfile)
    * - champion:     distinct lessons completed across all enrollments
-   * - sharpshooter: step questions answered correctly on the first attempt
+   * - sharpshooter: questions answered correctly on the first attempt, summed
+   *                 from finished lessons (learning_events, GamificationListener).
+   *                 user_step_attempts is never written, so counting it left
+   *                 this badge impossible to win (2026-12-16).
    * - explorer:     courses enrolled in
    * - marathon:     distinct calendar days with recorded study activity
    * - helper:       distinct learners helped through a lesson (help_routes.helpedAt)
@@ -305,9 +308,7 @@ export class AchievementsService {
         where: { userId },
         select: { completedLessons: true },
       }),
-      this.prisma.userStepAttempt.count({
-        where: { userId, isCorrect: true, attemptNumber: 1 },
-      }),
+      this.countFirstTryAnswers(userId),
       this.prisma.userDailyActivity.count({ where: { userId } }),
       // Distinct learners this person helped through a lesson (network help_routes).
       this.prisma.helpRoute.findMany({
@@ -344,6 +345,17 @@ export class AchievementsService {
       helper: helpedRows.length,
       longestStreak: profile.longestStreak || 0,
     };
+  }
+
+  /** Right answers on the first try, over every lesson finished for the first time. */
+  private async countFirstTryAnswers(userId: string): Promise<number> {
+    const rows = await this.prisma.$queryRaw<{ total: number }[]>`
+      SELECT COALESCE(SUM((metadata->>'correctAnswers')::int), 0)::int AS total
+      FROM learning_events
+      WHERE "userId" = ${userId}
+        AND "eventType" = 'LESSON_COMPLETED'
+        AND jsonb_typeof(metadata->'correctAnswers') = 'number'`;
+    return rows[0]?.total ?? 0;
   }
 
   // ─── Unlock evaluation ──────────────────────────────────────────────────────

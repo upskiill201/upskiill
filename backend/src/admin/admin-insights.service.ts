@@ -214,7 +214,10 @@ export class AdminInsightsService {
           (SELECT COUNT(*) FROM course_imports WHERE status = 'FAILED') AS failed,
           (SELECT COUNT(*) FROM course_imports WHERE status IN
             ('CREATED', 'PROCESSING_FILES', 'READY_FOR_GENERATION', 'TRANSCRIBING', 'GENERATING_CONTENT')) AS running`);
+      // On its own, so a database without this new table still gets the other counts.
+      const ambassadors = await this.prisma.ambassadorApplication.count({ where: { status: 'NEW' } }).catch(() => 0);
       return {
+        ambassadors,
         review: n(row?.review),
         payouts: n(row?.payouts),
         support: n(row?.support),

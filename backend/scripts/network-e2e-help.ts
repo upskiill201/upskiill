@@ -20,6 +20,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
+import { topicOf } from '../src/community/community-topics';
 import { HelpService } from '../src/network/help.service';
 import { ReviewService } from '../src/network/review.service';
 import { NetworkFeedService } from '../src/network/network-feed.service';
@@ -45,7 +46,10 @@ async function main() {
   const [ada, ben, cleo] = [id('ada'), id('ben'), id('cleo')];
   const testIds = [ada, ben, cleo];
   const { courseId } = await prisma.enrollment.findFirstOrThrow({ where: { userId: ada }, select: { courseId: true } });
-  const community = await prisma.community.findFirst({ where: { courseId }, select: { id: true } });
+  const community = await prisma.community.findFirst({
+    where: { topic: topicOf(await prisma.course.findUniqueOrThrow({ where: { id: courseId }, select: { title: true, category: true } })) },
+    select: { id: true },
+  });
 
   // A lesson only test learners have ever completed.
   const lessons = await prisma.lesson.findMany({

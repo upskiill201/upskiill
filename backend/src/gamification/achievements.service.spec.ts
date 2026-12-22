@@ -9,7 +9,7 @@ describe('AchievementsService', () => {
       update: jest.fn(),
     },
     enrollment: { findMany: jest.fn() },
-    userStepAttempt: { count: jest.fn() },
+    $queryRaw: jest.fn(),
     userDailyActivity: { count: jest.fn() },
     helpRoute: { findMany: jest.fn().mockResolvedValue([]) },
     onboardingSession: { findUnique: jest.fn() },
@@ -37,7 +37,7 @@ describe('AchievementsService', () => {
     });
     prisma.onboardingSession.findUnique.mockResolvedValue(null);
     prisma.enrollment.findMany.mockResolvedValue([]);
-    prisma.userStepAttempt.count.mockResolvedValue(0);
+    prisma.$queryRaw.mockResolvedValue([{ total: 0 }]);
     prisma.userDailyActivity.count.mockResolvedValue(0);
     prisma.userAchievement.findMany.mockResolvedValue([]);
     prisma.userAchievement.createMany.mockResolvedValue({ count: 0 });
@@ -70,6 +70,15 @@ describe('AchievementsService', () => {
           expect.objectContaining({ achievementId: 'wildfire', tier: 3 }),
         ])
       );
+    });
+
+    it('unlocks Sharpshooter from the first-try answers of finished lessons', async () => {
+      prisma.$queryRaw.mockResolvedValue([{ total: 26 }]);
+
+      await service.checkAndAwardAchievements('user-1');
+
+      const { data } = prisma.userAchievement.createMany.mock.calls[0][0];
+      expect(data.filter((r: any) => r.achievementId === 'sharpshooter').map((r: any) => r.tier)).toEqual([1, 2]);
     });
 
     it('reports newly unlocked tiers by name without any reward payload', async () => {

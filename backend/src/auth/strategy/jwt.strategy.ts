@@ -28,6 +28,13 @@ export function forgetCachedSession(sub: string, jti?: string): void {
   userCache.delete(cacheKey(sub, jti));
 }
 
+/** Called when an account is deleted: none of its sessions work from here on. */
+export function forgetCachedUser(sub: string): void {
+  for (const key of userCache.keys()) {
+    if (key.startsWith(`${sub}:`)) userCache.delete(key);
+  }
+}
+
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   constructor(private prisma: PrismaService) {

@@ -89,9 +89,9 @@ describe('CommentService', () => {
             assertMember: jest
               .fn()
               .mockResolvedValue({ membership: { role: 'MEMBER' }, isModerator: false }),
-            assertModerator: jest.fn().mockRejectedValue(new ForbiddenException()),
             assertCanWrite: jest.fn(),
-            creatorIdOf: jest.fn().mockResolvedValue('creator-1'),
+            teachersOf: jest.fn().mockResolvedValue(new Set(['creator-1'])),
+            assertCanModerate: jest.fn().mockRejectedValue(new ForbiddenException()),
           },
         },
         { provide: EventEmitter2, useValue: emitter },
@@ -178,7 +178,7 @@ describe('CommentService', () => {
   describe('deleteComment', () => {
     it('soft-deletes the subtree and decrements the post counter once per removed row', async () => {
       // the deleter is a moderator of this community
-      (service as any).communityService.assertModerator = jest.fn().mockResolvedValue({});
+      (service as any).communityService.assertCanModerate = jest.fn().mockResolvedValue({});
       let capturedTx: any;
       prisma.$transaction.mockImplementation(async (cb: any) => {
         capturedTx = {

@@ -32,6 +32,7 @@ interface RawFeedRow {
   courseThumb: string | null;
   communityId: string;
   communityName: string;
+  communityTopic: string | null;
   likedByMe: boolean;
   score: number;
 }
@@ -71,7 +72,7 @@ export class FeedService {
 
     const rows = await this.prisma.$queryRaw<RawFeedRow[]>(Prisma.sql`
       WITH my_communities AS (
-        SELECT m."communityId", c."id" AS "courseId"
+        SELECT m."communityId"
         FROM "community_memberships" m
         JOIN "communities" c ON c."id" = m."communityId"
         WHERE m."userId" = ${viewer.id}
@@ -102,7 +103,7 @@ export class FeedService {
         p."lessonId", l."title" AS "lessonTitle",
         co."id" AS "courseId", co."title" AS "courseTitle",
         co."slug" AS "courseSlug", co."thumbnailUrl" AS "courseThumb",
-        cm."id" AS "communityId", cm."name" AS "communityName",
+        cm."id" AS "communityId", cm."name" AS "communityName", cm."topic" AS "communityTopic",
         EXISTS (
           -- folded in here so the whole feed is ONE round trip even when the
           -- DB is far away (staging Supabase is ~700ms per query from dev)
@@ -191,7 +192,9 @@ export class FeedService {
           community: {
             id: r.communityId,
             name: r.communityName,
-            courseId: r.courseId,
+            topic: r.communityTopic,
+            /** What its links open with: the post's course, or the topic itself. */
+            courseId: r.courseId ?? r.communityTopic,
             courseTitle: r.courseTitle,
             courseSlug: r.courseSlug,
             courseThumbnailUrl: r.courseThumb,
@@ -251,9 +254,8 @@ export class FeedService {
           title: true,
           contentText: true,
           createdAt: true,
-          community: {
-            select: { name: true, course: { select: { id: true, title: true } } },
-          },
+          courseId: true,
+          community: { select: { name: true, topic: true } },
         },
       }),
       this.prisma.post.findFirst({
@@ -268,9 +270,8 @@ export class FeedService {
           title: true,
           commentCount: true,
           likeCount: true,
-          community: {
-            select: { name: true, course: { select: { id: true, title: true } } },
-          },
+          courseId: true,
+          community: { select: { name: true, topic: true } },
         },
       }),
     ]);
@@ -281,7 +282,7 @@ export class FeedService {
         postId: q.id,
         title: q.title ?? q.contentText.slice(0, 90),
         communityName: q.community?.name ?? '',
-        courseId: q.community?.course?.id ?? null,
+        courseId: q.courseId ?? q.community?.topic ?? null,
       })),
       activeDiscussion: discussionCard
         ? {
@@ -292,7 +293,7 @@ export class FeedService {
             commentCount: discussionCard.commentCount,
             likeCount: discussionCard.likeCount,
             communityName: discussionCard.community?.name ?? '',
-            courseId: discussionCard.community?.course?.id ?? null,
+            courseId: discussionCard.courseId ?? discussionCard.community?.topic ?? null,
           }
         : null,
     };

@@ -1,196 +1,210 @@
-import { Test, TestingModule } from '@nestjs/testing';
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { CommunityService } from './community.service';
-import { PrismaService } from '../prisma/prisma.service';
+import { topicOf } from './community-topics';
 
-describe('CommunityService', () => {
-  let service: CommunityService;
-  let prisma: Record<string, any>;
+/**
+ * One community per topic, joined on enrolling with a plan or free trial
+ * (founder, 2026-12-17).
+ */
 
-  const communityId = 'comm-1';
-  const courseId = 'course-1';
+const PYTHON = { id: 'python', title: 'Python for beginners', category: 'Coding', instructorId: 'teyro', isOriginal: true, thumbnailUrl: null };
+const REACT = { id: 'react', title: 'React from scratch', category: 'Web development', instructorId: 'kofi', isOriginal: false, thumbnailUrl: null };
+const BUDGET = { id: 'budget', title: 'Make a budget', category: 'Personal Finance', instructorId: 'teyro', isOriginal: true, thumbnailUrl: null };
+const ALL = [PYTHON, REACT, BUDGET];
 
-  beforeEach(async () => {
-    prisma = {
-      community: {
-        findUnique: jest.fn(),
-        update: jest.fn().mockResolvedValue({}),
-      },
-      communityMembership: {
-        findUnique: jest.fn(),
-        upsert: jest.fn(),
-        count: jest.fn().mockResolvedValue(5),
-        findMany: jest.fn().mockResolvedValue([]),
-      },
-      enrollment: {
-        findUnique: jest.fn(),
-      },
-      courseAccessEntitlement: {
-        findFirst: jest.fn(),
-      },
-    };
+let seq = 0;
 
-    // Default community shape used by every access test
-    prisma.community.findUnique.mockResolvedValue({
-      id: communityId,
-      name: 'Digital Marketing Mastery',
-      courseId,
-      memberCount: 5,
-      description: null,
-      course: { id: courseId, instructorId: 'creator-1' },
-    });
+function build(
+  o: { enrolled?: (typeof PYTHON)[]; entitled?: (typeof PYTHON)[]; pro?: boolean; seats?: Record<string, any> } = {},
+) {
+  // Access is cached per community + person for 30 seconds; a fresh id per
+  // build keeps the tests apart.
+  const n = ++seq;
+  const idOf = (topic: string) => `${topic}-${n}`;
+  const seats: Record<string, any> = Object.fromEntries(
+    Object.entries(o.seats ?? {}).map(([topic, seat]) => [idOf(topic), seat]),
+  );
+  const row = (topic: string) => ({ id: idOf(topic), topic, name: topic, description: null, memberCount: 5 });
+  const prisma: any = {
+    course: {
+      findMany: jest.fn(async ({ where }: any) =>
+        where.id?.in ? ALL.filter((c) => where.id.in.includes(c.id)) : ALL,
+      ),
+      findFirst: jest.fn(async ({ where }: any) => ALL.find((c) => c.id === where.OR[0].id) ?? null),
+    },
+    community: {
+      findUnique: jest.fn(async ({ where }: any) => {
+        if (where.topic) return row(where.topic);
+        return where.id.endsWith(`-${n}`) ? row(where.id.slice(0, where.id.lastIndexOf('-'))) : null;
+      }),
+      update: jest.fn().mockResolvedValue({}),
+    },
+    communityMembership: {
+      findUnique: jest.fn(async ({ where }: any) => seats[where.userId_communityId.communityId] ?? null),
+      findMany: jest.fn(async ({ where }: any) =>
+        where.community ? Object.keys(seats).map((id) => ({ community: { topic: id.slice(0, id.lastIndexOf('-')) } })) : [],
+      ),
+      upsert: jest.fn(async ({ create }: any) => (seats[create.communityId] = { ...create, welcomedAt: null })),
+      updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+      count: jest.fn().mockResolvedValue(6),
+    },
+    enrollment: { findMany: jest.fn().mockResolvedValue((o.enrolled ?? []).map((course) => ({ course }))) },
+    courseAccessEntitlement: { findMany: jest.fn().mockResolvedValue((o.entitled ?? []).map((course) => ({ course }))) },
+    post: { findFirst: jest.fn().mockResolvedValue(null), count: jest.fn().mockResolvedValue(7) },
+    $queryRaw: jest.fn(async () =>
+      Object.entries(seats).map(([id, s]) => ({
+        id,
+        name: id,
+        topic: id.slice(0, id.lastIndexOf('-')),
+        memberCount: 6,
+        role: s.role,
+        totalPosts: 0,
+      })),
+    ),
+  };
+  const pro = { hasPro: jest.fn().mockResolvedValue(o.pro ?? true) };
+  return { service: new CommunityService(prisma, pro as any), prisma, idOf };
+}
 
-    const module: TestingModule = await Test.createTestingModule({
-      providers: [CommunityService, { provide: PrismaService, useValue: prisma }],
-    }).compile();
+beforeAll(() => {
+  process.env.PRO_ENABLED = 'true';
+});
 
-    service = module.get<CommunityService>(CommunityService);
+describe('topicOf', () => {
+  it('files courses the way the website does, and never loses one', () => {
+    expect(topicOf(PYTHON)).toBe('coding');
+    expect(topicOf(REACT)).toBe('coding');
+    expect(topicOf({ category: 'Coding', title: 'SQL & Databases' })).toBe('data');
+    expect(topicOf({ category: 'Leadership & Management', title: 'x' })).toBe('leadership');
+    expect(topicOf({ category: 'Negotiation & Conflict', title: 'x' })).toBe('negotiation');
+    expect(topicOf({ category: 'Uncategorized', title: 'x' })).toBe('skills');
+  });
+});
+
+describe('one room per topic', () => {
+  it('two coding courses open the same community', async () => {
+    const { service, idOf } = build();
+    const a = await service.getCommunityByCourseId('python');
+    const b = await service.getCommunityByCourseId('react');
+    const c = await service.getCommunityByCourseId('coding');
+    expect([a.id, b.id, c.id]).toEqual([idOf('coding'), idOf('coding'), idOf('coding')]);
+    expect(a.course?.id).toBe('python');
+    expect(c.course).toBeNull();
   });
 
-  afterEach(() => jest.clearAllMocks());
+  it('404s for a course nobody made', async () => {
+    await expect(build().service.getCommunityByCourseId('nope')).rejects.toThrow(NotFoundException);
+  });
+});
 
-  describe('assertMember — access matrix', () => {
-    it('admits a seated member without extra lookups', async () => {
-      prisma.communityMembership.findUnique.mockResolvedValue({
-        role: 'MEMBER',
-        userId: 'learner-1',
-        communityId,
-      });
-      prisma.enrollment.findUnique.mockResolvedValue(null);
-
-      const ctx = await service.assertMember(communityId, 'learner-1');
-
-      expect(ctx.isModerator).toBe(false);
-      expect(prisma.communityMembership.upsert).not.toHaveBeenCalled();
-    });
-
-    it('lazily seats an enrolled learner who has finished two lessons', async () => {
-      prisma.communityMembership.findUnique.mockResolvedValue(null);
-      prisma.enrollment.findUnique.mockResolvedValue({ id: 'e1', completedLessons: ['l1', 'l2'] });
-      prisma.courseAccessEntitlement.findFirst.mockResolvedValue(null);
-      prisma.communityMembership.upsert.mockResolvedValue({
-        role: 'MEMBER',
-        userId: 'learner-2',
-      });
-
-      const ctx = await service.assertMember(communityId, 'learner-2');
-
-      expect(ctx.isModerator).toBe(false);
-      expect(prisma.communityMembership.upsert).toHaveBeenCalledWith(
-        expect.objectContaining({
-          create: { userId: 'learner-2', communityId, role: 'MEMBER' },
-        }),
-      );
-    });
-
-    it('keeps an enrolled learner out until two lessons, saying how close they are', async () => {
-      prisma.communityMembership.findUnique.mockResolvedValue(null);
-      prisma.enrollment.findUnique.mockResolvedValue({ id: 'e1', completedLessons: ['l1'] });
-      prisma.courseAccessEntitlement.findFirst.mockResolvedValue(null);
-
-      const err = await service.assertMember(communityId, 'learner-3').catch((e) => e);
-      expect(err).toBeInstanceOf(ForbiddenException);
-      expect(err.getResponse()).toEqual(
-        expect.objectContaining({ code: 'COMMUNITY_LOCKED', lessonsDone: 1, lessonsNeeded: 2, courseId }),
-      );
-      expect(prisma.communityMembership.upsert).not.toHaveBeenCalled();
-    });
-
-    it('holds a subscriber with no lessons yet at the same gate', async () => {
-      prisma.communityMembership.findUnique.mockResolvedValue(null);
-      prisma.enrollment.findUnique.mockResolvedValue(null);
-      prisma.courseAccessEntitlement.findFirst.mockResolvedValue({ id: 'ent-1' });
-
-      const err = await service.assertMember(communityId, 'subscriber-1').catch((e) => e);
-      expect(err.getResponse()).toEqual(expect.objectContaining({ code: 'COMMUNITY_LOCKED', lessonsDone: 0 }));
-      expect(prisma.communityMembership.upsert).not.toHaveBeenCalled();
-    });
-
-    it('rejects outsiders with no membership and no course access', async () => {
-      prisma.communityMembership.findUnique.mockResolvedValue(null);
-      prisma.enrollment.findUnique.mockResolvedValue(null);
-      prisma.courseAccessEntitlement.findFirst.mockResolvedValue(null);
-
-      await expect(service.assertMember(communityId, 'stranger-1')).rejects.toThrow(
-        ForbiddenException,
-      );
-    });
-
-    it('treats the course creator as moderator even without a membership row', async () => {
-      prisma.communityMembership.upsert.mockResolvedValue({
-        role: 'ADMIN',
-        userId: 'creator-1',
-      });
-
-      const ctx = await service.assertMember(communityId, 'creator-1');
-
-      expect(ctx.isModerator).toBe(true);
-      // Creator gets seated with the ADMIN role
-      expect(prisma.communityMembership.upsert).toHaveBeenCalledWith(
-        expect.objectContaining({
-          create: { userId: 'creator-1', communityId, role: 'ADMIN' },
-        }),
-      );
-    });
-
-    it('lets platform admins through without a membership row', async () => {
-      const ctx = await service.assertMember(communityId, 'admin-1', 'ADMIN');
-      expect(ctx.isModerator).toBe(true);
-    });
+describe('who gets in', () => {
+  it('seats a learner with a course and a plan at once, no lessons needed', async () => {
+    const { service, prisma, idOf } = build({ enrolled: [PYTHON] });
+    const ctx = await service.assertMember(idOf('coding'), 'lucia');
+    expect(ctx.isModerator).toBe(false);
+    expect(prisma.communityMembership.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({ create: { userId: 'lucia', communityId: idOf('coding'), role: 'MEMBER' } }),
+    );
   });
 
-  describe('assertModerator', () => {
-    it('blocks plain members from moderation powers', async () => {
-      prisma.communityMembership.findUnique.mockResolvedValue({
-        role: 'MEMBER',
-        userId: 'learner-1',
-      });
-      prisma.enrollment.findUnique.mockResolvedValue(null);
-
-      await expect(
-        service.assertModerator(communityId, 'learner-1'),
-      ).rejects.toThrow(ForbiddenException);
-    });
-
-    it('allows ADMIN-role members', async () => {
-      prisma.communityMembership.findUnique.mockResolvedValue({
-        role: 'ADMIN',
-        userId: 'mod-1',
-      });
-      prisma.enrollment.findUnique.mockResolvedValue(null);
-
-      const ctx = await service.assertModerator(communityId, 'mod-1');
-      expect(ctx.isModerator).toBe(true);
-    });
+  it('asks for a plan when there is a course but no trial yet', async () => {
+    const { service, prisma, idOf } = build({ enrolled: [PYTHON], pro: false });
+    const err = await service.assertMember(idOf('coding'), 'lucia').catch((e) => e);
+    expect(err).toBeInstanceOf(ForbiddenException);
+    expect(err.getResponse()).toEqual(expect.objectContaining({ code: 'COMMUNITY_LOCKED', reason: 'PLAN', topic: 'coding' }));
+    expect(prisma.communityMembership.upsert).not.toHaveBeenCalled();
   });
 
-  describe('getOverview', () => {
-    it('404s for unknown communities', async () => {
-      prisma.community.findUnique.mockResolvedValue(null);
-      await expect(service.getOverview('nope', 'u1')).rejects.toThrow(NotFoundException);
-    });
+  it('asks for a course when they only study something else', async () => {
+    const { service, idOf } = build({ enrolled: [BUDGET] });
+    const err = await service.assertMember(idOf('coding'), 'lucia').catch((e) => e);
+    expect(err.getResponse()).toEqual(expect.objectContaining({ code: 'COMMUNITY_LOCKED', reason: 'COURSE' }));
   });
 
-  describe('joinCourseCommunity (enrollment auto-join)', () => {
-    it('is a silent no-op when the course has no community yet', async () => {
-      prisma.community.findUnique.mockResolvedValue(null);
+  it('honours an old per-course plan for that course’s topic', async () => {
+    const { service, idOf } = build({ entitled: [BUDGET], pro: false });
+    await expect(service.assertMember(idOf('money'), 'lucia')).resolves.toMatchObject({ isModerator: false });
+  });
 
-      await expect(
-        service.joinCourseCommunity(courseId, 'learner-9'),
-      ).resolves.toBeUndefined();
-      expect(prisma.communityMembership.upsert).not.toHaveBeenCalled();
-    });
+  it('keeps someone already seated in, without checking again', async () => {
+    const { service, prisma, idOf } = build({ seats: { coding: { role: 'MEMBER' } }, pro: false });
+    await service.assertMember(idOf('coding'), 'lucia');
+    expect(prisma.enrollment.findMany).not.toHaveBeenCalled();
+  });
 
-    it('upserts a MEMBER row when the community exists', async () => {
-      prisma.community.findUnique.mockResolvedValue({ id: communityId });
-      prisma.communityMembership.upsert.mockResolvedValue({ role: 'MEMBER' });
+  it('seats a newcomer once when a page asks several things at the same time', async () => {
+    const { service, prisma, idOf } = build({ enrolled: [PYTHON] });
+    await Promise.all([1, 2, 3].map(() => service.assertMember(idOf('coding'), 'lucia')));
+    expect(prisma.communityMembership.upsert).toHaveBeenCalledTimes(1);
+  });
+});
 
-      await service.joinCourseCommunity(courseId, 'learner-9');
-      expect(prisma.communityMembership.upsert).toHaveBeenCalledWith(
-        expect.objectContaining({
-          where: { userId_communityId: { userId: 'learner-9', communityId } },
-        }),
-      );
-    });
+describe('who looks after it', () => {
+  it('Teyro’s own account runs the whole room', async () => {
+    const { service, idOf } = build();
+    const ctx = await service.assertMember(idOf('coding'), 'teyro');
+    expect(ctx).toMatchObject({ isModerator: true, teaches: ['python'] });
+  });
+
+  it('another creator looks after their own course’s posts only', async () => {
+    const { service, idOf } = build();
+    const communityId = idOf('coding');
+    await expect(service.assertCanModerate({ communityId, courseId: 'react' }, 'kofi')).resolves.toBeTruthy();
+    await expect(service.assertCanModerate({ communityId, courseId: 'python' }, 'kofi')).rejects.toThrow(ForbiddenException);
+    await expect(service.assertModerator(communityId, 'kofi')).rejects.toThrow(ForbiddenException);
+  });
+
+  it('platform admins can always step in', async () => {
+    const { service, idOf } = build();
+    expect((await service.assertMember(idOf('coding'), 'boss', 'ADMIN')).isModerator).toBe(true);
+  });
+
+  it('knows everyone who teaches in the topic', async () => {
+    const { service, idOf } = build();
+    expect([...(await service.teachersOf(idOf('coding')))].sort()).toEqual(['kofi', 'teyro']);
+  });
+});
+
+describe('joining', () => {
+  it('one seat per topic, however many courses', async () => {
+    const { service, prisma } = build({ enrolled: [REACT, PYTHON, BUDGET] });
+    const { joined } = await service.seatLearner('lucia');
+    expect(joined).toEqual(['coding', 'money']);
+    expect(prisma.communityMembership.upsert).toHaveBeenCalledTimes(2);
+    expect((await service.seatLearner('lucia')).joined).toEqual([]);
+  });
+
+  it('seats nobody until the trial or plan is running', async () => {
+    const { service, prisma } = build({ enrolled: [PYTHON], pro: false });
+    await service.seatLearner('lucia');
+    expect(prisma.communityMembership.upsert).not.toHaveBeenCalled();
+  });
+
+  it('lists topics, the one studied last first, each opening on the course they know', async () => {
+    const { service } = build({ enrolled: [BUDGET, REACT, PYTHON] });
+    const { communities } = await service.getMyCommunities('lucia');
+    expect(communities.map((c) => [c.topic, c.course?.id])).toEqual([['money', 'budget'], ['coding', 'react']]);
+  });
+});
+
+describe('the welcome', () => {
+  it('plays once, on the first lesson after joining', async () => {
+    const { service, prisma, idOf } = build({ enrolled: [PYTHON], seats: { coding: { welcomedAt: null } } });
+    expect(await service.welcomeAfterLesson('python', 'lucia')).toMatchObject({ communityId: idOf('coding'), topic: 'coding', postCount: 7 });
+    prisma.communityMembership.updateMany.mockResolvedValue({ count: 0 });
+    expect(await service.welcomeAfterLesson('python', 'lucia')).toBeNull();
+  });
+
+  it('stays quiet for someone who isn’t in, or has been welcomed', async () => {
+    expect(await build({ enrolled: [PYTHON], pro: false }).service.welcomeAfterLesson('python', 'lucia')).toBeNull();
+    expect(
+      await build({ seats: { coding: { welcomedAt: new Date() } } }).service.welcomeAfterLesson('react', 'lucia'),
+    ).toBeNull();
+  });
+
+  it('never gets in the way of finishing a lesson', async () => {
+    const { service, prisma } = build();
+    prisma.course.findFirst.mockRejectedValue(new Error('db down'));
+    await expect(service.welcomeAfterLesson('python', 'lucia')).resolves.toBeNull();
   });
 });

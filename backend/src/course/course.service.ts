@@ -990,7 +990,7 @@ export class CourseService {
     quizScorePct?: number,
     correctAnswers?: number,
     missedBlockIds?: string[],
-    performance?: Pick<LessonPerformance, 'bestCombo' | 'hintsUsed' | 'skipped'>,
+    performance?: Pick<LessonPerformance, 'bestCombo' | 'hintsUsed' | 'skipped' | 'potTrace'>,
   ) {
     if (!lessonId) {
       throw new BadRequestException('lessonId is required');
@@ -1155,6 +1155,7 @@ export class CourseService {
           bestCombo: performance?.bestCombo,
           hintsUsed: performance?.hintsUsed,
           skipped: performance?.skipped,
+          potTrace: performance?.potTrace,
         });
         const sectionBonusXp = sectionCompleted ? SECTION_BONUS_XP : 0;
         const baseXpEarned =
@@ -1446,13 +1447,10 @@ export class CourseService {
               txResult.publishedTotal,
             )
           : Promise.resolve(undefined),
-        // Second lesson in the course = the learner earns their seat in the
-        // community. Returns null on every completion after the first seating.
-        this.communityService.seatAfterSecondLesson(
-          course.id,
-          userId,
-          txResult.completed.length,
-        ),
+        // They joined the topic's community on enrolling; the first lesson
+        // they finish after that is when they're shown around. Null every
+        // other time.
+        this.communityService.welcomeAfterLesson(course.id, userId),
       ]);
 
       // Teyro Originals: finishing a level carries the learner straight into
@@ -1623,26 +1621,20 @@ export class CourseService {
     // Generate a 7 digit numeric ID string (e.g. "7127813")
     const shortId = crypto.randomInt(1000000, 10000000).toString();
 
-    // Course + its community are born together — every course gets a home.
-    const newCourse = await this.prisma.$transaction(async (tx) => {
-      const course = await tx.course.create({
-        data: {
-          id: shortId,
-          title: data.title,
-          slug: slug,
-          category: data.category,
-          ...(data.level ? { level: data.level } : {}),
-          creatorTimeWeekly: data.creatorTimeWeekly,
-          instructorId: userId,
-          description: 'New Course Draft',
-          price: 0,
-          published: false,
-        },
-      });
-      await tx.community.create({
-        data: { name: data.title, courseId: course.id },
-      });
-      return course;
+    // No community of its own: it shares its topic's (community-topics.ts).
+    const newCourse = await this.prisma.course.create({
+      data: {
+        id: shortId,
+        title: data.title,
+        slug: slug,
+        category: data.category,
+        ...(data.level ? { level: data.level } : {}),
+        creatorTimeWeekly: data.creatorTimeWeekly,
+        instructorId: userId,
+        description: 'New Course Draft',
+        price: 0,
+        published: false,
+      },
     });
 
     return newCourse;

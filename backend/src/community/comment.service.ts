@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../prisma/prisma.service';
-import { CommunityService } from './community.service';
+import { CommunityService, canModerate } from './community.service';
 import { CommentCreatedEvent, ContentLikedEvent } from './events/community.events';
 import { XpAwardedEvent } from '../league/events/xp-awarded.event';
 import { CreateCommentDto, UpdateCommentDto } from './dto/community.dto';
@@ -36,9 +36,9 @@ export class CommentService {
       select: { id: true, communityId: true, status: true },
     });
     if (!post || post.status === 'REMOVED') throw new NotFoundException('Post not found.');
-    const [, creatorId] = await Promise.all([
+    const [, teachers] = await Promise.all([
       this.communityService.assertMember(post.communityId!, viewer.id, viewer.role),
-      this.communityService.creatorIdOf(post.communityId!),
+      this.communityService.teachersOf(post.communityId!),
     ]);
 
     const page = Math.max(1, opts.page ?? 1);
@@ -86,7 +86,7 @@ export class CommentService {
       total,
       page,
       pageSize,
-      comments: comments.map((c) => this.serializeComment(c, likedSet, creatorId)),
+      comments: comments.map((c) => this.serializeComment(c, likedSet, teachers)),
     };
   }
 
@@ -106,15 +106,12 @@ export class CommentService {
           })
         : Promise.resolve(null),
     ]);
-    const { isModerator, membership } = await this.communityService.assertMember(
-      post.communityId!,
-      author.id,
-      author.role,
-    );
+    const access = await this.communityService.assertMember(post.communityId!, author.id, author.role);
+    const isModerator = canModerate(access, post.courseId);
     if (post.isLocked && !isModerator) {
       throw new ForbiddenException('Comments are closed on this post.');
     }
-    this.communityService.assertCanWrite(membership, isModerator);
+    this.communityService.assertCanWrite(access.membership, isModerator);
 
     // Replies attach only to top-level comments (one thread level).
     let parentAuthorId: string | null = null;
@@ -186,7 +183,7 @@ export class CommentService {
     return this.serializeComment(
       comment as any,
       undefined,
-      await this.communityService.creatorIdOf(post.communityId!),
+      await this.communityService.teachersOf(post.communityId!),
     );
   }
 
@@ -196,7 +193,7 @@ export class CommentService {
     dto: UpdateCommentDto,
   ) {
     const comment = await this.getActiveComment(commentId);
-    const isMod = await this.isModeratorOf(comment.post.communityId!, editor);
+    const isMod = await this.canModeratePost(comment.post, editor);
     if (comment.userId !== editor.id && !isMod) {
       throw new ForbiddenException('You can only edit your own comments.');
     }
@@ -219,7 +216,7 @@ export class CommentService {
 
   async deleteComment(commentId: string, deleter: { id: string; role?: string }) {
     const comment = await this.getActiveComment(commentId);
-    const isMod = await this.isModeratorOf(comment.post.communityId!, deleter);
+    const isMod = await this.canModeratePost(comment.post, deleter);
     if (comment.userId !== deleter.id && !isMod) {
       throw new ForbiddenException('You can only delete your own comments.');
     }
@@ -328,7 +325,7 @@ export class CommentService {
   private async getActiveComment(commentId: string) {
     const comment = await this.prisma.comment.findUnique({
       where: { id: commentId },
-      include: { post: { select: { id: true, communityId: true, userId: true } } },
+      include: { post: { select: { id: true, communityId: true, courseId: true, userId: true } } },
     });
     if (!comment || comment.status === 'REMOVED') {
       throw new NotFoundException('Comment not found.');
@@ -336,9 +333,12 @@ export class CommentService {
     return comment;
   }
 
-  private async isModeratorOf(communityId: string, user: { id: string; role?: string }) {
+  private async canModeratePost(
+    post: { communityId: string | null; courseId: string | null },
+    user: { id: string; role?: string },
+  ) {
     try {
-      await this.communityService.assertModerator(communityId, user.id, user.role);
+      await this.communityService.assertCanModerate(post, user.id, user.role);
       return true;
     } catch {
       return false;
@@ -390,7 +390,7 @@ export class CommentService {
     ]);
     return { xp, coins };
   }
-  private serializeComment(c: any, likedByMe?: Set<string>, creatorId?: string | null) {
+  private serializeComment(c: any, likedByMe?: Set<string>, teachers?: Set<string>) {
     return {
       id: c.id,
       postId: c.postId,
@@ -404,15 +404,15 @@ export class CommentService {
         fullName: c.user.fullName,
         avatarUrl: c.user.avatarUrl,
         streakDays: c.user.studentProfile?.streakDays ?? 0,
-        isCreator: !!creatorId && c.user.id === creatorId,
+        isCreator: !!teachers?.has(c.user.id),
       },
       likedByMe: likedByMe ? likedByMe.has(c.id) : false,
       userId: c.userId,
-      replies: c.replies ? c.replies.map((r: any) => this.serializeReply(r, likedByMe, creatorId)) : [],
+      replies: c.replies ? c.replies.map((r: any) => this.serializeReply(r, likedByMe, teachers)) : [],
     };
   }
 
-  private serializeReply(r: any, likedByMe?: Set<string>, creatorId?: string | null) {
+  private serializeReply(r: any, likedByMe?: Set<string>, teachers?: Set<string>) {
     return {
       id: r.id,
       postId: r.postId,
@@ -426,7 +426,7 @@ export class CommentService {
         fullName: r.user.fullName,
         avatarUrl: r.user.avatarUrl,
         streakDays: r.user.studentProfile?.streakDays ?? 0,
-        isCreator: !!creatorId && r.user.id === creatorId,
+        isCreator: !!teachers?.has(r.user.id),
       },
       likedByMe: likedByMe ? likedByMe.has(r.id) : false,
       userId: r.userId,

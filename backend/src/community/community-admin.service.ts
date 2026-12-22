@@ -1,7 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CommunityService } from './community.service';
+import { topicOf } from './community-topics';
 
 export type QueueTab = 'questions' | 'recent' | 'pinned' | 'announcements';
 const QUEUE_TABS: QueueTab[] = ['questions', 'recent', 'pinned', 'announcements'];
@@ -10,14 +11,12 @@ export const MUTE_DAYS = [1, 7, 30] as const;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
- * The creator runs their course community from the studio: questions that
- * still need their answer, everything recent, pinned posts, members (with a
- * mute for the rare bad actor) and the About text. Pin, lock, remove, reply
- * and announcements reuse the community's own endpoints, which already
- * treat the creator as the admin.
+ * A topic's community covers many courses, so in the studio a creator sees
+ * THEIR part of it: the questions, posts and learners of one course they
+ * teach. Pin, lock, remove, reply and announcements reuse the community's own
+ * endpoints, which already treat them as the moderator of those posts.
  *
- * Every method checks the caller moderates THIS community (the course's
- * creator, or a platform admin).
+ * Every method checks the caller teaches that course (or is a platform admin).
  */
 @Injectable()
 export class CommunityAdminService {
@@ -26,55 +25,76 @@ export class CommunityAdminService {
     private readonly communities: CommunityService,
   ) {}
 
-  /** Every community the creator runs, with what needs them. */
+  /** Each course the creator teaches, with its community and what needs them. */
   async listManaged(creatorId: string) {
-    const rows = await this.prisma.community.findMany({
-      where: { course: { instructorId: creatorId } },
-      select: {
-        id: true,
-        name: true,
-        description: true,
-        memberCount: true,
-        course: { select: { id: true, title: true, category: true, thumbnailUrl: true, published: true } },
-      },
-      orderBy: { memberCount: 'desc' },
+    const courses = await this.prisma.course.findMany({
+      where: { instructorId: creatorId, published: true },
+      select: { id: true, title: true, category: true, thumbnailUrl: true, published: true },
     });
     const weekAgo = new Date(Date.now() - 7 * DAY_MS);
-    return Promise.all(
-      rows.map(async (c) => {
-        const [postsThisWeek, unanswered, muted] = await Promise.all([
-          this.prisma.post.count({ where: { communityId: c.id, status: 'ACTIVE', createdAt: { gte: weekAgo } } }),
-          this.prisma.post.count({ where: this.unansweredWhere(c.id, creatorId) }),
-          this.prisma.communityMembership.count({ where: { communityId: c.id, mutedUntil: { gt: new Date() } } }),
+    const rows = await Promise.all(
+      courses.map(async (course) => {
+        const community = await this.communities.communityForTopic(topicOf(course));
+        const learners = membersOf(community.id, course.id);
+        const [members, postsThisWeek, unanswered, muted, access] = await Promise.all([
+          this.prisma.communityMembership.count({ where: learners }),
+          this.prisma.post.count({
+            where: { communityId: community.id, courseId: course.id, status: 'ACTIVE', createdAt: { gte: weekAgo } },
+          }),
+          this.prisma.post.count({ where: this.unansweredWhere(course.id, creatorId) }),
+          this.prisma.communityMembership.count({ where: { ...learners, mutedUntil: { gt: new Date() } } }),
+          this.communities.assertMember(community.id, creatorId),
         ]);
         return {
-          id: c.id,
-          name: c.name,
-          description: c.description,
-          members: c.memberCount,
-          course: c.course,
+          id: community.id,
+          name: community.name,
+          description: community.description,
+          /** Learners of this course who are in the community. */
+          members,
+          totalMembers: community.memberCount,
+          /** Only whoever runs the whole topic edits its About text. */
+          canEditAbout: access.isModerator,
+          course,
           postsThisWeek,
           unanswered,
           muted,
         };
       }),
     );
+    return rows.sort((a, b) => b.members - a.members);
+  }
+
+  /** The course being looked after, once we know the caller teaches it and it lives in this community. */
+  private async managed(user: { id: string; role?: string }, communityId: string, courseId: string | undefined) {
+    const course = courseId
+      ? await this.prisma.course.findUnique({
+          where: { id: courseId },
+          select: { id: true, title: true, category: true, instructorId: true },
+        })
+      : null;
+    if (!course) throw new NotFoundException('Course not found.');
+    if (course.instructorId !== user.id && user.role !== 'ADMIN') {
+      throw new ForbiddenException('You can only look after your own courses.');
+    }
+    const community = await this.communities.getCommunityById(communityId);
+    if (community.topic !== topicOf(course)) throw new NotFoundException('That course is in another community.');
+    return course;
   }
 
   /** A moderation list. `questions` = questions without the creator's reply, oldest waiting first. */
-  async queue(user: { id: string; role?: string }, communityId: string, tab: string, page = 1) {
-    await this.communities.assertModerator(communityId, user.id, user.role);
-    const creatorId = (await this.communities.creatorIdOf(communityId)) ?? user.id;
+  async queue(user: { id: string; role?: string }, communityId: string, courseId: string | undefined, tab: string, page = 1) {
+    const { instructorId: creatorId, id } = await this.managed(user, communityId, courseId);
     const which: QueueTab = (QUEUE_TABS as string[]).includes(tab) ? (tab as QueueTab) : 'questions';
     const pageSize = 20;
+    const mine: Prisma.PostWhereInput = { communityId, courseId: id, status: 'ACTIVE' };
     const where: Prisma.PostWhereInput =
       which === 'questions'
-        ? this.unansweredWhere(communityId, creatorId)
+        ? this.unansweredWhere(id, creatorId)
         : which === 'pinned'
-          ? { communityId, status: 'ACTIVE', isPinned: true }
+          ? { ...mine, isPinned: true }
           : which === 'announcements'
-            ? { communityId, status: 'ACTIVE', postType: { in: ['ANNOUNCEMENT', 'CHALLENGE'] } }
-            : { communityId, status: 'ACTIVE' };
+            ? { ...mine, postType: { in: ['ANNOUNCEMENT', 'CHALLENGE'] } }
+            : mine;
     const [total, posts] = await Promise.all([
       this.prisma.post.count({ where }),
       this.prisma.post.findMany({
@@ -128,16 +148,16 @@ export class CommunityAdminService {
   async members(
     user: { id: string; role?: string },
     communityId: string,
+    courseId: string | undefined,
     opts: { search?: string; filter?: string; page?: number },
   ) {
-    await this.communities.assertModerator(communityId, user.id, user.role);
+    const course = await this.managed(user, communityId, courseId);
     const pageSize = 30;
     const page = Math.max(1, opts.page ?? 1);
     const search = opts.search?.trim().slice(0, 60);
     const where: Prisma.CommunityMembershipWhereInput = {
-      communityId,
+      ...membersOf(communityId, course.id, search),
       ...(opts.filter === 'muted' ? { mutedUntil: { gt: new Date() } } : {}),
-      ...(search ? { user: { fullName: { contains: search, mode: 'insensitive' } } } : {}),
     };
     const [total, rows] = await Promise.all([
       this.prisma.communityMembership.count({ where }),
@@ -179,7 +199,7 @@ export class CommunityAdminService {
         username: r.user.profile?.username ?? null,
         streakDays: r.user.studentProfile?.streakDays ?? 0,
         level: levels.get(r.user.id) ?? 1,
-        isCreator: r.role === 'ADMIN',
+        isCreator: r.user.id === course.instructorId,
         joinedAt: r.joinedAt,
         mutedUntil: r.mutedUntil && r.mutedUntil.getTime() > now ? r.mutedUntil : null,
       })),
@@ -188,7 +208,17 @@ export class CommunityAdminService {
 
   /** Pause a member's posting for 1, 7 or 30 days; `days: null` lifts it. */
   async mute(user: { id: string; role?: string }, communityId: string, memberId: string, days: number | null) {
-    await this.communities.assertModerator(communityId, user.id, user.role);
+    // Whoever runs the room can mute anyone; a teacher, only their own learners.
+    const { isModerator, teaches } = await this.communities.assertMember(communityId, user.id, user.role);
+    if (!isModerator) {
+      const learner = teaches.length
+        ? await this.prisma.enrollment.findFirst({
+            where: { userId: memberId, courseId: { in: teaches } },
+            select: { id: true },
+          })
+        : null;
+      if (!learner) throw new ForbiddenException('You can only mute learners in your own courses.');
+    }
     if (days !== null && !(MUTE_DAYS as readonly number[]).includes(days)) {
       throw new BadRequestException('Mute for 1, 7 or 30 days.');
     }
@@ -197,7 +227,9 @@ export class CommunityAdminService {
       select: { role: true },
     });
     if (!membership) throw new NotFoundException('Member not found.');
-    if (membership.role === 'ADMIN') throw new BadRequestException("The creator can't be muted.");
+    if (membership.role === 'ADMIN' || (await this.communities.teachersOf(communityId)).has(memberId)) {
+      throw new BadRequestException("A teacher can't be muted.");
+    }
     const mutedUntil = days === null ? null : new Date(Date.now() + days * DAY_MS);
     await this.prisma.communityMembership.update({
       where: { userId_communityId: { userId: memberId, communityId } },
@@ -220,9 +252,10 @@ export class CommunityAdminService {
     return updated;
   }
 
-  private unansweredWhere(communityId: string, creatorId: string): Prisma.PostWhereInput {
+  private unansweredWhere(courseId: string, creatorId: string): Prisma.PostWhereInput {
     return {
-      communityId,
+      courseId,
+      communityId: { not: null },
       postType: 'QUESTION',
       status: 'ACTIVE',
       userId: { not: creatorId },
@@ -230,4 +263,15 @@ export class CommunityAdminService {
       comments: { none: { userId: creatorId, status: 'ACTIVE' } },
     };
   }
+}
+
+/** The members of a topic's community who take one course in it. */
+function membersOf(communityId: string, courseId: string, search?: string): Prisma.CommunityMembershipWhereInput {
+  return {
+    communityId,
+    user: {
+      enrollments: { some: { courseId } },
+      ...(search ? { fullName: { contains: search, mode: 'insensitive' } } : {}),
+    },
+  };
 }

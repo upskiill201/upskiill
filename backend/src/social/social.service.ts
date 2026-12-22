@@ -1,5 +1,6 @@
 import { Injectable, BadRequestException, NotFoundException } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
+import { assertNotBlocked } from "../safety/blocks";
 
 @Injectable()
 export class SocialService {
@@ -19,6 +20,7 @@ export class SocialService {
     if (!targetUser) {
       throw new NotFoundException("User to follow not found.");
     }
+    await assertNotBlocked(this.prisma, followerId, followingId);
 
     const existing = await this.prisma.userFollow.findUnique({
       where: { followerId_followingId: { followerId, followingId } },

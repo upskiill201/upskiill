@@ -88,7 +88,12 @@ export class ProSubscriptionSyncService {
       where: { id: userId },
       select: { id: true, stripeCustomerId: true },
     });
-    if (!user || user.stripeCustomerId !== customerId) {
+    if (!user) {
+      // They deleted their account, which is what canceled this subscription.
+      this.logger.log(`Pro subscription ${sub.id} belongs to a deleted account; nothing to update.`);
+      return null;
+    }
+    if (user.stripeCustomerId !== customerId) {
       this.logger.error(
         `Pro subscription ${sub.id} names user ${userId} but customer ${customerId} isn't theirs; ignored.`,
       );

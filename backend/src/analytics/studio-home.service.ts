@@ -183,7 +183,6 @@ export class StudioHomeService {
           rating: true,
           reviewsCount: true,
           updatedAt: true,
-          community: { select: { id: true } },
           sections: {
             orderBy: { orderIndex: 'asc' },
             select: {
@@ -424,9 +423,7 @@ export class StudioHomeService {
         quiet.map((l) => l.userId),
       );
       const toNudge = quiet.filter((l) => !nudged.has(l.userId));
-      const unanswered = c.community
-        ? await this.pulse.unansweredQuestionIds(c.community.id, creatorId)
-        : [];
+      const unanswered = await this.pulse.unansweredQuestionIds(c.id, creatorId);
       base.waiting = { questions: unanswered.length, quiet: toNudge.length };
 
       if (unanswered.length > 0) {
@@ -490,13 +487,11 @@ export class StudioHomeService {
     }
 
     // Community questions from the last two weeks, as activity.
-    const communityIds = courses
-      .map((c) => c.community?.id)
-      .filter((id): id is string => !!id);
-    if (communityIds.length > 0) {
+    if (courses.length > 0) {
       const questions = await this.prisma.post.findMany({
         where: {
-          communityId: { in: communityIds },
+          courseId: { in: courses.map((c) => c.id) },
+          communityId: { not: null },
           postType: 'QUESTION',
           status: 'ACTIVE',
           userId: { not: creatorId },
@@ -511,12 +506,10 @@ export class StudioHomeService {
           contentText: true,
           createdAt: true,
           courseId: true,
-          community: { select: { courseId: true } },
         },
       });
       for (const q of questions) {
-        const courseId = q.courseId ?? q.community?.courseId;
-        const course = courses.find((c) => c.id === courseId);
+        const course = courses.find((c) => c.id === q.courseId);
         if (!course) continue;
         activity.push({
           id: `q:${q.id}`,

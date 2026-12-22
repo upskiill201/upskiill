@@ -18,6 +18,7 @@ import {
   getActiveEvent,
   getDailyRotation,
   getWeeklySpecial,
+  livePrice,
   priceFor,
   weekKey,
   dayKey,
@@ -262,6 +263,51 @@ describe('mystery chests', () => {
           expect(roll.item.oneTime).toBeFalsy();
         } else {
           expect(roll.coins).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('never drops a power-up that does nothing for the learner', () => {
+    const won = (ctx: { unlimitedHearts?: boolean }) =>
+      new Set(
+        CHEST_TIERS.flatMap((tier) =>
+          Array.from({ length: 1500 }, () => rollChest(tier, new Set(), ctx).item?.id),
+        ),
+      );
+    const pro = won({ unlimitedHearts: true });
+    const free = won({ unlimitedHearts: false });
+    for (const id of ['REFILL_HEARTS', 'STREAK_REPAIR']) {
+      expect(pro.has(id)).toBe(false);
+      expect(free.has(id)).toBe(false);
+    }
+    for (const id of ['LESSON_RETRY', 'PERFECT_SHIELD']) {
+      expect(pro.has(id)).toBe(false);
+      expect(free.has(id)).toBe(true);
+    }
+    expect(pro.has('STREAK_FREEZE')).toBe(true);
+  });
+});
+
+describe('the price charged', () => {
+  const weeks = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2026, 5, 3 + i * 7, 12)));
+  const special = (now: Date, offset = 0) => getWeeklySpecial(weekKey(now, offset), getActiveEvent(now))!;
+
+  it('takes the weekly discount off a chest, like anything else', () => {
+    const now = weeks.find((w) => special(w).category === 'CHEST')!;
+    expect(now).toBeDefined();
+    const chest = special(now);
+    expect(livePrice(chest, now)).toBe(weeklySpecialPrice(chest, getActiveEvent(now)));
+    expect(livePrice(chest, now)).toBeLessThan(priceFor(chest, getActiveEvent(now)).price);
+  });
+
+  it('is never more than the price shown, wherever the learner is', () => {
+    for (const w of weeks) {
+      for (let h = 0; h < 72; h += 3) {
+        const now = new Date(w.getTime() + (h + 60) * 3_600_000);
+        for (const offset of [-840, -600, -60, 0, 300, 720]) {
+          const item = special(now, offset);
+          expect(livePrice(item, now)).toBeLessThanOrEqual(weeklySpecialPrice(item, getActiveEvent(now)));
         }
       }
     }

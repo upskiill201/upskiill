@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { DeleteObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { DeleteObjectCommand, ListObjectsV2Command, S3Client } from '@aws-sdk/client-s3';
 import { Upload } from '@aws-sdk/lib-storage';
 import type { Readable } from 'stream';
 
@@ -95,6 +95,36 @@ export class R2StorageService {
       new DeleteObjectCommand({ Bucket: AWS_S3_BUCKET!, Key: key }),
     );
     this.logger.log(`Deleted ${key}`);
+  }
+
+  /** Everything under one folder. The prefix must name a folder of someone's
+   *  own ("avatars/<id>/"), so a slip can never empty the bucket. */
+  async deletePrefix(prefix: string): Promise<number> {
+    if (!/^[\w-]+\/[\w-]{8,}\/$/.test(prefix)) {
+      throw new Error(`Refusing to clear "${prefix}"`);
+    }
+    const client = this.getClient();
+    let cleared = 0;
+    let token: string | undefined;
+    do {
+      const page = await client.send(
+        new ListObjectsV2Command({
+          Bucket: AWS_S3_BUCKET!,
+          Prefix: prefix,
+          ContinuationToken: token,
+        }),
+      );
+      // One at a time: R2 turns away the checksum the bulk delete sends.
+      for (const o of page.Contents ?? []) {
+        if (!o.Key) continue;
+        await client.send(
+          new DeleteObjectCommand({ Bucket: AWS_S3_BUCKET!, Key: o.Key }),
+        );
+        cleared++;
+      }
+      token = page.IsTruncated ? page.NextContinuationToken : undefined;
+    } while (token);
+    return cleared;
   }
 
   /** Percent-encodes each path segment — a raw key (e.g. one built from a

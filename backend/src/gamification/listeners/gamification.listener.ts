@@ -130,7 +130,8 @@ export class GamificationListener {
             eventType: 'LESSON_COMPLETED',
             entityType: 'lesson',
             entityId: lessonId,
-            metadata: { xp: xpEarned, coins: 5, streak: streakDays },
+            // correctAnswers (first-try right answers) feeds the Sharpshooter badge.
+            metadata: { xp: xpEarned, coins: 5, streak: streakDays, correctAnswers: event.correctAnswers ?? 0 },
           },
         });
 

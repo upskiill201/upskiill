@@ -1,0 +1,15 @@
+# What Expo Build receives for the iPhone app: mobile/ and the website rules
+# it shares (frontend/lib). Nothing else in this repository is uploaded, and
+# never an env file.
+/*
+!/mobile
+!/frontend
+/frontend/*
+!/frontend/lib
+node_modules
+/mobile/.expo
+/mobile/.claude
+/mobile/.preview
+/mobile/dist
+.env*
+*.log

@@ -1,4 +1,4 @@
-import { scoreMatch, type MatchCandidate } from './match';
+import { knowsYou, scoreMatch, type MatchCandidate } from './match';
 
 const base: MatchCandidate = {
   id: 'x',
@@ -42,5 +42,18 @@ describe('scoreMatch', () => {
 
   it('gives a little to people with fewer buddies', () => {
     expect(scoreMatch({ ...base, buddyCount: 0 }, 5)!.score).toBeGreaterThan(scoreMatch({ ...base, buddyCount: 4 }, 5)!.score);
+  });
+});
+
+describe('knowsYou', () => {
+  const none = { mutual: 0, answeredMe: false, hourGap: null };
+  it('says nothing about a stranger', () => expect(knowsYou(none)).toEqual({ score: 0, reason: null }));
+  it('puts someone who answered you above any number of shared friends', () => {
+    expect(knowsYou({ ...none, answeredMe: true, mutual: 1 }).reason).toBe('Answered your post');
+    expect(knowsYou({ ...none, mutual: 9 }).score).toBe(knowsYou({ ...none, mutual: 3 }).score);
+  });
+  it('names the friends you share', () => {
+    expect(knowsYou({ ...none, mutual: 1 }).reason).toBe('Friends with a friend of yours');
+    expect(knowsYou({ ...none, mutual: 2 }).reason).toBe('Friends with 2 of your friends');
   });
 });

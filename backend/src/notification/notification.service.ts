@@ -150,15 +150,15 @@ export class NotificationsService {
       if (id) postIds.add(id);
     }
 
-    // post id → the course whose community owns it
+    // post id → the course it came from, or its community's topic
     const posts = postIds.size
       ? await this.prisma.post.findMany({
           where: { id: { in: [...postIds] }, status: 'ACTIVE' },
-          select: { id: true, community: { select: { courseId: true } } },
+          select: { id: true, courseId: true, community: { select: { topic: true } } },
         })
       : [];
     const postToCourse = new Map(
-      posts.map((p) => [p.id, p.community?.courseId ?? null]),
+      posts.map((p) => [p.id, p.courseId ?? p.community?.topic ?? null]),
     );
 
     return items.map((n) => {

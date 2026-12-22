@@ -7,7 +7,8 @@ import {
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
-import { CommunityService } from './community.service';
+import { CommunityService, canModerate } from './community.service';
+import { topicOf } from './community-topics';
 import { ContentLikedEvent, PostCreatedEvent } from './events/community.events';
 import { XpAwardedEvent } from '../league/events/xp-awarded.event';
 import {
@@ -60,9 +61,10 @@ export class PostService {
       skipAccessCheck?: boolean;
     } = {},
   ) {
-    if (!opts.skipAccessCheck) {
-      await this.communityService.assertMember(communityId, viewer.id, viewer.role);
-    }
+    // Cached, so the bootstrap's parallel call costs nothing extra here.
+    const access = opts.skipAccessCheck
+      ? null
+      : await this.communityService.assertMember(communityId, viewer.id, viewer.role);
     const page = Math.max(1, opts.page ?? 1);
     const pageSize = Math.min(50, Math.max(1, opts.pageSize ?? 20));
 
@@ -96,6 +98,7 @@ export class PostService {
             },
           },
           lesson: { select: { id: true, title: true } },
+          course: { select: { id: true, title: true } },
           pollOptions: { orderBy: { position: 'asc' } },
           attachments: true,
           _count: { select: { comments: { where: { status: 'ACTIVE' } } } },
@@ -108,21 +111,24 @@ export class PostService {
     // inputs beyond the post ids, so they go together.
     const postIds = posts.map((p) => p.id);
     const authorIds = [...new Set(posts.map((p) => p.userId))];
-    const [viewerLikes, viewerVotes, discussion, levels, creatorId] = await Promise.all([
+    const [viewerLikes, viewerVotes, discussion, levels, teachers, standing] = await Promise.all([
       this.resolveViewerLikes(viewer.id, postIds),
       this.resolveViewerVotes(viewer.id, postIds),
       this.communityService.getPostDiscussion(postIds),
       this.communityService.levelsFor(communityId, authorIds),
-      this.communityService.creatorIdOf(communityId),
+      this.communityService.teachersOf(communityId),
+      // The bootstrap already let them in, so this is the cached answer.
+      access ?? this.communityService.assertMember(communityId, viewer.id, viewer.role),
     ]);
 
     return {
       total,
       page,
       pageSize,
-      posts: posts.map((p) =>
-        this.serializePost(p, viewerLikes, viewerVotes, discussion.get(p.id), levels.get(p.userId), creatorId),
-      ),
+      posts: posts.map((p) => ({
+        ...this.serializePost(p, viewerLikes, viewerVotes, discussion.get(p.id), levels.get(p.userId), teachers),
+        canModerate: canModerate(standing, p.courseId),
+      })),
     };
   }
 
@@ -141,39 +147,37 @@ export class PostService {
         lesson: { select: { id: true, title: true } },
         pollOptions: { orderBy: { position: 'asc' } },
         attachments: true,
-        community: {
-          include: {
-            course: {
-              select: { id: true, title: true, slug: true, thumbnailUrl: true, instructorId: true },
-            },
-          },
-        },
+        course: { select: { id: true, title: true } },
+        community: { select: { id: true, name: true, topic: true } },
       },
     });
     if (!post || post.status === 'REMOVED') throw new NotFoundException('Post not found.');
 
-    await this.communityService.assertMember(post.communityId!, viewer.id, viewer.role);
+    const access = await this.communityService.assertMember(post.communityId!, viewer.id, viewer.role);
 
     // Fire-and-forget view counter
     this.prisma.post
       .update({ where: { id: postId }, data: { viewCount: { increment: 1 } } })
       .catch(() => undefined);
 
-    const [likes, votes, isModerator, levels] = await Promise.all([
+    const [likes, votes, teachers, levels] = await Promise.all([
       this.resolveViewerLikes(viewer.id, [postId]),
       this.resolveViewerVotes(viewer.id, [postId]),
-      this.isModeratorOf(post.communityId!, viewer),
+      this.communityService.teachersOf(post.communityId!),
       this.communityService.levelsFor(post.communityId!, [post.userId]),
     ]);
 
     return {
-      ...this.serializePost(post, likes, votes, undefined, levels.get(post.userId), post.community?.course?.instructorId ?? null),
-      canModerate: isModerator || post.userId === viewer.id,
+      ...this.serializePost(post, likes, votes, undefined, levels.get(post.userId), teachers),
+      canModerate: canModerate(access, post.courseId) || post.userId === viewer.id,
       community: post.community
         ? {
             id: post.community.id,
-            courseId: post.community.course?.id ?? null,
-            courseTitle: post.community.course?.title ?? null,
+            name: post.community.name,
+            topic: post.community.topic,
+            /** The course the post came from; its links stay in that course. */
+            courseId: post.course?.id ?? post.community.topic,
+            courseTitle: post.course?.title ?? post.community.name,
           }
         : null,
     };
@@ -186,7 +190,7 @@ export class PostService {
     author: { id: string; role?: string },
     dto: CreatePostDto,
   ) {
-    const { membership, isModerator } = await this.communityService.assertMember(
+    const { community, membership, isModerator, teaches } = await this.communityService.assertMember(
       communityId,
       author.id,
       author.role,
@@ -198,9 +202,10 @@ export class PostService {
     }
     if (
       (MODERATOR_POST_TYPES as readonly string[]).includes(postType) &&
-      !isModerator
+      !isModerator &&
+      teaches.length === 0
     ) {
-      throw new ForbiddenException('Only the course creator can post announcements or challenges.');
+      throw new ForbiddenException('Only teachers can post announcements or challenges.');
     }
     this.communityService.assertCanWrite(membership, isModerator);
 
@@ -210,25 +215,20 @@ export class PostService {
       }
     }
 
-    const community = await this.communityService.getCommunityById(communityId);
-
-    // Lesson link must point at a lesson of THIS course.
-    let lessonId: string | null = null;
-    if (dto.lessonId) {
-      const lesson = await this.prisma.lesson.findFirst({
-        where: { id: dto.lessonId, section: { courseId: community.courseId! } },
-        select: { id: true },
-      });
-      if (!lesson) throw new BadRequestException('Lesson does not belong to this course.');
-      lessonId = lesson.id;
-    }
+    const { courseId, lessonId } = await this.originOf(dto, {
+      topic: community.topic,
+      authorId: author.id,
+      teaches,
+      isModerator,
+      speaksToClass: (MODERATOR_POST_TYPES as readonly string[]).includes(postType),
+    });
 
     const result = await this.prisma.$transaction(async (tx) => {
       const post = await tx.post.create({
         data: {
           userId: author.id,
           communityId,
-          courseId: community.courseId,
+          courseId,
           postType,
           title: dto.title ?? null,
           contentText: dto.contentText,
@@ -282,7 +282,7 @@ export class PostService {
         result.post.id,
         author.id,
         communityId,
-        community.courseId,
+        courseId,
         postType,
         result.post.title,
         result.post.contentText.slice(0, 140),
@@ -307,7 +307,7 @@ export class PostService {
 
   async updatePost(postId: string, editor: { id: string; role?: string }, dto: UpdatePostDto) {
     const post = await this.getExistingPost(postId);
-    const isMod = await this.isModeratorOf(post.communityId!, editor);
+    const isMod = await this.canModeratePost(post, editor);
     if (post.userId !== editor.id && !isMod) {
       throw new ForbiddenException('You can only edit your own posts.');
     }
@@ -339,7 +339,7 @@ export class PostService {
   /** Soft-delete — removed posts vanish from feeds but keep reply integrity. */
   async deletePost(postId: string, deleter: { id: string; role?: string }) {
     const post = await this.getExistingPost(postId);
-    const isMod = await this.isModeratorOf(post.communityId!, deleter);
+    const isMod = await this.canModeratePost(post, deleter);
     if (post.userId !== deleter.id && !isMod) {
       throw new ForbiddenException('You can only delete your own posts.');
     }
@@ -352,7 +352,7 @@ export class PostService {
 
   async setPinned(postId: string, moderator: { id: string; role?: string }, value: boolean) {
     const post = await this.getExistingPost(postId);
-    await this.communityService.assertModerator(post.communityId!, moderator.id, moderator.role);
+    await this.communityService.assertCanModerate(post, moderator.id, moderator.role);
     return this.prisma.post.update({
       where: { id: postId },
       data: { isPinned: value },
@@ -362,7 +362,7 @@ export class PostService {
 
   async setLocked(postId: string, moderator: { id: string; role?: string }, value: boolean) {
     const post = await this.getExistingPost(postId);
-    await this.communityService.assertModerator(post.communityId!, moderator.id, moderator.role);
+    await this.communityService.assertCanModerate(post, moderator.id, moderator.role);
     return this.prisma.post.update({
       where: { id: postId },
       data: { isLocked: value },
@@ -488,16 +488,61 @@ export class PostService {
     return post;
   }
 
-  private async isModeratorOf(
-    communityId: string,
+  private async canModeratePost(
+    post: { communityId: string | null; courseId: string | null },
     user: { id: string; role?: string },
   ): Promise<boolean> {
     try {
-      await this.communityService.assertModerator(communityId, user.id, user.role);
+      await this.communityService.assertCanModerate(post, user.id, user.role);
       return true;
     } catch {
       return false;
     }
+  }
+
+  /**
+   * Which course a post is about. A lesson says so itself; otherwise the
+   * course the learner named, or the one in this topic they touched last.
+   * An announcement only ever names a course its author teaches: that course's
+   * learners are who it reaches.
+   */
+  private async originOf(
+    dto: CreatePostDto,
+    who: { topic: string | null; authorId: string; teaches: string[]; isModerator: boolean; speaksToClass: boolean },
+  ): Promise<{ courseId: string | null; lessonId: string | null }> {
+    const fits = (c: { title: string; category: string | null }) => topicOf(c) === who.topic;
+    const course = { select: { id: true, title: true, category: true } } as const;
+
+    if (dto.lessonId) {
+      const lesson = await this.prisma.lesson.findFirst({
+        where: { id: dto.lessonId },
+        select: { id: true, section: { select: { course } } },
+      });
+      if (!lesson || !fits(lesson.section.course)) {
+        throw new BadRequestException('That lesson belongs to another community.');
+      }
+      return { courseId: lesson.section.course.id, lessonId: lesson.id };
+    }
+
+    if (who.speaksToClass) {
+      if (dto.courseId && (who.isModerator || who.teaches.includes(dto.courseId))) {
+        return { courseId: dto.courseId, lessonId: null };
+      }
+      if (dto.courseId) throw new ForbiddenException('You can only announce to a course you teach.');
+      return { courseId: who.isModerator ? null : who.teaches[0], lessonId: null };
+    }
+
+    if (dto.courseId) {
+      const named = await this.prisma.course.findUnique({ where: { id: dto.courseId }, ...course });
+      if (named && fits(named)) return { courseId: named.id, lessonId: null };
+    }
+    const enrolled = await this.prisma.enrollment.findMany({
+      where: { userId: who.authorId },
+      orderBy: { updatedAt: 'desc' },
+      take: 50,
+      select: { course },
+    });
+    return { courseId: enrolled.find((e) => fits(e.course))?.course.id ?? who.teaches[0] ?? null, lessonId: null };
   }
 
   /**
@@ -570,8 +615,8 @@ export class PostService {
     },
     /** The author's community level (Skool's number on the avatar). */
     authorLevel?: number,
-    /** The course creator: their posts carry the CREATOR badge. */
-    creatorId?: string | null,
+    /** Everyone teaching in this topic: their posts carry the badge. */
+    teachers?: Set<string>,
   ) {
     return {
       id: p.id,
@@ -596,9 +641,11 @@ export class PostService {
         avatarUrl: p.user?.avatarUrl ?? null,
         streakDays: p.user?.studentProfile?.streakDays ?? 0,
         level: authorLevel ?? 1,
-        isCreator: !!creatorId && (p.user?.id ?? p.userId) === creatorId,
+        isCreator: !!teachers?.has(p.user?.id ?? p.userId),
       },
       lesson: p.lesson ? { id: p.lesson.id, title: p.lesson.title } : null,
+      /** The course it came from: one community covers many. */
+      course: p.course ? { id: p.course.id, title: p.course.title } : null,
       attachments: p.attachments ?? [],
       poll:
         p.postType === 'POLL' && p.pollOptions
