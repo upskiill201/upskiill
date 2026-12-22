@@ -21,9 +21,9 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'You first',
-        text: 'Kofi writes half a page on osmosis in his own words, from memory and the lesson. Then: "Here are my notes on osmosis for final-year Biology. What\'s missing or wrong? Don\'t rewrite them. List the problems."',
+        text: 'Niko writes half a page on osmosis in his own words, from memory and the lesson. Then: "Here are my notes on osmosis for final-year Biology. What\'s missing or wrong? Don\'t rewrite them. List the problems."',
       },
-      notes: ['Kofi\'s brain did the work first.', 'The AI checks instead of replacing.', 'He fixes the problems himself, so they stick too.'],
+      notes: ['Niko\'s brain did the work first.', 'The AI checks instead of replacing.', 'He fixes the problems himself, so they stick too.'],
     },
     {
       kind: 'text',
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi improves his own notes with AI.',
+    scenario: 'Niko improves his own notes with AI.',
     items: [
       {
         kind: 'orderLines',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request is best after Kofi writes his notes?',
+        prompt: 'Which request is best after Niko writes his notes?',
         options: [
           { text: 'Rewrite my notes so they are better.', why: 'Then they are not his any more.' },
           { text: "Here are my notes on osmosis for final-year Biology. What's missing or wrong? Don't rewrite them. List the problems." },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "Why would I write notes when the AI writes better ones in 5 seconds?",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: "You're right, let the AI do it.", why: 'Then he remembers nothing.' },
           { text: 'AI notes are always wrong.', why: 'Often they are good. That is not the problem.' },
@@ -97,11 +97,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'The AI checked Kofi\'s osmosis notes. Which suggestion should he question?',
+        prompt: 'The AI checked Niko\'s osmosis notes. Which suggestion should he question?',
         lines: ['Missing: the membrane is partially permeable.', 'Missing: an example, like plant roots taking in water.', 'Wrong: water moves from concentrated to dilute.'],
         bug: 2,
         fix: 'Check the textbook: water moves from dilute (more water) to concentrated (less water).',
-        explanation: 'Kofi\'s original was right. The AI can be wrong too, so check any "correction" against your textbook.',
+        explanation: 'Niko\'s original was right. The AI can be wrong too, so check any "correction" against your textbook.',
       },
       {
         kind: 'mcq',

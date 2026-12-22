@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
         {
           text: 'A good MVP is built to answer one clear question.',
           isFact: true,
-          explain: 'Fact. WashDay\'s: "Will hostel students pay 1,500 FCFA for laundry pickup?" Everything else can wait.',
+          explain: 'Fact. WashDay\'s: "Will hostel students pay $15 for laundry pickup?" Everything else can wait.',
         },
       ],
     },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'WashDay\'s MVP question.',
-        template: 'Will hostel students [[1]] 1,500 FCFA for laundry [[2]]?',
+        template: 'Will hostel students [[1]] $15 for laundry [[2]]?',
         blanks: [['pay'], ['pickup']],
         distractors: ['like', 'apps'],
       },
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Clinton\'s MVP plan isn\'t needed to answer "will they pay?"',
         lines: [
           'Post the offer with the price.',
-          'Take payment on Mobile Money.',
+          'Take payment by phone.',
           'Design branded laundry bags first.',
           'Collect and return by hand.',
         ],
@@ -150,7 +150,7 @@ const lesson: OriginalLesson = {
     title: 'Where the term comes from',
     summary: '"Minimum viable product" was popularised by Eric Ries in The Lean Startup: the version that lets you complete a build-measure-learn loop with the least effort.',
   },
-  notes: 'MVP: Eric Ries, The Lean Startup (2011), building on Frank Robinson\'s earlier use of the term. WashDay price 1,500 FCFA is Clinton\'s guess, tested in this chapter.',
+  notes: 'MVP: Eric Ries, The Lean Startup (2011), building on Frank Robinson\'s earlier use of the term. WashDay price $15 is Clinton\'s guess, tested in this chapter.',
 };
 
 export default lesson;

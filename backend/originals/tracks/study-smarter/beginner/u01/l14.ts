@@ -38,13 +38,13 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Which line should Kofi study first?',
+      question: 'Which line should Niko study first?',
       options: ['A green line', 'An amber line', 'A red line'],
       answer: 2,
     },
   ],
   apply: {
-    scenario: 'Kofi colours his Chemistry syllabus.',
+    scenario: 'Niko colours his Chemistry syllabus.',
     items: [
       {
         kind: 'sortGroups',
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi has three red syllabus lines. Which request is best?',
+        prompt: 'Niko has three red syllabus lines. Which request is best?',
         options: [
           { text: 'Explain all of chemistry.', why: 'Far too wide.' },
           { text: '[3 syllabus lines] Turn each line into 2 practice questions at final-year level. One at a time, wait for my answer.' },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: "I don't actually know where my syllabus is. Is it even important?",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: "Really important, it's the list of what they can ask you. Ask your teacher where to find it." },
           { text: 'Ask the AI to write you one.', why: "It would guess. He needs his course's real syllabus." },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which of Kofi's colours is wrong?",
+        prompt: "Which of Niko's colours is wrong?",
         lines: [
           'Moles from mass: green (got both questions right, no notes).',
           'Molar mass: green (I read my notes twice).',
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: "Complete Kofi's request.",
+        prompt: "Complete Niko's request.",
         template: 'Turn each of these [[1]] lines into 2 practice [[2]] at final-year level.',
         blanks: [['syllabus'], ['questions']],
         distractors: ['textbook', 'answers'],

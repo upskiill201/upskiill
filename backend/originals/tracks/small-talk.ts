@@ -11,7 +11,7 @@ import u05 from './small-talk/beginner/u05';
  * Outline and research: docs/originals/small-talk-outline.md.
  *
  * Cast: Grace leads (ex-nurse, junior UX researcher at Kinwell, Manchester);
- * Femi, Priya and Jayden are course-only; Arjun and Ada are shared cast.
+ * Finn, Priya and Jayden are course-only; Arjun and Ada are shared cast.
  */
 const track: OriginalTrackDef = {
   slug: 'small-talk',

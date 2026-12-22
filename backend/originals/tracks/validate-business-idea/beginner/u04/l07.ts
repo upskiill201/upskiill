@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         { tey: 'Doing it by hand shows you things no plan does. Clinton\'s first surprise: three hostel gates stay locked until 9 a.m. His 7 a.m. pickup plan was useless.', replies: ['What else went wrong?'] },
         { tey: 'Two students\' bags looked the same and nearly got swapped. Now every bag gets a name tag. And on Sunday it poured, so one bag came back on Monday, a day late.', replies: ['Did Mama Rose cope?'] },
         { tey: 'Easily: twelve bags were done by 6 p.m. She said she could handle about 25 on a Saturday. That\'s a limit worth knowing.', replies: ['And the money?'] },
-        { tey: 'Each bag: 1,500 FCFA in, 1,000 FCFA to Mama Rose. Clinton keeps 500 a bag: 6,000 FCFA for a whole weekend of cycling up hills. Customers were happy. Whether the price is right is a question for later. For now, the key test is: did they pay?' },
+        { tey: 'Each bag: $15 in, $10 to Mama Rose. Clinton keeps 500 a bag: $60 for a whole weekend of cycling up hills. Customers were happy. Whether the price is right is a question for later. For now, the key test is: did they pay?' },
       ],
     },
     {
@@ -32,17 +32,17 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Each bag earns 1,500 FCFA and Mama Rose gets 1,000. How much does Clinton keep per bag?',
-        answers: ['500'],
+        prompt: 'Each bag earns $15 and Mama Rose gets $10. How much does Clinton keep per bag?',
+        answers: ['5', '$5'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Clinton keeps 500 FCFA on each of 12 bags. How much for the weekend?',
+        prompt: 'Clinton keeps $5 on each of 12 bags. How much for the weekend?',
         options: [
-          { text: '18,000 FCFA', why: 'That\'s total money in, before paying Mama Rose.' },
-          { text: '6,000 FCFA' },
-          { text: '12,000 FCFA', why: 'That\'s what Mama Rose gets.' },
+          { text: '$180', why: 'That\'s total money in, before paying Mama Rose.' },
+          { text: '$60' },
+          { text: '$120', why: 'That\'s what Mama Rose gets.' },
         ],
         answer: 1,
       },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: '6,000 FCFA for a whole weekend of cycling? That feels terrible.',
+        message: '$60 for a whole weekend of cycling? That feels terrible.',
         prompt: "Miracle's best reply?",
         options: [
           { text: 'Then quit now.', why: 'The demand question passed; the price can change.' },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of the original plan did the weekend prove wrong?',
         lines: [
-          'Payment on Mobile Money before pickup.',
+          'Payment by phone before pickup.',
           'Mama Rose washes on Saturday.',
           'Pickups start at 7 a.m. at every hostel.',
           'Return bags on Sunday evening.',
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         groups: ['Now', 'Later'],
         items: [
           { text: 'Will students pay at all?', group: 0 },
-          { text: 'Is 500 FCFA a bag enough for Clinton?', group: 1 },
+          { text: 'Is $5 a bag enough for Clinton?', group: 1 },
           { text: 'Can bags come back on time?', group: 0 },
           { text: 'Should long-distance pickups cost more?', group: 1 },
         ],
@@ -132,9 +132,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Coming in course 2',
-    summary: 'Clinton keeps 500 FCFA a bag, and loses money on far-away hostels. That\'s exactly where How to Price a Product or Service picks up.',
+    summary: 'Clinton keeps $5 a bag, and loses money on far-away hostels. That\'s exactly where How to Price a Product or Service picks up.',
   },
-  notes: 'Fictional weekend 1 details: three hostel gates locked until 9 a.m.; name tags added after a near mix-up; one bag returned Monday due to rain; Mama Rose capacity ~25 bags per Saturday; per bag 1,500 in, 1,000 to Mama Rose, 500 kept; 12 bags = 6,000 FCFA kept.',
+  notes: 'Fictional weekend 1 details: three hostel gates locked until 9 a.m.; name tags added after a near mix-up; one bag returned Monday due to rain; Mama Rose capacity ~25 bags per Saturday; per bag 1,500 in, 1,000 to Mama Rose, 500 kept; 12 bags = $60 kept.',
 };
 
 export default lesson;

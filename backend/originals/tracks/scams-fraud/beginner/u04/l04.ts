@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Too cheap to be true',
-  summary: 'Jayden finds concert tickets for a sold-out gig on social media: two for £140, "bank transfer only, I\'m selling for a mate". Three cards on shopping and ticket scams.',
+  summary: 'Jayden finds concert tickets for a sold-out gig on social media: two for $140, "bank transfer only, I\'m selling for a mate". Three cards on shopping and ticket scams.',
   minutes: 10,
   outcomes: [
     'Spot online shopping and ticket scams',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 2: pay the safer way.</strong> Bank transfers are like handing over cash: hard to get back. Paying by card, or through a platform\'s own checkout, usually gives you more protection. In the UK, credit card purchases between £100 and £30,000 have extra legal protection, and debit cards can often use a chargeback.</p>',
+      html: '<p><strong>Card 2: pay the safer way.</strong> Bank transfers are like handing over cash: hard to get back. Paying by card, or through a platform\'s own checkout, usually gives you more protection. In the UK, credit card purchases between 100 and 30,000 pounds (about $125 to $38,000) have extra legal protection, and debit cards can often use a chargeback.</p>',
     },
     {
       kind: 'text',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'A seller will only accept bank transfer for £140 of tickets. What\'s the safest response?',
+      question: 'A seller will only accept bank transfer for $140 of tickets. What\'s the safest response?',
       options: ['Walk away, or buy through an official or protected platform', 'Pay by bank transfer quickly', 'Pay half by bank transfer'],
       answer: 0,
       explanation: 'Bank-transfer-only is a big warning sign, and gives you little protection.',
@@ -85,14 +85,14 @@ const lesson: OriginalLesson = {
         prompt: 'Match each payment to its typical protection.',
         pairs: [
           ['Bank transfer to a stranger', 'Very little'],
-          ['Credit card, £100 to £30,000', 'Extra legal protection'],
+          ['UK credit card, 100 to 30,000 pounds', 'Extra legal protection'],
           ['Gift cards', 'Almost none'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'In the UK, credit card purchases between £100 and how many pounds have extra legal protection?',
-        answers: ['30000', '30,000', '£30,000', '£30000'],
+        prompt: 'In the UK, credit card purchases between 100 and how many pounds have extra legal protection?',
+        answers: ['30000', '30,000', '30,000 pounds'],
         placeholder: 'A number',
       },
       {
@@ -140,9 +140,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Section 75',
-    summary: 'In the UK, Section 75 of the Consumer Credit Act makes credit card providers jointly responsible for purchases between £100 and £30,000. Debit cards don\'t have Section 75, but banks can often help through a "chargeback" scheme.',
+    summary: 'In the UK, Section 75 of the Consumer Credit Act makes credit card providers jointly responsible for purchases between 100 and 30,000 pounds (about $125 to $38,000). Debit cards don\'t have Section 75, but banks can often help through a "chargeback" scheme.',
   },
-  notes: 'Section 75 CCA 1974 (£100–£30,000). Chargeback: card scheme rules. No platforms named. Jayden per CAST.',
+  notes: 'Section 75 CCA 1974 (100 to 30,000 pounds). Chargeback: card scheme rules. No platforms named. Jayden per CAST.',
 };
 
 export default lesson;

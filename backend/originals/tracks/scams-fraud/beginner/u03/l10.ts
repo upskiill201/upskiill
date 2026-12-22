@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 10. Unit Challenge: impersonation. Cliffhanger: Jayden's "easy £500". */
+/** Chapter 3 · Lesson 10. Unit Challenge: impersonation. Cliffhanger: Jayden's "easy $500". */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the "police" call to Nan',
-  summary: 'Nan gets a call from a "detective": her bank card has been used by criminals, and a courier will collect it "for evidence". Use everything from Chapter 3. Then Jayden gets a message: "Easy £500. Just let some money pass through your account."',
+  summary: 'Nan gets a call from a "detective": her bank card has been used by criminals, and a courier will collect it "for evidence". Use everything from Chapter 3. Then Jayden gets a message: "Easy $500. Just let some money pass through your account."',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Stop an impersonation scam for someone else', 'Apply the own-channel rule'],
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Nan, on the phone to Grace, worried: "A detective rang. Someone\'s using my card. A courier\'s coming at four to collect it for evidence. He told me my PIN would help them too."' },
         { speaker: 'grace', text: 'Mum. Don\'t open the door. I\'m on my way.' },
-        { speaker: 'narrator', text: 'That night, Jayden shows his mum a message from someone he half-knows: "Easy £500 bro. Just let some money go through your account for a day. No risk."' },
+        { speaker: 'narrator', text: 'That night, Jayden shows his mum a message from someone he half-knows: "Easy $500 bro. Just let some money go through your account for a day. No risk."' },
         { speaker: 'jayden', text: 'It\'s not a scam on ME though. I\'d be getting paid.' },
         { speaker: 'tey', text: 'That\'s Chapter 3: fraud-team calls, safe accounts, phishing, codes, fake vs real messages and invoice fraud. Next: scams aimed at young people, where the victim can end up being treated as a criminal. First, Nan.' },
       ],
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         prompt: 'What\'s worrying about Jayden\'s offer?',
         options: [
           { text: 'Nothing; free money', why: 'It\'s likely money laundering.' },
-          { text: 'That £500 is too little', why: 'The amount isn\'t the problem.' },
+          { text: 'That $500 is too little', why: 'The amount isn\'t the problem.' },
           { text: 'Letting money pass through your account can make you part of a crime' },
         ],
         answer: 2,

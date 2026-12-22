@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 16 — teach it to Efua: preparing to teach is one of the best ways to learn. */
+/** Chapter 2 · Lesson 16 — teach it to Emma: preparing to teach is one of the best ways to learn. */
 const lesson: OriginalLesson = {
   key: 'l16',
-  title: 'Teach it to Efua',
-  summary: "Kofi has 20 minutes in the library to teach Efua limiting reagents. Getting ready to teach makes him understand it better than ever.",
+  title: 'Teach it to Emma',
+  summary: "Niko has 20 minutes in the library to teach Emma limiting reagents. Getting ready to teach makes him understand it better than ever.",
   minutes: 13,
   outcomes: [
     'Plan a 20-minute teaching session with AI help',
@@ -14,10 +14,10 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'steps',
-      title: "Kofi's 20-minute teaching plan",
+      title: "Niko's 20-minute teaching plan",
       steps: [
-        { title: 'Check yourself first (night before)', body: 'Kofi explains limiting reagents back to the AI as a "confused classmate". Two holes appear. He fixes them before teaching anyone.' },
-        { title: 'Start from what she knows (2 minutes)', body: 'Efua already gets the jollof version. He starts there: "Remember the tomatoes?"' },
+        { title: 'Check yourself first (night before)', body: 'Niko explains limiting reagents back to the AI as a "confused classmate". Two holes appear. He fixes them before teaching anyone.' },
+        { title: 'Start from what she knows (2 minutes)', body: 'Emma already gets the fried rice version. He starts there: "Remember the tomatoes?"' },
         { title: 'One worked example, with reasons (5 minutes)', body: 'He writes one example on paper, saying WHY at every step. He asked the AI for a good example the night before, and checked it himself.' },
         { title: 'She does one (8 minutes)', body: 'A similar question with different numbers. He stays quiet while she works. Hints only if she\'s stuck twice.' },
         { title: 'She explains it back (5 minutes)', body: '"Teach it back to me." Where she hesitates is where she needs more practice.' },
@@ -25,31 +25,31 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>Notice who did the most work in that plan: Efua. A good teacher talks less than you\'d think.</p><p>And notice step 1. <strong>Preparing to teach</strong> made Kofi find two holes in his own understanding. Research suggests that just expecting to teach something can help you learn it better, because you organise it more carefully.</p><p>AI can help you prepare: <em>"I\'m teaching [topic] to a classmate for 20 minutes. Suggest one good worked example and one practice question with different numbers. Don\'t write the explanation for me. I\'ll do that."</em></p>',
+      html: '<p>Notice who did the most work in that plan: Emma. A good teacher talks less than you\'d think.</p><p>And notice step 1. <strong>Preparing to teach</strong> made Niko find two holes in his own understanding. Research suggests that just expecting to teach something can help you learn it better, because you organise it more carefully.</p><p>AI can help you prepare: <em>"I\'m teaching [topic] to a classmate for 20 minutes. Suggest one good worked example and one practice question with different numbers. Don\'t write the explanation for me. I\'ll do that."</em></p>',
     },
     {
       kind: 'check',
       question: 'In the plan, who does most of the thinking?',
-      options: ['Kofi', 'Efua, the learner', 'The AI'],
+      options: ['Niko', 'Emma, the learner', 'The AI'],
       answer: 1,
     },
   ],
   apply: {
-    scenario: 'Kofi gets ready to teach.',
+    scenario: 'Niko gets ready to teach.',
     items: [
       {
         kind: 'orderLines',
-        prompt: "Put Kofi's teaching plan in order.",
+        prompt: "Put Niko's teaching plan in order.",
         lines: ['Check yourself with the AI the night before', 'Start from what she knows', 'One worked example, with reasons', 'She does a similar one', 'She explains it back'],
       },
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request helps Kofi prepare without doing his job for him?',
+        prompt: 'Which request helps Niko prepare without doing his job for him?',
         options: [
-          { text: 'Write a lesson I can read out to Efua.', why: 'Then the AI is teaching, and Kofi learns less.' },
+          { text: 'Write a lesson I can read out to Emma.', why: 'Then the AI is teaching, and Niko learns less.' },
           { text: "I'm teaching limiting reagents to a classmate for 20 minutes. Suggest one worked example and one practice question. Don't write the explanation, I'll do that." },
-          { text: 'Teach Efua for me.', why: 'Both of them would miss the learning.' },
+          { text: 'Teach Emma for me.', why: 'Both of them would miss the learning.' },
         ],
         answer: 1,
       },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'efua',
         message: "Can you just do this one so I can see how?",
-        prompt: 'Kofi already showed one worked example. What is the best reply?',
+        prompt: 'Niko already showed one worked example. What is the best reply?',
         options: [
           { text: 'Sure, here is the answer.', why: 'Then she watches again instead of doing.' },
           { text: 'You should already know this.', why: 'Unkind, and it does not help.' },
@@ -94,11 +94,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did preparing to teach help Kofi himself?',
+        prompt: 'Why did preparing to teach help Niko himself?',
         options: [
           { text: 'He had to organise it clearly, and that showed him his own gaps' },
-          { text: 'Efua told him the answers', why: 'She was the learner.' },
-          { text: 'It did not help him, only Efua', why: 'Step 1 found two holes in his understanding.' },
+          { text: 'Emma told him the answers', why: 'She was the learner.' },
+          { text: 'It did not help him, only Emma', why: 'Step 1 found two holes in his understanding.' },
         ],
         answer: 0,
       },
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: "Build Kofi's last step.",
+        prompt: "Build Niko's last step.",
         tiles: ['Now', 'teach', 'it', 'back', 'to', 'me'],
         distractors: ['copy', 'watch'],
       },

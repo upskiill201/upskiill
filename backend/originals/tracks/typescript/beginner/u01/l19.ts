@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Same. That\'s why I read the message and check the line it points at, instead of panicking.' },
           { text: 'Then you\'re not a real developer.', why: 'Everyone makes these mistakes, at every level. What matters is fixing them calmly.' },
-          { text: 'I never make mistakes.', why: 'Everyone does, including Femi. Spotting them fast is the skill.' },
+          { text: 'I never make mistakes.', why: 'Everyone does, including Finn. Spotting them fast is the skill.' },
         ],
         answer: 0,
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Locked out',
-  summary: 'Jayden\'s Instagram is sending crypto scam messages to 600 followers, and he can\'t log in. A "recovery expert" has already DMed his mum offering to get it back for £80. What should they do first?',
+  summary: 'Jayden\'s Instagram is sending crypto scam messages to 600 followers, and he can\'t log in. A "recovery expert" has already DMed his mum offering to get it back for $80. What should they do first?',
   minutes: 12,
   outcomes: [
     'Know the first moves after an account is hacked',
@@ -17,14 +17,14 @@ const lesson: OriginalLesson = {
       title: 'Saturday, 9:40 p.m.',
       beats: [
         { speaker: 'jayden', text: 'They changed my password and my email. My friends think I\'m scamming them.' },
-        { speaker: 'narrator', text: 'On Grace\'s phone, a message from a stranger: "I can recover hacked Instagram accounts in 1 hour. £80, pay first."' },
+        { speaker: 'narrator', text: 'On Grace\'s phone, a message from a stranger: "I can recover hacked Instagram accounts in 1 hour. $80, pay first."' },
         { speaker: 'grace', text: 'Of course you can.' },
         { speaker: 'tey', text: 'Hacked accounts are recoverable more often than people think, through the official routes. What should Jayden and Grace do first?' },
       ],
       choice: {
         prompt: 'What should they do first?',
         options: [
-          { text: 'Pay the "recovery expert" £80; it\'s quick.', outcome: 'Recovery "experts" who DM you are usually scammers. They take the fee and vanish, or ask for your details and take more.' },
+          { text: 'Pay the "recovery expert" $80; it\'s quick.', outcome: 'Recovery "experts" who DM you are usually scammers. They take the fee and vanish, or ask for your details and take more.' },
           { text: 'Secure his email account first, use the platform\'s official account recovery, warn friends through another channel, and change any reused passwords.', outcome: 'Yes. His email is the master key: whoever controls it can reset everything. They secure it, start the official recovery, and Jayden posts a warning from a friend\'s account and messages his group chat.', best: true },
           { text: 'Just make a new account and forget the old one.', outcome: 'The old account would keep scamming his friends, and if he used the same password elsewhere, other accounts are at risk too.' },
         ],

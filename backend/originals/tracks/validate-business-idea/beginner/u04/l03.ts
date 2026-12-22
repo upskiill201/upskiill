@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>1. Fake door (smoke test).</strong> Offer something that doesn\'t fully exist yet and count who tries to get it. Dropbox famously posted a short demo video before the product was ready; sign-ups for the waiting list showed the demand. <em>Be honest:</em> tell people it\'s coming, and never take money you can\'t refund.</p><p><strong>2. Concierge.</strong> Deliver the service by hand to a few customers. No technology, just you. You learn exactly what people need.</p><p><strong>3. "Wizard of Oz".</strong> Customers see what looks like a finished service, but behind it you do the work by hand. Zappos\' founder tested selling shoes online by photographing shoes in local shops and buying them only when someone ordered.</p><p><strong>4. Pre-sale.</strong> Take real payment before the product exists, with a clear date and a refund promise. Strongest evidence of all: money.</p><p>WashDay\'s weekend is a <strong>concierge test with a pre-sale</strong>: students pay first on Mobile Money, and Clinton and Mama Rose do everything by hand.</p>',
+      html: '<p><strong>1. Fake door (smoke test).</strong> Offer something that doesn\'t fully exist yet and count who tries to get it. Dropbox famously posted a short demo video before the product was ready; sign-ups for the waiting list showed the demand. <em>Be honest:</em> tell people it\'s coming, and never take money you can\'t refund.</p><p><strong>2. Concierge.</strong> Deliver the service by hand to a few customers. No technology, just you. You learn exactly what people need.</p><p><strong>3. "Wizard of Oz".</strong> Customers see what looks like a finished service, but behind it you do the work by hand. Zappos\' founder tested selling shoes online by photographing shoes in local shops and buying them only when someone ordered.</p><p><strong>4. Pre-sale.</strong> Take real payment before the product exists, with a clear date and a refund promise. Strongest evidence of all: money.</p><p>WashDay\'s weekend is a <strong>concierge test with a pre-sale</strong>: students pay first by phone, and Clinton and Mama Rose do everything by hand.</p>',
     },
     {
       kind: 'callout',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Reply YES to hear when WashDay launches"', group: 0 },
           { text: 'Clinton personally collects five bags', group: 1 },
-          { text: '"Pay 1,500 FCFA now for Saturday pickup"', group: 2 },
+          { text: '"Pay $15 now for Saturday pickup"', group: 2 },
         ],
       },
       {
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Post: "WashDay launches next month. Reply YES to be first."',
           'Count the YES replies.',
-          'Take 1,500 FCFA from everyone with no date and no refunds.',
+          'Take $15 from everyone with no date and no refunds.',
           'Thank everyone and share the launch date.',
         ],
         bug: 2,

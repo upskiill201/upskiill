@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'The follow-up message',
-  summary: 'Grace met two interesting people at the first meetup and never contacted either of them again. Femi is horrified. "The chat is the seed. The message is the water."',
+  summary: 'Grace met two interesting people at the first meetup and never contacted either of them again. Finn is horrified. "The chat is the seed. The message is the water."',
   minutes: 12,
   outcomes: [
     'Write a short follow-up that people actually reply to',
@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'reading',
-      title: 'Femi\'s follow-up rules',
-      html: "<p>Monday morning. Femi, eating cereal at his desk: \"So who did you message after Thursday?\"</p><p>Grace: \"...Message?\"</p><p>Femi puts the spoon down. \"Grace. The chat is the seed. The message is the water. Without it, they forget you by Wednesday.\"</p><h3>1. Send it within a day or two</h3><p>While the conversation is fresh in both your minds. After a week it feels like a cold message from a stranger.</p><h3>2. Remind them who you are</h3><p>One line: \"It was great to meet you by the samosas at the health-tech meetup on Thursday.\" A specific detail makes you instantly recognisable.</p><h3>3. Mention something they said</h3><p>\"I've been thinking about what you said about triage apps in A&E.\" This proves you listened, and it's the part people remember most.</p><h3>4. Offer something small, or nothing at all</h3><p>A link to an article you mentioned. An introduction. Or simply: \"Hope the kitchen extension is going well!\" You don't need a reason. Being friendly is enough.</p><h3>5. Don't ask for a big favour</h3><p>\"Can you get me a job?\" in a first follow-up turns a warm contact cold. Build the relationship first.</p><h3>6. Keep it short</h3><p>Three to four sentences. A connection request on LinkedIn with a short note works too: \"Lovely to meet you at Thursday's meetup. I'd like to stay in touch.\"</p><h3>Example</h3><p><em>\"Hi Ravi, it was great to meet you by the samosas on Thursday. I've been thinking about what you said about moving into health tech, and here's the NHS digital careers page I mentioned. Hope Manchester is treating you well! Grace\"</em></p>",
+      title: 'Finn\'s follow-up rules',
+      html: "<p>Monday morning. Finn, eating cereal at his desk: \"So who did you message after Thursday?\"</p><p>Grace: \"...Message?\"</p><p>Finn puts the spoon down. \"Grace. The chat is the seed. The message is the water. Without it, they forget you by Wednesday.\"</p><h3>1. Send it within a day or two</h3><p>While the conversation is fresh in both your minds. After a week it feels like a cold message from a stranger.</p><h3>2. Remind them who you are</h3><p>One line: \"It was great to meet you by the samosas at the health-tech meetup on Thursday.\" A specific detail makes you instantly recognisable.</p><h3>3. Mention something they said</h3><p>\"I've been thinking about what you said about triage apps in A&E.\" This proves you listened, and it's the part people remember most.</p><h3>4. Offer something small, or nothing at all</h3><p>A link to an article you mentioned. An introduction. Or simply: \"Hope the kitchen extension is going well!\" You don't need a reason. Being friendly is enough.</p><h3>5. Don't ask for a big favour</h3><p>\"Can you get me a job?\" in a first follow-up turns a warm contact cold. Build the relationship first.</p><h3>6. Keep it short</h3><p>Three to four sentences. A connection request on LinkedIn with a short note works too: \"Lovely to meet you at Thursday's meetup. I'd like to stay in touch.\"</p><h3>Example</h3><p><em>\"Hi Ravi, it was great to meet you by the samosas on Thursday. I've been thinking about what you said about moving into health tech, and here's the NHS digital careers page I mentioned. Hope Manchester is treating you well! Grace\"</em></p>",
     },
     {
       kind: 'check',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Monday morning. Femi is horrified.',
+    scenario: 'Monday morning. Finn is horrified.',
     items: [
       {
         kind: 'orderLines',
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does Femi mean by "The chat is the seed. The message is the water"?',
+        prompt: 'What does Finn mean by "The chat is the seed. The message is the water"?',
         options: [
           { text: 'Without a follow-up, a good conversation fades and nothing grows from it' },
           { text: 'You should talk about gardening', why: 'Gerald might. Not the point.' },
@@ -63,11 +63,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'femi',
-        message: 'You met Dr Adeyemi at the social too, right? Message him!',
+        message: 'You met Dr Romano at the social too, right? Message him!',
         prompt: 'Grace\'s draft?',
         options: [
           { text: 'Hi. Remember me? Can you introduce me to your CEO?', why: 'A big ask, and no reminder of who she is.' },
-          { text: 'Hi Dr Adeyemi, it was lovely to meet you at Kinwell\'s social. I\'ve been thinking about what your staff said about the app. Would they be open to a short chat with me about it?' },
+          { text: 'Hi Dr Romano, it was lovely to meet you at Kinwell\'s social. I\'ve been thinking about what your staff said about the app. Would they be open to a short chat with me about it?' },
           { text: 'hey', why: 'A consultant, a client. Write properly.' },
         ],
         answer: 1,

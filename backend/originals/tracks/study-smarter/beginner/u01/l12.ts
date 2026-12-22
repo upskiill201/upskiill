@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi tries a three-pass session on particles.',
+    scenario: 'Niko tries a three-pass session on particles.',
     items: [
       {
         kind: 'orderLines',
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: "I did the words and the picture for circuits. Do I really need the test part? I think I've got it.",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'No, if you feel it, you know it.', why: "That's the same trap as rereading." },
           { text: "Yes. Feeling like you've got it isn't the same as remembering it. The test shows you." },
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: "Kofi can't write the one summary line without looking. What does that tell him?",
+        prompt: "Niko can't write the one summary line without looking. What does that tell him?",
         options: [
           { text: 'He is bad at chemistry', why: 'It just means it hasn\'t stuck yet. That is normal.' },
           { text: 'Copy the summary from the AI', why: 'That skips the test.' },

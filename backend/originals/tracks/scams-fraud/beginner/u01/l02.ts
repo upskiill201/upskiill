@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which feeling does a fake "parcel held, pay £1.99" text mainly use?',
+        prompt: 'Which feeling does a fake "parcel held, pay $1.99" text mainly use?',
         options: [
           { text: 'Love', why: 'It uses worry and a small amount.' },
           { text: 'Guilt', why: 'It\'s about a parcel and a small fee.' },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'Social engineering',
     summary: 'Security experts call manipulating people, rather than hacking computers, "social engineering". Most fraud starts this way: it\'s usually easier to trick a person than to break a system.',
   },
-  notes: 'Four-ingredient framing consistent with UK Finance / Take Five guidance and common fraud-prevention teaching. Femi per CAST.',
+  notes: 'Four-ingredient framing consistent with UK Finance / Take Five guidance and common fraud-prevention teaching. Finn per CAST.',
 };
 
 export default lesson;

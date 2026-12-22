@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Remembering people',
-  summary: 'Femi remembers everything: your dog\'s name, your sister\'s exam, the thing you were nervous about on Tuesday. Grace assumed he had a superpower. He has a notes app.',
+  summary: 'Finn remembers everything: your dog\'s name, your sister\'s exam, the thing you were nervous about on Tuesday. Grace assumed he had a superpower. He has a notes app.',
   minutes: 11,
   outcomes: [
     'Keep simple notes so you remember what matters to people',
@@ -14,12 +14,12 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Femi\'s notes app (shared with permission)',
-      text: 'Joy (reception): daughter starting uni in Leeds in Sept. Mr Okonkwo: Arsenal fan, tease gently on Mondays. Aisha: pottery class Thursdays; mum was in hospital, ask how she is. Ravi: moved from Leicester, job interview at a health-tech firm Friday. Grace: once asked me about my pain levels.',
+      title: 'Finn\'s notes app (shared with permission)',
+      text: 'Joy (reception): daughter starting uni in Leeds in Sept. Mr Olsson: Arsenal fan, tease gently on Mondays. Aisha: pottery class Thursdays; mum was in hospital, ask how she is. Ravi: moved from Leicester, job interview at a health-tech firm Friday. Grace: once asked me about my pain levels.',
       hotspots: [
         { phrase: 'daughter starting uni in Leeds', note: 'A big life event. In September, "Has your daughter settled in Leeds?" will mean a lot to Joy.' },
         { phrase: 'Arsenal fan', note: 'A safe, easy topic. Monday morning small talk sorted for the year.' },
-        { phrase: 'tease gently on Mondays', note: 'Femi only teases people he knows well, and gently. Strangers don\'t get teased.' },
+        { phrase: 'tease gently on Mondays', note: 'Finn only teases people he knows well, and gently. Strangers don\'t get teased.' },
         { phrase: 'mum was in hospital, ask how she is', note: 'The most important kind of note. Remembering someone\'s hard week is a real kindness.' },
         { phrase: 'job interview at a health-tech firm Friday', note: 'A perfect callback: on Monday, "How did the interview go?" People rarely forget who asked.' },
         { phrase: 'once asked me about my pain levels', note: 'Some details are just for fun.' },
@@ -36,11 +36,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Monday. Femi\'s secret.',
+    scenario: 'Monday. Finn\'s secret.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'What\'s Femi\'s "superpower"?',
+        prompt: 'What\'s Finn\'s "superpower"?',
         options: [
           { text: 'He keeps short notes and asks about them later' },
           { text: 'A photographic memory', why: 'Just a notes app.' },

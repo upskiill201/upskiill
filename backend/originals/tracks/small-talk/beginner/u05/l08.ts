@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'The thank-you people remember',
-  summary: 'Eight weeks ago, Femi laughed at Nurse Mode and became Grace\'s first friend at Kinwell. She has never properly thanked him. She drafts a message, deletes it, drafts it again. "He\'ll think it\'s weird."',
+  summary: 'Eight weeks ago, Finn laughed at Nurse Mode and became Grace\'s first friend at Kinwell. She has never properly thanked him. She drafts a message, deletes it, drafts it again. "He\'ll think it\'s weird."',
   minutes: 11,
   outcomes: [
     'Know what research says about how thank-yous are received',
@@ -14,19 +14,19 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Grace\'s message to Femi',
+      title: 'Grace\'s message to Finn',
       before: {
         label: 'Draft 1 (deleted)',
         text: 'Thanks for everything lol.',
       },
       after: {
         label: 'Draft 2 (sent)',
-        text: 'Femi, I\'ve been meaning to say this. On my first morning, I asked you about your pain levels and you laughed instead of running away. Every meetup, every "five hellos" dare, every time you dragged me out from the snack table: it made the hardest job change of my life feel possible. Thank you. Lunch is on me, goat story included.',
+        text: 'Finn, I\'ve been meaning to say this. On my first morning, I asked you about your pain levels and you laughed instead of running away. Every meetup, every "five hellos" dare, every time you dragged me out from the snack table: it made the hardest job change of my life feel possible. Thank you. Lunch is on me, goat story included.',
       },
       notes: [
         'Specific moments instead of "everything".',
         'What difference it made to her, not just what he did.',
-        'Warm and a bit funny, which is very Femi.',
+        'Warm and a bit funny, which is very Finn.',
         'A small, real offer at the end: lunch.',
       ],
     },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Thursday night. The message to Femi.',
+    scenario: 'Thursday night. The message to Finn.',
     items: [
       {
         kind: 'mcq',

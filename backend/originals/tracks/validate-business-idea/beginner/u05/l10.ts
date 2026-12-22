@@ -14,17 +14,17 @@ const lesson: OriginalLesson = {
       title: 'Decision day',
       beats: [
         { speaker: 'miracle', text: 'Five weeks ago you had forty fire emojis and a food app. What do you have now?' },
-        { speaker: 'clinton', text: 'Fifty-four paid bags. Thirty customers, ten regulars. Two-thirds of the first twelve came back. 45% would be very disappointed without it. And one honest problem: I keep 500 francs a bag.' },
-        { speaker: 'david', text: 'And Mama Rose stops at 25 bags. I\'ve written down every franc in and out, by the way. We should talk about that.' },
+        { speaker: 'clinton', text: 'Fifty-four paid bags. Thirty customers, ten regulars. Two-thirds of the first twelve came back. 45% would be very disappointed without it. And one honest problem: I keep 500 dollars a bag.' },
+        { speaker: 'david', text: 'And Mama Rose stops at 25 bags. I\'ve written down every dollar in and out, by the way. We should talk about that.' },
         { speaker: 'miracle', text: 'Then the decision is yours. Go, change, or stop?' },
-        { speaker: 'narrator', text: 'Clinton looks at his board, then at the 350,000 FCFA app quote he never paid. "Go. With a second washer and a better price."' },
+        { speaker: 'narrator', text: 'Clinton looks at his board, then at the $3,500 app quote he never paid. "Go. With a second washer and a better price."' },
         { speaker: 'tey', text: 'That\'s validation: an idea turned into evidence, one cheap test at a time. Clinton\'s next problem is the price. That\'s the next course: How to Price a Product or Service.' },
       ],
       choice: {
         prompt: 'What would you decide for WashDay?',
         options: [
           { text: 'Go, and fix capacity and price next.', outcome: 'That\'s Clinton\'s call too. The demand evidence is strong; the open cards are capacity and price.', best: true },
-          { text: 'Stop: 500 FCFA a bag is too little.', outcome: 'The margin is a problem to test, not proof the idea fails. Customers clearly value it.' },
+          { text: 'Stop: $5 a bag is too little.', outcome: 'The margin is a problem to test, not proof the idea fails. Customers clearly value it.' },
           { text: 'Go big: build the app and advertise everywhere.', outcome: 'Capacity is 25 bags and the price is unproven. Scaling now would scale the problems.' },
         ],
       },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
           { text: '54 paid bags', group: 0 },
           { text: 'Mama Rose\'s 25-bag limit', group: 1 },
           { text: '8 of 12 came back', group: 0 },
-          { text: 'Only 500 FCFA kept per bag', group: 1 },
+          { text: 'Only $5 kept per bag', group: 1 },
           { text: '45% very disappointed', group: 0 },
         ],
       },
@@ -68,24 +68,24 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '54 bags at 1,500 FCFA each. How much did WashDay take in over three weekends, in FCFA?',
-        answers: ['81000', '81,000'],
+        prompt: '54 bags at $15 each. How much did WashDay take in over three weekends, in dollars?',
+        answers: ['810', '$810'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Of that 81,000 FCFA, Mama Rose received 1,000 per bag. How much did she get?',
+        prompt: 'Of that $810, Mama Rose received $10 per bag. How much did she get?',
         options: [
-          { text: '27,000 FCFA', why: 'That\'s what Clinton kept.' },
-          { text: '81,000 FCFA', why: 'That\'s the total.' },
-          { text: '54,000 FCFA' },
+          { text: '$270', why: 'That\'s what Clinton kept.' },
+          { text: '$810', why: 'That\'s the total.' },
+          { text: '$540' },
         ],
         answer: 2,
       },
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'Now that it\'s validated, should I order the 350,000 FCFA app?',
+        message: 'Now that it\'s validated, should I order the $3,500 app?',
         prompt: "Miracle's best reply?",
         options: [
           { text: 'Not yet. Your limits are washing and carrying, and an app fixes neither. Sort capacity and price first, then see what an app would really need to do.' },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
           'Next test 3: skip testing and spend my savings on ads.',
         ],
         bug: 3,
-        fix: 'Next test 3: track every franc in and out for a month.',
+        fix: 'Next test 3: track every dollar in and out for a month.',
         explanation: 'Spending big before fixing capacity and price repeats the week-one mistake.',
       },
       {
@@ -136,14 +136,14 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'The logo', why: 'Not on his list.' },
           { text: 'Finding the problem', why: 'That\'s validated.' },
-          { text: 'The price: he keeps only 500 FCFA a bag' },
+          { text: 'The price: he keeps only $5 a bag' },
         ],
         answer: 2,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much did the app quote Clinton never paid come to, in FCFA?',
-        answers: ['350000', '350,000'],
+        prompt: 'How much did the app quote Clinton never paid come to, in dollars?',
+        answers: ['3500', '3,500', '$3,500'],
         placeholder: 'A number',
       },
     ],
@@ -154,9 +154,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'What comes next',
-    summary: 'How to Price a Product or Service picks up Clinton\'s story: why 500 FCFA a bag isn\'t enough, and how to set a price customers accept and that pays him. Then Profit, Revenue and Cash Flow opens David\'s notebook.',
+    summary: 'How to Price a Product or Service picks up Clinton\'s story: why $5 a bag isn\'t enough, and how to set a price customers accept and that pays him. Then Profit, Revenue and Cash Flow opens David\'s notebook.',
   },
-  notes: 'Final challenge (fictional): 54 bags × 1,500 = 81,000 FCFA in; Mama Rose 54,000; Clinton 27,000; 30 customers, 10 regulars, 8 of 12 returned, 45% very disappointed; app quote 350,000 FCFA never paid. Decision: persevere, then capacity and price.',
+  notes: 'Final challenge (fictional): 54 bags × 1,500 = $810 in; Mama Rose 54,000; Clinton 27,000; 30 customers, 10 regulars, 8 of 12 returned, 45% very disappointed; app quote $3,500 never paid. Decision: persevere, then capacity and price.',
 };
 
 export default lesson;

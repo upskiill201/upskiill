@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Comments: notes for humans',
-  summary: 'Priya opens Femi\'s code to check a number and understands none of it. A comment would have taken him ten seconds. Here is how to leave notes in code.',
+  summary: 'Priya opens Finn\'s code to check a number and understands none of it. A comment would have taken him ten seconds. Here is how to leave notes in code.',
   minutes: 12,
   outcomes: ['Write one-line and multi-line comments', 'Explain why a comment helps', 'Switch a line off by turning it into a comment'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Priya is looking at a line in Femi\'s code: const x = 2700. "What\'s 2700?" Nobody knows. Not even Femi, three months later.',
+          tey: 'Priya is looking at a line in Finn\'s code: const x = 2700. "What\'s 2700?" Nobody knows. Not even Finn, three months later.',
           replies: ['Ouch', 'What should it say?'],
         },
         {
@@ -36,12 +36,12 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Comments are ignored',
       caption: 'Only one line here actually runs. Press Run and see which.',
-      code: '// The Session Booker: version 0.0\n/* Grace started this on a Thursday,\n   with a lot of help from Femi. */\nconsole.log("Sessions today: 3"); // 3 rooms booked\n',
+      code: '// The Session Booker: version 0.0\n/* Grace started this on a Thursday,\n   with a lot of help from Finn. */\nconsole.log("Sessions today: 3"); // 3 rooms booked\n',
       challenge: 'Put // at the start of the console.log line and run again. Nothing shows: the line is now a comment.',
     },
   ],
   apply: {
-    scenario: 'Making Femi\'s code readable.',
+    scenario: 'Making Finn\'s code readable.',
     items: [
       {
         kind: 'mcq',
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         message: 'Honestly, comments are for beginners. Good code explains itself.',
         options: [
           { text: 'Good code shows WHAT it does. It still can\'t show WHY: like why it\'s 15 minutes and not 10.' },
-          { text: 'You\'re right, I\'ll never write comments.', why: 'Priya couldn\'t read Femi\'s code without one. A short "why" saves everyone time.' },
+          { text: 'You\'re right, I\'ll never write comments.', why: 'Priya couldn\'t read Finn\'s code without one. A short "why" saves everyone time.' },
           { text: 'Then I\'ll comment every single line.', why: 'Too many comments are noise. Comment the reasons, not the obvious.' },
         ],
         answer: 0,

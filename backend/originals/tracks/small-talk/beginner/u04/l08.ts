@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Femi\'s networking advice to Ravi. Which tip is a myth?',
+        prompt: 'Finn\'s networking advice to Ravi. Which tip is a myth?',
         lines: [
           'Have a few real conversations, not loads of quick ones.',
           'Only talk to the most senior people; ignore everyone else.',

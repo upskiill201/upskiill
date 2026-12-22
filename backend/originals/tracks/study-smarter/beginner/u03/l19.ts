@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Your notes routine',
-  summary: "Kofi's notes week, start to finish. Tap each part to see which lesson it came from, and why it's there.",
+  summary: "Niko's notes week, start to finish. Tap each part to see which lesson it came from, and why it's there.",
   minutes: 12,
   outcomes: [
     'Put the whole chapter into one weekly routine',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: "Kofi's notes week. Tap each part.",
+      title: "Niko's notes week. Tap each part.",
       text: 'In class: Cornell layout, own words, question marks for anything unclear. Same evening: cue questions and a summary from memory, then ask the AI what is missing and add fixes in colour. Videos: pause every few minutes and write from memory. End of a topic: one-page sheet from a blank page, checked against the syllabus. Sunday: ten-minute tidy, index updated, two questions answered. Always: mark AI bits and check before sharing.',
       hotspots: [
         { phrase: 'Cornell layout, own words, question marks', note: 'Lessons 1, 6: process, don\'t transcribe; leave a question mark instead of copying what you don\'t get.' },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi builds his weekly routine.',
+    scenario: 'Niko builds his weekly routine.',
     items: [
       {
         kind: 'sortGroups',
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order a single topic\'s life in Kofi\'s routine.',
+        prompt: 'Order a single topic\'s life in Niko\'s routine.',
         lines: ['Notes in class, own words', 'Cues and summary that evening', 'AI check, fixes in colour', 'One-page sheet at the end of the topic'],
       },
       {
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request helps Kofi trim the routine?',
+        prompt: 'Which request helps Niko trim the routine?',
         options: [
           { text: 'Here is my notes routine and my subjects: [list]. Which steps matter most for each subject?' },
           { text: 'Do my notes routine for me.', why: 'It cannot do the thinking for him.' },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: 'This is too much. I can\'t do all of it every day.',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Then do none of it.', why: 'Part of it is far better than none.' },
           { text: 'Do it all, no excuses.', why: 'A routine you drop does not help.' },

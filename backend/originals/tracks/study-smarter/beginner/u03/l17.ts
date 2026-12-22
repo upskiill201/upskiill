@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi builds sheets for the mocks.',
+    scenario: 'Niko builds sheets for the mocks.',
     items: [
       {
         kind: 'orderLines',
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "Can't I just copy my notes onto one page in small writing?",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Yes, smaller writing fits more.', why: 'Still copying, just smaller.' },
           { text: "That's copying. Start from a blank page and memory. What you can't remember is exactly what to revise." },

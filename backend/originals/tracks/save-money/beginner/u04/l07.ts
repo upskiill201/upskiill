@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'How big should the fund be?',
-  summary: 'GH₵300 just covered a GH₵280 emergency. Too close. How big should an emergency fund really be? It depends on your life, and here\'s how to work out yours.',
+  summary: '$300 just covered a $280 emergency. Too close. How big should an emergency fund really be? It depends on your life, and here\'s how to work out yours.',
   minutes: 12,
   outcomes: [
     'Set an emergency fund target that fits your life',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Sizing your fund',
-      html: '<p>You\'ll often hear "three to six months of expenses". That\'s good advice for many working adults. For a student on an allowance, or someone just starting out, it can feel impossible, and impossible goals don\'t get started.</p><p><strong>Think in stages instead:</strong></p><ol><li><strong>Starter fund:</strong> enough for one typical surprise. For Kofi: a clinic visit or phone repair, GH₵300 to GH₵400.</li><li><strong>One month of essentials:</strong> rent or hostel, food, transport, data, medicine. For Kofi, about GH₵900.</li><li><strong>Three months or more:</strong> for people whose income could stop: a job, a business, a contract.</li></ol><p><strong>What makes your target bigger:</strong></p><ul><li><strong>Irregular income</strong> (freelancing, trading, commission): more months.</li><li><strong>People who depend on you</strong>: more months.</li><li><strong>No family or friends who could help in a crisis</strong>: more.</li><li><strong>Old equipment you rely on</strong>: more, or a sinking fund for replacing it.</li></ul><p><strong>What makes it smaller:</strong> steady income, health cover, a family safety net.</p><p><strong>Kofi\'s decision:</strong> refill to GH₵300 now (stage 1). After the laptop, grow it to GH₵400, then slowly toward one month (stage 2) over next year.</p><p><strong>When is it big enough?</strong> When the most likely emergencies in your life wouldn\'t make you borrow. After that, extra money can go to goals.</p>',
+      html: '<p>You\'ll often hear "three to six months of expenses". That\'s good advice for many working adults. For a student on an allowance, or someone just starting out, it can feel impossible, and impossible goals don\'t get started.</p><p><strong>Think in stages instead:</strong></p><ol><li><strong>Starter fund:</strong> enough for one typical surprise. For Niko: a clinic visit or phone repair, $300 to $400.</li><li><strong>One month of essentials:</strong> rent or hostel, food, transport, data, medicine. For Niko, about $900.</li><li><strong>Three months or more:</strong> for people whose income could stop: a job, a business, a contract.</li></ol><p><strong>What makes your target bigger:</strong></p><ul><li><strong>Irregular income</strong> (freelancing, trading, commission): more months.</li><li><strong>People who depend on you</strong>: more months.</li><li><strong>No family or friends who could help in a crisis</strong>: more.</li><li><strong>Old equipment you rely on</strong>: more, or a sinking fund for replacing it.</li></ul><p><strong>What makes it smaller:</strong> steady income, health cover, a family safety net.</p><p><strong>Niko\'s decision:</strong> refill to $300 now (stage 1). After the laptop, grow it to $400, then slowly toward one month (stage 2) over next year.</p><p><strong>When is it big enough?</strong> When the most likely emergencies in your life wouldn\'t make you borrow. After that, extra money can go to goals.</p>',
     },
     {
       kind: 'check',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Sizing Kofi\'s fund.',
+    scenario: 'Sizing Niko\'s fund.',
     items: [
       {
         kind: 'orderLines',
@@ -51,8 +51,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s essentials are about GH₵900 a month. What would three months be?',
-        answers: ['2700', '2,700', 'GH₵2,700', 'GH₵2700'],
+        prompt: 'Niko\'s essentials are about $900 a month. What would three months be?',
+        answers: ['2700', '2,700', '$2,700', '$2700'],
         placeholder: 'A number',
       },
       {
@@ -68,12 +68,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'GH₵300 barely covered malaria. Should I stop the laptop and build the fund to GH₵900 first?',
+        message: '$300 barely covered malaria. Should I stop the laptop and build the fund to $900 first?',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Yes, pause the laptop.', why: 'The laptop has a deadline. The fund can grow in stages.' },
-          { text: 'GH₵300 is plenty forever.', why: 'It just barely covered one emergency.' },
-          { text: 'Refill to GH₵300 now, keep the laptop on track, and grow the fund after the laptop. Stages.' },
+          { text: '$300 is plenty forever.', why: 'It just barely covered one emergency.' },
+          { text: 'Refill to $300 now, keep the laptop on track, and grow the fund after the laptop. Stages.' },
         ],
         answer: 2,
       },
@@ -107,13 +107,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s next target is GH₵400. Saving GH₵25 a week, how many weeks from GH₵300?',
+        prompt: 'Niko\'s next target is $400. Saving $25 a week, how many weeks from $300?',
         answers: ['4', 'four', '4 weeks'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi relies on an old phone too. What\'s the best extra step?',
+        prompt: 'Niko relies on an old phone too. What\'s the best extra step?',
         options: [
           { text: 'Keep the phone and laptop sinking fund going after the laptop' },
           { text: 'Ignore it', why: 'Predictable replacements deserve their own fund.' },
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Where to keep it',
     summary: 'An emergency fund should be safe and reachable within a day: a separate savings account or wallet, not under a mattress (theft, fire) and not in anything that can lose value or lock your money. Earning a little interest is a bonus, not the point.',
   },
-  notes: 'Emergency fund sizing guidance (3–6 months) is common across consumer finance bodies; staged approach for low incomes. Kofi essentials ~900 (from Budgeting). Next target 400 (from L03 deepen).',
+  notes: 'Emergency fund sizing guidance (3–6 months) is common across consumer finance bodies; staged approach for low incomes. Niko essentials ~900 (from Budgeting). Next target 400 (from L03 deepen).',
 };
 
 export default lesson;

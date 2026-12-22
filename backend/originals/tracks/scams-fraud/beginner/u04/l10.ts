@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 4 · Lesson 10. Unit Challenge: scams aimed at young people. Cliffhanger: Jayden's account hacked. */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Challenge: Femi\'s little brother',
-  summary: 'Femi\'s brother Tobi, 19, has a "remote finance assistant" job offer and a cheap phone deal on a marketplace. Use everything from Chapter 4. Then Jayden\'s Instagram is hacked, and it\'s messaging all his followers about crypto.',
+  title: 'Challenge: Finn\'s little brother',
+  summary: 'Finn\'s brother Toby, 19, has a "remote finance assistant" job offer and a cheap phone deal on a marketplace. Use everything from Chapter 4. Then Jayden\'s Instagram is hacked, and it\'s messaging all his followers about crypto.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Protect someone else from youth-targeted scams', 'Spot muling disguised as a job'],
@@ -13,16 +13,16 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Saturday',
       beats: [
-        { speaker: 'femi', text: 'Tobi\'s got a "remote finance assistant" job. He receives client payments and forwards them, keeps 10%. And he\'s buying a phone off a marketplace for half price.' },
+        { speaker: 'femi', text: 'Toby\'s got a "remote finance assistant" job. He receives client payments and forwards them, keeps 10%. And he\'s buying a phone off a marketplace for half price.' },
         { speaker: 'grace', text: 'Get him on a video call. Now.' },
         { speaker: 'narrator', text: 'That evening, Jayden\'s phone pings non-stop. His friends: "Bro why are you posting crypto stuff?" "Did you DM me about an investment??"' },
         { speaker: 'jayden', text: 'Mum. I can\'t log in. Someone\'s in my account and they\'re messaging everyone.' },
-        { speaker: 'tey', text: 'That\'s Chapter 4: muling, fake jobs, task scams, shopping and ticket scams, fake credit alerts, and talking to young people. The final chapter: protect, report and recover. First, Tobi.' },
+        { speaker: 'tey', text: 'That\'s Chapter 4: muling, fake jobs, task scams, shopping and ticket scams, fake credit alerts, and talking to young people. The final chapter: protect, report and recover. First, Toby.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter 4 challenge: Tobi, 19, Manchester. Job: "remote finance assistant" — receive "client payments" into his own account, forward them, keep 10%. Also: a new phone for £350 (normally £800) from a marketplace seller, "bank transfer only".',
+    scenario: 'Chapter 4 challenge: Toby, 19, Manchester. Job: "remote finance assistant" — receive "client payments" into his own account, forward them, keep 10%. Also: a new phone for $350 (normally $800) from a marketplace seller, "bank transfer only".',
     items: [
       {
         kind: 'mcq',
@@ -36,25 +36,25 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Red flags in Tobi\'s two offers.',
+        prompt: 'Red flags in Toby\'s two offers.',
         groups: ['Red flag', 'Not a red flag'],
         items: [
           { text: 'Forward payments, keep 10%', group: 0 },
-          { text: '£350 for an £800 phone', group: 0 },
+          { text: '$350 for an $800 phone', group: 0 },
           { text: '"Bank transfer only"', group: 0 },
           { text: 'A job with an interview at a real office', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Tobi forwarded £2,000 and kept 10%, how much would he keep?',
-        answers: ['200', '£200'],
+        prompt: 'If Toby forwarded $2,000 and kept 10%, how much would he keep?',
+        answers: ['200', '$200'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'femi',
-        message: 'Tobi says the company has a website and a LinkedIn page.',
+        message: 'Toby says the company has a website and a LinkedIn page.',
         prompt: 'Grace\'s best reply?',
         options: [
           { text: 'Then it\'s legit.', why: 'Websites can be faked.' },
@@ -74,14 +74,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'What Grace tells Tobi.',
+        prompt: 'What Grace tells Toby.',
         template: 'Real jobs don\'t move money through your [[1]] account. Real sellers don\'t insist on bank [[2]].',
         blanks: [['personal', 'own'], ['transfer']],
         distractors: ['savings', 'cards'],
       },
       {
         kind: 'findBug',
-        prompt: 'Tobi\'s plan. Which line is still dangerous?',
+        prompt: 'Toby\'s plan. Which line is still dangerous?',
         lines: [
           'Turn down the "finance assistant" job.',
           'Don\'t buy the phone by bank transfer.',
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Tobi\'s steps.',
+        prompt: 'Order Toby\'s steps.',
         lines: ['Turn down the job', 'Screenshot the messages', 'Block and report the recruiter', 'Buy phones only from protected sellers'],
       },
       {
@@ -108,8 +108,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The phone is normally £800 and offered at £350. How much "discount" is that, in pounds?',
-        answers: ['450', '£450'],
+        prompt: 'The phone is normally $800 and offered at $350. How much "discount" is that, in dollars?',
+        answers: ['450', '$450'],
         placeholder: 'A number',
       },
       {
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     prompt: 'If one of your accounts was hacked tonight, do you know the first three things you\'d do?',
     starters: ['First...', 'Then...', 'Then...'],
   },
-  notes: 'Chapter 4 challenge. Femi per CAST; Tobi narrated. 10% of 2,000 = 200. Cliffhanger: Jayden\'s Instagram hacked → Ch5 protect, report, recover.',
+  notes: 'Chapter 4 challenge. Finn per CAST; Tobi narrated. 10% of 2,000 = 200. Cliffhanger: Jayden\'s Instagram hacked → Ch5 protect, report, recover.',
 };
 
 export default lesson;

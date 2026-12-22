@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'story',
-      title: 'Femi\'s padlock',
+      title: 'Finn\'s padlock',
       beats: [
         { speaker: 'femi', text: 'But the fake parcel site had the padlock. I checked!' },
         { speaker: 'grace', text: 'The padlock means nobody can listen in. It doesn\'t mean you\'re talking to the right person.' },
@@ -161,7 +161,7 @@ const lesson: OriginalLesson = {
     title: 'Authenticator apps and passkeys',
     summary: 'Codes from an authenticator app, or passkeys, are generally harder to steal than text-message codes. Any form of two-step check is far better than none.',
   },
-  notes: 'NCSC guidance on 2SV, padlock/HTTPS meaning. Femi, Jayden per CAST.',
+  notes: 'NCSC guidance on 2SV, padlock/HTTPS meaning. Finn, Jayden per CAST.',
 };
 
 export default lesson;

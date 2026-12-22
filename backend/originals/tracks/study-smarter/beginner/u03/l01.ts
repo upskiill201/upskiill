@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 1 — opens the chapter. Why copying notes doesn't stick; Kofi and Efua agree to swap methods. */
+/** Chapter 3 · Lesson 1 — opens the chapter. Why copying notes doesn't stick; Niko and Emma agree to swap methods. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: "Why copying notes doesn't stick",
-  summary: "Kofi has 40 pages of copied notes and remembers almost none of it. Efua has 12 pages and remembers everything. The difference is what happens in your head while you write.",
+  summary: "Niko has 40 pages of copied notes and remembers almost none of it. Emma has 12 pages and remembers everything. The difference is what happens in your head while you write.",
   minutes: 12,
   outcomes: [
     'Explain why copying word for word is weak note-taking',
@@ -16,9 +16,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thirty-three weeks to go',
       beats: [
-        { speaker: 'narrator', text: "Monday. Mrs Asante announces the first mock exams, five weeks away. Every subject. Kofi opens his Biology folder to start revising." },
+        { speaker: 'narrator', text: "Monday. Mrs Keller announces the first mock exams, five weeks away. Every subject. Niko opens his Biology folder to start revising." },
         { speaker: 'narrator', text: "Forty pages. Neat. Every word of every slide, copied exactly. He reads page one. He doesn't remember writing it." },
-        { speaker: 'narrator', text: "At lunch, Efua's Biology notes are going round the class like a famous album. Twelve pages, full of arrows, questions in the margins, and her own little diagrams." },
+        { speaker: 'narrator', text: "At lunch, Emma's Biology notes are going round the class like a famous album. Twelve pages, full of arrows, questions in the margins, and her own little diagrams." },
         { speaker: 'kofi', text: "How is yours a third of the length, and you remember more?" },
         { speaker: 'efua', text: "Because I don't write what the teacher says. I write what I understood. If I can't put it in my own words, I put a question mark and ask later." },
         { speaker: 'efua', text: "Deal: I'll show you my method. You show me how you made the AI quiz you on moles. Everyone's talking about your test score." },
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Copied vs processed',
       before: { label: 'Copied', text: '"Osmosis is the net movement of water molecules from a region of higher water potential to a region of lower water potential through a partially permeable membrane."' },
-      after: { label: "Efua's version", text: 'Osmosis = water moving across a membrane, from where there\'s more water (dilute) to less water (concentrated). Like water "evening things out". ? Why only water and not the sugar?' },
+      after: { label: "Emma's version", text: 'Osmosis = water moving across a membrane, from where there\'s more water (dilute) to less water (concentrated). Like water "evening things out". ? Why only water and not the sugar?' },
       notes: ['Her own words.', 'An image to remember it by.', 'A question for what she doesn\'t get yet.'],
     },
     {
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi looks hard at his 40 pages.',
+    scenario: 'Niko looks hard at his 40 pages.',
     items: [
       {
         kind: 'sortGroups',
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does Efua do when she can\'t put something in her own words?',
+        prompt: 'What does Emma do when she can\'t put something in her own words?',
         options: [
           { text: 'Copies it exactly', why: 'That is what she avoids.' },
           { text: 'Skips it forever', why: 'She marks it to come back to.' },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: "Efua's rule: write what you ..., not what the teacher says (one word)",
+        prompt: "Emma's rule: write what you ..., not what the teacher says (one word)",
         answers: ['understood', 'understand'],
         placeholder: 'One word',
       },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'My notes are amazing, I copy every slide. 60 pages for Physics.',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Wow, 60 pages, you must know everything.', why: 'Pages copied is not knowledge.' },
           { text: "That was me last week. Test yourself on page 1 without looking. If you can't, the copying didn't stick." },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which of Kofi's habits makes his notes weak?",
+        prompt: "Which of Niko's habits makes his notes weak?",
         lines: ['He writes in class every lesson.', 'He copies the slides word for word.', 'He keeps notes in one folder per subject.'],
         bug: 1,
         fix: 'He writes what he understood, in his own words.',
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: "Match each part of Efua's notes to what it does.",
+        prompt: "Match each part of Emma's notes to what it does.",
         pairs: [
           ['Her own words', 'Makes her think about meaning'],
           ['A little diagram', 'A second way to remember'],
@@ -118,13 +118,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: "Build Efua's line.",
+        prompt: "Build Emma's line.",
         tiles: ['I', 'write', 'what', 'I', 'understood'],
         distractors: ['copied', 'heard'],
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi\'s 40 pages: what should he do first?',
+        prompt: 'Niko\'s 40 pages: what should he do first?',
         options: [
           { text: 'Test himself on them to see what actually stuck' },
           { text: 'Copy them out again, neater', why: 'More copying.' },

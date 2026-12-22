@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'The kitchen, 12:40',
-      text: 'By the window, Priya eats alone with headphones in, eyes on her laptop. At the table, a designer looks up, smiles and moves her bag off the chair next to her. By the kettle, Femi is turned towards Grace, making eye contact. Near the door, a developer gives one-word answers and keeps glancing at the clock.',
+      text: 'By the window, Priya eats alone with headphones in, eyes on her laptop. At the table, a designer looks up, smiles and moves her bag off the chair next to her. By the kettle, Finn is turned towards Grace, making eye contact. Near the door, a developer gives one-word answers and keeps glancing at the clock.',
       hotspots: [
         { phrase: 'headphones in', note: 'Headphones, eyes on a screen: "I\'m focused right now." A nod or a smile is fine. A long chat probably isn\'t welcome at this moment.' },
         { phrase: 'smiles', note: 'A smile when you come in is an open door.' },

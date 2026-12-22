@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: "Find the gap: what don't I know?",
-  summary: "Stoichiometry. Kofi is lost five minutes into the lesson. The problem isn't today's topic. It's two older ones hiding underneath.",
+  summary: "Stoichiometry. Niko is lost five minutes into the lesson. The problem isn't today's topic. It's two older ones hiding underneath.",
   minutes: 12,
   outcomes: [
     'Ask the AI what a topic is built on',
@@ -16,14 +16,14 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thirty-six weeks to go',
       beats: [
-        { speaker: 'narrator', text: 'Tuesday. Kofi is still enjoying his moles result. Mrs Asante writes a new word on the board: STOICHIOMETRY.' },
+        { speaker: 'narrator', text: 'Tuesday. Niko is still enjoying his moles result. Mrs Keller writes a new word on the board: STOICHIOMETRY.' },
         { speaker: 'asante', text: "Using a balanced equation to work out how much product you get. You'll need it in every Chemistry paper from now on." },
-        { speaker: 'narrator', text: 'She writes 2H₂ + O₂ → 2H₂O and starts calculating. Five minutes in, Kofi is lost. Not a little lost. Completely.' },
+        { speaker: 'narrator', text: 'She writes 2H₂ + O₂ → 2H₂O and starts calculating. Five minutes in, Niko is lost. Not a little lost. Completely.' },
         { speaker: 'narrator', text: 'That night he asks the AI to explain stoichiometry at his level. It does. He still doesn\'t get it.' },
         { speaker: 'tey', text: "Here's something nobody tells you. When a new topic makes no sense at all, the gap usually isn't in the new topic. It's in something older that the new topic is built on." },
       ],
       choice: {
-        prompt: 'What should Kofi ask the AI?',
+        prompt: 'What should Niko ask the AI?',
         options: [
           {
             text: '"What do I need to understand BEFORE stoichiometry? List the building blocks, then quiz me with one question on each, one at a time."',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>Most school topics are built in layers. Stoichiometry sits on top of three older ideas:</p><ul><li><strong>Moles</strong> (Chapter 1: Kofi has these).</li><li><strong>Molar mass</strong> (also done).</li><li><strong>Balanced equations</strong>, especially what the big numbers in front mean (Kofi\'s gap).</li></ul><p>If one layer is missing, everything above it wobbles. AI is very good at listing the building blocks of a topic. Then you <strong>test yourself</strong> on each one, rather than just asking whether you know them. You\'ll often find the real gap is smaller and older than you thought.</p>',
+      html: '<p>Most school topics are built in layers. Stoichiometry sits on top of three older ideas:</p><ul><li><strong>Moles</strong> (Chapter 1: Niko has these).</li><li><strong>Molar mass</strong> (also done).</li><li><strong>Balanced equations</strong>, especially what the big numbers in front mean (Niko\'s gap).</li></ul><p>If one layer is missing, everything above it wobbles. AI is very good at listing the building blocks of a topic. Then you <strong>test yourself</strong> on each one, rather than just asking whether you know them. You\'ll often find the real gap is smaller and older than you thought.</p>',
     },
     {
       kind: 'callout',
@@ -52,13 +52,13 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: "Why didn't Kofi understand stoichiometry?",
-      options: ['It is too hard for him', 'An older topic underneath (balancing equations) had a gap', 'Mrs Asante explained it badly'],
+      question: "Why didn't Niko understand stoichiometry?",
+      options: ['It is too hard for him', 'An older topic underneath (balancing equations) had a gap', 'Mrs Keller explained it badly'],
       answer: 1,
     },
   ],
   apply: {
-    scenario: 'Kofi hunts for the gap under stoichiometry.',
+    scenario: 'Niko hunts for the gap under stoichiometry.',
     items: [
       {
         kind: 'mcq',
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: "I'm totally lost on electromagnetism. I've watched three videos on it.",
-        prompt: 'What should Kofi suggest?',
+        prompt: 'What should Niko suggest?',
         options: [
           { text: 'Watch a fourth video.', why: 'Same topic, same gap underneath.' },
           { text: "Ask the AI what electromagnetism is built on, then quiz yourself on each part. The gap's probably underneath." },

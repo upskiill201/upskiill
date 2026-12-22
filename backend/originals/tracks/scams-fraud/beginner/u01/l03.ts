@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Hot and cold',
-      html: '<p>On the ward, Grace had protocols for emergencies: checklists, second checks, "stop and confirm the patient\'s name". They existed because even brilliant nurses make mistakes when rushed, tired or frightened.</p><p>Psychologists sometimes describe two states:</p><ul><li><strong>Cold thinking:</strong> calm, slow, careful. You check details, notice odd things, ask questions.</li><li><strong>Hot thinking:</strong> fast and driven by emotion: fear, love, excitement, panic. You act first and think later.</li></ul><p>Scams are designed to move you from cold to hot, fast. Urgency, authority, emotion and secrecy all push you there. In the hot state, being clever doesn\'t help much, because you\'re not using the careful part of your thinking at all.</p><p><strong>That\'s why scam victims include doctors, lawyers, accountants and engineers.</strong> Research and police reports consistently show fraud victims come from every age, income and education level. The ones who are caught out usually weren\'t foolish; they were busy, kind, worried or excited at the wrong moment.</p><p><strong>How big is it?</strong> In the UK, the banking industry body UK Finance reported that over £1 billion was stolen through fraud in 2023, and fraud is one of the most common crimes people experience. Most of it never makes the news.</p><p><strong>The fix isn\'t being cleverer.</strong> It\'s having a protocol, like Grace\'s ward checklists: a habit that forces a pause and a second check before any money moves.</p>',
+      html: '<p>On the ward, Grace had protocols for emergencies: checklists, second checks, "stop and confirm the patient\'s name". They existed because even brilliant nurses make mistakes when rushed, tired or frightened.</p><p>Psychologists sometimes describe two states:</p><ul><li><strong>Cold thinking:</strong> calm, slow, careful. You check details, notice odd things, ask questions.</li><li><strong>Hot thinking:</strong> fast and driven by emotion: fear, love, excitement, panic. You act first and think later.</li></ul><p>Scams are designed to move you from cold to hot, fast. Urgency, authority, emotion and secrecy all push you there. In the hot state, being clever doesn\'t help much, because you\'re not using the careful part of your thinking at all.</p><p><strong>That\'s why scam victims include doctors, lawyers, accountants and engineers.</strong> Research and police reports consistently show fraud victims come from every age, income and education level. The ones who are caught out usually weren\'t foolish; they were busy, kind, worried or excited at the wrong moment.</p><p><strong>How big is it?</strong> In the UK, the banking industry body UK Finance reported that over $1 billion was stolen through fraud in 2023, and fraud is one of the most common crimes people experience. Most of it never makes the news.</p><p><strong>The fix isn\'t being cleverer.</strong> It\'s having a protocol, like Grace\'s ward checklists: a habit that forces a pause and a second check before any money moves.</p>',
     },
     {
       kind: 'check',
@@ -98,9 +98,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Roughly how much did UK Finance report was stolen through fraud in the UK in 2023?',
         options: [
-          { text: 'About £1,000', why: 'Far more.' },
+          { text: 'About $1,000', why: 'Far more.' },
           { text: 'Nothing; fraud is rare', why: 'It\'s very common.' },
-          { text: 'Over £1 billion' },
+          { text: 'Over $1 billion' },
         ],
         answer: 2,
       },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'Fraud is under-reported',
     summary: 'Many victims never report fraud, often out of embarrassment. That means official figures are likely to underestimate it. Talking openly, as Grace does, makes it easier for others to speak up.',
   },
-  notes: 'UK Finance Annual Fraud Report 2024: £1.17bn stolen through fraud in 2023 (stated as "over £1 billion"). Hot/cold states: Loewenstein hot-cold empathy gap, simplified. Priya per CAST.',
+  notes: 'UK Finance Annual Fraud Report 2024: 1.17bn pounds stolen through fraud in 2023 (stated as "over $1 billion"). Hot/cold states: Loewenstein hot-cold empathy gap, simplified. Priya per CAST.',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"I need an app"',
-  summary: 'Clinton has a quote from a developer: 350,000 FCFA and six weeks for a WashDay app. Miracle has a cheaper plan: one WhatsApp post, Mama Rose, a borrowed bicycle and one weekend.',
+  summary: 'Clinton has a quote from a developer: $3,500 and six weeks for a WashDay app. Miracle has a cheaper plan: one WhatsApp post, Mama Rose, a borrowed bicycle and one weekend.',
   minutes: 11,
   outcomes: [
     'See why building first is the expensive way to test',
@@ -16,17 +16,17 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Six weeks or one weekend',
       beats: [
-        { speaker: 'clinton', text: 'A developer quoted 350,000 FCFA and six weeks for a WashDay app: booking, payments, tracking. Then we launch!' },
+        { speaker: 'clinton', text: 'A developer quoted $3,500 and six weeks for a WashDay app: booking, payments, tracking. Then we launch!' },
         { speaker: 'miracle', text: 'And if nobody books? You\'ve spent six weeks and most of your savings learning that.' },
         { speaker: 'clinton', text: 'So what do I do instead?' },
-        { speaker: 'miracle', text: 'Test the riskiest card, "they\'ll pay me for pickup", this weekend. Post the offer in the hostel WhatsApp groups. Take payment on Mobile Money. Ask Mama Rose to wash. Borrow a bicycle. Do the rest by hand.' },
-        { speaker: 'narrator', text: 'Mama Rose agrees to wash WashDay bags on Saturday for 1,000 FCFA each: "If you carry them up that hill, child, you can have them." Clinton\'s cousin lends him a bicycle.' },
+        { speaker: 'miracle', text: 'Test the riskiest card, "they\'ll pay me for pickup", this weekend. Post the offer in the hostel WhatsApp groups. Take payment by phone. Ask Mama Rose to wash. Borrow a bicycle. Do the rest by hand.' },
+        { speaker: 'narrator', text: 'Mama Rose agrees to wash WashDay bags on Saturday for $10 each: "If you carry them up that hill, child, you can have them." Clinton\'s cousin lends him a bicycle.' },
         { speaker: 'tey', text: 'That\'s the idea of this chapter: before you build anything, find the cheapest way to see if people will actually pay. Often that\'s you, doing it by hand.' },
       ],
       choice: {
         prompt: 'What should Clinton do with the developer\'s quote?',
         options: [
-          { text: 'Keep it for later, and test by hand this weekend first.', outcome: 'Right. If the test works, he\'ll know exactly what the app needs to do. If it fails, he\'s saved 350,000 FCFA.', best: true },
+          { text: 'Keep it for later, and test by hand this weekend first.', outcome: 'Right. If the test works, he\'ll know exactly what the app needs to do. If it fails, he\'s saved $3,500.', best: true },
           { text: 'Accept it: a real business needs an app.', outcome: 'A real business needs customers first. The app can come once people pay.' },
           { text: 'Ask for a cheaper developer.', outcome: 'Cheaper building is still building before testing.' },
         ],
@@ -58,13 +58,13 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'A WhatsApp post in hostel groups', group: 0 },
           { text: 'A booking app with tracking', group: 1 },
-          { text: 'Payment by Mobile Money', group: 0 },
+          { text: 'Payment by phone', group: 0 },
           { text: 'A custom payment system', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The developer quoted 350,000 FCFA. Mama Rose washes a bag for 1,000 FCFA. How many bags could she wash for the cost of the app?',
+        prompt: 'The developer quoted $3,500. Mama Rose washes a bag for $10. How many bags could she wash for the cost of the app?',
         answers: ['350'],
         placeholder: 'A number',
       },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Washing', 'Mama Rose'],
           ['Bicycle', 'Clinton\'s cousin'],
-          ['Payments', 'Mobile Money'],
+          ['Payments', 'Mobile payment'],
           ['Finding customers', 'Hostel WhatsApp groups'],
         ],
       },
@@ -93,16 +93,16 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Mama Rose\'s deal.',
-        template: 'She washes each bag for [[1]] FCFA if Clinton [[2]] them up the hill.',
-        blanks: [['1,000', '1000'], ['carries']],
-        distractors: ['2,400', 'washes'],
+        template: 'She washes each bag for [[1]] dollars if Clinton [[2]] them up the hill.',
+        blanks: [['10', '$10'], ['carries']],
+        distractors: ['24', 'washes'],
       },
       {
         kind: 'mcq',
         prompt: 'Which risk does building the app first take?',
         options: [
           { text: 'None, apps always work', why: 'Apps nobody uses are very common.' },
-          { text: 'Spending six weeks and 350,000 FCFA before knowing anyone will pay' },
+          { text: 'Spending six weeks and $3,500 before knowing anyone will pay' },
           { text: 'Getting too many customers', why: 'Not the risk here.' },
         ],
         answer: 1,
@@ -110,14 +110,14 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order Clinton\'s weekend plan.',
-        lines: ['Post the offer in hostel groups', 'Take payments on Mobile Money', 'Collect bags on Saturday morning', 'Mama Rose washes', 'Return bags on Sunday evening'],
+        lines: ['Post the offer in hostel groups', 'Take payments by phone', 'Collect bags on Saturday morning', 'Mama Rose washes', 'Return bags on Sunday evening'],
       },
       {
         kind: 'findBug',
         prompt: 'Which line in Clinton\'s plan goes back to building first?',
         lines: [
           'Post the offer this week.',
-          'Use Mobile Money for payments.',
+          'Use mobile payment for payments.',
           'Pay the developer a deposit, just in case.',
           'Collect and return the bags by hand.',
         ],
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
     title: 'Do things that don\'t scale',
     summary: 'A well-known startup saying: early on, do things by hand that couldn\'t possibly work at large size. It\'s how you learn what customers really need before you automate anything.',
   },
-  notes: 'Fictional: developer quote 350,000 FCFA / six weeks; Mama Rose washes WashDay bags at 1,000 FCFA each. "Do things that don\'t scale": Paul Graham essay (2013).',
+  notes: 'Fictional: developer quote $3,500 / six weeks; Mama Rose washes WashDay bags at $10 each. "Do things that don\'t scale": Paul Graham essay (2013).',
 };
 
 export default lesson;

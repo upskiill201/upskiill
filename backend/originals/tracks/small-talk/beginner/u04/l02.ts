@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Walking into a room',
-  summary: 'Femi has been to a hundred events. Grace asks him what he does in the first sixty seconds. His answer is so simple it\'s almost annoying.',
+  summary: 'Finn has been to a hundred events. Grace asks him what he does in the first sixty seconds. His answer is so simple it\'s almost annoying.',
   minutes: 12,
   outcomes: [
     'Use the first sixty seconds of an event well',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'steps',
-      title: 'Femi\'s first sixty seconds',
+      title: 'Finn\'s first sixty seconds',
       steps: [
         {
           title: 'Pause at the door',
@@ -49,11 +49,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Femi\'s event masterclass.',
+    scenario: 'Finn\'s event masterclass.',
     items: [
       {
         kind: 'orderLines',
-        prompt: 'Put Femi\'s first minute in order.',
+        prompt: 'Put Finn\'s first minute in order.',
         lines: ['Pause at the door for three seconds', 'Scan for easy starts', 'Pick your first person or group', 'Go back to your home base between chats'],
       },
       {
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Femi\'s queue opener.',
+        prompt: 'Finn\'s queue opener.',
         template: 'What are you [[1]]? Is the [[2]] here any good?',
         blanks: [['having', 'getting'], ['food', 'wine', 'coffee']],
         distractors: ['earning', 'phone'],

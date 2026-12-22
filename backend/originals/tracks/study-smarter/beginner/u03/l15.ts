@@ -31,11 +31,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi missed a lesson on enzymes. Which first request is best?',
+        prompt: 'Niko missed a lesson on enzymes. Which first request is best?',
         options: [
           { text: 'Write the enzyme notes I missed.', why: 'Find the gap, then fill it himself.' },
           { text: '[syllabus lines + my notes] Which syllabus lines do my notes not cover?' },
-          { text: "Summarise Efua's notes.", why: 'Not his learning.' },
+          { text: "Summarise Emma's notes.", why: 'Not his learning.' },
         ],
         answer: 1,
       },
@@ -52,10 +52,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'sortGroups',
         prompt: 'Which source mark?',
-        groups: ['T (textbook)', 'E (Efua)', 'AI'],
+        groups: ['T (textbook)', 'E (Emma)', 'AI'],
         items: [
           { text: 'From page 112', group: 0 },
-          { text: '"Mrs Asante always asks this"', group: 1 },
+          { text: '"Mrs Keller always asks this"', group: 1 },
           { text: 'An analogy from the chat', group: 2 },
         ],
       },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: 'I paused the video 5 times and wrote notes each time. But I rewound and copied the screen each time.',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Perfect.', why: 'Rewinding to copy is copying.' },
           { text: 'Stop pausing.', why: 'Pausing is good. Copying at the pause is the problem.' },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The AI gave Kofi a literature quote with no page number. What should he do?',
+        prompt: 'The AI gave Niko a literature quote with no page number. What should he do?',
         options: [
           { text: 'Use it in his essay', why: 'It may be misquoted or invented.' },
           { text: 'Find it in his own copy of the book, or leave it out' },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which of Kofi\'s notes should he double-check first before the mocks?',
+        prompt: 'Which of Niko\'s notes should he double-check first before the mocks?',
         options: [
           { text: 'The bits from the textbook', why: 'Worth checking, but the AI bits are most likely to be off.' },
           { text: 'None, they are all fine', why: 'Checking the AI-marked bits is cheap insurance.' },

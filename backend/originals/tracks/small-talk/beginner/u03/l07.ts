@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Small talk around the world: watch and match',
-  summary: 'Femi greets his auntie on the phone for a full two minutes before saying why he called. Arjun skips straight to work. Tomasz finds "How are you?" baffling. Who\'s doing it right?',
+  summary: 'Finn greets his auntie on the phone for a full two minutes before saying why he called. Arjun skips straight to work. Tomasz finds "How are you?" baffling. Who\'s doing it right?',
   minutes: 11,
   outcomes: [
     'Know that small-talk norms differ between cultures, families and people',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'myth',
       statements: [
-        { text: 'In many cultures, greetings are longer and include asking after family and health before getting to business.', isFact: true, explain: 'In many places, including much of West and East Africa, a proper greeting takes time and skipping it can seem cold. Femi\'s two-minute greeting to his auntie is good manners, not delay.' },
+        { text: 'In many cultures, greetings are longer and include asking after family and health before getting to business.', isFact: true, explain: 'In many places, including much of West and East Africa, a proper greeting takes time and skipping it can seem cold. Finn\'s two-minute greeting to his auntie is good manners, not delay.' },
         { text: '"How are you?" always expects a detailed answer.', isFact: false, explain: 'In the UK and US it\'s often just a greeting; "Good, thanks, you?" is the expected reply. In other places it\'s a real question. Tomasz says in Poland he\'d give an honest answer, which surprised his English colleagues.' },
         { text: 'Everyone from the same country does small talk the same way.', isFact: false, explain: 'Families, regions, industries and personalities differ hugely. Use culture as a gentle clue, never a rule.' },
         { text: 'How comfortable people are with silence varies between cultures and people.', isFact: true, explain: 'Some people find a pause relaxing; others rush to fill it. Neither is wrong.' },
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Femi spends two minutes greeting his auntie before saying why he called. Why?',
+        prompt: 'Finn spends two minutes greeting his auntie before saying why he called. Why?',
         options: [
           { text: 'In many cultures a proper greeting comes first, and skipping it can seem cold' },
           { text: 'He\'s wasting time', why: 'In his family\'s culture, it\'s good manners.' },

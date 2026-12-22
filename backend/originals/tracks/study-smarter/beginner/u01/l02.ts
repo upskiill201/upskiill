@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi is working out what his new study partner is actually for.',
+    scenario: 'Niko is working out what his new study partner is actually for.',
     items: [
       {
         kind: 'sortGroups',
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why can\'t the AI know what Mrs Asante will put in the test?',
+        prompt: 'Why can\'t the AI know what Mrs Keller will put in the test?',
         options: [
           { text: "It wasn't in her lessons, and nobody told it", why: 'Close, but the point is it never sees your class at all.' },
           { text: "It can't see your class, your syllabus or your teacher unless you tell it" },
@@ -93,12 +93,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'efua',
-        message: "Using AI is cheating, Kofi. Everyone knows that.",
-        prompt: 'Efua sits next to Kofi in Chemistry. What is the most accurate reply?',
+        message: "Using AI is cheating, Niko. Everyone knows that.",
+        prompt: 'Emma sits next to Niko in Chemistry. What is the most accurate reply?',
         options: [
           { text: "It depends how you use it. Copying its answers is cheating. Asking it to explain moles is like asking a tutor." },
           { text: "No it isn't. You can use it for anything.", why: 'Handing in its work as yours is cheating at most schools.' },
-          { text: "You're right, I'll stop.", why: "Efua has a point about copying, but explaining isn't cheating." },
+          { text: "You're right, I'll stop.", why: "Emma has a point about copying, but explaining isn't cheating." },
         ],
         answer: 0,
       },
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: "Match the AI's strength to how Kofi could use it.",
+        prompt: "Match the AI's strength to how Niko could use it.",
         pairs: [
           ['Explaining', '"Explain molar mass like I missed the lesson"'],
           ['Quizzing', '"Ask me 5 questions on moles, one at a time"'],
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which of Kofi's plans skips the learning?",
+        prompt: "Which of Niko's plans skips the learning?",
         lines: [
           'Ask the AI to explain moles with an example.',
           'Ask the AI to answer the homework questions, then copy them.',
@@ -127,11 +127,11 @@ const lesson: OriginalLesson = {
         ],
         bug: 1,
         fix: 'Do the homework myself, then ask the AI to check my answers.',
-        explanation: "If the AI does the questions, the AI got the practice. Kofi still can't do them in the test.",
+        explanation: "If the AI does the questions, the AI got the practice. Niko still can't do them in the test.",
       },
       {
         kind: 'mcq',
-        prompt: 'The AI tells Kofi a chemistry date confidently. What should he do?',
+        prompt: 'The AI tells Niko a chemistry date confidently. What should he do?',
         options: [
           { text: 'Trust it, it sounded sure', why: 'Sounding sure and being right are different things.' },
           { text: 'Check it against his textbook or notes before learning it' },

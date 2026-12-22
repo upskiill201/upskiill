@@ -12,14 +12,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Five pages from Clinton\'s notebook',
-      html: '<p><strong>1. Ama</strong> (first-year, hostel, washes by hand): "Lost my whole Saturday again. Three hours. My jeans were still wet on Monday." Paid Mama Rose 2,400 FCFA during exams. "I\'m broke till month end."</p><p><strong>2. Joseph</strong> (second-year, hostel): Irons shirts to dry them. "I\'d use a pickup service, sounds cool."</p><p><strong>3. Brenda</strong> (first-year, hostel): Pays Mama Rose twice a month. "She\'s good but slow: three days, and I have to carry the basket up the hill."</p><p><strong>4. Kevin</strong> (third-year, lives at home): "Laundry? My mum does it." Spends nothing.</p><p><strong>5. Esther</strong> (first-year, hostel): Bought extra underwear "so I only wash every two weeks." Asked: "If someone collected it from my room, how much would it be?"</p>',
+      html: '<p><strong>1. Zoe</strong> (first-year, hostel, washes by hand): "Lost my whole Saturday again. Three hours. My jeans were still wet on Monday." Paid Mama Rose $24 during exams. "I\'m broke till month end."</p><p><strong>2. Joseph</strong> (second-year, hostel): Irons shirts to dry them. "I\'d use a pickup service, sounds cool."</p><p><strong>3. Brenda</strong> (first-year, hostel): Pays Mama Rose twice a month. "She\'s good but slow: three days, and I have to carry the basket up the hill."</p><p><strong>4. Kevin</strong> (third-year, lives at home): "Laundry? My mum does it." Spends nothing.</p><p><strong>5. Esther</strong> (first-year, hostel): Bought extra underwear "so I only wash every two weeks." Asked: "If someone collected it from my room, how much would it be?"</p>',
     },
     {
       kind: 'story',
       title: 'Miracle reads them',
       beats: [
         { speaker: 'miracle', text: 'Good notes. Real words, real numbers. Now: who has the problem, what do they already do, and what\'s the strongest sign in here?' },
-        { speaker: 'tey', text: 'That\'s Chapter 2: ask about yesterday, listen instead of pitching, find what they already spend, keep honest notes. Chapter 3: how many people like Ama, Brenda and Esther are there?' },
+        { speaker: 'tey', text: 'That\'s Chapter 2: ask about yesterday, listen instead of pitching, find what they already spend, keep honest notes. Chapter 3: how many people like Zoe, Brenda and Esther are there?' },
       ],
     },
   ],
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
         prompt: 'Has the problem, or doesn\'t?',
         groups: ['Has the problem', 'Doesn\'t'],
         items: [
-          { text: 'Ama', group: 0 },
+          { text: 'Zoe', group: 0 },
           { text: 'Brenda', group: 0 },
           { text: 'Kevin', group: 1 },
           { text: 'Esther', group: 0 },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each student to their best line of evidence.',
         pairs: [
-          ['Ama', 'Three hours, jeans wet till Monday'],
+          ['Zoe', 'Three hours, jeans wet till Monday'],
           ['Brenda', 'Pays twice a month, wants faster'],
           ['Esther', 'Bought extra underwear to wash less'],
           ['Joseph', '"Sounds cool" (only an opinion)'],
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Clinton\'s summary to Miracle is wrong?',
         lines: [
           '4 of 5 have the laundry problem; Kevin lives at home.',
-          'Brenda and Ama have paid Mama Rose.',
+          'Brenda and Zoe have paid Mama Rose.',
           'Brenda\'s complaints: three days, carrying the basket uphill.',
           'Joseph\'s opinion proves students will pay me.',
         ],
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         prompt: 'Tag the line.',
         groups: ['FACT', 'OPINION', 'DOUBT'],
         items: [
-          { text: 'Ama paid 2,400 FCFA during exams', group: 0 },
+          { text: 'Zoe paid $24 during exams', group: 0 },
           { text: '"Sounds cool"', group: 1 },
           { text: '"I\'m broke till month end"', group: 2 },
           { text: 'Esther bought extra underwear', group: 0 },
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order these from strongest to weakest evidence.',
-        lines: ['Brenda pays twice a month', 'Esther changed what she buys to wash less', 'Ama lost three hours on Saturday', 'Joseph says it sounds cool'],
+        lines: ['Brenda pays twice a month', 'Esther changed what she buys to wash less', 'Zoe lost three hours on Saturday', 'Joseph says it sounds cool'],
       },
       {
         kind: 'mcq',
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
     prompt: 'Read your own interview notes the way Miracle did: who has the problem, what do they already spend, and what\'s your strongest piece of evidence?',
     starters: ['The people with the problem are...', 'My strongest evidence is...'],
   },
-  notes: 'Chapter 2 challenge. Fictional notes for five students (Ama, Joseph, Brenda, Kevin, Esther); 4 of 5 have the problem, 2 have paid Mama Rose, Esther shows a buying signal, Brenda names two frustrations (slow, carrying the basket).',
+  notes: 'Chapter 2 challenge. Fictional notes for five students (Zoe, Joseph, Brenda, Kevin, Esther); 4 of 5 have the problem, 2 have paid Mama Rose, Esther shows a buying signal, Brenda names two frustrations (slow, carrying the basket).',
 };
 
 export default lesson;

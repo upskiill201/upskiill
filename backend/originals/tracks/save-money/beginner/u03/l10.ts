@@ -4,30 +4,30 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the system',
-  summary: 'Yaw finally asks for help: "Build me what you built." Design his saving system from scratch with everything from Chapter 3. Then week 9 begins, and Kofi wakes up shaking.',
+  summary: 'Max finally asks for help: "Build me what you built." Design his saving system from scratch with everything from Chapter 3. Then week 9 begins, and Niko wakes up shaking.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Design an automatic saving system for someone else', 'Use pay-yourself-first, distance, names and commitment together'],
   learn: [
     {
       kind: 'story',
-      title: 'Yaw asks',
+      title: 'Max asks',
       beats: [
         { speaker: 'yaw', text: 'Okay. My sneaker fund has been raided nine times. Build me what you built.' },
         { speaker: 'kofi', text: 'First question: when does your money arrive?' },
-        { speaker: 'yaw', text: 'My uncle sends GH₵1,800 on the 15th. My weekend job pays GH₵200 every Saturday.' },
-        { speaker: 'narrator', text: 'Monday, week 9, 4 a.m. Kofi wakes up shivering under two blankets. His head is pounding. His whole body aches. By 6 a.m. he\'s burning hot.' },
+        { speaker: 'yaw', text: 'My uncle sends $1,800 on the 15th. My weekend job pays $200 every Saturday.' },
+        { speaker: 'narrator', text: 'Monday, week 9, 4 a.m. Niko wakes up shivering under two blankets. His head is pounding. His whole body aches. By 6 a.m. he\'s burning hot.' },
         { speaker: 'efua', text: 'That\'s not a cold. Get dressed. We\'re going to the clinic.' },
-        { speaker: 'tey', text: 'That\'s Chapter 3: pay yourself first, keep savings out of reach, name the money, and tie your own hands. Now the system faces a real test. Chapter 4: the emergency. But first, Yaw\'s system.' },
+        { speaker: 'tey', text: 'That\'s Chapter 3: pay yourself first, keep savings out of reach, name the money, and tie your own hands. Now the system faces a real test. Chapter 4: the emergency. But first, Max\'s system.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter 3 challenge: Yaw\'s system. GH₵1,800 on the 15th; GH₵200 every Saturday from his weekend job.',
+    scenario: 'Chapter 3 challenge: Max\'s system. $1,800 on the 15th; $200 every Saturday from his weekend job.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'When should Yaw\'s main saving move?',
+        prompt: 'When should Max\'s main saving move?',
         options: [
           { text: 'On the 15th, the day his uncle\'s money arrives' },
           { text: 'At the end of the month', why: 'By then, it\'s "save what\'s left". It won\'t be there.' },
@@ -37,29 +37,29 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Yaw saves 10% of the GH₵1,800 on the 15th. How much moves?',
-        answers: ['180', 'GH₵180', '180 cedis'],
+        prompt: 'Max saves 10% of the $1,800 on the 15th. How much moves?',
+        answers: ['180', '$180'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'His GH₵200 every Saturday is steady. What should happen to it?',
+        prompt: 'His $200 every Saturday is steady. What should happen to it?',
         options: [
           { text: 'Spend it all, it\'s weekend money', why: 'Steady income can be automated too.' },
           { text: 'Keep it in his main wallet for later', why: 'Money that sits where you spend gets spent.' },
-          { text: 'A scheduled Saturday transfer of part of it, say GH₵50, to his goal pot' },
+          { text: 'A scheduled Saturday transfer of part of it, say $50, to his goal pot' },
         ],
         answer: 2,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵180 a month plus GH₵50 every Saturday (4 Saturdays). Monthly total saved?',
-        answers: ['380', 'GH₵380', '380 cedis'],
+        prompt: '$180 a month plus $50 every Saturday (4 Saturdays). Monthly total saved?',
+        answers: ['380', '$380'],
         placeholder: 'A number',
       },
       {
         kind: 'sortGroups',
-        prompt: 'Which pots should Yaw have, and how reachable?',
+        prompt: 'Which pots should Max have, and how reachable?',
         groups: ['Reachable within a day', 'With distance'],
         items: [
           { text: 'Emergency fund', group: 0 },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each of Yaw\'s problems to a Chapter 3 fix.',
+        prompt: 'Match each of Max\'s problems to a Chapter 3 fix.',
         pairs: [
           ['Raids after 10 p.m.', '24-hour rule'],
           ['Fund in his main wallet', 'Separate place'],
@@ -81,9 +81,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'Can I name the sneaker fund "Sneakers"? That\'s honest.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'No, sneakers aren\'t a real goal.', why: 'Any goal can be earmarked. Yaw\'s goal is his.' },
+          { text: 'No, sneakers aren\'t a real goal.', why: 'Any goal can be earmarked. Max\'s goal is his.' },
           { text: 'Honest, yes. Make it specific: "White high-tops for my birthday, March." Specific names are harder to raid.' },
           { text: 'Call it "Savings".', why: 'Vague names get raided.' },
         ],
@@ -91,10 +91,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Yaw\'s draft system. Which line will fail?',
+        prompt: 'Max\'s draft system. Which line will fail?',
         lines: [
-          'GH₵180 moves automatically on the 15th.',
-          'GH₵50 every Saturday, scheduled.',
+          '$180 moves automatically on the 15th.',
+          '$50 every Saturday, scheduled.',
           'Sneaker fund kept in the same wallet as my food money.',
           '24-hour wait before withdrawals.',
         ],
@@ -111,26 +111,26 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Yaw wants to keep his emergency fund in a locked account "so he can\'t touch it". Good idea?',
+        prompt: 'Max wants to keep his emergency fund in a locked account "so he can\'t touch it". Good idea?',
         options: [
           { text: 'No: emergencies can\'t wait. Separate and reachable within a day.' },
           { text: 'Yes, lock everything', why: 'A locked emergency fund fails when it\'s needed.' },
-          { text: 'He doesn\'t need one', why: 'Everyone does. Kofi\'s is about to be tested.' },
+          { text: 'He doesn\'t need one', why: 'Everyone does. Niko\'s is about to be tested.' },
         ],
         answer: 0,
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Yaw\'s set-up.',
-        lines: ['Move GH₵180 on the 15th', 'Schedule GH₵50 every Saturday', 'Name each pot', 'Remove spending links', 'Agree the 24-hour rule', 'Check after the first week'],
+        prompt: 'Order Max\'s set-up.',
+        lines: ['Move $180 on the 15th', 'Schedule $50 every Saturday', 'Name each pot', 'Remove spending links', 'Agree the 24-hour rule', 'Check after the first week'],
       },
       {
         kind: 'mcq',
-        prompt: 'Week 9: Kofi is ill. Which pot should pay for the clinic?',
+        prompt: 'Week 9: Niko is ill. Which pot should pay for the clinic?',
         options: [
           { text: 'The laptop jar', why: 'That\'s exactly what the emergency fund exists to prevent.' },
           { text: 'The emergency fund' },
-          { text: 'A fast loan', why: 'He has GH₵300 for exactly this.' },
+          { text: 'A fast loan', why: 'He has $300 for exactly this.' },
         ],
         answer: 1,
       },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     prompt: 'If a friend asked you "build me what you built", what would your system look like? Write it in five lines.',
     starters: ['1. Money moves on...', '2. To...', '3. Named...', '4. Rules...', '5. Reminder...'],
   },
-  notes: 'Chapter 3 challenge. Yaw\'s income (fictional): uncle GH₵1,800 on the 15th; weekend job GH₵200/Saturday. 10% = 180; + 4 × 50 = 380/month. Cliffhanger: Kofi\'s fever, week 9 (malaria, Chapter 4).',
+  notes: 'Chapter 3 challenge. Max\'s income (fictional): uncle $1,800 on the 15th; weekend job $200/Saturday. 10% = 180; + 4 × 50 = 380/month. Cliffhanger: Niko\'s fever, week 9 (malaria, Chapter 4).',
 };
 
 export default lesson;

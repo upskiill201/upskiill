@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         prompt: 'Specific enough to test, or too vague?',
         groups: ['Specific', 'Too vague'],
         items: [
-          { text: 'First-year students in the Molyko hostels', group: 0 },
+          { text: 'First-year students in the Campus Hill hostels', group: 0 },
           { text: 'Young people', group: 1 },
           { text: 'Students who cook in shared hostel kitchens', group: 0 },
           { text: 'Everyone who eats', group: 1 },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Your real competitors',
-  summary: 'Clinton says WashDay has no competitors: "There\'s no laundry app in Buea!" Miracle laughs. "Your competitor is a bucket. And Mama Rose. And a bag of laundry going home on the bus."',
+  summary: 'Clinton says WashDay has no competitors: "There\'s no laundry app in Eugene!" Miracle laughs. "Your competitor is a bucket. And Mama Rose. And a bag of laundry going home on the bus."',
   minutes: 12,
   outcomes: [
     'List every way customers solve the problem today',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Everything they do instead',
-      html: '<p>A competitor is <strong>anything a customer could do instead of paying you</strong>, not just businesses that look like yours. Ask: what is the job the customer wants done? For hostel students it\'s: <em>"clean, dry clothes for Monday, without losing my Saturday."</em></p><p>Everything that gets that job done, even badly, competes with WashDay:</p><ol><li><strong>A bucket and a Saturday</strong>: hand-washing. Free in money, costly in time. The most common choice by far.</li><li><strong>Mama Rose</strong>: the wash-and-iron stand at the gate. About 2,400 FCFA a basket, three days, carry it yourself.</li><li><strong>Taking it home</strong>: students from nearby towns carry a bag home at weekends.</li><li><strong>Buying more clothes</strong>: wash less often, like Esther.</li><li><strong>Living with it</strong>: damp jeans, ironing shirts dry.</li></ol><p>The hardest competitor is usually the first one: <strong>doing nothing new</strong>. It\'s free, familiar and already a habit. WashDay doesn\'t just have to be better than Mama Rose; it has to be worth changing a habit for.</p>',
+      html: '<p>A competitor is <strong>anything a customer could do instead of paying you</strong>, not just businesses that look like yours. Ask: what is the job the customer wants done? For hostel students it\'s: <em>"clean, dry clothes for Monday, without losing my Saturday."</em></p><p>Everything that gets that job done, even badly, competes with WashDay:</p><ol><li><strong>A bucket and a Saturday</strong>: hand-washing. Free in money, costly in time. The most common choice by far.</li><li><strong>Mama Rose</strong>: the wash-and-iron stand at the gate. About $24 a basket, three days, carry it yourself.</li><li><strong>Taking it home</strong>: students from nearby towns carry a bag home at weekends.</li><li><strong>Buying more clothes</strong>: wash less often, like Esther.</li><li><strong>Living with it</strong>: damp jeans, ironing shirts dry.</li></ol><p>The hardest competitor is usually the first one: <strong>doing nothing new</strong>. It\'s free, familiar and already a habit. WashDay doesn\'t just have to be better than Mama Rose; it has to be worth changing a habit for.</p>',
     },
     {
       kind: 'callout',
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'There\'s no laundry app in Buea, so I have no competition!',
+        message: 'There\'s no laundry app in Eugene, so I have no competition!',
         prompt: "Miracle's best reply?",
         options: [
           { text: 'Great, easy win.', why: 'Habits and Mama Rose are real competition.' },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Clinton\'s competitor map is wrong?',
         lines: [
           'Hand-washing: free, takes 3 hours.',
-          'Mama Rose: 2,400 FCFA a basket, 3 days.',
+          'Mama Rose: $24 a basket, 3 days.',
           'Competition overall: none, because there\'s no app.',
           'Taking it home: only for students from nearby towns.',
         ],

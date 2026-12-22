@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Grace\'s scam file v3',
-      text: 'CASE 5: "Fraud team". Channel: call, spoofed bank number. Ask: read out a code. Stopped by: the code text said "never share", hung up, called card number. Lost: £0. CASE 6: Unasked code, "add card to new device". Stopped by: called card number; card cancelled in two minutes. Lost: £0. CASE 7: Agency invoice, new bank details, £14,800. Stopped by: phoned the agency on the contract number; their email had been hacked. Lost: £0. Kinwell now: phone check for any bank change, two approvers over £5,000. MASKS SO FAR: son, mentor, lover, friends, bank, supplier. RULE THAT WON EVERY TIME: use my own channel, never theirs.',
+      text: 'CASE 5: "Fraud team". Channel: call, spoofed bank number. Ask: read out a code. Stopped by: the code text said "never share", hung up, called card number. Lost: $0. CASE 6: Unasked code, "add card to new device". Stopped by: called card number; card cancelled in two minutes. Lost: $0. CASE 7: Agency invoice, new bank details, $14,800. Stopped by: phoned the agency on the contract number; their email had been hacked. Lost: $0. Kinwell now: phone check for any bank change, two approvers over $5,000. MASKS SO FAR: son, mentor, lover, friends, bank, supplier. RULE THAT WON EVERY TIME: use my own channel, never theirs.',
       hotspots: [
         { phrase: 'spoofed bank number', note: 'The caller ID looked real. It proved nothing.' },
         { phrase: 'the code text said "never share"', note: 'The bank\'s own words gave the game away.' },
         { phrase: 'card cancelled in two minutes', note: 'Speed. Someone had her card details from a leak somewhere.' },
         { phrase: 'their email had been hacked', note: 'The fraud email came from the agency\'s real address. Only a phone call could catch it.' },
-        { phrase: 'two approvers over £5,000', note: 'Grace\'s first change to how Kinwell works.' },
+        { phrase: 'two approvers over $5,000', note: 'Grace\'s first change to how Kinwell works.' },
         { phrase: 'MASKS SO FAR', note: 'Six different faces, one recipe.' },
         { phrase: 'use my own channel, never theirs', note: 'It stopped cases 1, 5, 6 and 7.' },
       ],
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Stopped by using her own channel' },
           { text: 'They all came by email', why: 'Call, text and email.' },
-          { text: 'She lost money in each', why: '£0 lost each time.' },
+          { text: 'She lost money in each', why: '$0 lost each time.' },
         ],
         answer: 0,
       },
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'priya',
-        message: 'Your rules saved Kinwell £14,800. Want to run a session for the team?',
+        message: 'Your rules saved Kinwell $14,800. Want to run a session for the team?',
         prompt: 'Grace\'s answer?',
         options: [
           { text: 'No, it was luck.', why: 'It was a rule.' },
@@ -85,15 +85,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kinwell now needs two approvers for payments over how many pounds?',
-        answers: ['5000', '5,000', '£5,000', '£5000'],
+        prompt: 'Kinwell now needs two approvers for payments over how many dollars?',
+        answers: ['5000', '5,000', '$5,000', '$5000'],
         placeholder: 'A number',
       },
       {
         kind: 'findBug',
         prompt: 'Which line on a copy of v3 is wrong?',
         lines: [
-          'Case 5: lost £0.',
+          'Case 5: lost $0.',
           'Case 7: email came from the agency\'s real address.',
           'Case 7: stopped by replying to the email.',
         ],

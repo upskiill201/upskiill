@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'A change request in five steps',
       steps: [
         { title: '1. Find the need behind it', body: 'Mr Rao didn\'t ask for points because he loves points. He wants customers to come back after Diwali. That\'s the need. There might be more than one way to meet it.' },
-        { title: '2. Size it honestly', body: 'With the people doing the work: full points, gold levels and birthdays is about three weeks. A simple "₹100 off your next order" code for every Diwali buyer is about two days.' },
+        { title: '2. Size it honestly', body: 'With the people doing the work: full points, gold levels and birthdays is about three weeks. A simple "$1 off your next order" code for every Diwali buyer is about two days.' },
         { title: '3. Build two or three options', body: 'A: full loyalty in January, Diwali launch unchanged. B: the repeat-buyer code for Diwali, full loyalty in January. C: full loyalty for Diwali, and drop coupons and the shipping page polish.' },
         { title: '4. Show the trade-off for each', body: 'Every option says what it gives AND what it costs: date, quality, other features. No option is free. Saying so is what makes them real options.' },
         { title: '5. Let them choose, then write it down', body: 'The client chooses: it\'s their shop. Then a short written note of what changed, what moved and what stays. Everyone, including the team, sees it the same day.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Answering Mr Rao',
       before: { label: 'Yes or no', text: '"We can try, but it\'ll be very tight." (Mr Rao hears: yes.)' },
-      after: { label: 'Options', text: '"Option A: points in January. Option B: a ₹100 comeback code for every Diwali buyer, points in January. Option C: points for Diwali, but coupons and shipping polish drop. I recommend B." (Mr Rao: "B. Good.")' },
+      after: { label: 'Options', text: '"Option A: points in January. Option B: a $1 comeback code for every Diwali buyer, points in January. Option C: points for Diwali, but coupons and shipping polish drop. I recommend B." (Mr Rao: "B. Good.")' },
       notes: ['"We can try" is heard as yes, every time.', 'Options show the trade-off, so the choice is real.', 'A recommendation helps a busy client decide fast.'],
     },
   ],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         prompt: 'Arjun\'s option list. Which option hides its cost?',
         lines: [
           'A: points in January, Diwali launch unchanged.',
-          'B: a ₹100 comeback code now, points in January.',
+          'B: a $1 comeback code now, points in January.',
           'C: everything by Diwali; we\'ll just work harder.',
         ],
         bug: 2,
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
     title: 'Three options',
     summary: 'Next time you\'re asked for something that doesn\'t fit, write three options with what each gives and costs. Add your recommendation.',
   },
-  notes: 'Change control / change-request handling: standard project-management practice (e.g. PMBOK integrated change control), simplified. Interests behind positions: Fisher & Ury. Fictional figures (₹100 code, three weeks).',
+  notes: 'Change control / change-request handling: standard project-management practice (e.g. PMBOK integrated change control), simplified. Interests behind positions: Fisher & Ury. Fictional figures ($1 code, three weeks).',
 };
 
 export default lesson;

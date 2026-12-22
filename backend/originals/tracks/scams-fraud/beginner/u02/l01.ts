@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The withdrawal fee',
-  summary: 'Femi\'s £500 now shows £2,600 on the platform. He tries to withdraw it. A message pops up: pay a £400 "tax release fee" first. His mentor says it\'s normal. What should he do?',
+  summary: 'Finn\'s $500 now shows $2,600 on the platform. He tries to withdraw it. A message pops up: pay a $400 "tax release fee" first. His mentor says it\'s normal. What should he do?',
   minutes: 12,
   outcomes: [
     'Recognise the withdrawal-fee trap',
@@ -16,18 +16,18 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thursday',
       beats: [
-        { speaker: 'femi', text: 'It\'s at £2,600! I\'m taking some out for my mum\'s birthday.' },
-        { speaker: 'narrator', text: 'The screen: "Withdrawal pending. To release funds, a 15% tax release fee (£400) must be paid by bank transfer within 24 hours."' },
+        { speaker: 'femi', text: 'It\'s at $2,600! I\'m taking some out for my mum\'s birthday.' },
+        { speaker: 'narrator', text: 'The screen: "Withdrawal pending. To release funds, a 15% tax release fee ($400) must be paid by bank transfer within 24 hours."' },
         { speaker: 'narrator', text: 'His mentor on Instagram: "Totally normal bro, everyone pays it. After that it\'s instant. Don\'t lose your profits now."' },
-        { speaker: 'grace', text: 'Femi. When did a real bank ever ask you to pay money to get your own money?' },
-        { speaker: 'tey', text: 'The £2,600 is a number on a screen the scammers control. What should Femi do?' },
+        { speaker: 'grace', text: 'Finn. When did a real bank ever ask you to pay money to get your own money?' },
+        { speaker: 'tey', text: 'The $2,600 is a number on a screen the scammers control. What should Finn do?' },
       ],
       choice: {
-        prompt: 'What should Femi do?',
+        prompt: 'What should Finn do?',
         options: [
-          { text: 'Pay the £400; it\'s worth it to unlock £2,600.', outcome: 'There is no £2,600. After the £400 there\'s usually another fee: "anti-money-laundering check", "account upgrade". Each payment is just more loss.' },
-          { text: 'Stop. Send nothing more, tell his bank straight away, report it, and keep every message and screenshot.', outcome: 'Yes. The £500 may be gone, but he stops it becoming £900, or £5,000. And reporting may help stop others being drawn in.', best: true },
-          { text: 'Invest another £1,000 to reach "VIP level", where withdrawals are free.', outcome: '"VIP level" is the same trap with a bigger number. Fake platforms invent new tiers to take more.' },
+          { text: 'Pay the $400; it\'s worth it to unlock $2,600.', outcome: 'There is no $2,600. After the $400 there\'s usually another fee: "anti-money-laundering check", "account upgrade". Each payment is just more loss.' },
+          { text: 'Stop. Send nothing more, tell his bank straight away, report it, and keep every message and screenshot.', outcome: 'Yes. The $500 may be gone, but he stops it becoming $900, or $5,000. And reporting may help stop others being drawn in.', best: true },
+          { text: 'Invest another $1,000 to reach "VIP level", where withdrawals are free.', outcome: '"VIP level" is the same trap with a bigger number. Fake platforms invent new tiers to take more.' },
         ],
       },
     },
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What is the "£2,600" on Femi\'s screen?',
+        prompt: 'What is the "$2,600" on Finn\'s screen?',
         options: [
           { text: 'Real money he owns', why: 'It\'s never been invested.' },
           { text: 'A number on a fake dashboard the scammers control' },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'femi',
-        message: 'But what if it\'s real and I lose £2,600 by not paying?',
+        message: 'But what if it\'s real and I lose $2,600 by not paying?',
         prompt: 'Grace\'s best reply?',
         options: [
           { text: 'Pay half and see.', why: 'Any payment feeds the trap.' },
@@ -75,8 +75,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Femi put in £500. If he paid the £400 fee too, how much would he have lost?',
-        answers: ['900', '£900'],
+        prompt: 'Finn put in $500. If he paid the $400 fee too, how much would he have lost?',
+        answers: ['900', '$900'],
         placeholder: 'A number',
       },
       {
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Femi\'s next hour.',
+        prompt: 'Order Finn\'s next hour.',
         lines: ['Stop: send nothing more', 'Call his bank', 'Screenshot everything', 'Report it', 'Tell someone he trusts'],
       },
     ],
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
     title: 'Advance-fee fraud',
     summary: 'Paying a fee to release money you\'re owed is one of the oldest scams there is, from 1990s "Nigerian prince" emails to today\'s fake crypto platforms. The shape is the same: a big promised amount, and a small fee first.',
   },
-  notes: 'Withdrawal-fee/upgrade traps: standard FCA/Action Fraud warnings on fake trading platforms. Femi per CAST. No platforms named.',
+  notes: 'Withdrawal-fee/upgrade traps: standard FCA/Action Fraud warnings on fake trading platforms. Finn per CAST. No platforms named.',
 };
 
 export default lesson;

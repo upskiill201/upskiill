@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'One page of sums',
       beats: [
-        { speaker: 'narrator', text: 'David\'s page: 2,000 reachable, 800 who pay, 2.4 million reachable, 360,000 winnable. Every number has a source written next to it.' },
+        { speaker: 'narrator', text: 'David\'s page: 2,000 reachable, 800 who pay, $24,000 reachable, $3,600 winnable. Every number has a source written next to it.' },
         { speaker: 'david', text: 'Now: who are they paying today, and why would they switch to you?' },
       ],
     },
@@ -49,8 +49,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '500 customers, twice a month, 1,000 FCFA each time. How much a month, in FCFA?',
-        answers: ['1000000', '1,000,000', '1 million'],
+        prompt: '500 customers, twice a month, $10 each time. How much a month, in dollars?',
+        answers: ['10000', '10,000', '$10,000'],
         placeholder: 'A number',
       },
       {
@@ -66,11 +66,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'I\'ll tell Miracle the market is 2.4 million and leave it there.',
+        message: 'I\'ll tell Miracle the market is $24,000 and leave it there.',
         prompt: "David's best reply?",
         options: [
           { text: 'Yes, the bigger the better.', why: 'Leaving out the realistic number misleads everyone, including you.' },
-          { text: 'Tell her both: 2.4 million reachable, about 360,000 a month winnable with one bike. She\'ll trust you more.' },
+          { text: 'Tell her both: $24,000 reachable, about $3,600 a month winnable with one bike. She\'ll trust you more.' },
           { text: 'Don\'t mention numbers.', why: 'Numbers with sources are the point.' },
         ],
         answer: 1,
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
     prompt: 'Check your own market size from lesson 3. Which number would David challenge first?',
     starters: ['He\'d challenge...', 'I could check it by...'],
   },
-  notes: 'Checkpoint for Chapter 3 lessons 1-4. 30 × 40 = 1,200; 500 × 2 × 1,000 = 1,000,000 FCFA.',
+  notes: 'Checkpoint for Chapter 3 lessons 1-4. 30 × 40 = 1,200; 500 × 2 × 1,000 = $10,000.',
 };
 
 export default lesson;

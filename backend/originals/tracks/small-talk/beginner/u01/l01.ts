@@ -28,16 +28,16 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Laugh at herself: "Sorry, eighteen years of nursing. I\'m Grace. I promise I won\'t take your blood pressure."',
-            outcome: 'Femi laughs so hard he spills his tea. "I\'m Femi, I\'m a developer. Honestly? I could do with someone asking how I\'m feeling." They\'re friends from that moment.',
+            outcome: 'Finn laughs so hard he spills his tea. "I\'m Finn, I\'m a developer. Honestly? I could do with someone asking how I\'m feeling." They\'re friends from that moment.',
             best: true,
           },
           {
             text: 'Say nothing, grab her coffee and leave.',
-            outcome: 'Femi decides she must be shy, or annoyed. Grace spends the morning replaying the moment. It\'s a long morning.',
+            outcome: 'Finn decides she must be shy, or annoyed. Grace spends the morning replaying the moment. It\'s a long morning.',
           },
           {
             text: 'Pretend it was a joke she planned all along.',
-            outcome: 'Femi isn\'t sure whether to laugh. Neither is Grace. The conversation stalls and they both stare at the coffee machine.',
+            outcome: 'Finn isn\'t sure whether to laugh. Neither is Grace. The conversation stalls and they both stare at the coffee machine.',
           },
         ],
       },

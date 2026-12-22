@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Start from what you already know',
-  summary: "Balanced equations look new. They're actually a recipe, and Kofi already knows recipes. New ideas stick when you hang them on old ones.",
+  summary: "Balanced equations look new. They're actually a recipe, and Niko already knows recipes. New ideas stick when you hang them on old ones.",
   minutes: 12,
   outcomes: [
     'Ask the AI to connect a new idea to one you know',
@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         { tey: "You found the gap: the big numbers in front of balanced equations. Let's fix it by starting from something you already know.", replies: ['Like what?'] },
-        { tey: 'Recipes. "2 cups of rice + 1 tin of tomatoes makes 2 plates of jollof." You can read that, right?', replies: ['Obviously'] },
+        { tey: 'Recipes. "2 cups of rice + 1 tin of tomatoes makes 2 plates of fried rice." You can read that, right?', replies: ['Obviously'] },
         { tey: 'Now read this: 2H₂ + O₂ → 2H₂O. It says: 2 hydrogen molecules plus 1 oxygen molecule make 2 water molecules. Same shape. Ingredients, arrow, what you get.' },
         { tey: "The big numbers in front are called coefficients. They're the \"2 cups\" in the recipe: HOW MANY of each thing.", replies: ['And the small numbers?'] },
-        { tey: "The small ones, like the 2 in H₂, are part of the thing's name. H₂ is hydrogen gas. Changing it makes a different substance, like changing jollof into fried rice." },
+        { tey: "The small ones, like the 2 in H₂, are part of the thing's name. H₂ is hydrogen gas. Changing it makes a different substance, like changing fried rice into fried rice." },
         { tey: "That's the trick of this lesson. Your brain learns new ideas fastest when they're hooked onto something already there. So ask the AI: connect this to something I know." },
       ],
     },
@@ -39,12 +39,12 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi hooks equations onto recipes.',
+    scenario: 'Niko hooks equations onto recipes.',
     items: [
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request uses what Kofi already knows?',
+        prompt: 'Which request uses what Niko already knows?',
         options: [
           { text: 'Explain balanced equations formally.', why: 'Nothing for the new idea to hook onto.' },
           { text: 'I understand recipes and moles. Explain balanced equations by connecting them to a cooking recipe.' },
@@ -91,12 +91,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'efua',
-        message: 'Why are you talking about jollof in Chemistry?',
-        prompt: 'What should Kofi say?',
+        message: 'Why are you talking about fried rice in Chemistry?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Because I am hungry.', why: 'Also true, but not the real reason.' },
           { text: 'No reason.', why: 'There is a reason: new ideas stick to old ones.' },
-          { text: "It's how I finally got equations. I hooked them onto recipes. You did the same thing with Makola rice!" },
+          { text: "It's how I finally got equations. I hooked them onto recipes. You did the same thing with Union Market rice!" },
         ],
         answer: 2,
       },

@@ -21,7 +21,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: 'Paid in full',
   marker: 'Week 16',
-  story: 'GH₵1,520 short with four weeks left. Then an uncle\'s Christmas money and three rappers who need beats.',
+  story: '$1,520 short with four weeks left. Then an uncle\'s Christmas money and three rappers who need beats.',
   goal: 'Close the gap with extra income, windfalls and steady saving, then keep the habit going.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

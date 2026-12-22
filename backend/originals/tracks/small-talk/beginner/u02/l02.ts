@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'The follow-up question',
-  summary: 'Femi talks to everyone, and everyone loves him. Grace watches him for a day and spots his secret: he almost never changes the subject. He asks about what you just said.',
+  summary: 'Finn talks to everyone, and everyone loves him. Grace watches him for a day and spots his secret: he almost never changes the subject. He asks about what you just said.',
   minutes: 12,
   outcomes: [
     'Know what the research says about follow-up questions and liking',
@@ -14,11 +14,11 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'steps',
-      title: 'Femi\'s secret, step by step',
+      title: 'Finn\'s secret, step by step',
       steps: [
         {
           title: 'What Grace noticed',
-          body: 'Monday. Someone tells Femi, "I went hiking this weekend." Grace would have said, "Nice! I went to Tesco." Femi says: "Where did you go?" Then: "Wait, you did that in the RAIN?" Then: "What made you get into hiking?" Ten minutes later, they\'re best friends.',
+          body: 'Monday. Someone tells Finn, "I went hiking this weekend." Grace would have said, "Nice! I went to Tesco." Finn says: "Where did you go?" Then: "Wait, you did that in the RAIN?" Then: "What made you get into hiking?" Ten minutes later, they\'re best friends.',
         },
         {
           title: 'What the research says',
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Monday, week two. Learning from Femi.',
+    scenario: 'Monday, week two. Learning from Finn.',
     items: [
       {
         kind: 'mcq',
@@ -114,12 +114,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Grace\'s chat with a designer. Which line is a switch, not a follow-up?',
         lines: [
-          'Designer: "I just got back from my sister\'s wedding in Accra."',
+          'Designer: "I just got back from my sister\'s wedding in Denver."',
           'Grace: "Oh, I went to a wedding once. Let me tell you about it..."',
-          'Grace (better): "Accra! How was it? Did you dance?"',
+          'Grace (better): "Denver! How was it? Did you dance?"',
         ],
         bug: 1,
-        fix: 'Accra! How was the wedding?',
+        fix: 'Denver! How was the wedding?',
         explanation: 'Grace jumped to her own story. Follow up first; share later.',
       },
       {

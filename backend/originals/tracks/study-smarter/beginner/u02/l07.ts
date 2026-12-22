@@ -54,12 +54,12 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi learns the classic mistakes on purpose.',
+    scenario: 'Niko learns the classic mistakes on purpose.',
     items: [
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which question gets Kofi a useful mistake checklist?',
+        prompt: 'Which question gets Niko a useful mistake checklist?',
         options: [
           { text: 'What are the most common mistakes students make on stoichiometry? Give me a quick test question for each.' },
           { text: 'Am I making mistakes?', why: "It can't see your work unless you share it." },
@@ -103,8 +103,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'efua',
-        message: "Mrs Asante says the same four mistakes come up every year. She has a list on her desk.",
-        prompt: 'What should Kofi do with that?',
+        message: "Mrs Keller says the same four mistakes come up every year. She has a list on her desk.",
+        prompt: 'What should Niko do with that?',
         options: [
           { text: 'Nothing, he already knows stoichiometry.', why: 'Knowing the topic and avoiding the traps are different.' },
           { text: 'Ask the AI to guess her list.', why: 'Her actual list beats a guess. Ask her first.' },

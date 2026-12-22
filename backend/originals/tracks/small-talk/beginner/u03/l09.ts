@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Chatty or focused? Ending kindly',
-  summary: 'Grace has a report due at 4. Femi arrives at her desk at 2:15 with a story about his cousin\'s wedding. It\'s a great story. It\'s also forty minutes long.',
+  summary: 'Grace has a report due at 4. Finn arrives at her desk at 2:15 with a story about his cousin\'s wedding. It\'s a great story. It\'s also forty minutes long.',
   minutes: 12,
   outcomes: [
     'Protect focus time without being cold',
@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Grace\'s desk, 2:35 p.m.',
-      text: 'Femi is twenty minutes into the wedding story. Grace smiles, then says: "Femi, I love this story and I want the ending. I\'ve got a report due at 4, so I need to get my head down. Can you tell me the rest at lunch tomorrow?" Femi: "Deal. The goat is worth the wait."',
+      text: 'Finn is twenty minutes into the wedding story. Grace smiles, then says: "Finn, I love this story and I want the ending. I\'ve got a report due at 4, so I need to get my head down. Can you tell me the rest at lunch tomorrow?" Finn: "Deal. The goat is worth the wait."',
       hotspots: [
-        { phrase: 'I love this story', note: 'Start warm. It tells Femi this isn\'t about him.' },
+        { phrase: 'I love this story', note: 'Start warm. It tells Finn this isn\'t about him.' },
         { phrase: 'I want the ending', note: 'Shows real interest, so the exit doesn\'t feel like rejection.' },
         { phrase: 'report due at 4', note: 'A short, true reason. No long excuse needed.' },
         { phrase: 'get my head down', note: 'A common British phrase: focus on work. Clear about what happens next.' },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Grace\'s kind exit in order.',
-        lines: ['Femi, I love this story.', 'I\'ve got a report due at 4.', 'Can you tell me the rest at lunch tomorrow?'],
+        lines: ['Finn, I love this story.', 'I\'ve got a report due at 4.', 'Can you tell me the rest at lunch tomorrow?'],
       },
       {
         kind: 'mcq',
@@ -71,8 +71,8 @@ const lesson: OriginalLesson = {
         prompt: 'Grace is on a deadline. Best reply?',
         options: [
           { text: 'I NEED the goat story. Deadline at 4, though. Lunch tomorrow?' },
-          { text: 'No.', why: 'Cold, and Femi\'s her friend.' },
-          { text: 'Sure! (and miss the deadline)', why: 'Kind to Femi, unkind to future Grace.' },
+          { text: 'No.', why: 'Cold, and Finn\'s her friend.' },
+          { text: 'Sure! (and miss the deadline)', why: 'Kind to Finn, unkind to future Grace.' },
         ],
         answer: 0,
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'To make him tell it faster', why: 'She\'s postponing it.' },
           { text: 'Politeness only', why: 'It\'s true, and that\'s why it works.' },
-          { text: 'So Femi knows she\'s interested, and the exit isn\'t a rejection' },
+          { text: 'So Finn knows she\'s interested, and the exit isn\'t a rejection' },
         ],
         answer: 2,
       },

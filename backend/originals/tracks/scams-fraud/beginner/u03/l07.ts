@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'The supplier\'s new bank details',
-  summary: 'Callum forwards Grace an email from Kinwell\'s design agency: "We\'ve changed banks. Please pay this month\'s £14,800 invoice to our new account." It looks exactly like their usual emails. Tey explains invoice fraud.',
+  summary: 'Callum forwards Grace an email from Kinwell\'s design agency: "We\'ve changed banks. Please pay this month\'s $14,800 invoice to our new account." It looks exactly like their usual emails. Tey explains invoice fraud.',
   minutes: 12,
   outcomes: [
     'Explain invoice and business email fraud',
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         message: 'Callum says phoning feels like we don\'t trust our agency.',
         prompt: 'Grace\'s best reply?',
         options: [
-          { text: 'Then just pay.', why: 'That\'s how £14,800 disappears.' },
+          { text: 'Then just pay.', why: 'That\'s how $14,800 disappears.' },
           { text: 'Email them to check.', why: 'The email may be compromised.' },
           { text: 'It protects them too. If their email\'s been hacked, they\'ll be glad we called.' },
         ],
@@ -100,8 +100,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much was the agency\'s invoice, in pounds?',
-        answers: ['14800', '14,800', '£14,800', '£14800'],
+        prompt: 'How much was the agency\'s invoice, in dollars?',
+        answers: ['14800', '14,800', '$14,800', '$14800'],
         placeholder: 'A number',
       },
       {

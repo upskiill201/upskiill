@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Exposed brick, fairy lights, seventy people in small groups, laughing like they\'ve known each other for years. Grace has a name badge that says GRACE (KINWELL) and the urge to go home.' },
         { speaker: 'narrator', text: 'She finds the snack table. It is safe. Crisps don\'t judge. She eats eleven mini samosas. A man next to her says, "These are good." Grace says, "They are." He leaves. That\'s her one conversation.' },
-        { speaker: 'narrator', text: '7:30. Grace is still at the snack table. Her phone buzzes: Femi. "How\'s it going?? Talk to ANYONE yet?"' },
+        { speaker: 'narrator', text: '7:30. Grace is still at the snack table. Her phone buzzes: Finn. "How\'s it going?? Talk to ANYONE yet?"' },
         { speaker: 'tey', text: "Here's what Grace can't see from the snack table: half the room feels exactly like she does. People at events are mostly hoping someone will talk to them. What should she do?" },
       ],
       choice: {
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Go home. She tried.',
-            outcome: 'She\'s home by 8:15, relieved, then annoyed. She tells Femi it was "fine". It wasn\'t.',
+            outcome: 'She\'s home by 8:15, relieved, then annoyed. She tells Finn it was "fine". It wasn\'t.',
           },
           {
             text: 'Look for someone else on their own, and say one thing: "First time at one of these? I\'ve been hiding by the samosas for an hour."',
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         prompt: 'Grace\'s honest reply, and plan?',
         options: [
           { text: 'One man. About samosas. Going home.', why: 'Honest, but she can do one more try.' },
-          { text: 'Loads! (lie)', why: 'Femi will ask for names.' },
+          { text: 'Loads! (lie)', why: 'Finn will ask for names.' },
           { text: 'One man, about samosas. Going to find someone on their own and try once more.' },
         ],
         answer: 2,

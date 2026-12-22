@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The weather is not the point',
-      html: "<p>Tuesday lunchtime. Femi, leaning on the kitchen counter: \"Grim out there.\" Grace: \"Grim.\" Femi: \"Again.\" Grace: \"Again.\" They both smile. Nothing has been said. Something has happened.</p><h3>A word from 1923</h3><p>The anthropologist Bronisław Malinowski noticed that a lot of human talk carries almost no information. Greetings, comments on the weather, \"how are you?\" He called it <strong>phatic communion</strong>: talk whose job is to <em>bond</em> people, not to inform them. He argued it eases the tension people feel when they face each other in silence.</p><p>So when Femi says \"Grim out there,\" he isn't giving a weather report. He's saying: <em>we're on the same side, and I'm friendly.</em></p><h3>The barista experiment</h3><p>In a study in Vancouver, researchers gave people a gift card for a coffee shop. Half were told to be as efficient as possible at the counter. The other half were asked to have a genuine little chat with the barista: a smile, a comment, a question.</p><p>The chatters came away in a better mood and with a stronger sense of belonging. Thirty seconds of small talk with a stranger made a measurable difference.</p><h3>Weak ties</h3><p>The same researchers asked people to count their daily conversations with close friends AND with \"weak ties\": acquaintances like the receptionist, the neighbour, the regular on the bus. On days when people had more chats with weak ties, they tended to be happier and feel they belonged more.</p><h3>The bridge</h3><p>Small talk is also how bigger conversations start. Almost every friendship, job lead and good working relationship began with someone saying something unimportant. Small talk is the doorway, not the room.</p>",
+      html: "<p>Tuesday lunchtime. Finn, leaning on the kitchen counter: \"Grim out there.\" Grace: \"Grim.\" Finn: \"Again.\" Grace: \"Again.\" They both smile. Nothing has been said. Something has happened.</p><h3>A word from 1923</h3><p>The anthropologist Bronisław Malinowski noticed that a lot of human talk carries almost no information. Greetings, comments on the weather, \"how are you?\" He called it <strong>phatic communion</strong>: talk whose job is to <em>bond</em> people, not to inform them. He argued it eases the tension people feel when they face each other in silence.</p><p>So when Finn says \"Grim out there,\" he isn't giving a weather report. He's saying: <em>we're on the same side, and I'm friendly.</em></p><h3>The barista experiment</h3><p>In a study in Vancouver, researchers gave people a gift card for a coffee shop. Half were told to be as efficient as possible at the counter. The other half were asked to have a genuine little chat with the barista: a smile, a comment, a question.</p><p>The chatters came away in a better mood and with a stronger sense of belonging. Thirty seconds of small talk with a stranger made a measurable difference.</p><h3>Weak ties</h3><p>The same researchers asked people to count their daily conversations with close friends AND with \"weak ties\": acquaintances like the receptionist, the neighbour, the regular on the bus. On days when people had more chats with weak ties, they tended to be happier and feel they belonged more.</p><h3>The bridge</h3><p>Small talk is also how bigger conversations start. Almost every friendship, job lead and good working relationship began with someone saying something unimportant. Small talk is the doorway, not the room.</p>",
     },
     {
       kind: 'check',
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Actually, it\'s 14 degrees with 80% humidity.', why: 'Accurate. Missing the point entirely.' },
           { text: 'Grim. Again. Did you get soaked on the way in?' },
-          { text: 'I don\'t talk about weather.', why: 'Femi was being friendly. Meet him halfway.' },
+          { text: 'I don\'t talk about weather.', why: 'Finn was being friendly. Meet him halfway.' },
         ],
         answer: 1,
       },
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'What Femi\'s "Grim out there" really says.',
+        prompt: 'What Finn\'s "Grim out there" really says.',
         template: 'We\'re on the same [[1]], and I\'m [[2]].',
         blanks: [['side', 'team'], ['friendly']],
         distractors: ['wet', 'busy'],

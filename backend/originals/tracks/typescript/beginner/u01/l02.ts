@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'reading',
       title: 'The language inside every browser',
       html:
-        '<p>Femi swivels his chair round. "Before TypeScript, you need to meet its parent. And its parent had a <em>very</em> rushed birth."</p>' +
+        '<p>Finn swivels his chair round. "Before TypeScript, you need to meet its parent. And its parent had a <em>very</em> rushed birth."</p>' +
         '<p><strong>May 1995.</strong> Netscape made the most popular web browser in the world. Web pages back then just sat there: text, pictures and links. Netscape wanted pages that could <em>do</em> things, like check a form before you sent it.</p>' +
         '<p>They asked a programmer called <strong>Brendan Eich</strong> to build a small language for it. By his own account, he made the first working version in about <strong>ten days</strong>. Its code name was Mocha. It became LiveScript, and in December 1995 it was renamed <strong>JavaScript</strong>.</p>' +
         '<p>Despite the name, JavaScript has almost nothing to do with Java, another language. The name was mostly marketing: Java was the fashionable language that year.</p>' +
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Femi\'s history lesson, at his desk.',
+    scenario: 'Finn\'s history lesson, at his desk.',
     items: [
       {
         kind: 'mcq',

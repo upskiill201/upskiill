@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Safe topics, and the FORD memory aid',
-  summary: 'Grace\'s mind goes blank mid-chat. Femi gives her four letters to keep in her pocket: F, O, R, D. They\'ve rescued more conversations than any clever line.',
+  summary: 'Grace\'s mind goes blank mid-chat. Finn gives her four letters to keep in her pocket: F, O, R, D. They\'ve rescued more conversations than any clever line.',
   minutes: 11,
   outcomes: [
     'Use the FORD memory aid when your mind goes blank',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: "<p>Thursday. Grace is chatting to a developer when her mind goes completely white. Femi, later: \"When you go blank, think FORD. Like the car. Four safe places to go.\"</p><p>FORD is a popular memory aid, not a scientific rule. But it works, because these are topics most people enjoy talking about.</p>",
+      html: "<p>Thursday. Grace is chatting to a developer when her mind goes completely white. Finn, later: \"When you go blank, think FORD. Like the car. Four safe places to go.\"</p><p>FORD is a popular memory aid, not a scientific rule. But it works, because these are topics most people enjoy talking about.</p>",
     },
     {
       kind: 'text',

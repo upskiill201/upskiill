@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Tie your own hands',
-  summary: 'Yaw\'s sneaker fund keeps getting raided at 11 p.m. Kofi\'s laptop jar doesn\'t. The difference isn\'t willpower. It\'s three small rules set up in advance. Before and after.',
+  summary: 'Max\'s sneaker fund keeps getting raided at 11 p.m. Niko\'s laptop jar doesn\'t. The difference isn\'t willpower. It\'s three small rules set up in advance. Before and after.',
   minutes: 11,
   outcomes: [
     'Set up commitment devices for a goal',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Yaw\'s fund vs Kofi\'s jar',
+      title: 'Max\'s fund vs Niko\'s jar',
       before: {
-        label: 'Yaw\'s sneaker fund',
+        label: 'Max\'s sneaker fund',
         text: 'Kept in his main wallet, "set aside in my head"\nOne tap to spend\nNo rule for taking money out\nNobody knows about it\nRaided three times this month, all after 10 p.m.',
       },
       after: {
-        label: 'Kofi\'s laptop jar',
-        text: 'Separate place, named "Laptop for my degree"\nNot linked to any spending app\nWithdrawal rule: wait 24 hours, then explain it to Efua\nProgress number on the door and the lock screen\nRaided: never',
+        label: 'Niko\'s laptop jar',
+        text: 'Separate place, named "Laptop for my degree"\nNot linked to any spending app\nWithdrawal rule: wait 24 hours, then explain it to Emma\nProgress number on the door and the lock screen\nRaided: never',
       },
       notes: [
         'A separate, named place stops accidental spending.',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'When were all of Yaw\'s raids?',
+        prompt: 'When were all of Max\'s raids?',
         options: [
           { text: 'On payday', why: 'Late at night, every time.' },
           { text: 'At the market', why: 'Late at night, on his phone.' },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'But what if I REALLY need the sneaker money tonight?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Then take it.', why: 'That\'s exactly the raid the rule prevents.' },
           { text: 'You never need anything.', why: 'Real emergencies happen. They have their own fund.' },
@@ -103,18 +103,18 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which rule gives too much control away?',
         lines: [
-          'Tell Efua my goal.',
+          'Tell Emma my goal.',
           'Explain any withdrawal to her first.',
-          'Give Efua my PIN so she decides for me.',
+          'Give Emma my PIN so she decides for me.',
         ],
         bug: 2,
-        fix: 'Keep my PIN private; Efua just asks "why?"',
+        fix: 'Keep my PIN private; Emma just asks "why?"',
         explanation: 'Never share PINs or passwords, even with friends. A gentle check is enough.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Yaw raided his fund three times this month for about GH₵60 each. How much is that?',
-        answers: ['180', 'GH₵180', '180 cedis'],
+        prompt: 'Max raided his fund three times this month for about $60 each. How much is that?',
+        answers: ['180', '$180'],
         placeholder: 'A number',
       },
       {
@@ -129,8 +129,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Yaw\'s new set-up.',
-        lines: ['Move the fund to a separate place', 'Remove any spending link', 'Agree a 24-hour rule', 'Tell Kofi the goal'],
+        prompt: 'Order Max\'s new set-up.',
+        lines: ['Move the fund to a separate place', 'Remove any spending link', 'Agree a 24-hour rule', 'Tell Niko the goal'],
       },
     ],
   },
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
     title: 'Never share your PIN',
     summary: 'A trusted friend can ask "why?" without knowing your PIN or password. Sharing them, even with someone you trust, puts your money at risk and can break your provider\'s terms. The course How Scams and Financial Fraud Work covers this.',
   },
-  notes: 'Commitment device practice (general). Yaw\'s raids fictional: 3 × ~60 = 180. PIN-sharing warning consistent with Scams course.',
+  notes: 'Commitment device practice (general). Max\'s raids fictional: 3 × ~60 = 180. PIN-sharing warning consistent with Scams course.',
 };
 
 export default lesson;

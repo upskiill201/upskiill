@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: "When it still doesn't click, ask differently",
-  summary: 'Efua explains moles better than the AI did, using rice at Makola Market. The lesson: change the angle, not the volume.',
+  summary: 'Emma explains moles better than the AI did, using rice at Union Market. The lesson: change the angle, not the volume.',
   minutes: 12,
   outcomes: [
     'Ask for an explanation from a different angle',
@@ -14,17 +14,17 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Rice at Makola',
+      title: 'Rice at Union Market',
       beats: [
-        { speaker: 'narrator', text: 'Wednesday, lunch break. Kofi is stuck again. Limiting reagents. He has asked the AI three times and got three longer versions of the same explanation.' },
-        { speaker: 'efua', text: 'Show me. ... Kofi, forget the AI for one minute. Imagine you\'re making jollof for the class at home.' },
-        { speaker: 'efua', text: 'Each pot needs one cup of rice and two tomatoes. Your mum bought 5 cups of rice at Makola but only 6 tomatoes. How many pots?' },
+        { speaker: 'narrator', text: 'Wednesday, lunch break. Niko is stuck again. Limiting reagents. He has asked the AI three times and got three longer versions of the same explanation.' },
+        { speaker: 'efua', text: 'Show me. ... Niko, forget the AI for one minute. Imagine you\'re making fried rice for the class at home.' },
+        { speaker: 'efua', text: 'Each pot needs one cup of rice and two tomatoes. Your mum bought 5 cups of rice at Union Market but only 6 tomatoes. How many pots?' },
         { speaker: 'kofi', text: 'Three. The tomatoes run out first.' },
         { speaker: 'efua', text: "That's a limiting reagent. The tomatoes limit you. You had extra rice, but it doesn't matter." },
-        { speaker: 'tey', text: "Efua didn't explain it louder or longer. She explained it from a different angle: something Kofi already knows really well. You can ask the AI to do exactly that." },
+        { speaker: 'tey', text: "Emma didn't explain it louder or longer. She explained it from a different angle: something Niko already knows really well. You can ask the AI to do exactly that." },
       ],
       choice: {
-        prompt: 'Next time an AI explanation doesn\'t click, what should Kofi ask?',
+        prompt: 'Next time an AI explanation doesn\'t click, what should Niko ask?',
         options: [
           {
             text: "\"That didn't click. Explain it again with an analogy from cooking or football, and keep it under 80 words.\"",
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>When an explanation doesn\'t click, asking for <em>more</em> of it rarely helps. Change the angle instead:</p><ul><li><strong>An analogy from your world:</strong> "Explain it using football / cooking / music."</li><li><strong>A picture in words:</strong> "Describe what it would look like if I could see it."</li><li><strong>Start from your mistake:</strong> "Here\'s what I think it means. Where does my idea go wrong?"</li><li><strong>The smallest example:</strong> "Show me the simplest possible case first."</li></ul><p>And if three different angles still don\'t work, <strong>ask a person</strong>: a classmate, a teacher, a mentor. That isn\'t failing. Efua just did in one minute what the AI couldn\'t.</p>',
+      html: '<p>When an explanation doesn\'t click, asking for <em>more</em> of it rarely helps. Change the angle instead:</p><ul><li><strong>An analogy from your world:</strong> "Explain it using football / cooking / music."</li><li><strong>A picture in words:</strong> "Describe what it would look like if I could see it."</li><li><strong>Start from your mistake:</strong> "Here\'s what I think it means. Where does my idea go wrong?"</li><li><strong>The smallest example:</strong> "Show me the simplest possible case first."</li></ul><p>And if three different angles still don\'t work, <strong>ask a person</strong>: a classmate, a teacher, a mentor. That isn\'t failing. Emma just did in one minute what the AI couldn\'t.</p>',
     },
     {
       kind: 'check',
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Each pot of jollof needs 1 cup of rice and 2 tomatoes. You have 5 cups of rice and 8 tomatoes. How many pots can you make?',
+        prompt: 'Each pot of fried rice needs 1 cup of rice and 2 tomatoes. You have 5 cups of rice and 8 tomatoes. How many pots can you make?',
         answers: ['4', 'four'],
         placeholder: 'Number',
         explanation: '8 tomatoes ÷ 2 = 4 pots. Tomatoes run out first, so they are the limiting ingredient.',
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: "I've asked the AI about electric current five times. Still nothing. Maybe I'm just bad at Physics.",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Ask it a sixth time.', why: 'Same question, same angle, same result.' },
           { text: "You're not bad at it, you need a new angle. Ask it to explain current using water in a pipe. And bring it to Thursday's call." },
@@ -89,11 +89,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Efua\'s jollof explanation work when the AI\'s didn\'t?',
+        prompt: 'Why did Emma\'s fried rice explanation work when the AI\'s didn\'t?',
         options: [
           { text: 'It was longer', why: 'It was much shorter.' },
-          { text: 'Efua used harder words', why: 'She used everyday words.' },
-          { text: 'It used something Kofi already knew well' },
+          { text: 'Emma used harder words', why: 'She used everyday words.' },
+          { text: 'It used something Niko already knew well' },
         ],
         answer: 2,
       },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which part of Kofi's plan isn't a good idea?",
+        prompt: "Which part of Niko's plan isn't a good idea?",
         lines: [
           'Ask for an analogy from football.',
           'If that fails, ask for a picture in words.',
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi thinks a catalyst gets used up in a reaction. Which question finds his mistake fastest?',
+        prompt: 'Niko thinks a catalyst gets used up in a reaction. Which question finds his mistake fastest?',
         options: [
           { text: 'What is a catalyst?', why: 'A new explanation, but it might not touch his mistake.' },
           { text: 'I think a catalyst gets used up in a reaction. Where does my idea go wrong?' },

@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Kofi rewrites one Biology topic. */
+/** Chapter 3 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Niko rewrites one Biology topic. */
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: one page, not forty',
-  summary: 'Kofi rewrites his osmosis notes from 4 pages to 1. Copied vs processed, you first, three lengths and definitions, all mixed.',
+  summary: 'Niko rewrites his osmosis notes from 4 pages to 1. Copied vs processed, you first, three lengths and definitions, all mixed.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Show you can turn copied notes into your own', 'Use summaries and definitions that earn marks'],
@@ -12,8 +12,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: "Kofi just turned 4 pages of copied osmosis notes into 1 page of his own. Efua checked it. Her review: \"Fine. Annoyingly fine.\"", replies: ['Ha'] },
-        { tey: "High praise from Efua. Your turn: copied vs processed, you first, three lengths and definitions. Let's see it." },
+        { tey: "Niko just turned 4 pages of copied osmosis notes into 1 page of his own. Emma checked it. Her review: \"Fine. Annoyingly fine.\"", replies: ['Ha'] },
+        { tey: "High praise from Emma. Your turn: copied vs processed, you first, three lengths and definitions. Let's see it." },
       ],
     },
   ],
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi has written his notes on diffusion. Which request is best?',
+        prompt: 'Niko has written his notes on diffusion. Which request is best?',
         options: [
           { text: 'Write better notes on diffusion.', why: 'Replaces his work instead of checking it.' },
           { text: "Here are my diffusion notes for final-year Biology. What's missing or wrong? Don't rewrite them, list the problems." },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "Summary from memory is so slow. I'll just shorten my notes while looking at them.",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Good shortcut.', why: 'It skips the thinking.' },
           { text: 'Skip summaries completely.', why: 'They work, when done from memory.' },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which line of Kofi's new notes needs fixing?",
+        prompt: "Which line of Niko's new notes needs fixing?",
         lines: ['Diffusion: particles spread from high to low concentration.', 'Osmosis: a type of diffusion, for water, across a membrane.', 'Both need energy from the cell.'],
         bug: 2,
         fix: 'Neither needs energy from the cell: both are passive.',
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: "Efua's rule: write what you understood, and put a ... mark next to what you didn't (one word)",
+        prompt: "Emma's rule: write what you understood, and put a ... mark next to what you didn't (one word)",
         answers: ['question'],
         placeholder: 'One word',
       },

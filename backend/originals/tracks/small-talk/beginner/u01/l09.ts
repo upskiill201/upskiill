@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Closed doors, open doors',
-  summary: 'Grace tries three openers on Friday morning. All three get a one-word answer. Femi listens and points out the problem: every question she asked could be answered with "yes".',
+  summary: 'Grace tries three openers on Friday morning. All three get a one-word answer. Finn listens and points out the problem: every question she asked could be answered with "yes".',
   minutes: 11,
   outcomes: [
     'Turn closed questions into open ones',

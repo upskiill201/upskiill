@@ -17,8 +17,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 5:00 p.m., Kinwell\'s kitchen',
       beats: [
-        { speaker: 'narrator', text: 'Pizza boxes, a playlist Femi chose, forty people. Priya is by the window, already planning her exit. Femi is everywhere at once.' },
-        { speaker: 'narrator', text: 'Three people Grace wants to talk to: Sam, the CEO; Mo, who started today and is holding a slice of pizza like a shield; and Dr Adeyemi, a consultant from a hospital that uses the Kinwell app, visiting for the evening.' },
+        { speaker: 'narrator', text: 'Pizza boxes, a playlist Finn chose, forty people. Priya is by the window, already planning her exit. Finn is everywhere at once.' },
+        { speaker: 'narrator', text: 'Three people Grace wants to talk to: Sam, the CEO; Mo, who started today and is holding a slice of pizza like a shield; and Dr Romano, a consultant from a hospital that uses the Kinwell app, visiting for the evening.' },
         { speaker: 'tey', text: "A CEO, a newcomer and a client: three very different conversations. Weekends, callbacks, reading signals, watch and match, kind exits. Everything from this chapter." },
       ],
     },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'sortGroups',
         prompt: 'Which person is each line best for?',
-        groups: ['Sam (CEO)', 'Mo (new starter)', 'Dr Adeyemi (client)'],
+        groups: ['Sam (CEO)', 'Mo (new starter)', 'Dr Romano (client)'],
         items: [
           { text: 'What did you do before Kinwell?', group: 0 },
           { text: 'How\'s your first day been?', group: 1 },
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Dr Adeyemi is a consultant. Grace was a nurse for 18 years. How should she use that?',
+        prompt: 'Dr Romano is a consultant. Grace was a nurse for 18 years. How should she use that?',
         options: [
           { text: 'Share it lightly as common ground: "I was a ward nurse for eighteen years, so I\'m dying to hear how clinics use the app."' },
           { text: 'Hide it; tech people don\'t want to hear about nursing', why: 'It\'s her best hook with a client from a hospital.' },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'grace',
-        message: '(Dr Adeyemi) "We trialled your app in outpatients. Honestly? Mixed reviews."',
+        message: '(Dr Romano) "We trialled your app in outpatients. Honestly? Mixed reviews."',
         prompt: 'Grace listens to understand. Best follow-up?',
         options: [
           { text: 'Oh. Anyway, lovely pizza.', why: 'He just told you something important.' },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         lines: [
           'How\'s your first day been?',
           'Everyone, look, it\'s the new guy! Say something funny, Mo!',
-          'Want me to introduce you to Femi? He knows everyone.',
+          'Want me to introduce you to Finn? He knows everyone.',
         ],
         bug: 1,
         fix: 'Come and meet a couple of people, if you like.',
@@ -113,10 +113,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'femi',
         message: 'Grace! Come here, I have to tell you the whole goat story NOW.',
-        prompt: 'Grace is mid-conversation with Dr Adeyemi, the client. Kind exit for Femi?',
+        prompt: 'Grace is mid-conversation with Dr Romano, the client. Kind exit for Finn?',
         options: [
-          { text: 'One minute! I\'m with Dr Adeyemi. Save me the goat for Monday?' },
-          { text: 'Not now, Femi!', why: 'A bit sharp, in front of a client.' },
+          { text: 'One minute! I\'m with Dr Romano. Save me the goat for Monday?' },
+          { text: 'Not now, Finn!', why: 'A bit sharp, in front of a client.' },
           { text: 'Abandon the client for the goat', why: 'The goat can wait.' },
         ],
         answer: 0,
@@ -173,7 +173,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Coming up in Chapter 4: a room full of strangers',
-    summary: 'Dr Adeyemi mentions a health-tech meetup next Thursday: "Seventy people, all strangers. You should come." Grace says yes. On Thursday, she spends the first hour by the snack table, and talks to exactly one man, about the snacks.',
+    summary: 'Dr Romano mentions a health-tech meetup next Thursday: "Seventy people, all strangers. You should come." Grace says yes. On Thursday, she spends the first hour by the snack table, and talks to exactly one man, about the snacks.',
   },
   notes: 'Unit Challenge: reviews Chapter 3 plus earlier. Mo (new starter) and Dr Adeyemi (client consultant) are named extras; their lines arrive via Grace\'s messages.',
 };

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Phishing, smishing, vishing',
-  summary: 'Femi laughs at the names, then admits he can\'t tell a fake delivery text from a real one. Here\'s how fake emails, texts and calls work, and the tells that give them away.',
+  summary: 'Finn laughs at the names, then admits he can\'t tell a fake delivery text from a real one. Here\'s how fake emails, texts and calls work, and the tells that give them away.',
   minutes: 12,
   outcomes: [
     'Explain phishing, smishing and vishing',
@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Fishing for your details',
-      html: '<p><strong>Phishing</strong> is a fake email pretending to be a trusted organisation, trying to get you to click a link, open an attachment, or give details. <strong>Smishing</strong> is the same by text (SMS). <strong>Vishing</strong> is by voice call.</p><p><strong>What they want:</strong> your login, card details, one-time codes, or to install something on your device. Often the link leads to a page that looks exactly like your bank, a delivery firm or a government site.</p><p><strong>The tells:</strong></p><ul><li><strong>Lookalike addresses:</strong> a sender or link with a tiny change: an extra letter, a hyphen, a different ending. If a delivery firm\'s real site is "parcelco.co.uk", then "parcelco-redelivery-uk.com" is not it.</li><li><strong>Generic greetings:</strong> "Dear customer". Though some use your real name from leaked data.</li><li><strong>Urgency:</strong> "Your account will be suspended in 24 hours." "Your parcel will be returned."</li><li><strong>Small payments:</strong> "Pay £1.45 to rebook delivery." The small amount is bait to get your full card details.</li><li><strong>Links where you don\'t expect them:</strong> a genuine organisation can send texts, but you never need to use their link; go to their site or app yourself.</li></ul><p><strong>The safe habit:</strong> don\'t click links in unexpected messages. Open the app or type the website yourself. If the message was real, the same information will be there.</p><p><strong>Reporting in the UK:</strong> forward scam texts to 7726 (free), and scam emails to report@phishing.gov.uk.</p>',
+      html: '<p><strong>Phishing</strong> is a fake email pretending to be a trusted organisation, trying to get you to click a link, open an attachment, or give details. <strong>Smishing</strong> is the same by text (SMS). <strong>Vishing</strong> is by voice call.</p><p><strong>What they want:</strong> your login, card details, one-time codes, or to install something on your device. Often the link leads to a page that looks exactly like your bank, a delivery firm or a government site.</p><p><strong>The tells:</strong></p><ul><li><strong>Lookalike addresses:</strong> a sender or link with a tiny change: an extra letter, a hyphen, a different ending. If a delivery firm\'s real site is "parcelco.co.uk", then "parcelco-redelivery-uk.com" is not it.</li><li><strong>Generic greetings:</strong> "Dear customer". Though some use your real name from leaked data.</li><li><strong>Urgency:</strong> "Your account will be suspended in 24 hours." "Your parcel will be returned."</li><li><strong>Small payments:</strong> "Pay $1.45 to rebook delivery." The small amount is bait to get your full card details.</li><li><strong>Links where you don\'t expect them:</strong> a genuine organisation can send texts, but you never need to use their link; go to their site or app yourself.</li></ul><p><strong>The safe habit:</strong> don\'t click links in unexpected messages. Open the app or type the website yourself. If the message was real, the same information will be there.</p><p><strong>Reporting in the UK:</strong> forward scam texts to 7726 (free), and scam emails to report@phishing.gov.uk.</p>',
     },
     {
       kind: 'check',
-      question: 'A text says your parcel is held: "Pay £1.45 at [link]". What\'s the safe move?',
-      options: ['Pay £1.45, it\'s tiny', 'Don\'t click; check the delivery firm\'s site or app yourself', 'Reply STOP'],
+      question: 'A text says your parcel is held: "Pay $1.45 at [link]". What\'s the safe move?',
+      options: ['Pay $1.45, it\'s tiny', 'Don\'t click; check the delivery firm\'s site or app yourself', 'Reply STOP'],
       answer: 1,
       explanation: 'The small fee is bait for your full card details.',
     },
@@ -49,13 +49,13 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'A lookalike web address', group: 0 },
           { text: 'You typed the site yourself', group: 1 },
-          { text: '"Pay £1.45 to rebook"', group: 0 },
+          { text: '"Pay $1.45 to rebook"', group: 0 },
           { text: '"Suspended in 24 hours"', group: 0 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why ask for a tiny payment like £1.45?',
+        prompt: 'Why ask for a tiny payment like $1.45?',
         options: [
           { text: 'Because postage is cheap', why: 'It\'s bait.' },
           { text: 'To test your bank', why: 'To capture card details.' },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'Hover before you click',
     summary: 'On a computer, hovering over a link shows where it really goes. The words in a link can say anything; the address underneath is what counts. On phones, press and hold to preview.',
   },
-  notes: '7726 and report@phishing.gov.uk (NCSC Suspicious Email Reporting Service) are real UK services. Example domains fictional (parcelco). Femi per CAST.',
+  notes: '7726 and report@phishing.gov.uk (NCSC Suspicious Email Reporting Service) are real UK services. Example domains fictional (parcelco). Finn per CAST.',
 };
 
 export default lesson;

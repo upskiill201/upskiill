@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi decodes past-paper questions.',
+    scenario: 'Niko decodes past-paper questions.',
     items: [
       {
         kind: 'typeAnswer',
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request helps Kofi decode a question without skipping the work?',
+        prompt: 'Which request helps Niko decode a question without skipping the work?',
         options: [
           { text: 'Answer this question with full working.', why: 'Then he only reads it.' },
           { text: 'Is this question hard?', why: 'Not a decoding question.' },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: "I knew all the Physics in the mock, but I wrote one line for a 6-mark question.",
-        prompt: 'What should Kofi tell David?',
+        prompt: 'What should Niko tell David?',
         options: [
           { text: 'One line is always enough.', why: 'Not for 6 marks.' },
           { text: 'Check the marks before you answer. 6 marks usually means about 6 points or steps.' },
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The question gives H = 1 and O = 16. Kofi knows H is really 1.008. What should he use?',
+        prompt: 'The question gives H = 1 and O = 16. Niko knows H is really 1.008. What should he use?',
         options: [
           { text: 'The values the question gives: H = 1, O = 16' },
           { text: '1.008, because it is more accurate', why: 'Use what the question gives. That is what the mark scheme expects.' },

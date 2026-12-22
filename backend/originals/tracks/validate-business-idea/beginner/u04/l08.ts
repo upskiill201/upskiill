@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Thursday\'s pass mark vs Sunday\'s results',
-      html: '<table><tr><th>Pass mark (set Thursday)</th><th>Result</th><th></th></tr><tr><td>At least 10 paid bookings</td><td>12 paid</td><td>Pass</td></tr><tr><td>At least half from strangers</td><td>9 of 12 (3 were friends)</td><td>Pass</td></tr><tr><td>At least 80% of bags on time</td><td>11 of 12 (one late, rain)</td><td>Pass</td></tr></table><p>Three passes. Now the honest part:</p><ul><li><strong>Small numbers.</strong> Twelve customers is a strong signal, not a proven business. One good weekend could be luck: first-weekend curiosity, a heavy rain week.</li><li><strong>Report everything.</strong> The late bag, the near mix-up, the locked gates and the 500 FCFA Clinton keeps per bag all go in the report. Leaving them out would fool the only person who matters: him.</li><li><strong>Look for the next signal.</strong> Seven of the twelve asked "same next weekend?". Will they actually book again? That\'s the real test of whether WashDay solves the problem (Chapter 5).</li></ul><p>A test passing doesn\'t mean "go all in". It means "the riskiest card survived; test the next one".</p>',
+      html: '<table><tr><th>Pass mark (set Thursday)</th><th>Result</th><th></th></tr><tr><td>At least 10 paid bookings</td><td>12 paid</td><td>Pass</td></tr><tr><td>At least half from strangers</td><td>9 of 12 (3 were friends)</td><td>Pass</td></tr><tr><td>At least 80% of bags on time</td><td>11 of 12 (one late, rain)</td><td>Pass</td></tr></table><p>Three passes. Now the honest part:</p><ul><li><strong>Small numbers.</strong> Twelve customers is a strong signal, not a proven business. One good weekend could be luck: first-weekend curiosity, a heavy rain week.</li><li><strong>Report everything.</strong> The late bag, the near mix-up, the locked gates and the $5 Clinton keeps per bag all go in the report. Leaving them out would fool the only person who matters: him.</li><li><strong>Look for the next signal.</strong> Seven of the twelve asked "same next weekend?". Will they actually book again? That\'s the real test of whether WashDay solves the problem (Chapter 5).</li></ul><p>A test passing doesn\'t mean "go all in". It means "the riskiest card survived; test the next one".</p>',
     },
     {
       kind: 'callout',
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: '11 of 12 bags came back on time. What percentage is that, to the nearest whole number?',
-        answers: ['92', '92%', '91.7', '91.67'],
+        answers: ['92', '92%', '91.7', '91.67', '$91.67'],
         placeholder: 'A number',
       },
       {
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['12 paid, pass', 'Run a second weekend'],
           ['7 asked about next week', 'See if they really rebook'],
-          ['500 FCFA kept per bag', 'Look at pricing later'],
+          ['$5 kept per bag', 'Look at pricing later'],
           ['One late bag', 'Warn customers about rain'],
         ],
       },

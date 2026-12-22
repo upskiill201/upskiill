@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Recruit two friends',
-  summary: 'Jayden\'s mate shows him a "gifting circle": put in £100, bring two friends, and you\'ll get £800 when you reach the middle. Three cards on the schemes that run on recruitment.',
+  summary: 'Jayden\'s mate shows him a "gifting circle": put in $100, bring two friends, and you\'ll get $800 when you reach the middle. Three cards on the schemes that run on recruitment.',
   minutes: 10,
   outcomes: [
     'Tell Ponzi, pyramid and "circle" schemes apart',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'In a "gifting circle", where does your promised £800 come from?',
+      question: 'In a "gifting circle", where does your promised $800 come from?',
       options: ['New people\'s money', 'Investment profits', 'A charity'],
       answer: 0,
       explanation: 'There\'s nothing invested. Payouts only come from new recruits.',
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Bring two friends to move up"', group: 0 },
           { text: 'Selling a real product to real customers', group: 1 },
-          { text: '"Put in £100, get £800"', group: 0 },
+          { text: '"Put in $100, get $800"', group: 0 },
           { text: 'Payouts depend on new members joining', group: 0 },
         ],
       },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         prompt: 'Grace\'s best reply?',
         options: [
           { text: 'Then it\'s fine.', why: 'The label doesn\'t matter.' },
-          { text: 'Join but don\'t recruit.', why: 'You\'d still likely lose your £100.' },
+          { text: 'Join but don\'t recruit.', why: 'You\'d still likely lose your $100.' },
           { text: 'A new name doesn\'t change the maths. If you get paid from new people joining, most people lose. And you\'d be recruiting your mates.' },
         ],
         answer: 2,
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         lines: [
           '"It\'s a community."',
           '"Everyone helps each other."',
-          '"You get your £800 once 8 new people join under you."',
+          '"You get your $800 once 8 new people join under you."',
         ],
         bug: 2,
         fix: 'Payouts depending on new joiners = a pyramid.',
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What can Jayden lose besides £100?',
+        prompt: 'What can Jayden lose besides $100?',
         options: [
           { text: 'Nothing', why: 'Relationships suffer.' },
           { text: 'His phone', why: 'Friendships, mainly.' },

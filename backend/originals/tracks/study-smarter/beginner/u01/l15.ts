@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the test moves forward',
-  summary: 'Mrs Asante moves the test to Monday. Kofi has a weekend, a syllabus and a quiz set-up. Time to show what you have.',
+  summary: 'Mrs Keller moves the test to Monday. Niko has a weekend, a syllabus and a quiz set-up. Time to show what you have.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Show you can pick strong study habits over weak ones', 'Combine the syllabus, the quiz set-up and the three-pass session'],
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'Friday, 3:05pm',
       beats: [
         { speaker: 'asante', text: 'Change of plan. The moles test is on Monday, not next Friday. I want it marked before half-term.' },
-        { speaker: 'narrator', text: 'Groans across the room. Kofi checks his syllabus colours: two greens, one amber, one red. Limiting reagents.' },
+        { speaker: 'narrator', text: 'Groans across the room. Niko checks his syllabus colours: two greens, one amber, one red. Limiting reagents.' },
         { speaker: 'efua', text: "You're calm. Why are you calm?" },
         { speaker: 'kofi', text: "Because I know exactly what I don't know. One red. That's my weekend." },
       ],
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Kofi has one weekend. What should he do first?',
+        prompt: 'Niko has one weekend. What should he do first?',
         options: [
           { text: 'Reread all his notes from the start', why: 'Rereading everything ignores what he already knows.' },
           { text: 'Study his red line (limiting reagents), then his amber' },
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which quiz set-up is best for Kofi this weekend?',
+        prompt: 'Which quiz set-up is best for Niko this weekend?',
         options: [
           { text: 'Quiz me on chemistry.', why: 'No topic, no level, no rules.' },
           {
@@ -102,14 +102,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Kofi\'s weekend plan.',
+        prompt: 'Complete Niko\'s weekend plan.',
         template: 'Saturday: [[1]] line first. Sunday: quiz on the [[2]] line. Monday morning: a quick quiz on the [[3]].',
         blanks: [['red'], ['amber'], ['greens', 'green']],
         distractors: ['blue', 'whole book'],
       },
       {
         kind: 'mcq',
-        prompt: "After Saturday's quiz, Kofi gets both limiting reagent questions right without notes. What colour is that line now?",
+        prompt: "After Saturday's quiz, Niko gets both limiting reagent questions right without notes. What colour is that line now?",
         options: [
           { text: 'Still red', why: 'He got them right without notes. It has earned green.' },
           { text: 'Green' },
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: "Build Kofi's answer to Efua.",
+        prompt: "Build Niko's answer to Emma.",
         tiles: ['I', 'know', 'exactly', 'what', 'I', "don't", 'know'],
         distractors: ['everything', 'nothing'],
       },

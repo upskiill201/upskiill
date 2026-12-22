@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Refilling the fund',
-  summary: 'The emergency fund did its job. Now it holds GH₵20, and the next emergency won\'t wait. Kofi has to refill it without stopping the laptop jar. Step by step, here\'s how.',
+  summary: 'The emergency fund did its job. Now it holds $20, and the next emergency won\'t wait. Niko has to refill it without stopping the laptop jar. Step by step, here\'s how.',
   minutes: 11,
   outcomes: [
     'Make a plan to refill an emergency fund',
@@ -16,17 +16,17 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'The refill plan',
       steps: [
-        { title: '1. Write the gap', body: 'Target GH₵300. Now GH₵20. Gap: GH₵280.' },
+        { title: '1. Write the gap', body: 'Target $300. Now $20. Gap: $280.' },
         { title: '2. Refill comes first', body: 'Until the fund is back, the next surprise has nowhere to go but the laptop jar or a loan. So refilling jumps the queue.' },
-        { title: '3. Pick where the refill comes from', body: 'Kofi redirects the GH₵70 weekly leak money to the emergency fund instead of the jar. The GH₵230 on the 1st still goes to the jar.' },
-        { title: '4. Set the timeline', body: 'GH₵280 ÷ GH₵70 = 4 weeks. Weeks 9 to 12. The jar grows more slowly for a month (about GH₵55 a week) but never stops.' },
+        { title: '3. Pick where the refill comes from', body: 'Niko redirects the $70 weekly leak money to the emergency fund instead of the jar. The $230 on the 1st still goes to the jar.' },
+        { title: '4. Set the timeline', body: '$280 ÷ $70 = 4 weeks. Weeks 9 to 12. The jar grows more slowly for a month (about $55 a week) but never stops.' },
         { title: '5. Change the automatic transfer', body: 'He switches the Sunday scheduled transfer to the emergency fund for four weeks, with a reminder in week 12 to switch it back.' },
-        { title: '6. Switch back', body: 'When the fund hits GH₵300, the GH₵70 goes back to the jar. Done.' },
+        { title: '6. Switch back', body: 'When the fund hits $300, the $70 goes back to the jar. Done.' },
       ],
     },
     {
       kind: 'check',
-      question: 'Gap GH₵150, refilling GH₵50 a week. How many weeks?',
+      question: 'Gap $150, refilling $50 a week. How many weeks?',
       options: ['5', '3', '2'],
       answer: 1,
       explanation: '150 ÷ 50 = 3.',
@@ -42,13 +42,13 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Target GH₵300, now GH₵20. How big is the gap?',
-        answers: ['280', 'GH₵280', '280 cedis'],
+        prompt: 'Target $300, now $20. How big is the gap?',
+        answers: ['280', '$280'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵280 at GH₵70 a week. How many weeks to refill?',
+        prompt: '$280 at $70 a week. How many weeks to refill?',
         answers: ['4', 'four', '4 weeks'],
         placeholder: 'A number',
       },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why does refilling jump ahead of the laptop?',
         options: [
           { text: 'Because the laptop doesn\'t matter', why: 'It matters; the fund protects it.' },
-          { text: 'Because banks require it', why: 'It\'s Kofi\'s rule.' },
+          { text: 'Because banks require it', why: 'It\'s Niko\'s rule.' },
           { text: 'Until it\'s full, the next surprise would hit the laptop jar or a loan' },
         ],
         answer: 2,
@@ -71,9 +71,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'During the refill, how much goes to the laptop jar each week?',
         options: [
-          { text: 'About GH₵55 (the budget savings part)' },
-          { text: 'GH₵125, same as before', why: 'GH₵70 of it is going to the fund for 4 weeks.' },
-          { text: 'Nothing', why: 'The GH₵230 on the 1st still goes to the jar.' },
+          { text: 'About $55 (the budget savings part)' },
+          { text: '$125, same as before', why: '$70 of it is going to the fund for 4 weeks.' },
+          { text: 'Nothing', why: 'The $230 on the 1st still goes to the jar.' },
         ],
         answer: 0,
       },
@@ -100,23 +100,23 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which step will make the refill drag on forever?',
         lines: [
-          'Gap: GH₵280.',
+          'Gap: $280.',
           'Refill: "whatever I can spare".',
           'Switch back when full.',
         ],
         bug: 1,
-        fix: 'Refill: GH₵70 a week for 4 weeks.',
+        fix: 'Refill: $70 a week for 4 weeks.',
         explanation: '"Whatever I can spare" is "save what\'s left" again.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Jar at week 8: GH₵1,260. Four weeks at GH₵55. Jar at week 12?',
-        answers: ['1480', '1,480', 'GH₵1,480', 'GH₵1480'],
+        prompt: 'Jar at week 8: $1,260. Four weeks at $55. Jar at week 12?',
+        answers: ['1480', '1,480', '$1,480', '$1480'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each week to where the GH₵70 goes.',
+        prompt: 'Match each week to where the $70 goes.',
         pairs: [
           ['Weeks 1 to 8', 'Laptop jar'],
           ['Weeks 9 to 12', 'Emergency fund'],
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Every refill teaches something',
-    summary: 'After each emergency, ask: was the fund big enough? If it barely covered it, raise the target a little once it\'s refilled. Kofi\'s GH₵300 just covered GH₵280. He makes a note: aim for GH₵400 next semester.',
+    summary: 'After each emergency, ask: was the fund big enough? If it barely covered it, raise the target a little once it\'s refilled. Niko\'s $300 just covered $280. He makes a note: aim for $400 next semester.',
   },
   notes: 'Refill: EF 20 → 300 over weeks 9–12 at 70/week; jar 55/week → week 12 jar 1,480 (running numbers).',
 };

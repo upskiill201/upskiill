@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'story',
-      title: 'Femi\'s DMs',
+      title: 'Finn\'s DMs',
       beats: [
         { speaker: 'femi', text: 'Since my warning post, I\'ve had nine new "mentors" DM me. Nine.' },
         { speaker: 'grace', text: 'Case file says: out of the blue equals warning sign. Block, block, block.' },
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many new "mentors" messaged Femi after his post?',
+        prompt: 'How many new "mentors" messaged Finn after his post?',
         answers: ['9', 'nine'],
         placeholder: 'A number',
       },
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Femi get more scam DMs after posting?',
+        prompt: 'Why did Finn get more scam DMs after posting?',
         options: [
           { text: 'Coincidence', why: 'Victims are often re-targeted.' },
           { text: 'His post was illegal', why: 'It was helpful; scammers re-target.' },
@@ -161,7 +161,7 @@ const lesson: OriginalLesson = {
     title: 'Sucker lists',
     summary: 'Scammers share and sell lists of people who have responded to scams before. That\'s why victims are often targeted again, including by fake "recovery" services.',
   },
-  notes: 'FCA warnings on cold calls, crypto protection, social media ads. Femi per CAST.',
+  notes: 'FCA warnings on cold calls, crypto protection, social media ads. Finn per CAST.',
 };
 
 export default lesson;

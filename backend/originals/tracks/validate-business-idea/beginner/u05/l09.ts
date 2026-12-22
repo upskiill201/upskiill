@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Evidence board v5',
-      text: 'Food delivery: killed. Laundry is a real problem: supported. They pay for pickup: supported, 54 bags. They come back: supported, 8 of 12. Real pull: supported, 45% very disappointed. Mama Rose partnership: supported, up to 25 bags. Capacity beyond 25 bags: untested. The price pays Clinton fairly: doubtful, 500 FCFA a bag.',
+      text: 'Food delivery: killed. Laundry is a real problem: supported. They pay for pickup: supported, 54 bags. They come back: supported, 8 of 12. Real pull: supported, 45% very disappointed. Mama Rose partnership: supported, up to 25 bags. Capacity beyond 25 bags: untested. The price pays Clinton fairly: doubtful, $5 a bag.',
       hotspots: [
-        { phrase: 'Food delivery: killed', note: 'Week one\'s idea. One evening and ten doors saved 350,000 FCFA. The most valuable "failure" on the board.' },
-        { phrase: 'They pay for pickup: supported, 54 bags', note: 'The riskiest card since Chapter 2, now backed by three weekends of real Mobile Money payments.' },
+        { phrase: 'Food delivery: killed', note: 'Week one\'s idea. One evening and ten doors saved $3,500. The most valuable "failure" on the board.' },
+        { phrase: 'They pay for pickup: supported, 54 bags', note: 'The riskiest card since Chapter 2, now backed by three weekends of real mobile payment payments.' },
         { phrase: 'They come back: supported, 8 of 12', note: 'Two-thirds of the first customers paid again. The hardest card to fake.' },
         { phrase: 'Capacity beyond 25 bags: untested', note: 'Mama Rose\'s limit. Growth needs a second washer, a second bicycle, or both.' },
-        { phrase: 'The price pays Clinton fairly: doubtful', note: '27,000 FCFA kept over three weekends of hills. This card opens the next course: How to Price a Product or Service.' },
+        { phrase: 'The price pays Clinton fairly: doubtful', note: '$270 kept over three weekends of hills. This card opens the next course: How to Price a Product or Service.' },
       ],
     },
     {
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
     title: 'Keep the board',
     summary: 'Founders who keep testing after launch keep the board too: new cards for new markets, prices and products. It\'s a habit, not a one-off.',
   },
-  notes: 'Board v5 (fictional) summarises the course: food delivery killed; laundry problem, payment (54 bags), return (8 of 12), pull (45%), partnership (25 bags) supported; capacity beyond 25 untested; fair price doubtful (500 FCFA kept per bag, 27,000 FCFA total).',
+  notes: 'Board v5 (fictional) summarises the course: food delivery killed; laundry problem, payment (54 bags), return (8 of 12), pull (45%), partnership (25 bags) supported; capacity beyond 25 untested; fair price doubtful ($5 kept per bag, $270 total).',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: '"Willpower is enough"',
-  summary: 'Kofi used to think good savers were just stronger people. Three weeks on autopilot have him rethinking. Five myths about willpower and saving, tested.',
+  summary: 'Niko used to think good savers were just stronger people. Three weeks on autopilot have him rethinking. Five myths about willpower and saving, tested.',
   minutes: 10,
   outcomes: [
     'Explain why systems beat willpower',
@@ -23,22 +23,22 @@ const lesson: OriginalLesson = {
         {
           text: 'Making a good choice easy, and a bad one a bit harder, changes what people do.',
           isFact: true,
-          explain: 'Fact. Behavioural scientists call it choice architecture. Kofi\'s jar is one step away from saving and several steps away from spending.',
+          explain: 'Fact. Behavioural scientists call it choice architecture. Niko\'s jar is one step away from saving and several steps away from spending.',
         },
         {
           text: 'If you slip once, it proves you can\'t save.',
           isFact: false,
-          explain: 'Myth. Two missed Sundays led Kofi to a better system. Slips are information.',
+          explain: 'Myth. Two missed Sundays led Niko to a better system. Slips are information.',
         },
         {
           text: 'Tired, hungry or stressed people find temptation harder to resist.',
           isFact: true,
-          explain: 'Fact. That\'s why Yaw\'s raids happened after 10 p.m. Rules set in daytime protect night-time you.',
+          explain: 'Fact. That\'s why Max\'s raids happened after 10 p.m. Rules set in daytime protect night-time you.',
         },
         {
           text: 'Automatic saving only works for people with steady salaries.',
           isFact: false,
-          explain: 'Myth. Kofi\'s allowance is monthly and his beat money is irregular. He automates the steady part and has a rule for the irregular part.',
+          explain: 'Myth. Niko\'s allowance is monthly and his beat money is irregular. He automates the steady part and has a rule for the irregular part.',
         },
       ],
     },
@@ -86,9 +86,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'You\'re just more disciplined than me, chale.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'True, I\'m stronger.', why: 'Not true, and it doesn\'t help Yaw.' },
+          { text: 'True, I\'m stronger.', why: 'Not true, and it doesn\'t help Max.' },
           { text: 'I\'m really not. I missed two Sundays. My system just doesn\'t need me to be disciplined.' },
           { text: 'Try harder.', why: 'Effort fades. Systems don\'t.' },
         ],
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'How does Kofi automate saving with irregular beat money?',
+        prompt: 'How does Niko automate saving with irregular beat money?',
         options: [
           { text: 'Automate the steady allowance part; use the split rule when beat money arrives' },
           { text: 'He can\'t', why: 'He automates the steady part.' },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s system: how many decisions does he need to make each payday to save the GH₵230? (A number.)',
+        prompt: 'Niko\'s system: how many decisions does he need to make each payday to save the $230? (A number.)',
         answers: ['0', 'zero', 'none'],
         placeholder: 'A number',
       },

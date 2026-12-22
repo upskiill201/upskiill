@@ -26,7 +26,7 @@ export const TOOLKIT_CHECKS: [string, string][] = [
   ['temperature is deterministic per seed', 'm.reply("hello", temperature=1.0, seed=1).text == m.reply("hello", temperature=1.0, seed=1).text'],
   ['vector search finds the delivery-fee line', '(lambda s: ([s.add(i, l[2:]) for i, l in enumerate(policies.splitlines()) if l.startswith("- ")], s.search("Is delivery free?", k=1)[0]["text"].startswith("Delivery is free"))[1])(VectorStore())'],
   ['shop data sizes', 'len(list(csv.DictReader(open("rao_products.csv")))) == 120 and len(list(csv.DictReader(open("rao_orders.csv")))) == 300 and len(list(csv.DictReader(open("rao_questions.csv")))) == 30'],
-  ['every product price is in its category\'s range (ends in 99)', 'all(int(r["price_rupees"]) % 100 == 99 and int(r["price_rupees"]) >= 399 for r in csv.DictReader(open("rao_products.csv")))'],
+  ['every product price is in its category\'s range (one less than a multiple of 3)', 'all(int(r["price_usd"]) % 3 == 2 and int(r["price_usd"]) >= 11 for r in csv.DictReader(open("rao_products.csv")))'],
   [
     'grounded answering scores 20 of 30 on the eval set',
     'sum((r["answer_must_include"].lower() in m.reply(r["question"], context=policies).text.lower()) if r["answer_must_include"] != "NOT IN POLICY" else ("don\'t know" in m.reply(r["question"], context=policies).text.lower()) for r in csv.DictReader(open("rao_questions.csv"))) == 20',

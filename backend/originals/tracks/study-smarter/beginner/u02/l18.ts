@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Ten minutes to understand anything',
-  summary: 'Everything from this chapter, packed into one 10-minute routine Kofi can use on any topic, in any subject.',
+  summary: 'Everything from this chapter, packed into one 10-minute routine Niko can use on any topic, in any subject.',
   minutes: 12,
   outcomes: [
     'Run the 10-minute understanding routine',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi and David use the 10-minute routine.',
+    scenario: 'Niko and David use the 10-minute routine.',
     items: [
       {
         kind: 'orderLines',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: "I only had 4 minutes tonight, so I did Gap, Words and Idea and skipped Explain back.",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Perfect choice.', why: 'He skipped the one step he should never skip.' },
           { text: "Next time skip something else. Explain back is the one that tells you if you actually got it." },
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi starts a new History topic: the causes of a war. Which first request starts the routine?',
+        prompt: 'Niko starts a new History topic: the causes of a war. Which first request starts the routine?',
         options: [
           { text: 'Write my History essay.', why: 'Not studying, and not his work.' },
           { text: 'What do I need to know before studying the causes of this war? Ask me one question on each.' },

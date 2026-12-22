@@ -37,11 +37,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi writes definitions that earn marks.',
+    scenario: 'Niko writes definitions that earn marks.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Which definition of diffusion is best for Kofi\'s notes?',
+        prompt: 'Which definition of diffusion is best for Niko\'s notes?',
         options: [
           { text: 'Stuff spreads out.', why: 'Misses the key terms.' },
           { text: 'A 45-word textbook definition copied exactly', why: 'Hard to remember, and copying again.' },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The AI lists key terms for a definition. What should Kofi check them against?',
+        prompt: 'The AI lists key terms for a definition. What should Niko check them against?',
         options: [
           { text: 'His textbook or past mark schemes' },
           { text: 'Nothing, the AI is always right', why: 'It is a good guesser, not the real source.' },

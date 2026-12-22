@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "Fine. But 10 minutes every Sunday? That's a lot.",
-        prompt: 'What could Kofi point out?',
+        prompt: 'What could Niko point out?',
         options: [
           { text: 'You just spent 9 minutes looking for one topic. Ten minutes a week saves you that every time.' },
           { text: 'You are right, skip it.', why: 'He would be back to nine-minute searches.' },

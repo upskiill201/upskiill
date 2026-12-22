@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Thanks for making time, Priya.',
           'Did you finish the octopus book?',
-          'So, between us, what do you really think of Femi?',
+          'So, between us, what do you really think of Finn?',
         ],
         bug: 2,
         fix: 'How did the launch go in the end?',

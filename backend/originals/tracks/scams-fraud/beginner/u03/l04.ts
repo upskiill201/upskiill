@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 2: read the code message.</strong> One-time codes usually come with words like "to approve a payment of £640 to..." or "to add your card to a new device". Read them. If the text says you\'re approving something you didn\'t start, stop. Codes are for you to type, never to read out.</p>',
+      html: '<p><strong>Card 2: read the code message.</strong> One-time codes usually come with words like "to approve a payment of $640 to..." or "to add your card to a new device". Read them. If the text says you\'re approving something you didn\'t start, stop. Codes are for you to type, never to read out.</p>',
     },
     {
       kind: 'text',
@@ -103,9 +103,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'A code text says "to approve £640 to J SMITH". You didn\'t make this payment. What do you do?',
+        prompt: 'A code text says "to approve $640 to J SMITH". You didn\'t make this payment. What do you do?',
         options: [
-          { text: 'Approve it to see what happens', why: 'That sends £640.' },
+          { text: 'Approve it to see what happens', why: 'That sends $640.' },
           { text: 'Don\'t share or use it; call your bank on a trusted number' },
           { text: 'Ignore it forever', why: 'Tell your bank.' },
         ],
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
     title: 'SIM swap',
     summary: 'In a SIM swap, criminals persuade your phone network to move your number to their SIM, so your codes go to them. If your phone suddenly loses signal for no reason, contact your network and bank quickly.',
   },
-  notes: 'UK Finance/Take Five: banks never ask for full PIN/password or to move money. Remote access scams: Action Fraud warnings. Femi per CAST.',
+  notes: 'UK Finance/Take Five: banks never ask for full PIN/password or to move money. Remote access scams: Action Fraud warnings. Finn per CAST.',
 };
 
 export default lesson;

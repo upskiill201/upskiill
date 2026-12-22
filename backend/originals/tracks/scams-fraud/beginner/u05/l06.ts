@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     title: 'Cyber Aware',
     summary: 'The UK government\'s Cyber Aware advice lists a few top actions: a strong separate email password, three random words, saving passwords in your browser or a manager, two-step verification, updates and backups.',
   },
-  notes: 'NCSC Cyber Aware actions. Femi per CAST.',
+  notes: 'NCSC Cyber Aware actions. Finn per CAST.',
 };
 
 export default lesson;

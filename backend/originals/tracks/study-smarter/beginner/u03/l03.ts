@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'steps',
-      title: 'The three-length summary (Efua\'s method)',
+      title: 'The three-length summary (Emma\'s method)',
       steps: [
         { title: 'One paragraph (5 minutes)', body: 'Close your notes. Write everything important about the topic in one paragraph, about 80 words.' },
         { title: 'Three bullets (2 minutes)', body: 'Cut it to the three most important points. This forces you to decide what really matters.' },
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi summarises Biology topics three ways.',
+    scenario: 'Niko summarises Biology topics three ways.',
     items: [
       {
         kind: 'orderLines',
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi has written his three summaries. Which request is best?',
+        prompt: 'Niko has written his three summaries. Which request is best?',
         options: [
           { text: 'Write three summaries of osmosis for me.', why: 'He already wrote his. Now he needs a check.' },
           { text: "Here are my three summaries of osmosis for final-year Biology. Did I miss a key point? Is anything wrong? Don't rewrite them." },
@@ -77,8 +77,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'efua',
-        message: "Kofi, your one-sentence summary is 47 words long.",
-        prompt: 'What should Kofi do?',
+        message: "Niko, your one-sentence summary is 47 words long.",
+        prompt: 'What should Niko do?',
         options: [
           { text: 'Keep it, more words means more learning.', why: 'Shortening is the learning here.' },
           { text: "Cut it again. If it's that long, he hasn't decided what matters most yet." },

@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Two requests for money',
       before: {
         label: 'The scam text',
-        text: 'From: an unknown number\n"Hi Mum, dropped my phone, new number"\n"Can\'t call, mic\'s broken"\n"£480 before 12 or they cut me off"\nPay to: an account in a stranger\'s name\nTone: rushed, a bit generic',
+        text: 'From: an unknown number\n"Hi Mum, dropped my phone, new number"\n"Can\'t call, mic\'s broken"\n"$480 before 12 or they cut me off"\nPay to: an account in a stranger\'s name\nTone: rushed, a bit generic',
       },
       after: {
         label: 'Jayden\'s real text last month',
-        text: 'From: his saved number\n"Mum can I borrow £20 for the cinema, I\'ll do the bins all week"\nHappy to call: he rang ten minutes later anyway\nNo deadline\nPay to: his own account, which she knows\nTone: very him, including the bins bribe',
+        text: 'From: his saved number\n"Mum can I borrow $20 for the cinema, I\'ll do the bins all week"\nHappy to call: he rang ten minutes later anyway\nNo deadline\nPay to: his own account, which she knows\nTone: very him, including the bins bribe',
       },
       notes: [
         'New number + can\'t call + deadline + stranger\'s account = four red flags in one text.',
@@ -91,8 +91,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much did the real Jayden ask to borrow, in pounds?',
-        answers: ['20', '£20'],
+        prompt: 'How much did the real Jayden ask to borrow, in dollars?',
+        answers: ['20', '$20'],
         placeholder: 'A number',
       },
       {

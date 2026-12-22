@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 6:15 p.m.',
       beats: [
-        { speaker: 'priya', text: 'My brother Rohan met someone on a language app. Now she\'s showing him a crypto bot, 2% a week, guaranteed. He\'s put in £1,200.' },
+        { speaker: 'priya', text: 'My brother Rohan met someone on a language app. Now she\'s showing him a crypto bot, 2% a week, guaranteed. He\'s put in $1,200.' },
         { speaker: 'grace', text: 'Pull up a chair. I\'ve got a file for this.' },
         { speaker: 'narrator', text: 'That evening, Grace is cooking when her phone rings. The screen shows her bank\'s name and its real number.' },
         { speaker: 'narrator', text: '"Mrs Grace? This is the fraud team. We\'ve seen two suspicious payments from your account in the last hour. We need to secure your money right now."' },
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter 2 challenge: Rohan, 34, Leicester. Met "Lin" on a language app two months ago. She never video calls. She\'s introduced a crypto bot: "2% a week, guaranteed". He\'s put in £1,200; the dashboard shows £1,900. Lin says to add £5,000 before "the next upgrade".',
+    scenario: 'Chapter 2 challenge: Rohan, 34, Leicester. Met "Lin" on a language app two months ago. She never video calls. She\'s introduced a crypto bot: "2% a week, guaranteed". He\'s put in $1,200; the dashboard shows $1,900. Lin says to add $5,000 before "the next upgrade".',
     items: [
       {
         kind: 'matchPairs',
@@ -31,14 +31,14 @@ const lesson: OriginalLesson = {
           ['Met online, never video calls', 'Romance-investment'],
           ['Dashboard showing profits', 'Fake platform'],
           ['"Guaranteed 2% a week"', 'Too good to be true'],
-          ['"Add £5,000 before the upgrade"', 'Push for more'],
+          ['"Add $5,000 before the upgrade"', 'Push for more'],
         ],
       },
       {
         kind: 'mcq',
         prompt: 'What\'s the most important thing for Rohan to do first?',
         options: [
-          { text: 'Add the £5,000 to protect his gains', why: 'That\'s the push for more.' },
+          { text: 'Add the $5,000 to protect his gains', why: 'That\'s the push for more.' },
           { text: 'Send no more money' },
           { text: 'Ask Lin if it\'s a scam', why: 'She\'s part of it.' },
         ],
@@ -86,11 +86,11 @@ const lesson: OriginalLesson = {
         lines: [
           'Stop sending money.',
           'Tell my bank and report it.',
-          'Pay the "upgrade fee" to unlock my £1,900 first.',
+          'Pay the "upgrade fee" to unlock my $1,900 first.',
         ],
         bug: 2,
         fix: 'Never pay to withdraw.',
-        explanation: 'The £1,900 is a fake number; the fee is more loss.',
+        explanation: 'The $1,900 is a fake number; the fee is more loss.',
       },
       {
         kind: 'orderLines',
@@ -109,8 +109,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Rohan put in £1,200. If he adds £5,000, how much would he have put in?',
-        answers: ['6200', '6,200', '£6,200', '£6200'],
+        prompt: 'Rohan put in $1,200. If he adds $5,000, how much would he have put in?',
+        answers: ['6200', '6,200', '$6,200', '$6200'],
         placeholder: 'A number',
       },
       {

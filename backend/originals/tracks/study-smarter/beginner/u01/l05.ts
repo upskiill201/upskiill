@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: moles finally click',
-  summary: 'Kofi used everything from this week on the topic he avoided for a year. Now it is your turn: level, gap, shape and the recipe, all mixed.',
+  summary: 'Niko used everything from this week on the topic he avoided for a year. Now it is your turn: level, gap, shape and the recipe, all mixed.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Show you can ask a study question that gets a useful answer', 'Use the four-part recipe without looking'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Sunday night',
       beats: [
-        { speaker: 'narrator', text: 'Sunday, 9pm. Two weeks to the test. Kofi opens his chat and types the whole recipe, from memory.' },
+        { speaker: 'narrator', text: 'Sunday, 9pm. Two weeks to the test. Niko opens his chat and types the whole recipe, from memory.' },
         { speaker: 'narrator', text: 'Ten minutes later he works out how many moles are in 36 grams of water. Two. He checks it in his textbook. Two.' },
         { speaker: 'kofi', text: 'Miracle. MIRACLE. I just did a moles question by myself.' },
         { speaker: 'miracle', text: "That's the point. The AI explained it. You did it. Now let's prove it stuck." },
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did Kofi\'s first question ("explain moles in chemistry") get a wall of text?',
+        prompt: 'Why did Niko\'s first question ("explain moles in chemistry") get a wall of text?',
         options: [
           { text: 'Moles are too hard for AI', why: 'The AI explained it well once it knew who was asking.' },
           { text: 'He used the wrong app', why: 'A different app would have guessed the same way.' },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi wants to practise moles. Which question is best?',
+        prompt: 'Niko wants to practise moles. Which question is best?',
         options: [
           { text: 'Moles questions.', why: 'No level, no job, no shape.' },
           {
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: 'I asked the AI about vectors and it used "scalar" five times. I still have no idea what scalar means.',
-        prompt: 'What should Kofi tell David?',
+        prompt: 'What should Niko tell David?',
         options: [
           { text: 'Ignore that word.', why: 'It might be the key word in the whole topic.' },
           { text: 'Ask it: "What does scalar mean? Explain it simply before you use it again."' },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the lesson to its big idea.',
         pairs: [
-          ["Kofi's first question", 'Short questions get answers for nobody'],
+          ["Niko's first question", 'Short questions get answers for nobody'],
           ['Good at, bad at', 'Explain and quiz: yes. Learn for you: no'],
           ['Tell it your level', 'Say what you already know'],
           ['The recipe', 'Who, what, need, how'],
@@ -114,13 +114,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: "Build the 'Who' part of Kofi's question.",
+        prompt: "Build the 'Who' part of Niko's question.",
         tiles: ['Final', 'year,', 'I', 'know', 'moles'],
         distractors: ['nothing', 'professor'],
       },
       {
         kind: 'mcq',
-        prompt: 'The AI says something about moles that disagrees with Kofi\'s textbook. What should he trust?',
+        prompt: 'The AI says something about moles that disagrees with Niko\'s textbook. What should he trust?',
         options: [
           { text: 'The AI, because it sounds more confident', why: 'Confidence is not the same as being right.' },
           { text: 'Whichever is shorter', why: 'Length has nothing to do with being right.' },

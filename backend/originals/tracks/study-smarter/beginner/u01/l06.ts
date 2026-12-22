@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi stops memorising and starts asking why.',
+    scenario: 'Niko stops memorising and starts asking why.',
     items: [
       {
         kind: 'sortGroups',
@@ -55,10 +55,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why should Kofi write his own guess before asking the AI "why"?',
+        prompt: 'Why should Niko write his own guess before asking the AI "why"?',
         options: [
           { text: 'Comparing his guess with the real reason is where the learning happens' },
-          { text: 'The AI needs his guess to answer', why: 'It can answer without it. The guess helps Kofi, not the AI.' },
+          { text: 'The AI needs his guess to answer', why: 'It can answer without it. The guess helps Niko, not the AI.' },
           { text: 'To save typing', why: 'It adds typing. It is worth it.' },
         ],
         answer: 0,
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: "I memorised all the Physics formulas, but in the mock I didn't know which one to use.",
-        prompt: 'What should Kofi suggest?',
+        prompt: 'What should Niko suggest?',
         options: [
           { text: 'Memorise them again, harder.', why: 'He already knew them. He did not understand them.' },
           { text: 'Ask for more formulas.', why: 'More to memorise, same problem.' },
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi just learned that ice floats. Which follow-up gets him the most?',
+        prompt: 'Niko just learned that ice floats. Which follow-up gets him the most?',
         options: [
           { text: 'OK thanks.', why: 'No follow-up, no deeper understanding.' },
           { text: "Why does ice float when most solids sink? My guess: ice is lighter. Is that right, and what does 'lighter' really mean here?" },

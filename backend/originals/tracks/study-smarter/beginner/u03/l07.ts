@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: "Kofi's mind map: how substances move in and out of cells. Tap each part.",
+      title: "Niko's mind map: how substances move in and out of cells. Tap each part.",
       text: 'In the centre: MOVEMENT IN AND OUT OF CELLS. Branch 1: DIFFUSION, labelled "high to low concentration, no energy". Branch 2: OSMOSIS, labelled "a special kind of diffusion, water only". Branch 3: ACTIVE TRANSPORT, labelled "low to high, needs energy". A link from OSMOSIS to DIFFUSION, labelled "same idea, but water across a membrane".',
       hotspots: [
         { phrase: 'MOVEMENT IN AND OUT OF CELLS', note: 'The centre is the big topic. Everything else branches from it.' },
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi maps how things move in and out of cells.',
+    scenario: 'Niko maps how things move in and out of cells.',
     items: [
       {
         kind: 'matchPairs',
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi has drawn his map. Which request is best?',
+        prompt: 'Niko has drawn his map. Which request is best?',
         options: [
           { text: 'Make me a mind map of cell transport.', why: 'He should build his own. This one is already done.' },
           { text: 'Here is my mind map as a list of branches and links. Which important connections are missing? Are any link labels wrong?' },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'efua',
         message: "I don't do mind maps. They take forever and look messy.",
-        prompt: 'What could Kofi say that is fair to Efua?',
+        prompt: 'What could Niko say that is fair to Emma?',
         options: [
           { text: 'You are wrong, mind maps are always best.', why: 'They are one tool. Her method already links ideas.' },
           { text: "Your notes already have arrows between ideas, which is the important part. A map just puts all the links on one page." },

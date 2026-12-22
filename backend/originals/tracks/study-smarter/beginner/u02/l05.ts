@@ -1,6 +1,6 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Kofi's first stoichiometry homework. */
+/** Chapter 2 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Niko's first stoichiometry homework. */
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the first homework',
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Friday homework: five stoichiometry questions. Last week Kofi was completely lost. This week he has a method.', replies: ['Mass, moles, ratio, moles, mass'] },
+        { tey: 'Friday homework: five stoichiometry questions. Last week Niko was completely lost. This week he has a method.', replies: ['Mass, moles, ratio, moles, mass'] },
         { tey: "Ha, exactly. Today mixes the gap hunt, recipes, analogies and the four steps. Some numbers to crunch too. Ready?" },
       ],
     },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "The AI said reactions are like a football team. So the atoms in water are still hydrogen gas and oxygen gas, just standing together?",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Yes, exactly.', why: 'That is the analogy taken too far.' },
           { text: 'Analogies are useless.', why: 'It helped. It just has a limit.' },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi still mixes up coefficients and subscripts. Which request is best?',
+        prompt: 'Niko still mixes up coefficients and subscripts. Which request is best?',
         options: [
           { text: 'Explain coefficients again, formally.', why: 'The same angle that did not stick.' },
           { text: 'I know cooking recipes well. Explain coefficients vs subscripts using a recipe, then quiz me with 4 questions, one at a time.' },

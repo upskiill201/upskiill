@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Memory edits itself towards what you hoped to hear. Notes don\'t. Five habits:</p><ol><li><strong>Write within the hour.</strong> Details fade fast, and the hopeful version fills the gap.</li><li><strong>Use their words.</strong> "Nothing dries, I wore damp jeans to class" beats "laundry is hard".</li><li><strong>Tag every line.</strong><ul><li><strong>FACT</strong>: something they did ("paid Mama Rose 2,400 FCFA last week")</li><li><strong>PAIN</strong>: what hurts and how much ("lost my whole Saturday")</li><li><strong>MONEY</strong>: anything about spending</li><li><strong>OPINION</strong>: what they think or would do ("I\'d use it")</li><li><strong>DOUBT</strong>: a reason it might not work ("I\'m broke till month end")</li></ul></li><li><strong>One page per person</strong>, with date, place and who they are (first-year, hostel, washes by hand).</li><li><strong>Count, don\'t remember.</strong> At the end of the week, count tags across all notes: how many FACT lines about paying? How many DOUBTs?</li></ol>',
+      html: '<p>Memory edits itself towards what you hoped to hear. Notes don\'t. Five habits:</p><ol><li><strong>Write within the hour.</strong> Details fade fast, and the hopeful version fills the gap.</li><li><strong>Use their words.</strong> "Nothing dries, I wore damp jeans to class" beats "laundry is hard".</li><li><strong>Tag every line.</strong><ul><li><strong>FACT</strong>: something they did ("paid Mama Rose $24 last week")</li><li><strong>PAIN</strong>: what hurts and how much ("lost my whole Saturday")</li><li><strong>MONEY</strong>: anything about spending</li><li><strong>OPINION</strong>: what they think or would do ("I\'d use it")</li><li><strong>DOUBT</strong>: a reason it might not work ("I\'m broke till month end")</li></ul></li><li><strong>One page per person</strong>, with date, place and who they are (first-year, hostel, washes by hand).</li><li><strong>Count, don\'t remember.</strong> At the end of the week, count tags across all notes: how many FACT lines about paying? How many DOUBTs?</li></ol>',
     },
     {
       kind: 'callout',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which tag?',
         groups: ['FACT', 'OPINION', 'DOUBT'],
         items: [
-          { text: '"Paid Mama Rose 2,400 FCFA last week"', group: 0 },
+          { text: '"Paid Mama Rose $24 last week"', group: 0 },
           { text: '"I\'d use a pickup service every week"', group: 1 },
           { text: '"I\'m broke till month end"', group: 2 },
           { text: '"Washed for three hours on Saturday"', group: 0 },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
           ['PAIN', '"Lost my whole Saturday"'],
           ['MONEY', '"Twice a month during exams"'],
           ['OPINION', '"Sounds useful"'],
-          ['DOUBT', '"I only have 1,000 FCFA left"'],
+          ['DOUBT', '"I only have $10 left"'],
         ],
       },
       {
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which note line should be rewritten?',
         lines: [
-          'Ama, first-year, Molyko hostel, washes by hand.',
+          'Zoe, first-year, Campus Hill hostel, washes by hand.',
           'FACT: washed for 3 hours last Saturday; jeans still wet Monday.',
           'She totally loves the idea.',
           'DOUBT: "I\'m broke till month end."',
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good note or weak note?',
         groups: ['Good note', 'Weak note'],
         items: [
-          { text: '"Paid 2,400 FCFA, exam week, couldn\'t dry anything"', group: 0 },
+          { text: '"Paid $24, exam week, couldn\'t dry anything"', group: 0 },
           { text: '"Seemed keen"', group: 1 },
           { text: '"Hangs jeans by the kitchen to dry"', group: 0 },
           { text: '"Good vibes overall"', group: 1 },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: option B',
-  summary: 'Day 22. Mr Rao chose option B: the ₹100 comeback code for Diwali, loyalty points in January. The January list has six ideas on it. Monday and Thursday updates go out at 6 p.m. Mr Rao hasn\'t called once. Quick check.',
+  summary: 'Day 22. Mr Rao chose option B: the $1 comeback code for Diwali, loyalty points in January. The January list has six ideas on it. Monday and Thursday updates go out at 6 p.m. Mr Rao hasn\'t called once. Quick check.',
   minutes: 11,
   milestone: 'CHECKPOINT',
   outcomes: ['Use change, scope and upwards tools without notes', 'Connect them to Chapters 1 to 3'],

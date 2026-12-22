@@ -15,10 +15,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Evidence board v3',
-      text: 'About 800 hostel students near campus already pay for laundry help sometimes: supported, by counting and interviews. Reachable market about 2.4 million FCFA a month; winnable with one bike about 360,000: estimated. Mama Rose is overloaded and can\'t collect: supported. Mama Rose would partner with me: untested, risk 15. They would pay me for pickup: untested, risk 25.',
+      text: 'About 800 hostel students near campus already pay for laundry help sometimes: supported, by counting and interviews. Reachable market about $24,000 a month; winnable with one bike about $3,600: estimated. Mama Rose is overloaded and can\'t collect: supported. Mama Rose would partner with me: untested, risk 15. They would pay me for pickup: untested, risk 25.',
       hotspots: [
         { phrase: 'About 800 hostel students near campus', note: '40 hostels × about 50 rooms = 2,000; 40% already pay sometimes (6 of 15 interviews).' },
-        { phrase: 'about 2.4 million FCFA a month', note: '800 × 2 bags a month × a guessed 1,500 FCFA. "Estimated", not "supported": the price is still a guess.' },
+        { phrase: 'about $24,000 a month', note: '800 × 2 bags a month × a guessed $15. "Estimated", not "supported": the price is still a guess.' },
         { phrase: 'Mama Rose is overloaded and can\'t collect', note: 'He saw it: about 15 baskets turned away on a rainy Saturday, and she can\'t leave the stand.' },
         { phrase: 'Mama Rose would partner with me', note: 'New card from the visit. Big if true: no washing room needed. Untested until she agrees.' },
         { phrase: 'They would pay me for pickup: untested, risk 25', note: 'Still the riskiest card. Three chapters in, nobody has paid Clinton for laundry yet. Chapter 4 tests it.' },
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         groups: ['Supported', 'Estimated', 'Untested'],
         items: [
           { text: 'Mama Rose can\'t collect', group: 0 },
-          { text: '2.4 million FCFA a month reachable', group: 1 },
+          { text: '$24,000 a month reachable', group: 1 },
           { text: 'Mama Rose would partner with me', group: 2 },
           { text: 'Students would pay me for pickup', group: 2 },
         ],
@@ -60,13 +60,13 @@ const lesson: OriginalLesson = {
         pairs: [
           ['800 likely customers', 'Counting plus interviews'],
           ['Mama Rose overloaded', 'Seeing it at the stand'],
-          ['360,000 FCFA winnable', 'One bike, 60 bags a week'],
+          ['$3,600 winnable', 'One bike, 60 bags a week'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'clinton',
-        message: 'The market is 2.4 million. Can I mark "they\'d pay me" as supported now?',
+        message: 'The market is $24,000. Can I mark "they\'d pay me" as supported now?',
         prompt: "Miracle's best reply?",
         options: [
           { text: 'Yes, the numbers prove it.', why: 'Estimates aren\'t payments.' },
@@ -104,11 +104,11 @@ const lesson: OriginalLesson = {
         lines: [
           'About 800 likely customers: supported (count + interviews).',
           'Mama Rose overloaded: supported (seen).',
-          'Reachable 2.4 million a month: supported (guaranteed income).',
+          'Reachable $24,000 a month: supported (guaranteed income).',
           'They\'d pay me: untested.',
         ],
         bug: 2,
-        fix: 'Reachable 2.4 million a month: estimated (price is a guess).',
+        fix: 'Reachable $24,000 a month: estimated (price is a guess).',
         explanation: 'It depends on a guessed price and on people paying; it\'s an estimate.',
       },
       {
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Three labels plus one',
     summary: 'This board adds "estimated" for numbers built from evidence but not yet proved by sales. It\'s honest about the difference between "likely" and "happened".',
   },
-  notes: 'Board v3 (fictional): 800 likely customers; reachable ~2.4 million FCFA/month and winnable ~360,000 FCFA/month (estimated); Mama Rose overloaded (supported); partnership untested (risk 15); pay-for-pickup untested (risk 25).',
+  notes: 'Board v3 (fictional): 800 likely customers; reachable ~$24,000/month and winnable ~$3,600/month (estimated); Mama Rose overloaded (supported); partnership untested (risk 15); pay-for-pickup untested (risk 25).',
 };
 
 export default lesson;

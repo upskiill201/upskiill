@@ -14,20 +14,20 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Yaw\'s way vs Kofi\'s way',
+      title: 'Max\'s way vs Niko\'s way',
       before: {
-        label: 'All or nothing (Yaw, last year)',
-        text: 'Weeks 1–3: saves GH₵300 a week. No fun, no food out. "New man!"\nWeek 4: exhausted, spends GH₵500 in one weekend.\nWeeks 5–10: nothing saved. "I\'m just bad at this."\nWeek 11: tries again, GH₵300 a week.\nWeek 13: crashes again.\nAfter 16 weeks: GH₵300.',
+        label: 'All or nothing (Max, last year)',
+        text: 'Weeks 1–3: saves $300 a week. No fun, no food out. "New man!"\nWeek 4: exhausted, spends $500 in one weekend.\nWeeks 5–10: nothing saved. "I\'m just bad at this."\nWeek 11: tries again, $300 a week.\nWeek 13: crashes again.\nAfter 16 weeks: $300.',
       },
       after: {
-        label: 'Slow and steady (Kofi, this semester)',
-        text: 'Every week: GH₵125, automatically. Fun line kept.\nWeeks 5–6: missed, fixed the system.\nWeek 9: emergency, paid from the fund; laptop slowed for 4 weeks, never stopped.\nAfter 16 weeks: about GH₵2,880, with windfalls and beats.',
+        label: 'Slow and steady (Niko, this semester)',
+        text: 'Every week: $125, automatically. Fun line kept.\nWeeks 5–6: missed, fixed the system.\nWeek 9: emergency, paid from the fund; laptop slowed for 4 weeks, never stopped.\nAfter 16 weeks: about $2,880, with windfalls and beats.',
       },
       notes: [
         'Bursts of extreme saving feel heroic and usually end in a crash and a spending binge.',
         'A steady amount you can keep beats a big amount you can\'t.',
         'Steady savers still have bad weeks. They fix the system and carry on; they don\'t start over from zero.',
-        'Kofi saved less per week than Yaw\'s best weeks, and nearly ten times as much in total.',
+        'Niko saved less per week than Max\'s best weeks, and nearly ten times as much in total.',
       ],
     },
     {
@@ -41,16 +41,16 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵125 a week for 16 weeks (before windfalls). Total?',
-        answers: ['2000', '2,000', 'GH₵2,000', 'GH₵2000'],
+        prompt: '$125 a week for 16 weeks (before windfalls). Total?',
+        answers: ['2000', '2,000', '$2,000', '$2000'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Yaw end up with only GH₵300?',
+        prompt: 'Why did Max end up with only $300?',
         options: [
           { text: 'Each extreme burst ended in a crash and a binge' },
-          { text: 'He earns less', why: 'He earns more than Kofi.' },
+          { text: 'He earns less', why: 'He earns more than Niko.' },
           { text: 'Bad luck', why: 'The pattern, not luck.' },
         ],
         answer: 0,
@@ -69,12 +69,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'This time I\'ll save GH₵400 a week! Starting Monday!',
-        prompt: 'Kofi\'s best reply?',
+        message: 'This time I\'ll save $400 a week! Starting Monday!',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Go for it!', why: 'He\'s crashed twice from this exact plan.' },
           { text: 'You\'ll never do it.', why: 'Unkind, and not true with a steady plan.' },
-          { text: 'What could you keep for a whole year? GH₵100 every week beats GH₵400 for three weeks.' },
+          { text: 'What could you keep for a whole year? $100 every week beats $400 for three weeks.' },
         ],
         answer: 2,
       },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line is the all-or-nothing trap?',
         lines: [
-          'Save GH₵100 every week.',
+          'Save $100 every week.',
           'Keep a small fun line.',
           'If I miss a week, the whole plan is ruined.',
         ],
@@ -108,18 +108,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Yaw\'s best weeks saved GH₵300; Kofi\'s saved GH₵125. Who saved more in total?',
+        prompt: 'Max\'s best weeks saved $300; Niko\'s saved $125. Who saved more in total?',
         options: [
-          { text: 'Yaw', why: 'His bursts kept crashing. He ended with GH₵300.' },
-          { text: 'Kofi, by far' },
-          { text: 'Same', why: 'About GH₵2,000 vs GH₵300.' },
+          { text: 'Max', why: 'His bursts kept crashing. He ended with $300.' },
+          { text: 'Niko, by far' },
+          { text: 'Same', why: 'About $2,000 vs $300.' },
         ],
         answer: 1,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Yaw saves a steady GH₵100 a week for a year (52 weeks), how much is that?',
-        answers: ['5200', '5,200', 'GH₵5,200', 'GH₵5200'],
+        prompt: 'If Max saves a steady $100 a week for a year (52 weeks), how much is that?',
+        answers: ['5200', '5,200', '$5,200', '$5200'],
         placeholder: 'A number',
       },
       {
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Raise it slowly',
     summary: 'Once a steady amount feels easy for a couple of months, raise it a little, by 10 or 20%. The Save More Tomorrow idea (Thaler and Benartzi, 2004) used this: people agreed in advance to save more when their pay went up, and savings rates rose steadily without anyone feeling a pinch.',
   },
-  notes: 'Yaw last year (fictional) ends at GH₵300. Kofi 16 × 125 = 2,000 (actual path lower due to refill; with windfalls & beats ≈ 2,880). Save More Tomorrow: Thaler & Benartzi (2004), JPE.',
+  notes: 'Max last year (fictional) ends at $300. Niko 16 × 125 = 2,000 (actual path lower due to refill; with windfalls & beats ≈ 2,880). Save More Tomorrow: Thaler & Benartzi (2004), JPE.',
 };
 
 export default lesson;

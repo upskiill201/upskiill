@@ -14,7 +14,7 @@ import l10 from './l10';
  * Chapter 3 — How many, and who else? David's question, top-down vs bottom-up
  * sizing, sizing in four steps, total / reachable / winnable, real competitors
  * (including doing nothing), visiting Mama Rose, why anyone would switch, and
- * evidence board v3. Challenge: size Bomaka and map the competition.
+ * evidence board v3. Challenge: size Westside and map the competition.
  */
 const unit: OriginalUnit = {
   key: 'u03',

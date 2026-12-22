@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 16 — Efua's notes vs Kofi's notes: myths about note-taking (handwriting, typing, neatness, length). */
+/** Chapter 3 · Lesson 16 — Emma's notes vs Niko's notes: myths about note-taking (handwriting, typing, neatness, length). */
 const lesson: OriginalLesson = {
   key: 'l16',
-  title: "Efua's notes vs Kofi's notes",
-  summary: 'Handwritten or typed? Neat or messy? Long or short? Efua and Kofi argue it out, and most of the popular answers turn out to be myths.',
+  title: "Emma's notes vs Niko's notes",
+  summary: 'Handwritten or typed? Neat or messy? Long or short? Emma and Niko argue it out, and most of the popular answers turn out to be myths.',
   minutes: 12,
   outcomes: [
     'Separate note-taking myths from what matters',
@@ -28,12 +28,12 @@ const lesson: OriginalLesson = {
         {
           text: 'The neater your notes, the more you learn from them.',
           isFact: false,
-          explain: 'Neatness can eat your time. Efua\'s notes are full of arrows and question marks. They work because of what she thinks while writing, not how pretty they are.',
+          explain: 'Neatness can eat your time. Emma\'s notes are full of arrows and question marks. They work because of what she thinks while writing, not how pretty they are.',
         },
         {
           text: 'Longer notes mean you have learned more.',
           isFact: false,
-          explain: "Kofi's 40 copied pages vs Efua's 12. Length often means copying. Short notes force decisions.",
+          explain: "Niko's 40 copied pages vs Emma's 12. Length often means copying. Short notes force decisions.",
         },
         {
           text: 'A laptop or phone in class can pull your attention away from the lesson.',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>So, Efua (paper) vs Kofi (Cornell notes, typed on his phone in the evening)? <strong>Both can work.</strong> The questions that matter:</p><ul><li>Am I writing <strong>my own words</strong>, or copying?</li><li>Do my notes have <strong>questions</strong> I can test myself with?</li><li>Can I <strong>find</strong> things in them?</li><li>If digital: are distractions <strong>closed</strong>?</li></ul><p>Pick the one you\'ll actually use, and judge your notes by what they make you <strong>do</strong>.</p>',
+      html: '<p>So, Emma (paper) vs Niko (Cornell notes, typed on his phone in the evening)? <strong>Both can work.</strong> The questions that matter:</p><ul><li>Am I writing <strong>my own words</strong>, or copying?</li><li>Do my notes have <strong>questions</strong> I can test myself with?</li><li>Can I <strong>find</strong> things in them?</li><li>If digital: are distractions <strong>closed</strong>?</li></ul><p>Pick the one you\'ll actually use, and judge your notes by what they make you <strong>do</strong>.</p>',
     },
     {
       kind: 'check',
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Efua and Kofi settle the argument.',
+    scenario: 'Emma and Niko settle the argument.',
     items: [
       {
         kind: 'sortGroups',
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'efua',
-        message: "Admit it, Kofi. Paper is better. Science says so.",
+        message: "Admit it, Niko. Paper is better. Science says so.",
         prompt: 'What is the most accurate reply?',
         options: [
           { text: 'Paper is always better, you are right.', why: 'The evidence is not that clear.' },
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi wants honest feedback on his notes. Which request is best?',
+        prompt: 'Niko wants honest feedback on his notes. Which request is best?',
         options: [
           { text: 'Are my notes beautiful?', why: 'Looks are not the point.' },
           { text: '[one page] Is this in my own words or copied-sounding? Does it have questions I can test myself with? What would make it more useful for revision?' },

@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi stops mixing up look-alike ideas.',
+    scenario: 'Niko stops mixing up look-alike ideas.',
     items: [
       {
         kind: 'sortGroups',
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi keeps confusing limiting and excess. Which request is best?',
+        prompt: 'Niko keeps confusing limiting and excess. Which request is best?',
         options: [
           { text: 'Explain limiting reagents.', why: 'One idea alone keeps the confusion.' },
           { text: 'Compare limiting and excess reagents in a table: meaning, an example, and the most common mix-up.' },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: 'In Physics I always mix up speed and velocity. They mean the same thing, right?',
-        prompt: 'What should Kofi suggest?',
+        prompt: 'What should Niko suggest?',
         options: [
           { text: 'Yes, same thing.', why: 'In Physics, velocity includes direction. Speed does not.' },
           { text: 'Just memorise both definitions separately.', why: 'Side by side is what fixes a mix-up.' },

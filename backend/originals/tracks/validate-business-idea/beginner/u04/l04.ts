@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Five steps before you test',
       steps: [
-        { title: '1. Name the assumption', body: '"Hostel students will pay 1,500 FCFA for laundry pickup."' },
+        { title: '1. Name the assumption', body: '"Hostel students will pay $15 for laundry pickup."' },
         { title: '2. Choose what you\'ll measure', body: 'Paid bookings, not likes or "interested" replies. Plus one thing about delivery: bags returned on time.' },
         { title: '3. Write the pass mark', body: 'The post reaches about 300 students in three hostel groups. Pass: at least 10 paid bookings, at least half from people Clinton doesn\'t know, and at least 80% of bags back on time.' },
         { title: '4. Write what happens next', body: 'Pass: run a second weekend. Fail: go back to interviews and find out why. Decided now, not later.' },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of Clinton\'s pass mark is too vague?',
         lines: [
-          'Assumption: students will pay 1,500 FCFA for pickup.',
+          'Assumption: students will pay $15 for pickup.',
           'Measure: paid bookings.',
           'Pass: "a good number" of bookings.',
           'Next: if pass, a second weekend.',

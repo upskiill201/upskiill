@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Unit Challenge: test day',
-  summary: "Monday, 8am. Mrs Asante hands out the moles test, with a surprise question at the end. Everything from Chapter 1, harder.",
+  summary: "Monday, 8am. Mrs Keller hands out the moles test, with a surprise question at the end. Everything from Chapter 1, harder.",
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use every study move from Chapter 1 together', 'Show you can get from "I don\'t get it" to "I can do it"'],
@@ -13,9 +13,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday, 8am',
       beats: [
-        { speaker: 'narrator', text: 'Monday. Kofi\'s phone is in his bag, switched off. No AI in the exam room. Only what he actually learned.' },
+        { speaker: 'narrator', text: 'Monday. Niko\'s phone is in his bag, switched off. No AI in the exam room. Only what he actually learned.' },
         { speaker: 'asante', text: 'Five questions. And one extra at the end, on limiting reagents, because some of you think I forgot about it.' },
-        { speaker: 'narrator', text: 'Kofi turns the page. Moles from mass. Molar mass of CO₂: count every atom. And the extra question... a recipe in disguise.' },
+        { speaker: 'narrator', text: 'Niko turns the page. Moles from mass. Molar mass of CO₂: count every atom. And the extra question... a recipe in disguise.' },
         { speaker: 'tey', text: "Three weeks ago, he typed four words and got a wall of text. Let's see what you would do in his seat." },
       ],
     },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Looking back: which change made the biggest difference to Kofi\'s first AI answer?',
+        prompt: 'Looking back: which change made the biggest difference to Niko\'s first AI answer?',
         options: [
           { text: 'Telling it his level and where he was stuck' },
           { text: 'Switching to a different AI', why: 'The same question gets the same guess anywhere.' },
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'After the test, Kofi starts the next topic: rates of reaction (red on his syllabus). Which first prompt is best?',
+        prompt: 'After the test, Niko starts the next topic: rates of reaction (red on his syllabus). Which first prompt is best?',
         options: [
           { text: 'Rates of reaction, detailed, like a textbook, with questions and answers.', why: 'Four mistakes in one line.' },
           {
@@ -74,18 +74,18 @@ const lesson: OriginalLesson = {
           { text: 'A brand new, red topic', group: 0 },
           { text: 'Instead of rereading before bed', group: 1 },
           { text: 'Finished a topic, checking against the syllabus', group: 2 },
-          { text: 'On the trotro with a photo of notes', group: 1 },
+          { text: 'On the bus with a photo of notes', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'efua',
-        message: 'You got 6 out of 6?! Kofi. How. You were failing moles three weeks ago.',
+        message: 'You got 6 out of 6?! Niko. How. You were failing moles three weeks ago.',
         prompt: "What's the most honest reply?",
         options: [
-          { text: 'AI did it for me.', why: 'It did not. Kofi did the test alone. AI helped him learn.' },
+          { text: 'AI did it for me.', why: 'It did not. Niko did the test alone. AI helped him learn.' },
           { text: "I'm just a genius.", why: 'Funny, but not the real reason.' },
-          { text: 'I used AI to explain it at my level, then made it quiz me every day. And your jollof explanation saved me.' },
+          { text: 'I used AI to explain it at my level, then made it quiz me every day. And your fried rice explanation saved me.' },
         ],
         answer: 2,
       },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The AI says the answer to a homework question is 2.5 moles. Kofi\'s working says 25. What should he do?',
+        prompt: 'The AI says the answer to a homework question is 2.5 moles. Niko\'s working says 25. What should he do?',
         options: [
           { text: 'Copy 2.5', why: "He still wouldn't know which is right, or why." },
           { text: 'Compare his working with the AI\'s step by step, and check against his textbook' },
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: "Put Kofi's whole three-week journey in order.",
+        prompt: "Put Niko's whole three-week journey in order.",
         lines: [
           'Four words, a wall of text',
           'Tells it his level and uses the recipe',
@@ -166,7 +166,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Next: Chapter 2',
-    summary: 'Kofi passed moles. Next comes stoichiometry, the topic that wouldn\'t click, and the day he has to explain it in front of the class.',
+    summary: 'Niko passed moles. Next comes stoichiometry, the topic that wouldn\'t click, and the day he has to explain it in front of the class.',
   },
   notes: 'CO2 = 44 g/mol; 132 ÷ 44 = 3. A:B 1:2, A=4, B=6 → B limits: 3. "6 out of 6" = five questions plus the extra one.',
 };

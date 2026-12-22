@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Kinwell, Manchester. Grace opens the research team\'s booking spreadsheet. Two patients are booked into Room 2 at 10:00. Row 14 has a phone number typed into the Time column.' },
         { speaker: 'grace', text: 'Right. Nobody panic. Eighteen years on a ward, I have fixed worse than this before breakfast.' },
-        { speaker: 'narrator', text: 'She sorts it in four minutes, with a phone call and a very calm voice. Then she walks over to Femi\'s desk.' },
-        { speaker: 'grace', text: 'Femi. Our app books thousands of hospital appointments. Why does it never put a phone number where a time should go?' },
+        { speaker: 'narrator', text: 'She sorts it in four minutes, with a phone call and a very calm voice. Then she walks over to Finn\'s desk.' },
+        { speaker: 'grace', text: 'Finn. Our app books thousands of hospital appointments. Why does it never put a phone number where a time should go?' },
         { speaker: 'femi', text: 'Because TypeScript won\'t let it. The code knows a time is a time. If you try to put a phone number there, it refuses before anything even runs.' },
         { speaker: 'grace', text: 'The code checks itself? Like a second nurse checking a dose?' },
         { speaker: 'femi', text: 'Exactly like that. Want me to show you?' },
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: '"Show me. Start from the very beginning."',
-            outcome: 'Femi grins and opens a blank file. Good call: everyone starts at the beginning, including Femi once.',
+            outcome: 'Finn grins and opens a blank file. Good call: everyone starts at the beginning, including Finn once.',
             best: true,
           },
           {
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         from: 'femi',
         message: 'Honest question before we start: why do you want to learn this?',
         options: [
-          { text: 'Everyone says I should.', why: 'That\'s a start, but Femi is asking what YOU want from it. A real reason keeps you going on hard days.' },
+          { text: 'Everyone says I should.', why: 'That\'s a start, but Finn is asking what YOU want from it. A real reason keeps you going on hard days.' },
           { text: 'I don\'t really know.', why: 'Grace does know: she wants the booking mistakes to stop. A clear reason makes learning stick.' },
           { text: 'I\'m tired of fixing the same spreadsheet mistakes. I want to build something that stops them.' },
         ],
@@ -158,7 +158,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Open the Code playground, switch to TypeScript, and make the computer greet three people, one line each.',
   },
-  notes: 'Kinwell, Grace, Femi, Priya and Jayden come from The Art of Small Talk (docs/originals/small-talk-outline.md); this course is set a few months later. console.log writes a line to the output; the runner shows it.',
+  notes: 'Kinwell, Grace, Finn, Priya and Jayden come from The Art of Small Talk (docs/originals/small-talk-outline.md); this course is set a few months later. console.log writes a line to the output; the runner shows it.',
 };
 
 export default lesson;

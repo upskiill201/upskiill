@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'text',
       html:
-        '<p>Femi draws two boxes on a sticky note. "Think of it like a medication check," he says. "Two nurses check the dose against the chart <em>before</em> it goes in. The patient never sees the chart. They just get the right dose."</p>' +
+        '<p>Finn draws two boxes on a sticky note. "Think of it like a medication check," he says. "Two nurses check the dose against the chart <em>before</em> it goes in. The patient never sees the chart. They just get the right dose."</p>' +
         '<p>TypeScript is the check. The JavaScript is what the patient gets. Every browser, every phone, every server runs the JavaScript, and the labels have already done their job.</p>',
     },
     {
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Femi\'s sticky note.',
+    scenario: 'Finn\'s sticky note.',
     items: [
       {
         kind: 'mcq',

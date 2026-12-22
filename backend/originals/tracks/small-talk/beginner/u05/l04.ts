@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Humour that works, and humour that doesn\'t',
-  summary: 'Grace makes Femi laugh every day. Then she tries the same joke on Arjun, over video, in Bengaluru. Silence. Not all humour travels, and some of it bites.',
+  summary: 'Grace makes Finn laugh every day. Then she tries the same joke on Arjun, over video, in Bengaluru. Silence. Not all humour travels, and some of it bites.',
   minutes: 12,
   outcomes: [
     'Know which kinds of humour are safest in small talk',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: "Thursday. On a video call, Arjun says the deadline moved. Grace, deadpan: \"Oh brilliant, my favourite thing.\" Femi would have laughed. Arjun says, \"I am glad you are happy about it.\" Silence. What happened?",
+          tey: "Thursday. On a video call, Arjun says the deadline moved. Grace, deadpan: \"Oh brilliant, my favourite thing.\" Finn would have laughed. Arjun says, \"I am glad you are happy about it.\" Silence. What happened?",
           replies: ['Sarcasm.', 'He didn\'t get the joke.'],
         },
         {

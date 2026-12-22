@@ -14,12 +14,12 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Every business idea rests on <strong>assumptions</strong>: things that must be true for it to work, which you haven\'t checked yet. Write them as sentences that could be wrong.</p><p>Five kinds come up in almost every idea:</p><ol><li><strong>Problem</strong>: "Students struggle to get food after 8 p.m."</li><li><strong>Customer</strong>: "First-year hostel students are the ones who struggle most."</li><li><strong>Money</strong>: "They\'ll pay 500 FCFA for delivery on top of the food."</li><li><strong>Reach</strong>: "I can reach them through the group chats."</li><li><strong>Delivery</strong>: "I can get food to a hostel in under 30 minutes."</li></ol><p>Clinton\'s list grows to eleven. Next to each he writes how he knows it. Eleven times, the answer is "I think so".</p><p>That\'s normal at the start. The point of validation is to turn "I think so" into "I checked", one assumption at a time, starting with the one that could kill the idea (lesson 7).</p>',
+      html: '<p>Every business idea rests on <strong>assumptions</strong>: things that must be true for it to work, which you haven\'t checked yet. Write them as sentences that could be wrong.</p><p>Five kinds come up in almost every idea:</p><ol><li><strong>Problem</strong>: "Students struggle to get food after 8 p.m."</li><li><strong>Customer</strong>: "First-year hostel students are the ones who struggle most."</li><li><strong>Money</strong>: "They\'ll pay $5 for delivery on top of the food."</li><li><strong>Reach</strong>: "I can reach them through the group chats."</li><li><strong>Delivery</strong>: "I can get food to a hostel in under 30 minutes."</li></ol><p>Clinton\'s list grows to eleven. Next to each he writes how he knows it. Eleven times, the answer is "I think so".</p><p>That\'s normal at the start. The point of validation is to turn "I think so" into "I checked", one assumption at a time, starting with the one that could kill the idea (lesson 7).</p>',
     },
     {
       kind: 'callout',
       tone: 'tip',
-      text: 'Write each assumption so it could be proved wrong. "Students like food" can\'t be. "Students will pay 500 FCFA for delivery" can.',
+      text: 'Write each assumption so it could be proved wrong. "Students like food" can\'t be. "Students will pay $5 for delivery" can.',
     },
   ],
   apply: {
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
         groups: ['Problem', 'Money', 'Reach'],
         items: [
           { text: 'Students struggle to get food after 8 p.m.', group: 0 },
-          { text: 'They\'ll pay 500 FCFA for delivery', group: 1 },
+          { text: 'They\'ll pay $5 for delivery', group: 1 },
           { text: 'The group chats will bring customers', group: 2 },
           { text: 'Hostel kitchens close too early', group: 0 },
           { text: 'Restaurants will give me a discount', group: 1 },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Customer', 'First-year hostel students struggle most'],
           ['Delivery', 'I can deliver in under 30 minutes'],
-          ['Money', 'They\'ll pay 500 FCFA on top'],
+          ['Money', 'They\'ll pay $5 on top'],
           ['Reach', 'Group chats will find customers'],
         ],
       },
@@ -65,15 +65,15 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Great, that\'s certainly true.', why: 'True but untestable; it tells you nothing.' },
           { text: 'Assumptions should be vague.', why: 'They should be specific enough to be wrong.' },
-          { text: 'Nobody could prove that wrong, so it can\'t be tested. Try "students will pay 500 FCFA for delivery after 8 p.m."' },
+          { text: 'Nobody could prove that wrong, so it can\'t be tested. Try "students will pay $5 for delivery after 8 p.m."' },
         ],
         answer: 2,
       },
       {
         kind: 'fillBlank',
         prompt: 'A testable assumption.',
-        template: 'First-year hostel students will [[1]] [[2]] FCFA for delivery after 8 p.m.',
-        blanks: [['pay'], ['500']],
+        template: 'First-year hostel students will [[1]] [[2]] dollars for delivery after 8 p.m.',
+        blanks: [['pay'], ['5']],
         distractors: ['like', 'many'],
       },
       {
@@ -90,8 +90,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which assumption can\'t be proved wrong?',
         lines: [
-          'Students will pay 500 FCFA for delivery.',
-          'I can deliver to Molyko in under 30 minutes.',
+          'Students will pay $5 for delivery.',
+          'I can deliver to Campus Hill in under 30 minutes.',
           'Students like convenience.',
           'At least 20 orders a night will come from the group chats.',
         ],
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Hypotheses',
     summary: 'In the Lean Startup approach, assumptions are called hypotheses, as in science. You don\'t prove a business idea right in one go; you test its riskiest guesses one at a time.',
   },
-  notes: 'Assumption categories are a teaching simplification of common startup frameworks (e.g. desirability / viability / feasibility; Lean Canvas). 500 FCFA delivery fee is fictional.',
+  notes: 'Assumption categories are a teaching simplification of common startup frameworks (e.g. desirability / viability / feasibility; Lean Canvas). $5 delivery fee is fictional.',
 };
 
 export default lesson;

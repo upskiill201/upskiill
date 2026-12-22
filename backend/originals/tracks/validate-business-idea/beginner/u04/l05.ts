@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of this test plan is dishonest?',
         lines: [
           'New pickup service; Mama Rose washes.',
-          'Pay 1,500 FCFA on Mobile Money to book Saturday.',
+          'Pay $15 by phone to book Saturday.',
           'Say we\'ve served 500 happy customers.',
           'Full refund if we can\'t collect.',
         ],
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'To keep the money if no one shows up', why: 'Refunds are promised.' },
           { text: 'Payment is the strongest evidence that they\'ll pay' },
-          { text: 'Because Mobile Money is required by law', why: 'It\'s about evidence.' },
+          { text: 'Because mobile payment is required by law', why: 'It\'s about evidence.' },
         ],
         answer: 1,
       },

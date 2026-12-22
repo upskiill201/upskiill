@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         label: 'Analogy',
         text: 'A football team needs 11 players and 1 ball for a match. 2H₂ + O₂ → 2H₂O is the same: every 2 moles of hydrogen need 1 mole of oxygen, and make 2 moles of water. The recipe ratio is the mole ratio.',
       },
-      notes: ['Same idea, but the analogy uses a world Kofi knows.', 'It gives him a picture to reason with.', 'But it is not the full story.'],
+      notes: ['Same idea, but the analogy uses a world Niko knows.', 'It gives him a picture to reason with.', 'But it is not the full story.'],
     },
     {
       kind: 'text',
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi uses analogies without getting trapped by them.',
+    scenario: 'Niko uses analogies without getting trapped by them.',
     items: [
       {
         kind: 'tapBuild',
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: 'The AI said electric current is like water in a pipe. Now I think electricity leaks out if you cut a wire.',
-        prompt: 'What should Kofi suggest?',
+        prompt: 'What should Niko suggest?',
         options: [
           { text: 'Ask it where the water analogy breaks. That leaking idea is exactly where.' },
           { text: 'Then electricity does leak.', why: 'That is the analogy breaking, not physics.' },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Kofi plays football every day. Which request is best?',
+        prompt: 'Niko plays football every day. Which request is best?',
         options: [
           { text: 'Explain mole ratios with any analogy.', why: '"Any" might be from a world he doesn\'t know.' },
           { text: 'Explain mole ratios with three analogies at once.', why: 'One good analogy, then its limits.' },

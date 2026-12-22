@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Arjun to Mr Rao, Day 21, 10:20 a.m.',
-      text: 'Diwali launch stays Day 28, with a ₹100 comeback code for every buyer. You chose option B: comeback code now, full loyalty points in January. What moves: coupons, from Day 24 to Day 26. Not in this version: points, wishlists, reviews, WhatsApp. New ideas go on the January list, and I\'ll send it every Thursday. Please send any requests to me, so the team stays on Diwali. Next update: Thursday, 6 p.m.',
+      text: 'Diwali launch stays Day 28, with a $1 comeback code for every buyer. You chose option B: comeback code now, full loyalty points in January. What moves: coupons, from Day 24 to Day 26. Not in this version: points, wishlists, reviews, WhatsApp. New ideas go on the January list, and I\'ll send it every Thursday. Please send any requests to me, so the team stays on Diwali. Next update: Thursday, 6 p.m.',
       hotspots: [
         { phrase: 'Diwali launch stays Day 28', note: 'Line one: the most important thing, and what stays the same.' },
         { phrase: 'You chose option B', note: 'The client\'s own choice, written down. Nobody remembers it differently later.' },

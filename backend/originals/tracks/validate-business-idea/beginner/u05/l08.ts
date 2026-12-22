@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'WashDay: validation summary',
-      html: '<p><strong>Problem.</strong> In rainy season, hostel students near the University of Buea lose about 3 hours every Saturday to hand-washing, and clothes don\'t dry. <em>Evidence: 9 of 15 interviews raised it unprompted.</em></p><p><strong>Customer.</strong> First- and second-year students in the hostels within 15 minutes of campus. <em>About 2,000 reachable; about 800 already pay for laundry help sometimes.</em></p><p><strong>Today\'s alternatives.</strong> Hand-washing (free, slow), Mama Rose (2,400 FCFA a basket, three days, carry it yourself), buying extra clothes.</p><p><strong>Offer.</strong> Pickup from your room Saturday from 9 a.m., washed by Mama Rose, back Sunday. 1,500 FCFA a bag, paid on Mobile Money.</p><p><strong>Evidence of demand.</strong> 54 paid bags over three weekends (12, 19, 23); 30 customers; 8 of the first 12 came back; 45% "very disappointed" in the survey.</p><p><strong>Risks.</strong> Mama Rose can wash about 25 bags a Saturday. One bicycle can\'t carry them all up the hill. Clinton keeps only 500 FCFA a bag.</p><p><strong>Decision.</strong> Persevere.</p><p><strong>Next tests.</strong> (1) Find a second washer. (2) Test a price that pays Clinton fairly. (3) Track every franc in and out for a month.</p>',
+      html: '<p><strong>Problem.</strong> In rainy season, hostel students near the University of Eugene lose about 3 hours every Saturday to hand-washing, and clothes don\'t dry. <em>Evidence: 9 of 15 interviews raised it unprompted.</em></p><p><strong>Customer.</strong> First- and second-year students in the hostels within 15 minutes of campus. <em>About 2,000 reachable; about 800 already pay for laundry help sometimes.</em></p><p><strong>Today\'s alternatives.</strong> Hand-washing (free, slow), Mama Rose ($24 a basket, three days, carry it yourself), buying extra clothes.</p><p><strong>Offer.</strong> Pickup from your room Saturday from 9 a.m., washed by Mama Rose, back Sunday. $15 a bag, paid by phone.</p><p><strong>Evidence of demand.</strong> 54 paid bags over three weekends (12, 19, 23); 30 customers; 8 of the first 12 came back; 45% "very disappointed" in the survey.</p><p><strong>Risks.</strong> Mama Rose can wash about 25 bags a Saturday. One bicycle can\'t carry them all up the hill. Clinton keeps only $5 a bag.</p><p><strong>Decision.</strong> Persevere.</p><p><strong>Next tests.</strong> (1) Find a second washer. (2) Test a price that pays Clinton fairly. (3) Track every dollar in and out for a month.</p>',
     },
     {
       kind: 'callout',
@@ -77,14 +77,14 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'The decision line.',
-        template: 'Decision: [[1]]. Next tests: a second washer, a fair [[2]], and tracking every franc.',
+        template: 'Decision: [[1]]. Next tests: a second washer, a fair [[2]], and tracking every dollar.',
         blanks: [['Persevere', 'persevere'], ['price']],
         distractors: ['Stop', 'logo'],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Over 54 bags, Clinton keeps 500 FCFA each. How much has he kept in total, in FCFA?',
-        answers: ['27000', '27,000'],
+        prompt: 'Over 54 bags, Clinton keeps $5 each. How much has he kept in total, in dollars?',
+        answers: ['270', '$270'],
         placeholder: 'A number',
       },
       {
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Problem: 9 of 15 interviews raised laundry.',
           'Demand: 54 paid bags over three weekends.',
-          'Market: every student in Cameroon will use WashDay.',
+          'Market: every student in the country will use WashDay.',
           'Return: 8 of the first 12 came back.',
         ],
         bug: 2,
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Not a business plan',
     summary: 'This page isn\'t a 40-page business plan; it\'s the evidence behind one. Many lenders and partners would rather read this page first.',
   },
-  notes: 'Summary uses the course\'s fictional data: 2,000 reachable, 800 likely; 54 paid bags (12, 19, 23); 30 customers; 8 of 12 returned; 45% very disappointed; 500 FCFA kept per bag (27,000 FCFA total).',
+  notes: 'Summary uses the course\'s fictional data: 2,000 reachable, 800 likely; 54 paid bags (12, 19, 23); 30 customers; 8 of 12 returned; 45% very disappointed; $5 kept per bag ($270 total).',
 };
 
 export default lesson;

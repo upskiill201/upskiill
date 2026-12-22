@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         { speaker: 'clinton', text: 'Look: about 20,000 students. If just 10% use WashDay, that\'s 2,000 customers!' },
         { speaker: 'david', text: 'Where did 10% come from?' },
         { speaker: 'clinton', text: '...It sounded small. Small is safe, right?' },
-        { speaker: 'david', text: 'Most of those students live at home or nowhere near Molyko. How many live in hostels you can reach on a bike? How many of those have the problem? And how often would they pay?' },
+        { speaker: 'david', text: 'Most of those students live at home or nowhere near Campus Hill. How many live in hostels you can reach on a bike? How many of those have the problem? And how often would they pay?' },
         { speaker: 'narrator', text: 'Clinton has no idea. So on Saturday, the two of them walk every street within fifteen minutes of campus with a notebook, counting hostels and asking caretakers how many rooms each one has.' },
         { speaker: 'tey', text: 'That\'s market sizing done properly: not a percentage of a big number, but a count of real people you could actually serve, built up from the bottom.' },
       ],
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
         prompt: 'Likely customer or not?',
         groups: ['Likely customer', 'Not likely'],
         items: [
-          { text: 'A first-year in a Molyko hostel, washing by hand', group: 0 },
+          { text: 'A first-year in a Campus Hill hostel, washing by hand', group: 0 },
           { text: 'A student living at home with a washing machine', group: 1 },
           { text: 'A student paying Mama Rose during exams', group: 0 },
           { text: 'A student in another town', group: 1 },

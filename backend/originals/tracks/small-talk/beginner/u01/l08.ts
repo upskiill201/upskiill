@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
           replies: ['So people liked Grace more than she thinks?'],
         },
         {
-          tey: "Very probably. While Grace was busy judging her own words, other people were noticing her warmth. Femi, for example, has already told two people the nurse is \"brilliant\". She doesn't know yet.",
+          tey: "Very probably. While Grace was busy judging her own words, other people were noticing her warmth. Finn, for example, has already told two people the nurse is \"brilliant\". She doesn't know yet.",
           replies: ['How do I quiet the voice?'],
         },
         {
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Grace\'s Friday replay, rewritten. Which line is still the old voice?',
         lines: [
-          'The coffee machine started badly, but Femi laughed and we\'re friends now.',
+          'The coffee machine started badly, but Finn laughed and we\'re friends now.',
           'The CEO smiled when I said "dry off".',
           'Everyone definitely thinks I\'m a strange old nurse.',
         ],

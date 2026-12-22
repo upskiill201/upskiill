@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Name the money',
-  summary: '"Savings 2" is easy to spend. "Laptop for my degree" is not. A study with families in India found that a simple label, even a photo, changed how much people saved. Kofi renames everything.',
+  summary: '"Savings 2" is easy to spend. "Laptop for my degree" is not. A study with families in India found that a simple label, even a photo, changed how much people saved. Niko renames everything.',
   minutes: 10,
   outcomes: [
     'Explain why labelled money is harder to spend',
@@ -18,15 +18,15 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p>That\'s <strong>earmarking</strong>: giving money a name and a purpose. It\'s mental accounting (from Budgeting for Beginners) used on purpose.</p><p>Kofi renames his pots:</p><ul><li>"Savings" becomes <strong>Laptop for my degree</strong>.</li><li>"Emergency" becomes <strong>Emergency: health, safety, can\'t study without it</strong>.</li><li>"Bus fund" becomes <strong>Bus home to Mum</strong>.</li></ul><p>And he puts a photo of the laptop model as his phone\'s lock screen.</p>',
+      html: '<p>That\'s <strong>earmarking</strong>: giving money a name and a purpose. It\'s mental accounting (from Budgeting for Beginners) used on purpose.</p><p>Niko renames his pots:</p><ul><li>"Savings" becomes <strong>Laptop for my degree</strong>.</li><li>"Emergency" becomes <strong>Emergency: health, safety, can\'t study without it</strong>.</li><li>"Bus fund" becomes <strong>Bus home to Mum</strong>.</li></ul><p>And he puts a photo of the laptop model as his phone\'s lock screen.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Reminders help too.</strong> In another study, people who got regular reminder messages about their savings goal saved more than those who didn\'t (Karlan and colleagues, 2016). Reminders that mentioned the specific goal worked best.</p><p>Kofi\'s reminder: every Sunday at 8 p.m., his phone says "Laptop: check the jar."</p>',
+      html: '<p><strong>Reminders help too.</strong> In another study, people who got regular reminder messages about their savings goal saved more than those who didn\'t (Karlan and colleagues, 2016). Reminders that mentioned the specific goal worked best.</p><p>Niko\'s reminder: every Sunday at 8 p.m., his phone says "Laptop: check the jar."</p>',
     },
     {
       kind: 'check',
-      question: 'Which pot name will be hardest for Kofi to raid?',
+      question: 'Which pot name will be hardest for Niko to raid?',
       options: ['Laptop for my degree', 'Savings 2', 'Misc'],
       answer: 0,
       explanation: 'A specific, meaningful name makes spending it feel like breaking a promise to yourself.',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Naming Kofi\'s money.',
+    scenario: 'Naming Niko\'s money.',
     items: [
       {
         kind: 'mcq',
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'Naming your money? That\'s a bit much, chale.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'You\'re right, it\'s silly.', why: 'Research says it works.' },
           { text: 'Try it. You\'d spend "Savings 2" on sneakers. Would you spend "Mum\'s hospital fund" on sneakers?' },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which of Kofi\'s set-ups weakens the label?',
+        prompt: 'Which of Niko\'s set-ups weakens the label?',
         lines: [
           'Pot name: Laptop for my degree.',
           'Lock screen: photo of the laptop model.',
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s reminder fires every Sunday for 16 weeks. How many reminders is that?',
+        prompt: 'Niko\'s reminder fires every Sunday for 16 weeks. How many reminders is that?',
         answers: ['16', 'sixteen'],
         placeholder: 'A number',
       },

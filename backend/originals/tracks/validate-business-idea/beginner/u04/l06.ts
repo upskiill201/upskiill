@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Sign-ups vs payments',
-  summary: 'Friday night, the post goes up. By Saturday morning, 41 students have replied "interested!" Clinton is celebrating. Then he counts the Mobile Money payments: 12.',
+  summary: 'Friday night, the post goes up. By Saturday morning, 41 students have replied "interested!" Clinton is celebrating. Then he counts the mobile payment payments: 12.',
   minutes: 11,
   outcomes: [
     'Tell interest from payment',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Counting payments',
-        text: '12 students paid 1,500 FCFA on Mobile Money.\nThat\'s about 29% of the people who said they were interested.\nEach of the 12 gave up real money.\nThis is the number the pass mark was written for.',
+        text: '12 students paid $15 by phone.\nThat\'s about 29% of the people who said they were interested.\nEach of the 12 gave up real money.\nThis is the number the pass mark was written for.',
       },
       notes: [
         'Interest is a signal; payment is evidence.',
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         groups: ['Interest', 'Evidence'],
         items: [
           { text: '"Interested!"', group: 0 },
-          { text: '1,500 FCFA received on Mobile Money', group: 1 },
+          { text: '$15 received by phone', group: 1 },
           { text: '"How does it work?"', group: 0 },
           { text: 'A bag waiting at the hostel door at 9 a.m.', group: 1 },
         ],
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
           'Post reached about 300 students.',
           '41 replied "interested".',
           'Result: 41 customers this weekend.',
-          '12 paid on Mobile Money.',
+          '12 paid by phone.',
         ],
         bug: 2,
         fix: 'Result: 12 paying customers this weekend.',
@@ -123,8 +123,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '12 paid 1,500 FCFA each. How much came in, in FCFA?',
-        answers: ['18000', '18,000'],
+        prompt: '12 paid $15 each. How much came in, in dollars?',
+        answers: ['180', '$180'],
         placeholder: 'A number',
       },
     ],
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Funnels',
     summary: 'A funnel shows how many people drop off at each step: saw it, showed interest, paid, came back. Every business has one. Chapter 5 adds the last step: did they come back?',
   },
-  notes: 'Fictional weekend 1: ~300 reached; 41 "interested" replies; 12 paid 1,500 FCFA (18,000 FCFA); 12/41 ≈ 29%.',
+  notes: 'Fictional weekend 1: ~300 reached; 41 "interested" replies; 12 paid $15 ($180); 12/41 ≈ 29%.',
 };
 
 export default lesson;

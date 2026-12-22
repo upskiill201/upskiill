@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'The explain-it-back test',
-  summary: "Kofi thinks he understands mole ratios. Then the AI pretends to be a confused classmate, and he finds out exactly where he doesn't.",
+  summary: "Niko thinks he understands mole ratios. Then the AI pretends to be a confused classmate, and he finds out exactly where he doesn't.",
   minutes: 12,
   outcomes: [
     'Set the AI up as a classmate who asks you questions',
@@ -16,25 +16,25 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The confused classmate',
       beats: [
-        { speaker: 'narrator', text: 'Thursday call. Kofi announces he has "basically mastered" stoichiometry.' },
+        { speaker: 'narrator', text: 'Thursday call. Niko announces he has "basically mastered" stoichiometry.' },
         { speaker: 'miracle', text: "Great. Then teach it to me. Pretend I missed the lesson." },
         { speaker: 'kofi', text: "OK so... you change grams to moles, then you... use the... the numbers. The ratio numbers. Then... grams again?" },
         { speaker: 'miracle', text: '"The numbers"? Which numbers? Why?' },
-        { speaker: 'narrator', text: "Silence. Kofi could follow a worked example. He couldn't explain one." },
+        { speaker: 'narrator', text: "Silence. Niko could follow a worked example. He couldn't explain one." },
         { speaker: 'miracle', text: "Don't feel bad, that's the most useful thing that happened to you this week. Now do it with the AI every time. Tell it to play a classmate who missed the lesson." },
         { speaker: 'tey', text: "This is sometimes called the Feynman technique, after the physicist Richard Feynman: if you can't explain it simply, you haven't understood it yet. Explaining shows you the holes." },
       ],
       choice: {
-        prompt: 'How should Kofi set up the AI?',
+        prompt: 'How should Niko set up the AI?',
         options: [
           {
             text: '"Pretend you\'re a classmate who missed the stoichiometry lesson. I\'ll explain it. Ask me questions whenever my explanation is vague or skips a step. Don\'t explain it yourself."',
-            outcome: 'Three questions in, the AI asks: "Why do you divide by molar mass and not multiply?" Kofi has to think. Now he really knows.',
+            outcome: 'Three questions in, the AI asks: "Why do you divide by molar mass and not multiply?" Niko has to think. Now he really knows.',
             best: true,
           },
           {
             text: '"Is my understanding of stoichiometry correct?"',
-            outcome: 'The AI says "Yes, broadly!" and adds a summary. Kofi learns nothing about his own holes.',
+            outcome: 'The AI says "Yes, broadly!" and adds a summary. Niko learns nothing about his own holes.',
           },
           {
             text: '"Explain stoichiometry to me so I can explain it to Miracle."',
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi explains it back.',
+    scenario: 'Niko explains it back.',
     items: [
       {
         kind: 'orderLines',
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which part of Kofi's explanation would the 'classmate' question first?",
+        prompt: "Which part of Niko's explanation would the 'classmate' question first?",
         lines: ['First you change the grams into moles.', 'Then you use the numbers.', 'Then you change moles back into grams.'],
         bug: 1,
         fix: 'Then you use the coefficients in the balanced equation to find the mole ratio.',
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: "I explained circuits to the AI and it said \"Great explanation!\" every time. Didn't help.",
-        prompt: 'What should Kofi suggest?',
+        prompt: 'What should Niko suggest?',
         options: [
           { text: 'Then you must understand it.', why: 'Praise is not a test.' },
           { text: 'Tell it to play a confused classmate and only ask questions where you are vague. No praise, no explaining.' },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why was Kofi\'s failed explanation to Miracle "the most useful thing that happened this week"?',
+        prompt: 'Why was Niko\'s failed explanation to Miracle "the most useful thing that happened this week"?',
         options: [
           { text: 'It was funny', why: 'It was, a bit. But that is not why it was useful.' },
           { text: 'Miracle explained it for him', why: 'She did not. She made him find the holes.' },

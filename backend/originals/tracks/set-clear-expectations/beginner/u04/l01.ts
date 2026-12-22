@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Day 20, 8:15 p.m., a phone call',
       beats: [
-        { speaker: 'narrator', text: 'Mr Rao, fast and excited: "Points for every rupee, a gold level, birthday rewards. My cousin\'s customers love it. Diwali is when everyone shops. We need it."' },
+        { speaker: 'narrator', text: 'Mr Rao, fast and excited: "Points for every dollar, a gold level, birthday rewards. My cousin\'s customers love it. Diwali is when everyone shops. We need it."' },
         { speaker: 'arjun', text: '(thinking) Loyalty points are a three-week job. We have ten days. And it\'s on the Won\'t list, in writing, which Mr Rao read the first line of.' },
         { speaker: 'narrator', text: 'Two answers are on the tip of Arjun\'s tongue. "Of course!" would make tonight\'s call lovely and the next ten days a disaster. "That\'s not possible" would be true and would make Mr Rao feel ignored.' },
       ],

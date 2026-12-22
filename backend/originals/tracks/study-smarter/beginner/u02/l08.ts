@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi draws the bridge.',
+    scenario: 'Niko draws the bridge.',
     items: [
       {
         kind: 'orderLines',
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which request gets Kofi a diagram he can draw?',
+        prompt: 'Which request gets Niko a diagram he can draw?',
         options: [
           { text: 'Show me a picture of stoichiometry.', why: 'A chat AI may not draw, and "a picture" is vague.' },
           { text: 'Describe a simple diagram of the stoichiometry method I could draw in 1 minute: boxes, arrows and labels only.' },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: 'The AI described the diagram really well. I\'ll just keep its description in my notes.',
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Draw it yourself from the description. Drawing it is what makes it stick.' },
           { text: 'Good idea.', why: 'Text about a diagram is not a diagram.' },

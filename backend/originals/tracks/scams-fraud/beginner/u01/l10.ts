@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 10. Unit Challenge: how scams work. Cliffhanger: Femi's crypto mentor. */
+/** Chapter 1 · Lesson 10. Unit Challenge: how scams work. Cliffhanger: Finn's crypto mentor. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: "Hi Nan"',
-  summary: 'Sunday in Salford. Nan shows Grace a text: "Hi Nan, it\'s Jayden, new number". Use everything from Chapter 1 to help her. Then on Monday, Femi can\'t stop talking about his crypto "mentor".',
+  summary: 'Sunday in Salford. Nan shows Grace a text: "Hi Nan, it\'s Jayden, new number". Use everything from Chapter 1 to help her. Then on Monday, Finn can\'t stop talking about his crypto "mentor".',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Help someone else spot and stop a scam', 'Use the recipe and the pause'],
@@ -13,16 +13,16 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Sunday, then Monday',
       beats: [
-        { speaker: 'narrator', text: 'Nan, holding out her phone: "Is this our Jayden? He says he\'s lost his phone and needs £350 for his laptop repair."' },
+        { speaker: 'narrator', text: 'Nan, holding out her phone: "Is this our Jayden? He says he\'s lost his phone and needs $350 for his laptop repair."' },
         { speaker: 'grace', text: 'Mum, he\'s sitting right there eating your roast potatoes.' },
         { speaker: 'jayden', text: '(mouth full) Not me, Nan.' },
-        { speaker: 'narrator', text: 'Monday, Kinwell kitchen. Femi, phone out: "This guy on Instagram is teaching me crypto trading. I put in £500, it\'s already £1,900. He says I\'m a natural."' },
+        { speaker: 'narrator', text: 'Monday, Kinwell kitchen. Finn, phone out: "This guy on Instagram is teaching me crypto trading. I put in $500, it\'s already $1,900. He says I\'m a natural."' },
         { speaker: 'tey', text: 'That\'s Chapter 1: impersonation, the four ingredients, hot thinking, the pause, and the scam file. Next: scams that promise to make you rich. First, Nan.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter 1 challenge: Nan, 72, Salford. Text from an unknown number: "Hi Nan it\'s Jayden, new number, my laptop broke and I need £350 today for college, don\'t tell Mum she\'ll go mad x".',
+    scenario: 'Chapter 1 challenge: Nan, 72, Salford. Text from an unknown number: "Hi Nan it\'s Jayden, new number, my laptop broke and I need $350 today for college, don\'t tell Mum she\'ll go mad x".',
     items: [
       {
         kind: 'matchPairs',
@@ -93,13 +93,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much did Nan\'s text ask for, in pounds?',
-        answers: ['350', '£350'],
+        prompt: 'How much did Nan\'s text ask for, in dollars?',
+        answers: ['350', '$350'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Femi says his £500 is "already £1,900". What should make Grace uneasy?',
+        prompt: 'Finn says his $500 is "already $1,900". What should make Grace uneasy?',
         options: [
           { text: 'Nothing; crypto goes up', why: 'Fast gains plus a "mentor" are classic signs.' },
           { text: 'Huge fast gains shown on a screen he doesn\'t control' },
@@ -109,15 +109,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Femi\'s £500 really became £1,900, by how many pounds would it have grown?',
-        answers: ['1400', '1,400', '£1,400', '£1400'],
+        prompt: 'If Finn\'s $500 really became $1,900, by how many dollars would it have grown?',
+        answers: ['1400', '1,400', '$1,400', '$1400'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
         prompt: 'What does "he says I\'m a natural" do?',
         options: [
-          { text: 'Proves Femi is skilled', why: 'It\'s flattery.' },
+          { text: 'Proves Finn is skilled', why: 'It\'s flattery.' },
           { text: 'Nothing', why: 'It\'s an emotional hook.' },
           { text: 'Uses flattery to build trust and excitement' },
         ],
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     prompt: 'Who in your family would most benefit from a "ring first" note by their phone?',
     starters: ['I\'d make one for...'],
   },
-  notes: 'Chapter 1 challenge. Nan narrated. Cliffhanger: Femi\'s Instagram crypto "mentor", £500 → £1,900 on screen → Ch2 investment scams.',
+  notes: 'Chapter 1 challenge. Nan narrated. Cliffhanger: Finn\'s Instagram crypto "mentor", $500 → $1,900 on screen → Ch2 investment scams.',
 };
 
 export default lesson;

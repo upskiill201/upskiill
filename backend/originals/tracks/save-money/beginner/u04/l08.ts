@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: '"Emergencies are rare"',
-  summary: 'Kofi thought emergencies happened to other people. Then malaria, a cracked screen and a dead laptop, all in one semester. Five myths about emergencies, tested.',
+  summary: 'Niko thought emergencies happened to other people. Then malaria, a cracked screen and a dead laptop, all in one semester. Five myths about emergencies, tested.',
   minutes: 10,
   outcomes: [
     'Expect emergencies as normal, not rare',
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'I don\'t need an emergency fund. Nothing bad happens to me.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'True, you\'re lucky.', why: 'Luck runs out for everyone eventually.' },
           { text: 'I thought that too. Then three things in one semester. The fund didn\'t stop them; it stopped me borrowing.' },
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s semester: screen, laptop, malaria. How many loans did he take? (A number.)',
+        prompt: 'Niko\'s semester: screen, laptop, malaria. How many loans did he take? (A number.)',
         answers: ['0', 'zero', 'none'],
         placeholder: 'A number',
       },

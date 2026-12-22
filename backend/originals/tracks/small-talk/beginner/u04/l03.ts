@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Joining a group already talking',
-  summary: 'Joining two strangers is hard. Joining four who are already laughing feels impossible. Here is exactly how Femi does it, broken into the tiny moves most people never notice.',
+  summary: 'Joining two strangers is hard. Joining four who are already laughing feels impossible. Here is exactly how Finn does it, broken into the tiny moves most people never notice.',
   minutes: 12,
   outcomes: [
     'Join an open group without interrupting',
@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'Femi joins a group, slowed down',
-      text: 'Femi spots a loose group of three talking about a new app. He walks up to the gap and makes eye contact with one person, who smiles. He listens for a minute, nodding. At a pause he says: "Sorry to jump in, are you talking about the triage app? I\'ve been dying to know if it works." They open the circle. He introduces himself only after he\'s added something.',
+      title: 'Finn joins a group, slowed down',
+      text: 'Finn spots a loose group of three talking about a new app. He walks up to the gap and makes eye contact with one person, who smiles. He listens for a minute, nodding. At a pause he says: "Sorry to jump in, are you talking about the triage app? I\'ve been dying to know if it works." They open the circle. He introduces himself only after he\'s added something.',
       hotspots: [
         { phrase: 'loose group', note: 'He chose an open group, not a tight circle. Half the job is picking the right group.' },
         { phrase: 'walks up to the gap', note: 'He stands at the edge, in the gap, not behind someone\'s back.' },
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
         { phrase: 'At a pause', note: 'He waits for a natural break, never mid-story.' },
         { phrase: 'Sorry to jump in', note: 'A light, polite entry line.' },
         { phrase: 'They open the circle', note: 'The group physically shifts to make room. That\'s your sign you\'re in.' },
-        { phrase: 'introduces himself only after', note: 'He joins the conversation first, then gives his name. Leading with "Hi, I\'m Femi!" mid-topic can stop the flow.' },
+        { phrase: 'introduces himself only after', note: 'He joins the conversation first, then gives his name. Leading with "Hi, I\'m Finn!" mid-topic can stop the flow.' },
       ],
     },
     {
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Femi\'s group-joining lesson.',
+    scenario: 'Finn\'s group-joining lesson.',
     items: [
       {
         kind: 'orderLines',
@@ -50,11 +50,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why does Femi listen before he speaks?',
+        prompt: 'Why does Finn listen before he speaks?',
         options: [
           { text: 'To find out their salaries', why: 'No.' },
           { text: 'So he can add to their topic instead of changing it' },
-          { text: 'Because he\'s shy', why: 'Femi is many things. Not shy.' },
+          { text: 'Because he\'s shy', why: 'Finn is many things. Not shy.' },
         ],
         answer: 1,
       },

@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'Why speed matters',
     summary: 'Stolen money is often moved through several accounts within minutes or hours. The faster your bank knows, the better the chance of freezing it somewhere along the chain.',
   },
-  notes: 'First-hour steps consistent with UK Finance, Action Fraud and NCSC guidance. 159: Stop Scams UK. Femi per CAST.',
+  notes: 'First-hour steps consistent with UK Finance, Action Fraud and NCSC guidance. 159: Stop Scams UK. Finn per CAST.',
 };
 
 export default lesson;

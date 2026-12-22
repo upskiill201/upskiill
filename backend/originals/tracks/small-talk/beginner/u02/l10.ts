@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 1:00 p.m., a Lebanese place on Oxford Road',
       beats: [
-        { speaker: 'narrator', text: 'Six of them round a table: Priya, Grace, Aisha, Tomasz, a designer called Leo, and Femi, who invited himself.' },
+        { speaker: 'narrator', text: 'Six of them round a table: Priya, Grace, Aisha, Tomasz, a designer called Leo, and Finn, who invited himself.' },
         { speaker: 'priya', text: 'Order whatever you like. Kinwell is paying. I am not giving a speech.' },
         { speaker: 'narrator', text: 'The food arrives. Then the silence arrives. Six people look at their hummus.' },
         { speaker: 'tey', text: "Everything from this chapter, at one table. Ask, listen, share. Catch the hooks. Count to two. Steer kindly. And look after the person who's struggling most. Ready?" },
@@ -82,8 +82,8 @@ const lesson: OriginalLesson = {
         message: 'So Tomasz, what do you earn in Finance? Must be loads.',
         prompt: 'Grace steers kindly. What does she say?',
         options: [
-          { text: 'Ha, Finance keeps that a secret, Femi. Tomasz, did you ever learn to cook Polish food like you said?' },
-          { text: 'Femi! That\'s so rude!', why: 'A lecture in front of everyone.' },
+          { text: 'Ha, Finance keeps that a secret, Finn. Tomasz, did you ever learn to cook Polish food like you said?' },
+          { text: 'Finn! That\'s so rude!', why: 'A lecture in front of everyone.' },
           { text: 'Yes Tomasz, tell us.', why: 'Joining in makes it worse for Tomasz.' },
         ],
         answer: 0,
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each moment to the tool from this chapter.',
         pairs: [
           ['Priya\'s grandmother', 'Catching a hook'],
-          ['Femi asking about salary', 'Steering kindly'],
+          ['Finn asking about salary', 'Steering kindly'],
           ['Leo\'s drawings', 'Including the quiet person'],
           ['Aisha\'s mum', 'Reflecting back'],
         ],

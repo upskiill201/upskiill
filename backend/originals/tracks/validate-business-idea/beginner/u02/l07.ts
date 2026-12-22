@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good person to learn from, or likely to mislead?',
         groups: ['Good source', 'Likely to mislead'],
         items: [
-          { text: 'A stranger in a Molyko hostel during rainy season', group: 0 },
+          { text: 'A stranger in a Campus Hill hostel during rainy season', group: 0 },
           { text: 'Clinton\'s mum, asked "is my idea good?"', group: 1 },
           { text: 'A student who paid Mama Rose last week', group: 0 },
           { text: 'A friend who just wants to support him', group: 1 },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which source in Clinton\'s plan will give the weakest evidence?',
         lines: [
-          'Ten strangers in the Molyko hostels.',
+          'Ten strangers in the Campus Hill hostels.',
           'Students queuing at Mama Rose\'s stand.',
           'A yes/no poll in my class group chat.',
           'The hostel caretaker who sees laundry every day.',

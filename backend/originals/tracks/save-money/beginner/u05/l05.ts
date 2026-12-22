@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Chapter 5 · Lesson 5. Checkpoint 1: lessons 1–4, plus review. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: GH₵2,000',
-  summary: 'Week 15. The jar crosses GH₵2,000. Kelewele with Efua, as planned. Check what you know: earning a little more, windfalls, motivation and future-you.',
+  title: 'Checkpoint: $2,000',
+  summary: 'Week 15. The jar crosses $2,000. Loaded fries with Emma, as planned. Check what you know: earning a little more, windfalls, motivation and future-you.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use extra income and windfalls well', 'Keep going through the boring middle'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Milestone',
       beats: [
-        { speaker: 'efua', text: 'GH₵2,000. Kelewele is on you. Fun line, I assume?' },
+        { speaker: 'efua', text: '$2,000. Loaded fries is on you. Fun line, I assume?' },
         { speaker: 'kofi', text: 'Fun line. Planned. Delicious.' },
       ],
     },
@@ -38,8 +38,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A GH₵600 windfall, two-thirds to the goal. How much to the goal?',
-        answers: ['400', 'GH₵400', '400 cedis'],
+        prompt: 'A $600 windfall, two-thirds to the goal. How much to the goal?',
+        answers: ['400', '$400'],
         placeholder: 'A number',
       },
       {
@@ -55,10 +55,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'Hit GH₵2,000! Should I celebrate with something from the jar?',
-        prompt: 'Efua\'s best reply?',
+        message: 'Hit $2,000! Should I celebrate with something from the jar?',
+        prompt: 'Emma\'s best reply?',
         options: [
-          { text: 'Yes, take GH₵200.', why: 'That moves the goal further away.' },
+          { text: 'Yes, take $200.', why: 'That moves the goal further away.' },
           { text: 'No celebrations.', why: 'Planned rewards keep you going.' },
           { text: 'Celebrate from the fun line, as planned. The jar is for the laptop.' },
         ],
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which plan for extra income could backfire?',
         lines: [
-          'Charge GH₵150 with a clear offer.',
+          'Charge $150 with a clear offer.',
           'Decide where the money goes before it lands.',
           'Take every beat request, even during exams.',
         ],
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 2: at GH₵37.50 an hour, how many hours is GH₵150?',
+        prompt: 'Review, Chapter 2: at $37.50 an hour, how many hours is $150?',
         answers: ['4', 'four', '4 hours'],
         placeholder: 'A number',
       },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
     prompt: 'What\'s your next milestone, and its planned reward?',
     starters: ['My next milestone:...', 'Reward:...'],
   },
-  notes: 'Checkpoint for Chapter 5 lessons 1–4 with review from Chapters 2–4. Week 15 jar ≈ 2,055 + beat payments arriving → "crosses GH₵2,000".',
+  notes: 'Checkpoint for Chapter 5 lessons 1–4 with review from Chapters 2–4. Week 15 jar ≈ 2,055 + beat payments arriving → "crosses $2,000".',
 };
 
 export default lesson;

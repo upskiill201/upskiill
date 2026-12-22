@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Grace has met Femi\'s girlfriend three times and forgotten her name. What does she say?',
+        prompt: 'Grace has met Finn\'s girlfriend three times and forgotten her name. What does she say?',
         options: [
           { text: 'Avoid her all night', why: 'It gets worse every time.' },
           { text: '"I\'m so sorry, my brain has dropped your name, and we\'ve met three times. Remind me?"' },
@@ -110,10 +110,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Femi spills his drink on a stranger. Grace tries to help. Which line makes it worse?',
+        prompt: 'Finn spills his drink on a stranger. Grace tries to help. Which line makes it worse?',
         lines: [
           'Here, have these napkins!',
-          'Femi, you\'re SO clumsy, this happens every single time!',
+          'Finn, you\'re SO clumsy, this happens every single time!',
           'Honestly, I knocked a whole tray over last month.',
         ],
         bug: 1,

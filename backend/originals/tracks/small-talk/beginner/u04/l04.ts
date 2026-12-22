@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Femi\'s answer to "What do you do?". Which line is jargon soup?',
+        prompt: 'Finn\'s answer to "What do you do?". Which line is jargon soup?',
         lines: [
           'I build the bit of the app that books appointments.',
           'I leverage scalable full-stack synergies across the patient journey.',
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     title: 'Say it out loud',
     summary: 'Say your new answer out loud five times. It will feel strange. Then use it at the next event. The first time you hear "Oh, interesting, tell me more", you\'ll keep it forever.',
   },
-  notes: 'Practical advice; "what are you working on" as a more inclusive alternative to job-ranking questions is common guidance. Femi\'s jargon line echoes the Corporate Jargon course.',
+  notes: 'Practical advice; "what are you working on" as a more inclusive alternative to job-ranking questions is common guidance. Finn\'s jargon line echoes the Corporate Jargon course.',
 };
 
 export default lesson;

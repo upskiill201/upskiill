@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'jayden',
-        message: 'Tyler\'s panicking. He still has £600 of their money. What should he do?',
+        message: 'Tyler\'s panicking. He still has $600 of their money. What should he do?',
         prompt: 'Grace\'s best reply?',
         options: [
           { text: 'Don\'t move it. Tell his bank and the police today, honestly. That\'s his best chance.' },
@@ -112,8 +112,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Tyler still has how many pounds of "their" money?',
-        answers: ['600', '£600'],
+        prompt: 'Tyler still has how many dollars of "their" money?',
+        answers: ['600', '$600'],
         placeholder: 'A number',
       },
       {

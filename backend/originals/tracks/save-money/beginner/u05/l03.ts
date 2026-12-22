@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'When saving gets boring',
-  summary: 'Week 14. The excitement is gone. The jar grows by the same GH₵125 every week. Kofi is tired of saying no. Tey shares what keeps people going on the long middle stretch of a goal.',
+  summary: 'Week 14. The excitement is gone. The jar grows by the same $125 every week. Niko is tired of saying no. Tey shares what keeps people going on the long middle stretch of a goal.',
   minutes: 11,
   outcomes: [
     'Recognise saving fatigue',
@@ -15,11 +15,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Week 14. Kofi says: "I\'m so tired of this jar." Normal? Very. The start of a goal is exciting and the end is exciting. The middle is just... Tuesday.', replies: ['How do people keep going?'] },
-        { tey: 'First: break it into milestones. Not "GH₵3,500", but GH₵2,000, GH₵2,500, GH₵3,000. Each one is a small win, and you get one every week or two instead of one at the end.', replies: ['And seeing progress?'] },
-        { tey: 'Second: make progress visible. Kofi colours in his door jar every Sunday. Seeing how far you\'ve come, not just how far there is to go, keeps people going.', replies: ['Can I reward myself?'] },
-        { tey: 'Third: yes, planned rewards. At each milestone, something small from the fun line: kelewele with Efua at GH₵2,500, a match-night stew party at GH₵3,000. Planned, so they don\'t break the plan.', replies: ['What if I want to quit?'] },
-        { tey: 'Fourth: remember why. Kofi\'s lock screen: the laptop, and next semester\'s timetable with the programming module. Fifth: talk about it. Telling Efua and Miracle each milestone makes it real.', replies: ['Anything else?'] },
+        { tey: 'Week 14. Niko says: "I\'m so tired of this jar." Normal? Very. The start of a goal is exciting and the end is exciting. The middle is just... Tuesday.', replies: ['How do people keep going?'] },
+        { tey: 'First: break it into milestones. Not "$3,500", but $2,000, $2,500, $3,000. Each one is a small win, and you get one every week or two instead of one at the end.', replies: ['And seeing progress?'] },
+        { tey: 'Second: make progress visible. Niko colours in his door jar every Sunday. Seeing how far you\'ve come, not just how far there is to go, keeps people going.', replies: ['Can I reward myself?'] },
+        { tey: 'Third: yes, planned rewards. At each milestone, something small from the fun line: loaded fries with Emma at $2,500, a match-night stew party at $3,000. Planned, so they don\'t break the plan.', replies: ['What if I want to quit?'] },
+        { tey: 'Fourth: remember why. Niko\'s lock screen: the laptop, and next semester\'s timetable with the programming module. Fifth: talk about it. Telling Emma and Miracle each milestone makes it real.', replies: ['Anything else?'] },
         { tey: 'Fresh starts help. Researchers found people are more likely to start or restart goals at "new beginnings": a new week, a new month, a birthday (Dai, Milkman and Riis, 2014). If a week goes badly, Monday is a fresh start.' },
       ],
     },
@@ -54,8 +54,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s milestones.',
-        lines: ['GH₵2,000', 'GH₵2,500', 'GH₵3,000', 'Laptop'],
+        prompt: 'Order Niko\'s milestones.',
+        lines: ['$2,000', '$2,500', '$3,000', 'Laptop'],
       },
       {
         kind: 'chatReply',
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'Yes, spend big.', why: 'An unplanned big night can undo weeks of saving.' },
-          { text: 'Reset, yes, with a planned reward at your next milestone, from the fun line. Kelewele with Efua at GH₵2,500?' },
+          { text: 'Reset, yes, with a planned reward at your next milestone, from the fun line. Loaded fries with Emma at $2,500?' },
           { text: 'No fun until the laptop.', why: 'Zero fun is how plans break.' },
         ],
         answer: 1,
@@ -82,8 +82,8 @@ const lesson: OriginalLesson = {
         groups: ['Keeps it going', 'Risks the plan'],
         items: [
           { text: 'Colouring the jar each Sunday', group: 0 },
-          { text: 'An unplanned GH₵200 night out', group: 1 },
-          { text: 'Telling Efua at each milestone', group: 0 },
+          { text: 'An unplanned $200 night out', group: 1 },
+          { text: 'Telling Emma at each milestone', group: 0 },
           { text: 'Hiding the jar so he stops thinking about it', group: 1 },
         ],
       },
@@ -101,9 +101,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which reward plan will break the budget?',
         lines: [
-          'GH₵2,500: kelewele with Efua (fun line).',
-          'GH₵3,000: stew party in the hall kitchen (fun line).',
-          'GH₵3,000: also new sneakers from the laptop jar.',
+          '$2,500: loaded fries with Emma (fun line).',
+          '$3,000: stew party in the hall kitchen (fun line).',
+          '$3,000: also new sneakers from the laptop jar.',
         ],
         bug: 2,
         fix: 'Rewards only from the fun line, never the jar.',
@@ -111,13 +111,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Jar at week 12 was GH₵1,480, plus GH₵200 Christmas money, plus 2 weeks at GH₵125. What\'s in it now, at week 14?',
-        answers: ['1930', '1,930', 'GH₵1,930', 'GH₵1930'],
+        prompt: 'Jar at week 12 was $1,480, plus $200 Christmas money, plus 2 weeks at $125. What\'s in it now, at week 14?',
+        answers: ['1930', '1,930', '$1,930', '$1930'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why tell Efua and Miracle at each milestone?',
+        prompt: 'Why tell Emma and Miracle at each milestone?',
         options: [
           { text: 'So they\'ll pay for the rewards', why: 'Rewards come from his fun line.' },
           { text: 'Sharing progress makes it feel real and keeps you accountable' },

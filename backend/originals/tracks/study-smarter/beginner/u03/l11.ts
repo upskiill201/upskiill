@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'clinton',
         message: "I watch my Maths videos at 2x. Same content, half the time.",
-        prompt: 'What should Kofi say?',
+        prompt: 'What should Niko say?',
         options: [
           { text: 'Try 3x.', why: 'Faster is not the fix.' },
           { text: 'Videos are useless.', why: 'They are useful when you use them actively.' },

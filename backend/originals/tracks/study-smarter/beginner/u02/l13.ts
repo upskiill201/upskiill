@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       turns: [
         { tey: '"When will I ever use stoichiometry?" Clinton asked that on Thursday. Honestly? Great question.', replies: ['So when?'] },
         { tey: "Every time someone needs to know how much of something to make, without waste. Medicines are made in exact amounts. Fertiliser factories work out exactly how much of each ingredient to use. Even baking bread is a ratio problem." },
-        { tey: "Kofi wants Biomedical Engineering. David wants Medicine. Both use ratio and quantity calculations all the time.", replies: ['How does that help me study?'] },
+        { tey: "Niko wants Biomedical Engineering. David wants Medicine. Both use ratio and quantity calculations all the time.", replies: ['How does that help me study?'] },
         { tey: "Because your brain holds on to things that matter to it. A topic linked to your goal is easier to remember than a topic that's just \"page 84\"." },
         { tey: 'So ask: "Where is [topic] used in real life? Give me 3 examples, one connected to [the career I want]."', replies: ['Can I trust its examples?'] },
         { tey: "Mostly, but check anything specific, like a number or a named company. Real-life examples are a place where AI sometimes invents details that sound right. General examples are safer than specific claims." },
@@ -36,12 +36,12 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi finds out why stoichiometry matters.',
+    scenario: 'Niko finds out why stoichiometry matters.',
     items: [
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which question best links the topic to Kofi\'s goal?',
+        prompt: 'Which question best links the topic to Niko\'s goal?',
         options: [
           { text: 'Is stoichiometry useful?', why: 'A yes/no question. He wants examples.' },
           { text: 'Where is stoichiometry used in real life? Give me 3 examples, one connected to biomedical engineering.' },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'david',
         message: 'I want to be a doctor. Why do I need chemistry ratios?',
-        prompt: 'What should Kofi suggest?',
+        prompt: 'What should Niko suggest?',
         options: [
           { text: "You don't, just pass the exam.", why: 'That makes it harder to remember, not easier.' },
           { text: 'Ask the AI where ratio calculations come up in medicine. Linking it to your goal will help it stick.' },
@@ -87,8 +87,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: "Which line in the AI's answer should Kofi check before using it?",
-        lines: ['Factories that make fertiliser use reaction ratios.', 'Getting the ratio right reduces waste.', 'In 2019 one factory in Tema saved exactly 41,000 cedis this way.'],
+        prompt: "Which line in the AI's answer should Niko check before using it?",
+        lines: ['Factories that make fertiliser use reaction ratios.', 'Getting the ratio right reduces waste.', 'In 2019 one factory in Aurora saved exactly $41,000 this way.'],
         bug: 2,
         fix: 'Leave it out, or find a real source for it.',
         explanation: 'Specific numbers, dates and places are where AI most often invents details.',
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     title: 'Try it tonight',
     summary: 'Ask where your hardest topic is used in real life, with one example linked to your goal. Write that example at the top of your notes.',
   },
-  notes: 'Tema is a real industrial port city in Ghana; the "41,000 cedis" claim is deliberately fictional as an example of an invented detail. Relevance/self-reference effects on memory stated generally.',
+  notes: 'Tema is a real industrial port city in Ghana; the "$41,000" claim is deliberately fictional as an example of an invented detail. Relevance/self-reference effects on memory stated generally.',
 };
 
 export default lesson;
