@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'The clean table',
-  summary: 'Time to put every step together, in the right order, so next month\'s export can be cleaned in one run. Halima writes the script; Miracle checks every number along the way.',
+  summary: 'Time to put every step together, in the right order, so next month\'s export can be cleaned in one run. Yasmin writes the script; Miracle checks every number along the way.',
   minutes: 13,
   outcomes: [
     'Put the cleaning steps in a sensible order',
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'Why print the row count after every step?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Because pandas needs it.', why: 'pandas doesn\'t. You do.' },
           { text: 'So if a step removes far more rows than expected, I see it straight away instead of finding out from a strange model.' },
@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Next month, Emmanuel\'s export might have a new kind of mess. How would Halima\'s row counts help her notice?',
+    prompt: 'Next month, Emmanuel\'s export might have a new kind of mess. How would Yasmin\'s row counts help her notice?',
     starters: ['She\'d notice because...', 'Then she\'d...'],
   },
   deepen: {

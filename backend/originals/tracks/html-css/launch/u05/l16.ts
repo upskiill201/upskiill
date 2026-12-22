@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Ask for feedback',
       caption: 'A small, kind way to hear what people missed: a feedback line in the footer.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; padding: 16px; }\n  a { color: #FFC83D; }\n  footer { border-top: 1px solid #1F2E52; padding-top: 16px; }\n</style>\n<main><h1>Mensah Beats</h1></main>\n<footer>\n  <p>Found something broken? <a href="mailto:kofi@mensahbeats.example.app">Tell Kofi</a>.</p>\n  <p>&copy; 2026 Mensah Beats</p>\n</footer>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; padding: 16px; }\n  a { color: #FFC83D; }\n  footer { border-top: 1px solid #1F2E52; padding-top: 16px; }\n</style>\n<main><h1>Mendes Beats</h1></main>\n<footer>\n  <p>Found something broken? <a href="mailto:niko@mendesbeats.example.app">Tell Niko</a>.</p>\n  <p>&copy; 2026 Mendes Beats</p>\n</footer>\n',
       challenge: 'Rewrite the feedback line in your own voice.',
     },
   ],
@@ -42,13 +42,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add a feedback link to the footer: href "mailto:kofi@mensahbeats.example.app", text "Tell Kofi"',
+        prompt: 'Add a feedback link to the footer: href "mailto:niko@mendesbeats.example.app", text "Tell Niko"',
         starter: '<footer>\n  <p>Found something broken? </p>\n</footer>\n',
-        solution: '<footer>\n  <p>Found something broken? <a href="mailto:kofi@mensahbeats.example.app">Tell Kofi</a>.</p>\n</footer>\n',
-        hint: '<a href="mailto:kofi@mensahbeats.example.app">Tell Kofi</a>',
+        solution: '<footer>\n  <p>Found something broken? <a href="mailto:niko@mendesbeats.example.app">Tell Niko</a>.</p>\n</footer>\n',
+        hint: '<a href="mailto:niko@mendesbeats.example.app">Tell Niko</a>',
         checks: [
           { message: 'An email link', dom: { selector: 'footer a[href^="mailto:"]', count: 1 } },
-          { message: 'With clear text', dom: { selector: 'footer a', text: 'Tell Kofi' } },
+          { message: 'With clear text', dom: { selector: 'footer a', text: 'Tell Niko' } },
         ],
       },
       {
@@ -93,11 +93,11 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What happens when a visitor taps this link?',
-        code: '<a href="mailto:kofi@mensahbeats.example.app">Tell Kofi</a>',
+        code: '<a href="mailto:niko@mendesbeats.example.app">Tell Niko</a>',
         language: 'html',
         options: [
           { text: 'It opens a web page', why: 'mailto opens email.' },
-          { text: 'Their email app opens with Kofi\'s address filled in' },
+          { text: 'Their email app opens with Niko\'s address filled in' },
           { text: 'Nothing', why: 'It opens an email.' },
         ],
         answer: 1,
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What should Kofi do when people report problems after launch?',
+        prompt: 'What should Niko do when people report problems after launch?',
         options: [
           { text: 'Thank them, fix it, and ship the next version' },
           { text: 'Ignore them', why: 'They\'re helping.' },

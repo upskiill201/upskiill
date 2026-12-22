@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'The refund map, draft for Monday',
-      text: 'Goal: every business refund paid within 5 days, with no new audit errors. Three delays, three fixes: Njeri\'s signature form (the warehouse is redesigning it), Wanjiku\'s sample-check (two-week test, started Tuesday), Emeka\'s shared reference number (Lagos adds one field). Felix suggested moving the new screen to Week 5. Open question for Monday: what do we tell customers, and when? Decisions today: owners and first steps.',
+      text: 'Goal: every business refund paid within 5 days, with no new audit errors. Three delays, three fixes: Irena\'s signature form (the warehouse is redesigning it), Ingrid\'s sample-check (two-week test, started Tuesday), Enzo\'s shared reference number (Denver adds one field). Felix suggested moving the new screen to Week 5. Open question for Monday: what do we tell customers, and when? Decisions today: owners and first steps.',
       hotspots: [
         { phrase: 'every business refund paid within 5 days, with no new audit errors', note: 'The shared goal: one sentence, a number, a guardrail. Said at the top, every time.' },
-        { phrase: 'Njeri\'s signature form', note: 'Credit by name. Each fix belongs to someone, and the page says so.' },
+        { phrase: 'Irena\'s signature form', note: 'Credit by name. Each fix belongs to someone, and the page says so.' },
         { phrase: 'the warehouse is redesigning it', note: 'The IKEA effect: they\'re building it, so they\'ll use it.' },
-        { phrase: 'two-week test, started Tuesday', note: 'Chapter 2\'s small test, still visible, so Wanjiku\'s guardrail stays in view.' },
+        { phrase: 'two-week test, started Tuesday', note: 'Chapter 2\'s small test, still visible, so Ingrid\'s guardrail stays in view.' },
         { phrase: 'Felix suggested moving the new screen to Week 5', note: 'Pre-wiring paid off: no surprise in the room, and Felix hears his idea in the plan.' },
-        { phrase: 'Open question for Monday: what do we tell customers, and when?', note: 'An honest gap for the group to fill, and a clash flagged in advance (Pauline vs Wanjiku).' },
+        { phrase: 'Open question for Monday: what do we tell customers, and when?', note: 'An honest gap for the group to fill, and a clash flagged in advance (Pauline vs Ingrid).' },
         { phrase: 'Decisions today: owners and first steps', note: 'The meeting will end with commitments, not "great discussion".' },
       ],
     },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
         groups: ['Shared goal', 'Credit', 'Co-creation'],
         items: [
           { text: '"Within 5 days, no new audit errors"', group: 0 },
-          { text: '"Njeri\'s signature form"', group: 1 },
+          { text: '"Irena\'s signature form"', group: 1 },
           { text: '"The warehouse is redesigning it"', group: 2 },
           { text: 'The goal at the top of the page', group: 0 },
           { text: '"Felix suggested..."', group: 1 },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why leave "what do we tell customers?" open?',
         options: [
           { text: 'Remi forgot', why: 'It\'s on purpose.' },
-          { text: 'It\'s a real decision for the group, and both Pauline and Wanjiku need a say' },
+          { text: 'It\'s a real decision for the group, and both Pauline and Ingrid need a say' },
           { text: 'It doesn\'t matter', why: 'It matters a lot to Pauline\'s goal.' },
         ],
         answer: 1,

@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Course 2 · Chapter 5 · Lesson 20 — Chapter Challenge: Mensah Beats v1.5, every screen in the house. Course 2 finale. */
+/** Course 2 · Chapter 5 · Lesson 20 — Chapter Challenge: Mendes Beats v1.5, every screen in the house. Course 2 finale. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: Mensah Beats v1.5',
-  summary: 'Sunday lunch. Grandma\'s phone, Ama\'s old phone, Mum\'s tablet, Dad\'s laptop and the family TV all open Mensah Beats at once. Every one of them looks right. Build v1.5 from memory and finish the course.',
+  title: 'Chapter Challenge: Mendes Beats v1.5',
+  summary: 'Sunday lunch. Grandma\'s phone, Zoe\'s old phone, Mum\'s tablet, Dad\'s laptop and the family TV all open Mendes Beats at once. Every one of them looks right. Build v1.5 from memory and finish the course.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build a phones-first layout with a min-width breakpoint', 'Make images, headings and tables work on any screen', 'Finish a fully responsive website'],
@@ -13,10 +13,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Every screen in the house',
       beats: [
-        { speaker: 'narrator', text: 'Three weeks to uni. Sunday lunch. Five screens on the table, all showing Mensah Beats.' },
+        { speaker: 'narrator', text: 'Three weeks to uni. Sunday lunch. Five screens on the table, all showing Mendes Beats.' },
         { speaker: 'ama', text: 'Mine stacks. Grandma\'s has big writing. The TV has loads of columns.' },
         { speaker: 'narrator', text: 'Grandma swipes the gig table sideways, finds the 25 Oct gig, and announces that the whole family is going.' },
-        { speaker: 'miracle', text: 'On the call later: "Boxes, classes, Flexbox, Grid, phones first. You can build real layouts now, Kofi."' },
+        { speaker: 'miracle', text: 'On the call later: "Boxes, classes, Flexbox, Grid, phones first. You can build real layouts now, Niko."' },
         { speaker: 'tey', text: 'One last build, from memory. Then the next course: forms, motion, accessibility, search, and launch night.' },
       ],
     },
@@ -27,18 +27,18 @@ const lesson: OriginalLesson = {
         { title: 'Course 1: v1.0', body: 'A live site: exact colours, readable text, style.css, a safe booking link.' },
         { title: 'v1.1 to v1.4', body: 'Boxes with room, classes, a Flexbox header, a Grid cover wall and a real gig table.', code: '.gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }', language: 'css' },
         { title: 'v1.5 (tonight)', body: 'Phones first: the viewport tag, a stacked base, a min-width breakpoint, images that keep their shape, a table that scrolls in its box.', code: '@media (min-width: 700px) { .page { grid-template-columns: 2fr 1fr; } }', language: 'css' },
-        { title: 'Next course', body: 'Build and Launch a Website: a booking form, motion, accessibility, search and sharing, and launch night for Mensah Beats v2.0.' },
+        { title: 'Next course', body: 'Build and Launch a Website: a booking form, motion, accessibility, search and sharing, and launch night for Mendes Beats v2.0.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: Mensah Beats v1.5.',
+    scenario: 'Chapter Challenge: Mendes Beats v1.5.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Step 1: the head. Add the viewport tag (width=device-width, initial-scale=1)',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n\n  <title>Mensah Beats</title>\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mensah Beats</title>\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n\n  <title>Mendes Beats</title>\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mendes Beats</title>\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
         hint: '<meta name="viewport" content="width=device-width, initial-scale=1">',
         checks: [
           { message: 'A viewport tag', dom: { selector: 'meta[name="viewport"]', count: 1 } },
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'kofi',
-        message: 'Ama wants a separate "kids version" of the site for her phone. Should I build one?',
+        message: 'Zoe wants a separate "kids version" of the site for her phone. Should I build one?',
         options: [
           { text: 'Yes, every device needs its own site.', why: 'One responsive site covers them all.' },
           { text: 'Hide half the site on her phone.', why: 'Phone users want the same content.' },
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats works on every screen in the house? (e.g. v1.4)',
+        prompt: 'What version of Mendes Beats works on every screen in the house? (e.g. v1.4)',
         answers: ['v1.5', '1.5'],
         placeholder: 'A version',
       },
@@ -157,7 +157,7 @@ const lesson: OriginalLesson = {
     title: 'Do it for real',
     summary: 'Run the ten-minute test on your own site one last time, upload it, and send the link to someone with a different phone from yours. Then start Build and Launch a Website.',
   },
-  notes: 'Course 2 finale (Responsive Web Design with CSS). Next course title matches the cover build-and-launch-a-website. Mensah Beats v2.0 is Course 3\'s launch.',
+  notes: 'Course 2 finale (Responsive Web Design with CSS). Next course title matches the cover build-and-launch-a-website. Mendes Beats v2.0 is Course 3\'s launch.',
 };
 
 export default lesson;

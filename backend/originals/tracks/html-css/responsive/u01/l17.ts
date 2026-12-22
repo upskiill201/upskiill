@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Course 2 · Chapter 1 · Lesson 17 — tap targets: buttons big enough for fingers, and space between them. Story choice. */
 const lesson: OriginalLesson = {
   key: 'l17',
-  title: 'Ama\'s thumb keeps missing',
-  summary: 'Each card now has three small links in a row: Play, Download, Share. Ama tries to press Play and gets Download. Three times. "Your buttons are too small for fingers," she says. Choose the fix.',
+  title: 'Zoe\'s thumb keeps missing',
+  summary: 'Each card now has three small links in a row: Play, Download, Share. Zoe tries to press Play and gets Download. Three times. "Your buttons are too small for fingers," she says. Choose the fix.',
   minutes: 11,
   outcomes: ['Explain why small, crowded links are hard to tap', 'Make tap targets bigger with padding', 'Space buttons apart with margin'],
   learn: [
@@ -12,26 +12,26 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Download. Again.',
       beats: [
-        { speaker: 'narrator', text: 'Play, Download, Share: three tiny words, side by side, no space between. Ama\'s thumb is bigger than any of them.' },
+        { speaker: 'narrator', text: 'Play, Download, Share: three tiny words, side by side, no space between. Zoe\'s thumb is bigger than any of them.' },
         { speaker: 'ama', text: 'I pressed Play. It downloaded. Again.' },
         { speaker: 'kofi', text: 'They work perfectly with my mouse!' },
         { speaker: 'tey', text: 'Most of your fans won\'t have a mouse. They\'ll have a thumb.' },
       ],
       choice: {
-        prompt: 'How should Kofi fix the buttons?',
+        prompt: 'How should Niko fix the buttons?',
         options: [
           {
             text: 'Give each link padding so it\'s a bigger target, and a margin so they don\'t touch.',
-            outcome: 'Each button is now easy to hit, with a gap between them. Ama presses Play first time.',
+            outcome: 'Each button is now easy to hit, with a gap between them. Zoe presses Play first time.',
             best: true,
           },
           {
             text: 'Make the words bigger, with no padding or gaps.',
-            outcome: 'Bigger words, but they still touch. Ama now hits Share instead of Download.',
+            outcome: 'Bigger words, but they still touch. Zoe now hits Share instead of Download.',
           },
           {
             text: 'Tell people to zoom in before tapping.',
-            outcome: 'Nobody reads instructions. Ama gives up and asks Kofi to send her the file.',
+            outcome: 'Nobody reads instructions. Zoe gives up and asks Niko to send her the file.',
           },
         ],
       },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Thumb-sized buttons',
       caption: 'Each link is an inline-block with padding, and a margin keeps them apart. Try tapping them at phone size.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article a { display: inline-block; background-color: #FF9600; color: #14213D; padding: 12px 16px; margin: 0 8px 8px 0; border-radius: 8px; }\n</style>\n<article>\n  <h2>Jollof Bounce</h2>\n  <a href="#play">Play</a><a href="#download">Download</a><a href="#share">Share</a>\n</article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article a { display: inline-block; background-color: #FF9600; color: #14213D; padding: 12px 16px; margin: 0 8px 8px 0; border-radius: 8px; }\n</style>\n<article>\n  <h2>Jelly Bounce</h2>\n  <a href="#play">Play</a><a href="#download">Download</a><a href="#share">Share</a>\n</article>\n',
       challenge: 'Remove the margin. See how hard it is to tell where one button ends?',
     },
     {
@@ -54,11 +54,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ama\'s thumb.',
+    scenario: 'Zoe\'s thumb.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why does Ama keep pressing the wrong button?',
+        prompt: 'Why does Zoe keep pressing the wrong button?',
         options: [
           { text: 'Her phone is slow', why: 'It\'s the size and spacing.' },
           { text: 'The links are tiny and touching, smaller than her thumb' },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Padding and a gap', 'Play, first time'],
           ['Bigger words only', 'Still hits the wrong one'],
-          ['Tell people to zoom', 'Ama gives up'],
+          ['Tell people to zoom', 'Zoe gives up'],
         ],
       },
       {
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
         message: 'They work perfectly with my mouse though.',
         options: [
           { text: 'A mouse pointer is tiny. Most fans tap with a thumb on a phone, so the targets need room.' },
-          { text: 'Then they\'re fine.', why: 'Ama can\'t use them.' },
+          { text: 'Then they\'re fine.', why: 'Zoe can\'t use them.' },
           { text: 'Ask fans to use a mouse.', why: 'They\'re on phones.' },
         ],
         answer: 0,

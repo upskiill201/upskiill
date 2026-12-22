@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: Felix says yes',
-  summary: 'Thursday. Zanele sent Felix his 400 cleaned records at 4 p.m. At 4:20 Felix walks over. "Two days in Week 3. Don\'t make me regret it." Quick check before the hard one: Wanjiku\'s boss.',
+  summary: 'Thursday. Yuna sent Felix his 400 cleaned records at 4 p.m. At 4:20 Felix walks over. "Two days in Week 3. Don\'t make me regret it." Quick check before the hard one: Ingrid\'s boss.',
   minutes: 11,
   milestone: 'CHECKPOINT',
   outcomes: ['Use currency, asking and giving tools without notes', 'Connect them to Chapter 1'],
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         groups: ['Task', 'Position', 'Relationship'],
         items: [
           { text: 'Fewer IT tickets', group: 0 },
-          { text: 'Credit in front of Kamau', group: 1 },
+          { text: 'Credit in front of Berg', group: 1 },
           { text: 'Being asked first', group: 2 },
           { text: 'Cleaned records', group: 0 },
           { text: 'Leading the customer message', group: 1 },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What was behind Wanjiku\'s no?',
+        prompt: 'What was behind Ingrid\'s no?',
         options: [
           { text: 'Fear for her name in the audit report' },
           { text: 'Dislike of Remi', why: 'It was about audit.' },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Remi\'s plan for Wanjiku. Which line breaks this chapter?',
+        prompt: 'Remi\'s plan for Ingrid. Which line breaks this chapter?',
         lines: [
           'Bring her sample-check idea back to her, written up.',
           'Tell her Felix said yes, so she has to as well.',
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why was cleaning Felix\'s records a smart gift?',
         options: [
           { text: 'It was a trade', why: 'It was given freely.' },
-          { text: 'Big for him, small for Zanele, and no strings' },
+          { text: 'Big for him, small for Yuna, and no strings' },
           { text: 'It took a week', why: 'Two hours.' },
         ],
         answer: 1,

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'The whole layout in Flexbox',
-  summary: 'Before uploading v1.3, Kofi reads the layout part of his style.css with Miracle. Three flex containers, one auto margin, and nothing that runs off a phone. Tap each part.',
+  summary: 'Before uploading v1.3, Niko reads the layout part of his style.css with Miracle. Three flex containers, one auto margin, and nothing that runs off a phone. Tap each part.',
   minutes: 11,
   outcomes: ['Read a complete Flexbox layout', 'Explain which element each flex rule is on, and why', 'Spot a line that would break the layout on a phone'],
   learn: [
@@ -23,9 +23,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Mensah Beats v1.3',
+      title: 'Mendes Beats v1.3',
       caption: 'The header and two cards. Try phone and laptop sizes.',
-      code: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 16px; background-color: #1F2E52; }\n  .logo { color: #FFF6E5; font-weight: bold; }\n  .nav-links { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }\n  .nav-links a { display: inline-block; padding: 12px; color: #FF9600; }\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; }\n  .beat-list .card { flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; background-color: #1F2E52; border: 2px solid #FF9600; border-radius: 12px; padding: 16px; }\n  .card img { max-width: 100%; border-radius: 8px; }\n  .play-button { background-color: #FF9600; color: #14213D; padding: 12px 16px; border-radius: 8px; }\n</style>\n<header class="site-header">\n  <a class="logo" href="#top">Mensah Beats</a>\n  <nav><ul class="nav-links"><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li><li><a href="#book">Book me</a></li></ul></nav>\n</header>\n<section class="beat-list">\n  <article class="card"><img src="cover-1.png" alt="Album cover for Sunrise in Osu"><h2>Sunrise in Osu</h2><a class="play-button" href="#play">Play</a></article>\n  <article class="card"><img src="cover-3.png" alt="Album cover for Night Bus to Kumasi"><h2>Night Bus to Kumasi</h2><a class="play-button" href="#play">Play</a></article>\n</section>\n',
+      code: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 16px; background-color: #1F2E52; }\n  .logo { color: #FFF6E5; font-weight: bold; }\n  .nav-links { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }\n  .nav-links a { display: inline-block; padding: 12px; color: #FF9600; }\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; }\n  .beat-list .card { flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; background-color: #1F2E52; border: 2px solid #FF9600; border-radius: 12px; padding: 16px; }\n  .card img { max-width: 100%; border-radius: 8px; }\n  .play-button { background-color: #FF9600; color: #14213D; padding: 12px 16px; border-radius: 8px; }\n</style>\n<header class="site-header">\n  <a class="logo" href="#top">Mendes Beats</a>\n  <nav><ul class="nav-links"><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li><li><a href="#book">Book me</a></li></ul></nav>\n</header>\n<section class="beat-list">\n  <article class="card"><img src="cover-1.png" alt="Album cover for Sunrise in Rio"><h2>Sunrise in Rio</h2><a class="play-button" href="#play">Play</a></article>\n  <article class="card"><img src="cover-3.png" alt="Album cover for Night Bus to Boulder"><h2>Night Bus to Boulder</h2><a class="play-button" href="#play">Play</a></article>\n</section>\n',
       challenge: 'Change the card basis from 220px to 400px. On a laptop, the cards go one per row.',
     },
     {
@@ -60,8 +60,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make each card a column: display flex, flex-direction column and gap 8px on .beat-list .card',
-        starter: '<style>\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; }\n\n</style>\n<section class="beat-list"><article class="card"><h2>Sunrise in Osu</h2><a href="#play">Play</a></article></section>\n',
-        solution: '<style>\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; }\n  .beat-list .card { display: flex; flex-direction: column; gap: 8px; }\n</style>\n<section class="beat-list"><article class="card"><h2>Sunrise in Osu</h2><a href="#play">Play</a></article></section>\n',
+        starter: '<style>\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; }\n\n</style>\n<section class="beat-list"><article class="card"><h2>Sunrise in Rio</h2><a href="#play">Play</a></article></section>\n',
+        solution: '<style>\n  .beat-list { display: flex; flex-wrap: wrap; gap: 16px; }\n  .beat-list .card { display: flex; flex-direction: column; gap: 8px; }\n</style>\n<section class="beat-list"><article class="card"><h2>Sunrise in Rio</h2><a href="#play">Play</a></article></section>\n',
         hint: '.beat-list .card { display: flex; flex-direction: column; gap: 8px; }',
         checks: [
           { message: 'The card is a container', dom: { selector: '.card', style: 'display', styleValue: 'flex' } },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the line that would make Ama scroll sideways.',
+        prompt: 'Tap the line that would make Zoe scroll sideways.',
         language: 'css',
         lines: ['.nav-links { display: flex; flex-wrap: wrap; }', '.beat-list .card { flex: 0 0 400px; }', '.card img { max-width: 100%; }'],
         bug: 1,

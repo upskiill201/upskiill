@@ -1,43 +1,43 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 20 — Chapter Challenge: Mensah Beats v0.4. Climax: the page stops looking like 1996. */
+/** Chapter 4 · Lesson 20 — Chapter Challenge: Mendes Beats v0.4. Climax: the page stops looking like 1996. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: Mensah Beats v0.4',
-  summary: 'The organiser wants to share Kofi\'s page with her followers before the gig. Kofi gives it a full stylesheet: night-blue page, one orange accent, two fonts, room to breathe. Then he sends it to Efua.',
+  title: 'Chapter Challenge: Mendes Beats v0.4',
+  summary: 'The organiser wants to share Niko\'s page with her followers before the gig. Niko gives it a full stylesheet: night-blue page, one orange accent, two fonts, room to breathe. Then he sends it to Emma.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Style a whole page with a small, clear stylesheet', 'Use one accent and two fonts', 'Fix a broken rule before anyone sees it'],
   learn: [
     {
       kind: 'story',
-      title: 'Send it to Efua',
+      title: 'Send it to Emma',
       beats: [
         { speaker: 'narrator', text: 'Friday. Nine weeks to uni. The organiser: "I want to share your page with my followers before Saturday. Make it look like the music?"' },
         { speaker: 'kofi', text: 'Night blue, orange accent, Georgia for the name, Verdana for the rest, line-height 1.6. And no rainbow.' },
-        { speaker: 'narrator', text: 'He sends it to Efua. Three dots appear. Disappear. Appear.' },
+        { speaker: 'narrator', text: 'He sends it to Emma. Three dots appear. Disappear. Appear.' },
         { speaker: 'efua', text: 'Okay. This looks like your music. I\'d share this.' },
-        { speaker: 'tey', text: 'From Efua, that\'s a standing ovation. Let\'s build v0.4.' },
+        { speaker: 'tey', text: 'From Emma, that\'s a standing ovation. Let\'s build v0.4.' },
       ],
     },
     {
       kind: 'steps',
       title: 'The site so far',
       steps: [
-        { title: 'v0.1 to v0.3', body: 'A skeleton, words people read, links, pictures and beats you can play.', code: '<h1>Mensah Beats</h1>\n<audio controls src="beat-1.mp3"></audio>', language: 'html' },
+        { title: 'v0.1 to v0.3', body: 'A skeleton, words people read, links, pictures and beats you can play.', code: '<h1>Mendes Beats</h1>\n<audio controls src="beat-1.mp3"></audio>', language: 'html' },
         { title: 'v0.4 (tonight)', body: 'A stylesheet: the page, one accent, two fonts, room to breathe.', code: 'body { ... }\nh1, h2, a { color: orange; }\np { line-height: 1.6; }', language: 'css' },
         { title: 'Next chapter', body: 'Exact colours from his album art, readable contrast, sizes that respect readers, and then: the site goes live on the internet.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: Mensah Beats v0.4.',
+    scenario: 'Chapter Challenge: Mendes Beats v0.4.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Step 1: the page. midnightblue background, white text, and Verdana with a sans-serif fallback',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n',
-        solution: '<style>\n  body { background-color: midnightblue; color: white; font-family: Verdana, sans-serif; }\n</style>\n<h1>Mensah Beats</h1>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n',
+        solution: '<style>\n  body { background-color: midnightblue; color: white; font-family: Verdana, sans-serif; }\n</style>\n<h1>Mendes Beats</h1>\n',
         hint: 'One body rule, three properties.',
         checks: [
           { message: 'A midnightblue page', dom: { selector: 'body', style: 'background-color', styleValue: 'midnightblue' } },
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Step 2: the accent. One rule that makes h1, h2 and links orange',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n<p><a href="#book">Book me</a></p>\n',
-        solution: '<style>\n  h1, h2, a { color: orange; }\n</style>\n<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n<p><a href="#book">Book me</a></p>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n<p><a href="#book">Book me</a></p>\n',
+        solution: '<style>\n  h1, h2, a { color: orange; }\n</style>\n<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n<p><a href="#book">Book me</a></p>\n',
         hint: 'h1, h2, a { color: orange; }',
         checks: [
           { message: 'Orange h1', dom: { selector: 'h1', style: 'color', styleValue: 'orange' } },
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Ama notices the paragraphs look cramped again. Tap the cause.',
+        prompt: 'Zoe notices the paragraphs look cramped again. Tap the cause.',
         language: 'css',
         lines: ['body { background-color: midnightblue; color: white; }', 'h1, h2, a { color: orange;', 'p { line-height: 1.6; }'],
         bug: 1,
@@ -133,10 +133,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'The whole thing: Mensah Beats v0.4. Add the stylesheet: the page, the accent, Georgia for the h1, and breathing room for paragraphs',
-        starter: '<style>\n  /* the page: midnightblue, white text, Verdana with a fallback */\n\n  /* the accent: h1, h2 and links orange */\n\n  /* the name: Georgia with a serif fallback */\n\n  /* paragraphs: line-height 1.6 */\n\n</style>\n<h1>Mensah Beats</h1>\n<p>Beats from Accra, made late at night.</p>\n<h2>My beats</h2>\n<audio controls src="beat-2.mp3"></audio>\n<p><a href="#book">Book me</a></p>\n',
+        prompt: 'The whole thing: Mendes Beats v0.4. Add the stylesheet: the page, the accent, Georgia for the h1, and breathing room for paragraphs',
+        starter: '<style>\n  /* the page: midnightblue, white text, Verdana with a fallback */\n\n  /* the accent: h1, h2 and links orange */\n\n  /* the name: Georgia with a serif fallback */\n\n  /* paragraphs: line-height 1.6 */\n\n</style>\n<h1>Mendes Beats</h1>\n<p>Beats from Denver, made late at night.</p>\n<h2>My beats</h2>\n<audio controls src="beat-2.mp3"></audio>\n<p><a href="#book">Book me</a></p>\n',
         solution:
-          '<style>\n  body { background-color: midnightblue; color: white; font-family: Verdana, sans-serif; }\n  h1, h2, a { color: orange; }\n  h1 { font-family: Georgia, serif; }\n  p { line-height: 1.6; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Beats from Accra, made late at night.</p>\n<h2>My beats</h2>\n<audio controls src="beat-2.mp3"></audio>\n<p><a href="#book">Book me</a></p>\n',
+          '<style>\n  body { background-color: midnightblue; color: white; font-family: Verdana, sans-serif; }\n  h1, h2, a { color: orange; }\n  h1 { font-family: Georgia, serif; }\n  p { line-height: 1.6; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Beats from Denver, made late at night.</p>\n<h2>My beats</h2>\n<audio controls src="beat-2.mp3"></audio>\n<p><a href="#book">Book me</a></p>\n',
         hint: 'Under each comment, add its rule. Four rules in total.',
         checks: [
           { message: 'A midnightblue page', dom: { selector: 'body', style: 'background-color', styleValue: 'midnightblue' } },
@@ -157,14 +157,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Efua said "I\'d share this." What would make someone want to share your page?',
+    prompt: 'Emma said "I\'d share this." What would make someone want to share your page?',
     starters: ['They\'d share it because...', 'My page needs...'],
   },
   deepen: {
     title: 'Your page, v0.4',
     summary: 'Give your own page the full v0.4 treatment: a body rule, one accent, two fonts and line-height 1.6. Chapter 5 publishes it.',
   },
-  notes: 'Unit Challenge. Climax per the outline: the page stops looking like 1996 (Efua: "I\'d share this"). "Site so far" uses a neutral steps card.',
+  notes: 'Unit Challenge. Climax per the outline: the page stops looking like 1996 (Emma: "I\'d share this"). "Site so far" uses a neutral steps card.',
 };
 
 export default lesson;

@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Common types:</strong></p><ul><li><strong>Sneaking:</strong> an extra item or "protection plan" quietly added to your basket.</li><li><strong>Hidden costs:</strong> fees that appear only at the final step.</li><li><strong>Fake urgency and scarcity:</strong> countdowns and stock warnings that aren\'t real.</li><li><strong>Fake social proof:</strong> "Ama in Kumasi just bought this!" pop-ups you can\'t check.</li></ul>',
+      html: '<p><strong>Common types:</strong></p><ul><li><strong>Sneaking:</strong> an extra item or "protection plan" quietly added to your basket.</li><li><strong>Hidden costs:</strong> fees that appear only at the final step.</li><li><strong>Fake urgency and scarcity:</strong> countdowns and stock warnings that aren\'t real.</li><li><strong>Fake social proof:</strong> "Zoe in Boulder just bought this!" pop-ups you can\'t check.</li></ul>',
     },
     {
       kind: 'text',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'At checkout, "Phone protection: GH₵25" is already in your basket. You didn\'t add it. What dark pattern is this?',
+      question: 'At checkout, "Phone protection: $25" is already in your basket. You didn\'t add it. What dark pattern is this?',
       options: ['Confirmshaming', 'Sneaking', 'Fake scarcity'],
       answer: 1,
       explanation: 'Something quietly added to your basket that you didn\'t choose.',
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
           { text: 'Full price, including fees, shown from the start', group: 1 },
           { text: 'A "no" button that insults you', group: 0 },
           { text: 'Easy "cancel subscription" button', group: 1 },
-          { text: '"Ama in Kumasi just bought this!" with no way to check', group: 0 },
+          { text: '"Zoe in Boulder just bought this!" with no way to check', group: 0 },
         ],
       },
       {
@@ -97,17 +97,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Item GH₵150. At the last step: service fee GH₵18 and "protection" GH₵25 you didn\'t add. If you remove the protection, what\'s the total?',
-        answers: ['168', 'GH₵168', '168 cedis'],
+        prompt: 'Item $150. At the last step: service fee $18 and "protection" $25 you didn\'t add. If you remove the protection, what\'s the total?',
+        answers: ['168', '$168'],
         placeholder: 'A number',
       },
       {
         kind: 'findBug',
         prompt: 'Which line in this checkout is the hidden cost?',
         lines: [
-          'Sneakers: GH₵300.',
-          'Delivery: GH₵20 (shown on the product page).',
-          '"Processing fee": GH₵35 (first shown here).',
+          'Sneakers: $300.',
+          'Delivery: $20 (shown on the product page).',
+          '"Processing fee": $35 (first shown here).',
         ],
         bug: 2,
         fix: 'Compare the full total with other shops before paying.',
@@ -148,7 +148,7 @@ const lesson: OriginalLesson = {
     title: 'The name and the law',
     summary: 'The term "dark patterns" was coined by designer Harry Brignull in 2010. Regulators in several regions now treat some of them, like hidden fees and fake urgency, as unfair practices. Where you live, a consumer protection body may accept complaints.',
   },
-  notes: 'Mathur, A., Acar, G., Friedman, M. J., et al. (2019). Dark patterns at scale: Findings from a crawl of 11K shopping websites. Proc. ACM HCI, 3(CSCW): 1,818 instances on 1,254 websites (~11.1%). Brignull (2010) coined term. "Ama in Kumasi" pop-up example fictional. Regulation stated generally.',
+  notes: 'Mathur, A., Acar, G., Friedman, M. J., et al. (2019). Dark patterns at scale: Findings from a crawl of 11K shopping websites. Proc. ACM HCI, 3(CSCW): 1,818 instances on 1,254 websites (~11.1%). Brignull (2010) coined term. "Zoe in Kumasi" pop-up example fictional. Regulation stated generally.',
 };
 
 export default lesson;

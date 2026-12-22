@@ -4,37 +4,37 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: spot the impulse',
-  summary: 'Efua challenges Kofi: "Read my week and tell me which were impulses." Use everything from Chapter 1. Then Kofi looks at his own log again, and sees something about his feelings he can\'t un-see.',
+  summary: 'Emma challenges Niko: "Read my week and tell me which were impulses." Use everything from Chapter 1. Then Niko looks at his own log again, and sees something about his feelings he can\'t un-see.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Spot impulse buys in someone else\'s week', 'Use the definition, the five costs and the log together'],
   learn: [
     {
       kind: 'story',
-      title: 'Efua\'s week',
+      title: 'Emma\'s week',
       beats: [
         { speaker: 'efua', text: 'Fine, I\'ll try your log. Here\'s my week. Tell me which ones were impulses.' },
         { speaker: 'kofi', text: 'You have urges? You?' },
-        { speaker: 'efua', text: 'Everyone has urges, Kofi. I just write mine in a green notebook.' },
-        { speaker: 'narrator', text: 'Later, alone, Kofi reads his own log again. Seven late-night urges. And next to every one: bored, stressed, sad. Not once: "I needed this."' },
+        { speaker: 'efua', text: 'Everyone has urges, Niko. I just write mine in a green notebook.' },
+        { speaker: 'narrator', text: 'Later, alone, Niko reads his own log again. Seven late-night urges. And next to every one: bored, stressed, sad. Not once: "I needed this."' },
         { speaker: 'kofi', text: 'I don\'t buy things because I want them. I buy things because I feel bad.' },
-        { speaker: 'tey', text: 'That\'s Chapter 1: what an impulse is, wanting versus liking, the urge log, and the five costs. Chapter 2: the feelings underneath. First, Efua\'s week.' },
+        { speaker: 'tey', text: 'That\'s Chapter 1: what an impulse is, wanting versus liking, the urge log, and the five costs. Chapter 2: the feelings underneath. First, Emma\'s week.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter 1 challenge: Efua\'s week.',
+    scenario: 'Chapter 1 challenge: Emma\'s week.',
     items: [
       {
         kind: 'sortGroups',
-        prompt: 'Efua\'s week. Planned, unplanned but fine, or impulse?',
+        prompt: 'Emma\'s week. Planned, unplanned but fine, or impulse?',
         groups: ['Planned', 'Unplanned but fine', 'Impulse'],
         items: [
           { text: 'Lab coat, on her list for a month', group: 0 },
           { text: 'Pen when hers ran out in class', group: 1 },
           { text: 'Earrings from an ad at midnight after a bad exam', group: 2 },
           { text: 'Bread on the way home, as usual', group: 1 },
-          { text: 'A "last one!" bag at the market, not planned, GH₵150', group: 2 },
+          { text: 'A "last one!" bag at the market, not planned, $150', group: 2 },
         ],
       },
       {
@@ -49,16 +49,16 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each of Efua\'s impulses to its likely trigger.',
+        prompt: 'Match each of Emma\'s impulses to its likely trigger.',
         pairs: [
           ['Midnight earrings', 'A bad exam'],
           ['"Last one!" bag', 'Scarcity'],
-          ['Kofi\'s 2:14 a.m. boots', 'A missed penalty'],
+          ['Niko\'s 2:14 a.m. boots', 'A missed penalty'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Efua earns about GH₵30 an hour tutoring. How many hours is the GH₵150 bag?',
+        prompt: 'Emma earns about $30 an hour tutoring. How many hours is the $150 bag?',
         answers: ['5', 'five', '5 hours'],
         placeholder: 'A number',
       },
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'efua',
         message: 'So the bag was an impulse. But I like it. Was it a mistake?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Yes, return it immediately.', why: 'Some impulses turn out fine. The question is whether it was worth it.' },
           { text: 'Not necessarily. Impulses aren\'t all bad. Was it worth all five costs, and did it fit your budget? If yes, fine. If not, now you know.' },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Kofi feel great for four minutes after buying the boots?',
+        prompt: 'Why did Niko feel great for four minutes after buying the boots?',
         options: [
           { text: 'The boots were perfect', why: 'Wrong size, no returns.' },
           { text: 'He was proud of the price', why: 'It was the want peaking.' },
@@ -93,14 +93,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Efua\'s log is missing a key detail?',
+        prompt: 'Which line in Emma\'s log is missing a key detail?',
         lines: [
-          'Tue 12:10 a.m. · in bed · earrings GH₵80 · upset · alone · bought.',
-          'Sat 11 a.m. · market · bag GH₵150 · bought.',
-          'Thu 4 p.m. · class · pen GH₵3 · fine · with Kofi · bought.',
+          'Tue 12:10 a.m. · in bed · earrings $80 · upset · alone · bought.',
+          'Sat 11 a.m. · market · bag $150 · bought.',
+          'Thu 4 p.m. · class · pen $3 · fine · with Niko · bought.',
         ],
         bug: 1,
-        fix: 'Sat 11 a.m. · market · bag GH₵150 · excited · with Abena · bought.',
+        fix: 'Sat 11 a.m. · market · bag $150 · excited · with Anika · bought.',
         explanation: 'Without the feeling and who she was with, the pattern stays hidden.',
       },
       {
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Kofi realise from his own log?',
+        prompt: 'What did Niko realise from his own log?',
         options: [
           { text: 'He buys things when he feels bad, not when he needs them' },
           { text: 'He only buys things he needs', why: 'His log said the opposite.' },
@@ -126,12 +126,12 @@ const lesson: OriginalLesson = {
           { text: 'An urge log', group: 0 },
           { text: 'Shame and secrecy', group: 1 },
           { text: 'Counting the five costs', group: 0 },
-          { text: '"It\'s only GH₵180"', group: 1 },
+          { text: '"It\'s only $180"', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s week: 7 of 11 urges were after 10 p.m. How many were before 10 p.m.?',
+        prompt: 'Niko\'s week: 7 of 11 urges were after 10 p.m. How many were before 10 p.m.?',
         answers: ['4', 'four'],
         placeholder: 'A number',
       },
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     prompt: 'Look at your own log or your last few impulse buys. What feeling shows up most?',
     starters: ['The feeling that shows up most is...', 'It usually happens when...'],
   },
-  notes: 'Chapter 1 challenge. Efua\'s week (fictional). Abena mentioned (Efua\'s cousin). Cliffhanger: Kofi\'s realisation (feelings) leads to Chapter 2; outline\'s "six parcels on Yaw\'s bed" is the Chapter 2 cliffhanger.',
+  notes: 'Chapter 1 challenge. Emma\'s week (fictional). Abena mentioned (Emma\'s cousin). Cliffhanger: Niko\'s realisation (feelings) leads to Chapter 2; outline\'s "six parcels on Max\'s bed" is the Chapter 2 cliffhanger.',
 };
 
 export default lesson;

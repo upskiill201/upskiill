@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u04',
   title: 'Found on search',
   marker: '2 days to uni',
-  story: 'A wedding planner searched "beat producer Accra" and found nothing about Kofi. His own tab just says "index".',
+  story: 'A wedding planner searched "beat producer Denver" and found nothing about Niko. His own tab just says "index".',
   goal: 'Help people find and share the site: clear titles and descriptions, plain words, previews, fast images and honest growth.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

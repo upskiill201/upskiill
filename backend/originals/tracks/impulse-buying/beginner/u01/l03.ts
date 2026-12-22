@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Your brain on a sale',
-  summary: 'Why did Kofi feel great for four minutes, then nothing? Brain scans of people shopping help explain it: the "want" signal fires before you buy, and it\'s strongest right before you tap.',
+  summary: 'Why did Niko feel great for four minutes, then nothing? Brain scans of people shopping help explain it: the "want" signal fires before you buy, and it\'s strongest right before you tap.',
   minutes: 12,
   outcomes: [
     'Explain the difference between wanting and liking',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Wanting is not liking',
-      html: '<p>In a well-known study, Brian Knutson and colleagues (2007) scanned people\'s brains while they decided whether to buy products. Two things stood out:</p><ul><li>When people saw a product they wanted, a brain area linked to <strong>anticipating rewards</strong> lit up. The stronger it lit up, the more likely they were to buy.</li><li>When they saw the price, an area linked to <strong>discomfort and pain</strong> became more active, especially when the price felt too high. More of that "ouch", less buying.</li></ul><p>So buying is a tug of war: the "want" signal versus the "ouch" signal.</p><p><strong>Why the good feeling fades.</strong> Neuroscientists distinguish <em>wanting</em> (the pull towards something) from <em>liking</em> (the pleasure of having it). They\'re driven by different systems in the brain. Wanting can be intense even when liking turns out to be small. That\'s the four minutes Kofi felt: the peak of wanting, then not much liking once the box arrived.</p><p><strong>How sellers use this.</strong> A flash sale turns up the "want" (scarcity, a countdown, the captain\'s boots) and turns down the "ouch" (70% off, "was GH₵1,600", one tap, pay later). Phone payments weaken the "ouch" even more, as you saw in Budgeting for Beginners.</p><p><strong>How you can use it:</strong> the want signal is strongest <em>before</em> you buy, and it fades with time. Wait, and the pull drops. Look at the price as hours of work, and the "ouch" comes back.</p>',
+      html: '<p>In a well-known study, Brian Knutson and colleagues (2007) scanned people\'s brains while they decided whether to buy products. Two things stood out:</p><ul><li>When people saw a product they wanted, a brain area linked to <strong>anticipating rewards</strong> lit up. The stronger it lit up, the more likely they were to buy.</li><li>When they saw the price, an area linked to <strong>discomfort and pain</strong> became more active, especially when the price felt too high. More of that "ouch", less buying.</li></ul><p>So buying is a tug of war: the "want" signal versus the "ouch" signal.</p><p><strong>Why the good feeling fades.</strong> Neuroscientists distinguish <em>wanting</em> (the pull towards something) from <em>liking</em> (the pleasure of having it). They\'re driven by different systems in the brain. Wanting can be intense even when liking turns out to be small. That\'s the four minutes Niko felt: the peak of wanting, then not much liking once the box arrived.</p><p><strong>How sellers use this.</strong> A flash sale turns up the "want" (scarcity, a countdown, the captain\'s boots) and turns down the "ouch" (70% off, "was $1,600", one tap, pay later). Phone payments weaken the "ouch" even more, as you saw in Budgeting for Beginners.</p><p><strong>How you can use it:</strong> the want signal is strongest <em>before</em> you buy, and it fades with time. Wait, and the pull drops. Look at the price as hours of work, and the "ouch" comes back.</p>',
     },
     {
       kind: 'check',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s brain at 2:14 a.m.',
+    scenario: 'Niko\'s brain at 2:14 a.m.',
     items: [
       {
         kind: 'matchPairs',
@@ -116,13 +116,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At GH₵37.50 an hour, how many hours were the GH₵480 boots? (Round to the nearest hour.)',
+        prompt: 'At $37.50 an hour, how many hours were the $480 boots? (Round to the nearest hour.)',
         answers: ['13', 'thirteen', '13 hours', '12.8'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
-        prompt: 'Order the tug of war in Kofi\'s brain.',
+        prompt: 'Order the tug of war in Niko\'s brain.',
         lines: ['Sees the boots: want rises', 'Sees "70% off": ouch drops', 'Countdown: want peaks', 'Taps buy', 'Box arrives: little liking'],
       },
     ],

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Inside a media query',
-  summary: 'Kofi\'s stylesheet now has two media queries: one for tablets and up, one for big laptops. Miracle asks him to explain every character. Tap each part.',
+  summary: 'Niko\'s stylesheet now has two media queries: one for tablets and up, one for big laptops. Miracle asks him to explain every character. Tap each part.',
   minutes: 11,
   outcomes: ['Read every part of a media query', 'Stack two min-width queries in the right order', 'Combine conditions with and'],
   learn: [
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Two, three, five',
       caption: 'Resize the preview from phone to laptop. The gallery goes from two, to three, to five columns.',
-      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }\n  .gallery img { width: 100%; border-radius: 6px; }\n  @media (min-width: 700px) {\n    .gallery { grid-template-columns: repeat(3, 1fr); }\n  }\n  @media (min-width: 1100px) {\n    .gallery { grid-template-columns: repeat(5, 1fr); }\n  }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"><img src="cover-3.png" alt="Night Bus to Kumasi cover">\n  <img src="cover-1.png" alt="Accra Sunrise Mix cover"><img src="cover-2.png" alt="Harmattan Morning cover">\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }\n  .gallery img { width: 100%; border-radius: 6px; }\n  @media (min-width: 700px) {\n    .gallery { grid-template-columns: repeat(3, 1fr); }\n  }\n  @media (min-width: 1100px) {\n    .gallery { grid-template-columns: repeat(5, 1fr); }\n  }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"><img src="cover-3.png" alt="Night Bus to Boulder cover">\n  <img src="cover-1.png" alt="Denver Sunrise Mix cover"><img src="cover-2.png" alt="Misty Morning cover">\n</section>\n',
       challenge: 'Swap the order of the two media queries. On a big laptop, which one wins now?',
     },
     {
@@ -49,8 +49,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add a second query: from 1100px, .gallery gets repeat(5, 1fr). Put it after the 700px one',
-        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); }\n  @media (min-width: 700px) {\n    .gallery { grid-template-columns: repeat(3, 1fr); }\n  }\n\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); }\n  @media (min-width: 700px) {\n    .gallery { grid-template-columns: repeat(3, 1fr); }\n  }\n  @media (min-width: 1100px) {\n    .gallery { grid-template-columns: repeat(5, 1fr); }\n  }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"></section>\n',
+        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); }\n  @media (min-width: 700px) {\n    .gallery { grid-template-columns: repeat(3, 1fr); }\n  }\n\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); }\n  @media (min-width: 700px) {\n    .gallery { grid-template-columns: repeat(3, 1fr); }\n  }\n  @media (min-width: 1100px) {\n    .gallery { grid-template-columns: repeat(5, 1fr); }\n  }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"></section>\n',
         hint: '@media (min-width: 1100px) { .gallery { grid-template-columns: repeat(5, 1fr); } }',
         checks: [
           { message: 'A 1100px query', codeIncludes: '1100px' },

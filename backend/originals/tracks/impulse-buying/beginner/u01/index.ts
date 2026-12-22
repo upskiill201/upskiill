@@ -13,7 +13,7 @@ import l10 from './l10';
 /**
  * Chapter 1 — Add to cart. The 2:14 a.m. boots, what an impulse buy is,
  * wanting vs liking, the urge log, planned vs impulse, willpower myths, the
- * five costs, and the pause list v1. Challenge: spot the impulses in Efua's
+ * five costs, and the pause list v1. Challenge: spot the impulses in Emma's
  * week. Cliffhanger: "I buy things because I feel bad."
  */
 const unit: OriginalUnit = {

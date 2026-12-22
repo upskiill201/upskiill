@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'From the inside out',
       steps: [
-        { title: '1. Content', body: 'The words, the image, whatever is inside the element. This is the middle of the box.', code: '<article><h2>Sunrise in Osu</h2></article>', language: 'html' },
+        { title: '1. Content', body: 'The words, the image, whatever is inside the element. This is the middle of the box.', code: '<article><h2>Sunrise in Rio</h2></article>', language: 'html' },
         { title: '2. Padding', body: 'Space around the content, inside the border. The background colour fills it.', code: 'article { padding: 16px; }', language: 'css' },
         { title: '3. Border', body: 'The edge of the box. It can be thick, thin, dashed, coloured, or not there at all.', code: 'article { border: 2px solid #FF9600; }', language: 'css' },
         { title: '4. Margin', body: 'Space outside the border, pushing other boxes away. It\'s always see-through: the page shows through it.', code: 'article { margin: 16px; }', language: 'css' },
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'All four layers',
       caption: 'Pink background so you can see the padding. The gap between the cards is margin.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article {\n    background-color: #F0438A;\n    color: #14213D;\n    padding: 16px;\n    border: 4px solid #FF9600;\n    margin: 16px;\n  }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article {\n    background-color: #F0438A;\n    color: #14213D;\n    padding: 16px;\n    border: 4px solid #FF9600;\n    margin: 16px;\n  }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
       challenge: 'Change margin to 40px, then padding to 40px. Which one pushes the cards apart?',
     },
     {
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Push the beat cards apart: give every article a 16px margin',
-        starter: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; margin: 16px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
+        starter: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; margin: 16px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
         hint: 'Add margin: 16px; to the article rule.',
         checks: [
           { message: 'Margin below each card', dom: { selector: 'article', style: 'margin-bottom', styleValue: '16px' } },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Kofi wants a gap between the cards. Tap the line that doesn\'t do it.',
+        prompt: 'Niko wants a gap between the cards. Tap the line that doesn\'t do it.',
         language: 'css',
         lines: ['article { margin-bottom: 16px; }', 'article { padding-bottom: 16px; }', 'article { margin: 16px; }'],
         bug: 1,

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'A bug at 12:05',
-  summary: 'Midnight: "Mensah Beats v2.0 is live!" At 12:05, Ama runs backstage. "The booking form says page not found!" Kofi is on again in fifteen minutes. Choose what he does.',
+  summary: 'Midnight: "Mendes Beats v2.0 is live!" At 12:05, Zoe runs backstage. "The booking form says page not found!" Niko is on again in fifteen minutes. Choose what he does.',
   minutes: 11,
   outcomes: ['Stay calm and find the cause of a live bug', 'Fix it with the smallest safe change', 'Re-test before saying it\'s fixed'],
   learn: [
@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
         { speaker: 'narrator', text: 'The form sends to /thanks.html. The file online is called Thanks.html, with a capital T. On his computer, that didn\'t matter. On the server, it does.' },
       ],
       choice: {
-        prompt: 'What should Kofi do?',
+        prompt: 'What should Niko do?',
         options: [
           {
-            text: 'Rename the file to thanks.html, upload just that file, send a test booking, then tell Ama it\'s fixed.',
-            outcome: 'Fixed in four minutes. The test booking arrives. Kofi walks back on stage on time.',
+            text: 'Rename the file to thanks.html, upload just that file, send a test booking, then tell Zoe it\'s fixed.',
+            outcome: 'Fixed in four minutes. The test booking arrives. Niko walks back on stage on time.',
             best: true,
           },
           {
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did the form work on Kofi\'s computer but not online?',
+        prompt: 'Why did the form work on Niko\'s computer but not online?',
         options: [
           { text: 'The internet was slow', why: 'It\'s the file name.' },
           { text: 'His computer ignored the capital T; the server treats Thanks.html and thanks.html as different files' },
@@ -107,10 +107,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the link that will break on many servers.',
         language: 'html',
-        lines: ['<a href="gigs.html">Upcoming gigs</a>', '<a href="Book.html">Book Kofi</a>  <!-- file is book.html -->', '<a href="beats.html">All beats</a>'],
+        lines: ['<a href="gigs.html">Upcoming gigs</a>', '<a href="Book.html">Book Niko</a>  <!-- file is book.html -->', '<a href="beats.html">All beats</a>'],
         bug: 1,
         explanation: 'Book.html and book.html are different on many servers. Match the file name exactly.',
-        fix: '<a href="book.html">Book Kofi</a>',
+        fix: '<a href="book.html">Book Niko</a>',
       },
       {
         kind: 'sortGroups',
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What if Kofi couldn\'t fix it in time?',
+        prompt: 'What if Niko couldn\'t fix it in time?',
         options: [
           { text: 'Leave it broken and say nothing', why: 'Give people a working way to book.' },
           { text: 'Put the backup back, add an email address for bookings, and fix it calmly after the show' },

@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: 'Too good to be true',
   marker: '3% a month',
-  story: 'The "3% a month" scheme has collapsed. Joel\'s aunt has lost ₹3 lakh, and a "recovery agent" is already messaging her.',
+  story: 'The "3% a month" scheme has collapsed. Joel\'s aunt has lost $3,000, and a "recovery agent" is already messaging her.',
   goal: 'Spot guaranteed-return red flags, understand why trading and Ponzi schemes catch so many people, and protect yourself and your family.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Speakers, or not?',
-  summary: 'Half of Kofi\'s gigs have a sound system; half need him to bring speakers, which costs more. He needs one clear question: "Is there a sound system?" Yes, No, or Not sure. Choose how to ask it.',
+  summary: 'Half of Niko\'s gigs have a sound system; half need him to bring speakers, which costs more. He needs one clear question: "Is there a sound system?" Yes, No, or Not sure. Choose how to ask it.',
   minutes: 11,
   outcomes: ['Use radio buttons for one choice out of a few', 'Group them with fieldset and legend', 'Give every radio its own label'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Bring the speakers?',
       beats: [
-        { speaker: 'narrator', text: 'Last month Kofi carried two speakers across Accra to a venue that already had a sound system. The week after, he arrived to a venue with none.' },
+        { speaker: 'narrator', text: 'Last month Niko carried two speakers across Denver to a venue that already had a sound system. The week after, he arrived to a venue with none.' },
         { speaker: 'kofi', text: 'One question would have saved both trips: is there a sound system?' },
         { speaker: 'miracle', text: 'Three possible answers, pick exactly one. There\'s an element made for that.' },
       ],

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the first real card',
-  summary: 'Kofi rebuilds the Sunrise in Osu card: border, padding, a gap below. He holds his phone up to the camera. Miracle: "Now that\'s a card." Quick checkpoint.',
+  summary: 'Niko rebuilds the Sunrise in Rio card: border, padding, a gap below. He holds his phone up to the camera. Miracle: "Now that\'s a card." Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Turn a beat into a card with border and padding', 'Space cards apart with margin', 'Read padding and margin shorthand'],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Build the card: every article gets a 2px solid #FF9600 border, 16px padding and a 16px bottom margin',
-        starter: '<style>\n\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; margin-bottom: 16px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
+        starter: '<style>\n\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; margin-bottom: 16px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
         hint: 'One article rule with border, padding and margin-bottom.',
         checks: [
           { message: 'Orange border', dom: { selector: 'article', style: 'border-color', styleValue: '#FF9600' } },

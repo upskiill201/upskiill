@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Examples, features, labels',
-  summary: 'Halima opens her old clinic notebook. Every line is a patient: how long they waited, whether they got a reminder, how far they live, and whether they came. Miracle: "That page is a dataset. Let\'s name the parts."',
+  summary: 'Yasmin opens her old clinic notebook. Every line is a patient: how long they waited, whether they got a reminder, how far they live, and whether they came. Miracle: "That page is a dataset. Let\'s name the parts."',
   minutes: 10,
   outcomes: [
     'Call each row an example',
@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'explore',
-      title: 'One line from Halima\'s notebook',
-      text: 'Tolu waited 21 days, got no reminder, lives 9 km away, and missed the appointment. Each patient is one example. The clues we know before the day are features. The answer we want to predict is the label.',
+      title: 'One line from Yasmin\'s notebook',
+      text: 'Toni waited 21 days, got no reminder, lives 9 km away, and missed the appointment. Each patient is one example. The clues we know before the day are features. The answer we want to predict is the label.',
       hotspots: [
         { phrase: 'Each patient is one example', note: 'One row of the table. Also called a sample, a record or an observation.' },
         { phrase: 'The clues we know before the day are features', note: 'Waited 21 days, no reminder, 9 km. Features are the inputs the model uses to guess.' },
@@ -26,8 +26,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'code',
       language: 'plaintext',
-      caption: 'Halima\'s notebook as a table: features on the left, the label on the right.',
-      code: 'name    wait_days  reminder  distance_km  |  missed\nAmina        3       yes          2        |  no\nTolu        21       no           9        |  yes\nMusa         5       yes          4        |  no\nChioma      30       no          12        |  yes',
+      caption: 'Yasmin\'s notebook as a table: features on the left, the label on the right.',
+      code: 'name    wait_days  reminder  distance_km  |  missed\nAmina        3       yes          2        |  no\nToni        21       no           9        |  yes\nMilo         5       yes          4        |  no\nCamila      30       no          12        |  yes',
     },
   ],
   apply: {
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'In Halima\'s table, what is the label?',
+        prompt: 'In Yasmin\'s table, what is the label?',
         options: [
           { text: 'missed' },
           { text: 'wait_days', why: 'That\'s a clue (a feature). The label is the answer we want to predict.' },
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: "Tolu's features and label are stored below. Print only the label",
+        prompt: "Toni's features and label are stored below. Print only the label",
         starter: "wait_days = 21\nreminder = False\ndistance_km = 9\nmissed = True\n",
         solution: "wait_days = 21\nreminder = False\ndistance_km = 9\nmissed = True\nprint(missed)\n",
         hint: "The label is the answer: print(missed)",
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'I can add a column: "did the nurse call them after they missed?" More features is better, right?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, add every column we have.', why: 'A clue from after the appointment would let the model cheat. Chapter 4.' },
           { text: 'That one only exists after they\'ve missed. We have to guess before the day, so it can\'t be a feature.' },
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Folake wants to predict how many patients a clinic will see next week. What is the label?',
+        prompt: 'Freya wants to predict how many patients a clinic will see next week. What is the label?',
         options: [
           { text: 'The number of patients next week' },
           { text: 'The clinic\'s name', why: 'That might be a feature. The label is what we want to predict.' },

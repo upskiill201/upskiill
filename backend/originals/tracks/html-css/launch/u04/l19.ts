@@ -4,18 +4,18 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'A head ready to be found',
-  summary: 'Before v1.9 goes up, Miracle and Kofi read the home page\'s head one more time. Every line helps someone: a search engine, a phone, a chat app, a screen reader. Tap each part.',
+  summary: 'Before v1.9 goes up, Miracle and Niko read the home page\'s head one more time. Every line helps someone: a search engine, a phone, a chat app, a screen reader. Tap each part.',
   minutes: 11,
   outcomes: ['Read a complete, search-ready head', 'Say who each line helps', 'Spot anything missing or wrong'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each part',
-      text: '<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta name="description" content="Highlife-inspired beats from Accra. Listen free, see gigs, and book Kofi for your event.">\n  <link rel="icon" href="favicon.png" type="image/png">\n  <link rel="stylesheet" href="style.css">\n  <meta property="og:title" content="Mensah Beats | Beat producer in Accra">\n  <meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n  <meta property="og:image:alt" content="Mensah Beats in orange letters over an orange sun">\n  <meta property="og:url" content="https://mensahbeats.example.app/">\n</head>',
+      text: '<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta name="description" content="Samba-inspired beats from Denver. Listen free, see gigs, and book Niko for your event.">\n  <link rel="icon" href="favicon.png" type="image/png">\n  <link rel="stylesheet" href="style.css">\n  <meta property="og:title" content="Mendes Beats | Beat producer in Denver">\n  <meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n  <meta property="og:image:alt" content="Mendes Beats in orange letters over an orange sun">\n  <meta property="og:url" content="https://mendesbeats.example.app/">\n</head>',
       hotspots: [
         { phrase: 'lang="en"', note: 'Helps screen readers pick a voice and search engines match the language.' },
         { phrase: 'name="viewport"', note: 'Helps phones show the real layout, and search engines that look at the phone version.' },
-        { phrase: '<title>Mensah Beats | Beat producer in Accra</title>', note: 'Helps everyone: the tab, the search result, the first words a screen reader says.' },
+        { phrase: '<title>Mendes Beats | Beat producer in Denver</title>', note: 'Helps everyone: the tab, the search result, the first words a screen reader says.' },
         { phrase: 'name="description"', note: 'Helps people choose the result in search.' },
         { phrase: 'rel="icon"', note: 'Helps people spot the tab among many.' },
         { phrase: 'og:image:alt', note: 'Helps people who can\'t see the share image know what it shows.' },
@@ -24,9 +24,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Mensah Beats v1.9 head',
+      title: 'Mendes Beats v1.9 head',
       caption: 'The complete head for the home page, with a little of the page.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta name="description" content="Highlife-inspired beats from Accra. Listen free, see gigs, and book Kofi for your event.">\n  <link rel="icon" href="favicon.png" type="image/png">\n  <meta property="og:title" content="Mensah Beats | Beat producer in Accra">\n  <meta property="og:description" content="Listen free, see gigs, and book Kofi for your event.">\n  <meta property="og:image" content="https://mensahbeats.example.app/share.jpg">\n  <meta property="og:image:alt" content="Mensah Beats in orange letters over an orange sun">\n  <meta property="og:url" content="https://mensahbeats.example.app/">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; } a { color: #FFC83D; }</style>\n</head>\n<body>\n  <main>\n    <h1>Mensah Beats: beat producer in Accra</h1>\n    <p><a href="gigs.html">See upcoming gigs</a> or <a href="book.html">book Kofi for your event</a>.</p>\n  </main>\n</body>\n</html>\n',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta name="description" content="Samba-inspired beats from Denver. Listen free, see gigs, and book Niko for your event.">\n  <link rel="icon" href="favicon.png" type="image/png">\n  <meta property="og:title" content="Mendes Beats | Beat producer in Denver">\n  <meta property="og:description" content="Listen free, see gigs, and book Niko for your event.">\n  <meta property="og:image" content="https://mendesbeats.example.app/share.jpg">\n  <meta property="og:image:alt" content="Mendes Beats in orange letters over an orange sun">\n  <meta property="og:url" content="https://mendesbeats.example.app/">\n  <style>body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; } a { color: #FFC83D; }</style>\n</head>\n<body>\n  <main>\n    <h1>Mendes Beats: beat producer in Denver</h1>\n    <p><a href="gigs.html">See upcoming gigs</a> or <a href="book.html">book Niko for your event</a>.</p>\n  </main>\n</body>\n</html>\n',
       challenge: 'Write the matching og:url for gigs.html.',
     },
     {
@@ -60,10 +60,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add the missing preview address: og:url "https://mensahbeats.example.app/"',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta property="og:title" content="Mensah Beats | Beat producer in Accra">\n\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mensah Beats | Beat producer in Accra</title>\n  <meta property="og:title" content="Mensah Beats | Beat producer in Accra">\n  <meta property="og:url" content="https://mensahbeats.example.app/">\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        hint: '<meta property="og:url" content="https://mensahbeats.example.app/">',
+        prompt: 'Add the missing preview address: og:url "https://mendesbeats.example.app/"',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta property="og:title" content="Mendes Beats | Beat producer in Denver">\n\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Mendes Beats | Beat producer in Denver</title>\n  <meta property="og:title" content="Mendes Beats | Beat producer in Denver">\n  <meta property="og:url" content="https://mendesbeats.example.app/">\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        hint: '<meta property="og:url" content="https://mendesbeats.example.app/">',
         checks: [
           { message: 'A full preview address', dom: { selector: 'meta[property="og:url"][content^="https://"]', count: 1 } },
         ],
@@ -83,10 +83,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line Miracle would fix.',
         language: 'html',
-        lines: ['<title>Mensah Beats | Beat producer in Accra</title>', '<meta property="og:image" content="share.jpg">', '<link rel="icon" href="favicon.png" type="image/png">'],
+        lines: ['<title>Mendes Beats | Beat producer in Denver</title>', '<meta property="og:image" content="share.jpg">', '<link rel="icon" href="favicon.png" type="image/png">'],
         bug: 1,
         explanation: 'og:image needs a full https:// address.',
-        fix: '<meta property="og:image" content="https://mensahbeats.example.app/share.jpg">',
+        fix: '<meta property="og:image" content="https://mendesbeats.example.app/share.jpg">',
       },
       {
         kind: 'chatReply',
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats is ready to be found? (e.g. v1.8)',
+        prompt: 'What version of Mendes Beats is ready to be found? (e.g. v1.8)',
         answers: ['v1.9', '1.9'],
         placeholder: 'A version',
       },
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Put the head in a sensible order.',
         language: 'html',
-        lines: ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">', '<title>Mensah Beats | Beat producer in Accra</title>', '<meta name="description" content="...">', '<meta property="og:title" content="...">'],
+        lines: ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">', '<title>Mendes Beats | Beat producer in Denver</title>', '<meta name="description" content="...">', '<meta property="og:title" content="...">'],
       },
     ],
   },

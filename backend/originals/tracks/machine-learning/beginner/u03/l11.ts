@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Scaling, the simple way',
-  summary: 'On the full table there are four features: wait (0 to 45 days), distance (1 to 60 km), past no-shows (0 to 4) and reminder (0 or 1). Instead of guessing weights, Halima gives them all the same range.',
+  summary: 'On the full table there are four features: wait (0 to 45 days), distance (1 to 60 km), past no-shows (0 to 4) and reminder (0 or 1). Instead of guessing weights, Yasmin gives them all the same range.',
   minutes: 12,
   outcomes: [
     'Scale a feature to 0–1 with min and max',

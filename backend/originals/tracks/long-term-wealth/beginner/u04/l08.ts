@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The letter',
       beats: [
-        { speaker: 'miracle', text: 'Pre-approved for ₦12 million. At 28% a year over five years.' },
+        { speaker: 'miracle', text: 'Pre-approved for $120,000. At 28% a year over five years.' },
         { speaker: 'folake', text: 'Ask them one question: how much do I pay back altogether?' },
       ],
     },
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
         prompt: 'What does Miracle decide about the car?',
         options: [
           { text: 'No loan; if she needs a car later, she\'ll save for a modest one' },
-          { text: 'Take the full ₦12 million', why: 'That would eat her gap for five years.' },
+          { text: 'Take the full $120,000', why: 'That would eat her gap for five years.' },
           { text: 'Take it and skip saving', why: 'That reverses everything she built.' },
         ],
         answer: 0,

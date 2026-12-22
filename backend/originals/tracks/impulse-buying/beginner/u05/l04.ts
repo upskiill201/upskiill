@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Change your phone, not your personality',
-  summary: 'Seven of Kofi\'s first eleven urges came from his phone. He can\'t become a different person by Black Friday, but he can make his phone a different place. Tey walks him through a 20-minute phone clean-up.',
+  summary: 'Seven of Niko\'s first eleven urges came from his phone. He can\'t become a different person by Black Friday, but he can make his phone a different place. Tey walks him through a 20-minute phone clean-up.',
   minutes: 11,
   outcomes: [
     'Set up your phone so impulse buying takes more effort',
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s phone clean-up.',
+        prompt: 'Order Niko\'s phone clean-up.',
         lines: ['Remove saved cards', 'Turn off shop notifications', 'Unsubscribe from shop emails', 'Move shopping apps off the home screen', 'Mute trigger accounts', 'Phone by the door after 10'],
       },
       {
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi unsubscribes from 12 shop email lists. If each sent 3 emails a week, how many fewer emails a week?',
+        prompt: 'Niko unsubscribes from 12 shop email lists. If each sent 3 emails a week, how many fewer emails a week?',
         answers: ['36', 'thirty-six'],
         placeholder: 'A number',
       },

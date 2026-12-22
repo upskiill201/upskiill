@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: one neat row',
-  summary: 'Name on the left. Beats, Gigs, Book me on the right. One neat row across the top of the laptop screen. Efua: "Now it looks like a music site." Quick checkpoint.',
+  summary: 'Name on the left. Beats, Gigs, Book me on the right. One neat row across the top of the laptop screen. Emma: "Now it looks like a music site." Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Put children in a row with display: flex', 'Lay a list of links down with gap', 'Place items with justify-content'],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Build the header: display flex with space-between on header, and nav ul as a flex row with a 16px gap',
-        starter: '<style>\n\n</style>\n<header>\n  <p>Mensah Beats</p>\n  <nav><ul><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
-        solution: '<style>\n  header { display: flex; justify-content: space-between; }\n  nav ul { display: flex; gap: 16px; }\n</style>\n<header>\n  <p>Mensah Beats</p>\n  <nav><ul><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
+        starter: '<style>\n\n</style>\n<header>\n  <p>Mendes Beats</p>\n  <nav><ul><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
+        solution: '<style>\n  header { display: flex; justify-content: space-between; }\n  nav ul { display: flex; gap: 16px; }\n</style>\n<header>\n  <p>Mendes Beats</p>\n  <nav><ul><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
         hint: 'Two rules: header and nav ul.',
         checks: [
           { message: 'Header in a row', dom: { selector: 'header', style: 'display', styleValue: 'flex' } },
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'How many flex items does the header have?',
-        code: 'header { display: flex; }\n\n<header>\n  <p>Mensah Beats</p>\n  <nav><ul><li>A</li><li>B</li><li>C</li></ul></nav>\n</header>',
+        code: 'header { display: flex; }\n\n<header>\n  <p>Mendes Beats</p>\n  <nav><ul><li>A</li><li>B</li><li>C</li></ul></nav>\n</header>',
         language: 'html',
         options: [
           { text: 'Five', why: 'The li elements are grandchildren.' },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'display: flex', group: 0 },
           { text: 'justify-content', group: 0 },
-          { text: 'The text "Mensah Beats"', group: 1 },
+          { text: 'The text "Mendes Beats"', group: 1 },
           { text: 'gap', group: 0 },
         ],
       },

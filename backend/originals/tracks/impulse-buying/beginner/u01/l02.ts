@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'What counts as an impulse buy?',
-  summary: 'Is buying kelewele on the way home an impulse buy? What about the boots? Researchers have a clear way to tell. Four cards, one idea each.',
+  summary: 'Is buying loaded fries on the way home an impulse buy? What about the boots? Researchers have a clear way to tell. Four cards, one idea each.',
   minutes: 10,
   outcomes: [
     'Define an impulse buy in plain words',
@@ -26,11 +26,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Not all impulses are bad.</strong> A GH₵12 kelewele on a hard day, inside your fun line, is a small, harmless treat. The problem is impulse buys that are big, frequent, unaffordable, or regretted. This course is about those.</p>',
+      html: '<p><strong>Not all impulses are bad.</strong> A $12 loaded fries on a hard day, inside your fun line, is a small, harmless treat. The problem is impulse buys that are big, frequent, unaffordable, or regretted. This course is about those.</p>',
     },
     {
       kind: 'check',
-      question: 'Kofi runs out of toothpaste, sees it at the hall shop, buys it. What kind of purchase?',
+      question: 'Niko runs out of toothpaste, sees it at the hall shop, buys it. What kind of purchase?',
       options: ['Impulse', 'Unplanned but fine', 'Planned'],
       answer: 1,
       explanation: 'He didn\'t plan it, but it\'s a need, and no urge or trick was involved.',
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Sorting Kofi\'s purchases.',
+    scenario: 'Sorting Niko\'s purchases.',
     items: [
       {
         kind: 'sortGroups',
@@ -78,11 +78,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'kofi',
-        message: 'So is every kelewele I buy an impulse buy I should feel bad about?',
+        message: 'So is every loaded fries I buy an impulse buy I should feel bad about?',
         prompt: 'Tey\'s best reply?',
         options: [
           { text: 'No. Small treats inside your fun line are fine. We\'re after the big, frequent or regretted ones.' },
-          { text: 'Yes, stop buying kelewele.', why: 'Small planned treats are part of a plan that lasts.' },
+          { text: 'Yes, stop buying loaded fries.', why: 'Small planned treats are part of a plan that lasts.' },
           { text: 'Nothing is an impulse buy.', why: 'The boots definitely were.' },
         ],
         answer: 0,
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which impulse buys does this course care most about?',
         options: [
-          { text: 'Every unplanned GH₵2 purchase', why: 'Small, affordable treats aren\'t the problem.' },
+          { text: 'Every unplanned $2 purchase', why: 'Small, affordable treats aren\'t the problem.' },
           { text: 'Only online ones', why: 'Impulses happen in markets and shops too.' },
           { text: 'Big, frequent, unaffordable or regretted ones' },
         ],
@@ -124,12 +124,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'For Yaw: fine treat, or problem impulse?',
+        prompt: 'For Max: fine treat, or problem impulse?',
         groups: ['Fine treat', 'Problem impulse'],
         items: [
-          { text: 'A GH₵10 drink after training', group: 0 },
-          { text: 'GH₵600 sneakers on "pay later" at 1 a.m.', group: 1 },
-          { text: 'Suya with friends from his fun money', group: 0 },
+          { text: 'A $10 drink after training', group: 0 },
+          { text: '$600 sneakers on "pay later" at 1 a.m.', group: 1 },
+          { text: 'Kebab with friends from his fun money', group: 0 },
         ],
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Three uneven boxes',
-  summary: 'Kofi adds three boxes under his header: Listen, Gigs, Book me. With no width set, each is only as wide as its words, so "Book me for your event" is huge and "Gigs" is tiny. Choose how they share the row.',
+  summary: 'Niko adds three boxes under his header: Listen, Gigs, Book me. With no width set, each is only as wide as its words, so "Book me for your event" is huge and "Gigs" is tiny. Choose how they share the row.',
   minutes: 11,
   outcomes: ['Explain how flex items size themselves by default', 'Share leftover space with flex-grow', 'Give items equal shares'],
   learn: [

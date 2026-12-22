@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'How I built it',
-  summary: 'After the show, a guest asks Kofi who built his site. "I did." She runs a studio and wants to see how. Tey helps him write a short "how I built it" page, and you\'ll write yours too.',
+  summary: 'After the show, a guest asks Niko who built his site. "I did." She runs a studio and wants to see how. Tey helps him write a short "how I built it" page, and you\'ll write yours too.',
   minutes: 12,
   outcomes: ['Write a short "how I built it" page', 'Explain your choices in plain words', 'Use it to show your skills to others'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Four parts of a "how I built it" page',
       steps: [
-        { title: '1. What it is', body: 'One or two sentences: what the site does and who it\'s for. Link to the live site.', code: '<p><a href="https://mensahbeats.example.app/">Mensah Beats</a> is a site for my music: listen free, see gigs, and book me.</p>', language: 'html' },
+        { title: '1. What it is', body: 'One or two sentences: what the site does and who it\'s for. Link to the live site.', code: '<p><a href="https://mendesbeats.example.app/">Mendes Beats</a> is a site for my music: listen free, see gigs, and book me.</p>', language: 'html' },
         { title: '2. What I used', body: 'The real tools, honestly: HTML and CSS, Flexbox and Grid, a form, a free host. No need to list things you didn\'t use.' },
         { title: '3. What was hard', body: 'One or two real problems and how you solved them. "The form worked on my laptop but not online: a capital letter in a file name." This shows how you think.' },
         { title: '4. What\'s next', body: 'What you\'d add or improve in the next version. It shows you know a site keeps growing.' },
@@ -20,9 +20,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Kofi\'s write-up',
+      title: 'Niko\'s write-up',
       caption: 'Short, honest and specific. A guest can read it in a minute.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; padding: 16px; }\n  h1 { color: #FF9600; }\n  h2 { color: #FFC83D; }\n  a { color: #FFC83D; }\n  article { max-width: 640px; }\n</style>\n<article>\n  <h1>How I built Mensah Beats</h1>\n  <h2>What it is</h2>\n  <p><a href="https://mensahbeats.example.app/">Mensah Beats</a> is my music site: listen free, see gigs, and book me.</p>\n  <h2>What I used</h2>\n  <p>HTML and CSS, Flexbox for the menu, Grid for the gallery, a booking form, and a free host.</p>\n  <h2>What was hard</h2>\n  <p>On launch night the form broke online because of a capital letter in a file name. Now every file name is lowercase.</p>\n  <h2>What\'s next</h2>\n  <p>A merch page, and audio previews for every beat.</p>\n</article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; padding: 16px; }\n  h1 { color: #FF9600; }\n  h2 { color: #FFC83D; }\n  a { color: #FFC83D; }\n  article { max-width: 640px; }\n</style>\n<article>\n  <h1>How I built Mendes Beats</h1>\n  <h2>What it is</h2>\n  <p><a href="https://mendesbeats.example.app/">Mendes Beats</a> is my music site: listen free, see gigs, and book me.</p>\n  <h2>What I used</h2>\n  <p>HTML and CSS, Flexbox for the menu, Grid for the gallery, a booking form, and a free host.</p>\n  <h2>What was hard</h2>\n  <p>On launch night the form broke online because of a capital letter in a file name. Now every file name is lowercase.</p>\n  <h2>What\'s next</h2>\n  <p>A merch page, and audio previews for every beat.</p>\n</article>\n',
       challenge: 'Change "What was hard" to a real problem you solved while building your own page.',
     },
     {
@@ -118,9 +118,9 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the link to the live site.',
         language: 'html',
-        template: '<a [[1]]="https://mensahbeats.example.app/">[[2]] Beats</a>',
-        blanks: [['href'], ['Mensah']],
-        distractors: ['src', 'link', 'Kofi'],
+        template: '<a [[1]]="https://mendesbeats.example.app/">[[2]] Beats</a>',
+        blanks: [['href'], ['Mendes']],
+        distractors: ['src', 'link', 'Niko'],
       },
       {
         kind: 'typeAnswer',

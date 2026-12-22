@@ -14,7 +14,7 @@ import l10 from './l10';
  * Chapter 3 — Make time work for you. Plans vs tips, compounding, inflation
  * and real returns, the rule of 72, compounding against you (debt), what
  * long-term investing means (general), fees and timing myths, and the 40-year
- * map v3. Challenge: Bisi's savings. Cliffhanger: the ₦1.5m bank offer.
+ * map v3. Challenge: Beth's savings. Cliffhanger: the $15,000 bank offer.
  */
 const unit: OriginalUnit = {
   key: 'u03',

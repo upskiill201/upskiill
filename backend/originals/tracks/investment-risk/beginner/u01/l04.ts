@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Question 1: how far could it fall?</strong> Not "will it go up?" but "in a bad year, how much could I lose?" A fixed deposit: almost nothing in rupees. A wide spread of shares: a third or more in a really bad year. One coin or one small company: most of it.</p>',
+      html: '<p><strong>Question 1: how far could it fall?</strong> Not "will it go up?" but "in a bad year, how much could I lose?" A fixed deposit: almost nothing in dollars. A wide spread of shares: a third or more in a really bad year. One coin or one small company: most of it.</p>',
     },
     {
       kind: 'text',
@@ -109,8 +109,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A wide spread of shares falls a third in a bad year. What\'s ₹3,00,000 worth after? (Digits.)',
-        answers: ['200000', '2,00,000', '200,000', '₹2,00,000'],
+        prompt: 'A wide spread of shares falls a third in a bad year. What\'s $3,000 worth after? (Digits.)',
+        answers: ['2000', '2,000', '$2,000'],
         placeholder: 'A number',
       },
       {

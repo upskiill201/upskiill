@@ -4,18 +4,18 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Pick one, or pick any?',
-  summary: 'Next question: "Which kinds of music do you want?" Highlife, afrobeats, amapiano, hip hop. A crowd might want three of them. That\'s not a radio question. Tap each part to see the difference.',
+  summary: 'Next question: "Which kinds of music do you want?" Samba, afrobeats, amapiano, hip hop. A crowd might want three of them. That\'s not a radio question. Tap each part to see the difference.',
   minutes: 11,
   outcomes: ['Use checkboxes when several answers can be true', 'Tell radios and checkboxes apart', 'Pre-select an answer with checked'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each part',
-      text: '<fieldset>\n  <legend>Which styles do you want? (pick any)</legend>\n  <input type="checkbox" id="style-highlife" name="styles" value="highlife" checked>\n  <label for="style-highlife">Highlife</label>\n  <input type="checkbox" id="style-amapiano" name="styles" value="amapiano">\n  <label for="style-amapiano">Amapiano</label>\n</fieldset>',
+      text: '<fieldset>\n  <legend>Which styles do you want? (pick any)</legend>\n  <input type="checkbox" id="style-samba" name="styles" value="samba" checked>\n  <label for="style-samba">Samba</label>\n  <input type="checkbox" id="style-amapiano" name="styles" value="amapiano">\n  <label for="style-amapiano">Amapiano</label>\n</fieldset>',
       hotspots: [
         { phrase: '(pick any)', note: 'Tell people they can choose more than one. The legend is the place.' },
         { phrase: 'type="checkbox"', note: 'A checkbox: tick as many as you like, or none. Radios are for exactly one.' },
-        { phrase: 'name="styles"', note: 'Checkboxes in a group usually share a name too. Every ticked one is sent: styles = highlife, styles = amapiano.' },
+        { phrase: 'name="styles"', note: 'Checkboxes in a group usually share a name too. Every ticked one is sent: styles = samba, styles = amapiano.' },
         { phrase: 'checked', note: 'Ticked to start with. Use it for a sensible default, not to sneak in a "yes".' },
       ],
     },
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Tick any',
       caption: 'Tick two or three styles. Unlike radios, they don\'t untick each other.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  fieldset { border: 2px solid #1F2E52; border-radius: 8px; padding: 12px; }\n  label { margin-right: 16px; }\n</style>\n<form>\n  <fieldset>\n    <legend>Which styles do you want? (pick any)</legend>\n    <input type="checkbox" id="style-highlife" name="styles" value="highlife" checked><label for="style-highlife">Highlife</label>\n    <input type="checkbox" id="style-afrobeats" name="styles" value="afrobeats"><label for="style-afrobeats">Afrobeats</label>\n    <input type="checkbox" id="style-amapiano" name="styles" value="amapiano"><label for="style-amapiano">Amapiano</label>\n    <input type="checkbox" id="style-hiphop" name="styles" value="hiphop"><label for="style-hiphop">Hip hop</label>\n  </fieldset>\n</form>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  fieldset { border: 2px solid #1F2E52; border-radius: 8px; padding: 12px; }\n  label { margin-right: 16px; }\n</style>\n<form>\n  <fieldset>\n    <legend>Which styles do you want? (pick any)</legend>\n    <input type="checkbox" id="style-samba" name="styles" value="samba" checked><label for="style-samba">Samba</label>\n    <input type="checkbox" id="style-afrobeats" name="styles" value="afrobeats"><label for="style-afrobeats">Afrobeats</label>\n    <input type="checkbox" id="style-amapiano" name="styles" value="amapiano"><label for="style-amapiano">Amapiano</label>\n    <input type="checkbox" id="style-hiphop" name="styles" value="hiphop"><label for="style-hiphop">Hip hop</label>\n  </fieldset>\n</form>\n',
       challenge: 'Change them all to type="radio". Now try to pick two.',
     },
     {
@@ -49,8 +49,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add an Amapiano checkbox: id style-amapiano, name styles, value amapiano, with a label',
-        starter: '<form>\n  <fieldset>\n    <legend>Which styles? (pick any)</legend>\n    <input type="checkbox" id="style-highlife" name="styles" value="highlife"><label for="style-highlife">Highlife</label>\n\n  </fieldset>\n</form>\n',
-        solution: '<form>\n  <fieldset>\n    <legend>Which styles? (pick any)</legend>\n    <input type="checkbox" id="style-highlife" name="styles" value="highlife"><label for="style-highlife">Highlife</label>\n    <input type="checkbox" id="style-amapiano" name="styles" value="amapiano"><label for="style-amapiano">Amapiano</label>\n  </fieldset>\n</form>\n',
+        starter: '<form>\n  <fieldset>\n    <legend>Which styles? (pick any)</legend>\n    <input type="checkbox" id="style-samba" name="styles" value="samba"><label for="style-samba">Samba</label>\n\n  </fieldset>\n</form>\n',
+        solution: '<form>\n  <fieldset>\n    <legend>Which styles? (pick any)</legend>\n    <input type="checkbox" id="style-samba" name="styles" value="samba"><label for="style-samba">Samba</label>\n    <input type="checkbox" id="style-amapiano" name="styles" value="amapiano"><label for="style-amapiano">Amapiano</label>\n  </fieldset>\n</form>\n',
         hint: '<input type="checkbox" id="style-amapiano" name="styles" value="amapiano"><label for="style-amapiano">Amapiano</label>',
         checks: [
           { message: 'Two checkboxes', dom: { selector: 'input[type="checkbox"][name="styles"]', count: 2 } },
@@ -60,13 +60,13 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Someone ticks Highlife and Amapiano. What is sent?',
-        code: '<input type="checkbox" name="styles" value="highlife">\n<input type="checkbox" name="styles" value="amapiano">',
+        prompt: 'Someone ticks Samba and Amapiano. What is sent?',
+        code: '<input type="checkbox" name="styles" value="samba">\n<input type="checkbox" name="styles" value="amapiano">',
         language: 'html',
         options: [
           { text: 'Only the last one ticked', why: 'Every ticked checkbox is sent.' },
           { text: 'Nothing, checkboxes aren\'t sent', why: 'Ticked ones are sent.' },
-          { text: 'styles = highlife and styles = amapiano' },
+          { text: 'styles = samba and styles = amapiano' },
         ],
         answer: 2,
       },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Kofi should add a checkbox "Sign me up for the newsletter" that\'s already ticked. More sign-ups!',
+        message: 'Niko should add a checkbox "Sign me up for the newsletter" that\'s already ticked. More sign-ups!',
         options: [
           { text: 'Great idea.', why: 'Pre-ticked consent isn\'t real consent.' },
           { text: 'Sneaking in a pre-ticked yes isn\'t honest, and in many places consent must be opt-in. Leave it unticked.' },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the input that should be a radio, not a checkbox.',
         language: 'html',
-        lines: ['<input type="checkbox" name="extras" value="lights">', '<input type="checkbox" name="length" value="2h">', '<input type="checkbox" name="styles" value="highlife">'],
+        lines: ['<input type="checkbox" name="extras" value="lights">', '<input type="checkbox" name="length" value="2h">', '<input type="checkbox" name="styles" value="samba">'],
         bug: 1,
         explanation: 'The set length has exactly one answer, so it should be a radio.',
         fix: '<input type="radio" name="length" value="2h">',
@@ -127,8 +127,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Tell people they can choose several: put "(pick any)" in the legend',
-        starter: '<form>\n  <fieldset>\n    <legend>Which styles do you want?</legend>\n    <input type="checkbox" id="style-highlife" name="styles" value="highlife"><label for="style-highlife">Highlife</label>\n  </fieldset>\n</form>\n',
-        solution: '<form>\n  <fieldset>\n    <legend>Which styles do you want? (pick any)</legend>\n    <input type="checkbox" id="style-highlife" name="styles" value="highlife"><label for="style-highlife">Highlife</label>\n  </fieldset>\n</form>\n',
+        starter: '<form>\n  <fieldset>\n    <legend>Which styles do you want?</legend>\n    <input type="checkbox" id="style-samba" name="styles" value="samba"><label for="style-samba">Samba</label>\n  </fieldset>\n</form>\n',
+        solution: '<form>\n  <fieldset>\n    <legend>Which styles do you want? (pick any)</legend>\n    <input type="checkbox" id="style-samba" name="styles" value="samba"><label for="style-samba">Samba</label>\n  </fieldset>\n</form>\n',
         hint: '<legend>Which styles do you want? (pick any)</legend>',
         checks: [
           { message: 'The legend says pick any', dom: { selector: 'legend', text: 'pick any' } },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Class or id?',
-  summary: 'Kofi remembers ids from his jump links. "Why not just give each card an id and style that?" Tey explains the difference, and why most developers style with classes.',
+  summary: 'Niko remembers ids from his jump links. "Why not just give each card an id and style that?" Tey explains the difference, and why most developers style with classes.',
   minutes: 11,
   outcomes: ['Explain how an id differs from a class', 'Style an id with #', 'Choose a class for styling and an id for jump links'],
   learn: [

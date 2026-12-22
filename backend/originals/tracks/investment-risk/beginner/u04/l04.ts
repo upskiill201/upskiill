@@ -18,35 +18,35 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 2: they compound too.</strong> Arjun\'s ₹4.4 lakh, 20 years, an example 8% a year before fees:</p><ul><li>No fees: about <strong>₹20.5 lakh</strong>.</li><li>0.5% a year in fees (7.5% after): about <strong>₹18.7 lakh</strong>.</li><li>2% a year in fees (6% after): about <strong>₹14.1 lakh</strong>.</li></ul><p>The 2% option costs him about ₹4.6 lakh more than the 0.5% one: more than his whole starting pot.</p>',
+      html: '<p><strong>Card 2: they compound too.</strong> Arjun\'s $4,400, 20 years, an example 8% a year before fees:</p><ul><li>No fees: about <strong>$20,500</strong>.</li><li>0.5% a year in fees (7.5% after): about <strong>$18,700</strong>.</li><li>2% a year in fees (6% after): about <strong>$14,100</strong>.</li></ul><p>The 2% option costs him about $4,600 more than the 0.5% one: more than his whole starting pot.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 3: find them all.</strong> Ask for every fee: yearly management fees, entry or exit charges, advice fees, trading costs. Ask "how much in total, in rupees, each year?" High fees aren\'t always wrong, but they must earn their keep, and most don\'t over the long run.</p>',
+      html: '<p><strong>Card 3: find them all.</strong> Ask for every fee: yearly management fees, entry or exit charges, advice fees, trading costs. Ask "how much in total, in dollars, each year?" High fees aren\'t always wrong, but they must earn their keep, and most don\'t over the long run.</p>',
     },
     {
       kind: 'check',
-      question: 'On ₹4.4 lakh over 20 years, about how much more does the 2% fee option cost than the 0.5% option?',
-      options: ['About ₹4.6 lakh', 'About ₹4,600', 'Nothing'],
+      question: 'On $4,400 over 20 years, about how much more does the 2% fee option cost than the 0.5% option?',
+      options: ['About $4,600', 'About $46', 'Nothing'],
       answer: 0,
-      explanation: '₹18.7 lakh − ₹14.1 lakh ≈ ₹4.6 lakh.',
+      explanation: '$18,700 − $14,100 ≈ $4,600.',
     },
     {
       kind: 'callout',
       tone: 'tip',
-      text: 'Fees are certain and they compound. Ask for every fee in rupees per year. A small difference becomes lakhs over decades.',
+      text: 'Fees are certain and they compound. Ask for every fee in dollars per year. A small difference becomes thousands over decades.',
     },
   ],
   apply: {
-    scenario: 'Fees on ₹4.4 lakh.',
+    scenario: 'Fees on $4,400.',
     items: [
       {
         kind: 'matchPairs',
         prompt: 'Match each fee level to the 20-year result (example 8% before fees).',
         pairs: [
-          ['No fees', 'About ₹20.5 lakh'],
-          ['0.5% a year', 'About ₹18.7 lakh'],
-          ['2% a year', 'About ₹14.1 lakh'],
+          ['No fees', 'About $20,500'],
+          ['0.5% a year', 'About $18,700'],
+          ['2% a year', 'About $14,100'],
         ],
       },
       {
@@ -61,8 +61,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₹18.7 lakh − ₹14.1 lakh. Difference, in lakh?',
-        answers: ['4.6', '4.6 lakh', '460000', '4,60,000'],
+        prompt: '$18,700 − $14,100. Difference, in dollars?',
+        answers: ['4600', '4,600'],
         placeholder: 'A number',
       },
       {
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'The question to ask.',
         template: '"How much in [[1]], in [[2]], each year?"',
-        blanks: [['total'], ['rupees']],
+        blanks: [['total'], ['dollars']],
         distractors: ['percent', 'theory'],
       },
       {
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
           'Accept "the fees are small" without numbers.',
         ],
         bug: 2,
-        fix: 'Ask for every fee in rupees per year.',
+        fix: 'Ask for every fee in dollars per year.',
         explanation: '"Small" isn\'t a number.',
       },
       {
@@ -120,12 +120,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order Arjun\'s fee check.',
-        lines: ['List every fee', 'Convert to rupees per year', 'Compare options side by side', 'Choose the one that earns its fees'],
+        lines: ['List every fee', 'Convert to dollars per year', 'Compare options side by side', 'Choose the one that earns its fees'],
       },
       {
         kind: 'typeAnswer',
-        prompt: '₹4,40,000 with a 2% yearly fee. Roughly how much is the first year\'s fee?',
-        answers: ['8800', '8,800', '₹8,800', '₹8800'],
+        prompt: '$4,400 with a 2% yearly fee. Roughly how much is the first year\'s fee?',
+        answers: ['88', '$88'],
         placeholder: 'A number',
       },
     ],

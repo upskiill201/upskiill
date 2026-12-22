@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The pre-launch check',
-  summary: 'Two o\'clock on launch day. Miracle sits Kofi down with a cup of tea and a list. "We go through it in order, and we write down every problem. We fix after." Six steps.',
+  summary: 'Two o\'clock on launch day. Miracle sits Niko down with a cup of tea and a list. "We go through it in order, and we write down every problem. We fix after." Six steps.',
   minutes: 12,
   outcomes: ['Run a pre-launch check in a sensible order', 'Use an HTML checker to find mistakes', 'Test links, forms, phones, keyboard and speed'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Six checks before launch',
       steps: [
-        { title: '1. Check the HTML', body: 'Paste each page into a free HTML checker (search "W3C HTML validator"). It lists mistakes like a missing closing tag, an unclosed quote or a duplicate id. Fix the errors; read the warnings.', code: '<p>Book Kofi<p>\n<!-- the checker spots the missing </p> -->', language: 'html' },
+        { title: '1. Check the HTML', body: 'Paste each page into a free HTML checker (search "W3C HTML validator"). It lists mistakes like a missing closing tag, an unclosed quote or a duplicate id. Fix the errors; read the warnings.', code: '<p>Book Niko<p>\n<!-- the checker spots the missing </p> -->', language: 'html' },
         { title: '2. Click every link', body: 'Open every page and click every link and button. Each one should go somewhere real. Write down any that land on "page not found".' },
         { title: '3. Send the form', body: 'Fill in the booking form with test details and send it. Does the thanks page show? Does the message arrive? Try leaving a required box empty too.' },
         { title: '4. Phone and laptop', body: 'Open the site on a small phone and a laptop. Nothing should scroll sideways, text should be readable, buttons easy to tap.' },
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Find the mistakes a checker would find',
       caption: 'This page looks fine, but a checker would flag two problems. Can you spot them?',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  a { color: #FFC83D; }\n</style>\n<main>\n  <h1 id="top">Mensah Beats</h1>\n  <p>Beats from Accra.\n  <p id="top">Book Kofi for your event.</p>\n  <a href="book.html">Book now</a>\n</main>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  a { color: #FFC83D; }\n</style>\n<main>\n  <h1 id="top">Mendes Beats</h1>\n  <p>Beats from Denver.\n  <p id="top">Book Niko for your event.</p>\n  <a href="book.html">Book now</a>\n</main>\n',
       challenge: 'Fix both: close the first paragraph, and give the second one a different id (or remove it).',
     },
     {
@@ -44,13 +44,13 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Fix what the checker found: close the first paragraph and change the second id to "book"',
-        starter: '<main>\n  <h1 id="top">Mensah Beats</h1>\n  <p>Beats from Accra.\n  <p id="top">Book Kofi for your event.</p>\n</main>\n',
-        solution: '<main>\n  <h1 id="top">Mensah Beats</h1>\n  <p>Beats from Accra.</p>\n  <p id="book">Book Kofi for your event.</p>\n</main>\n',
-        hint: 'Add </p> after "Accra." and change id="top" on the paragraph to id="book".',
+        starter: '<main>\n  <h1 id="top">Mendes Beats</h1>\n  <p>Beats from Denver.\n  <p id="top">Book Niko for your event.</p>\n</main>\n',
+        solution: '<main>\n  <h1 id="top">Mendes Beats</h1>\n  <p>Beats from Denver.</p>\n  <p id="book">Book Niko for your event.</p>\n</main>\n',
+        hint: 'Add </p> after "Denver." and change id="top" on the paragraph to id="book".',
         checks: [
           { message: 'Only one element with id top', dom: { selector: '#top', count: 1 } },
           { message: 'The paragraph has id book', dom: { selector: 'p#book', count: 1 } },
-          { message: 'The first paragraph is closed', codeIncludes: 'Accra.</p>' },
+          { message: 'The first paragraph is closed', codeIncludes: 'Denver.</p>' },
         ],
       },
       {
@@ -100,15 +100,15 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line a checker would flag.',
         language: 'html',
-        lines: ['<a href="gigs.html">Upcoming gigs</a>', '<img src="covers/kente-code.webp" width="600" height="600">', '<label for="email">Email</label>'],
+        lines: ['<a href="gigs.html">Upcoming gigs</a>', '<img src="covers/silk-code.webp" width="600" height="600">', '<label for="email">Email</label>'],
         bug: 1,
-        explanation: 'An img must have an alt attribute. Add alt="Kente Code cover".',
-        fix: '<img src="covers/kente-code.webp" alt="Kente Code cover" width="600" height="600">',
+        explanation: 'An img must have an alt attribute. Add alt="Silk Code cover".',
+        fix: '<img src="covers/silk-code.webp" alt="Silk Code cover" width="600" height="600">',
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Kofi clicks this link, but there\'s no file called gig.html. What happens?',
+        prompt: 'Niko clicks this link, but there\'s no file called gig.html. What happens?',
         code: '<a href="gig.html">Upcoming gigs</a>',
         language: 'html',
         options: [

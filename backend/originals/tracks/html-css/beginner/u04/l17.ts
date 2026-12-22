@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Half the styles vanished',
-  summary: 'Kofi adds one new rule and suddenly his links are blue again, his paragraphs are cramped and the font is back to the old one. Only the top of his stylesheet still works. He wants to delete everything and start over.',
+  summary: 'Niko adds one new rule and suddenly his links are blue again, his paragraphs are cramped and the font is back to the old one. Only the top of his stylesheet still works. He wants to delete everything and start over.',
   minutes: 11,
   outcomes: ['Find a missing brace that breaks later rules', 'Debug CSS one change at a time', 'Read your stylesheet from the top down'],
   learn: [
@@ -12,13 +12,13 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Everything below the line',
       beats: [
-        { speaker: 'narrator', text: 'Kofi adds a rule for his gig dates. The heading is still orange, but every rule after the new one has stopped working.' },
+        { speaker: 'narrator', text: 'Niko adds a rule for his gig dates. The heading is still orange, but every rule after the new one has stopped working.' },
         { speaker: 'kofi', text: 'I broke CSS. All of it. I\'m deleting the whole style tag and starting again.' },
         { speaker: 'miracle', text: '(on the video call) Don\'t. When the top works and the bottom doesn\'t, the problem is usually right where it stops. What did you add last?' },
         { speaker: 'tey', text: 'A missing closing brace means the browser thinks your next rules are still inside the broken one. It can\'t read them, so it skips them.' },
       ],
       choice: {
-        prompt: 'What should Kofi do?',
+        prompt: 'What should Niko do?',
         options: [
           {
             text: 'Look at the last rule he added, and check every brace and semicolon from there.',
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'One missing brace',
       caption: 'The dl rule has no closing brace, so the p rule after it is swallowed. Add the } and run it.',
-      code: '<style>\n  h1 { color: orange; }\n  dl { color: gold;\n  p { line-height: 1.6; color: teal; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Late nights in Accra.</p>\n',
+      code: '<style>\n  h1 { color: orange; }\n  dl { color: gold;\n  p { line-height: 1.6; color: teal; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Late nights in Denver.</p>\n',
       challenge: 'Add the missing } after color: gold; and watch the paragraph turn teal.',
     },
     {
@@ -50,13 +50,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s vanishing styles.',
+    scenario: 'Niko\'s vanishing styles.',
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Fix Kofi\'s stylesheet so the paragraph is teal again',
-        starter: '<style>\n  h1 { color: orange; }\n  dl { color: gold;\n  p { color: teal; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Late nights in Accra.</p>\n',
-        solution: '<style>\n  h1 { color: orange; }\n  dl { color: gold; }\n  p { color: teal; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Late nights in Accra.</p>\n',
+        prompt: 'Fix Niko\'s stylesheet so the paragraph is teal again',
+        starter: '<style>\n  h1 { color: orange; }\n  dl { color: gold;\n  p { color: teal; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Late nights in Denver.</p>\n',
+        solution: '<style>\n  h1 { color: orange; }\n  dl { color: gold; }\n  p { color: teal; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Late nights in Denver.</p>\n',
         hint: 'The dl rule needs a closing }.',
         checks: [
           { message: 'The paragraph is teal', dom: { selector: 'p', style: 'color', styleValue: 'teal' } },
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The top of the stylesheet works and the bottom doesn\'t. Where should Kofi look first?',
+        prompt: 'The top of the stylesheet works and the bottom doesn\'t. Where should Niko look first?',
         options: [
           { text: 'At the rule where things stop working' },
           { text: 'At the very first line', why: 'The first line is fine: it works.' },

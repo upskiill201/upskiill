@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The captain\'s boots',
-      html: '<p>Kofi missed a penalty. Twenty minutes later, an ad showed him the exact boots the winning captain wears. Was it a coincidence that he wanted <em>those</em> boots, that night?</p><p>Not really. People often buy things that stand for who they want to be: the athlete\'s boots, the producer\'s headphones, the successful person\'s watch. Psychologists have found that when people feel a gap in an identity they care about, they sometimes reach for <strong>symbols</strong> of it, a bit like filling the gap with an object (Wicklund and Gollwitzer, 1981, called this "symbolic self-completion").</p><p><strong>Why it\'s powerful:</strong></p><ul><li><strong>Ads sell identities, not products.</strong> "Be unstoppable." "Made for winners." The product is the ticket into a group.</li><li><strong>Social media shows the highlight reel.</strong> Everyone\'s best moments, with the things they own in the frame.</li><li><strong>It hits hardest when we feel small.</strong> After a loss, an exam, a rejection.</li></ul><p><strong>The catch:</strong> the boots don\'t make Kofi score penalties. Practice does. The object is a shortcut that doesn\'t go anywhere.</p><p><strong>The better question:</strong> "Who am I trying to be, and what would actually get me there?" For Kofi: 30 minutes of penalty practice twice a week, free. For the producer\'s headphones: finishing more beats, and saving for the gear that genuinely improves them.</p>',
+      html: '<p>Niko missed a penalty. Twenty minutes later, an ad showed him the exact boots the winning captain wears. Was it a coincidence that he wanted <em>those</em> boots, that night?</p><p>Not really. People often buy things that stand for who they want to be: the athlete\'s boots, the producer\'s headphones, the successful person\'s watch. Psychologists have found that when people feel a gap in an identity they care about, they sometimes reach for <strong>symbols</strong> of it, a bit like filling the gap with an object (Wicklund and Gollwitzer, 1981, called this "symbolic self-completion").</p><p><strong>Why it\'s powerful:</strong></p><ul><li><strong>Ads sell identities, not products.</strong> "Be unstoppable." "Made for winners." The product is the ticket into a group.</li><li><strong>Social media shows the highlight reel.</strong> Everyone\'s best moments, with the things they own in the frame.</li><li><strong>It hits hardest when we feel small.</strong> After a loss, an exam, a rejection.</li></ul><p><strong>The catch:</strong> the boots don\'t make Niko score penalties. Practice does. The object is a shortcut that doesn\'t go anywhere.</p><p><strong>The better question:</strong> "Who am I trying to be, and what would actually get me there?" For Niko: 30 minutes of penalty practice twice a week, free. For the producer\'s headphones: finishing more beats, and saving for the gear that genuinely improves them.</p>',
     },
     {
       kind: 'check',
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why did Kofi want the captain\'s boots that night especially?',
+        prompt: 'Why did Niko want the captain\'s boots that night especially?',
         options: [
           { text: 'His old boots were broken', why: 'They were fine. The feeling was the gap.' },
           { text: 'He\'d just missed a penalty and felt a gap in his footballer identity' },

@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 1. Story with a choice: ₹12 lakh. */
+/** Chapter 1 · Lesson 1. Story with a choice: $12,000. */
 const lesson: OriginalLesson = {
   key: 'l01',
-  title: '₹12 lakh',
-  summary: 'The Harlow & Finch money lands. After paying Kavya and Joel and setting tax aside, Arjun has ₹12 lakh, and within a week four people have told him exactly what to do with it. What does he do first?',
+  title: '$12,000',
+  summary: 'The Harlow & Finch money lands. After paying Kavya and Joel and setting tax aside, Arjun has $12,000, and within a week four people have told him exactly what to do with it. What does he do first?',
   minutes: 12,
   outcomes: [
     'Avoid deciding under pressure',
@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Everyone has a plan',
       beats: [
-        { speaker: 'narrator', text: 'Indiranagar, 11 p.m. Arjun stares at his banking app. ₹12,00,000. He has never seen a number like it with his name on it.' },
-        { speaker: 'narrator', text: 'By Sunday: cousin Vikram: "Options, bro. I made ₹2 lakh last month." His uncle: "Land near Mysuru. Land never falls." A WhatsApp group someone added him to: "3% a month, guaranteed."' },
+        { speaker: 'narrator', text: 'Indiranagar, 11 p.m. Arjun stares at his banking app. $12,000. He has never seen a number like it with his name on it.' },
+        { speaker: 'narrator', text: 'By Sunday: cousin Vikram: "Options, bro. I made $2,000 last month." His uncle: "Land near Mysuru. Land never falls." A WhatsApp group someone added him to: "3% a month, guaranteed."' },
         { speaker: 'kavya', text: 'Crypto. All of it. My friend doubled hers in four months.' },
         { speaker: 'grace', text: 'From Manchester, on their weekly call: "Arjun, when a client brings you a system you\'ve never seen, what do you do?"' },
         { speaker: 'arjun', text: 'Find out how it fails before I trust it.' },
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Pick the idea with the biggest return before the chance disappears.', outcome: '"Before the chance disappears" is how people make their worst money decisions. Real opportunities don\'t usually vanish in a week. Scams and bubbles often do.' },
           { text: 'Split it four ways so nobody\'s offended.', outcome: 'That\'s choosing by people, not by risk. He\'d own four things he doesn\'t understand.' },
-          { text: 'Park it somewhere safe and easy to reach, then take a few weeks to learn how each option can go wrong before deciding anything.', outcome: 'Yes. A few weeks of learning costs him almost nothing. A rushed decision could cost him lakhs. The money isn\'t going anywhere.', best: true },
+          { text: 'Park it somewhere safe and easy to reach, then take a few weeks to learn how each option can go wrong before deciding anything.', outcome: 'Yes. A few weeks of learning costs him almost nothing. A rushed decision could cost him thousands. The money isn\'t going anywhere.', best: true },
         ],
       },
     },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Fine, all of it tonight.', why: 'That\'s deciding under pressure.' },
           { text: 'Crypto is always a scam.', why: 'Too absolute; the point is to understand the risk.' },
-          { text: 'It could. It could also halve. I want to understand which before I put lakhs in.' },
+          { text: 'It could. It could also halve. I want to understand which before I put thousands in.' },
         ],
         answer: 2,
       },
@@ -93,8 +93,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Arjun has ₹12 lakh. Written in full, how many rupees is that? (Digits only.)',
-        answers: ['1200000', '12,00,000', '1,200,000'],
+        prompt: 'Arjun has $12,000. Written in full, how many dollars is that? (Digits only.)',
+        answers: ['12000', '12,000'],
         placeholder: 'A number',
       },
       {
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What does a few weeks of learning cost Arjun?',
         options: [
-          { text: 'Lakhs in lost returns', why: 'A few weeks rarely matters over a lifetime.' },
+          { text: 'Thousands in lost returns', why: 'A few weeks rarely matters over a lifetime.' },
           { text: 'His whole windfall', why: 'The money stays safe while he learns.' },
           { text: 'Almost nothing, compared with the risk of a rushed decision' },
         ],

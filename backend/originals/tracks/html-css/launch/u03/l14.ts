@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'The fifteen-minute check',
-  summary: 'Miracle gives Kofi the routine she runs before anything she builds goes live. Four steps, about fifteen minutes, and most problems show up.',
+  summary: 'Miracle gives Niko the routine she runs before anything she builds goes live. Four steps, about fifteen minutes, and most problems show up.',
   minutes: 12,
   outcomes: ['Run an automated accessibility check', 'Test with keyboard, zoom and a screen reader', 'Know what automated tools can and can\'t catch'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Find the problems',
       caption: 'This page has four accessibility problems. Run the four steps in your head. Can you find them all?',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .faint { color: #3A4A6B; }\n  .bio { height: 40px; overflow: hidden; }\n</style>\n<h1>Mensah Beats</h1>\n<img src="cover-1.png" width="200" height="200">\n<p class="faint">New every Friday.</p>\n<span class="listen">Listen</span>\n<p class="bio">Kofi makes beats in Accra, late at night, on a phone, mostly highlife loops with heavy drums.</p>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .faint { color: #3A4A6B; }\n  .bio { height: 40px; overflow: hidden; }\n</style>\n<h1>Mendes Beats</h1>\n<img src="cover-1.png" width="200" height="200">\n<p class="faint">New every Friday.</p>\n<span class="listen">Listen</span>\n<p class="bio">Niko makes beats in Denver, late at night, on a phone, mostly samba loops with heavy drums.</p>\n',
       challenge: 'Found them? No alt, faint text, a fake button, and a fixed-height bio. Fix all four.',
     },
     {
@@ -41,10 +41,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Fix two of the problems: give the image alt "Sunrise in Osu cover" and turn the Listen span into a link with href="#play"',
+        prompt: 'Fix two of the problems: give the image alt "Sunrise in Rio cover" and turn the Listen span into a link with href="#play"',
         starter: '<img src="cover-1.png" width="200" height="200">\n<span class="listen">Listen</span>\n',
-        solution: '<img src="cover-1.png" alt="Sunrise in Osu cover" width="200" height="200">\n<a class="listen" href="#play">Listen</a>\n',
-        hint: 'alt="Sunrise in Osu cover" on the img; <a class="listen" href="#play">Listen</a>.',
+        solution: '<img src="cover-1.png" alt="Sunrise in Rio cover" width="200" height="200">\n<a class="listen" href="#play">Listen</a>\n',
+        hint: 'alt="Sunrise in Rio cover" on the img; <a class="listen" href="#play">Listen</a>.',
         checks: [
           { message: 'The image has alt', dom: { selector: 'img', attr: 'alt' } },
           { message: 'Listen is a real link', dom: { selector: 'a.listen[href]', count: 1 } },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         lines: ['<img src="cover-1.png">', '<img src="cover-2.png" alt="image">', '<p style="color: #3A4A6B">New every Friday.</p>'],
         bug: 1,
         explanation: 'The alt exists, so a tool may pass it, but "image" says nothing. Only a person can judge that.',
-        fix: '<img src="cover-2.png" alt="Jollof Bounce cover">',
+        fix: '<img src="cover-2.png" alt="Jelly Bounce cover">',
       },
       {
         kind: 'mcq',
@@ -122,8 +122,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Fix the other two: make .faint text #FFF6E5, and give .bio min-height 40px instead of the fixed height',
-        starter: '<style>\n  .faint { color: #3A4A6B; }\n  .bio { height: 40px; overflow: hidden; }\n</style>\n<p class="faint">New every Friday.</p>\n<p class="bio">Kofi makes beats in Accra.</p>\n',
-        solution: '<style>\n  .faint { color: #FFF6E5; }\n  .bio { min-height: 40px; }\n</style>\n<p class="faint">New every Friday.</p>\n<p class="bio">Kofi makes beats in Accra.</p>\n',
+        starter: '<style>\n  .faint { color: #3A4A6B; }\n  .bio { height: 40px; overflow: hidden; }\n</style>\n<p class="faint">New every Friday.</p>\n<p class="bio">Niko makes beats in Denver.</p>\n',
+        solution: '<style>\n  .faint { color: #FFF6E5; }\n  .bio { min-height: 40px; }\n</style>\n<p class="faint">New every Friday.</p>\n<p class="bio">Niko makes beats in Denver.</p>\n',
         hint: '.faint { color: #FFF6E5; } .bio { min-height: 40px; }',
         checks: [
           { message: 'Readable text', dom: { selector: '.faint', style: 'color', styleValue: '#FFF6E5' } },

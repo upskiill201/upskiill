@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The plot',
-  summary: 'Arjun\'s uncle drives him to see "the plot": ₹10 lakh, a great price, but the seller wants a token advance today. Standing in the red soil, Arjun realises one idea can hide several kinds of risk at once.',
+  summary: 'Arjun\'s uncle drives him to see "the plot": $10,000, a great price, but the seller wants a token advance today. Standing in the red soil, Arjun realises one idea can hide several kinds of risk at once.',
   minutes: 12,
   outcomes: [
     'See that one investment can carry several risks',
@@ -17,15 +17,15 @@ const lesson: OriginalLesson = {
       title: 'Red soil',
       beats: [
         { speaker: 'narrator', text: 'Forty minutes outside Mysuru. A field, a few coconut trees, and a man with a folder of papers.' },
-        { speaker: 'narrator', text: 'The seller: "₹10 lakh. Very cheap. Two other buyers coming tomorrow. ₹50,000 token today and it\'s yours." His uncle nods hard.' },
-        { speaker: 'arjun', text: '(to himself) ₹10 lakh out of ₹12. In one thing. That I can\'t sell quickly. On papers I can\'t read.' },
+        { speaker: 'narrator', text: 'The seller: "$10,000. Very cheap. Two other buyers coming tomorrow. $500 token today and it\'s yours." His uncle nods hard.' },
+        { speaker: 'arjun', text: '(to himself) $10,000 out of $0.12. In one thing. That I can\'t sell quickly. On papers I can\'t read.' },
         { speaker: 'grace', text: 'On WhatsApp: "Ask yourself what could go wrong. Not the price. Everything else."' },
         { speaker: 'tey', text: 'One plot, several risks: putting most of his money in one place, not being able to sell fast, and not knowing if the papers are real. What should he do?' },
       ],
       choice: {
         prompt: 'What should Arjun do?',
         options: [
-          { text: 'Pay the ₹50,000 token today before the other buyers come.', outcome: '"Other buyers tomorrow" is pressure. If the title turns out to be disputed, the token may be gone and the problem is his.' },
+          { text: 'Pay the $500 token today before the other buyers come.', outcome: '"Other buyers tomorrow" is pressure. If the title turns out to be disputed, the token may be gone and the problem is his.' },
           { text: 'Pay nothing today. Have an independent lawyer check the title, think about putting most of his money in one place he can\'t sell quickly, and decide later.', outcome: 'Yes. He thanks the seller and his uncle, takes photos of the papers, and pays nothing. If it\'s a real opportunity, it will survive a week of checks.', best: true },
           { text: 'Tell his uncle land is always a bad idea and walk off.', outcome: 'Land isn\'t always bad, and his uncle means well. The problem isn\'t land; it\'s the unchecked papers, the rush, and the size of the bet.' },
         ],
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each worry to the kind of risk.',
         pairs: [
-          ['₹10 lakh of ₹12 in one plot', 'Concentration risk'],
+          ['$10,000 of $0.12 in one plot', 'Concentration risk'],
           ['Could take years to sell', 'Liquidity risk'],
           ['Papers might not be genuine', 'Fraud risk'],
         ],
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'About 50%', why: '10 ÷ 12 ≈ 0.83.' },
           { text: 'About 83%' },
-          { text: 'About 10%', why: 'It\'s ₹10 lakh of ₹12 lakh.' },
+          { text: 'About 10%', why: 'It\'s $10,000 of $12,000.' },
         ],
         answer: 1,
       },
@@ -91,8 +91,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Arjun buys the plot, how much of the ₹12 lakh is left for everything else? (In lakh.)',
-        answers: ['2', '2 lakh', 'two', '200000', '2,00,000'],
+        prompt: 'If Arjun buys the plot, how much of the $12,000 is left for everything else? (In dollars.)',
+        answers: ['2000', '2,000'],
         placeholder: 'A number',
       },
       {
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why did Arjun pay nothing today?',
         options: [
           { text: 'A token is hard to get back if the title is disputed' },
-          { text: 'He had no money', why: 'He has ₹12 lakh.' },
+          { text: 'He had no money', why: 'He has $12,000.' },
           { text: 'He dislikes land', why: 'He dislikes unchecked risk.' },
         ],
         answer: 0,

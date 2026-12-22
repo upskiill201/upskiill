@@ -28,11 +28,11 @@ const lesson: OriginalLesson = {
           replies: ['And everything else?'],
         },
         {
-          tey: "Everything else is you, and allies. Change expert John Kotter says big changes need a guiding coalition: a small group with enough credibility, skills and connections to push it forward. You don't need everyone. You need a few people who care. Zanele is one. Who else said something hopeful on the tour?",
-          replies: ['Njeri said "finally, someone asks us".'],
+          tey: "Everything else is you, and allies. Change expert John Kotter says big changes need a guiding coalition: a small group with enough credibility, skills and connections to push it forward. You don't need everyone. You need a few people who care. Yuna is one. Who else said something hopeful on the tour?",
+          replies: ['Irena said "finally, someone asks us".'],
         },
         {
-          tey: 'Then Njeri might be your second ally. Ask her to come to the kick-off and tell the signature story herself. Coming from her, it\'s worth ten slides from you.',
+          tey: 'Then Irena might be your second ally. Ask her to come to the kick-off and tell the signature story herself. Coming from her, it\'s worth ten slides from you.',
         },
       ],
     },
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
         groups: ['Good ask', 'Not for Brian'],
         items: [
           { text: 'Get Felix\'s boss to free up two days', group: 0 },
-          { text: 'Tell Wanjiku to hurry up', group: 1 },
+          { text: 'Tell Ingrid to hurry up', group: 1 },
           { text: 'Decide if Finance and Marketing disagree', group: 0 },
           { text: 'Write the kick-off email', group: 1 },
         ],
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why ask Njeri to tell the signature story herself?',
+        prompt: 'Why ask Irena to tell the signature story herself?',
         options: [
           { text: 'Remi is too shy', why: 'It\'s about credibility, not shyness.' },
           { text: 'Coming from the person who lives it, it\'s more believable than Remi\'s slides' },
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Remi\'s ask to Njeri.',
+        prompt: 'Build Remi\'s ask to Irena.',
         tiles: ['Would', 'you', 'tell', 'it', 'yourself?'],
         distractors: ['must'],
       },

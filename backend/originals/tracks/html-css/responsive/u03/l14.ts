@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Build the nav bar',
-  summary: 'Time to put it all together. Miracle walks Kofi through the header every visitor sees first, in four steps, from plain HTML to a bar that looks professional.',
+  summary: 'Time to put it all together. Miracle walks Niko through the header every visitor sees first, in four steps, from plain HTML to a bar that looks professional.',
   minutes: 12,
   outcomes: ['Build a header with a name and a navigation list', 'Remove list defaults and line the links up', 'Make the links comfortable tap targets'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Four steps to the nav bar',
       steps: [
-        { title: '1. The HTML', body: 'A header holding the name and a nav. Inside the nav, a ul of links.', code: '<header class="site-header">\n  <a class="logo" href="#top">Mensah Beats</a>\n  <nav>\n    <ul class="nav-links">\n      <li><a href="#beats">Beats</a></li>\n      <li><a href="#gigs">Gigs</a></li>\n    </ul>\n  </nav>\n</header>', language: 'html' },
+        { title: '1. The HTML', body: 'A header holding the name and a nav. Inside the nav, a ul of links.', code: '<header class="site-header">\n  <a class="logo" href="#top">Mendes Beats</a>\n  <nav>\n    <ul class="nav-links">\n      <li><a href="#beats">Beats</a></li>\n      <li><a href="#gigs">Gigs</a></li>\n    </ul>\n  </nav>\n</header>', language: 'html' },
         { title: '2. The bar', body: 'Name left, nav right, middles lined up.', code: '.site-header {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 8px 16px;\n}', language: 'css' },
         { title: '3. The links in a row', body: 'Remove the bullets and default spacing, then line them up.', code: '.nav-links {\n  display: flex;\n  gap: 8px;\n  list-style: none;\n  margin: 0;\n  padding: 0;\n}', language: 'css' },
         { title: '4. Thumb-sized links', body: 'Padding makes each link a bigger target, as in Chapter 1.', code: '.nav-links a {\n  display: inline-block;\n  padding: 12px;\n}', language: 'css' },
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The nav bar',
       caption: 'All four steps together.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  .site-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background-color: #1F2E52; }\n  .logo { color: #FFF6E5; font-weight: bold; }\n  .nav-links { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }\n  .nav-links a { display: inline-block; padding: 12px; color: #FF9600; }\n</style>\n<header class="site-header">\n  <a class="logo" href="#top">Mensah Beats</a>\n  <nav>\n    <ul class="nav-links">\n      <li><a href="#beats">Beats</a></li>\n      <li><a href="#gigs">Gigs</a></li>\n      <li><a href="#book">Book me</a></li>\n    </ul>\n  </nav>\n</header>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  .site-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background-color: #1F2E52; }\n  .logo { color: #FFF6E5; font-weight: bold; }\n  .nav-links { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }\n  .nav-links a { display: inline-block; padding: 12px; color: #FF9600; }\n</style>\n<header class="site-header">\n  <a class="logo" href="#top">Mendes Beats</a>\n  <nav>\n    <ul class="nav-links">\n      <li><a href="#beats">Beats</a></li>\n      <li><a href="#gigs">Gigs</a></li>\n      <li><a href="#book">Book me</a></li>\n    </ul>\n  </nav>\n</header>\n',
       challenge: 'Change gap to 0 and padding on the links to 4px. Feel how much harder they\'d be to tap.',
     },
     {
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Build the bar: .site-header gets display flex, justify-content space-between and align-items center',
-        starter: '<style>\n\n</style>\n<header class="site-header">\n  <a class="logo" href="#top">Mensah Beats</a>\n  <nav><ul class="nav-links"><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
-        solution: '<style>\n  .site-header { display: flex; justify-content: space-between; align-items: center; }\n</style>\n<header class="site-header">\n  <a class="logo" href="#top">Mensah Beats</a>\n  <nav><ul class="nav-links"><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
+        starter: '<style>\n\n</style>\n<header class="site-header">\n  <a class="logo" href="#top">Mendes Beats</a>\n  <nav><ul class="nav-links"><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
+        solution: '<style>\n  .site-header { display: flex; justify-content: space-between; align-items: center; }\n</style>\n<header class="site-header">\n  <a class="logo" href="#top">Mendes Beats</a>\n  <nav><ul class="nav-links"><li><a href="#gigs">Gigs</a></li></ul></nav>\n</header>\n',
         hint: 'Three properties on .site-header.',
         checks: [
           { message: 'A flex bar', dom: { selector: '.site-header', style: 'display', styleValue: 'flex' } },
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does the visitor see at the top?',
-        code: '.site-header { display: flex; justify-content: space-between; }\n\n<header class="site-header">\n  <a class="logo">Mensah Beats</a>\n  <nav>...</nav>\n</header>',
+        code: '.site-header { display: flex; justify-content: space-between; }\n\n<header class="site-header">\n  <a class="logo">Mendes Beats</a>\n  <nav>...</nav>\n</header>',
         language: 'html',
         options: [
           { text: 'Both on the left', why: 'space-between sends them to opposite ends.' },

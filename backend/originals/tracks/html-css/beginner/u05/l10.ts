@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: Grandma approves',
-  summary: 'Kofi hands his phone to Grandma, big text and all. This time the page grows with her setting, and she can read every word. "Book me," she reads out loud, and laughs. Quick checkpoint.',
+  summary: 'Niko hands his phone to Grandma, big text and all. This time the page grows with her setting, and she can read every word. "Book me," she reads out loud, and laughs. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Fix colour pairs that fail contrast', 'Set sizes in rem', 'Use a small type scale'],
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'Big text, readable page',
       beats: [
         { speaker: 'narrator', text: 'Grandma holds the phone at arm\'s length. The text is big. Nothing is cut off. The Book me button is dark text on orange.' },
-        { speaker: 'kofi', text: 'She can read it. Ama can read it in the sun. That\'s everyone I asked.' },
+        { speaker: 'kofi', text: 'She can read it. Zoe can read it in the sun. That\'s everyone I asked.' },
         { speaker: 'tey', text: 'Readable colours, sizes that follow the reader. One more style job, fonts, and then we put it online.' },
       ],
     },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Kofi\'s scale.',
+        prompt: 'Complete Niko\'s scale.',
         language: 'css',
         template: 'body { font-size: [[1]]rem; }\nh2 { font-size: 1.5[[2]]; }',
         blanks: [['1'], ['rem']],

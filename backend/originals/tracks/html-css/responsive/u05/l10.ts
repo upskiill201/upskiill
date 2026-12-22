@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: nothing squashed',
-  summary: 'The studio photo keeps its shape. The name fits on one line on Ama\'s phone and goes big on the laptop. The breakpoint sits where the text started to stretch, not where some list said. Quick checkpoint.',
+  summary: 'The studio photo keeps its shape. The name fits on one line on Zoe\'s phone and goes big on the laptop. The breakpoint sits where the text started to stretch, not where some list said. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Pick breakpoints from the content', 'Keep images in shape', 'Size headings phones-first'],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Keep the studio photo in shape on phones: img gets max-width 100% and height auto',
-        starter: '<style>\n\n</style>\n<img src="images/phone-studio.png" alt="A phone recording a beat in Kofi\'s bedroom studio" width="600" height="400">\n',
-        solution: '<style>\n  img { max-width: 100%; height: auto; }\n</style>\n<img src="images/phone-studio.png" alt="A phone recording a beat in Kofi\'s bedroom studio" width="600" height="400">\n',
+        starter: '<style>\n\n</style>\n<img src="images/phone-studio.png" alt="A phone recording a beat in Niko\'s bedroom studio" width="600" height="400">\n',
+        solution: '<style>\n  img { max-width: 100%; height: auto; }\n</style>\n<img src="images/phone-studio.png" alt="A phone recording a beat in Niko\'s bedroom studio" width="600" height="400">\n',
         hint: 'img { max-width: 100%; height: auto; }',
         checks: [
           { message: 'Shrinks to fit', dom: { selector: 'img', style: 'max-width', styleValue: '100%' } },
@@ -114,8 +114,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'The text gets too stretched past 760px: add a min-width 760px query that gives main a max-width of 640px',
-        starter: '<style>\n  main { padding: 16px; }\n\n</style>\n<main><p>Kofi Mensah makes beats in Accra.</p></main>\n',
-        solution: '<style>\n  main { padding: 16px; }\n  @media (min-width: 760px) {\n    main { max-width: 640px; }\n  }\n</style>\n<main><p>Kofi Mensah makes beats in Accra.</p></main>\n',
+        starter: '<style>\n  main { padding: 16px; }\n\n</style>\n<main><p>Niko Mendes makes beats in Denver.</p></main>\n',
+        solution: '<style>\n  main { padding: 16px; }\n  @media (min-width: 760px) {\n    main { max-width: 640px; }\n  }\n</style>\n<main><p>Niko Mendes makes beats in Denver.</p></main>\n',
         hint: '@media (min-width: 760px) { main { max-width: 640px; } }',
         checks: [
           { message: 'A 760px query', codeIncludes: '760px' },

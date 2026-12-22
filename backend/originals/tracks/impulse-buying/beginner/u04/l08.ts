@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 8. Before/After: Yaw's plan. */
+/** Chapter 4 · Lesson 8. Before/After: Max's plan. */
 const lesson: OriginalLesson = {
   key: 'l08',
-  title: 'Yaw\'s plan, before and after',
-  summary: 'Yaw\'s first plan: "Work harder, pay it all next month." His second plan, written with Kofi at 3 a.m.: returns, a phone call, an order of attack and a stop rule. Same debt, very different chances.',
+  title: 'Max\'s plan, before and after',
+  summary: 'Max\'s first plan: "Work harder, pay it all next month." His second plan, written with Niko at 3 a.m.: returns, a phone call, an order of attack and a stop rule. Same debt, very different chances.',
   minutes: 12,
   outcomes: [
     'Build a simple debt plan',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Yaw\'s plan, two versions',
+      title: 'Max\'s plan, two versions',
       before: {
         label: 'Plan A: "I\'ll sort it"',
-        text: 'Work extra weekend shifts\nPay it all off next month\nKeep the apps "just in case"\nDon\'t tell anyone\nTotal owed: GH₵2,980 (with late fees)\nRealistic? No.',
+        text: 'Work extra weekend shifts\nPay it all off next month\nKeep the apps "just in case"\nDon\'t tell anyone\nTotal owed: $2,980 (with late fees)\nRealistic? No.',
       },
       after: {
-        label: 'Plan B: written with Kofi',
-        text: '1. Return the six unopened parcels: refunds of GH₵900 reduce App 2 to GH₵150\n2. Call App 1 (overdue, messaging contacts): agree GH₵300 a month for 4 months; report the messages\n3. Pay App 2\'s last GH₵150 and App 3\'s normal payments\n4. Stop rule: no new pay-later until every plan is paid; remove saved cards\n5. Budget frees GH₵600 a month from uncle\'s money and weekend job\nDebt-free in about 4 months',
+        label: 'Plan B: written with Niko',
+        text: '1. Return the six unopened parcels: refunds of $900 reduce App 2 to $150\n2. Call App 1 (overdue, messaging contacts): agree $300 a month for 4 months; report the messages\n3. Pay App 2\'s last $150 and App 3\'s normal payments\n4. Stop rule: no new pay-later until every plan is paid; remove saved cards\n5. Budget frees $600 a month from uncle\'s money and weekend job\nDebt-free in about 4 months',
       },
       notes: [
         'Returns first: unopened items within the return window can cut debt fastest, for free.',
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'App 2 owed GH₵1,050. Refunds from returned parcels: GH₵900. What\'s left on App 2?',
-        answers: ['150', 'GH₵150', '150 cedis'],
+        prompt: 'App 2 owed $1,050. Refunds from returned parcels: $900. What\'s left on App 2?',
+        answers: ['150', '$150'],
         placeholder: 'A number',
       },
       {
@@ -58,8 +58,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Yaw\'s Plan B.',
-        lines: ['Return the unopened parcels', 'Call App 1 to agree a plan', 'Pay App 2\'s last GH₵150', 'Keep App 3\'s normal payments', 'No new pay-later until all are paid'],
+        prompt: 'Order Max\'s Plan B.',
+        lines: ['Return the unopened parcels', 'Call App 1 to agree a plan', 'Pay App 2\'s last $150', 'Keep App 3\'s normal payments', 'No new pay-later until all are paid'],
       },
       {
         kind: 'sortGroups',
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'App 1: GH₵1,230 owed, paying GH₵300 a month. About how many months? (Round up.)',
+        prompt: 'App 1: $1,230 owed, paying $300 a month. About how many months? (Round up.)',
         answers: ['5', 'five', '4.1'],
         placeholder: 'A number',
       },
@@ -82,9 +82,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'I\'ll just work double shifts and clear it all next month.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'You earn GH₵800 a month at the weekend job. GH₵2,980 in one month isn\'t real. Let\'s pick an amount you can keep paying.' },
+          { text: 'You earn $800 a month at the weekend job. $2,980 in one month isn\'t real. Let\'s pick an amount you can keep paying.' },
           { text: 'Good plan!', why: 'It\'s not realistic, and when it fails, he\'ll feel worse.' },
           { text: 'Quit university and work.', why: 'An extreme move for a debt that can be cleared in months.' },
         ],
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of a debt plan will keep the debt growing?',
         lines: [
-          'Pay GH₵300 a month to App 1.',
+          'Pay $300 a month to App 1.',
           'Return what I can.',
           'Keep using pay later for small things meanwhile.',
         ],
@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
     title: 'Two ways to order debts',
     summary: 'The "avalanche" method pays the most expensive debt first, saving the most money. The "snowball" pays the smallest first, for quick wins. Both work if you stick to them. Overdue debts with fees or harassment usually come first either way.',
   },
-  notes: 'Yaw\'s plan (fictional): App 1 1,150 + 80 fees = 1,230 at 300/month ≈ 4.1 months; App 2 1,050 − 900 refunds = 150; App 3 700 normal payments. Plan A total 2,980 = 2,900 + 80. Monthly debt budget 600 from uncle (1,800) + weekend job (~800). Return windows vary; unopened items most likely returnable. Avalanche vs snowball: standard; research on snowball motivation (Gal & McShane 2012).',
+  notes: 'Max\'s plan (fictional): App 1 1,150 + 80 fees = 1,230 at 300/month ≈ 4.1 months; App 2 1,050 − 900 refunds = 150; App 3 700 normal payments. Plan A total 2,980 = 2,900 + 80. Monthly debt budget 600 from uncle (1,800) + weekend job (~800). Return windows vary; unopened items most likely returnable. Avalanche vs snowball: standard; research on snowball motivation (Gal & McShane 2012).',
 };
 
 export default lesson;

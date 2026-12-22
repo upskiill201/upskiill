@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Miracle\'s 40-year map v2 (one quarter later)',
-      text: 'NET WORTH: ₦3,770,000 (was ₦2,250,000). Emergency fund ₦1,440,000, full at 3 months, separate. Pension ₦2,100,000 (back-pay ₦360,000 added). Long-term pot ₦390,000. Staff loan ₦160,000 left. HABITS: Pension 8% + 10%, checked. Extra pension ₦50,000 a month. Long-term pot ₦130,000 a month. All automatic on payday. NEXT RAISE: half to long-term saving (reminder set). FUTURE ME: house in Buea, helping my nieces, never worried about rent. DAD: Sunday calls started.',
+      text: 'NET WORTH: $37,700 (was $22,500). Emergency fund $14,400, full at 3 months, separate. Pension $21,000 (back-pay $3,600 added). Long-term pot $3,900. Staff loan $1,600 left. HABITS: Pension 8% + 10%, checked. Extra pension $500 a month. Long-term pot $1,300 a month. All automatic on payday. NEXT RAISE: half to long-term saving (reminder set). FUTURE ME: house in Eugene, helping my nieces, never worried about rent. DAD: Sunday calls started.',
       hotspots: [
-        { phrase: 'NET WORTH: ₦3,770,000', note: 'Up about ₦1.5 million in one quarter: back-pay, three months of automatic saving, and the loan shrinking. 1,440,000 + 2,100,000 + 390,000 − 160,000.' },
-        { phrase: 'Emergency fund ₦1,440,000, full at 3 months', note: 'Topped up by ₦40,000 and moved to its own account. Next target: six months.' },
-        { phrase: 'Pension ₦2,100,000 (back-pay ₦360,000 added)', note: 'The four missing months, paid in, plus three months of regular and extra contributions. Checking her statement was worth ₦360,000.' },
-        { phrase: 'Long-term pot ₦390,000', note: 'Three months at ₦130,000. New, and growing.' },
+        { phrase: 'NET WORTH: $37,700', note: 'Up about $15,000 in one quarter: back-pay, three months of automatic saving, and the loan shrinking. 14,400 + 21,000 + 3,900 − 1,600.' },
+        { phrase: 'Emergency fund $14,400, full at 3 months', note: 'Topped up by $400 and moved to its own account. Next target: six months.' },
+        { phrase: 'Pension $21,000 (back-pay $3,600 added)', note: 'The four missing months, paid in, plus three months of regular and extra contributions. Checking her statement was worth $3,600.' },
+        { phrase: 'Long-term pot $3,900', note: 'Three months at $1,300. New, and growing.' },
         { phrase: 'All automatic on payday', note: 'Zero decisions a month. Dad\'s "next year" has nowhere to hide.' },
         { phrase: 'NEXT RAISE: half to long-term saving', note: 'Save More Tomorrow, set up before the raise arrives.' },
         { phrase: 'DAD: Sunday calls started', note: 'They\'re going through his numbers together. Chapter 5 builds his plan.' },
@@ -37,21 +37,21 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Net worth went from ₦2,250,000 to ₦3,770,000. How much did it rise?',
-        answers: ['1520000', '1,520,000', '₦1,520,000', '₦1520000'],
+        prompt: 'Net worth went from $22,500 to $37,700. How much did it rise?',
+        answers: ['15200', '15,200', '$15,200', '$15200'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Long-term pot: ₦130,000 × 3 months. How much?',
-        answers: ['390000', '390,000', '₦390,000', '₦390000'],
+        prompt: 'Long-term pot: $1,300 × 3 months. How much?',
+        answers: ['3900', '3,900', '$3,900', '$3900'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match each change to the lesson behind it.',
         pairs: [
-          ['Back-pay ₦360,000', 'The missing four months'],
+          ['Back-pay $3,600', 'The missing four months'],
           ['Emergency fund full', 'The order of saving'],
           ['20% automatic on payday', 'By hand vs automatic'],
           ['Half of next raise', 'A share of every raise'],
@@ -80,8 +80,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'miracle',
-        message: 'One and a half million in one quarter. I barely did anything!',
-        prompt: 'Folake\'s best reply?',
+        message: 'Fifteen thousand in one quarter. I barely did anything!',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'It was luck.', why: 'It was habits.' },
           { text: 'That\'s the point. You set it up once; now it works without you.' },

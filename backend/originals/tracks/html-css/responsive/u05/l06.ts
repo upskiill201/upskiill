@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Where should it break?',
-  summary: 'Kofi finds a list online: "iPhone width, iPad width, laptop width". He\'s about to add a media query for each. Tey suggests a better way to decide where a layout should change.',
+  summary: 'Niko finds a list online: "iPhone width, iPad width, laptop width". He\'s about to add a media query for each. Tey suggests a better way to decide where a layout should change.',
   minutes: 11,
   outcomes: ['Choose breakpoints where the content starts to look wrong', 'Explain why device-name breakpoints go out of date', 'Keep the number of breakpoints small'],
   learn: [
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Find the breakpoint',
       caption: 'Widen the preview slowly. Where does the single column of text start to feel too wide? That\'s where a layout change belongs.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  main { padding: 16px; }\n  @media (min-width: 760px) {\n    main { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }\n  }\n</style>\n<main>\n  <section><h2>About Kofi</h2><p>Kofi Mensah makes beats in Accra, mostly late at night on a phone. His music mixes highlife guitar loops with heavy drums, and he plays Sound Up Saturdays every month.</p></section>\n  <aside><h2>Next gig</h2><p>Sound Up Saturdays, 25 Oct.</p></aside>\n</main>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  main { padding: 16px; }\n  @media (min-width: 760px) {\n    main { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }\n  }\n</style>\n<main>\n  <section><h2>About Niko</h2><p>Niko Mendes makes beats in Denver, mostly late at night on a phone. His music mixes samba guitar loops with heavy drums, and he plays Sound Up Saturdays every month.</p></section>\n  <aside><h2>Next gig</h2><p>Sound Up Saturdays, 25 Oct.</p></aside>\n</main>\n',
       challenge: 'Try 600px instead of 760px. Is the two-column version comfortable that early?',
     },
     {
@@ -62,8 +62,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'The text looks too stretched past 760px. Add a query there: from 760px, main becomes a grid with columns 2fr 1fr',
-        starter: '<style>\n  main { padding: 16px; }\n\n</style>\n<main><section>About Kofi</section><aside>Next gig</aside></main>\n',
-        solution: '<style>\n  main { padding: 16px; }\n  @media (min-width: 760px) {\n    main { display: grid; grid-template-columns: 2fr 1fr; }\n  }\n</style>\n<main><section>About Kofi</section><aside>Next gig</aside></main>\n',
+        starter: '<style>\n  main { padding: 16px; }\n\n</style>\n<main><section>About Niko</section><aside>Next gig</aside></main>\n',
+        solution: '<style>\n  main { padding: 16px; }\n  @media (min-width: 760px) {\n    main { display: grid; grid-template-columns: 2fr 1fr; }\n  }\n</style>\n<main><section>About Niko</section><aside>Next gig</aside></main>\n',
         hint: '@media (min-width: 760px) { main { display: grid; grid-template-columns: 2fr 1fr; } }',
         checks: [
           { message: 'A query at 760px', codeIncludes: '760px' },

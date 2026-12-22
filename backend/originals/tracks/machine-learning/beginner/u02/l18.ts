@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Asking the data a question',
-  summary: 'Bisi has a theory from her calls: "The same people miss again and again." Halima turns it into a question the data can answer, and the answer is stronger than anyone expected.',
+  summary: 'Beth has a theory from her calls: "The same people miss again and again." Yasmin turns it into a question the data can answer, and the answer is stronger than anyone expected.',
   minutes: 12,
   outcomes: [
     'Turn a hunch into a question the data can answer',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Bisi\'s theory',
+      title: 'Beth\'s theory',
       beats: [
         { speaker: 'bisi', text: 'When I call people about a missed appointment, it\'s the same names every month.' },
         { speaker: 'halima', text: 'Then the question is: does the no-show rate go up with the number of past no-shows? That\'s one groupby.' },
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         { speaker: 'miracle', text: 'And only 76 people have four. So: strong pattern, smaller groups at the top. Say both.' },
       ],
       choice: {
-        prompt: 'How should Halima report it?',
+        prompt: 'How should Yasmin report it?',
         options: [
           { text: '"No-shows rise with past no-shows: 12% for none, over 50% for four (76 patients). A strong clue for the model."', outcome: 'The pattern, the numbers, and the group size. That\'s an honest finding.', best: true },
           { text: '"People who missed before are unreliable."', outcome: 'That blames people. Past no-shows might mean distance, illness or cost. Report the pattern, not a judgement.' },
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Bisi\'s theory, checked',
+      title: 'Beth\'s theory, checked',
       caption: 'Rates and group sizes side by side.',
       code: 'import pandas as pd\n\ndf = pd.read_csv("appointments.csv")\nprint(df.groupby("previous_no_shows")["no_show"].agg(["count", "mean"]).round(3))\n',
       challenge: 'Check another hunch: does the weekday matter?',
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Bisi says "the same people miss again and again". Which question tests it?',
+        prompt: 'Beth says "the same people miss again and again". Which question tests it?',
         options: [
           { text: 'How many patients are there?', why: 'That doesn\'t test her theory.' },
           { text: 'Does the no-show rate rise with the number of past no-shows?' },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So we stop booking people with 4 no-shows?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, ban them.', why: 'Never less care because of a pattern. Offer help.' },
           { text: 'Ignore them.', why: 'They\'re where a reminder call helps most.' },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Bisi\'s hunch was right, and the data made it precise. What hunch do you have that a groupby could make precise?',
+    prompt: 'Beth\'s hunch was right, and the data made it precise. What hunch do you have that a groupby could make precise?',
     starters: ['My hunch is...', 'I\'d group by...'],
   },
   deepen: {

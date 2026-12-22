@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Turn v1.4 phones-first',
-  summary: 'Time to fix the real site. Kofi\'s v1.4 stylesheet was written laptop-first. Miracle walks him through flipping it, four steps, without breaking the live page.',
+  summary: 'Time to fix the real site. Niko\'s v1.4 stylesheet was written laptop-first. Miracle walks him through flipping it, four steps, without breaking the live page.',
   minutes: 12,
   outcomes: ['Move a laptop layout into a min-width query', 'Write a stacked base layout', 'Check the result on phone and laptop'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'v1.4, flipped',
       caption: 'The same page as v1.4, now phones-first. Check phone and laptop sizes.',
-      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .page { display: grid; gap: 16px; padding: 16px; grid-template-areas: "head" "beats" "gigs"; }\n  header { grid-area: head; } .gallery { grid-area: beats; } .gigs { grid-area: gigs; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }\n  .gallery img { width: 100%; height: auto; border-radius: 6px; }\n  @media (min-width: 700px) {\n    .page { grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n  }\n</style>\n<main class="page">\n  <header><strong>Mensah Beats</strong></header>\n  <section class="gallery"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Jollof Bounce cover"><img src="cover-3.png" alt="Night Bus to Kumasi cover"></section>\n  <section class="gigs"><h2>Gigs</h2><p>Sound Up Saturdays, 25 Oct.</p></section>\n</main>\n',
+      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .page { display: grid; gap: 16px; padding: 16px; grid-template-areas: "head" "beats" "gigs"; }\n  header { grid-area: head; } .gallery { grid-area: beats; } .gigs { grid-area: gigs; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }\n  .gallery img { width: 100%; height: auto; border-radius: 6px; }\n  @media (min-width: 700px) {\n    .page { grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n  }\n</style>\n<main class="page">\n  <header><strong>Mendes Beats</strong></header>\n  <section class="gallery"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Jelly Bounce cover"><img src="cover-3.png" alt="Night Bus to Boulder cover"></section>\n  <section class="gigs"><h2>Gigs</h2><p>Sound Up Saturdays, 25 Oct.</p></section>\n</main>\n',
       challenge: 'At phone size, check the order: header, beats, gigs. Is that the order you\'d read it in?',
     },
     {

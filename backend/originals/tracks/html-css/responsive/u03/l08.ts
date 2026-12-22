@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Rows and columns',
-  summary: 'Inside each beat card, Kofi wants the cover, name and Play button stacked neatly, and the Play button pushed to the bottom. Flexbox does columns too. Tey explains, one card at a time.',
+  summary: 'Inside each beat card, Niko wants the cover, name and Play button stacked neatly, and the Play button pushed to the bottom. Flexbox does columns too. Tey explains, one card at a time.',
   minutes: 11,
   outcomes: ['Stack items with flex-direction: column', 'Explain how justify-content and align-items swap jobs in a column', 'Use gap in a column'],
   learn: [
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A card as a column',
       caption: 'The card is a flex column with a gap. align-items: flex-start stops the Play button stretching full width.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .card { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; max-width: 260px; background-color: #1F2E52; padding: 16px; border-radius: 12px; }\n  .card h2 { margin: 0; }\n  .card img { max-width: 100%; border-radius: 8px; }\n  .play-button { background-color: #FF9600; color: #14213D; padding: 12px 16px; border-radius: 8px; }\n</style>\n<article class="card">\n  <img src="cover-2.png" alt="Album cover for Jollof Bounce">\n  <h2>Jollof Bounce</h2>\n  <a class="play-button" href="#play">Play</a>\n</article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .card { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; max-width: 260px; background-color: #1F2E52; padding: 16px; border-radius: 12px; }\n  .card h2 { margin: 0; }\n  .card img { max-width: 100%; border-radius: 8px; }\n  .play-button { background-color: #FF9600; color: #14213D; padding: 12px 16px; border-radius: 8px; }\n</style>\n<article class="card">\n  <img src="cover-2.png" alt="Album cover for Jelly Bounce">\n  <h2>Jelly Bounce</h2>\n  <a class="play-button" href="#play">Play</a>\n</article>\n',
       challenge: 'Delete align-items: flex-start. The Play button stretches across the card.',
     },
     {
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the card a flex column with an 8px gap',
-        starter: '<style>\n  .card { display: flex; }\n</style>\n<article class="card"><h2>Jollof Bounce</h2><p>Fast, loud, for dancing.</p></article>\n',
-        solution: '<style>\n  .card { display: flex; flex-direction: column; gap: 8px; }\n</style>\n<article class="card"><h2>Jollof Bounce</h2><p>Fast, loud, for dancing.</p></article>\n',
+        starter: '<style>\n  .card { display: flex; }\n</style>\n<article class="card"><h2>Jelly Bounce</h2><p>Fast, loud, for dancing.</p></article>\n',
+        solution: '<style>\n  .card { display: flex; flex-direction: column; gap: 8px; }\n</style>\n<article class="card"><h2>Jelly Bounce</h2><p>Fast, loud, for dancing.</p></article>\n',
         hint: 'flex-direction: column; gap: 8px;',
         checks: [
           { message: 'A column', dom: { selector: '.card', style: 'flex-direction', styleValue: 'column' } },
@@ -135,8 +135,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Stop the Play button stretching: align-items flex-start on the card',
-        starter: '<style>\n  .card { display: flex; flex-direction: column; }\n</style>\n<article class="card"><h2>Jollof Bounce</h2><a href="#play">Play</a></article>\n',
-        solution: '<style>\n  .card { display: flex; flex-direction: column; align-items: flex-start; }\n</style>\n<article class="card"><h2>Jollof Bounce</h2><a href="#play">Play</a></article>\n',
+        starter: '<style>\n  .card { display: flex; flex-direction: column; }\n</style>\n<article class="card"><h2>Jelly Bounce</h2><a href="#play">Play</a></article>\n',
+        solution: '<style>\n  .card { display: flex; flex-direction: column; align-items: flex-start; }\n</style>\n<article class="card"><h2>Jelly Bounce</h2><a href="#play">Play</a></article>\n',
         hint: 'align-items: flex-start;',
         checks: [
           { message: 'Items keep their own width', dom: { selector: '.card', style: 'align-items', styleValue: 'flex-start' } },

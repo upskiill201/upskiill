@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 5 · Lesson 1. Story: "Kamau wants you to present. Just you." Sharing the stage. */
+/** Chapter 5 · Lesson 1. Story: "Berg wants you to present. Just you." Sharing the stage. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Just you',
-  summary: 'Week 6, Monday. The chart says 4 days, below the goal. Audit errors: zero. Then Brian: "Kamau wants you to present on Friday. Fifteen minutes. Just you." Remi looks at the five names on the chart.',
+  summary: 'Week 6, Monday. The chart says 4 days, below the goal. Audit errors: zero. Then Brian: "Berg wants you to present on Friday. Fifteen minutes. Just you." Remi looks at the five names on the chart.',
   minutes: 11,
   outcomes: [
     'See how a big moment can build or break your coalition',
@@ -16,21 +16,21 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week 6, Monday, 9:15 a.m.',
       beats: [
-        { speaker: 'brian', text: 'Four days! Remi, Kamau is thrilled. He wants you to present on Friday. Fifteen minutes, just you. This is a big moment for your career.' },
-        { speaker: 'narrator', text: 'A big moment. Remi imagines it: him at the front, the chart behind him, Kamau nodding. It\'s a very nice picture. Then he imagines Njeri hearing about it on Monday from someone else.' },
+        { speaker: 'brian', text: 'Four days! Remi, Berg is thrilled. He wants you to present on Friday. Fifteen minutes, just you. This is a big moment for your career.' },
+        { speaker: 'narrator', text: 'A big moment. Remi imagines it: him at the front, the chart behind him, Berg nodding. It\'s a very nice picture. Then he imagines Irena hearing about it on Monday from someone else.' },
         { speaker: 'zanele', text: '(quietly) You know what you\'re going to do, right?' },
       ],
       choice: {
         prompt: 'What should Remi say to Brian?',
         options: [
           {
-            text: '"Thank you. Could I open and close, and have each owner show their own two minutes? Kamau should hear it from them."',
-            outcome: 'Brian pauses, then grins. "That\'s exactly what Kamau will like. Do it." Remi texts five people: "Friday, 2 minutes each, your fix, your number."',
+            text: '"Thank you. Could I open and close, and have each owner show their own two minutes? Berg should hear it from them."',
+            outcome: 'Brian pauses, then grins. "That\'s exactly what Berg will like. Do it." Remi texts five people: "Friday, 2 minutes each, your fix, your number."',
             best: true,
           },
           {
             text: '"Sure, I\'ll do it alone, and I\'ll mention everyone."',
-            outcome: 'Kind intentions. But a slide that says "Thanks: Njeri, Wanjiku, Felix, Emeka, Pauline" is not the same as Kamau hearing Njeri explain her form.',
+            outcome: 'Kind intentions. But a slide that says "Thanks: Irena, Ingrid, Felix, Enzo, Pauline" is not the same as Berg hearing Irena explain her form.',
           },
           {
             text: '"No, I don\'t want to present. Give it to the team."',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why ask for each owner to present their part?',
         options: [
           { text: 'Remi is nervous', why: 'He still opens and closes.' },
-          { text: 'Kamau hears it from the people who did it, and they get the visibility' },
+          { text: 'Berg hears it from the people who did it, and they get the visibility' },
           { text: 'To make the meeting longer', why: 'Same 15 minutes.' },
         ],
         answer: 1,
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'You\'re right, I\'ll do it alone.', why: 'Spends the coalition on one meeting.' },
           { text: 'I don\'t really care about moments.', why: 'It\'s fine to care. Share it.' },
-          { text: 'It\'s our moment. I\'ll still tie it together, but Kamau should hear Njeri explain her form herself.' },
+          { text: 'It\'s our moment. I\'ll still tie it together, but Berg should hear Irena explain her form herself.' },
         ],
         answer: 2,
       },
@@ -105,12 +105,12 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s text to the five. Which line breaks the plan?',
         lines: [
-          'Friday, Kamau review: 2 minutes each, your fix, your number.',
+          'Friday, Berg review: 2 minutes each, your fix, your number.',
           'I\'ll present the main story; you can just stand next to me.',
           'I\'ll open and close and tie it together.',
         ],
         bug: 1,
-        fix: 'Zanele will help with your slide if you want.',
+        fix: 'Yuna will help with your slide if you want.',
         explanation: '"Just stand next to me" turns owners into props.',
       },
       {

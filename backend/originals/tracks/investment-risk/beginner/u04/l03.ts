@@ -96,8 +96,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kavya\'s ₹1,00,000 in coins all fall 30% together. Value after?',
-        answers: ['70000', '70,000', '₹70,000', '₹70000'],
+        prompt: 'Kavya\'s $1,000 in coins all fall 30% together. Value after?',
+        answers: ['700', '$700'],
         placeholder: 'A number',
       },
       {

@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Week 1, Wednesday, 7:30 p.m.',
       beats: [
-        { speaker: 'remi', text: 'Okay. Twenty-one days. A week waiting for Njeri\'s signature form. Eight days in Wanjiku\'s approval queue. Six days because Emeka\'s team and ours use different reference numbers. The folder didn\'t mention any of that.' },
+        { speaker: 'remi', text: 'Okay. Twenty-one days. A week waiting for Irena\'s signature form. Eight days in Ingrid\'s approval queue. Six days because Enzo\'s team and ours use different reference numbers. The folder didn\'t mention any of that.' },
         { speaker: 'zanele', text: 'So you were going to fix the wrong thing.' },
         { speaker: 'remi', text: 'Beautifully. With a really nice form.' },
       ],
@@ -92,9 +92,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the delay to who knows it.',
         pairs: [
-          ['Signature form', 'Njeri'],
-          ['Approval queue', 'Wanjiku'],
-          ['Reference numbers', 'Emeka'],
+          ['Signature form', 'Irena'],
+          ['Approval queue', 'Ingrid'],
+          ['Reference numbers', 'Enzo'],
         ],
       },
       {
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Zanele\'s line.',
+        prompt: 'Build Yuna\'s line.',
         tiles: ['You', 'were', 'fixing', 'the', 'wrong', 'thing.'],
         distractors: ['right'],
       },

@@ -22,16 +22,16 @@ import l20 from './l20';
 
 /**
  * Course 2 (Responsive Web Design with CSS), Chapter 1 — Boxes everywhere.
- * Efua sketches beat cards; Miracle teaches the box model on video calls:
+ * Emma sketches beat cards; Miracle teaches the box model on video calls:
  * padding, borders, margins, shorthand, default margins, width and max-width,
- * box-sizing, rounded corners, inline vs block, tap targets: Mensah Beats v1.1.
+ * box-sizing, rounded corners, inline vs block, tap targets: Mendes Beats v1.1.
  * Outline: docs/originals/html-css-beginner-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u01',
   title: 'Boxes everywhere',
   marker: '7 weeks to uni',
-  story: 'Mensah Beats is live, and Efua has sketched a card for every beat. Kofi\'s cards are squashed against their borders.',
+  story: 'Mendes Beats is live, and Emma has sketched a card for every beat. Niko\'s cards are squashed against their borders.',
   goal: 'Lay out clean, roomy cards with padding, borders, margins, widths and box-sizing.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

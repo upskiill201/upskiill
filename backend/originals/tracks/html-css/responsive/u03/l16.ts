@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Flexbox: myth or fact?',
-  summary: 'Clinton has started reading about Flexbox too, and he\'s collected some confident claims. Sort them before Kofi builds anything on top of them.',
+  summary: 'Clinton has started reading about Flexbox too, and he\'s collected some confident claims. Sort them before Niko builds anything on top of them.',
   minutes: 11,
   outcomes: ['Separate Flexbox myths from facts', 'Remember that justify-content follows the flex direction', 'Know what Flexbox is and isn\'t for'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Only the children',
       caption: 'The section is flex, so the two articles sit side by side. Inside each article, the h2 and p still stack.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  section { display: flex; gap: 16px; }\n  article { flex-grow: 1; background-color: #1F2E52; padding: 16px; border-radius: 12px; }\n</style>\n<section>\n  <article><h2>Sunrise in Osu</h2><p>Slow and warm.</p></article>\n  <article><h2>Jollof Bounce</h2><p>Fast and loud.</p></article>\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  section { display: flex; gap: 16px; }\n  article { flex-grow: 1; background-color: #1F2E52; padding: 16px; border-radius: 12px; }\n</style>\n<section>\n  <article><h2>Sunrise in Rio</h2><p>Slow and warm.</p></article>\n  <article><h2>Jelly Bounce</h2><p>Fast and loud.</p></article>\n</section>\n',
       challenge: 'Add article { display: flex; }. Now the h2 and p inside each card sit side by side too.',
     },
   ],
@@ -53,8 +53,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the cards\' insides line up in a row too: display flex on article',
-        starter: '<style>\n  section { display: flex; gap: 16px; }\n\n</style>\n<section><article><h2>Sunrise in Osu</h2><p>Slow and warm.</p></article></section>\n',
-        solution: '<style>\n  section { display: flex; gap: 16px; }\n  article { display: flex; }\n</style>\n<section><article><h2>Sunrise in Osu</h2><p>Slow and warm.</p></article></section>\n',
+        starter: '<style>\n  section { display: flex; gap: 16px; }\n\n</style>\n<section><article><h2>Sunrise in Rio</h2><p>Slow and warm.</p></article></section>\n',
+        solution: '<style>\n  section { display: flex; gap: 16px; }\n  article { display: flex; }\n</style>\n<section><article><h2>Sunrise in Rio</h2><p>Slow and warm.</p></article></section>\n',
         hint: 'article { display: flex; }',
         checks: [
           { message: 'The card is a flex container too', dom: { selector: 'article', style: 'display', styleValue: 'flex' } },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'So should Kofi use Flexbox for his gallery of twelve covers in neat rows AND columns?',
+        message: 'So should Niko use Flexbox for his gallery of twelve covers in neat rows AND columns?',
         options: [
           { text: 'Flexbox is the only layout tool.', why: 'Grid exists for exactly this.' },
           { text: 'Flexbox can wrap them, but for rows and columns that line up both ways, Grid is the better tool. Next chapter.' },

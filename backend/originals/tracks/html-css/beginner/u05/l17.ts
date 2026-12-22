@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Before the whole world sees it',
-  summary: 'Kofi\'s contact section has his personal phone number, the name of his street and his school. It was fine on his phone. Once it\'s live, anyone in the world can read it. Choose what stays.',
+  summary: 'Niko\'s contact section has his personal phone number, the name of his street and his school. It was fine on his phone. Once it\'s live, anyone in the world can read it. Choose what stays.',
   minutes: 11,
   outcomes: ['Spot personal details that shouldn\'t be published', 'Offer a safer way to be contacted', 'Check a page for privacy before going live'],
   learn: [
@@ -12,8 +12,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The contact section',
       beats: [
-        { speaker: 'narrator', text: 'Under "Book me": Kofi\'s mobile number as a tap-to-call link. "Find me in my street, near the junction." And his school\'s name.' },
-        { speaker: 'efua', text: 'Kofi. This is going on a poster. With a link. That strangers will open.' },
+        { speaker: 'narrator', text: 'Under "Book me": Niko\'s mobile number as a tap-to-call link. "Find me in my street, near the junction." And his school\'s name.' },
+        { speaker: 'efua', text: 'Niko. This is going on a poster. With a link. That strangers will open.' },
         { speaker: 'kofi', text: 'But the organiser needs to reach me.' },
         { speaker: 'tey', text: 'They do. The question is how, without handing your number and your street to everyone who walks past the poster.' },
       ],
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should the contact section say?',
         options: [
           {
-            text: 'A booking email made just for Mensah Beats, and only "Accra" as the location.',
+            text: 'A booking email made just for Mendes Beats, and only "Denver" as the location.',
             outcome: 'The organiser can book him, and a stranger learns nothing about where he lives or goes to school.',
             best: true,
           },
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The safer contact section',
       caption: 'A mailto: link opens an email to his booking address. No phone number, no street.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  a { color: #FF9600; }\n</style>\n<h2 id="book">Book me</h2>\n<p>Based in Accra. For gigs and collabs:</p>\n<p><a href="mailto:bookings@example.com">bookings@example.com</a></p>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  a { color: #FF9600; }\n</style>\n<h2 id="book">Book me</h2>\n<p>Based in Denver. For gigs and collabs:</p>\n<p><a href="mailto:bookings@example.com">bookings@example.com</a></p>\n',
       challenge: 'Tap the link. What does it try to open?',
     },
     {
@@ -59,14 +59,14 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'A booking email', group: 0 },
           { text: 'His personal phone number', group: 1 },
-          { text: 'His city, Accra', group: 0 },
+          { text: 'His city, Denver', group: 0 },
           { text: 'His street and school', group: 1 },
         ],
       },
       {
         kind: 'writeCode',
         prompt: 'Replace the phone link with an email link to bookings@example.com',
-        starter: '<h2 id="book">Book me</h2>\n<p><a href="tel:+233000000000">Call me</a></p>\n',
+        starter: '<h2 id="book">Book me</h2>\n<p><a href="tel:+13035550100">Call me</a></p>\n',
         solution: '<h2 id="book">Book me</h2>\n<p><a href="mailto:bookings@example.com">bookings@example.com</a></p>\n',
         hint: '<a href="mailto:bookings@example.com">bookings@example.com</a>',
         checks: [
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each choice to what happened.',
         pairs: [
-          ['Booking email and "Accra"', 'Bookable and safe'],
+          ['Booking email and "Denver"', 'Bookable and safe'],
           ['Keep everything', 'Midnight calls from strangers'],
           ['Remove all contact', 'Nobody can book him'],
         ],
@@ -109,10 +109,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line that shares too much.',
         language: 'html',
-        lines: ['<p>Based in Accra.</p>', '<p>Find me near the junction on my street, after school.</p>', '<p><a href="mailto:bookings@example.com">Email me</a></p>'],
+        lines: ['<p>Based in Denver.</p>', '<p>Find me near the junction on my street, after school.</p>', '<p><a href="mailto:bookings@example.com">Email me</a></p>'],
         bug: 1,
-        explanation: 'It tells strangers where he lives and when he\'s there. "Based in Accra" is enough.',
-        fix: '<p>Based in Accra.</p>',
+        explanation: 'It tells strangers where he lives and when he\'s there. "Based in Denver" is enough.',
+        fix: '<p>Based in Denver.</p>',
       },
       {
         kind: 'mcq',
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         code: '<a href="mailto:bookings@example.com">Email me</a>',
         language: 'html',
         options: [
-          { text: 'It calls Kofi', why: 'tel: calls. mailto: emails.' },
+          { text: 'It calls Niko', why: 'tel: calls. mailto: emails.' },
           { text: 'Their email app opens with the address filled in' },
           { text: 'Nothing, it\'s not a link', why: 'mailto: links open an email.' },
         ],

@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'bisi',
-        message: 'My brother wants to borrow ₦500,000. I have ₦600,000 in my emergency fund.',
+        message: 'My brother wants to borrow $5,000. I have $6,000 in my emergency fund.',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'Lend it all.', why: 'Her fund would be nearly gone.' },
@@ -72,8 +72,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'An excess of ₦30,000 on a ₦400,000 bill. If fully covered, what does the insurer pay?',
-        answers: ['370000', '370,000', '₦370,000', '₦370000'],
+        prompt: 'An excess of $300 on a $4,000 bill. If fully covered, what does the insurer pay?',
+        answers: ['3700', '3,700', '$3,700', '$3700'],
         placeholder: 'A number',
       },
       {
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
           'Sell if the group chat says so.',
         ],
         bug: 2,
-        fix: 'Talk to Folake or an adviser, not the group chat.',
+        fix: 'Talk to Freya or an adviser, not the group chat.',
         explanation: 'Group chat panic isn\'t a plan.',
       },
       {
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 4: take-home ₦1,000,000, saves ₦250,000. Savings rate, in percent?',
+        prompt: 'Review, Chapter 4: take-home $10,000, saves $2,500. Savings rate, in percent?',
         answers: ['25', '25%'],
         placeholder: 'A percent',
       },

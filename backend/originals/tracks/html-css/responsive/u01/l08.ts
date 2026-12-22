@@ -3,14 +3,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Course 2 · Chapter 1 · Lesson 8 — width vs max-width, %, why fixed widths break on phones. Card deck (text). */
 const lesson: OriginalLesson = {
   key: 'l08',
-  title: 'Too wide for Ama\'s phone',
-  summary: 'Kofi makes the cards 500px wide. On his laptop: lovely. On Ama\'s old phone: the cards hang off the edge and she has to scroll sideways. Tey explains the fix every phone needs: max-width.',
+  title: 'Too wide for Zoe\'s phone',
+  summary: 'Niko makes the cards 500px wide. On his laptop: lovely. On Zoe\'s old phone: the cards hang off the edge and she has to scroll sideways. Tey explains the fix every phone needs: max-width.',
   minutes: 11,
   outcomes: ['Explain why fixed widths break on small screens', 'Use max-width so a box shrinks on phones', 'Use % for widths that follow the screen'],
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Fixed widths don\'t bend.</strong> width: 500px means 500px, even on a phone screen that\'s only about 360px wide. The card sticks out, and the page scrolls sideways. Ama hates that.</p>',
+      html: '<p><strong>Fixed widths don\'t bend.</strong> width: 500px means 500px, even on a phone screen that\'s only about 360px wide. The card sticks out, and the page scrolls sideways. Zoe hates that.</p>',
     },
     {
       kind: 'text',
@@ -18,14 +18,14 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'A card is width: 500px. Ama\'s screen is about 360px wide. What happens?',
+      question: 'A card is width: 500px. Zoe\'s screen is about 360px wide. What happens?',
       options: ['It shrinks to fit', 'It sticks out, and the page scrolls sideways', 'It disappears'],
       answer: 1,
       explanation: 'A fixed width never shrinks. Part of the card is off the screen.',
     },
     {
       kind: 'text',
-      html: '<p><strong>max-width: the best of both.</strong> max-width: 500px means "up to 500px, but never wider than the space". On a laptop the card stops at 500px. On Ama\'s phone it shrinks to fit. One line, every screen.</p>',
+      html: '<p><strong>max-width: the best of both.</strong> max-width: 500px means "up to 500px, but never wider than the space". On a laptop the card stops at 500px. On Zoe\'s phone it shrinks to fit. One line, every screen.</p>',
     },
     {
       kind: 'tryIt',
@@ -41,11 +41,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ama scrolls sideways.',
+    scenario: 'Zoe scrolls sideways.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why does Ama have to scroll sideways?',
+        prompt: 'Why does Zoe have to scroll sideways?',
         options: [
           { text: 'Her phone is broken', why: 'Any small screen would do the same.' },
           { text: 'The padding is too small', why: 'It\'s the fixed width.' },
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Fix the cards: replace width: 500px with max-width: 500px',
-        starter: '<style>\n  article { border: 2px solid #FF9600; width: 500px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; max-width: 500px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n  article { border: 2px solid #FF9600; width: 500px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; max-width: 500px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
         hint: 'Change width to max-width.',
         checks: [
           { message: 'Up to 500px', dom: { selector: 'article', style: 'max-width', styleValue: '500px' } },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         from: 'ama',
         message: 'The pictures go off the side of my phone too!',
         options: [
-          { text: 'Buy a bigger phone.', why: 'Ama\'s phone is the test. Fix the page.' },
+          { text: 'Buy a bigger phone.', why: 'Zoe\'s phone is the test. Fix the page.' },
           { text: 'I\'ll give the images max-width: 100%, so they shrink to fit the card.' },
           { text: 'I\'ll make them 800px wide.', why: 'Even wider.' },
         ],
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the line that will make Ama scroll sideways.',
+        prompt: 'Tap the line that will make Zoe scroll sideways.',
         language: 'css',
         lines: ['img { max-width: 100%; }', 'article { width: 600px; }', 'p { max-width: 40rem; }'],
         bug: 1,
@@ -134,8 +134,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Stop the cover image from sticking out: give img a max-width of 100%',
-        starter: '<style>\n\n</style>\n<article>\n  <img src="cover-1.png" alt="Sunrise in Osu cover">\n</article>\n',
-        solution: '<style>\n  img { max-width: 100%; }\n</style>\n<article>\n  <img src="cover-1.png" alt="Sunrise in Osu cover">\n</article>\n',
+        starter: '<style>\n\n</style>\n<article>\n  <img src="cover-1.png" alt="Sunrise in Rio cover">\n</article>\n',
+        solution: '<style>\n  img { max-width: 100%; }\n</style>\n<article>\n  <img src="cover-1.png" alt="Sunrise in Rio cover">\n</article>\n',
         hint: 'img { max-width: 100%; }',
         checks: [
           { message: 'Images shrink to fit', dom: { selector: 'img', style: 'max-width', styleValue: '100%' } },

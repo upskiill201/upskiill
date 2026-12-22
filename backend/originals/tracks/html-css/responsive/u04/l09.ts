@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A gallery that counts for itself',
       caption: 'Switch the preview between phone and laptop. The number of columns changes on its own.',
-      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }\n  .gallery img { width: 100%; border-radius: 6px; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"><img src="cover-3.png" alt="Night Bus to Kumasi cover">\n  <img src="cover-1.png" alt="Accra Sunrise Mix cover"><img src="cover-2.png" alt="Harmattan Morning cover"><img src="cover-3.png" alt="Kente Code cover">\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }\n  .gallery img { width: 100%; border-radius: 6px; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"><img src="cover-3.png" alt="Night Bus to Boulder cover">\n  <img src="cover-1.png" alt="Denver Sunrise Mix cover"><img src="cover-2.png" alt="Misty Morning cover"><img src="cover-3.png" alt="Silk Code cover">\n</section>\n',
       challenge: 'Change 150px to 250px. Fewer, bigger covers per row.',
     },
     {
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Let the gallery choose its columns: grid-template-columns repeat(auto-fill, minmax(150px, 1fr))',
-        starter: '<style>\n  /* was: grid-template-columns: repeat(4, 1fr); */\n  .gallery { display: grid; gap: 8px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"></section>\n',
-        solution: '<style>\n  /* was: grid-template-columns: repeat(4, 1fr); */\n  .gallery { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"></section>\n',
+        starter: '<style>\n  /* was: grid-template-columns: repeat(4, 1fr); */\n  .gallery { display: grid; gap: 8px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"></section>\n',
+        solution: '<style>\n  /* was: grid-template-columns: repeat(4, 1fr); */\n  .gallery { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"></section>\n',
         hint: 'Add grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));',
         checks: [
           { message: 'Columns that fit the screen', dom: { selector: '.gallery', style: 'grid-template-columns' } },

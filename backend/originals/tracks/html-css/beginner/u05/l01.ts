@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The poster goes to print Friday',
-  summary: 'The organiser is printing posters for Sound Up Saturdays, with every act\'s web address on them. Kofi\'s page only exists on his phone. He has one week to make it look like his brand and put it on the internet.',
+  summary: 'The organiser is printing posters for Sound Up Saturdays, with every act\'s web address on them. Niko\'s page only exists on his phone. He has one week to make it look like his brand and put it on the internet.',
   minutes: 11,
   outcomes: ['Explain why a page needs to be published to be shared', 'Choose colours from something that already belongs to you', 'Use exact colours instead of rough names'],
   learn: [
@@ -15,10 +15,10 @@ const lesson: OriginalLesson = {
         { speaker: 'narrator', text: 'Eight weeks to uni. A message from the organiser: "Posters go to print Friday. Every act gets their web address on it. What\'s yours?"' },
         { speaker: 'kofi', text: 'My web address. My page is... a file on my phone.' },
         { speaker: 'efua', text: 'And if it\'s going on a poster, it needs to look like your album covers. Right now it\'s "midnightblue" and "orange" from a list.' },
-        { speaker: 'tey', text: 'Two jobs this week. First, exact colours that belong to Kofi\'s brand, readable by everyone. Then the big one: putting the site on the internet so anyone can open it.' },
+        { speaker: 'tey', text: 'Two jobs this week. First, exact colours that belong to Niko\'s brand, readable by everyone. Then the big one: putting the site on the internet so anyone can open it.' },
       ],
       choice: {
-        prompt: 'Where should Kofi\'s colours come from?',
+        prompt: 'Where should Niko\'s colours come from?',
         options: [
           {
             text: 'His own album art: pick the exact sunset orange, pink and night blue from his covers.',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Copy the colours from a famous DJ\'s website.',
-            outcome: 'His page now looks like someone else\'s brand. Efua notices in one second.',
+            outcome: 'His page now looks like someone else\'s brand. Emma notices in one second.',
           },
         ],
       },
@@ -39,9 +39,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'Exact colours',
-      caption: 'These codes come straight from Kofi\'s album art. Run it and compare it with "midnightblue" and "orange".',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  h1 { color: #FF9600; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Beats from Accra, made late at night.</p>\n',
-      challenge: 'Change the h1 to #F0438A, the pink from Jollof Bounce\'s cover.',
+      caption: 'These codes come straight from Niko\'s album art. Run it and compare it with "midnightblue" and "orange".',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  h1 { color: #FF9600; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Beats from Denver, made late at night.</p>\n',
+      challenge: 'Change the h1 to #F0438A, the pink from Jelly Bounce\'s cover.',
     },
     {
       kind: 'callout',
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>In this chapter:</strong> colour codes, a palette from your own art, contrast everyone can read, text sizes that respect readers, fonts, and then publishing: moving your CSS into style.css, putting your site on a free host, and sharing a real link. The climax: Mensah Beats v1.0, live on the internet.</p>',
+      html: '<p><strong>In this chapter:</strong> colour codes, a palette from your own art, contrast everyone can read, text sizes that respect readers, fonts, and then publishing: moving your CSS into style.css, putting your site on a free host, and sharing a real link. The climax: Mendes Beats v1.0, live on the internet.</p>',
     },
   ],
   apply: {
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why can\'t the organiser open Kofi\'s page yet?',
+        prompt: 'Why can\'t the organiser open Niko\'s page yet?',
         options: [
           { text: 'It has too many colours', why: 'Colours don\'t stop a page opening. It isn\'t published.' },
           { text: 'Pages can\'t be shared', why: 'They can, once they\'re published.' },
@@ -68,12 +68,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Use Kofi\'s exact orange #FF9600 for the h1',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n',
-        solution: '<style>\n  h1 { color: #FF9600; }\n</style>\n<h1>Mensah Beats</h1>\n',
+        prompt: 'Use Niko\'s exact orange #FF9600 for the h1',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n',
+        solution: '<style>\n  h1 { color: #FF9600; }\n</style>\n<h1>Mendes Beats</h1>\n',
         hint: 'h1 { color: #FF9600; }',
         checks: [
-          { message: 'The heading is Kofi\'s orange', dom: { selector: 'h1', style: 'color', styleValue: '#FF9600' } },
+          { message: 'The heading is Niko\'s orange', dom: { selector: 'h1', style: 'color', styleValue: '#FF9600' } },
         ],
       },
       {
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         from: 'kofi',
         message: 'midnightblue is close enough to my cover, isn\'t it?',
         options: [
-          { text: 'Yes, nobody can tell.', why: 'Efua can. Exact codes match exactly.' },
+          { text: 'Yes, nobody can tell.', why: 'Emma can. Exact codes match exactly.' },
           { text: 'Close, but not the same. The exact code makes the page and covers match on the poster.' },
           { text: 'Use black instead.', why: 'Use the exact night blue.' },
         ],
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
         code: 'body { background-color: #14213D; }',
         language: 'css',
         options: [
-          { text: 'The page turns Kofi\'s night blue' },
+          { text: 'The page turns Niko\'s night blue' },
           { text: 'The text turns night blue', why: 'background-color is behind the text.' },
           { text: 'Nothing, codes don\'t work in CSS', why: 'They\'re the most common way to write colours.' },
         ],
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete the rule with Kofi\'s cream text colour.',
+        prompt: 'Complete the rule with Niko\'s cream text colour.',
         language: 'css',
         template: 'body { color: [[1]]FFF6E5; }',
         blanks: [['#']],
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'By which day must Kofi\'s web address be ready for the poster? (one word)',
+        prompt: 'By which day must Niko\'s web address be ready for the poster? (one word)',
         answers: ['friday'],
         placeholder: 'A day',
       },
@@ -165,7 +165,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Pick one photo or picture that feels like you. Write down three colours you see in it: a dark one, a light one and a bright one.',
   },
-  notes: 'Opens Course 1, Chapter 5 (Colour, type and go live), per the 2026-10-20 restructure. Kofi\'s palette: night #14213D, sunset orange #FF9600, pink #F0438A, cream #FFF6E5 (Teyro-made covers).',
+  notes: 'Opens Course 1, Chapter 5 (Colour, type and go live), per the 2026-10-20 restructure. Niko\'s palette: night #14213D, sunset orange #FF9600, pink #F0438A, cream #FFF6E5 (Teyro-made covers).',
 };
 
 export default lesson;

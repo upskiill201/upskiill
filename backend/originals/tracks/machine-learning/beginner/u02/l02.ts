@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Variables, lists, if and loops',
-  summary: 'Before pandas, Tey gives Halima the four Python ideas she\'ll use every day: a named box, a list, a decision, and a loop that repeats work. Five minutes, then they\'re hers.',
+  summary: 'Before pandas, Tey gives Yasmin the four Python ideas she\'ll use every day: a named box, a list, a decision, and a loop that repeats work. Five minutes, then they\'re hers.',
   minutes: 12,
   outcomes: [
     'Store values in variables and lists',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Four ideas',
       steps: [
-        { title: '1. Variables', body: 'A name for a value.', code: 'wait_days = 21\nclinic = "Yaba"', language: 'python' },
+        { title: '1. Variables', body: 'A name for a value.', code: 'wait_days = 21\nclinic = "York"', language: 'python' },
         { title: '2. Lists', body: 'Many values, in order, in square brackets. len() counts them.', code: 'waits = [3, 21, 5, 30]\nprint(len(waits))   # 4', language: 'python' },
         { title: '3. if', body: 'Run lines only when something is true. Note the colon and the indent.', code: 'if wait_days > 14:\n    print("Long wait")', language: 'python' },
         { title: '4. for loops', body: 'Do the same thing for every item in a list.', code: 'for w in waits:\n    print(w)', language: 'python' },

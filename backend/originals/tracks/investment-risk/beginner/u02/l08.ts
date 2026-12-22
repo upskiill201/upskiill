@@ -160,7 +160,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Leverage in plain words',
-    summary: 'Leverage means using borrowed money to control a bigger amount. With 5x, ₹10,000 controls ₹50,000. A 20% fall on ₹50,000 is ₹10,000: your whole stake. Some products can lose even more than you put in.',
+    summary: 'Leverage means using borrowed money to control a bigger amount. With 5x, $100 controls $500. A 20% fall on $500 is $100: your whole stake. Some products can lose even more than you put in.',
   },
   notes: '5x leverage: 1/5 = 20% fall wipes the margin. Gold: long flat periods historically (e.g. 1980s–2000s in USD). Joel per CAST.',
 };

@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
         { tey: 'Partly. But mostly because you\'re taking a chance. A bank pays a little because it\'s very likely to pay you back. A new company pays more because it might not. The extra is payment for the chance of losing.', replies: ['So higher return means higher risk?'] },
         { tey: 'Usually, yes. Economists call that extra the risk premium. If something offered high returns with no risk, everyone would rush in, the price would rise, and the return would fall back down.', replies: ['Then how do some schemes offer 3% a month, safe?'] },
         { tey: 'Either the risk is hidden, or it\'s a scam paying old investors with new investors\' money. 3% a month is about 42% a year. Nothing safe pays that.', replies: ['What does "risk-free" actually mean?'] },
-        { tey: 'Usually: very unlikely to lose rupees, like a government bond or an insured deposit, up to its limits. Even then there\'s inflation risk. "Risk-free" means low risk of losing money, not no risk at all.', replies: ['So what do I do with this?'] },
+        { tey: 'Usually: very unlikely to lose dollars, like a government bond or an insured deposit, up to its limits. Even then there\'s inflation risk. "Risk-free" means low risk of losing money, not no risk at all.', replies: ['So what do I do with this?'] },
         { tey: 'Use it as a filter. Whenever someone offers high returns, ask: where\'s the risk? If they say "there isn\'t any", you\'ve learnt everything you need.' },
       ],
     },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each phrase to what it really means.',
         pairs: [
-          ['"Risk-free"', 'Low risk of losing rupees, not no risk'],
+          ['"Risk-free"', 'Low risk of losing dollars, not no risk'],
           ['"Guaranteed high returns"', 'Hidden risk, or a scam'],
           ['"Expected return"', 'A rough average, not a promise'],
         ],
@@ -132,9 +132,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Deposit insurance',
-    summary: 'Many countries insure bank deposits up to a limit if a bank fails. In India, DICGC insures deposits up to ₹5 lakh per depositor per bank. Check the rules where you live, and remember the limit.',
+    summary: 'Many countries insure bank deposits up to a limit if a bank fails. In India, DICGC insures deposits up to 5 lakh rupees (about $6,000) per depositor per bank. Check the rules where you live, and remember the limit.',
   },
-  notes: '1.03^12 ≈ 1.426 (≈42.6%). DICGC limit ₹5 lakh per depositor per bank since 2020 (regulator, not a product). Ponzi framing standard.',
+  notes: '1.03^12 ≈ 1.426 (≈42.6%). DICGC limit 5 lakh rupees per depositor per bank since 2020 (regulator, not a product). Ponzi framing standard.',
 };
 
 export default lesson;

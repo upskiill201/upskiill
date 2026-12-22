@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Give the credit away',
-  summary: 'Brian forwards Remi a message from Kamau: "Heard the refund project is moving. Well done, Remi." Remi did not fix one refund. Five other people did. What he does with this message will decide whether they keep helping. Tey deals the credit cards.',
+  summary: 'Brian forwards Remi a message from Berg: "Heard the refund project is moving. Well done, Remi." Remi did not fix one refund. Five other people did. What he does with this message will decide whether they keep helping. Tey deals the credit cards.',
   minutes: 11,
   outcomes: [
     'Know why credit is one of your most valuable currencies',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 1: Credit is a currency</h3><p>Remember Cohen and Bradford: recognition and visibility are position currencies. You can give them away for free, and they're worth a lot to the person receiving them.</p><h3>Card 2: Be specific</h3><p>Not \"thanks to the team\". Instead: \"Njeri found the signature delay, a third of the problem.\" Specific credit is believable, and it teaches others what good looks like.</p><h3>Card 3: Send it upwards</h3><p>The most valuable credit goes to someone's boss. A two-line note to Emeka's manager in Lagos means more than ten thank-yous to Emeka.</p>",
+      html: "<h3>Card 1: Credit is a currency</h3><p>Remember Cohen and Bradford: recognition and visibility are position currencies. You can give them away for free, and they're worth a lot to the person receiving them.</p><h3>Card 2: Be specific</h3><p>Not \"thanks to the team\". Instead: \"Irena found the signature delay, a third of the problem.\" Specific credit is believable, and it teaches others what good looks like.</p><h3>Card 3: Send it upwards</h3><p>The most valuable credit goes to someone's boss. A two-line note to Enzo's manager in Denver means more than ten thank-yous to Enzo.</p>",
     },
     {
       kind: 'text',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Kamau thanked Remi. What\'s the best thing to do?',
+      question: 'Berg thanked Remi. What\'s the best thing to do?',
       options: ['Reply naming who did what, and copy their managers', 'Say thank you and leave it', 'Forward it to the team with "we did it!"'],
       answer: 0,
       explanation: 'Specific credit, sent upwards, where it counts most.',
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kamau\'s message.',
+    scenario: 'Berg\'s message.',
     items: [
       {
         kind: 'mcq',
@@ -55,19 +55,19 @@ const lesson: OriginalLesson = {
         prompt: 'Good credit, or weak credit?',
         groups: ['Good credit', 'Weak credit'],
         items: [
-          { text: '"Njeri found a third of the problem."', group: 0 },
+          { text: '"Irena found a third of the problem."', group: 0 },
           { text: '"Thanks, team!"', group: 1 },
-          { text: 'A note to Emeka\'s manager', group: 0 },
+          { text: 'A note to Enzo\'s manager', group: 0 },
           { text: 'Saving all thanks for the final day', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'brian',
-        message: 'Kamau\'s impressed with you. Enjoy it!',
+        message: 'Berg\'s impressed with you. Enjoy it!',
         prompt: 'Remi\'s best reply?',
         options: [
-          { text: 'Thank you. Could I reply to him with who actually did what? Njeri, Wanjiku and Felix did the hard parts.' },
+          { text: 'Thank you. Could I reply to him with who actually did what? Irena, Ingrid and Felix did the hard parts.' },
           { text: 'Thanks! I\'ve worked really hard on this.', why: 'True, but five people did the fixing.' },
           { text: 'Ha, great.', why: 'A chance to send credit upwards, missed.' },
         ],
@@ -83,8 +83,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the card to the line.',
         pairs: [
-          ['Be specific', '"Njeri found the signature delay."'],
-          ['Send it upwards', 'A note to Emeka\'s manager'],
+          ['Be specific', '"Irena found the signature delay."'],
+          ['Send it upwards', 'A note to Enzo\'s manager'],
           ['Be honest about your part', '"I pulled it together."'],
         ],
       },
@@ -100,11 +100,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Remi\'s reply to Kamau. Which line hides the team?',
+        prompt: 'Remi\'s reply to Berg. Which line hides the team?',
         lines: [
           'Thank you. Eight days are already gone.',
           'It\'s been a lot of work, but I\'ve managed to pull it off.',
-          'Wanjiku\'s sample-check and Njeri\'s form did it.',
+          'Ingrid\'s sample-check and Irena\'s form did it.',
         ],
         bug: 1,
         fix: 'I pulled it together; they did the hard parts.',

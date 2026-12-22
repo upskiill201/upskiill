@@ -1,26 +1,26 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 1. Story with a choice: the phone call from Buea. */
+/** Chapter 1 · Lesson 1. Story with a choice: the phone call from Eugene. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The phone call',
-  summary: 'Miracle\'s dad calls from Buea. After 35 years of teaching, he retires next year with a small pension and almost nothing saved. "I always thought I\'d start next year." Miracle hangs up and opens her own banking app.',
+  summary: 'Miracle\'s dad calls from Eugene. After 35 years of teaching, he retires next year with a small pension and almost nothing saved. "I always thought I\'d start next year." Miracle hangs up and opens her own banking app.',
   minutes: 12,
   outcomes: [
-    'Meet Miracle, her dad and Folake',
+    'Meet Miracle, her dad and Freya',
     'See how "next year" adds up to nothing',
     'Decide the first step for your own long term',
   ],
   learn: [
     {
       kind: 'story',
-      title: 'Buea, Sunday evening',
+      title: 'Eugene, Sunday evening',
       beats: [
-        { speaker: 'narrator', text: 'Lagos, Sunday evening. Miracle, 25, team lead at Afiya, is answering client messages when her dad video-calls from Buea.' },
+        { speaker: 'narrator', text: 'Boston, Sunday evening. Miracle, 25, team lead at Afiya, is answering client messages when her dad video-calls from Eugene.' },
         { speaker: 'narrator', text: 'He\'s smiling, but she knows that smile. "My retirement date came. Next September. Thirty-five years of teaching Maths."' },
         { speaker: 'miracle', text: 'Papa, that\'s wonderful! You\'ve earned it.' },
         { speaker: 'narrator', text: '"The pension is small. And savings... I always thought I\'d start next year. Every year, next year. School fees, your mother\'s medicine, the roof. Next year."' },
-        { speaker: 'narrator', text: 'After the call, Miracle opens her banking app. Salary: ₦900,000 a month. Saved this month: ₦120,000, in an account that pays almost nothing. Workplace pension: she\'s never once looked.' },
+        { speaker: 'narrator', text: 'After the call, Miracle opens her banking app. Salary: $9,000 a month. Saved this month: $1,200, in an account that pays almost nothing. Workplace pension: she\'s never once looked.' },
         { speaker: 'miracle', text: 'I keep a list of every mistake I\'ve made once. I think I\'m about to add his.' },
         { speaker: 'tey', text: 'Long-term wealth doesn\'t come from one big decision. It comes from a few habits, started early and kept for decades. Miracle has time. Her dad\'s story is the warning. What should she do first?' },
       ],
@@ -57,13 +57,13 @@ const lesson: OriginalLesson = {
         prompt: 'Match each person to who they are.',
         pairs: [
           ['Miracle', 'Team lead at Afiya, 25'],
-          ['Dad', 'Maths teacher in Buea, retiring'],
-          ['Folake', 'Afiya\'s COO, Miracle\'s boss'],
+          ['Dad', 'Maths teacher in Eugene, retiring'],
+          ['Freya', 'Afiya\'s COO, Miracle\'s boss'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Miracle earns ₦900,000 and saves ₦120,000. What percent does she save? (Round to the nearest whole number.)',
+        prompt: 'Miracle earns $9,000 and saves $1,200. What percent does she save? (Round to the nearest whole number.)',
         answers: ['13', '13%', '13 percent'],
         placeholder: 'A percent',
       },

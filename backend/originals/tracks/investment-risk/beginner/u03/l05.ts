@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the operation',
-  summary: 'Appa\'s operation goes well. The ₹2.5 lakh was there, safe, on the day. Check what you know about pots, goals tables, tolerance, capacity and emergency funds.',
+  summary: 'Appa\'s operation goes well. The $2,500 was there, safe, on the day. Check what you know about pots, goals tables, tolerance, capacity and emergency funds.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Match money to time', 'Judge risk tolerance and capacity'],
@@ -43,8 +43,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Costs ₹40,000 a month; uneven income; six months. Emergency fund target?',
-        answers: ['240000', '2,40,000', '240,000', '₹2,40,000'],
+        prompt: 'Costs $400 a month; uneven income; six months. Emergency fund target?',
+        answers: ['2400', '2,400', '$2,400'],
         placeholder: 'A number',
       },
       {

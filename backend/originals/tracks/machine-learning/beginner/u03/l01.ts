@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"Patients like this one"',
-  summary: 'Bisi reads out a new booking: 19-day wait, no reminder, lives 4 km away. Halima answers without thinking: "Patients like that usually miss." Miracle grins. "That sentence is a machine learning model. Let\'s build it."',
+  summary: 'Beth reads out a new booking: 19-day wait, no reminder, lives 4 km away. Yasmin answers without thinking: "Patients like that usually miss." Miracle grins. "That sentence is a machine learning model. Let\'s build it."',
   minutes: 10,
   outcomes: [
     'Explain the nearest-neighbour idea in one sentence',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Instinct, written down',
       beats: [
-        { speaker: 'bisi', text: 'Kunle. Waited 19 days, no reminder, lives 4 km away. Will he come?' },
+        { speaker: 'bisi', text: 'Kenji. Waited 19 days, no reminder, lives 4 km away. Will he come?' },
         { speaker: 'halima', text: 'Patients like that usually miss. I\'ve seen it a hundred times.' },
         { speaker: 'miracle', text: 'How do you know? You compare him with patients you remember who were similar, and you go with what they did.' },
         { speaker: 'halima', text: '...yes. That\'s exactly what I do.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Past patients: their features and whether they came.', outcome: 'Right. Nearest neighbours keeps every past example, and compares each new patient with them.', best: true },
           { text: 'A rule like "wait > 14 and no reminder".', outcome: 'That was v0.1. This time the computer compares with examples instead of following a rule we wrote.' },
-          { text: 'Nothing: it guesses at random.', outcome: 'Random guessing ignores everything Halima knows. Neighbours use the examples.' },
+          { text: 'Nothing: it guesses at random.', outcome: 'Random guessing ignores everything Yasmin knows. Neighbours use the examples.' },
         ],
       },
     },
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'How far apart are Kunle (19 days) and Ireti (18 days) in wait? Print the difference with abs()',
+        prompt: 'How far apart are Kenji (19 days) and Irina (18 days) in wait? Print the difference with abs()',
         starter: 'kunle_wait = 19\nireti_wait = 18\n',
         solution: 'kunle_wait = 19\nireti_wait = 18\nprint(abs(kunle_wait - ireti_wait))\n',
         hint: 'abs() turns any difference into a positive number: abs(kunle_wait - ireti_wait)',
@@ -58,13 +58,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'More similar to Kunle (19 days, 4 km), or less?',
+        prompt: 'More similar to Kenji (19 days, 4 km), or less?',
         groups: ['Very similar', 'Not similar'],
         items: [
-          { text: 'Ireti: 18 days, 6 km', group: 0 },
+          { text: 'Irina: 18 days, 6 km', group: 0 },
           { text: 'Amina: 3 days, 2 km', group: 1 },
-          { text: 'Hauwa: 16 days, 8 km', group: 0 },
-          { text: 'Chioma: 30 days, 12 km', group: 1 },
+          { text: 'Heidi: 16 days, 8 km', group: 0 },
+          { text: 'Camila: 30 days, 12 km', group: 1 },
         ],
       },
       {
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
           'Nearest neighbours compares a new patient with past ones.',
           'It needs to know whether each past patient came.',
           'It only works if a person writes the rules first.',
-          'Halima already does this in her head.',
+          'Yasmin already does this in her head.',
         ],
         bug: 2,
         fix: 'It works from examples, with no hand-written rules.',
@@ -127,12 +127,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'bisi',
-        message: 'So the computer will do what Halima does, but for every booking?',
-        prompt: "Halima's best reply?",
+        message: 'So the computer will do what Yasmin does, but for every booking?',
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, and it remembers every past patient exactly, not just the ones I happen to recall.' },
           { text: 'No, it can only do one booking.', why: 'It can check thousands.' },
-          { text: 'It will be better than me at everything.', why: 'It\'s better at remembering. Knowing what matters is still Halima\'s job.' },
+          { text: 'It will be better than me at everything.', why: 'It\'s better at remembering. Knowing what matters is still Yasmin\'s job.' },
         ],
         answer: 0,
       },

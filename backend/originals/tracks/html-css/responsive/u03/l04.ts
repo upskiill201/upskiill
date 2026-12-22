@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Spreading along the row',
-  summary: 'The name and the links are in one row, but squashed together on the left. Efua wants the name on the far left and the links on the far right. One property decides where items sit along a row. Tap each value.',
+  summary: 'The name and the links are in one row, but squashed together on the left. Emma wants the name on the far left and the links on the far right. One property decides where items sit along a row. Tap each value.',
   minutes: 11,
   outcomes: ['Use justify-content to place items along a row', 'Push two items to opposite ends with space-between', 'Choose the right value for a layout'],
   learn: [
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Name left, links right',
       caption: 'Two items in the header, so space-between sends them to opposite ends.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  header { display: flex; justify-content: space-between; background-color: #1F2E52; padding: 0 16px; }\n  nav ul { display: flex; gap: 16px; list-style: none; padding: 0; }\n  a { color: #FF9600; }\n</style>\n<header>\n  <p><strong>Mensah Beats</strong></p>\n  <nav><ul><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li><li><a href="#book">Book me</a></li></ul></nav>\n</header>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  header { display: flex; justify-content: space-between; background-color: #1F2E52; padding: 0 16px; }\n  nav ul { display: flex; gap: 16px; list-style: none; padding: 0; }\n  a { color: #FF9600; }\n</style>\n<header>\n  <p><strong>Mendes Beats</strong></p>\n  <nav><ul><li><a href="#beats">Beats</a></li><li><a href="#gigs">Gigs</a></li><li><a href="#book">Book me</a></li></ul></nav>\n</header>\n',
       challenge: 'Try center, then flex-end. Which looks most like a real site?',
     },
     {
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Send the name and the nav to opposite ends: justify-content space-between on the header',
-        starter: '<style>\n  header { display: flex; }\n</style>\n<header>\n  <p>Mensah Beats</p>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
-        solution: '<style>\n  header { display: flex; justify-content: space-between; }\n</style>\n<header>\n  <p>Mensah Beats</p>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
+        starter: '<style>\n  header { display: flex; }\n</style>\n<header>\n  <p>Mendes Beats</p>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
+        solution: '<style>\n  header { display: flex; justify-content: space-between; }\n</style>\n<header>\n  <p>Mendes Beats</p>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n',
         hint: 'justify-content: space-between;',
         checks: [
           { message: 'Opposite ends', dom: { selector: 'header', style: 'justify-content', styleValue: 'space-between' } },

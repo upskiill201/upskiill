@@ -16,13 +16,13 @@ const lesson: OriginalLesson = {
         '<p>In 2007 the iPhone arrived with a browser that could show full websites, zoomed out to fit the screen (which is why phones still pretend to be about 980px wide without a viewport tag). It worked, but readers had to pinch and zoom to read anything.</p>' +
         '<p>In May 2010, web designer <strong>Ethan Marcotte</strong> published an article called "Responsive Web Design" in the online magazine A List Apart. His idea: one site that responds to the screen it\'s on, using three ingredients: <strong>fluid grids</strong> (widths that stretch, like fr and %), <strong>flexible images</strong> (max-width: 100%), and <strong>media queries</strong>. The name stuck, and it\'s the name of this course.</p>' +
         '<p>Phones kept growing. In late 2016, StatCounter reported that for the first time, more web pages worldwide were being opened on phones and tablets than on computers. Designing for the small screen first stopped being a nice idea and became the normal way to build.</p>' +
-        '<p>Kofi\'s visitor stats tell the same story. Most of his fans meet Mensah Beats on a phone.</p>',
+        '<p>Niko\'s visitor stats tell the same story. Most of his fans meet Mendes Beats on a phone.</p>',
     },
     {
       kind: 'tryIt',
       title: 'All three ingredients',
       caption: 'A fluid grid, a flexible image and a media query, in one small page.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  main { display: grid; gap: 16px; }\n  img { max-width: 100%; border-radius: 8px; }\n  @media (min-width: 700px) {\n    main { grid-template-columns: 1fr 2fr; }\n  }\n</style>\n<main>\n  <img src="cover-3.png" alt="Night Bus to Kumasi cover">\n  <section><h2>Night Bus to Kumasi</h2><p>Made on a 4-hour bus ride, headphones on, phone in hand.</p></section>\n</main>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  main { display: grid; gap: 16px; }\n  img { max-width: 100%; border-radius: 8px; }\n  @media (min-width: 700px) {\n    main { grid-template-columns: 1fr 2fr; }\n  }\n</style>\n<main>\n  <img src="cover-3.png" alt="Night Bus to Boulder cover">\n  <section><h2>Night Bus to Boulder</h2><p>Made on a 4-hour bus ride, headphones on, phone in hand.</p></section>\n</main>\n',
       challenge: 'Remove max-width: 100% from the image and shrink the preview. What breaks?',
     },
   ],
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add the flexible-image ingredient: img gets max-width 100%',
-        starter: '<style>\n  main { display: grid; }\n\n</style>\n<main><img src="cover-3.png" alt="Night Bus to Kumasi cover"></main>\n',
-        solution: '<style>\n  main { display: grid; }\n  img { max-width: 100%; }\n</style>\n<main><img src="cover-3.png" alt="Night Bus to Kumasi cover"></main>\n',
+        starter: '<style>\n  main { display: grid; }\n\n</style>\n<main><img src="cover-3.png" alt="Night Bus to Boulder cover"></main>\n',
+        solution: '<style>\n  main { display: grid; }\n  img { max-width: 100%; }\n</style>\n<main><img src="cover-3.png" alt="Night Bus to Boulder cover"></main>\n',
         hint: 'img { max-width: 100%; }',
         checks: [
           { message: 'Flexible images', dom: { selector: 'img', style: 'max-width', styleValue: '100%' } },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: Joel\'s bonus',
-  summary: 'Joel\'s share of the contract was ₹3 lakh, and his neighbour has a scheme. Use everything from Chapter 1 to help him. Then the WhatsApp group sends Arjun a stream of screenshots: people "earning" every month.',
+  summary: 'Joel\'s share of the contract was $3,000, and his neighbour has a scheme. Use everything from Chapter 1 to help him. Then the WhatsApp group sends Arjun a stream of screenshots: people "earning" every month.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Explain risk to someone else', 'Score an idea on the three questions'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The screenshots',
       beats: [
-        { speaker: 'joel', text: 'My neighbour\'s scheme pays 3% a month. He\'s been paid every month for a year. Should I put my ₹3 lakh in?' },
+        { speaker: 'joel', text: 'My neighbour\'s scheme pays 3% a month. He\'s been paid every month for a year. Should I put my $3,000 in?' },
         { speaker: 'arjun', text: 'Same group that added me? Let\'s use the sticky note.' },
         { speaker: 'narrator', text: 'That night, the group posts twenty screenshots. Payouts. Smiling faces. "Only 5 slots left this month!"' },
         { speaker: 'arjun', text: 'They\'re very good at showing me the money. They never show me where it comes from.' },
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter 1 challenge: Joel, 26, Kochi. ₹3,00,000 from the contract. ₹40,000 savings. Monthly costs ₹30,000. Offer: his neighbour\'s scheme, "3% a month guaranteed", 1-year lock-in.',
+    scenario: 'Chapter 1 challenge: Joel, 26, Kochi. $3,000 from the contract. $400 savings. Monthly costs $300. Offer: his neighbour\'s scheme, "3% a month guaranteed", 1-year lock-in.',
     items: [
       {
         kind: 'mcq',
@@ -47,8 +47,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If the scheme collapses and takes all ₹3,00,000, how many rupees of it does Joel have left?',
-        answers: ['0', 'zero', '₹0', 'none'],
+        prompt: 'If the scheme collapses and takes all $3,000, how many dollars of it does Joel have left?',
+        answers: ['0', 'zero', '$0', 'none'],
         placeholder: 'A number',
       },
       {
@@ -83,8 +83,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Joel\'s draft plan. Which line is the trap?',
         lines: [
-          'Keep ₹40,000 savings for emergencies.',
-          'Park the ₹3 lakh safely while I learn.',
+          'Keep $400 savings for emergencies.',
+          'Park the $3,000 safely while I learn.',
           'Join this month so I don\'t lose my slot.',
         ],
         bug: 2,
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Joel\'s savings are ₹40,000; costs are ₹30,000 a month. How many months do they cover? (Round to one decimal.)',
+        prompt: 'Joel\'s savings are $400; costs are $300 a month. How many months do they cover? (Round to one decimal.)',
         answers: ['1.3', '1.33', '1.3 months'],
         placeholder: 'A number',
       },
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Missing the scheme', why: 'That\'s FOMO talking.' },
           { text: 'Not having enough safe money for emergencies' },
-          { text: 'Inflation on ₹40,000 this month', why: 'Emergencies matter more right now.' },
+          { text: 'Inflation on $400 this month', why: 'Emergencies matter more right now.' },
         ],
         answer: 1,
       },

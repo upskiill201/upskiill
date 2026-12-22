@@ -11,10 +11,10 @@ import u09 from './machine-learning/beginner/u09';
 import u10 from './machine-learning/beginner/u10';
 
 /**
- * Machine Learning for Beginners — storyline "Halima's Empty Chairs".
+ * Machine Learning for Beginners — storyline "Yasmin's Empty Chairs".
  * Outline: docs/originals/machine-learning-for-beginners-outline.md (approved 2026-10-18).
  *
- * Halima (a former nurse, now on Afiya's Clinic Success team in Lagos) builds a
+ * Yasmin (a former nurse, now on Afiya's Clinic Success team in Boston) builds a
  * no-show predictor for Afiya's clinics; Miracle mentors her. Each chapter
  * improves the same model, and the map marker is its version. Lessons run real
  * Python in the browser on made-up practice data (appointments.csv in
@@ -31,11 +31,11 @@ const track: OriginalTrackDef = {
       level: 1,
       slug: 'machine-learning-for-beginners',
       title: 'Machine Learning for Beginners',
-      subtitle: "Halima's Empty Chairs: build a model that predicts missed clinic appointments",
+      subtitle: "Yasmin's Empty Chairs: build a model that predicts missed clinic appointments",
       shortDescription:
         'Learn machine learning by building one real model, step by step: 10-minute lessons, real Python in your browser, no maths degree and nothing to install.',
       description:
-        "About 1 in 5 appointments at Afiya's clinics ends with an empty chair: a nurse waiting, a patient who didn't get care. Folake, the COO, says \"AI will fix it.\" Halima, a former nurse who has just joined the team, knows why patients miss, but she has never heard of machine learning. Follow her from three rules on a sticky note to a model the clinics trust. You'll learn what machine learning really is, prepare real (practice) data, build a predictor from scratch, then train and fairly test models with scikit-learn, the tool professionals use. You'll also learn the honest parts most courses skip: baselines, leaks, overfitting and fairness. Ten minutes a lesson, made for your phone, ready on the bus.",
+        "About 1 in 5 appointments at Afiya's clinics ends with an empty chair: a nurse waiting, a patient who didn't get care. Freya, the COO, says \"AI will fix it.\" Yasmin, a former nurse who has just joined the team, knows why patients miss, but she has never heard of machine learning. Follow her from three rules on a sticky note to a model the clinics trust. You'll learn what machine learning really is, prepare real (practice) data, build a predictor from scratch, then train and fairly test models with scikit-learn, the tool professionals use. You'll also learn the honest parts most courses skip: baselines, leaks, overfitting and fairness. Ten minutes a lesson, made for your phone, ready on the bus.",
       startingPoint:
         "Curious beginners. A little Python helps, but Chapter 2 teaches what you need. No maths beyond percentages, nothing to install: the code runs in your browser.",
       endOutcome:

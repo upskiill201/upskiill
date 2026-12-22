@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 1. Story: Wanjiku says no. Understanding the other person's world before arguing. */
+/** Chapter 2 · Lesson 1. Story: Ingrid says no. Understanding the other person's world before arguing. */
 const lesson: OriginalLesson = {
   key: 'l01',
-  title: 'Wanjiku says no',
-  summary: 'Week 2, Tuesday. Remi shows Wanjiku the three delays. Eight of the 21 days are in her approval queue. She reads it, takes off her glasses and says: "No. I can\'t approve refunds faster. If audit finds one mistake, it\'s my name."',
+  title: 'Ingrid says no',
+  summary: 'Week 2, Tuesday. Remi shows Ingrid the three delays. Eight of the 21 days are in her approval queue. She reads it, takes off her glasses and says: "No. I can\'t approve refunds faster. If audit finds one mistake, it\'s my name."',
   minutes: 11,
   outcomes: [
     'See why "no" usually protects something important',
@@ -17,21 +17,21 @@ const lesson: OriginalLesson = {
       title: 'Week 2, Tuesday, 2:30 p.m., Finance',
       beats: [
         { speaker: 'remi', text: 'So eight of the 21 days are the approval queue. If we could approve faster...' },
-        { speaker: 'wanjiku', text: '(glasses off) No. Every refund over KSh 5,000 gets checked by hand. Last year audit found two wrong refunds. It was my name in the report. Not yours. Not Brian\'s. Mine.' },
-        { speaker: 'narrator', text: 'Remi has the numbers. He could argue: 8 days is too long, Mama Mboga is leaving, the CEO wants it. All true. He can feel the argument loading in his mouth.' },
-        { speaker: 'narrator', text: 'Wanjiku is waiting to see which Remi she\'s dealing with.' },
+        { speaker: 'wanjiku', text: '(glasses off) No. Every refund over $50 gets checked by hand. Last year audit found two wrong refunds. It was my name in the report. Not yours. Not Brian\'s. Mine.' },
+        { speaker: 'narrator', text: 'Remi has the numbers. He could argue: 8 days is too long, Green Corner is leaving, the CEO wants it. All true. He can feel the argument loading in his mouth.' },
+        { speaker: 'narrator', text: 'Ingrid is waiting to see which Remi she\'s dealing with.' },
       ],
       choice: {
         prompt: 'What should Remi say?',
         options: [
           {
             text: '"That sounds like it was a horrible week. What would a faster process need, so audit stays happy?"',
-            outcome: 'Wanjiku puts her glasses back on. "Honestly? Most refunds are tiny. If I could check a sample instead of every one, I\'d have time for the big ones." Remi writes it down.',
+            outcome: 'Ingrid puts her glasses back on. "Honestly? Most refunds are tiny. If I could check a sample instead of every one, I\'d have time for the big ones." Remi writes it down.',
             best: true,
           },
           {
             text: '"But the CEO wants refunds under five days."',
-            outcome: 'Wanjiku: "Then the CEO can sign the audit report." The meeting ends in four minutes.',
+            outcome: 'Ingrid: "Then the CEO can sign the audit report." The meeting ends in four minutes.',
           },
           {
             text: '"Okay, sorry. Forget it."',
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<p>Wanjiku's \"no\" isn't stubbornness. It's protecting something real: her name, her job, the company's accounts. People rarely help because <em>you</em> need something. They help when it also works for <em>them</em>. <strong>This chapter:</strong> what people value, how to ask for help, giving first, finding interests behind positions, and influencing people far away. The goal: find what's in it for them.</p>",
+      html: "<p>Ingrid's \"no\" isn't stubbornness. It's protecting something real: her name, her job, the company's accounts. People rarely help because <em>you</em> need something. They help when it also works for <em>them</em>. <strong>This chapter:</strong> what people value, how to ask for help, giving first, finding interests behind positions, and influencing people far away. The goal: find what's in it for them.</p>",
     },
   ],
   apply: {
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What is Wanjiku\'s "no" protecting?',
+        prompt: 'What is Ingrid\'s "no" protecting?',
         options: [
           { text: 'Her power over Remi', why: 'She doesn\'t care about power. She cares about audit.' },
           { text: 'Her name in the audit report, and the accounts' },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What was Wanjiku\'s idea?',
+        prompt: 'What was Ingrid\'s idea?',
         options: [
           { text: 'Check a sample of small refunds, and keep hand-checking the big ones' },
           { text: 'Approve everything without checking', why: 'She\'d never.' },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Remi\'s notes after the meeting. Which line misreads Wanjiku?',
+        prompt: 'Remi\'s notes after the meeting. Which line misreads Ingrid?',
         lines: [
           'Her worry: audit, her name on the report.',
           'She doesn\'t care about customers.',
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
     title: 'The reason behind the no',
     summary: 'Next time someone says no, ask one question before you argue: "What would need to be true for this to work for you?"',
   },
-  notes: 'Story setup. Understanding the other party\'s concerns before persuading: Cohen & Bradford (understand their world), Fisher & Ury (interests). Fictional figures (KSh 5,000 threshold, audit history).',
+  notes: 'Story setup. Understanding the other party\'s concerns before persuading: Cohen & Bradford (understand their world), Fisher & Ury (interests). Fictional figures ($50 threshold, audit history).',
 };
 
 export default lesson;

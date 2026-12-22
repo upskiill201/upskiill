@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'The upload',
-  summary: 'Eight o\'clock, backstage. The show starts at nine. Kofi uploads v2.0 with Miracle watching. Five steps, the same ones you\'ll use every time you launch.',
+  summary: 'Eight o\'clock, backstage. The show starts at nine. Niko uploads v2.0 with Miracle watching. Five steps, the same ones you\'ll use every time you launch.',
   minutes: 12,
   outcomes: ['Upload a new version safely', 'Do a quick "smoke test" on the live site', 'Know when it\'s safe to announce'],
   learn: [
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Kofi\'s smoke test',
+      title: 'Niko\'s smoke test',
       caption: 'A checklist page for launch night. Every item is quick to check on the live site.',
       code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.8; padding: 16px; }\n  h1 { color: #FF9600; }\n</style>\n<h1>Smoke test: v2.0</h1>\n<ul>\n  <li>Home page loads on the live address</li>\n  <li>All three covers show</li>\n  <li>Every nav link works</li>\n  <li>The booking form reaches the thanks page</li>\n  <li>Looks right on a small phone</li>\n</ul>\n',
       challenge: 'Add one more quick check you\'d do on the live site.',
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Kofi uploaded the images loose, not inside covers/. What happens to this image?',
+        prompt: 'Niko uploaded the images loose, not inside covers/. What happens to this image?',
         code: '<img src="covers/rain-on-zinc.webp" alt="Rain on Zinc cover">',
         language: 'html',
         options: [

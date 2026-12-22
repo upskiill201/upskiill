@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: '"Sales save you money"',
-  summary: 'Yaw: "I saved GH₵600 at the sale!" Kofi: "How much did you spend?" "...GH₵900." Five myths about sales and savings, tested.',
+  summary: 'Max: "I saved $600 at the sale!" Niko: "How much did you spend?" "...$900." Five myths about sales and savings, tested.',
   minutes: 10,
   outcomes: [
     'Tell "saving" from "spending less than the anchor"',
@@ -23,10 +23,10 @@ const lesson: OriginalLesson = {
         {
           text: 'A sale on something you already planned to buy can genuinely save money.',
           isFact: true,
-          explain: 'Fact. If it\'s on your list and the price is really lower than usual, that\'s a real saving. Kofi will use exactly this on Black Friday.',
+          explain: 'Fact. If it\'s on your list and the price is really lower than usual, that\'s a real saving. Niko will use exactly this on Black Friday.',
         },
         {
-          text: 'The "you saved GH₵600" on a receipt is money in your pocket.',
+          text: 'The "you saved $600" on a receipt is money in your pocket.',
           isFact: false,
           explain: 'Myth. That number is the difference from the anchor price. The money in your pocket went down by what you spent.',
         },
@@ -44,11 +44,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'story',
-      title: 'Yaw\'s maths',
+      title: 'Max\'s maths',
       beats: [
-        { speaker: 'yaw', text: 'I saved GH₵600 at the sale! It\'s on the receipt!' },
+        { speaker: 'yaw', text: 'I saved $600 at the sale! It\'s on the receipt!' },
         { speaker: 'kofi', text: 'How much did you spend?' },
-        { speaker: 'yaw', text: '...GH₵900.' },
+        { speaker: 'yaw', text: '...$900.' },
         { speaker: 'kofi', text: 'And how much did you plan to spend when you walked in?' },
         { speaker: 'yaw', text: 'I walked in for socks.' },
       ],
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Yaw\'s sale.',
+    scenario: 'Max\'s sale.',
     items: [
       {
         kind: 'sortGroups',
@@ -75,15 +75,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Yaw walked in for socks (GH₵30) and spent GH₵900. How much more than planned did he spend?',
-        answers: ['870', 'GH₵870', '870 cedis'],
+        prompt: 'Max walked in for socks ($30) and spent $900. How much more than planned did he spend?',
+        answers: ['870', '$870'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'What does "you saved GH₵600" on a receipt really measure?',
+        prompt: 'What does "you saved $600" on a receipt really measure?',
         options: [
-          { text: 'Money added to your account', why: 'Your account went down by GH₵900.' },
+          { text: 'Money added to your account', why: 'Your account went down by $900.' },
           { text: 'The difference from the anchor price, not money in your pocket' },
           { text: 'A refund', why: 'It\'s just a comparison.' },
         ],
@@ -92,12 +92,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'But the receipt says I saved GH₵600!',
-        prompt: 'Kofi\'s best reply?',
+        message: 'But the receipt says I saved $600!',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'Nice saving!', why: 'He spent GH₵900.' },
+          { text: 'Nice saving!', why: 'He spent $900.' },
           { text: 'Receipts lie.', why: 'The number is real; it just doesn\'t mean what it suggests.' },
-          { text: 'Your account says you spent GH₵900. If you only needed socks, you saved nothing and spent GH₵870 extra.' },
+          { text: 'Your account says you spent $900. If you only needed socks, you saved nothing and spent $870 extra.' },
         ],
         answer: 2,
       },
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'When is a sale genuinely good for Kofi?',
+        prompt: 'When is a sale genuinely good for Niko?',
         options: [
           { text: 'Whenever there\'s a big percentage off', why: 'Only if it\'s planned.' },
           { text: 'When it\'s on his list and the price is really lower than usual' },
@@ -141,8 +141,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A planned charger: usually GH₵80, on sale for GH₵64. How much is genuinely saved?',
-        answers: ['16', 'GH₵16', '16 cedis'],
+        prompt: 'A planned charger: usually $80, on sale for $64. How much is genuinely saved?',
+        answers: ['16', '$16'],
         placeholder: 'A number',
       },
       {
@@ -158,7 +158,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'The receipt trick',
-    summary: 'Some shops print "You saved GH₵X today!" in big letters at the bottom of receipts. It\'s a nice feeling, and it\'s designed to make you come back. Your bank balance is the only "saved" number that counts.',
+    summary: 'Some shops print "You saved $X today!" in big letters at the bottom of receipts. It\'s a nice feeling, and it\'s designed to make you come back. Your bank balance is the only "saved" number that counts.',
   },
   notes: 'Discounts and unplanned purchases: well documented in retail research (e.g. Inman, Winer & Ferraro 2009 on unplanned buying); stated qualitatively. Fictional prices.',
 };

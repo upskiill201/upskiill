@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
           replies: ['What can\'t David reach?'],
         },
         {
-          tey: 'Anything that only looks pressable. Kofi\'s "Listen" box is a styled span, not a link or a button. The keyboard skips it completely. Real a and button elements can be reached and used for free.',
+          tey: 'Anything that only looks pressable. Niko\'s "Listen" box is a styled span, not a link or a button. The keyboard skips it completely. Real a and button elements can be reached and used for free.',
           replies: ['What order does Tab go in?'],
         },
         {
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Go to the gigs section', group: 0 },
           { text: 'Send the booking form', group: 1 },
-          { text: 'Open Kofi\'s Instagram', group: 0 },
+          { text: 'Open Niko\'s Instagram', group: 0 },
           { text: 'Tick the news box', group: 1 },
         ],
       },

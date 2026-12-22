@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'The snippet that took over',
-  summary: 'Clinton found a "free gorgeous button CSS" snippet online and pasted it into Kofi\'s style.css. Now every link on the site is purple, and nothing Kofi writes can change it. Choose what to do.',
+  summary: 'Clinton found a "free gorgeous button CSS" snippet online and pasted it into Niko\'s style.css. Now every link on the site is purple, and nothing Niko writes can change it. Choose what to do.',
   minutes: 11,
   outcomes: ['Recognise CSS that overrides everything with !important and broad selectors', 'Debug which rule is winning', 'Clean up pasted code instead of fighting it'],
   learn: [
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
         { speaker: 'miracle', text: 'Pasted CSS doesn\'t just add things. It competes with everything you\'ve already written.' },
       ],
       choice: {
-        prompt: 'What should Kofi do?',
+        prompt: 'What should Niko do?',
         options: [
           {
             text: 'Read the snippet, find the !important rules on broad selectors like a, and delete the parts he doesn\'t need.',
@@ -39,9 +39,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'tryIt',
       title: 'The takeover',
-      caption: 'The pasted a rule uses !important, so it beats Kofi\'s class even though the class is more specific.',
+      caption: 'The pasted a rule uses !important, so it beats Niko\'s class even though the class is more specific.',
       code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .play-button { display: inline-block; padding: 12px 16px; background-color: #FF9600; color: #14213D; }\n  /* pasted snippet */\n  a { color: purple !important; background-color: lavender !important; }\n</style>\n<p><a class="play-button" href="#play">Play</a></p>\n',
-      challenge: 'Delete the pasted line. Kofi\'s orange button comes back.',
+      challenge: 'Delete the pasted line. Niko\'s orange button comes back.',
     },
     {
       kind: 'callout',

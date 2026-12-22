@@ -20,7 +20,7 @@ const unit: OriginalUnit = {
   key: 'u04',
   title: 'When it stalls',
   marker: 'Week 5',
-  story: 'Refunds are down to 11 days. Then IT freezes all changes, the Lagos fix slips twice, and the people helping Remi start to run out of energy.',
+  story: 'Refunds are down to 11 days. Then IT freezes all changes, the Denver fix slips twice, and Remi\'s helpers start to run out of energy.',
   goal: 'Keep it moving through the stall, without burning bridges or burning people out.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

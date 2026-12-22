@@ -15,15 +15,15 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Miracle\'s 40-year map v3',
-      text: 'NEXT MONTH: Current account. Bills and spending. Inflation: barely matters. EMERGENCY (3 to 6 months): ₦1,440,000, safe savings, reachable in a day. Inflation: matters a little; safety first. HOME DEPOSIT (5 years): new pot, ₦40,000 a month, steadier options. LONG TERM (30+ years): Pension, 18% plus ₦50,000 extra. Long-term pot ₦130,000 a month, moving from basic savings into a spread-out, long-term plan she understands, low fees, regulated provider. RULES: no tips, no "guaranteed" offers, monthly amounts, no panic in bad years. DEBT: staff loan only, interest-free. NET WORTH: ₦4,300,000.',
+      text: 'NEXT MONTH: Current account. Bills and spending. Inflation: barely matters. EMERGENCY (3 to 6 months): $14,400, safe savings, reachable in a day. Inflation: matters a little; safety first. HOME DEPOSIT (5 years): new pot, $400 a month, steadier options. LONG TERM (30+ years): Pension, 18% plus $500 extra. Long-term pot $1,300 a month, moving from basic savings into a spread-out, long-term plan she understands, low fees, regulated provider. RULES: no tips, no "guaranteed" offers, monthly amounts, no panic in bad years. DEBT: staff loan only, interest-free. NET WORTH: $43,000.',
       hotspots: [
         { phrase: 'NEXT MONTH: Current account.', note: 'Money for the next few weeks. Inflation hardly matters over a month.' },
         { phrase: 'reachable in a day', note: 'The emergency fund\'s job is safety, not growth. It protects the long-term pots.' },
         { phrase: 'HOME DEPOSIT (5 years)', note: 'Medium-term: some growth, less bumpiness, because she\'ll need it in five years.' },
         { phrase: 'moving from basic savings into a spread-out, long-term plan she understands', note: 'Thirty-year money needs a real return above zero. After learning the basics, she spreads it out.' },
         { phrase: 'low fees, regulated provider', note: 'Fees compound against you; regulation protects against scams.' },
-        { phrase: 'no panic in bad years', note: 'The hardest rule, and the one Folake says mattered most.' },
-        { phrase: 'NET WORTH: ₦4,300,000', note: 'Another quarter of automatic saving. Up from ₦2,250,000 two quarters ago.' },
+        { phrase: 'no panic in bad years', note: 'The hardest rule, and the one Freya says mattered most.' },
+        { phrase: 'NET WORTH: $43,000', note: 'Another quarter of automatic saving. Up from $22,500 two quarters ago.' },
       ],
     },
     {
@@ -68,15 +68,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Home deposit: ₦40,000 a month for 5 years. How much put in?',
-        answers: ['2400000', '2,400,000', '₦2,400,000', '₦2400000'],
+        prompt: 'Home deposit: $400 a month for 5 years. How much put in?',
+        answers: ['24000', '24,000', '$24,000', '$24000'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'miracle',
         message: 'The long-term pot will go down some years. Should I check it every day?',
-        prompt: 'Folake\'s best reply?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'Please don\'t. Check it quarterly with your map. Daily checking makes people panic.' },
           { text: 'Yes, hourly.', why: 'That leads to panic decisions.' },
@@ -105,13 +105,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Net worth went from ₦2,250,000 to ₦4,300,000. How much did it grow?',
-        answers: ['2050000', '2,050,000', '₦2,050,000', '₦2050000'],
+        prompt: 'Net worth went from $22,500 to $43,000. How much did it grow?',
+        answers: ['20500', '20,500', '$20,500', '$20500'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Which rule did Folake say mattered most?',
+        prompt: 'Which rule did Freya say mattered most?',
         options: [
           { text: 'Check daily', why: 'The opposite.' },
           { text: 'No panic in bad years' },

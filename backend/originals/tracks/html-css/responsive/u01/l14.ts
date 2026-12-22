@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Find the invisible box',
-  summary: 'There\'s a strange gap under the last card, and Kofi can\'t tell which box it belongs to. Miracle shares her screen: "Never guess. Make the boxes show themselves." Four steps.',
+  summary: 'There\'s a strange gap under the last card, and Niko can\'t tell which box it belongs to. Miracle shares her screen: "Never guess. Make the boxes show themselves." Four steps.',
   minutes: 12,
   outcomes: ['Show every box\'s edge with a temporary outline', 'Open the browser\'s inspector on a computer', 'Read the box diagram to find padding and margin'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Make the boxes show themselves',
       caption: 'The outline shows every box. Can you spot which one owns the big gap?',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; padding: 16px; margin-bottom: 16px; }\n  footer { margin-top: 64px; }\n  * { outline: 1px solid red; }\n</style>\n<article><h2>Night Bus to Kumasi</h2></article>\n<footer><small>Mensah Beats v1.0</small></footer>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; padding: 16px; margin-bottom: 16px; }\n  footer { margin-top: 64px; }\n  * { outline: 1px solid red; }\n</style>\n<article><h2>Night Bus to Boulder</h2></article>\n<footer><small>Mendes Beats v1.0</small></footer>\n',
       challenge: 'Found it? Change footer\'s margin-top to 16px, then delete the outline line.',
     },
     {
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Show every box: add a temporary 1px solid red outline to every element',
-        starter: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; }\n\n</style>\n<article><h2>Night Bus to Kumasi</h2></article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; }\n  * { outline: 1px solid red; }\n</style>\n<article><h2>Night Bus to Kumasi</h2></article>\n',
+        starter: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; }\n\n</style>\n<article><h2>Night Bus to Boulder</h2></article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; }\n  * { outline: 1px solid red; }\n</style>\n<article><h2>Night Bus to Boulder</h2></article>\n',
         hint: '* { outline: 1px solid red; }',
         checks: [
           { message: 'The heading is outlined', dom: { selector: 'h2', style: 'outline', styleValue: '1px solid red' } },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the line Kofi forgot to delete before publishing.',
+        prompt: 'Tap the line Niko forgot to delete before publishing.',
         language: 'css',
         lines: ['article { padding: 16px; }', 'footer { margin-top: 16px; }', '* { outline: 1px solid red; }'],
         bug: 2,

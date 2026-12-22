@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Every moving part, explained',
-  summary: 'Before v1.7 goes live, Miracle asks Kofi to justify every moving thing on the site. If he can\'t say what it\'s for, it goes. Tap each part.',
+  summary: 'Before v1.7 goes live, Miracle asks Niko to justify every moving thing on the site. If he can\'t say what it\'s for, it goes. Tap each part.',
   minutes: 11,
   outcomes: ['Read a complete motion stylesheet', 'Say what each piece of motion is for', 'Spot motion that should be removed'],
   learn: [
@@ -23,9 +23,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Mensah Beats v1.7 motion',
+      title: 'Mendes Beats v1.7 motion',
       caption: 'The countdown nudges twice; cards and the Play button react to pointer, keyboard and press.',
-      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .countdown { background-color: #FFC83D; color: #14213D; text-align: center; padding: 12px; font-weight: bold; animation: nudge 1.5s ease-in-out 2; }\n  @keyframes nudge { 50% { transform: scale(1.03); } }\n  main { padding: 16px; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }\n  .card { display: block; color: #FFF6E5; background-color: #1F2E52; border-radius: 12px; padding: 8px; }\n  .card img { width: 100%; height: auto; border-radius: 8px; }\n  .play-button { display: inline-block; margin-top: 16px; padding: 12px 20px; background-color: #FF9600; color: #14213D; border-radius: 8px; }\n  .play-button, .card { transition: transform 200ms ease-out, background-color 200ms ease-out; }\n  .play-button:hover, .play-button:focus-visible { background-color: #FFC83D; }\n  .card:hover, .card:focus-visible { transform: translateY(-4px); }\n  .play-button:active, .card:active { transform: scale(0.97); }\n  :focus-visible { outline: 3px solid #FFC83D; outline-offset: 3px; }\n  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }\n</style>\n<p class="countdown">3 days to the end-of-year show: Sat 20 Dec</p>\n<main>\n  <section class="gallery">\n    <a class="card" href="#rain"><img src="cover-1.png" alt="" width="400" height="400">Rain on Zinc</a>\n    <a class="card" href="#jollof"><img src="cover-2.png" alt="" width="400" height="400">Jollof Bounce</a>\n  </section>\n  <a class="play-button" href="#play">Play Rain on Zinc</a>\n</main>\n',
+      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .countdown { background-color: #FFC83D; color: #14213D; text-align: center; padding: 12px; font-weight: bold; animation: nudge 1.5s ease-in-out 2; }\n  @keyframes nudge { 50% { transform: scale(1.03); } }\n  main { padding: 16px; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }\n  .card { display: block; color: #FFF6E5; background-color: #1F2E52; border-radius: 12px; padding: 8px; }\n  .card img { width: 100%; height: auto; border-radius: 8px; }\n  .play-button { display: inline-block; margin-top: 16px; padding: 12px 20px; background-color: #FF9600; color: #14213D; border-radius: 8px; }\n  .play-button, .card { transition: transform 200ms ease-out, background-color 200ms ease-out; }\n  .play-button:hover, .play-button:focus-visible { background-color: #FFC83D; }\n  .card:hover, .card:focus-visible { transform: translateY(-4px); }\n  .play-button:active, .card:active { transform: scale(0.97); }\n  :focus-visible { outline: 3px solid #FFC83D; outline-offset: 3px; }\n  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }\n</style>\n<p class="countdown">3 days to the end-of-year show: Sat 20 Dec</p>\n<main>\n  <section class="gallery">\n    <a class="card" href="#rain"><img src="cover-1.png" alt="" width="400" height="400">Rain on Zinc</a>\n    <a class="card" href="#jelly"><img src="cover-2.png" alt="" width="400" height="400">Jelly Bounce</a>\n  </section>\n  <a class="play-button" href="#play">Play Rain on Zinc</a>\n</main>\n',
       challenge: 'Tab through the whole page. Can you always see where you are?',
     },
     {
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats adds the motion? (e.g. v1.6)',
+        prompt: 'What version of Mendes Beats adds the motion? (e.g. v1.6)',
         answers: ['v1.7', '1.7'],
         placeholder: 'A version',
       },

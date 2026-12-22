@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Can everyone read it?',
-  summary: 'Kofi tries a pink "Book me" button with white text. It looks great on his laptop indoors. Then Ama reads it on her old phone in the sun, and she can\'t. Tey explains contrast, and how to check it in ten seconds.',
+  summary: 'Niko tries a pink "Book me" button with white text. It looks great on his laptop indoors. Then Zoe reads it on her old phone in the sun, and she can\'t. Tey explains contrast, and how to check it in ten seconds.',
   minutes: 11,
   outcomes: ['Explain what colour contrast is', 'Check a colour pair with a contrast checker', 'Fix a pair that\'s too faint'],
   learn: [
@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
           replies: ['What\'s a good number?'],
         },
         {
-          tey: 'The web\'s accessibility guidelines ask for at least 4.5 to 1 for normal text, and 3 to 1 for big text. White on Kofi\'s orange is only about 2.2 to 1: too faint. Orange on his night blue is over 7 to 1: great.',
+          tey: 'The web\'s accessibility guidelines ask for at least 4.5 to 1 for normal text, and 3 to 1 for big text. White on Niko\'s orange is only about 2.2 to 1: too faint. Orange on his night blue is over 7 to 1: great.',
           replies: ['How do I check?'],
         },
         {
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Ama can\'t read the button.',
+    scenario: 'Zoe can\'t read the button.',
     items: [
       {
         kind: 'mcq',
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Fix the Book me button: keep the orange background, but make the text Kofi\'s night blue #14213D',
+        prompt: 'Fix the Book me button: keep the orange background, but make the text Niko\'s night blue #14213D',
         starter: '<style>\n  p { background-color: #FF9600; color: white; }\n</style>\n<p>Book me</p>\n',
         solution: '<style>\n  p { background-color: #FF9600; color: #14213D; }\n</style>\n<p>Book me</p>\n',
         hint: 'Change color: white; to color: #14213D;',
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         from: 'kofi',
         message: 'It looks fine on MY screen though.',
         options: [
-          { text: 'Then it\'s fine.', why: 'Ama couldn\'t read it. Check the ratio.' },
+          { text: 'Then it\'s fine.', why: 'Zoe couldn\'t read it. Check the ratio.' },
           { text: 'Make it smaller.', why: 'Smaller text needs more contrast, not less.' },
           { text: 'Fans read it in sunlight, on old phones, with tired eyes. The checker tells me what works for everyone.' },
         ],
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
         prompt: 'Who does good contrast help?',
         options: [
           { text: 'Only people with perfect eyesight', why: 'It helps everyone, most of all those who struggle.' },
-          { text: 'Nobody, it\'s just a rule', why: 'Ama is proof it helps.' },
+          { text: 'Nobody, it\'s just a rule', why: 'Zoe is proof it helps.' },
           { text: 'Everyone, especially people with low vision, older screens or bright sunlight' },
         ],
         answer: 2,

@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u03',
   title: 'Lining things up',
   marker: '5 weeks to uni',
-  story: 'Visitors on laptops see a tall stack: name, link, link, link. Efua wants one neat row, like a real music site.',
+  story: 'Visitors on laptops see a tall stack: name, link, link, link. Emma wants one neat row, like a real music site.',
   goal: 'Line things up with Flexbox: rows, columns, centring, wrapping, sharing space and a proper navigation bar.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Hide it on phones?',
-  summary: 'The phone page is long: header, twelve covers, the gig table, the About section. Clinton has an idea: "Just hide the gigs and About on phones with display: none. Shorter page!" Choose what Kofi does.',
+  summary: 'The phone page is long: header, twelve covers, the gig table, the About section. Clinton has an idea: "Just hide the gigs and About on phones with display: none. Shorter page!" Choose what Niko does.',
   minutes: 11,
   outcomes: ['Explain what display: none does', 'Explain why hiding content from phone users is a bad trade', 'Make a long phone page easier to get around instead'],
   learn: [
@@ -12,13 +12,13 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'A very long page',
       beats: [
-        { speaker: 'narrator', text: 'On Ama\'s phone, the page goes on and on. Covers, then gigs, then About, then the booking email.' },
+        { speaker: 'narrator', text: 'On Zoe\'s phone, the page goes on and on. Covers, then gigs, then About, then the booking email.' },
         { speaker: 'clinton', text: 'Easy. @media (max-width: 699px) { .gigs, .about { display: none; } }. Gone.' },
         { speaker: 'efua', text: 'Gone for most of his visitors, you mean.' },
-        { speaker: 'tey', text: 'What do people on phones actually want from Mensah Beats?' },
+        { speaker: 'tey', text: 'What do people on phones actually want from Mendes Beats?' },
       ],
       choice: {
-        prompt: 'How should Kofi handle the long phone page?',
+        prompt: 'How should Niko handle the long phone page?',
         options: [
           {
             text: 'Keep everything, and add jump links at the top: Beats, Gigs, Book me, so phone users can skip straight there.',

@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Course 3 · Chapter 3 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4 (accessibility, main, landmarks, headings, announcements). */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Kwesi finds the gigs',
-  summary: 'Kwesi tries the new page. "Navigation. Main. Heading level 2, Gigs." He jumps straight there in two seconds and replies: "Now THAT I can use." Quick checkpoint.',
+  title: 'Checkpoint: Kevin finds the gigs',
+  summary: 'Kevin tries the new page. "Navigation. Main. Heading level 2, Gigs." He jumps straight there in two seconds and replies: "Now THAT I can use." Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Build a page skeleton from landmarks', 'Write a clean heading outline', 'Predict what a screen reader announces'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Two seconds',
       beats: [
-        { speaker: 'narrator', text: 'Kwesi asks his screen reader for headings, hears "Gigs, heading level 2", and jumps there. Two seconds.' },
+        { speaker: 'narrator', text: 'Kevin asks his screen reader for headings, hears "Gigs, heading level 2", and jumps there. Two seconds.' },
         { speaker: 'kofi', text: 'Nothing on the screen changed. It just makes sense now.' },
         { speaker: 'tey', text: 'Structure is invisible until you need it. Check it.' },
       ],
@@ -24,13 +24,13 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Build the skeleton: a header with a nav inside, then a main with an h1 "Mensah Beats", then a footer',
+        prompt: 'Build the skeleton: a header with a nav inside, then a main with an h1 "Mendes Beats", then a footer',
         starter: '\n',
-        solution: '<header>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n<main>\n  <h1>Mensah Beats</h1>\n</main>\n<footer><small>v1.8</small></footer>\n',
+        solution: '<header>\n  <nav><a href="#gigs">Gigs</a></nav>\n</header>\n<main>\n  <h1>Mendes Beats</h1>\n</main>\n<footer><small>v1.8</small></footer>\n',
         hint: '<header><nav>...</nav></header> <main><h1>...</h1></main> <footer>...</footer>',
         checks: [
           { message: 'A nav inside the header', dom: { selector: 'header nav', count: 1 } },
-          { message: 'One main with the h1', dom: { selector: 'main h1', text: 'Mensah Beats' } },
+          { message: 'One main with the h1', dom: { selector: 'main h1', text: 'Mendes Beats' } },
           { message: 'A footer', dom: { selector: 'footer', count: 1 } },
         ],
       },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What\'s wrong with this outline?',
-        code: '<h1>Mensah Beats</h1>\n<h3>Gigs</h3>\n<h3>Book me</h3>',
+        code: '<h1>Mendes Beats</h1>\n<h3>Gigs</h3>\n<h3>Book me</h3>',
         language: 'html',
         options: [
           { text: 'It skips h2: sections should be h2' },
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the second h1.',
         language: 'html',
-        lines: ['<h1>Mensah Beats</h1>', '<h2>Beats</h2>', '<h1>Book me</h1>'],
+        lines: ['<h1>Mendes Beats</h1>', '<h2>Beats</h2>', '<h1>Book me</h1>'],
         bug: 2,
         explanation: 'One h1 per page. Book me is a section: h2.',
         fix: '<h2>Book me</h2>',
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'If the page looks the same, why does Kwesi hear it so differently?',
+        message: 'If the page looks the same, why does Kevin hear it so differently?',
         options: [
           { text: 'His screen reader got updated.', why: 'The HTML changed.' },
           { text: 'He hears the elements, not the look. Landmarks and headings give him a map; divs don\'t.' },
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the outline.',
         language: 'html',
-        template: '<h1>Mensah Beats</h1>\n<[[1]]>Gigs</h2>\n<[[2]]>End-of-year show</h3>',
+        template: '<h1>Mendes Beats</h1>\n<[[1]]>Gigs</h2>\n<[[2]]>End-of-year show</h3>',
         blanks: [['h2'], ['h3']],
         distractors: ['h1', 'h4', 'div'],
       },

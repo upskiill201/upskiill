@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 6. Before/After: the Lekki flat vs the Yaba upgrade. */
+/** Chapter 4 · Lesson 6. Before/After: the Logan flat vs the York upgrade. */
 const lesson: OriginalLesson = {
   key: 'l06',
-  title: 'Lekki or Yaba?',
-  summary: 'The group chat wants sea views. Miracle runs the numbers on two flats: the Lekki dream and a bigger place near her current one in Yaba.',
+  title: 'Logan or York?',
+  summary: 'The group chat wants sea views. Miracle runs the numbers on two flats: the Logan dream and a bigger place near her current one in York.',
   minutes: 11,
   outcomes: [
     'Compare a big upgrade to a planned one',
@@ -16,12 +16,12 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Two flats, one raise',
       before: {
-        label: 'The Lekki flat',
-        text: 'Rent: ₦7,000,000 a year, up front, plus agency and legal fees\nPer month: about ₦583,000\nVs her current ₦200,000 a month: about ₦383,000 more\nThe whole raise and more, gone\nUp front cost: wipes out her emergency fund\nCommute: much longer to the office',
+        label: 'The Logan flat',
+        text: 'Rent: $70,000 a year, up front, plus agency and legal fees\nPer month: about $5,830\nVs her current $2,000 a month: about $3,830 more\nThe whole raise and more, gone\nUp front cost: wipes out her emergency fund\nCommute: much longer to the office',
       },
       after: {
-        label: 'The bigger Yaba flat',
-        text: 'Rent: ₦3,000,000 a year\nPer month: ₦250,000\nVs her current ₦200,000: ₦50,000 more\nA real upgrade: a second room for working and guests\nPaid from the "now" half of the raise\nEmergency fund untouched, commute the same',
+        label: 'The bigger York flat',
+        text: 'Rent: $30,000 a year\nPer month: $2,500\nVs her current $2,000: $500 more\nA real upgrade: a second room for working and guests\nPaid from the "now" half of the raise\nEmergency fund untouched, commute the same',
       },
       notes: [
         'Housing is usually the biggest cost. A big jump here is the fastest way to lose the gap.',
@@ -37,17 +37,17 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Lekki vs Yaba.',
+    scenario: 'Logan vs York.',
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₦3,000,000 a year in rent. How much is that per month?',
-        answers: ['250000', '250,000', '₦250,000', '₦250000'],
+        prompt: '$30,000 a year in rent. How much is that per month?',
+        answers: ['2500', '2,500', '$2,500', '$2500'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'The Lekki flat costs about ₦383,000 more a month. Her raise is ₦250,000. What happens?',
+        prompt: 'The Logan flat costs about $3,830 more a month. Her raise is $2,500. What happens?',
         options: [
           { text: 'She saves more', why: 'It costs more than the raise.' },
           { text: 'Nothing changes', why: 'It takes more than the raise.' },
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Lekki or Yaba?',
-        groups: ['Lekki', 'Yaba'],
+        prompt: 'Logan or York?',
+        groups: ['Logan', 'York'],
         items: [
           { text: 'Costs more than the whole raise', group: 0 },
           { text: 'Paid from the "now" half', group: 1 },
@@ -69,10 +69,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'bisi',
-        message: 'Yaba?! You\'re a lead now! Live like it!',
+        message: 'York?! You\'re a lead now! Live like it!',
         prompt: 'Miracle\'s best reply?',
         options: [
-          { text: 'Fine, Lekki.', why: 'Pressure isn\'t a plan.' },
+          { text: 'Fine, Logan.', why: 'Pressure isn\'t a plan.' },
           { text: 'I\'m living better than last year, with a second room. I\'m just not handing my whole raise to a landlord.' },
           { text: 'I can\'t afford anything.', why: 'She can; she\'s choosing.' },
         ],
@@ -89,9 +89,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each flat to its monthly rent.',
         pairs: [
-          ['Current Yaba flat', '₦200,000'],
-          ['Bigger Yaba flat', '₦250,000'],
-          ['Lekki flat', 'About ₦583,000'],
+          ['Current York flat', '$2,000'],
+          ['Bigger York flat', '$2,500'],
+          ['Logan flat', 'About $5,830'],
         ],
       },
       {
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At the bigger Yaba flat, what share of ₦1,250,000 is ₦250,000 rent? (In percent.)',
+        prompt: 'At the bigger York flat, what share of $12,500 is $2,500 rent? (In percent.)',
         answers: ['20', '20%'],
         placeholder: 'A percent',
       },
@@ -135,9 +135,9 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Paying rent up front',
-    summary: 'In many cities, including Lagos, landlords often ask for a year or more of rent up front. Treat it like any big known cost: save towards it monthly in a separate pot, so it never comes from your emergency fund.',
+    summary: 'In many cities, including Boston, landlords often ask for a year or more of rent up front. Treat it like any big known cost: save towards it monthly in a separate pot, so it never comes from your emergency fund.',
   },
-  notes: '7,000,000/12 ≈ 583,333; 3,000,000/12 = 250,000; 250,000/1,250,000 = 20%. Bisi per CAST. Illustrative rents.',
+  notes: '7,000,000/12 ≈ 583,333; 3,000,000/12 = 250,000; 250,000/1,250,000 = 20%. Beth per CAST. Illustrative rents.',
 };
 
 export default lesson;

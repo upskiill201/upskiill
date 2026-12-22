@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
         { speaker: 'narrator', text: 'Miracle opens the site on her laptop, then on her phone. The bar holds. The cards rearrange.' },
         { speaker: 'miracle', text: 'I\'d hire you to build that.' },
         { speaker: 'kofi', text: 'Five weeks ago I didn\'t know what a box was.' },
-        { speaker: 'tey', text: 'One last check, then we deal with Ama\'s phone.' },
+        { speaker: 'tey', text: 'One last check, then we deal with Zoe\'s phone.' },
       ],
     },
   ],

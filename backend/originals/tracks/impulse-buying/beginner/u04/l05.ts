@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the list',
-  summary: '2 a.m. Kofi and Yaw have every debt on one sheet of paper. It\'s the first time Yaw has seen the whole number written down. Check what you know: helping a friend, pay later, comparison and group spending.',
+  summary: '2 a.m. Niko and Max have every debt on one sheet of paper. It\'s the first time Max has seen the whole number written down. Check what you know: helping a friend, pay later, comparison and group spending.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain how pay later works and where it goes wrong', 'Handle social and group pressure'],
@@ -33,8 +33,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵800 on pay later in 4 payments. Each payment?',
-        answers: ['200', 'GH₵200', '200 cedis'],
+        prompt: '$800 on pay later in 4 payments. Each payment?',
+        answers: ['200', '$200'],
         placeholder: 'A number',
       },
       {
@@ -53,16 +53,16 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Social comparison', '"Everyone back home has new sneakers"'],
           ['Stacking', 'Nine payments across three apps'],
-          ['People line', 'GH₵30 a month for gifts'],
+          ['People line', '$30 a month for gifts'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'The team wants a GH₵150 dinner for the end of season. I can\'t.',
-        prompt: 'Kofi\'s best reply?',
+        message: 'The team wants a $150 dinner for the end of season. I can\'t.',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'Put it on pay later.', why: 'That\'s how GH₵2,900 happened.' },
+          { text: 'Put it on pay later.', why: 'That\'s how $2,900 happened.' },
           { text: 'Just don\'t go.', why: 'A cheaper plan keeps him with the team.' },
           { text: 'Suggest a hall cookout now, before it\'s booked. I bet half the team would be relieved.' },
         ],
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Review, Chapter 3: a "was GH₵900" label is a...',
+        prompt: 'Review, Chapter 3: a "was $900" label is a...',
         options: [
           { text: 'An anchor' },
           { text: 'A decoy', why: 'A decoy is a third option. This is an anchor.' },
@@ -109,8 +109,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Review, Chapter 3: restaurant GH₵120 vs cookout GH₵30. Saving per person?',
-        answers: ['90', 'GH₵90', '90 cedis'],
+        prompt: 'Review, Chapter 3: restaurant $120 vs cookout $30. Saving per person?',
+        answers: ['90', '$90'],
         placeholder: 'A number',
       },
       {

@@ -22,16 +22,16 @@ import l20 from './l20';
 
 /**
  * Chapter 5 — Colour, type and go live. The Sound Up Saturdays poster needs
- * a web address by Friday. Kofi takes exact colours from his covers, checks
+ * a web address by Friday. Niko takes exact colours from his covers, checks
  * contrast, sizes text in rem, keeps fancy fonts for the name, moves CSS
- * into style.css, removes private details and publishes: Mensah Beats v1.0.
+ * into style.css, removes private details and publishes: Mendes Beats v1.0.
  * Outline: docs/originals/html-css-beginner-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u05',
   title: 'Colour, type and go live',
   marker: '8 weeks to uni',
-  story: 'Posters go to print Friday, with every act\'s web address. Kofi\'s page is still a file on his phone.',
+  story: 'Posters go to print Friday, with every act\'s web address. Niko\'s page is still a file on his phone.',
   goal: 'Give a page exact, readable colours and sizes, then publish it on the internet and share a real link.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

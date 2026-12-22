@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'The name that didn\'t fit',
-  summary: '"Mensah Beats" at 4rem looks bold on a laptop. On Ama\'s phone it breaks into "Mensah" and "Beats" on two lines, and pushes everything else down. Here\'s the same heading, sized phones-first.',
+  summary: '"Mendes Beats" at 4rem looks bold on a laptop. On Zoe\'s phone it breaks into "Mendes" and "Beats" on two lines, and pushes everything else down. Here\'s the same heading, sized phones-first.',
   minutes: 11,
   outcomes: ['Spot text that\'s too big for a phone', 'Size headings phones-first and grow them in a media query', 'Keep sizes in rem so they still follow the reader'],
   learn: [
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Grow with the screen',
       caption: 'Switch between phone and laptop. The name is comfortable on both.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  h1 { font-family: Georgia, serif; color: #FF9600; font-size: 2.25rem; margin: 0 0 8px; }\n  @media (min-width: 700px) {\n    h1 { font-size: 4rem; }\n  }\n</style>\n<h1>Mensah Beats</h1>\n<p>Beats from Accra, made late at night.</p>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  h1 { font-family: Georgia, serif; color: #FF9600; font-size: 2.25rem; margin: 0 0 8px; }\n  @media (min-width: 700px) {\n    h1 { font-size: 4rem; }\n  }\n</style>\n<h1>Mendes Beats</h1>\n<p>Beats from Denver, made late at night.</p>\n',
       challenge: 'Delete the media query and set h1 to 4rem. Look at phone size.',
     },
     {
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why does "Mensah Beats" break into two lines on Ama\'s phone?',
+        prompt: 'Why does "Mendes Beats" break into two lines on Zoe\'s phone?',
         options: [
           { text: 'At 4rem it\'s too wide for a narrow screen' },
           { text: 'Georgia is a big font', why: 'It\'s the size, not the font.' },
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Phones-first heading: h1 is 2.25rem by default, and 4rem from 700px',
-        starter: '<style>\n  h1 { font-size: 4rem; }\n</style>\n<h1>Mensah Beats</h1>\n',
-        solution: '<style>\n  h1 { font-size: 2.25rem; }\n  @media (min-width: 700px) {\n    h1 { font-size: 4rem; }\n  }\n</style>\n<h1>Mensah Beats</h1>\n',
+        starter: '<style>\n  h1 { font-size: 4rem; }\n</style>\n<h1>Mendes Beats</h1>\n',
+        solution: '<style>\n  h1 { font-size: 2.25rem; }\n  @media (min-width: 700px) {\n    h1 { font-size: 4rem; }\n  }\n</style>\n<h1>Mendes Beats</h1>\n',
         hint: 'h1 { font-size: 2.25rem; } then @media (min-width: 700px) { h1 { font-size: 4rem; } }',
         checks: [
           { message: 'Phone size first', codeIncludes: '2.25rem' },

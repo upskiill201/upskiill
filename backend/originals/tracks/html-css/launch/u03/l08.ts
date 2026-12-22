@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Everything needs a name',
-  summary: 'Kofi\'s footer has three little round icons: Instagram, TikTok and YouTube. They look clear. To Kwesi, they\'re three links called nothing at all. Tey explains how to give things a name.',
+  summary: 'Niko\'s footer has three little round icons: Instagram, TikTok and YouTube. They look clear. To Kevin, they\'re three links called nothing at all. Tey explains how to give things a name.',
   minutes: 11,
   outcomes: ['Explain that every link, button and image needs an accessible name', 'Give icon-only links a name with aria-label', 'Prefer visible text over ARIA when you can'],
   learn: [
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Best: visible text.</strong> "Instagram" next to the icon helps everyone, including people who don\'t recognise the icon. If the design really needs icons only, give the link a name with <strong>aria-label</strong>: &lt;a href="..." aria-label="Mensah Beats on Instagram"&gt;.</p>',
+      html: '<p><strong>Best: visible text.</strong> "Instagram" next to the icon helps everyone, including people who don\'t recognise the icon. If the design really needs icons only, give the link a name with <strong>aria-label</strong>: &lt;a href="..." aria-label="Mendes Beats on Instagram"&gt;.</p>',
     },
     {
       kind: 'check',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Named icons',
       caption: 'The first link has visible text. The second is icon-only, named with aria-label. Both have a name.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  a { color: #FF9600; display: inline-flex; align-items: center; gap: 8px; margin-right: 16px; }\n  img { width: 32px; height: 32px; border-radius: 50%; }\n</style>\n<footer>\n  <a href="https://example.com/instagram"><img src="cover-1.png" alt="" width="32" height="32">Instagram</a>\n  <a href="https://example.com/youtube" aria-label="Mensah Beats on YouTube"><img src="cover-2.png" alt="" width="32" height="32"></a>\n</footer>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  a { color: #FF9600; display: inline-flex; align-items: center; gap: 8px; margin-right: 16px; }\n  img { width: 32px; height: 32px; border-radius: 50%; }\n</style>\n<footer>\n  <a href="https://example.com/instagram"><img src="cover-1.png" alt="" width="32" height="32">Instagram</a>\n  <a href="https://example.com/youtube" aria-label="Mendes Beats on YouTube"><img src="cover-2.png" alt="" width="32" height="32"></a>\n</footer>\n',
       challenge: 'Delete the aria-label. What would the second link be called now?',
     },
     {
@@ -55,10 +55,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Name the icon-only link: add aria-label="Mensah Beats on Instagram"',
+        prompt: 'Name the icon-only link: add aria-label="Mendes Beats on Instagram"',
         starter: '<a href="https://example.com/instagram"><img src="cover-1.png" alt="" width="32" height="32"></a>\n',
-        solution: '<a href="https://example.com/instagram" aria-label="Mensah Beats on Instagram"><img src="cover-1.png" alt="" width="32" height="32"></a>\n',
-        hint: 'aria-label="Mensah Beats on Instagram" on the a tag.',
+        solution: '<a href="https://example.com/instagram" aria-label="Mendes Beats on Instagram"><img src="cover-1.png" alt="" width="32" height="32"></a>\n',
+        hint: 'aria-label="Mendes Beats on Instagram" on the a tag.',
         checks: [
           { message: 'The link has a name', dom: { selector: 'a', attr: 'aria-label' } },
           { message: 'Saying where it goes', dom: { selector: 'a[aria-label*="Instagram"]', count: 1 } },
@@ -110,12 +110,12 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does a screen reader say for this link?',
-        code: '<a href="https://example.com/tiktok" aria-label="Mensah Beats on TikTok"><img src="tiktok.png" alt=""></a>',
+        code: '<a href="https://example.com/tiktok" aria-label="Mendes Beats on TikTok"><img src="tiktok.png" alt=""></a>',
         language: 'html',
         options: [
           { text: '"Link"', why: 'aria-label gives it a name.' },
           { text: '"tiktok.png"', why: 'The image alt is empty; the label names the link.' },
-          { text: '"Mensah Beats on TikTok, link"' },
+          { text: '"Mendes Beats on TikTok, link"' },
         ],
         answer: 2,
       },
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Name an icon-only link.',
         language: 'html',
-        template: '<a href="https://example.com/youtube" [[1]]="Mensah Beats on [[2]]">...</a>',
+        template: '<a href="https://example.com/youtube" [[1]]="Mendes Beats on [[2]]">...</a>',
         blanks: [['aria-label'], ['YouTube']],
         distractors: ['title', 'alt', 'name'],
       },

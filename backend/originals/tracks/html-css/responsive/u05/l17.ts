@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
         { speaker: 'tey', text: 'A table is data. Its columns belong together. The question is what should scroll: the table, or the whole page?' },
       ],
       choice: {
-        prompt: 'How should Kofi fix the wide gig table?',
+        prompt: 'How should Niko fix the wide gig table?',
         options: [
           {
             text: 'Wrap the table in a section with overflow-x: auto, so only the table scrolls sideways, inside its own box.',
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Only the table scrolls',
       caption: 'At phone size, swipe the table. The rest of the page stays still.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .table-scroll { overflow-x: auto; }\n  table { border-collapse: collapse; }\n  th, td { padding: 8px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid #1F2E52; }\n  th { color: #FF9600; }\n</style>\n<h2>Gigs</h2>\n<section class="table-scroll">\n  <table>\n    <caption>Upcoming gigs</caption>\n    <tr><th>Date</th><th>Venue</th><th>City</th><th>Price</th><th>Tickets</th></tr>\n    <tr><td>18 Oct</td><td>Labadi Beach Session</td><td>Accra</td><td>GHS 50</td><td>Yes</td></tr>\n    <tr><td>25 Oct</td><td>Sound Up Saturdays</td><td>Accra</td><td>GHS 80</td><td>Sold out</td></tr>\n  </table>\n</section>\n<p>The rest of the page stays put.</p>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .table-scroll { overflow-x: auto; }\n  table { border-collapse: collapse; }\n  th, td { padding: 8px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid #1F2E52; }\n  th { color: #FF9600; }\n</style>\n<h2>Gigs</h2>\n<section class="table-scroll">\n  <table>\n    <caption>Upcoming gigs</caption>\n    <tr><th>Date</th><th>Venue</th><th>City</th><th>Price</th><th>Tickets</th></tr>\n    <tr><td>18 Oct</td><td>Lakeside Beach Session</td><td>Denver</td><td>$10</td><td>Yes</td></tr>\n    <tr><td>25 Oct</td><td>Sound Up Saturdays</td><td>Denver</td><td>$16</td><td>Sold out</td></tr>\n  </table>\n</section>\n<p>The rest of the page stays put.</p>\n',
       challenge: 'Delete overflow-x: auto. At phone size, the whole page moves sideways again.',
     },
     {

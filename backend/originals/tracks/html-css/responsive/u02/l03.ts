@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A card with its own class',
       caption: 'The beat card has its class. The article below it isn\'t a beat, so it stays plain.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-card { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .beat-card h2 { margin: 0 0 8px; color: #FF9600; }\n</style>\n<article class="beat-card"><h2>Sunrise in Osu</h2><p>Slow, warm, made at 5am.</p></article>\n<article><h2>News: new beat Friday</h2><p>Not a beat card, so no card styles.</p></article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .beat-card { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .beat-card h2 { margin: 0 0 8px; color: #FF9600; }\n</style>\n<article class="beat-card"><h2>Sunrise in Rio</h2><p>Slow, warm, made at 5am.</p></article>\n<article><h2>News: new beat Friday</h2><p>Not a beat card, so no card styles.</p></article>\n',
       challenge: 'Give the news article class="beat-card" too. See how one label pulls in all the styles?',
     },
     {
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give the card class="beat-card" and move its border rule from article to .beat-card',
-        starter: '<style>\n  article { border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  .beat-card { border: 2px solid #FF9600; }\n</style>\n<article class="beat-card"><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n  article { border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  .beat-card { border: 2px solid #FF9600; }\n</style>\n<article class="beat-card"><h2>Sunrise in Rio</h2></article>\n',
         hint: 'class="beat-card" in the HTML, .beat-card in the CSS.',
         checks: [
           { message: 'The card has the class', dom: { selector: 'article.beat-card', count: 1 } },
@@ -105,12 +105,12 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'Which heading turns orange?',
-        code: '.beat-card h2 { color: #FF9600; }\n\n<h2>Beats</h2>\n<article class="beat-card"><h2>Sunrise in Osu</h2></article>',
+        code: '.beat-card h2 { color: #FF9600; }\n\n<h2>Beats</h2>\n<article class="beat-card"><h2>Sunrise in Rio</h2></article>',
         language: 'html',
         options: [
           { text: 'Both', why: '"Beats" isn\'t inside a beat card.' },
           { text: 'Only "Beats"', why: 'The rule picks h2s inside .beat-card.' },
-          { text: 'Only "Sunrise in Osu", inside the card' },
+          { text: 'Only "Sunrise in Rio", inside the card' },
         ],
         answer: 2,
       },

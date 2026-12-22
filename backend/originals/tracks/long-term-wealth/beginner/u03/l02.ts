@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Interest on interest',
-  summary: 'Compounding is the reason starting early matters so much. Step by step, Folake shows Miracle how ₦100,000 grows when the growth itself starts growing.',
+  summary: 'Compounding is the reason starting early matters so much. Step by step, Freya shows Miracle how $1,000 grows when the growth itself starts growing.',
   minutes: 11,
   outcomes: [
     'Explain compounding in plain words',
@@ -14,13 +14,13 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'steps',
-      title: '₦100,000, growing at an example 10% a year',
+      title: '$1,000, growing at an example 10% a year',
       steps: [
-        { title: 'Year 1', body: '₦100,000 grows by 10%: ₦10,000. Total: ₦110,000.' },
-        { title: 'Year 2', body: 'Now 10% of ₦110,000: ₦11,000. Total: ₦121,000. The extra ₦1,000 is growth on last year\'s growth. That\'s compounding.' },
-        { title: 'Year 3', body: '10% of ₦121,000: ₦12,100. Total: ₦133,100. The yearly growth keeps getting bigger.' },
-        { title: 'Year 10', body: 'About ₦259,000. More than two and a half times the start, without adding anything.' },
-        { title: 'Year 30', body: 'About ₦1,745,000. More than seventeen times. Most of that came in the later years, from growth on growth.' },
+        { title: 'Year 1', body: '$1,000 grows by 10%: $100. Total: $1,100.' },
+        { title: 'Year 2', body: 'Now 10% of $1,100: $110. Total: $1,210. The extra $10 is growth on last year\'s growth. That\'s compounding.' },
+        { title: 'Year 3', body: '10% of $1,210: $121. Total: $1,331. The yearly growth keeps getting bigger.' },
+        { title: 'Year 10', body: 'About $2,590. More than two and a half times the start, without adding anything.' },
+        { title: 'Year 30', body: 'About $17,450. More than seventeen times. Most of that came in the later years, from growth on growth.' },
         { title: 'The lesson', body: 'Compounding is slow at first and powerful later. The longer money is left, the more of it comes from growth, not from what you put in. (10% is an example to show the idea, not a promise.)' },
       ],
     },
@@ -31,25 +31,25 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Watching ₦100,000 grow.',
+    scenario: 'Watching $1,000 grow.',
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₦100,000 grows 10% in year 1. What\'s the total?',
-        answers: ['110000', '110,000', '₦110,000', '₦110000'],
+        prompt: '$1,000 grows 10% in year 1. What\'s the total?',
+        answers: ['1100', '1,100', '$1,100', '$1100'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦110,000 grows 10% in year 2. What\'s the total?',
-        answers: ['121000', '121,000', '₦121,000', '₦121000'],
+        prompt: '$1,100 grows 10% in year 2. What\'s the total?',
+        answers: ['1210', '1,210', '$1,210', '$1210'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'In year 2, why is the growth ₦11,000 and not ₦10,000?',
+        prompt: 'In year 2, why is the growth $110 and not $100?',
         options: [
-          { text: 'It\'s 10% of ₦110,000: growth on last year\'s growth' },
+          { text: 'It\'s 10% of $1,100: growth on last year\'s growth' },
           { text: 'The rate went up', why: 'Same 10%.' },
           { text: 'A bonus', why: 'It\'s compounding.' },
         ],
@@ -58,13 +58,13 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Order the totals from smallest to largest.',
-        lines: ['Year 1: ₦110,000', 'Year 2: ₦121,000', 'Year 3: ₦133,100', 'Year 10: about ₦259,000', 'Year 30: about ₦1,745,000'],
+        lines: ['Year 1: $1,100', 'Year 2: $1,210', 'Year 3: $1,331', 'Year 10: about $2,590', 'Year 30: about $17,450'],
       },
       {
         kind: 'chatReply',
         from: 'miracle',
-        message: 'In year 1 it\'s only ₦10,000. That\'s nothing.',
-        prompt: 'Folake\'s best reply?',
+        message: 'In year 1 it\'s only $100. That\'s nothing.',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'You\'re right, don\'t bother.', why: 'The early years set up the later ones.' },
           { text: 'Take it out and spend it.', why: 'That stops the compounding.' },
@@ -104,11 +104,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'After 30 years, about how much of the ₦1,745,000 came from growth, not from the ₦100,000 put in?',
+        prompt: 'After 30 years, about how much of the $17,450 came from growth, not from the $1,000 put in?',
         options: [
-          { text: 'About ₦100,000', why: 'That\'s what was put in.' },
-          { text: 'About ₦1,645,000' },
-          { text: 'About ₦745,000', why: '1,745,000 − 100,000 = 1,645,000.' },
+          { text: 'About $1,000', why: 'That\'s what was put in.' },
+          { text: 'About $16,450' },
+          { text: 'About $7,450', why: '17,450 − 1,000 = 16,450.' },
         ],
         answer: 1,
       },
@@ -116,9 +116,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each year to its approximate total.',
         pairs: [
-          ['Year 3', '₦133,100'],
-          ['Year 10', 'About ₦259,000'],
-          ['Year 30', 'About ₦1,745,000'],
+          ['Year 3', '$1,331'],
+          ['Year 10', 'About $2,590'],
+          ['Year 30', 'About $17,450'],
         ],
       },
     ],

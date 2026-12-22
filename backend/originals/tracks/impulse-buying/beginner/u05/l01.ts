@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Two weeks out',
-  summary: 'Fourteen days to the biggest sale of the year. Kofi has GH₵900 saved for the audio interface, a pause list, and a phone that won\'t stop buzzing. How should he go into Black Friday?',
+  summary: 'Fourteen days to the biggest sale of the year. Niko has $900 saved for the audio interface, a pause list, and a phone that won\'t stop buzzing. How should he go into Black Friday?',
   minutes: 11,
   outcomes: [
     'Plan for a big sale before it starts',
@@ -16,18 +16,18 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Fourteen days',
       beats: [
-        { speaker: 'narrator', text: 'Room 214. Kofi\'s phone, face up on his desk for once. Fourteen days. Black banners on every app.' },
-        { speaker: 'narrator', text: 'In his savings: GH₵900 for the audio interface, saved at GH₵50 a week since the laptop. Its usual price at three shops: GH₵880 to GH₵950.' },
+        { speaker: 'narrator', text: 'Room 214. Niko\'s phone, face up on his desk for once. Fourteen days. Black banners on every app.' },
+        { speaker: 'narrator', text: 'In his savings: $900 for the audio interface, saved at $50 a week since the laptop. Its usual price at three shops: $880 to $950.' },
         { speaker: 'yaw', text: 'I\'m deleting every app until December. I don\'t trust myself.' },
         { speaker: 'kofi', text: 'I want the interface. If it\'s really cheaper on Black Friday, that\'s a real saving. But if I go in without a plan...' },
         { speaker: 'efua', text: '...you\'ll come out with boots in the wrong size.' },
-        { speaker: 'tey', text: 'Three ways into a big sale. Each makes sense for someone. Which is right for Kofi?' },
+        { speaker: 'tey', text: 'Three ways into a big sale. Each makes sense for someone. Which is right for Niko?' },
       ],
       choice: {
-        prompt: 'How should Kofi go into Black Friday?',
+        prompt: 'How should Niko go into Black Friday?',
         options: [
           { text: 'Wing it: browse on the day and see what\'s good.', outcome: 'That\'s exactly what the sale is designed for: anchors, countdowns, "only 2 left" and pay-later, all at once, on a tired, excited brain. Boots, the sequel.' },
-          { text: 'Avoid it completely: delete everything, like Yaw.', outcome: 'Right for Yaw, who\'s paying off debt and needs a total break. For Kofi, it means missing a real discount on something he\'s already saved for.' },
+          { text: 'Avoid it completely: delete everything, like Max.', outcome: 'Right for Max, who\'s paying off debt and needs a total break. For Niko, it means missing a real discount on something he\'s already saved for.' },
           { text: 'Plan it: a list with one item, a price limit, the usual price written down, saved cards removed, and a pause rule for anything else.', outcome: 'Yes. He goes in for one thing, knows what a real deal looks like, and has a rule for everything else. The rest of this chapter builds that plan.', best: true },
         ],
       },
@@ -54,17 +54,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is avoiding the sale right for Yaw but not for Kofi?',
+        prompt: 'Why is avoiding the sale right for Max but not for Niko?',
         options: [
-          { text: 'Kofi is better than Yaw', why: 'Different situations, not better people.' },
-          { text: 'Avoiding is always wrong', why: 'For Yaw right now, it\'s wise.' },
-          { text: 'Yaw needs a full break while paying off debt; Kofi has a planned, saved-for item' },
+          { text: 'Niko is better than Max', why: 'Different situations, not better people.' },
+          { text: 'Avoiding is always wrong', why: 'For Max right now, it\'s wise.' },
+          { text: 'Max needs a full break while paying off debt; Niko has a planned, saved-for item' },
         ],
         answer: 2,
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi saved GH₵50 a week for the interface and has GH₵900. How many weeks did that take?',
+        prompt: 'Niko saved $50 a week for the interface and has $900. How many weeks did that take?',
         answers: ['18', 'eighteen'],
         placeholder: 'A number',
       },
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'kofi',
         message: 'I\'ll just browse on the day and see what\'s good.',
-        prompt: 'Efua\'s best reply?',
+        prompt: 'Emma\'s best reply?',
         options: [
           { text: 'Good idea.', why: 'Browsing is how the tricks get you.' },
           { text: 'That\'s the sale\'s plan for you. Make your own: one item, a price limit, and a rule for everything else.' },
@@ -91,17 +91,17 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each person to the right Black Friday approach.',
         pairs: [
-          ['Yaw, paying off debt', 'Avoid it completely'],
-          ['Kofi, one saved-for item', 'Plan it'],
+          ['Max, paying off debt', 'Avoid it completely'],
+          ['Niko, one saved-for item', 'Plan it'],
           ['Someone with no plan', 'Wing it (the risky one)'],
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Which part of Kofi\'s draft plan leaves a door open to tricks?',
+        prompt: 'Which part of Niko\'s draft plan leaves a door open to tricks?',
         lines: [
           'List: audio interface only.',
-          'Usual price: GH₵880 to GH₵950.',
+          'Usual price: $880 to $950.',
           'Keep my card saved in every app, for speed.',
           'Anything else: wait 24 hours.',
         ],
@@ -121,13 +121,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The usual price is GH₵880 to GH₵950. If Black Friday offers GH₵720, how much below the lowest usual price is that?',
-        answers: ['160', 'GH₵160', '160 cedis'],
+        prompt: 'The usual price is $880 to $950. If Black Friday offers $720, how much below the lowest usual price is that?',
+        answers: ['160', '$160'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Kofi\'s two-week prep.',
+        prompt: 'Order Niko\'s two-week prep.',
         lines: ['Write the list', 'Check and note usual prices', 'Set a price limit', 'Remove saved cards', 'Set the pause rule for everything else'],
       },
     ],
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Are Black Friday deals real?',
     summary: 'Studies of price histories in several countries have found that many Black Friday "deals" were the same or lower at other times of year, while some genuine discounts exist. The only way to know is to check the usual price before the day.',
   },
-  notes: 'Course 3 Ch5 per running numbers: interface usual GH₵880–950; Black Friday GH₵720; Kofi has GH₵900 (18 weeks × 50). Black Friday price-history research: e.g. UK consumer group Which? analyses (2019–2023) found most deals cheaper/same at other times; stated qualitatively.',
+  notes: 'Course 3 Ch5 per running numbers: interface usual $880–950; Black Friday $720; Niko has $900 (18 weeks × 50). Black Friday price-history research: e.g. UK consumer group Which? analyses (2019–2023) found most deals cheaper/same at other times; stated qualitatively.',
 };
 
 export default lesson;

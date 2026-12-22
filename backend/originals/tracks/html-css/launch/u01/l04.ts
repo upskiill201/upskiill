@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'The right box for each answer',
-  summary: 'All Kofi\'s boxes are plain text boxes. But a date isn\'t just text, and neither is an email. Change one word and phones show a calendar, or a keyboard with an @ key. Tap each type.',
+  summary: 'All Niko\'s boxes are plain text boxes. But a date isn\'t just text, and neither is an email. Change one word and phones show a calendar, or a keyboard with an @ key. Tap each type.',
   minutes: 11,
   outcomes: ['Choose the right input type for each question', 'Explain what each type changes on a phone', 'Use type="email", "date" and "number"'],
   learn: [
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Someone types "kofi.mensah" in this box and tries to send. What happens?',
+        prompt: 'Someone types "niko.mendes" in this box and tries to send. What happens?',
         code: '<input type="email" id="email" name="email">',
         language: 'html',
         options: [

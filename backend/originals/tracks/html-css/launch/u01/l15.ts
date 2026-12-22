@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: under a minute',
-  summary: 'The organiser fills in the whole booking form on her phone, waiting for a tro-tro. Fifty-two seconds. Every answer is in the right place. Quick checkpoint.',
+  summary: 'The organiser fills in the whole booking form on her phone, waiting for a bus. Fifty-two seconds. Every answer is in the right place. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use radios and checkboxes correctly', 'Group choices with fieldset and legend', 'Add a clear submit button'],

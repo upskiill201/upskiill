@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Retail therapy: does it work?',
-  summary: 'Yaw swears by it: "Bad day? Buy something. Instantly better." Is he wrong? Surprisingly, not completely. Five claims about shopping and mood, tested.',
+  summary: 'Max swears by it: "Bad day? Buy something. Instantly better." Is he wrong? Surprisingly, not completely. Five claims about shopping and mood, tested.',
   minutes: 10,
   outcomes: [
     'Explain what research says about shopping and mood',
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         {
           text: 'Because it works a little, shopping can become the go-to fix for bad feelings.',
           isFact: true,
-          explain: 'Fact. Anything that makes you feel better quickly can turn into a habit. That\'s how GH₵12 on a bad day becomes GH₵480 at 2 a.m.',
+          explain: 'Fact. Anything that makes you feel better quickly can turn into a habit. That\'s how $12 on a bad day becomes $480 at 2 a.m.',
         },
         {
           text: 'Shopping fixes the cause of a bad day.',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'story',
-      title: 'Yaw\'s defence',
+      title: 'Max\'s defence',
       beats: [
         { speaker: 'yaw', text: 'See? Retail therapy works. Science says.' },
         { speaker: 'kofi', text: 'Science says a bit, for a while, if it\'s small. You bought six things on Tuesday.' },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'Science says retail therapy works. So I\'m fine.',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Science is wrong.', why: 'The research is real. The dose is the issue.' },
           { text: 'Yes, keep going.', why: 'Big and frequent is where it turns harmful.' },
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which use of retail therapy has become a problem?',
         lines: [
-          'A GH₵12 kelewele after a hard exam, from the fun line.',
+          'A $12 loaded fries after a hard exam, from the fun line.',
           'A new book after a bad week, planned for.',
           'Something every night this week, on "pay later".',
         ],
@@ -133,8 +133,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Yaw bought six things on Tuesday at about GH₵50 each. Roughly how much?',
-        answers: ['300', 'GH₵300', '300 cedis'],
+        prompt: 'Max bought six things on Tuesday at about $50 each. Roughly how much?',
+        answers: ['300', '$300'],
         placeholder: 'A number',
       },
       {

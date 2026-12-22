@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Switch the site to classes',
-  summary: 'The live site still styles article, li and a everywhere. Kofi wants to switch it all to classes, without breaking the page fans are using right now. Miracle\'s four-step method.',
+  summary: 'The live site still styles article, li and a everywhere. Niko wants to switch it all to classes, without breaking the page fans are using right now. Miracle\'s four-step method.',
   minutes: 12,
   outcomes: ['Move styles from element selectors to classes, one at a time', 'Check the page after every change', 'Remove old rules only once nothing uses them'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Halfway through',
       caption: 'Both rules exist right now, giving the same values. The page looks exactly the same as before.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; }\n  .card { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; }\n</style>\n<article class="card beat-card"><h2>Sunrise in Osu</h2></article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; }\n  .card { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; }\n</style>\n<article class="card beat-card"><h2>Sunrise in Rio</h2></article>\n',
       challenge: 'Delete the article rule. Nothing changes: the .card rule already does the job.',
     },
     {
@@ -41,13 +41,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'The old article rule is gone. Kofi missed a card in step 1: give the Night Bus card class="card" too',
-        starter: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article class="card"><h2>Sunrise in Osu</h2></article>\n<article><h2>Night Bus to Kumasi</h2></article>\n',
-        solution: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article class="card"><h2>Sunrise in Osu</h2></article>\n<article class="card"><h2>Night Bus to Kumasi</h2></article>\n',
+        prompt: 'The old article rule is gone. Niko missed a card in step 1: give the Night Bus card class="card" too',
+        starter: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article class="card"><h2>Sunrise in Rio</h2></article>\n<article><h2>Night Bus to Boulder</h2></article>\n',
+        solution: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article class="card"><h2>Sunrise in Rio</h2></article>\n<article class="card"><h2>Night Bus to Boulder</h2></article>\n',
         hint: '<article class="card"> on the second card.',
         checks: [
           { message: 'Both are cards', dom: { selector: 'article.card', count: 2 } },
-          { message: 'Night Bus is one of them', dom: { selector: '.card h2', text: 'Night Bus to Kumasi' } },
+          { message: 'Night Bus is one of them', dom: { selector: '.card h2', text: 'Night Bus to Boulder' } },
         ],
       },
       {
@@ -73,12 +73,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Kofi deleted the article rule. One card lost its styles. Tap the cause.',
+        prompt: 'Niko deleted the article rule. One card lost its styles. Tap the cause.',
         language: 'html',
-        lines: ['<article class="card beat-card">Sunrise in Osu</article>', '<article>Night Bus to Kumasi</article>', '<article class="card beat-card">Jollof Bounce</article>'],
+        lines: ['<article class="card beat-card">Sunrise in Rio</article>', '<article>Night Bus to Boulder</article>', '<article class="card beat-card">Jelly Bounce</article>'],
         bug: 1,
         explanation: 'He missed this card in step 1. It still had no class when the old rule went.',
-        fix: '<article class="card beat-card">Night Bus to Kumasi</article>',
+        fix: '<article class="card beat-card">Night Bus to Boulder</article>',
       },
       {
         kind: 'chatReply',

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the first number',
-  summary: 'Miracle writes her first net worth on a sticky note on her monitor: ₦2,250,000, dated. Check what you know: Dad\'s lesson, income vs wealth, myths and net worth.',
+  summary: 'Miracle writes her first net worth on a sticky note on her monitor: $22,500, dated. Check what you know: Dad\'s lesson, income vs wealth, myths and net worth.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain income vs wealth', 'Calculate a net worth'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Sticky note',
       beats: [
-        { speaker: 'miracle', text: '₦2,250,000. Dated. Next update: first Sunday of next quarter.' },
-        { speaker: 'narrator', text: 'Halima, walking past her desk: "Is that your salary?" Miracle: "Better. It\'s what I\'ve kept."' },
+        { speaker: 'miracle', text: '$22,500. Dated. Next update: first Sunday of next quarter.' },
+        { speaker: 'narrator', text: 'Yasmin, walking past her desk: "Is that your salary?" Miracle: "Better. It\'s what I\'ve kept."' },
       ],
     },
   ],
@@ -30,8 +30,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Assets ₦900,000, debts ₦300,000. Net worth?',
-        answers: ['600000', '600,000', '₦600,000', '₦600000'],
+        prompt: 'Assets $9,000, debts $3,000. Net worth?',
+        answers: ['6000', '6,000', '$6,000', '$6000'],
         placeholder: 'A number',
       },
       {
@@ -104,8 +104,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Miracle saves ₦120,000 a month. How much in a year?',
-        answers: ['1440000', '1,440,000', '₦1,440,000', '₦1440000'],
+        prompt: 'Miracle saves $1,200 a month. How much in a year?',
+        answers: ['14400', '14,400', '$14,400', '$14400'],
         placeholder: 'A number',
       },
     ],
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
     prompt: 'Have you written down your net worth yet? Where will you keep it?',
     starters: ['My number:...', 'I\'ll keep it...'],
   },
-  notes: 'Checkpoint for Chapter 1 lessons 1–4. Halima per CAST (Afiya Clinic Success, ML lead).',
+  notes: 'Checkpoint for Chapter 1 lessons 1–4. Yasmin per CAST (Afiya Clinic Success, ML lead).',
 };
 
 export default lesson;

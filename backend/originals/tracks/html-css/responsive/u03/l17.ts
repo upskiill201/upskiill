@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'The header that ran off the screen',
-  summary: 'Kofi adds two more links: Videos and Merch. On his laptop, fine. On Ama\'s small phone, the last two links have slid off the right edge, and she can\'t find Book me at all. Choose the fix.',
+  summary: 'Niko adds two more links: Videos and Merch. On his laptop, fine. On Zoe\'s small phone, the last two links have slid off the right edge, and she can\'t find Book me at all. Choose the fix.',
   minutes: 11,
   outcomes: ['Spot a flex row that\'s too wide for a phone', 'Let a header and its links wrap', 'Choose fixes that keep every link reachable'],
   learn: [
@@ -12,22 +12,22 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Where\'s Book me?',
       beats: [
-        { speaker: 'narrator', text: 'Five links and a name in one row. On Ama\'s phone, Merch and Book me are off the edge. The page scrolls sideways again.' },
+        { speaker: 'narrator', text: 'Five links and a name in one row. On Zoe\'s phone, Merch and Book me are off the edge. The page scrolls sideways again.' },
         { speaker: 'ama', text: 'Where do I book you? Mum wants you for my birthday.' },
         { speaker: 'kofi', text: 'It\'s right there... on my laptop.' },
         { speaker: 'tey', text: 'A flex row stays on one line unless you let it wrap.' },
       ],
       choice: {
-        prompt: 'How should Kofi fix the header on small phones?',
+        prompt: 'How should Niko fix the header on small phones?',
         options: [
           {
             text: 'Let the header and the links wrap, so on a narrow screen the links drop to a second line.',
-            outcome: 'On Ama\'s phone, the name sits on top and the links wrap neatly below. Every link, including Book me, is on screen.',
+            outcome: 'On Zoe\'s phone, the name sits on top and the links wrap neatly below. Every link, including Book me, is on screen.',
             best: true,
           },
           {
             text: 'Make the links tiny so they all fit.',
-            outcome: 'They fit, but they\'re too small to read and too small to tap. Ama hits Merch instead of Book me.',
+            outcome: 'They fit, but they\'re too small to read and too small to tap. Zoe hits Merch instead of Book me.',
           },
           {
             text: 'Delete Book me and Merch on phones.',
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A header that wraps',
       caption: 'Switch to phone size. Both the header and the links can wrap, so nothing runs off the edge.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 16px; background-color: #1F2E52; }\n  .logo { color: #FFF6E5; font-weight: bold; }\n  .nav-links { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }\n  .nav-links a { display: inline-block; padding: 12px; color: #FF9600; }\n</style>\n<header class="site-header">\n  <a class="logo" href="#top">Mensah Beats</a>\n  <nav>\n    <ul class="nav-links">\n      <li><a href="#beats">Beats</a></li>\n      <li><a href="#gigs">Gigs</a></li>\n      <li><a href="#videos">Videos</a></li>\n      <li><a href="#merch">Merch</a></li>\n      <li><a href="#book">Book me</a></li>\n    </ul>\n  </nav>\n</header>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 16px; background-color: #1F2E52; }\n  .logo { color: #FFF6E5; font-weight: bold; }\n  .nav-links { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0; padding: 0; }\n  .nav-links a { display: inline-block; padding: 12px; color: #FF9600; }\n</style>\n<header class="site-header">\n  <a class="logo" href="#top">Mendes Beats</a>\n  <nav>\n    <ul class="nav-links">\n      <li><a href="#beats">Beats</a></li>\n      <li><a href="#gigs">Gigs</a></li>\n      <li><a href="#videos">Videos</a></li>\n      <li><a href="#merch">Merch</a></li>\n      <li><a href="#book">Book me</a></li>\n    </ul>\n  </nav>\n</header>\n',
       challenge: 'Delete both flex-wrap lines and look at phone size again.',
     },
     {
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'On a narrow phone, where does the nav go?',
-        code: '.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; }\n\n<header class="site-header"><a class="logo">Mensah Beats</a><nav>...</nav></header>',
+        code: '.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; }\n\n<header class="site-header"><a class="logo">Mendes Beats</a><nav>...</nav></header>',
         language: 'html',
         options: [
           { text: 'Off the right edge', why: 'flex-wrap lets it drop to a new line.' },
@@ -136,15 +136,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Which link did Ama need most? (two words)',
+        prompt: 'Which link did Zoe need most? (two words)',
         answers: ['book me', 'bookme'],
         placeholder: 'The link text',
       },
       {
         kind: 'writeCode',
         prompt: 'Let the whole header wrap too: flex-wrap wrap on .site-header',
-        starter: '<style>\n  .site-header { display: flex; justify-content: space-between; }\n</style>\n<header class="site-header"><a class="logo" href="#top">Mensah Beats</a><nav><a href="#book">Book me</a></nav></header>\n',
-        solution: '<style>\n  .site-header { display: flex; justify-content: space-between; flex-wrap: wrap; }\n</style>\n<header class="site-header"><a class="logo" href="#top">Mensah Beats</a><nav><a href="#book">Book me</a></nav></header>\n',
+        starter: '<style>\n  .site-header { display: flex; justify-content: space-between; }\n</style>\n<header class="site-header"><a class="logo" href="#top">Mendes Beats</a><nav><a href="#book">Book me</a></nav></header>\n',
+        solution: '<style>\n  .site-header { display: flex; justify-content: space-between; flex-wrap: wrap; }\n</style>\n<header class="site-header"><a class="logo" href="#top">Mendes Beats</a><nav><a href="#book">Book me</a></nav></header>\n',
         hint: 'flex-wrap: wrap;',
         checks: [
           { message: 'The header can wrap', dom: { selector: '.site-header', style: 'flex-wrap', styleValue: 'wrap' } },

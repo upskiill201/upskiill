@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Wealth isn\'t a salary',
-  summary: 'Miracle earns ₦900,000 a month. Is she wealthy? Not necessarily. Four cards on the difference between income and wealth, and the one number that measures it.',
+  summary: 'Miracle earns $9,000 a month. Is she wealthy? Not necessarily. Four cards on the difference between income and wealth, and the one number that measures it.',
   minutes: 10,
   outcomes: [
     'Explain the difference between income and wealth',
@@ -22,11 +22,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Net worth = assets − debts.</strong> It\'s the single best measure of wealth. It can be negative (more debt than assets), which is common early in life, and it can grow over decades.</p><p>Miracle: savings ₦1,400,000 + pension ₦1,100,000 − staff loan ₦250,000 = <strong>₦2,250,000</strong>.</p>',
+      html: '<p><strong>Net worth = assets − debts.</strong> It\'s the single best measure of wealth. It can be negative (more debt than assets), which is common early in life, and it can grow over decades.</p><p>Miracle: savings $14,000 + pension $11,000 − staff loan $2,500 = <strong>$22,500</strong>.</p>',
     },
     {
       kind: 'check',
-      question: 'Someone earns ₦2 million a month but owes more than they own. Are they wealthy?',
+      question: 'Someone earns $20,000 a month but owes more than they own. Are they wealthy?',
       options: ['No: their net worth is negative', 'Yes: they earn a lot', 'Can\'t say'],
       answer: 0,
       explanation: 'High income, negative net worth. Income isn\'t wealth.',
@@ -53,8 +53,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦1,400,000 + ₦1,100,000 − ₦250,000. What\'s Miracle\'s net worth?',
-        answers: ['2250000', '2,250,000', '₦2,250,000', '₦2250000'],
+        prompt: '$14,000 + $11,000 − $2,500. What\'s Miracle\'s net worth?',
+        answers: ['22500', '22,500', '$22,500', '$22500'],
         placeholder: 'A number',
       },
       {
@@ -80,8 +80,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'miracle',
-        message: 'I earn ₦900,000 a month, so I\'m doing well, right?',
-        prompt: 'Folake\'s best reply?',
+        message: 'I earn $9,000 a month, so I\'m doing well, right?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'Yes, you\'re rich.', why: 'Income isn\'t wealth.' },
           { text: 'You earn well. Whether you\'re building wealth depends on what you keep. What\'s your net worth?' },
@@ -110,8 +110,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Someone has assets of ₦500,000 and debts of ₦800,000. Net worth?',
-        answers: ['-300000', '−300000', '-300,000', '−300,000', '-₦300,000', '−₦300,000'],
+        prompt: 'Someone has assets of $5,000 and debts of $8,000. Net worth?',
+        answers: ['-3000', '−3000', '-3,000', '−3,000', '-$3,000', '−$3,000'],
         placeholder: 'A number (can be negative)',
       },
       {

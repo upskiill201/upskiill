@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: one week to go',
-  summary: 'Seven days to Black Friday. Cards removed, notifications off, list written, usual price noted. Kofi\'s phone is quieter than it\'s been all year. Check what you know: the plan, the pause rule, hours and cost per use, and the phone clean-up.',
+  summary: 'Seven days to Black Friday. Cards removed, notifications off, list written, usual price noted. Niko\'s phone is quieter than it\'s been all year. Check what you know: the plan, the pause rule, hours and cost per use, and the phone clean-up.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Prepare for a big sale', 'Use the pause rule and value maths'],
@@ -23,18 +23,18 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'sortGroups',
-        prompt: 'With a GH₵200 line: 24 hours or 30 days?',
+        prompt: 'With a $200 line: 24 hours or 30 days?',
         groups: ['24 hours', '30 days'],
         items: [
-          { text: 'A GH₵40 cap', group: 0 },
-          { text: 'A GH₵600 speaker', group: 1 },
-          { text: 'A GH₵120 jersey', group: 0 },
+          { text: 'A $40 cap', group: 0 },
+          { text: 'A $600 speaker', group: 1 },
+          { text: 'A $120 jersey', group: 0 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A GH₵300 bag used 150 times. Cost per use?',
-        answers: ['2', 'GH₵2', '2 cedis'],
+        prompt: 'A $300 bag used 150 times. Cost per use?',
+        answers: ['2', '$2'],
         placeholder: 'A number',
       },
       {
@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'There\'s a speaker on my wishlist from 30 days ago. Can I buy it?',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Yes, 30 days are up.', why: 'The pause ends with questions, not an automatic yes.' },
           { text: 'Never buy speakers.', why: 'The questions decide, not a ban.' },
@@ -80,11 +80,11 @@ const lesson: OriginalLesson = {
         prompt: 'Which part of this sale plan is missing a number?',
         lines: [
           'List: interface.',
-          'Usual price: GH₵880 to GH₵950.',
+          'Usual price: $880 to $950.',
           'Price limit: whatever looks like a good deal.',
         ],
         bug: 2,
-        fix: 'Price limit: GH₵800.',
+        fix: 'Price limit: $800.',
         explanation: '"Whatever looks good" lets the anchor decide.',
       },
       {
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Review, Chapter 3: "Was GH₵1,500" is a...',
+        prompt: 'Review, Chapter 3: "Was $1,500" is a...',
         options: [
           { text: 'A guarantee', why: 'It\'s a claim.' },
           { text: 'A decoy', why: 'A decoy is a third option.' },

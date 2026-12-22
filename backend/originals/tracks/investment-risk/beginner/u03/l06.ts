@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'The same fall, two deadlines',
-  summary: 'Two people each have ₹3 lakh in a spread of shares. Both see a 30% fall. One needs the money next year; the other in twenty years. Same fall, completely different outcome.',
+  summary: 'Two people each have $3,000 in a spread of shares. Both see a 30% fall. One needs the money next year; the other in twenty years. Same fall, completely different outcome.',
   minutes: 11,
   outcomes: [
     'See how time horizon changes what a fall means',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: '₹3,00,000, a 30% fall (example numbers)',
+      title: '$3,000, a 30% fall (example numbers)',
       before: {
         label: 'Needed in 1 year',
-        text: 'Falls to ₹2,10,000\nA year later: maybe recovered, maybe not\nIf not, ₹90,000 short on the day it\'s needed\nMust sell at whatever price it is\nThe fall becomes a real loss',
+        text: 'Falls to $2,100\nA year later: maybe recovered, maybe not\nIf not, $900 short on the day it\'s needed\nMust sell at whatever price it is\nThe fall becomes a real loss',
       },
       after: {
         label: 'Needed in 20 years',
-        text: 'Falls to ₹2,10,000\nNo need to sell\nKeeps adding monthly, buying at lower prices\nYears to recover before the money is needed\nThe fall is a bump on a long road',
+        text: 'Falls to $2,100\nNo need to sell\nKeeps adding monthly, buying at lower prices\nYears to recover before the money is needed\nThe fall is a bump on a long road',
       },
       notes: [
         'The fall is identical. The deadline decides whether it hurts.',
@@ -41,8 +41,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₹3,00,000 falls 30%. Value after?',
-        answers: ['210000', '2,10,000', '210,000', '₹2,10,000'],
+        prompt: '$3,000 falls 30%. Value after?',
+        answers: ['2100', '2,100', '$2,100'],
         placeholder: 'A number',
       },
       {
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Must sell at whatever price', group: 0 },
           { text: 'Keeps adding monthly', group: 1 },
-          { text: 'Could be ₹90,000 short', group: 0 },
+          { text: 'Could be $900 short', group: 0 },
           { text: 'Years to recover', group: 1 },
         ],
       },
@@ -108,8 +108,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'In the 1-year case, how much short is the person if it hasn\'t recovered? (₹3,00,000 − ₹2,10,000.)',
-        answers: ['90000', '90,000', '₹90,000', '₹90000'],
+        prompt: 'In the 1-year case, how much short is the person if it hasn\'t recovered? ($3,000 − $2,100.)',
+        answers: ['900', '$900'],
         placeholder: 'A number',
       },
       {

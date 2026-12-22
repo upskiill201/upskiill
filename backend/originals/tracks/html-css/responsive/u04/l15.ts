@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: wall, table, map',
-  summary: 'A cover wall that counts its own columns, a gig table a screen reader can read row by row, and a page laid out from Efua\'s sketch. Kofi sends Miracle the link. Quick checkpoint.',
+  summary: 'A cover wall that counts its own columns, a gig table a screen reader can read row by row, and a page laid out from Emma\'s sketch. Niko sends Miracle the link. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use a table for data', 'Choose auto-fill or auto-fit', 'Lay out a page with named areas'],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Lay out the page: .page gets display grid and grid-template-areas "head head" "beats gigs"',
-        starter: '<style>\n  .page { grid-template-columns: 2fr 1fr; }\n  header { grid-area: head; }\n  .beats { grid-area: beats; }\n  .gigs { grid-area: gigs; }\n</style>\n<main class="page"><header>Mensah Beats</header><section class="beats">Beats</section><section class="gigs">Gigs</section></main>\n',
-        solution: '<style>\n  .page { grid-template-columns: 2fr 1fr; display: grid; grid-template-areas: "head head" "beats gigs"; }\n  header { grid-area: head; }\n  .beats { grid-area: beats; }\n  .gigs { grid-area: gigs; }\n</style>\n<main class="page"><header>Mensah Beats</header><section class="beats">Beats</section><section class="gigs">Gigs</section></main>\n',
+        starter: '<style>\n  .page { grid-template-columns: 2fr 1fr; }\n  header { grid-area: head; }\n  .beats { grid-area: beats; }\n  .gigs { grid-area: gigs; }\n</style>\n<main class="page"><header>Mendes Beats</header><section class="beats">Beats</section><section class="gigs">Gigs</section></main>\n',
+        solution: '<style>\n  .page { grid-template-columns: 2fr 1fr; display: grid; grid-template-areas: "head head" "beats gigs"; }\n  header { grid-area: head; }\n  .beats { grid-area: beats; }\n  .gigs { grid-area: gigs; }\n</style>\n<main class="page"><header>Mendes Beats</header><section class="beats">Beats</section><section class="gigs">Gigs</section></main>\n',
         hint: 'display: grid; grid-template-areas: "head head" "beats gigs";',
         checks: [
           { message: 'A grid', dom: { selector: '.page', style: 'display', styleValue: 'grid' } },
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the two coming-soon covers fill the row: repeat(auto-fit, minmax(150px, 1fr))',
-        starter: '<style>\n  .coming-soon { display: grid; gap: 8px; }\n</style>\n<section class="coming-soon"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Kumasi Express cover"></section>\n',
-        solution: '<style>\n  .coming-soon { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }\n</style>\n<section class="coming-soon"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Kumasi Express cover"></section>\n',
+        starter: '<style>\n  .coming-soon { display: grid; gap: 8px; }\n</style>\n<section class="coming-soon"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Boulder Express cover"></section>\n',
+        solution: '<style>\n  .coming-soon { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }\n</style>\n<section class="coming-soon"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Boulder Express cover"></section>\n',
         hint: 'grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));',
         checks: [
           { message: 'Columns set', dom: { selector: '.coming-soon', style: 'grid-template-columns' } },

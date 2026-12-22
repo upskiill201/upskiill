@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: one Tab and in',
-  summary: 'David presses Tab once: "Skip to main content". Enter. He\'s in. Kwesi\'s screen reader says "Gigs, Mensah Beats" when the page opens and pronounces Akwaaba as Twi. Quick checkpoint.',
+  summary: 'David presses Tab once: "Skip to main content". Enter. He\'s in. Kevin\'s screen reader says "Gigs, Mendes Beats" when the page opens and pronounces Bem-vindos as Portuguese. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Add a working skip link', 'Set the page language and a specific title', 'Run the fifteen-minute check'],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Build the skip link: an a with class skip-link and href="#main" before the header, and main with id="main"',
-        starter: '<header><nav><a href="#gigs">Gigs</a></nav></header>\n<main>\n  <h1>Mensah Beats</h1>\n</main>\n',
-        solution: '<a class="skip-link" href="#main">Skip to main content</a>\n<header><nav><a href="#gigs">Gigs</a></nav></header>\n<main id="main">\n  <h1>Mensah Beats</h1>\n</main>\n',
+        starter: '<header><nav><a href="#gigs">Gigs</a></nav></header>\n<main>\n  <h1>Mendes Beats</h1>\n</main>\n',
+        solution: '<a class="skip-link" href="#main">Skip to main content</a>\n<header><nav><a href="#gigs">Gigs</a></nav></header>\n<main id="main">\n  <h1>Mendes Beats</h1>\n</main>\n',
         hint: '<a class="skip-link" href="#main">Skip to main content</a> first, and <main id="main">.',
         checks: [
           { message: 'A skip link', dom: { selector: 'a.skip-link[href="#main"]', count: 1 } },
@@ -38,12 +38,12 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does the screen reader announce when this page opens?',
-        code: '<html lang="en">\n<head><title>Gigs | Mensah Beats</title></head>',
+        code: '<html lang="en">\n<head><title>Gigs | Mendes Beats</title></head>',
         language: 'html',
         options: [
           { text: 'Nothing', why: 'The title is announced.' },
-          { text: '"Gigs, Mensah Beats", in an English voice' },
-          { text: '"Mensah Beats" only', why: 'The whole title is read.' },
+          { text: '"Gigs, Mendes Beats", in an English voice' },
+          { text: '"Mendes Beats" only', why: 'The whole title is read.' },
         ],
         answer: 1,
       },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
           ['Skip link', 'Jump past the nav'],
           ['lang="en"', 'The right voice and pronunciation'],
           ['<title>', 'Says which page you\'re on'],
-          ['span lang="tw"', 'A Twi phrase'],
+          ['span lang="pt"', 'A Portuguese phrase'],
         ],
       },
       {
@@ -117,12 +117,12 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Put the top of an accessible page in order.',
         language: 'html',
-        lines: ['<html lang="en">', '<title>Gigs | Mensah Beats</title>', '<a class="skip-link" href="#main">Skip to main content</a>', '<header><nav>...</nav></header>', '<main id="main">...</main>'],
+        lines: ['<html lang="en">', '<title>Gigs | Mendes Beats</title>', '<a class="skip-link" href="#main">Skip to main content</a>', '<header><nav>...</nav></header>', '<main id="main">...</main>'],
       },
     ],
   },
   reflect: {
-    prompt: 'Which of today\'s fixes would have helped you most, if you were David or Kwesi?',
+    prompt: 'Which of today\'s fixes would have helped you most, if you were David or Kevin?',
     starters: ['If I were...', 'The most helpful is...'],
   },
   deepen: {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: no more guessing',
-  summary: 'Efua asks why a heading is the wrong colour. This time Kofi doesn\'t guess. He counts: "0-1-1 beats 0-0-2. Fixed." Miracle claps on the video call. Quick checkpoint.',
+  summary: 'Emma asks why a heading is the wrong colour. This time Niko doesn\'t guess. He counts: "0-1-1 beats 0-0-2. Fixed." Miracle claps on the video call. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Choose a class or an id for the job', 'Predict which rule wins', 'Keep a stylesheet free of !important'],

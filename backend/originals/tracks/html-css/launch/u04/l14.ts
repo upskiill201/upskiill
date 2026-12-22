@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Make the gallery fast',
-  summary: 'Miracle\'s four-step routine for any page with lots of pictures. Kofi runs it on the gallery, and on Ama\'s phone it appears almost instantly.',
+  summary: 'Miracle\'s four-step routine for any page with lots of pictures. Niko runs it on the gallery, and on Zoe\'s phone it appears almost instantly.',
   minutes: 12,
   outcomes: ['Resize and compress images before uploading', 'Save images in a modern format', 'Lazy-load below-the-fold images and keep their sizes'],
   learn: [
@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
         { title: '1. Find the biggest shown size', body: 'The gallery shows covers at most about 300 pixels wide. For sharp phone screens, aim for about twice that: 600 pixels.' },
         { title: '2. Resize and compress', body: 'Resize each cover to 600 by 600 and save it compressed. Free image tools can do this; check locally which you have. Each file drops from several megabytes to well under one.' },
         { title: '3. Use a modern format', body: 'Save as WebP, which is usually much smaller than JPEG or PNG for the same look. Name files clearly.', code: '<img src="covers/rain-on-zinc.webp" alt="Rain on Zinc cover" width="600" height="600">', language: 'html' },
-        { title: '4. Lazy-load the lower ones', body: 'The first row loads straight away. Everything further down gets loading="lazy". Every image keeps its width and height.', code: '<img src="covers/kente-code.webp" alt="Kente Code cover" width="600" height="600" loading="lazy">', language: 'html' },
+        { title: '4. Lazy-load the lower ones', body: 'The first row loads straight away. Everything further down gets loading="lazy". Every image keeps its width and height.', code: '<img src="covers/silk-code.webp" alt="Silk Code cover" width="600" height="600" loading="lazy">', language: 'html' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'A fast gallery',
       caption: 'The first two covers load straight away; the rest wait. All keep their sizes, so nothing jumps.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }\n  .gallery img { width: 100%; height: auto; border-radius: 6px; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Osu cover" width="400" height="400">\n  <img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400">\n  <img src="cover-3.png" alt="Night Bus to Kumasi cover" width="400" height="400" loading="lazy">\n  <img src="cover-1.png" alt="Accra Sunrise Mix cover" width="400" height="400" loading="lazy">\n  <img src="cover-2.png" alt="Harmattan Morning cover" width="400" height="400" loading="lazy">\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }\n  .gallery img { width: 100%; height: auto; border-radius: 6px; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Rio cover" width="400" height="400">\n  <img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400">\n  <img src="cover-3.png" alt="Night Bus to Boulder cover" width="400" height="400" loading="lazy">\n  <img src="cover-1.png" alt="Denver Sunrise Mix cover" width="400" height="400" loading="lazy">\n  <img src="cover-2.png" alt="Misty Morning cover" width="400" height="400" loading="lazy">\n</section>\n',
       challenge: 'Check every img: does each have alt, width and height?',
     },
     {
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the third cover lazy and give it its size: loading="lazy", width="400" and height="400"',
-        starter: '<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Osu cover" width="400" height="400">\n  <img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400">\n  <img src="cover-3.png" alt="Night Bus to Kumasi cover">\n</section>\n',
-        solution: '<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Osu cover" width="400" height="400">\n  <img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400">\n  <img src="cover-3.png" alt="Night Bus to Kumasi cover" width="400" height="400" loading="lazy">\n</section>\n',
+        starter: '<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Rio cover" width="400" height="400">\n  <img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400">\n  <img src="cover-3.png" alt="Night Bus to Boulder cover">\n</section>\n',
+        solution: '<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Rio cover" width="400" height="400">\n  <img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400">\n  <img src="cover-3.png" alt="Night Bus to Boulder cover" width="400" height="400" loading="lazy">\n</section>\n',
         hint: 'Add width="400" height="400" loading="lazy" to the third img.',
         checks: [
           { message: 'The third cover is lazy', dom: { selector: 'img[src="cover-3.png"][loading="lazy"]', count: 1 } },
@@ -75,10 +75,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the image that will make the page jump.',
         language: 'html',
-        lines: ['<img src="covers/rain-on-zinc.webp" alt="Rain on Zinc cover" width="600" height="600">', '<img src="covers/kente-code.webp" alt="Kente Code cover" loading="lazy">', '<img src="covers/labadi-waves.webp" alt="Labadi Waves cover" width="600" height="600" loading="lazy">'],
+        lines: ['<img src="covers/rain-on-zinc.webp" alt="Rain on Zinc cover" width="600" height="600">', '<img src="covers/silk-code.webp" alt="Silk Code cover" loading="lazy">', '<img src="covers/lakeside-waves.webp" alt="Lakeside Waves cover" width="600" height="600" loading="lazy">'],
         bug: 1,
         explanation: 'No width or height, so the page doesn\'t know how much space to save.',
-        fix: '<img src="covers/kente-code.webp" alt="Kente Code cover" width="600" height="600" loading="lazy">',
+        fix: '<img src="covers/silk-code.webp" alt="Silk Code cover" width="600" height="600" loading="lazy">',
       },
       {
         kind: 'chatReply',
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'A fast, accessible gallery image.',
         language: 'html',
-        template: '<img src="covers/kente-code.[[1]]" alt="Kente Code cover" width="600" height="600" loading="[[2]]">',
+        template: '<img src="covers/silk-code.[[1]]" alt="Silk Code cover" width="600" height="600" loading="[[2]]">',
         blanks: [['webp'], ['lazy']],
         distractors: ['bmp', 'later', 'eager'],
       },

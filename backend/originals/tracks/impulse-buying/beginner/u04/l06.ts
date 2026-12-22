@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'No, and still friends',
-  summary: 'Yaw\'s Takoradi group chat is planning a December trip: GH₵1,200 each. Yaw, GH₵2,900 in debt, is about to say yes. Tey and Kofi help him find the words for a no that keeps his friends.',
+  summary: 'Max\'s Pueblo group chat is planning a December trip: $1,200 each. Max, $2,900 in debt, is about to say yes. Tey and Niko help him find the words for a no that keeps his friends.',
   minutes: 11,
   outcomes: [
     'Say no to group spending honestly and briefly',
@@ -15,8 +15,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Yaw\'s group chat: "December trip, GH₵1,200 each, who\'s in?" Ten thumbs up. Yaw\'s thumb is hovering. What\'s pulling him?', replies: ['Not wanting to be left out?'] },
-        { tey: 'Exactly. And not wanting anyone to guess he\'s in trouble. But a yes means GH₵1,200 more he doesn\'t have, likely on pay later again. So: how to say no and stay in the group?', replies: ['How much should he explain?'] },
+        { tey: 'Max\'s group chat: "December trip, $1,200 each, who\'s in?" Ten thumbs up. Max\'s thumb is hovering. What\'s pulling him?', replies: ['Not wanting to be left out?'] },
+        { tey: 'Exactly. And not wanting anyone to guess he\'s in trouble. But a yes means $1,200 more he doesn\'t have, likely on pay later again. So: how to say no and stay in the group?', replies: ['How much should he explain?'] },
         { tey: 'Less than he thinks. "I\'m out for this one, I\'m saving this year" is honest and complete. He doesn\'t owe anyone his debt story. Some friends will ask; he can share if he wants, but he doesn\'t have to.', replies: ['And staying in the group?'] },
         { tey: 'Offer what he can be part of: "I\'ll be home in December. Let\'s do a beach day when you\'re back." Or the planning, the photos, the playlist. People remember who was there, not who paid most.', replies: ['What if they tease him?'] },
         { tey: 'Light teasing usually fades if he stays relaxed: "Haha, I know. Next year I\'m in." Repeat, don\'t explain. If a friend keeps pushing after a clear no, that tells him something about the friend, not about him.', replies: ['Will it change the friendships?'] },
@@ -36,9 +36,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'What do I even say in the group chat?',
-        prompt: 'Kofi\'s best suggestion?',
+        prompt: 'Niko\'s best suggestion?',
         options: [
-          { text: '"I\'m in!" and figure it out later.', why: 'That\'s GH₵1,200 more debt.' },
+          { text: '"I\'m in!" and figure it out later.', why: 'That\'s $1,200 more debt.' },
           { text: '"I\'m out for this one, I\'m saving this year. Beach day when you\'re back? I\'m in for that."' },
           { text: 'A long message explaining all his debts.', why: 'He doesn\'t owe anyone his debt story.' },
         ],
@@ -57,11 +57,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Someone teases: "Yaw the saver, eh?" What\'s the best response?',
+        prompt: 'Someone teases: "Max the saver, eh?" What\'s the best response?',
         options: [
           { text: 'Relaxed and short: "Haha, I know. Next year I\'m in."' },
           { text: 'Get angry', why: 'It turns light teasing into a fight.' },
-          { text: 'Give in and say yes', why: 'One joke isn\'t worth GH₵1,200.' },
+          { text: 'Give in and say yes', why: 'One joke isn\'t worth $1,200.' },
         ],
         answer: 0,
       },
@@ -74,8 +74,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Yaw said yes on pay later, his debt would go from GH₵2,900 to how much?',
-        answers: ['4100', '4,100', 'GH₵4,100', 'GH₵4100'],
+        prompt: 'If Max said yes on pay later, his debt would go from $2,900 to how much?',
+        answers: ['4100', '4,100', '$4,100', '$4100'],
         placeholder: 'A number',
       },
       {
@@ -89,11 +89,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which part of Yaw\'s draft message isn\'t needed?',
+        prompt: 'Which part of Max\'s draft message isn\'t needed?',
         lines: [
           'I\'m out for this one.',
           'I\'m saving this year.',
-          'I owe GH₵2,900 on three apps and one is messaging my mum.',
+          'I owe $2,900 on three apps and one is messaging my mum.',
           'Beach day when you\'re back?',
         ],
         bug: 2,
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'You\'re probably not alone',
     summary: 'Surveys in many countries find that a large share of young adults have overspent to keep up with friends or felt pressure to join plans they couldn\'t afford. Saying no out loud makes it easier for others to say it too.',
   },
-  notes: 'Fictional: December trip GH₵1,200 each; 2,900 + 1,200 = 4,100. Peer spending pressure surveys (e.g. various bank/credit surveys in UK/US); stated qualitatively.',
+  notes: 'Fictional: December trip $1,200 each; 2,900 + 1,200 = 4,100. Peer spending pressure surveys (e.g. various bank/credit surveys in UK/US); stated qualitatively.',
 };
 
 export default lesson;

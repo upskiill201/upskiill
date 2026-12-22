@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'The hardest question',
-  summary: 'Thursday, 11 p.m. Remi can\'t sleep. Everything is ready, except one thing. What if Kamau asks the question nobody can answer: "How do I know this will last?" He opens Tey.',
+  summary: 'Thursday, 11 p.m. Remi can\'t sleep. Everything is ready, except one thing. What if Berg asks the question nobody can answer: "How do I know this will last?" He opens Tey.',
   minutes: 11,
   outcomes: [
     'Prepare for the hardest question before the meeting',
@@ -28,11 +28,11 @@ const lesson: OriginalLesson = {
           replies: ['What if he pushes harder?'],
         },
         {
-          tey: "Breathe, slow down, and keep it short. Don't over-explain: long answers sound defensive. If you don't know something, say so and say when you'll find out. And remember: you can pass a question to the person who knows best. \"Wanjiku, do you want to take the audit side?\"",
+          tey: "Breathe, slow down, and keep it short. Don't over-explain: long answers sound defensive. If you don't know something, say so and say when you'll find out. And remember: you can pass a question to the person who knows best. \"Ingrid, do you want to take the audit side?\"",
           replies: ['Anything else?'],
         },
         {
-          tey: "One thing. Kamau started in the warehouse 22 years ago. He'll like Njeri's story more than any chart. You're not there to be perfect. You're there to show him five people fixed something that had been broken for years. Go to sleep.",
+          tey: "One thing. Berg started in the warehouse 22 years ago. He'll like Irena's story more than any chart. You're not there to be perfect. You're there to show him five people fixed something that had been broken for years. Go to sleep.",
         },
       ],
     },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         prompt: 'When is it right to pass the question to someone else?',
         options: [
           { text: 'Whenever Remi is nervous', why: 'Only when they\'re the better expert.' },
-          { text: 'When they know the answer best, like Wanjiku on audit' },
+          { text: 'When they know the answer best, like Ingrid on audit' },
           { text: 'Never', why: 'Passing to the expert is a strength.' },
         ],
         answer: 1,
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the hard question to Remi\'s approach.',
         pairs: [
           ['"Will it last?"', 'Show the system'],
-          ['"Is audit safe?"', 'Pass to Wanjiku'],
+          ['"Is audit safe?"', 'Pass to Ingrid'],
           ['"What did it cost?"', '"I\'ll find out by Monday."'],
         ],
       },
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
     title: 'Answer it tonight',
     summary: 'Before your next important meeting, write down the one question you hope nobody asks. Then write a three-sentence answer. You\'ll walk in calmer.',
   },
-  notes: 'Preparing for difficult questions in senior presentations (anticipation, brevity, honesty about unknowns, deferring to experts) reflects standard executive-communication guidance. Mr Kamau\'s background is fixed in CAST.md (started in the Synergix warehouse 22 years ago).',
+  notes: 'Preparing for difficult questions in senior presentations (anticipation, brevity, honesty about unknowns, deferring to experts) reflects standard executive-communication guidance. Mr Berg\'s background is fixed in CAST.md (started in the Synergix warehouse 22 years ago).',
 };
 
 export default lesson;

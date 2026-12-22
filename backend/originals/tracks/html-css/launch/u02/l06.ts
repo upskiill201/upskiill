@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'No mouse, no hover',
-  summary: 'Ama taps the cards on her phone. Nothing lifts. Grandma\'s friend, who uses the keyboard, tabs through the links and can\'t see where she is. Tey explains who never sees a hover.',
+  summary: 'Zoe taps the cards on her phone. Nothing lifts. Grandma\'s friend, who uses the keyboard, tabs through the links and can\'t see where she is. Tey explains who never sees a hover.',
   minutes: 11,
   outcomes: ['Explain why hover alone isn\'t enough', 'Show keyboard users where they are with :focus-visible', 'Never hide important information behind hover'],
   learn: [
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why didn\'t the cards lift on Ama\'s phone?',
+        prompt: 'Why didn\'t the cards lift on Zoe\'s phone?',
         options: [
           { text: 'Phones have no pointer floating over the page, so there\'s no hover' },
           { text: 'Her phone is too old', why: 'No phone has hover in the same way.' },

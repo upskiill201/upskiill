@@ -8,20 +8,20 @@ import u05 from './long-term-wealth/beginner/u05';
 /**
  * Money Habits That Build Long-Term Wealth — storyline "Miracle's Long Game".
  * A SHORT Original (5 chapters × 10 lessons) in the Personal Finance set.
- * Miracle (25, team lead at Afiya, Lagos; after Machine Learning for
- * Beginners). Her dad, a schoolteacher in Buea, calls: he retires next year
+ * Miracle (25, team lead at Afiya, Boston; after Machine Learning for
+ * Beginners). Her dad, a schoolteacher in Eugene, calls: he retires next year
  * with a small pension and almost no savings. Miracle sees that the habits
- * she builds in her twenties decide her sixties. Folake (COO) turns out to be
+ * she builds in her twenties decide her sixties. Freya (COO) turns out to be
  * a quiet long-term saver. Device: the 40-year map (net worth and habits), v1–v5.
  * General principles only: no products, no personal investment advice
  * (playbook §9). Growth examples use stated example rates, never promises.
  *
  * Running numbers:
- * - Miracle: take-home ₦900,000/month; spends ₦780,000; saves ₦120,000 into
- *   a basic savings account. Savings ₦1,400,000; workplace pension pot
- *   ₦1,100,000 (never checked); staff loan ₦250,000 left. Net worth ₦2,250,000.
- * - Dad: 59, retires at 60; small pension; savings about 400,000 FCFA.
- * - Folake: started saving 20% at 23; now ~45.
+ * - Miracle: take-home $9,000/month; spends $7,800; saves $1,200 into
+ *   a basic savings account. Savings $14,000; workplace pension pot
+ *   $11,000 (never checked); staff loan $2,500 left. Net worth $22,500.
+ * - Dad: 59, retires at 60; small pension; savings about $4,000.
+ * - Freya: started saving 20% at 23; now ~45.
  * Outline: docs/originals/money-track-outline.md (Part 2).
  */
 const track: OriginalTrackDef = {
@@ -41,7 +41,7 @@ const track: OriginalTrackDef = {
       shortDescription:
         'Wealth isn\'t a salary; it\'s what you keep and grow over time. Learn the handful of habits that build it on any income: pay future you first, let compounding work, avoid expensive debt, grow the gap, and stay the course.',
       description:
-        "Miracle is 25, leads a team at a Lagos health-tech startup, and earns more than she ever imagined. Then her dad calls from Buea. He's retiring next year after 35 years of teaching, with a small pension and almost nothing saved. \"I always thought I'd start next year.\" Miracle realises she's been doing exactly the same. Follow her as she works out her net worth for the first time, sets up saving that runs on its own, learns why starting early matters more than earning a lot, grows the gap between what she earns and spends, and builds a 40-year plan, while finding a way to help her dad. No get-rich-quick, no product tips: just the habits that work, explained simply.",
+        "Miracle is 25, leads a team at a Boston health-tech startup, and earns more than she ever imagined. Then her dad calls from Eugene. He's retiring next year after 35 years of teaching, with a small pension and almost nothing saved. \"I always thought I'd start next year.\" Miracle realises she's been doing exactly the same. Follow her as she works out her net worth for the first time, sets up saving that runs on its own, learns why starting early matters more than earning a lot, grows the gap between what she earns and spends, and builds a 40-year plan, while finding a way to help her dad. No get-rich-quick, no product tips: just the habits that work, explained simply.",
       startingPoint:
         'You earn some money and want it to add up to something over the years. No investing knowledge needed.',
       endOutcome: 'Set up the habits that build long-term wealth: a known net worth, automatic long-term saving, low expensive debt, and a plan you\'ll keep for decades.',

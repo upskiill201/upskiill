@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the record shelf',
-  summary: 'Efua points at each beat card in turn. Each one floats up a few pixels and settles back. "Like flicking through records," she says. Quick checkpoint.',
+  summary: 'Emma points at each beat card in turn. Each one floats up a few pixels and settles back. "Like flicking through records," she says. Quick checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Style a hover state', 'Add a transition with duration and easing', 'Lift a card with transform'],
@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Build the lift: .card gets transition transform 200ms ease-out, .card:hover gets transform translateY(-4px)',
-        starter: '<style>\n  .card { background-color: #1F2E52; }\n\n</style>\n<article class="card">Jollof Bounce</article>\n',
-        solution: '<style>\n  .card { background-color: #1F2E52; transition: transform 200ms ease-out; }\n  .card:hover { transform: translateY(-4px); }\n</style>\n<article class="card">Jollof Bounce</article>\n',
+        starter: '<style>\n  .card { background-color: #1F2E52; }\n\n</style>\n<article class="card">Jelly Bounce</article>\n',
+        solution: '<style>\n  .card { background-color: #1F2E52; transition: transform 200ms ease-out; }\n  .card:hover { transform: translateY(-4px); }\n</style>\n<article class="card">Jelly Bounce</article>\n',
         hint: 'transition on the normal rule, transform on :hover.',
         checks: [
           { message: 'A transition on the card', dom: { selector: '.card', style: 'transition' } },

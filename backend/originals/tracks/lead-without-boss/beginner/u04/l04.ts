@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'That\'s a terrible idea.', why: 'Disagrees with the person, not just the idea.' },
           { text: '(Stays silent and nods.)', why: 'The 85%. And the goal quietly dies.' },
-          { text: 'Can I offer a concern? Mama Mboga told us 21 days might make them leave. 10 may not keep them. Could one Saturday change get us to five?' },
+          { text: 'Can I offer a concern? Green Corner told us 21 days might make them leave. 10 may not keep them. Could one Saturday change get us to five?' },
         ],
         answer: 2,
       },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why link the concern to keeping Mama Mboga?',
+        prompt: 'Why link the concern to keeping Green Corner?',
         options: [
           { text: 'It connects to a goal the senior person cares about, so it\'s easier to hear' },
           { text: 'To guilt-trip him', why: 'It\'s a shared goal, not guilt.' },
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
           'Could one Saturday change get us to five?',
         ],
         bug: 1,
-        fix: 'Mama Mboga told us long waits might make them leave.',
+        fix: 'Green Corner told us long waits might make them leave.',
         explanation: '"You don\'t understand" attacks the person. Give the reason instead.',
       },
       {

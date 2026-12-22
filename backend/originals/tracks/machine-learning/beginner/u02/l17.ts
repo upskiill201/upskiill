@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Common pandas bugs',
-  summary: 'Chidi decides to "help" and writes his own cleaning script. It runs, sort of. Miracle finds five bugs, every one of them a classic. Halima makes a list so she never makes them herself.',
+  summary: 'Cyrus decides to "help" and writes his own cleaning script. It runs, sort of. Miracle finds five bugs, every one of them a classic. Yasmin makes a list so she never makes them herself.',
   minutes: 12,
   outcomes: [
     'Spot the five most common pandas mistakes',
@@ -14,14 +14,14 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Chidi\'s script, and the fixes',
+      title: 'Cyrus\'s script, and the fixes',
       before: {
-        label: 'Chidi\'s version',
-        text: 'df.drop_duplicates()\nlong = df[df["wait_days"] > 14 and df["sms_reminder"] == 0]\nyaba = df[df["clinic"] = "Yaba"]\nrate = df.groupby("clinic")["no_show"].sum()\nprint(df["Clinic"])',
+        label: 'Cyrus\'s version',
+        text: 'df.drop_duplicates()\nlong = df[df["wait_days"] > 14 and df["sms_reminder"] == 0]\nyaba = df[df["clinic"] = "York"]\nrate = df.groupby("clinic")["no_show"].sum()\nprint(df["Clinic"])',
       },
       after: {
         label: 'Fixed',
-        text: 'df = df.drop_duplicates()\nlong = df[(df["wait_days"] > 14) & (df["sms_reminder"] == 0)]\nyaba = df[df["clinic"] == "Yaba"]\nrate = df.groupby("clinic")["no_show"].mean()\nprint(df["clinic"])',
+        text: 'df = df.drop_duplicates()\nlong = df[(df["wait_days"] > 14) & (df["sms_reminder"] == 0)]\nyaba = df[df["clinic"] == "York"]\nrate = df.groupby("clinic")["no_show"].mean()\nprint(df["clinic"])',
       },
       notes: [
         'Bug 1 (silent): not storing the result. drop_duplicates() returns a new table; df is unchanged.',
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'writeCode',
-        prompt: 'Fix Chidi\'s filter so it runs and prints 151',
+        prompt: 'Fix Cyrus\'s filter so it runs and prints 151',
         starter: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\nlong = df[df["wait_days"] > 14 and df["sms_reminder"] = 0]\nprint(len(long))\n',
         solution: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\nlong = df[(df["wait_days"] > 14) & (df["sms_reminder"] == 0)]\nprint(len(long))\n',
         hint: 'Brackets around each condition, & between them, == to compare',
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
           { text: 'df["Clinic"] (wrong capital)', group: 0 },
           { text: 'df.drop_duplicates() not stored', group: 1 },
           { text: '.sum() instead of .mean() for a rate', group: 1 },
-          { text: 'df[df["clinic"] = "Yaba"]', group: 0 },
+          { text: 'df[df["clinic"] = "York"]', group: 0 },
         ],
       },
       {
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Fix the comparison.',
         language: 'python',
-        template: 'yaba = df[df["clinic"] [[1]] "Yaba"]',
+        template: 'york = df[df["clinic"] [[1]] "York"]',
         blanks: [['==']],
         distractors: ['=', ':='],
       },

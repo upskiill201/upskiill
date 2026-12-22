@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'A folder you can find things in',
-  summary: 'Before uploading v2.0, Kofi opens his site folder. Forty files, three called "final". Efua helps him tidy it, and makes him keep a copy somewhere safe.',
+  summary: 'Before uploading v2.0, Niko opens his site folder. Forty files, three called "final". Emma helps him tidy it, and makes him keep a copy somewhere safe.',
   minutes: 11,
   outcomes: ['Organise a site folder clearly', 'Keep only the files the site needs online', 'Keep a backup before every big upload'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Messy folder vs tidy folder',
       before: { label: 'Before', text: 'index.html\nindex-final.html\nindex-final-REAL.html\nstyle.css\nstyle-old.css\npage2.html\nIMG_4471.PNG\nnotes-for-me.txt\n...forty files in one place' },
-      after: { label: 'After', text: 'index.html\nbeats.html\ngigs.html\nbook.html\nthanks.html\n404.html\nstyle.css\ncovers/\n  rain-on-zinc.webp\n  kente-code.webp\nimages/\n  share.jpg\nfavicon.png\nsitemap.xml' },
+      after: { label: 'After', text: 'index.html\nbeats.html\ngigs.html\nbook.html\nthanks.html\n404.html\nstyle.css\ncovers/\n  rain-on-zinc.webp\n  silk-code.webp\nimages/\n  share.jpg\nfavicon.png\nsitemap.xml' },
       notes: [
         'One version of each page. Old copies go in the backup, not online.',
         'Images in their own folders, named in lowercase with hyphens.',
@@ -21,14 +21,14 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Back up before you upload.</strong> Copy the whole folder somewhere else, like a USB stick or cloud storage, and name it with the version and date: mensah-beats-v2.0-2026-12-20. If anything goes wrong, you can put the old version back in minutes.</p>',
+      html: '<p><strong>Back up before you upload.</strong> Copy the whole folder somewhere else, like a USB stick or cloud storage, and name it with the version and date: mendes-beats-v2.0-2026-12-20. If anything goes wrong, you can put the old version back in minutes.</p>',
     },
     {
       kind: 'tryIt',
       title: 'Links that match the folders',
       caption: 'When images live in a covers folder, the src includes the folder name.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  img { width: 160px; height: auto; border-radius: 12px; }\n</style>\n<h1>Folder paths</h1>\n<img src="cover-2.png" alt="Kente Code cover" width="400" height="400">\n<p>On the real site this would be covers/kente-code.webp.</p>\n',
-      challenge: 'Write the src you\'d use for a file called labadi-waves.webp inside the covers folder.',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  img { width: 160px; height: auto; border-radius: 12px; }\n</style>\n<h1>Folder paths</h1>\n<img src="cover-2.png" alt="Silk Code cover" width="400" height="400">\n<p>On the real site this would be covers/silk-code.webp.</p>\n',
+      challenge: 'Write the src you\'d use for a file called lakeside-waves.webp inside the covers folder.',
     },
     {
       kind: 'callout',
@@ -52,17 +52,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'The cover moved into the covers folder. Change the src to "covers/kente-code.webp"',
-        starter: '<img src="kente-code.webp" alt="Kente Code cover" width="600" height="600">\n',
-        solution: '<img src="covers/kente-code.webp" alt="Kente Code cover" width="600" height="600">\n',
+        prompt: 'The cover moved into the covers folder. Change the src to "covers/silk-code.webp"',
+        starter: '<img src="silk-code.webp" alt="Silk Code cover" width="600" height="600">\n',
+        solution: '<img src="covers/silk-code.webp" alt="Silk Code cover" width="600" height="600">\n',
         hint: 'Put covers/ in front of the file name.',
         checks: [
-          { message: 'The new path', dom: { selector: 'img', attr: 'src', attrValue: 'covers/kente-code.webp' } },
+          { message: 'The new path', dom: { selector: 'img', attr: 'src', attrValue: 'covers/silk-code.webp' } },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why name a backup "mensah-beats-v2.0-2026-12-20"?',
+        prompt: 'Why name a backup "mendes-beats-v2.0-2026-12-20"?',
         options: [
           { text: 'Backups need long names to work', why: 'It\'s so you can find the right one.' },
           { text: 'You can tell exactly which version and day it is, months later' },
@@ -83,10 +83,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the image that won\'t load after the tidy-up.',
         language: 'html',
-        lines: ['<img src="covers/rain-on-zinc.webp" alt="Rain on Zinc cover">', '<img src="IMG_4471.PNG" alt="Labadi Waves cover">', '<img src="covers/kente-code.webp" alt="Kente Code cover">'],
+        lines: ['<img src="covers/rain-on-zinc.webp" alt="Rain on Zinc cover">', '<img src="IMG_4471.PNG" alt="Lakeside Waves cover">', '<img src="covers/silk-code.webp" alt="Silk Code cover">'],
         bug: 1,
-        explanation: 'That file was renamed and moved. It\'s now covers/labadi-waves.webp.',
-        fix: '<img src="covers/labadi-waves.webp" alt="Labadi Waves cover">',
+        explanation: 'That file was renamed and moved. It\'s now covers/lakeside-waves.webp.',
+        fix: '<img src="covers/lakeside-waves.webp" alt="Lakeside Waves cover">',
       },
       {
         kind: 'chatReply',
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the path.',
         language: 'html',
-        template: '<img src="[[1]]/labadi-waves.[[2]]" alt="Labadi Waves cover">',
+        template: '<img src="[[1]]/lakeside-waves.[[2]]" alt="Lakeside Waves cover">',
         blanks: [['covers'], ['webp']],
         distractors: ['Covers', 'final', 'txt'],
       },

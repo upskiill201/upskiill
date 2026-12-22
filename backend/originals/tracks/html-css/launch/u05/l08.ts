@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'A friendly "page not found"',
-  summary: 'Ama types the address wrong and gets a grey, scary error. Tey shows Kofi how to make a "page not found" page that sounds like him and helps people find their way back.',
+  summary: 'Zoe types the address wrong and gets a grey, scary error. Tey shows Niko how to make a "page not found" page that sounds like him and helps people find their way back.',
   minutes: 11,
   outcomes: ['Explain what a 404 is', 'Write a helpful 404 page', 'Know that many hosts show a 404.html file automatically'],
   learn: [
@@ -29,9 +29,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Mensah Beats 404',
-      caption: 'Friendly, in Kofi\'s voice, and full of ways back.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; padding: 16px; }\n  h1 { color: #FF9600; }\n  a { color: #FFC83D; }\n</style>\n<main>\n  <h1>This beat isn\'t here</h1>\n  <p>The page you wanted doesn\'t exist, or it moved. Try one of these:</p>\n  <ul>\n    <li><a href="index.html">Go to the home page</a></li>\n    <li><a href="beats.html">Listen to all beats</a></li>\n    <li><a href="book.html">Book Kofi for your event</a></li>\n  </ul>\n</main>\n',
+      title: 'Mendes Beats 404',
+      caption: 'Friendly, in Niko\'s voice, and full of ways back.',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; padding: 16px; }\n  h1 { color: #FF9600; }\n  a { color: #FFC83D; }\n</style>\n<main>\n  <h1>This beat isn\'t here</h1>\n  <p>The page you wanted doesn\'t exist, or it moved. Try one of these:</p>\n  <ul>\n    <li><a href="index.html">Go to the home page</a></li>\n    <li><a href="beats.html">Listen to all beats</a></li>\n    <li><a href="book.html">Book Niko for your event</a></li>\n  </ul>\n</main>\n',
       challenge: 'Add a link to gigs.html with clear text.',
     },
     {
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"This beat isn\'t here"', 'Says clearly what happened'],
           ['Link to home', 'A way back'],
-          ['Link to Book Kofi', 'Keeps a booking alive'],
+          ['Link to Book Niko', 'Keeps a booking alive'],
         ],
       },
       {
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'That\'s your fault.', why: 'Typos happen; help people back.' },
           { text: 'Grey pages are fine.', why: 'People often leave.' },
-          { text: 'Kofi\'s adding a friendly 404 page, so typos land somewhere with links back.' },
+          { text: 'Niko\'s adding a friendly 404 page, so typos land somewhere with links back.' },
         ],
         answer: 2,
       },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Search engines need it', why: 'It\'s for people.' },
           { text: 'It hides the error', why: 'It helps people carry on.' },
-          { text: 'So people know they\'re still on Mensah Beats, and can use the menu' },
+          { text: 'So people know they\'re still on Mendes Beats, and can use the menu' },
         ],
         answer: 2,
       },

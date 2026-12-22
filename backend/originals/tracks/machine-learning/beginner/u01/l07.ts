@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Training and predicting',
-  summary: 'Bisi wants to know when the model will "do" something. Miracle draws two boxes on the whiteboard: first the model learns from the past, then it guesses about the future. Every model works in these two steps.',
+  summary: 'Beth wants to know when the model will "do" something. Miracle draws two boxes on the whiteboard: first the model learns from the past, then it guesses about the future. Every model works in these two steps.',
   minutes: 10,
   outcomes: [
     'Tell training from predicting',
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       title: 'Two steps, every time',
       before: {
         label: 'Training (learning from the past)',
-        text: 'Input: past appointments WITH the answer.\nAmina, 3 days, reminder: came.\nTolu, 21 days, no reminder: missed.\n...\nThe model looks for patterns.\nOutput: a model (a rule-finder that has learned).',
+        text: 'Input: past appointments WITH the answer.\nAmina, 3 days, reminder: came.\nToni, 21 days, no reminder: missed.\n...\nThe model looks for patterns.\nOutput: a model (a rule-finder that has learned).',
       },
       after: {
         label: 'Predicting (guessing about the future)',
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Halima\'s sticky-note rule: which part was "training"?',
+        prompt: 'Yasmin\'s sticky-note rule: which part was "training"?',
         options: [
           { text: 'Finding the rule from the 12 patients' },
           { text: 'Using the rule on a new patient', why: 'That\'s predicting.' },

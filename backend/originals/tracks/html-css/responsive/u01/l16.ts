@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Boxes: myth or fact?',
-  summary: 'Clinton has been "helping" by reading forum posts about CSS boxes. Some of what he found is true. A lot of it isn\'t. Sort them out before Kofi copies any of it.',
+  summary: 'Clinton has been "helping" by reading forum posts about CSS boxes. Some of what he found is true. A lot of it isn\'t. Sort them out before Niko copies any of it.',
   minutes: 11,
   outcomes: ['Separate box model myths from facts', 'Explain why margin and padding aren\'t interchangeable', 'Remember which layers a background fills'],
   learn: [

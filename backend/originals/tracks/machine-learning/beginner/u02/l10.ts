@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: asking the table',
-  summary: 'Halima can pick a column, filter rows, count values and compare groups. Bisi\'s reminder hunch now has a number behind it. Quick check before the messy part: cleaning.',
+  summary: 'Yasmin can pick a column, filter rows, count values and compare groups. Beth\'s reminder hunch now has a number behind it. Quick check before the messy part: cleaning.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Pick, filter, count and group without notes', 'Read a group rate correctly'],
@@ -36,8 +36,8 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\nprint(df.groupby("clinic")["no_show"].mean().round(3))\n',
         hint: 'groupby("clinic")["no_show"].mean()',
         checks: [
-          { message: 'Show Gumel 0.373', outputIncludes: 'Gumel 0.373' },
-          { message: 'Show Yaba 0.212', outputIncludes: 'Yaba 0.212' },
+          { message: 'Show Dover 0.373', outputIncludes: 'Dover 0.373' },
+          { message: 'Show York 0.212', outputIncludes: 'York 0.212' },
         ],
       },
       {
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the question to the tool.',
         pairs: [
           ['Longest wait?', '.max()'],
-          ['Only Gumel\'s bookings?', 'df[df["clinic"] == "Gumel"]'],
+          ['Only Dover\'s bookings?', 'df[df["clinic"] == "Dover"]'],
           ['How many of each clinic?', 'value_counts()'],
           ['Rate per clinic?', 'groupby + mean'],
         ],
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Halima\'s rule as a filter.',
+        prompt: 'Yasmin\'s rule as a filter.',
         language: 'python',
         template: 'df[(df["wait_days"] > 14) [[1]] (df["sms_reminder"] [[2]] 0)]',
         blanks: [['&'], ['==']],
@@ -99,12 +99,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'folake',
-        message: 'Gumel has a 37% no-show rate! Close it?',
-        prompt: "Halima's best reply?",
+        message: 'Dover has a 37% no-show rate! Close it?',
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, close it.', why: 'High no-shows is a reason to help, and 134 bookings is a small sample.' },
-          { text: 'Gumel is rural: patients travel far and the rain hits harder. It needs more help, not closing. And it\'s only 134 bookings, so the rate is less certain.' },
-          { text: '37% is normal everywhere.', why: 'The average is 18.3%. Gumel is very different.' },
+          { text: 'Dover is rural: patients travel far and the rain hits harder. It needs more help, not closing. And it\'s only 134 bookings, so the rate is less certain.' },
+          { text: '37% is normal everywhere.', why: 'The average is 18.3%. Dover is very different.' },
         ],
         answer: 1,
       },
@@ -117,13 +117,13 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'Which clinic has the highest no-show rate?',
-        answers: ['Gumel'],
+        answers: ['Dover'],
         placeholder: 'A clinic',
       },
     ],
   },
   reflect: {
-    prompt: 'Folake\'s first reaction to Gumel was to close it. How would you present a "bad" number so people respond with help instead of blame?',
+    prompt: 'Freya\'s first reaction to Dover was to close it. How would you present a "bad" number so people respond with help instead of blame?',
     starters: ['I\'d say...', 'I\'d add...'],
   },
   notes: 'Checkpoint for Chapter 2 lessons 6-9. sms_reminder == 0: 2400 - 1382 = 1018. Rainy-day bookings 599; missed on rainy days = 0.215 x 599, checked by the solution run (129). Gumel 0.373, Yaba 0.212.',

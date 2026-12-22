@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 5 · Lesson 10 — Final Challenge: the review with Mr Kamau. */
+/** Chapter 5 · Lesson 10 — Final Challenge: the review with Mr Berg. */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Final challenge: Mr Kamau',
-  summary: 'Week 6, Friday, 3:00 p.m. The boardroom. Five owners, two minutes each, all perfect. Mr Kamau has listened without a word. Then he puts down his pen. "Very good. Now. Who actually led this?"',
+  title: 'Final challenge: Mr Berg',
+  summary: 'Week 6, Friday, 3:00 p.m. The boardroom. Five owners, two minutes each, all perfect. Mr Berg has listened without a word. Then he puts down his pen. "Very good. Now. Who actually led this?"',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       title: 'Week 6, Friday, 3:14 p.m.',
       beats: [
         { speaker: 'kamau', text: 'Very good. Now. Who actually led this?' },
-        { speaker: 'narrator', text: 'Five heads turn. Njeri points at Remi. Felix points at Remi. Emeka, on the screen, points at Remi and then at himself, then laughs. Wanjiku says nothing but looks at him over her glasses.' },
+        { speaker: 'narrator', text: 'Five heads turn. Irena points at Remi. Felix points at Remi. Enzo, on the screen, points at Remi and then at himself, then laughs. Ingrid says nothing but looks at him over her glasses.' },
         { speaker: 'kamau', text: 'I started in that warehouse. I know how hard it is to get five teams to agree on lunch. Remi, our delivery times are next. Eight teams. Will you lead it?' },
         { speaker: 'narrator', text: 'Six weeks ago, nobody came to Remi\'s meeting. One last time, you\'re with Remi.' },
       ],
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kamau asks: "Should Zanele work with you on deliveries?" What should Remi say?',
+        prompt: 'Berg asks: "Should Yuna work with you on deliveries?" What should Remi say?',
         options: [
           { text: '"Yes, she\'s great with spreadsheets."', why: 'Chapter 4: ask her, and protect her time.' },
           { text: '"No, I\'ll do it alone."', why: 'The solo trap.' },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s message to the five afterwards. Which line forgets the course?',
         lines: [
-          'Kamau said yes to both asks. Finance owns the sample-check from Monday.',
+          'Berg said yes to both asks. Finance owns the sample-check from Monday.',
           'He\'s asked me to lead deliveries, so I\'ll be too busy to check in on refunds.',
           'Thank you. None of this happens without each of you.',
         ],
@@ -99,8 +99,8 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to their six-week story.',
         pairs: [
-          ['Njeri', 'From "another one" to the box story'],
-          ['Wanjiku', 'From "no" to owning the sample-check'],
+          ['Irena', 'From "another one" to the box story'],
+          ['Ingrid', 'From "no" to owning the sample-check'],
           ['Felix', 'From "maybe" to the Saturday change'],
         ],
       },
@@ -108,9 +108,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What turned Remi from "the new guy" into someone people followed?',
         options: [
-          { text: 'Kamau backed him', why: 'Kamau only saw it at the end.' },
+          { text: 'Berg backed him', why: 'Berg only saw it at the end.' },
           { text: 'He listened, gave first, built the goal with them, kept promises and shared the credit' },
-          { text: 'He was the cleverest person in the room', why: 'Mrs Achieng: "It wasn\'t your cleverness."' },
+          { text: 'He was the cleverest person in the room', why: 'Mrs Petrova: "It wasn\'t your cleverness."' },
         ],
         answer: 1,
       },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Your six-week fix',
     summary: 'You\'ve finished How to Lead Without Being the Boss. Pick one thing that crosses people you don\'t manage. This week: do a listening tour, draw a stakeholder map, and find each person\'s currency.',
   },
-  notes: 'Final challenge: synthesis of the whole course. Mr Kamau\'s warehouse background is fixed in CAST.md. Fictional events.',
+  notes: 'Final challenge: synthesis of the whole course. Mr Berg\'s warehouse background is fixed in CAST.md. Fictional events.',
 };
 
 export default lesson;

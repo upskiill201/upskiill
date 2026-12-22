@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'The one-line fix that isn\'t',
-  summary: 'An ad pops up for Kofi: "Make your website 100% accessible with ONE line of code! Just add our widget." It costs a monthly fee. His site is already nearly there. Choose what he does.',
+  summary: 'An ad pops up for Niko: "Make your website 100% accessible with ONE line of code! Just add our widget." It costs a monthly fee. His site is already nearly there. Choose what he does.',
   minutes: 11,
   outcomes: ['Recognise claims that a widget can make a site accessible', 'Explain why fixing the HTML is the real solution', 'Ask disabled users for feedback instead of guessing'],
   learn: [
@@ -14,20 +14,20 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'The ad shows a little floating button with a person icon. "One line of code. Instant compliance. Monthly plan."' },
         { speaker: 'kofi', text: 'Could I skip all the testing and just add that?' },
-        { speaker: 'narrator', text: 'Kofi asks Kwesi. His reply: "Please don\'t. Those widgets often get in my way. My screen reader already does what I need, if your HTML is good."' },
+        { speaker: 'narrator', text: 'Niko asks Kevin. His reply: "Please don\'t. Those widgets often get in my way. My screen reader already does what I need, if your HTML is good."' },
         { speaker: 'miracle', text: 'There\'s no shortcut. The structure has to be right in the page itself.' },
       ],
       choice: {
-        prompt: 'What should Kofi do?',
+        prompt: 'What should Niko do?',
         options: [
           {
-            text: 'Skip the widget. Keep fixing the HTML and CSS, run the checks, and ask Kwesi and others for feedback.',
+            text: 'Skip the widget. Keep fixing the HTML and CSS, run the checks, and ask Kevin and others for feedback.',
             outcome: 'The site works with the tools disabled people already use. No monthly fee, and nothing gets in the way.',
             best: true,
           },
           {
             text: 'Add the widget and stop testing.',
-            outcome: 'The overlay can\'t fix missing structure or bad link text, and it can clash with Kwesi\'s screen reader. Kofi pays monthly for a worse site.',
+            outcome: 'The overlay can\'t fix missing structure or bad link text, and it can clash with Kevin\'s screen reader. Niko pays monthly for a worse site.',
           },
           {
             text: 'Add the widget AND keep fixing things.',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'What really fixes it',
       caption: 'Every fix on this card is in the HTML and CSS itself: a heading, a named link, alt text, contrast, a focus outline.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { background-color: #1F2E52; border-radius: 12px; padding: 16px; max-width: 280px; }\n  img { width: 100%; height: auto; border-radius: 8px; }\n  a { color: #FFC83D; }\n  a:focus-visible { outline: 3px solid #FFF6E5; outline-offset: 3px; }\n</style>\n<article>\n  <h2>Sunrise in Osu</h2>\n  <img src="cover-1.png" alt="Sunrise in Osu cover: an orange sun rising over the sea" width="400" height="400">\n  <p><a href="#play">Play Sunrise in Osu</a></p>\n</article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { background-color: #1F2E52; border-radius: 12px; padding: 16px; max-width: 280px; }\n  img { width: 100%; height: auto; border-radius: 8px; }\n  a { color: #FFC83D; }\n  a:focus-visible { outline: 3px solid #FFF6E5; outline-offset: 3px; }\n</style>\n<article>\n  <h2>Sunrise in Rio</h2>\n  <img src="cover-1.png" alt="Sunrise in Rio cover: an orange sun rising over the sea" width="400" height="400">\n  <p><a href="#play">Play Sunrise in Rio</a></p>\n</article>\n',
       challenge: 'Name each accessibility fix on the card, one by one.',
     },
     {
@@ -68,12 +68,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make the real fix: give the link a name that says where it goes, "Play Sunrise in Osu", instead of "Click"',
-        starter: '<article>\n  <h2>Sunrise in Osu</h2>\n  <p><a href="#play">Click</a></p>\n</article>\n',
-        solution: '<article>\n  <h2>Sunrise in Osu</h2>\n  <p><a href="#play">Play Sunrise in Osu</a></p>\n</article>\n',
-        hint: '<a href="#play">Play Sunrise in Osu</a>',
+        prompt: 'Make the real fix: give the link a name that says where it goes, "Play Sunrise in Rio", instead of "Click"',
+        starter: '<article>\n  <h2>Sunrise in Rio</h2>\n  <p><a href="#play">Click</a></p>\n</article>\n',
+        solution: '<article>\n  <h2>Sunrise in Rio</h2>\n  <p><a href="#play">Play Sunrise in Rio</a></p>\n</article>\n',
+        hint: '<a href="#play">Play Sunrise in Rio</a>',
         checks: [
-          { message: 'A clear link name', dom: { selector: 'a[href="#play"]', text: 'Play Sunrise in Osu' } },
+          { message: 'A clear link name', dom: { selector: 'a[href="#play"]', text: 'Play Sunrise in Rio' } },
         ],
       },
       {
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'A widget is added, but this image still has no alt. What does Kwesi hear?',
+        prompt: 'A widget is added, but this image still has no alt. What does Kevin hear?',
         code: '<img src="IMG_2041.jpg">',
         language: 'html',
         options: [

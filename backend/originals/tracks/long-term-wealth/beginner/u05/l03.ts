@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Protect what you\'ve built',
-  summary: 'Years of saving can vanish in one hospital bill. Folake\'s cousin learnt that the hard way. Here\'s how insurance works in plain words, and how to think about which kinds you might need.',
+  summary: 'Years of saving can vanish in one hospital bill. Freya\'s cousin learnt that the hard way. Here\'s how insurance works in plain words, and how to think about which kinds you might need.',
   minutes: 12,
   outcomes: [
     'Explain what insurance does',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Insurance, plainly',
-      html: '<p>Folake\'s cousin had saved for ten years. Then a surgery and two weeks in hospital took almost all of it in a month.</p><p><strong>Insurance</strong> is paying a smaller, regular amount (a <em>premium</em>) so that if something big and expensive happens, someone else pays most of the cost. Many people pay in; the few who have the bad event get paid out.</p><p><strong>What\'s worth insuring?</strong> Things that are <em>unlikely</em> but would be <em>very expensive</em> if they happened:</p><ul><li><strong>Health:</strong> a serious illness or operation. Many employers offer health cover; check what yours includes. Miracle checks hers at Afiya and finds it covers her, but not her dad.</li><li><strong>Life cover:</strong> if people depend on your income, it pays them if you die. If nobody depends on you, it matters less.</li><li><strong>Property:</strong> if losing something (a shop\'s stock, a home) would ruin you.</li></ul><p><strong>What\'s usually not worth insuring?</strong> Small things you could replace from your emergency fund. Extended warranties on phones are often expensive for what they cover.</p><p><strong>Questions before buying cover:</strong> What exactly is covered, and what isn\'t? How much do I pay first myself (the <em>excess</em>)? How do I claim? Is the insurer licensed by the regulator?</p><p>Insurance and an emergency fund work together: the fund handles small and medium shocks; insurance handles the rare huge ones.</p>',
+      html: '<p>Freya\'s cousin had saved for ten years. Then a surgery and two weeks in hospital took almost all of it in a month.</p><p><strong>Insurance</strong> is paying a smaller, regular amount (a <em>premium</em>) so that if something big and expensive happens, someone else pays most of the cost. Many people pay in; the few who have the bad event get paid out.</p><p><strong>What\'s worth insuring?</strong> Things that are <em>unlikely</em> but would be <em>very expensive</em> if they happened:</p><ul><li><strong>Health:</strong> a serious illness or operation. Many employers offer health cover; check what yours includes. Miracle checks hers at Afiya and finds it covers her, but not her dad.</li><li><strong>Life cover:</strong> if people depend on your income, it pays them if you die. If nobody depends on you, it matters less.</li><li><strong>Property:</strong> if losing something (a shop\'s stock, a home) would ruin you.</li></ul><p><strong>What\'s usually not worth insuring?</strong> Small things you could replace from your emergency fund. Extended warranties on phones are often expensive for what they cover.</p><p><strong>Questions before buying cover:</strong> What exactly is covered, and what isn\'t? How much do I pay first myself (the <em>excess</em>)? How do I claim? Is the insurer licensed by the regulator?</p><p>Insurance and an emergency fund work together: the fund handles small and medium shocks; insurance handles the rare huge ones.</p>',
     },
     {
       kind: 'check',
@@ -106,8 +106,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Health cover with a ₦50,000 excess. A ₦900,000 hospital bill. How much does the insurer pay, if fully covered?',
-        answers: ['850000', '850,000', '₦850,000', '₦850000'],
+        prompt: 'Health cover with a $500 excess. A $9,000 hospital bill. How much does the insurer pay, if fully covered?',
+        answers: ['8500', '8,500', '$8,500', '$8500'],
         placeholder: 'A number',
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Only three of them',
-  summary: 'The organiser is featuring three of Kofi\'s beats on the next poster, and he wants those three cards to stand out with a pink border. But article { } changes every card at once. He needs a way to say "just these three".',
+  summary: 'The organiser is featuring three of Niko\'s beats on the next poster, and he wants those three cards to stand out with a pink border. But article { } changes every card at once. He needs a way to say "just these three".',
   minutes: 11,
   outcomes: ['Add a class to an element', 'Style a class with a . selector', 'Explain why classes beat element selectors for picking some, not all'],
   learn: [
@@ -12,13 +12,13 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Six weeks to uni',
       beats: [
-        { speaker: 'narrator', text: 'Six weeks to uni. Three of Kofi\'s six beats are going on the next Sound Up Saturdays poster.' },
+        { speaker: 'narrator', text: 'Six weeks to uni. Three of Niko\'s six beats are going on the next Sound Up Saturdays poster.' },
         { speaker: 'kofi', text: 'I want those three cards pink. But when I change article, all six go pink.' },
         { speaker: 'efua', text: 'Because article means every article. You need a label for the special ones.' },
         { speaker: 'miracle', text: 'That label is called a class. It\'s the most-used tool in CSS.' },
       ],
       choice: {
-        prompt: 'How should Kofi make just three cards pink?',
+        prompt: 'How should Niko make just three cards pink?',
         options: [
           {
             text: 'Give those three a class, class="featured", and write one .featured rule.',
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Write style="border-color: #F0438A" on each of the three.',
-            outcome: 'It works, until Efua asks for a slightly different pink. He edits three places, misses one, and the cards don\'t match.',
+            outcome: 'It works, until Emma asks for a slightly different pink. He edits three places, misses one, and the cards don\'t match.',
           },
           {
             text: 'Change the three into a different element, like aside, so article doesn\'t catch them.',
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Just the featured ones',
       caption: 'Every card gets the orange border. Only the cards with class="featured" turn pink.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="featured"><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n<article class="featured"><h2>Night Bus to Kumasi</h2></article>\n',
-      challenge: 'Move class="featured" from Sunrise in Osu to Jollof Bounce.',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="featured"><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n<article class="featured"><h2>Night Bus to Boulder</h2></article>\n',
+      challenge: 'Move class="featured" from Sunrise in Rio to Jelly Bounce.',
     },
     {
       kind: 'callout',
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>In this chapter:</strong> classes, ids, which rule wins when two disagree, naming things well, and keeping a stylesheet easy to change. The climax: Kofi restyles every card on the site by changing one line.</p>',
+      html: '<p><strong>In this chapter:</strong> classes, ids, which rule wins when two disagree, naming things well, and keeping a stylesheet easy to change. The climax: Niko restyles every card on the site by changing one line.</p>',
     },
   ],
   apply: {
@@ -73,12 +73,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give the first card the class featured',
-        starter: '<article><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
-        solution: '<article class="featured"><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
+        starter: '<article><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
+        solution: '<article class="featured"><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
         hint: '<article class="featured">',
         checks: [
           { message: 'One featured card', dom: { selector: '.featured', count: 1 } },
-          { message: 'It\'s Sunrise in Osu', dom: { selector: '.featured h2', text: 'Sunrise in Osu' } },
+          { message: 'It\'s Sunrise in Rio', dom: { selector: '.featured h2', text: 'Sunrise in Rio' } },
         ],
       },
       {
@@ -152,8 +152,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Turn the featured cards pink: a .featured rule with border-color #F0438A',
-        starter: '<style>\n  article { border: 2px solid #FF9600; }\n\n</style>\n<article class="featured"><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="featured"><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
+        starter: '<style>\n  article { border: 2px solid #FF9600; }\n\n</style>\n<article class="featured"><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; }\n  .featured { border-color: #F0438A; }\n</style>\n<article class="featured"><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
         hint: '.featured { border-color: #F0438A; }',
         checks: [
           { message: 'The featured card is pink', dom: { selector: '.featured', style: 'border-top-color', styleValue: '#F0438A' } },

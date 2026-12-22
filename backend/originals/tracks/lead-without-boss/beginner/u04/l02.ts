@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Follow up, don\'t nag',
-  summary: 'Emeka\'s new reference field was due last Monday. Then Wednesday. Then "this week for sure". Remi\'s draft follow-up has four exclamation marks. Tey puts it next to another version.',
+  summary: 'Enzo\'s new reference field was due last Monday. Then Wednesday. Then "this week for sure". Remi\'s draft follow-up has four exclamation marks. Tey puts it next to another version.',
   minutes: 11,
   outcomes: [
     'Tell nagging from a helpful follow-up',
@@ -14,9 +14,9 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Remi to Emeka, the third follow-up',
-      before: { label: 'Nagging', text: 'Hi Emeka!! Just checking in AGAIN on the reference field!! This is really urgent now, the review is in 10 days!! Please let me know ASAP!!' },
-      after: { label: 'Helpful', text: 'Hi Emeka, the reference field has slipped twice, so I\'m guessing something\'s in the way. Is it time, or something technical? Zanele has written the exact field text, attached, so it\'s a copy-paste. Could we do 10 minutes at 9 a.m. your time tomorrow and set it up together?' },
+      title: 'Remi to Enzo, the third follow-up',
+      before: { label: 'Nagging', text: 'Hi Enzo!! Just checking in AGAIN on the reference field!! This is really urgent now, the review is in 10 days!! Please let me know ASAP!!' },
+      after: { label: 'Helpful', text: 'Hi Enzo, the reference field has slipped twice, so I\'m guessing something\'s in the way. Is it time, or something technical? Yuna has written the exact field text, attached, so it\'s a copy-paste. Could we do 10 minutes at 9 a.m. your time tomorrow and set it up together?' },
       notes: [
         'Nagging repeats the ask, louder. Helpful asks what\'s in the way.',
         'Helpful makes the next step smaller: a copy-paste and 10 minutes.',
@@ -25,11 +25,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<p>When something keeps slipping, the person usually <em>wants</em> to do it. Something is in the way: time, confusion, a missing permission, a bigger fire. Nagging adds pressure but doesn't remove the obstacle, and it makes people avoid you. A helpful follow-up does three things: it <strong>names the slip</strong> honestly, <strong>asks what's in the way</strong>, and <strong>makes the next step smaller</strong>.</p><p>It turned out Emeka needed sign-off from his own manager to change a Lagos form, and felt awkward asking. Remi offered to write the request for him.</p>",
+      html: "<p>When something keeps slipping, the person usually <em>wants</em> to do it. Something is in the way: time, confusion, a missing permission, a bigger fire. Nagging adds pressure but doesn't remove the obstacle, and it makes people avoid you. A helpful follow-up does three things: it <strong>names the slip</strong> honestly, <strong>asks what's in the way</strong>, and <strong>makes the next step smaller</strong>.</p><p>It turned out Enzo needed sign-off from his own manager to change a Denver form, and felt awkward asking. Remi offered to write the request for him.</p>",
     },
     {
       kind: 'check',
-      question: 'What was really in Emeka\'s way?',
+      question: 'What was really in Enzo\'s way?',
       options: ['He needed his manager\'s sign-off and felt awkward asking', 'He didn\'t care', 'He forgot'],
       answer: 0,
       explanation: 'A hidden obstacle. Nagging would never have found it.',
@@ -62,10 +62,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emeka',
-        message: 'Honestly? I need my manager to sign off, and I didn\'t want to bother her with a Nairobi thing.',
+        message: 'Honestly? I need my manager to sign off, and I didn\'t want to bother her with a Toronto thing.',
         prompt: 'Remi\'s best reply?',
         options: [
-          { text: 'That makes total sense. Want me to draft the request for her, so you just forward it? I\'ll say it saves Lagos time too.' },
+          { text: 'That makes total sense. Want me to draft the request for her, so you just forward it? I\'ll say it saves Denver time too.' },
           { text: 'You should have told me weeks ago.', why: 'True, and it makes him regret telling you now.' },
           { text: 'Just do it without asking her.', why: 'Puts him at risk with his manager.' },
         ],
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
           'Could we do 10 minutes tomorrow and set it up together?',
         ],
         bug: 1,
-        fix: 'Zanele has written the field text, attached.',
+        fix: 'Yuna has written the field text, attached.',
         explanation: 'Comparing him to others is guilt, not help.',
       },
       {

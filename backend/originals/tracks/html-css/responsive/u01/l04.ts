@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'One number, two or four',
-  summary: 'Miracle sends Kofi her own card CSS. Some lines have one number, some two, some four. It looks like a code, and it is: a clock, starting at the top. Tap each line.',
+  summary: 'Miracle sends Niko her own card CSS. Some lines have one number, some two, some four. It looks like a code, and it is: a clock, starting at the top. Tap each line.',
   minutes: 11,
   outcomes: ['Read padding and margin with one, two or four values', 'Remember the clockwise order: top, right, bottom, left', 'Write a shorthand for different sides'],
   learn: [
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Clockwise padding',
       caption: 'Four different paddings, so you can see which side is which.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { background-color: #F0438A; color: #14213D; padding: 4px 16px 32px 48px; }\n</style>\n<article><h2>Jollof Bounce</h2></article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { background-color: #F0438A; color: #14213D; padding: 4px 16px 32px 48px; }\n</style>\n<article><h2>Jelly Bounce</h2></article>\n',
       challenge: 'Change it to padding: 16px 32px; and predict where the room goes before you look.',
     },
     {
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'In one line, give the card 8px padding top and bottom and 16px left and right',
-        starter: '<style>\n  article { border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 8px 16px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n  article { border: 2px solid #FF9600; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 8px 16px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
         hint: 'padding: 8px 16px;',
         checks: [
           { message: '8px at the top', dom: { selector: 'article', style: 'padding-top', styleValue: '8px' } },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Kofi wants 24px only at the bottom. Tap the line that does something else.',
+        prompt: 'Niko wants 24px only at the bottom. Tap the line that does something else.',
         language: 'css',
         lines: ['h2 { margin: 0 0 24px 0; }', 'h2 { margin: 24px 0 0 0; }', 'h2 { margin-bottom: 24px; }'],
         bug: 1,
@@ -123,8 +123,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Remove the space above the h2 but keep 8px below it, in one margin line',
-        starter: '<style>\n\n</style>\n<article><h2>Sunrise in Osu</h2><p>Slow and warm.</p></article>\n',
-        solution: '<style>\n  h2 { margin: 0 0 8px; }\n</style>\n<article><h2>Sunrise in Osu</h2><p>Slow and warm.</p></article>\n',
+        starter: '<style>\n\n</style>\n<article><h2>Sunrise in Rio</h2><p>Slow and warm.</p></article>\n',
+        solution: '<style>\n  h2 { margin: 0 0 8px; }\n</style>\n<article><h2>Sunrise in Rio</h2><p>Slow and warm.</p></article>\n',
         hint: 'h2 { margin: 0 0 8px; } or margin: 0 0 8px 0;',
         checks: [
           { message: 'No space above', dom: { selector: 'h2', style: 'margin-top', styleValue: '0px' } },

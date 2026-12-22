@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 10. Unit Challenge: make time work. Cliffhanger: the bank offer and the Lekki flat. */
+/** Chapter 3 · Lesson 10. Unit Challenge: make time work. Cliffhanger: the bank offer and the Logan flat. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: make time work',
-  summary: 'Bisi wants to understand why her savings "never grow". Use everything from Chapter 3. Then a recruiter messages Miracle: a bank job at ₦1.5 million a month. Her friends are already picking her new Lekki apartment.',
+  summary: 'Beth wants to understand why her savings "never grow". Use everything from Chapter 3. Then a recruiter messages Miracle: a bank job at $15,000 a month. Her friends are already picking her new Logan apartment.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Explain compounding, inflation and debt to someone else', 'Match money to time horizons'],
@@ -15,22 +15,22 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'bisi', text: 'I\'ve saved for four years. It never grows. What am I doing wrong?' },
         { speaker: 'miracle', text: 'Let\'s look: where is it, what does it pay, and what are prices doing?' },
-        { speaker: 'narrator', text: 'That Friday, a message from a recruiter. A bank, the same one that tried to hire her three years ago: "Head of Digital Operations. ₦1.5 million a month."' },
-        { speaker: 'narrator', text: 'Her friends\' group chat, minutes after she mentions it: "LEKKI. Sea view. You deserve it." "New car!" "Finally, Miracle the big woman."' },
-        { speaker: 'miracle', text: '₦600,000 more a month. And everyone already has a plan for it except me.' },
-        { speaker: 'tey', text: 'That\'s Chapter 3: compounding, inflation, real returns, the rule of 72, debt against you, and matching money to time. Now the biggest wealth lever of all: what happens to income growth. Chapter 4: grow the gap. First, Bisi.' },
+        { speaker: 'narrator', text: 'That Friday, a message from a recruiter. A bank, the same one that tried to hire her three years ago: "Head of Digital Operations. $15,000 a month."' },
+        { speaker: 'narrator', text: 'Her friends\' group chat, minutes after she mentions it: "LOGAN. Sea view. You deserve it." "New car!" "Finally, Miracle the big woman."' },
+        { speaker: 'miracle', text: '$6,000 more a month. And everyone already has a plan for it except me.' },
+        { speaker: 'tey', text: 'That\'s Chapter 3: compounding, inflation, real returns, the rule of 72, debt against you, and matching money to time. Now the biggest wealth lever of all: what happens to income growth. Chapter 4: grow the gap. First, Beth.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter 3 challenge: Bisi, 30. ₦1,200,000 saved over four years, all in a basic account paying 4%. Inflation has been far higher. No debts. She plans to retire in 30 years.',
+    scenario: 'Chapter 3 challenge: Beth, 30. $12,000 saved over four years, all in a basic account paying 4%. Inflation has been far higher. No debts. She plans to retire in 30 years.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why does Bisi feel her savings "never grow"?',
+        prompt: 'Why does Beth feel her savings "never grow"?',
         options: [
           { text: 'The bank stole it', why: 'The number grew; inflation shrank its value.' },
-          { text: 'She hasn\'t saved', why: 'She has ₦1.2 million.' },
+          { text: 'She hasn\'t saved', why: 'She has $12,000.' },
           { text: 'They grow slower than prices, so their buying power shrinks' },
         ],
         answer: 2,
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'For Bisi: keep safe, or give it a chance to grow?',
+        prompt: 'For Beth: keep safe, or give it a chance to grow?',
         groups: ['Keep safe', 'Give it a chance to grow'],
         items: [
           { text: 'Three months of must-haves', group: 0 },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order Bisi\'s plan.',
+        prompt: 'Order Beth\'s plan.',
         lines: ['Keep an emergency fund safe', 'Learn the basics of long-term investing', 'Check fees and regulation', 'Move long-term money into a spread-out plan', 'Add monthly, check quarterly'],
       },
       {
@@ -76,9 +76,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each Chapter 3 idea to Bisi\'s situation.',
+        prompt: 'Match each Chapter 3 idea to Beth\'s situation.',
         pairs: [
-          ['Inflation', 'Her ₦1.2m buys less each year'],
+          ['Inflation', 'Her $12,000 buys less each year'],
           ['Real return', '4% minus 15%'],
           ['Time horizon', '30 years to retirement'],
           ['Red flag', '"5% a month guaranteed"'],
@@ -86,14 +86,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'What Miracle tells Bisi.',
+        prompt: 'What Miracle tells Beth.',
         template: 'Emergency money [[1]]; long-term money needs to [[2]] faster than prices.',
         blanks: [['safe'], ['grow']],
         distractors: ['invested', 'shrink'],
       },
       {
         kind: 'findBug',
-        prompt: 'Bisi\'s draft plan. Which line will hurt her?',
+        prompt: 'Beth\'s draft plan. Which line will hurt her?',
         lines: [
           'Keep three months safe.',
           'Learn before investing.',
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The bank job pays ₦600,000 more a month. What\'s the biggest risk?',
+        prompt: 'The bank job pays $6,000 more a month. What\'s the biggest risk?',
         options: [
           { text: 'That she earns too much', why: 'Earning more is great with a plan.' },
           { text: 'None', why: 'Lifestyle creep is the big risk.' },
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₦1,500,000 − ₦900,000. How much more would the bank job pay each month?',
-        answers: ['600000', '600,000', '₦600,000', '₦600000'],
+        prompt: '$15,000 − $9,000. How much more would the bank job pay each month?',
+        answers: ['6000', '6,000', '$6,000', '$6000'],
         placeholder: 'A number',
       },
       {
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     prompt: 'If your income went up a lot tomorrow, what would the people around you expect you to buy?',
     starters: ['They\'d expect...', 'I\'d actually want to...'],
   },
-  notes: 'Chapter 3 challenge. Bisi per CAST (Afiya). Numbers fictional; "5% a month guaranteed" as a red-flag example (Scams course). Cliffhanger: bank offer ₦1.5M/month (callback to Make People Listen: Miracle chose Afiya over a bank job) and Lekki apartment pressure → Ch4.',
+  notes: 'Chapter 3 challenge. Beth per CAST (Afiya). Numbers fictional; "5% a month guaranteed" as a red-flag example (Scams course). Cliffhanger: bank offer $0.01.5M/month (callback to Make People Listen: Miracle chose Afiya over a bank job) and Lekki apartment pressure → Ch4.',
 };
 
 export default lesson;

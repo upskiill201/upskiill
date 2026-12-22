@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'A column down the middle',
-  summary: 'On Kofi\'s laptop, the cards sit hard against the left edge with a huge empty space on the right. Miracle\'s fix is three lines that nearly every website uses: a centred column.',
+  summary: 'On Niko\'s laptop, the cards sit hard against the left edge with a huge empty space on the right. Miracle\'s fix is three lines that nearly every website uses: a centred column.',
   minutes: 12,
   outcomes: ['Wrap a page\'s content in main', 'Centre a box with margin: 0 auto', 'Keep content off the screen edges on phones with padding'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The centred column',
       caption: 'Switch between phone and laptop size. On a laptop the column sits in the middle; on a phone it fills the screen with room at the edges.',
-      code: '<style>\n  * { box-sizing: border-box; }\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  main { max-width: 640px; margin: 0 auto; padding: 16px; }\n  article { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n</style>\n<main>\n  <article><h2>Sunrise in Osu</h2></article>\n  <article><h2>Jollof Bounce</h2></article>\n</main>\n',
+      code: '<style>\n  * { box-sizing: border-box; }\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  main { max-width: 640px; margin: 0 auto; padding: 16px; }\n  article { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n</style>\n<main>\n  <article><h2>Sunrise in Rio</h2></article>\n  <article><h2>Jelly Bounce</h2></article>\n</main>\n',
       challenge: 'Remove margin: 0 auto. Where does the column go on a laptop?',
     },
     {
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Centre the column: main gets max-width 640px and margin 0 auto',
-        starter: '<style>\n\n</style>\n<main>\n  <article><h2>Sunrise in Osu</h2></article>\n</main>\n',
-        solution: '<style>\n  main { max-width: 640px; margin: 0 auto; }\n</style>\n<main>\n  <article><h2>Sunrise in Osu</h2></article>\n</main>\n',
+        starter: '<style>\n\n</style>\n<main>\n  <article><h2>Sunrise in Rio</h2></article>\n</main>\n',
+        solution: '<style>\n  main { max-width: 640px; margin: 0 auto; }\n</style>\n<main>\n  <article><h2>Sunrise in Rio</h2></article>\n</main>\n',
         hint: 'main { max-width: 640px; margin: 0 auto; }',
         checks: [
           { message: 'Up to 640px', dom: { selector: 'main', style: 'max-width', styleValue: '640px' } },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Good idea.', why: 'A fixed width breaks on phones.' },
           { text: 'Use 6400px.', why: 'Far too wide everywhere.' },
-          { text: 'On Ama\'s phone, 640px would stick out. max-width stops at 640px on laptops and shrinks on phones.' },
+          { text: 'On Zoe\'s phone, 640px would stick out. max-width stops at 640px on laptops and shrinks on phones.' },
         ],
         answer: 2,
       },

@@ -25,8 +25,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give both articles class="card", and make the gig card a gig-card too (class="card gig-card")',
-        starter: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n  .gig-card { border-color: #FFF6E5; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n<article><h2>Sound Up Saturdays</h2></article>\n',
-        solution: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n  .gig-card { border-color: #FFF6E5; }\n</style>\n<article class="card"><h2>Sunrise in Osu</h2></article>\n<article class="card gig-card"><h2>Sound Up Saturdays</h2></article>\n',
+        starter: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n  .gig-card { border-color: #FFF6E5; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n<article><h2>Sound Up Saturdays</h2></article>\n',
+        solution: '<style>\n  .card { padding: 16px; border: 2px solid #FF9600; }\n  .gig-card { border-color: #FFF6E5; }\n</style>\n<article class="card"><h2>Sunrise in Rio</h2></article>\n<article class="card gig-card"><h2>Sound Up Saturdays</h2></article>\n',
         hint: 'class="card" and class="card gig-card"',
         checks: [
           { message: 'Two cards', dom: { selector: 'article.card', count: 2 } },

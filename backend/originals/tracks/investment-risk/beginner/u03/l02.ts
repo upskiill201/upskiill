@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Name the goal', body: '"Appa\'s operation." "Emergency fund." "A home deposit." "Retirement." Specific beats vague: not "the future" but "a flat in Bengaluru".' },
         { title: '2. Give it a date', body: 'Two months. Any time. About five years. Around age 60. The date matters more than anything else in choosing risk.' },
-        { title: '3. Put a number on it', body: '₹2.5 lakh. Six months of costs (₹3.6 lakh). A ₹3 lakh deposit to start. For far-off goals, a rough number is fine; he\'ll refine it.' },
+        { title: '3. Put a number on it', body: '$2,500. Six months of costs ($3,600). A $3,000 deposit to start. For far-off goals, a rough number is fine; he\'ll refine it.' },
         { title: '4. Choose the risk from the date', body: 'Under about 3 years: keep it safe. About 3 to 7 years: some steadier growth, mostly protected. Over about 7 to 10 years: can take more ups and downs. (Rough guides, not rules.)' },
         { title: '5. Check it each year', body: 'As a date gets closer, the pot should usually get safer. A home deposit in five years is a different pot in year four.' },
       ],
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Six months of Arjun\'s costs at ₹60,000 a month. How much?',
-        answers: ['360000', '3,60,000', '360,000', '₹3,60,000'],
+        prompt: 'Six months of Arjun\'s costs at $600 a month. How much?',
+        answers: ['3600', '3,600', '$3,600'],
         placeholder: 'A number',
       },
       {
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
         prompt: 'Specific goal, or vague?',
         groups: ['Specific', 'Vague'],
         items: [
-          { text: '₹3 lakh home deposit in five years', group: 0 },
+          { text: '$3,000 home deposit in five years', group: 0 },
           { text: '"The future"', group: 1 },
           { text: 'Six months of costs, kept reachable', group: 0 },
           { text: '"Being rich someday"', group: 1 },

@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Dad\'s 35 "next years"',
-      html: '<p>On the video call, Dad is honest. "Every January I said: this is the year. Then the school fees came. Then your mother\'s medicine. Then the roof. And retirement felt like a problem for an old man. I wasn\'t an old man."</p><p>Dad\'s story isn\'t unusual. Research points to a few reasons almost everyone delays:</p><ul><li><strong>Now feels urgent; later feels far.</strong> Present bias (from How to Save Money on a Low Income): today\'s needs always seem bigger than a retirement 30 years away.</li><li><strong>Future-you feels like a stranger.</strong> It\'s hard to sacrifice for someone you can\'t picture.</li><li><strong>No system.</strong> Saving depended on deciding, every month, to do it. Most months something else won.</li><li><strong>"I\'ll catch up later."</strong> People expect to earn more later and save then. Later usually brings bigger costs too.</li></ul><p><strong>What breaks the cycle:</strong></p><ol><li><strong>Automate it.</strong> Money that leaves on payday never has to win a monthly argument. Workplace pensions work this way, which is why they\'re so powerful.</li><li><strong>Start small, now.</strong> 5% this month beats 20% "next year". It can grow with every raise.</li><li><strong>Make future-you real.</strong> A specific picture: "60-year-old Miracle, in a house in Buea, helping her nieces with school fees." Specific futures get saved for.</li></ol>',
+      html: '<p>On the video call, Dad is honest. "Every January I said: this is the year. Then the school fees came. Then your mother\'s medicine. Then the roof. And retirement felt like a problem for an old man. I wasn\'t an old man."</p><p>Dad\'s story isn\'t unusual. Research points to a few reasons almost everyone delays:</p><ul><li><strong>Now feels urgent; later feels far.</strong> Present bias (from How to Save Money on a Low Income): today\'s needs always seem bigger than a retirement 30 years away.</li><li><strong>Future-you feels like a stranger.</strong> It\'s hard to sacrifice for someone you can\'t picture.</li><li><strong>No system.</strong> Saving depended on deciding, every month, to do it. Most months something else won.</li><li><strong>"I\'ll catch up later."</strong> People expect to earn more later and save then. Later usually brings bigger costs too.</li></ul><p><strong>What breaks the cycle:</strong></p><ol><li><strong>Automate it.</strong> Money that leaves on payday never has to win a monthly argument. Workplace pensions work this way, which is why they\'re so powerful.</li><li><strong>Start small, now.</strong> 5% this month beats 20% "next year". It can grow with every raise.</li><li><strong>Make future-you real.</strong> A specific picture: "60-year-old Miracle, in a house in Eugene, helping her nieces with school fees." Specific futures get saved for.</li></ol>',
     },
     {
       kind: 'check',
@@ -85,8 +85,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Miracle could start with 5% extra of her ₦900,000. How much a month?',
-        answers: ['45000', '45,000', '₦45,000', '₦45000'],
+        prompt: 'Miracle could start with 5% extra of her $9,000. How much a month?',
+        answers: ['450', '$450'],
         placeholder: 'A number',
       },
       {

@@ -3,15 +3,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Course 3 · Chapter 1 · Lesson 9 — the browser's default form look vs a styled form that matches the site. Before / After. */
 const lesson: OriginalLesson = {
   key: 'l09',
-  title: 'A form that looks like Mensah Beats',
-  summary: 'The booking form works, but it looks like it was borrowed from a 2003 tax website: tiny grey boxes, a different font, a little grey button. Here\'s the same form wearing Kofi\'s colours.',
+  title: 'A form that looks like Mendes Beats',
+  summary: 'The booking form works, but it looks like it was borrowed from a 2003 tax website: tiny grey boxes, a different font, a little grey button. Here\'s the same form wearing Niko\'s colours.',
   minutes: 11,
   outcomes: ['Make form fields use the page\'s font', 'Style inputs, selects and textareas together', 'Make a clear, tappable send button'],
   learn: [
     {
       kind: 'compare',
       title: 'Browser default vs styled',
-      before: { label: 'Default look', text: 'No CSS for the form.\n\nBoxes are small, and many browsers give inputs their own small font instead of the page\'s Verdana. The button is a tiny grey rectangle. It works, but it doesn\'t look like it belongs to Mensah Beats.' },
+      before: { label: 'Default look', text: 'No CSS for the form.\n\nBoxes are small, and many browsers give inputs their own small font instead of the page\'s Verdana. The button is a tiny grey rectangle. It works, but it doesn\'t look like it belongs to Mendes Beats.' },
       after: { label: 'Styled', text: 'input, select, textarea {\n  font: inherit;\n  width: 100%;\n  padding: 12px;\n  border: 2px solid #1F2E52;\n  border-radius: 8px;\n}\nbutton {\n  font: inherit;\n  padding: 12px 24px;\n  background-color: #FF9600;\n  color: #14213D;\n  border: none;\n  border-radius: 8px;\n}\n\nSame font as the page, comfortable boxes, and a big orange button with dark text.' },
       notes: [
         'Form controls don\'t always take the page\'s font: font: inherit fixes that.',

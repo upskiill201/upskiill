@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'What gets passed down',
-  summary: 'Kofi sets color and a border on .gig-card. The text inside turns cream like he wanted, but the paragraphs inside don\'t get borders. Why does one pass down and not the other? Tey explains inheritance.',
+  summary: 'Niko sets color and a border on .gig-card. The text inside turns cream like he wanted, but the paragraphs inside don\'t get borders. Why does one pass down and not the other? Tey explains inheritance.',
   minutes: 11,
   outcomes: ['Name properties that inherit and ones that don\'t', 'Explain why links don\'t take their parent\'s colour', 'Use inherit to pass a value down on purpose'],
   learn: [
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Passed down, or not',
       caption: 'The card\'s colour and font pass down. Its border and padding don\'t. The link has its own rule, so it stays orange.',
-      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  a { color: #FF9600; }\n  .gig-card { color: #FFF6E5; border: 2px solid #FFF6E5; padding: 16px; }\n</style>\n<article class="gig-card">\n  <h2>Sound Up Saturdays</h2>\n  <p>Accra, Saturday night. <a href="#tickets">Tickets</a></p>\n</article>\n',
+      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  a { color: #FF9600; }\n  .gig-card { color: #FFF6E5; border: 2px solid #FFF6E5; padding: 16px; }\n</style>\n<article class="gig-card">\n  <h2>Sound Up Saturdays</h2>\n  <p>Denver, Saturday night. <a href="#tickets">Tickets</a></p>\n</article>\n',
       challenge: 'Add .gig-card a { color: inherit; }. The link turns cream (it keeps its underline, so it\'s still clear).',
     },
     {

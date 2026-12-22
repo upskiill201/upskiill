@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u05',
   title: 'Phones first',
   marker: '3 weeks to uni',
-  story: 'Most visitors open Mensah Beats on a phone, where the v1.4 page is two squeezed columns. Time to design for phones first.',
+  story: 'Most visitors open Mendes Beats on a phone, where the v1.4 page is two squeezed columns. Time to design for phones first.',
   goal: 'Make a site work on every screen: the viewport tag, mobile-first media queries, flexible images, and real testing.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

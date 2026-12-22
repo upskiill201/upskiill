@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Book me, properly',
-  summary: 'Booking emails keep arriving: "u free sat?" with no date, no venue, no idea what kind of event. Kofi spends hours replying with questions. The organiser suggests a booking form on the site.',
+  summary: 'Booking emails keep arriving: "u free sat?" with no date, no venue, no idea what kind of event. Niko spends hours replying with questions. The organiser suggests a booking form on the site.',
   minutes: 11,
   outcomes: ['Explain what a form is for', 'Build a form with a label and an input', 'Connect a label to its input with for and id'],
   learn: [
@@ -18,11 +18,11 @@ const lesson: OriginalLesson = {
         { speaker: 'miracle', text: 'This course is about making the site professional: forms, motion, everyone can use it, people can find it. Then launch night. Forms first.' },
       ],
       choice: {
-        prompt: 'How should Kofi collect bookings?',
+        prompt: 'How should Niko collect bookings?',
         options: [
           {
             text: 'A booking form with clear questions: name, email, date, venue, type of event.',
-            outcome: 'Every booking arrives with the same details. Kofi replies once, with a price.',
+            outcome: 'Every booking arrives with the same details. Niko replies once, with a price.',
             best: true,
           },
           {

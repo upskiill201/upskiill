@@ -17,9 +17,9 @@ const lesson: OriginalLesson = {
       title: 'Miracle\'s order of saving',
       steps: [
         { title: '1. Take the free money', body: 'If your employer adds to your pension when you do, make sure you\'re getting all of it. For Miracle, it\'s automatic: 8% from her, 10% from Afiya.' },
-        { title: '2. Build an emergency fund', body: 'Three to six months of must-have costs, in a safe, reachable account. Miracle\'s must-haves are about ₦480,000 a month. Three months: ₦1,440,000. She already has ₦1,400,000, so she tops it up by ₦40,000.' },
+        { title: '2. Build an emergency fund', body: 'Three to six months of must-have costs, in a safe, reachable account. Miracle\'s must-haves are about $4,800 a month. Three months: $14,400. She already has $14,000, so she tops it up by $400.' },
         { title: '3. Clear expensive debt', body: 'Any debt charging high interest. Miracle\'s staff loan is interest-free, so she keeps paying it normally. A credit card or loan app at high rates would come first.' },
-        { title: '4. Save for long-term goals', body: 'Now the long game: extra pension contributions and long-term investments she understands. Miracle: ₦180,000 a month (20%), automatic on payday.' },
+        { title: '4. Save for long-term goals', body: 'Now the long game: extra pension contributions and long-term investments she understands. Miracle: $1,800 a month (20%), automatic on payday.' },
         { title: '5. Save for medium goals alongside', body: 'A home deposit, a car, further study: separate pots, named, with dates.' },
         { title: '6. Automate every step', body: 'Each pot gets a scheduled transfer on payday. Miracle never has to decide again.' },
       ],
@@ -40,14 +40,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Must-haves ₦480,000 a month. Three months of emergency fund?',
-        answers: ['1440000', '1,440,000', '₦1,440,000', '₦1440000'],
+        prompt: 'Must-haves $4,800 a month. Three months of emergency fund?',
+        answers: ['14400', '14,400', '$14,400', '$14400'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'She has ₦1,400,000. How much more to reach ₦1,440,000?',
-        answers: ['40000', '40,000', '₦40,000', '₦40000'],
+        prompt: 'She has $14,000. How much more to reach $14,400?',
+        answers: ['400', '$400'],
         placeholder: 'A number',
       },
       {
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'Should I pay off my staff loan early before investing?',
-        prompt: 'Folake\'s best reply?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'Yes, all debt first.', why: 'Interest-free debt isn\'t costing her anything.' },
           { text: 'It\'s interest-free, so paying early doesn\'t save you anything. Keep paying normally and start the long-term saving.' },
@@ -103,8 +103,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '20% of ₦900,000. Miracle\'s monthly long-term saving?',
-        answers: ['180000', '180,000', '₦180,000', '₦180000'],
+        prompt: '20% of $9,000. Miracle\'s monthly long-term saving?',
+        answers: ['1800', '1,800', '$1,800', '$1800'],
         placeholder: 'A number',
       },
       {

@@ -23,17 +23,17 @@ const lesson: OriginalLesson = {
         {
           text: 'Planned fun spending is spending on purpose.',
           isFact: true,
-          explain: 'Fact. Kofi\'s fun line pays for kelewele, match nights and the odd jersey. Planned, so there\'s no regret.',
+          explain: 'Fact. Niko\'s fun line pays for loaded fries, match nights and the odd jersey. Planned, so there\'s no regret.',
         },
         {
           text: 'If you buy something you want, you\'ve failed the course.',
           isFact: false,
-          explain: 'Myth. Kofi\'s Black Friday win was buying something he wanted. On purpose, at a fair price, from saved money.',
+          explain: 'Myth. Niko\'s Black Friday win was buying something he wanted. On purpose, at a fair price, from saved money.',
         },
         {
           text: 'Most people who change their spending still slip sometimes.',
           isFact: true,
-          explain: 'Fact. Kofi still logs the occasional late-night buy. The difference is it\'s GH₵40, not GH₵480, and he knows why.',
+          explain: 'Fact. Niko still logs the occasional late-night buy. The difference is it\'s $40, not $480, and he knows why.',
         },
         {
           text: 'Stopping impulse buying means feeling deprived forever.',
@@ -44,10 +44,10 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'story',
-      title: 'Kelewele',
+      title: 'Loaded fries',
       beats: [
-        { speaker: 'efua', text: 'You bought kelewele without it being on a list. Busted.' },
-        { speaker: 'kofi', text: 'Fun line. Twelve cedis. Zero regret. Not busted.' },
+        { speaker: 'efua', text: 'You bought loaded fries without it being on a list. Busted.' },
+        { speaker: 'kofi', text: 'Fun line. Twelve dollars. Zero regret. Not busted.' },
       ],
     },
     {
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does success look like for Kofi?',
+        prompt: 'What does success look like for Niko?',
         options: [
           { text: 'Fewer regretted buys, planned fun, and money for what matters' },
           { text: 'Never buying anything fun', why: 'That\'s deprivation, and it breaks.' },
@@ -84,20 +84,20 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each purchase to how it fits.',
         pairs: [
-          ['GH₵12 kelewele from the fun line', 'Fine, on purpose'],
-          ['GH₵720 interface, planned and saved for', 'A win'],
-          ['GH₵480 boots at 2 a.m.', 'The kind to avoid'],
+          ['$12 loaded fries from the fun line', 'Fine, on purpose'],
+          ['$720 interface, planned and saved for', 'A win'],
+          ['$480 boots at 2 a.m.', 'The kind to avoid'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'I bought a GH₵15 drink I didn\'t plan. Have I failed?',
-        prompt: 'Kofi\'s best reply?',
+        message: 'I bought a $15 drink I didn\'t plan. Have I failed?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Yes, start again.', why: 'Small slips aren\'t failure.' },
           { text: 'Never buy drinks.', why: 'Too strict to last.' },
-          { text: 'GH₵15, affordable, enjoyed? That\'s fine. Failing would be another GH₵2,900. You\'re nowhere near that.' },
+          { text: '$15, affordable, enjoyed? That\'s fine. Failing would be another $2,900. You\'re nowhere near that.' },
         ],
         answer: 2,
       },
@@ -110,17 +110,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi\'s impulse spending: GH₵310 in week 1, about GH₵40 a week now. How much less per week?',
-        answers: ['270', 'GH₵270', '270 cedis'],
+        prompt: 'Niko\'s impulse spending: $310 in week 1, about $40 a week now. How much less per week?',
+        answers: ['270', '$270'],
         placeholder: 'A number',
       },
       {
         kind: 'findBug',
-        prompt: 'Which belief will make Kofi feel deprived and quit?',
+        prompt: 'Which belief will make Niko feel deprived and quit?',
         lines: [
           'I keep a fun line every week.',
           'I pause unplanned buys.',
-          'Every unplanned cedi is a failure.',
+          'Every unplanned dollar is a failure.',
         ],
         bug: 2,
         fix: 'Small unplanned treats are fine; big ones get the pause.',
@@ -143,7 +143,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is it okay that Kofi still slips sometimes?',
+        prompt: 'Why is it okay that Niko still slips sometimes?',
         options: [
           { text: 'Slips are small now, and he understands them' },
           { text: 'It isn\'t okay', why: 'Small, understood slips are normal.' },

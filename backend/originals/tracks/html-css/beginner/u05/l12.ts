@@ -4,13 +4,13 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'The whole look in one place',
-  summary: 'Colours, fonts and sizes are all decided. Tey puts them together into one tidy style block, the full Mensah Beats look in eleven lines. Tap each part to see the job it does.',
+  summary: 'Colours, fonts and sizes are all decided. Tey puts them together into one tidy style block, the full Mendes Beats look in eleven lines. Tap each part to see the job it does.',
   minutes: 11,
   outcomes: ['Read a complete style block', 'Add comfortable line spacing with line-height', 'Keep all the look decisions together'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap each line of the Mensah Beats look',
+      title: 'Tap each line of the Mendes Beats look',
       text: 'body {\n  background-color: #14213D;\n  color: #FFF6E5;\n  font-family: Verdana, sans-serif;\n  font-size: 1rem;\n  line-height: 1.6;\n}\nh1 { color: #FF9600; font-family: Georgia, serif; font-size: 2.5rem; }\nh2 { font-size: 1.5rem; }\na { color: #FF9600; }\nsmall { font-size: 0.875rem; }',
       hotspots: [
         { phrase: 'background-color: #14213D;', note: 'The night blue from the covers, behind everything.' },
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The full look',
       caption: 'Everything from this chapter so far, in one style block.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; font-size: 1rem; line-height: 1.6; }\n  h1 { color: #FF9600; font-family: Georgia, serif; font-size: 2.5rem; }\n  h2 { font-size: 1.5rem; }\n  a { color: #FF9600; }\n</style>\n<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n<p>Beats from Accra, made late at night. New every Friday.</p>\n<p><a href="#book">Book me</a></p>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; font-size: 1rem; line-height: 1.6; }\n  h1 { color: #FF9600; font-family: Georgia, serif; font-size: 2.5rem; }\n  h2 { font-size: 1.5rem; }\n  a { color: #FF9600; }\n</style>\n<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n<p>Beats from Denver, made late at night. New every Friday.</p>\n<p><a href="#book">Book me</a></p>\n',
       challenge: 'Change line-height to 1. Then back to 1.6. Which is easier to read?',
     },
     {
@@ -60,8 +60,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give the body a line-height of 1.6',
-        starter: '<style>\n  body { font-size: 1rem; }\n</style>\n<p>Beats from Accra, made late at night. New every Friday.</p>\n',
-        solution: '<style>\n  body { font-size: 1rem; line-height: 1.6; }\n</style>\n<p>Beats from Accra, made late at night. New every Friday.</p>\n',
+        starter: '<style>\n  body { font-size: 1rem; }\n</style>\n<p>Beats from Denver, made late at night. New every Friday.</p>\n',
+        solution: '<style>\n  body { font-size: 1rem; line-height: 1.6; }\n</style>\n<p>Beats from Denver, made late at night. New every Friday.</p>\n',
         hint: 'Add line-height: 1.6; inside the body rule.',
         checks: [
           { message: 'Comfortable line spacing', dom: { selector: 'body', style: 'line-height', styleValue: '1.6' } },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make links Kofi\'s orange #FF9600',
+        prompt: 'Make links Niko\'s orange #FF9600',
         starter: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n</style>\n<p><a href="#book">Book me</a></p>\n',
         solution: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  a { color: #FF9600; }\n</style>\n<p><a href="#book">Book me</a></p>\n',
         hint: 'a { color: #FF9600; }',

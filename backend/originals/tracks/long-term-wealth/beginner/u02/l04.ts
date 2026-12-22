@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Chidi is 28. Retirement at 60 is how many years away?',
+        prompt: 'Cyrus is 28. Retirement at 60 is how many years away?',
         answers: ['32', 'thirty-two'],
         placeholder: 'A number',
       },
@@ -161,7 +161,7 @@ const lesson: OriginalLesson = {
     title: 'How much is enough?',
     summary: 'A common rule of thumb is to aim for a retirement income of a large share of your working income, but it depends on your costs, housing and family. The Investment Risk course and a qualified, independent adviser can help with your own numbers.',
   },
-  notes: 'Chidi per CAST (Afiya; top performer). Pension payout rules vary by scheme/country (Nigeria: retirement age per PRA, with limited early access rules); stated generally. No product named.',
+  notes: 'Cyrus per CAST (Afiya; top performer). Pension payout rules vary by scheme/country (Nigeria: retirement age per PRA, with limited early access rules); stated generally. No product named.',
 };
 
 export default lesson;

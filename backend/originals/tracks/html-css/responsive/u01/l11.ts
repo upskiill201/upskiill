@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'The neon border phase',
-  summary: 'Kofi discovers border styles. Within an hour every card has an 8px dashed neon border, the header has a double one, and the buttons are dotted. Efua sends one word: "Why." Choose how he styles his edges.',
+  summary: 'Niko discovers border styles. Within an hour every card has an 8px dashed neon border, the header has a double one, and the buttons are dotted. Emma sends one word: "Why." Choose how he styles his edges.',
   minutes: 11,
   outcomes: ['Set border width, style and colour', 'Round corners with border-radius', 'Use borders to support the content, not shout over it'],
   learn: [
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Calm cards',
       caption: 'A thin border, a dark card background and rounded corners. Compare it with the neon version below.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  aside { border: 8px dashed #F0438A; padding: 16px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n<aside><h2>Neon phase</h2></aside>\n',
-      challenge: 'Change border-radius to 24px, then 0. Which suits Kofi\'s covers?',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  article { border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  aside { border: 8px dashed #F0438A; padding: 16px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n<aside><h2>Neon phase</h2></aside>\n',
+      challenge: 'Change border-radius to 24px, then 0. Which suits Niko\'s covers?',
     },
     {
       kind: 'callout',
@@ -69,8 +69,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Round the card\'s corners: border-radius 12px',
-        starter: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
-        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; border-radius: 12px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n',
+        starter: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
+        solution: '<style>\n  article { border: 2px solid #FF9600; padding: 16px; border-radius: 12px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n',
         hint: 'border-radius: 12px;',
         checks: [
           { message: 'Rounded corners', dom: { selector: 'article', style: 'border-radius', styleValue: '12px' } },
@@ -147,8 +147,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Draw a line under each card heading only: border-bottom 2px solid #FF9600 on article h2',
-        starter: '<style>\n\n</style>\n<article><h2>Jollof Bounce</h2><p>Fast, loud, for dancing.</p></article>\n',
-        solution: '<style>\n  article h2 { border-bottom: 2px solid #FF9600; }\n</style>\n<article><h2>Jollof Bounce</h2><p>Fast, loud, for dancing.</p></article>\n',
+        starter: '<style>\n\n</style>\n<article><h2>Jelly Bounce</h2><p>Fast, loud, for dancing.</p></article>\n',
+        solution: '<style>\n  article h2 { border-bottom: 2px solid #FF9600; }\n</style>\n<article><h2>Jelly Bounce</h2><p>Fast, loud, for dancing.</p></article>\n',
         hint: 'article h2 { border-bottom: 2px solid #FF9600; }',
         checks: [
           { message: 'A line under the heading', dom: { selector: 'h2', style: 'border-bottom-style', styleValue: 'solid' } },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the clean-up',
-  summary: 'Blanks dropped, duplicates gone, 21 clinic names down to 8, distances turned into numbers, and Gumel spotted fairly. Quick check before the last pieces of the clean table.',
+  summary: 'Blanks dropped, duplicates gone, 21 clinic names down to 8, distances turned into numbers, and Dover spotted fairly. Quick check before the last pieces of the clean table.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Clean blanks, duplicates and spellings without notes', 'Compare groups with rates'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The cleaning log',
       beats: [
-        { speaker: 'narrator', text: 'Halima\'s cleaning log: "Removed 12 duplicate rows. Fixed clinic spellings (21 to 8). Turned \'12 km\' text into numbers. Dropped 10 bookings with no distance."' },
+        { speaker: 'narrator', text: 'Yasmin\'s cleaning log: "Removed 12 duplicate rows. Fixed clinic spellings (21 to 8). Turned \'12 km\' text into numbers. Dropped 10 bookings with no distance."' },
         { speaker: 'miracle', text: 'That log is worth more than the clean file. Anyone can check it.' },
       ],
     },
@@ -44,10 +44,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Clean the clinic names and print how many bookings Yaba has',
+        prompt: 'Clean the clinic names and print how many bookings York has',
         starter: 'import pandas as pd\ndf = pd.read_csv("appointments_raw.csv")\ndf = df.drop_duplicates()\n',
-        solution: 'import pandas as pd\ndf = pd.read_csv("appointments_raw.csv")\ndf = df.drop_duplicates()\ndf["clinic"] = df["clinic"].str.strip().str.title()\nprint(len(df[df["clinic"] == "Yaba"]))\n',
-        hint: 'Clean with .str.strip().str.title(), then filter Yaba',
+        solution: 'import pandas as pd\ndf = pd.read_csv("appointments_raw.csv")\ndf = df.drop_duplicates()\ndf["clinic"] = df["clinic"].str.strip().str.title()\nprint(len(df[df["clinic"] == "York"]))\n',
+        hint: 'Clean with .str.strip().str.title(), then filter York',
         checks: [{ message: 'Print 363', outputEquals: '363' }],
       },
       {
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the problem to the fix.',
         pairs: [
           ['Rows exported twice', 'drop_duplicates()'],
-          ['"YABA" and "yaba"', '.str.strip().str.title()'],
+          ['"YORK" and "york"', '.str.strip().str.title()'],
           ['"12 km" text', 'str.replace + pd.to_numeric'],
           ['Blank distances', 'dropna(subset=[...])'],
         ],
@@ -64,14 +64,14 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Spot the misleading line.',
         lines: [
-          'Gumel: 50 no-shows from 134 bookings (37%).',
-          'Yaba: 77 no-shows from 363 bookings (21%).',
-          'Yaba has the worst no-show rate.',
+          'Dover: 50 no-shows from 134 bookings (37%).',
+          'York: 77 no-shows from 363 bookings (21%).',
+          'York has the worst no-show rate.',
           'We dropped 10 bookings with no distance.',
         ],
         bug: 2,
-        fix: 'Gumel has the worst no-show rate.',
-        explanation: 'Yaba has the most no-shows (a count). Gumel has the worst rate.',
+        fix: 'Dover has the worst no-show rate.',
+        explanation: 'York has the most no-shows (a count). Dover has the worst rate.',
       },
       {
         kind: 'sortGroups',
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Next month I\'ll fix the export by hand before I send it. Easier for you?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, fix it by hand.', why: 'Hand fixes can\'t be checked or repeated.' },
           { text: 'Don\'t send it at all.', why: 'The model needs fresh data every month.' },

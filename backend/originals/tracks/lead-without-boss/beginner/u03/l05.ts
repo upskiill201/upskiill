@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the goal on the wall',
-  summary: 'Friday, Week 3. The goal is printed on A3 and taped to the Finance door, the warehouse office and Emeka\'s screen in Lagos. Remi has done five pre-meetings. The workshop is Monday. Quick check.',
+  summary: 'Friday, Week 3. The goal is printed on A3 and taped to the Finance door, the warehouse office and Enzo\'s screen in Denver. Remi has done five pre-meetings. The workshop is Monday. Quick check.',
   minutes: 11,
   milestone: 'CHECKPOINT',
   outcomes: ['Use shared-goal, pre-wiring and co-creation tools without notes', 'Connect them to Chapters 1 and 2'],
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why is it good news that Njeri explained the goal herself?',
+        prompt: 'Why is it good news that Irena explained the goal herself?',
         options: [
           { text: 'It saved Remi time', why: 'Nice, but not the point.' },
           { text: 'When others repeat the goal, it\'s truly shared' },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"Within 5 days, no new audit errors"', group: 0 },
           { text: 'Chatting with Felix before the workshop', group: 1 },
-          { text: 'Njeri\'s team changing the form', group: 2 },
+          { text: 'Irena\'s team changing the form', group: 2 },
           { text: 'The goal taped on three doors', group: 0 },
           { text: '"What would worry you?"', group: 1 },
           { text: 'A strong draft with gaps', group: 2 },
@@ -56,9 +56,9 @@ const lesson: OriginalLesson = {
         message: 'Before Monday: I want to promise customers 5-day refunds in next week\'s newsletter.',
         prompt: 'Remi\'s best reply (a pre-wiring moment)?',
         options: [
-          { text: 'Sure, go ahead!', why: 'A promise the pilot hasn\'t proven, and a surprise for Wanjiku.' },
+          { text: 'Sure, go ahead!', why: 'A promise the pilot hasn\'t proven, and a surprise for Ingrid.' },
           { text: 'No, absolutely not.', why: 'Shutting down an ally. Explore it together.' },
-          { text: 'I love the energy. Wanjiku will worry, since the pilot isn\'t done. Can we talk wording on Monday, with her in the room?' },
+          { text: 'I love the energy. Ingrid will worry, since the pilot isn\'t done. Can we talk wording on Monday, with her in the room?' },
         ],
         answer: 2,
       },
@@ -82,9 +82,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s weekend plan. Which line breaks the IKEA effect?',
         lines: [
-          'Add Njeri\'s team\'s changes to the form.',
+          'Add Irena\'s team\'s changes to the form.',
           'Polish the whole plan so there\'s nothing left to discuss Monday.',
-          'Leave the email wording open for Pauline and Wanjiku.',
+          'Leave the email wording open for Pauline and Ingrid.',
         ],
         bug: 1,
         fix: 'Bring a strong draft, with the open questions clearly marked.',
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Pauline and Wanjiku may clash on Monday. What\'s the pre-wiring move?',
+        prompt: 'Pauline and Ingrid may clash on Monday. What\'s the pre-wiring move?',
         options: [
           { text: 'Hope it doesn\'t come up', why: 'It will.' },
           { text: 'Know it now, and plan time for it in the agenda' },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Njeri\'s news.',
+        prompt: 'Build Irena\'s news.',
         tiles: ['They\'ve', 'got', 'changes.'],
         distractors: ['complaints.'],
       },

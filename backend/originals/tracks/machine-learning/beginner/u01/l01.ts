@@ -4,12 +4,12 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Rules, or learning?',
-  summary: 'Monday at Afiya. Folake tells the team: "About 1 in 5 clinic appointments ends with an empty chair. We\'ll use AI to fix it." Halima, a nurse until last month, nods, and has no idea what that means.',
+  summary: 'Monday at Afiya. Freya tells the team: "About 1 in 5 clinic appointments ends with an empty chair. We\'ll use AI to fix it." Yasmin, a nurse until last month, nods, and has no idea what that means.',
   minutes: 10,
   outcomes: [
     'Say what machine learning is in one sentence',
     'Tell a program that follows rules from one that learns them',
-    'Meet Halima and the empty-chairs problem',
+    'Meet Yasmin and the empty-chairs problem',
   ],
   learn: [
     {
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         { speaker: 'miracle', text: 'Exactly. Thousands of them. The computer looks for the patterns you see by instinct, and turns them into a guess for tomorrow\'s list.' },
       ],
       choice: {
-        prompt: 'Halima could start in two ways. Which is closer to machine learning?',
+        prompt: 'Yasmin could start in two ways. Which is closer to machine learning?',
         options: [
           {
             text: 'Collect past appointments, and let the computer find what the missed ones have in common.',
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Folake says "AI". Miracle says "machine learning". What\'s the link?',
+        prompt: 'Freya says "AI". Miracle says "machine learning". What\'s the link?',
         options: [
           { text: 'They are two unrelated things', why: 'ML sits inside the bigger idea of AI. Lesson 12 explains.' },
           { text: 'AI is a kind of machine learning', why: 'It\'s the other way round: AI is the umbrella.' },
@@ -153,7 +153,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So the computer will just know who won\'t come?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, it will know for certain.', why: 'Nobody, human or model, knows the future for certain.' },
           { text: 'It will make a guess from past appointments. We\'ll measure how good the guess is before anyone relies on it.' },
@@ -169,7 +169,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Your examples are your teacher',
-    summary: 'A model can only be as good as the examples it learns from. That\'s why Halima\'s nurse knowledge matters so much: she knows which examples are trustworthy.',
+    summary: 'A model can only be as good as the examples it learns from. That\'s why Yasmin\'s nurse knowledge matters so much: she knows which examples are trustworthy.',
   },
   notes: 'Practice data in this course is made up (appointments.csv, teyro_datasets.py): about 18% of 2,400 practice appointments are no-shows, "about 1 in 5". Machine learning vs explicit programming: standard definition (rules learned from data vs written by hand).',
 };

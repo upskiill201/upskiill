@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 1. Story with a choice: the message about Yaw. */
+/** Chapter 4 · Lesson 1. Story with a choice: the message about Max. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The message',
-  summary: 'Kofi shows Yaw the message his contacts received. Yaw goes quiet, then tells him everything: GH₵2,900 owed across three pay-later apps. The sneakers, the watch, the six parcels. What does a friend do now?',
+  summary: 'Niko shows Max the message his contacts received. Max goes quiet, then tells him everything: $2,900 owed across three pay-later apps. The sneakers, the watch, the six parcels. What does a friend do now?',
   minutes: 12,
   outcomes: [
     'See how pay-later debt builds up quietly',
@@ -16,20 +16,20 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Room 214, midnight',
       beats: [
-        { speaker: 'kofi', text: 'Yaw. This came to my phone. And probably to your mum\'s.' },
-        { speaker: 'narrator', text: 'Yaw reads it. For a long time he says nothing. Then he turns his phone over and opens three apps.' },
-        { speaker: 'yaw', text: 'This one, GH₵1,150. Two payments missed. That\'s the one messaging people. This one, GH₵1,050. This one, GH₵700. GH₵2,900.' },
+        { speaker: 'kofi', text: 'Max. This came to my phone. And probably to your mum\'s.' },
+        { speaker: 'narrator', text: 'Max reads it. For a long time he says nothing. Then he turns his phone over and opens three apps.' },
+        { speaker: 'yaw', text: 'This one, $1,150. Two payments missed. That\'s the one messaging people. This one, $1,050. This one, $700. $2,900.' },
         { speaker: 'kofi', text: 'How?' },
-        { speaker: 'yaw', text: 'Small small. GH₵150 here, four payments. GH₵200 there. Everyone back home has new sneakers on their posts. I just... didn\'t want to be the one who didn\'t. And it never felt like real money.' },
-        { speaker: 'yaw', text: 'Chale, you have the interface fund. GH₵900. Can you lend me GH₵1,150 so the messages stop? Please.' },
-        { speaker: 'tey', text: 'This is the hardest kind of money moment: someone you love, in real trouble, asking for your savings. Think it through with Kofi.' },
+        { speaker: 'yaw', text: 'Small small. $150 here, four payments. $200 there. Everyone back home has new sneakers on their posts. I just... didn\'t want to be the one who didn\'t. And it never felt like real money.' },
+        { speaker: 'yaw', text: 'Chale, you have the interface fund. $900. Can you lend me $1,150 so the messages stop? Please.' },
+        { speaker: 'tey', text: 'This is the hardest kind of money moment: someone you love, in real trouble, asking for your savings. Think it through with Niko.' },
       ],
       choice: {
-        prompt: 'What should Kofi do?',
+        prompt: 'What should Niko do?',
         options: [
-          { text: 'Give Yaw the interface fund and borrow the rest from somewhere.', outcome: 'The messages might stop for a month. But Yaw still owes GH₵1,750 elsewhere, nothing has changed about why it happened, and Kofi has lost his fund and maybe borrowed too. Two people in trouble instead of one.' },
-          { text: 'Tell Yaw it\'s his problem.', outcome: 'It is his debt. But Yaw is scared, ashamed and alone with it, which is exactly when people make it worse. A friend can help without paying.' },
-          { text: 'Say no to the loan, and yes to sitting down together tonight to list everything and make a plan.', outcome: 'Yes. Kofi keeps his fund and offers what Yaw actually needs: a clear head, a plan, and someone in his corner. They start with the six unopened parcels.', best: true },
+          { text: 'Give Max the interface fund and borrow the rest from somewhere.', outcome: 'The messages might stop for a month. But Max still owes $1,750 elsewhere, nothing has changed about why it happened, and Niko has lost his fund and maybe borrowed too. Two people in trouble instead of one.' },
+          { text: 'Tell Max it\'s his problem.', outcome: 'It is his debt. But Max is scared, ashamed and alone with it, which is exactly when people make it worse. A friend can help without paying.' },
+          { text: 'Say no to the loan, and yes to sitting down together tonight to list everything and make a plan.', outcome: 'Yes. Niko keeps his fund and offers what Max actually needs: a clear head, a plan, and someone in his corner. They start with the six unopened parcels.', best: true },
         ],
       },
     },
@@ -40,17 +40,17 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Yaw\'s three apps.',
+    scenario: 'Max\'s three apps.',
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵1,150 + GH₵1,050 + GH₵700. What does Yaw owe in total?',
-        answers: ['2900', '2,900', 'GH₵2,900', 'GH₵2900'],
+        prompt: '$1,150 + $1,050 + $700. What does Max owe in total?',
+        answers: ['2900', '2,900', '$2,900', '$2900'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why did the debt feel "not like real money" to Yaw?',
+        prompt: 'Why did the debt feel "not like real money" to Max?',
         options: [
           { text: 'Because it wasn\'t real', why: 'It\'s very real now.' },
           { text: 'Because he never bought anything', why: 'He bought a lot.' },
@@ -60,11 +60,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Helps Yaw, or makes things worse?',
+        prompt: 'Helps Max, or makes things worse?',
         groups: ['Helps', 'Makes it worse'],
         items: [
           { text: 'Sitting down together to list every debt', group: 0 },
-          { text: 'Kofi emptying his savings to cover one app', group: 1 },
+          { text: 'Niko emptying his savings to cover one app', group: 1 },
           { text: 'Not judging him', group: 0 },
           { text: 'Ignoring the messages and buying more', group: 1 },
         ],
@@ -72,11 +72,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'Please, just lend me GH₵1,150. Then it\'s over.',
-        prompt: 'Kofi\'s best reply?',
+        message: 'Please, just lend me $1,150. Then it\'s over.',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'It wouldn\'t be over: there\'s GH₵1,750 more. I can\'t lend you my fund, but I\'m here all night. Let\'s list everything and start with those six parcels.' },
-          { text: 'Fine, here.', why: 'It solves one app for a while and puts Kofi at risk.' },
+          { text: 'It wouldn\'t be over: there\'s $1,750 more. I can\'t lend you my fund, but I\'m here all night. Let\'s list everything and start with those six parcels.' },
+          { text: 'Fine, here.', why: 'It solves one app for a while and puts Niko at risk.' },
           { text: 'That\'s your problem.', why: 'True, but cold. He needs a plan and a friend.' },
         ],
         answer: 0,
@@ -90,18 +90,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each app to what Yaw owes.',
+        prompt: 'Match each app to what Max owes.',
         pairs: [
-          ['App 1 (messaging contacts)', 'GH₵1,150, two missed'],
-          ['App 2', 'GH₵1,050'],
-          ['App 3', 'GH₵700'],
+          ['App 1 (messaging contacts)', '$1,150, two missed'],
+          ['App 2', '$1,050'],
+          ['App 3', '$700'],
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Which part of Yaw\'s story shows the social trigger?',
+        prompt: 'Which part of Max\'s story shows the social trigger?',
         lines: [
-          'GH₵150 here, four payments.',
+          '$150 here, four payments.',
           'Everyone back home has new sneakers on their posts.',
           'Two payments missed.',
         ],
@@ -121,14 +121,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If Kofi lent GH₵1,150 from his GH₵900 fund, how much would he need to borrow on top?',
-        answers: ['250', 'GH₵250', '250 cedis'],
+        prompt: 'If Niko lent $1,150 from his $900 fund, how much would he need to borrow on top?',
+        answers: ['250', '$250'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
-        prompt: 'Order what Kofi does tonight.',
-        lines: ['Show Yaw the message calmly', 'Listen without judging', 'Say no to the loan, kindly', 'Offer to make a plan together', 'Start with the unopened parcels'],
+        prompt: 'Order what Niko does tonight.',
+        lines: ['Show Max the message calmly', 'Listen without judging', 'Say no to the loan, kindly', 'Offer to make a plan together', 'Start with the unopened parcels'],
       },
     ],
   },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'You\'re not their bank',
     summary: 'Helping a friend in debt doesn\'t mean paying it. Paying often removes the pressure to change and can put you at risk. Listening, helping make a plan, and pointing to free debt advice usually helps more.',
   },
-  notes: 'Course 3 running numbers: Yaw owes 2,900 = 1,150 (App 1, 2 missed, contacting contacts) + 1,050 (App 2) + 700 (App 3). No apps named (playbook §9). Kofi\'s interface fund GH₵900.',
+  notes: 'Course 3 running numbers: Max owes 2,900 = 1,150 (App 1, 2 missed, contacting contacts) + 1,050 (App 2) + 700 (App 3). No apps named (playbook §9). Niko\'s interface fund $900.',
 };
 
 export default lesson;

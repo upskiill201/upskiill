@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '18% of ₦900,000. How much goes into Miracle\'s pension each month?',
-        answers: ['162000', '162,000', '₦162,000', '₦162000'],
+        prompt: '18% of $9,000. How much goes into Miracle\'s pension each month?',
+        answers: ['1620', '1,620', '$1,620', '$1620'],
         placeholder: 'A number',
       },
       {
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'Should I pay in extra on top of the 8%?',
-        prompt: 'Folake\'s best reply?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'Never, 8% is plenty.', why: 'For many people, 8% plus 10% isn\'t enough on its own.' },
           { text: 'Put all your money in, even emergency money.', why: 'Emergency money must be reachable.' },
@@ -120,8 +120,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Afiya\'s 10% of ₦900,000 for 12 months. How much does Afiya add in a year?',
-        answers: ['1080000', '1,080,000', '₦1,080,000', '₦1080000'],
+        prompt: 'Afiya\'s 10% of $9,000 for 12 months. How much does Afiya add in a year?',
+        answers: ['10800', '10,800', '$10,800', '$10800'],
         placeholder: 'A number',
       },
       {

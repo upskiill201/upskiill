@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line in Chidi\'s plan rests on a myth?',
+        prompt: 'Which line in Cyrus\'s plan rests on a myth?',
         lines: [
           'Save 10% automatically from this month.',
           'Clear the car loan first.',
@@ -161,7 +161,7 @@ const lesson: OriginalLesson = {
     title: 'Life expectancy at 60',
     summary: 'Life expectancy at birth is pulled down by deaths in childhood. People who reach 60 often live well beyond the national average at birth. That\'s why retirement plans need to last longer than people expect.',
   },
-  notes: 'Life expectancy-at-60 point: standard demographic framing (WHO data). Chidi per CAST.',
+  notes: 'Life expectancy-at-60 point: standard demographic framing (WHO data). Cyrus per CAST.',
 };
 
 export default lesson;

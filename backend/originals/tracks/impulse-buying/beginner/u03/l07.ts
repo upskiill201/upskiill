@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Influencers and "everyone has one"',
-  summary: 'A Ghanaian music producer Kofi follows posts about a GH₵1,200 microphone: "game changer, link in bio". Kofi\'s urge log lights up. Why do recommendations from people we\'ve never met feel so trustworthy?',
+  summary: 'A music producer Niko follows posts about a $1,200 microphone: "game changer, link in bio". Niko\'s urge log lights up. Why do recommendations from people we\'ve never met feel so trustworthy?',
   minutes: 12,
   outcomes: [
     'Explain social proof in plain words',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Why we follow the crowd, and the creator',
-      html: '<p><strong>Social proof.</strong> When we\'re unsure what to do, we look at what others do. If everyone has a thing, it feels like the right thing. Psychologist Robert Cialdini described this as one of the strongest levers of persuasion. It\'s why shops show "bestseller" badges and pop-ups say "500 people bought this today".</p><p><strong>Influencers add trust.</strong> When someone you watch every week recommends something, it feels like advice from a friend. Researchers call this a <em>parasocial relationship</em>: you feel you know them, even though they don\'t know you.</p><p><strong>But it\'s often an advert.</strong> Many creators are paid, given free products, or earn a commission from "link in bio". That doesn\'t make them liars. It does mean the recommendation isn\'t neutral. In many countries, paid posts must be clearly labelled ("#ad", "paid partnership"), but labels are often small, missing, or easy to scroll past.</p><p><strong>What to ask:</strong></p><ol><li><strong>Are they paid?</strong> Look for #ad, "sponsored", "partner", affiliate links or discount codes.</li><li><strong>Is it right for me?</strong> A GH₵1,200 microphone is a game changer for a professional studio. For Kofi\'s bedroom beats, a GH₵300 one might do the same job.</li><li><strong>What do non-paid reviews say?</strong> Check two or three sources that don\'t earn from your purchase.</li><li><strong>Would I want it if nobody had it?</strong> If the answer is no, it\'s the crowd you want, not the thing.</li></ol>',
+      html: '<p><strong>Social proof.</strong> When we\'re unsure what to do, we look at what others do. If everyone has a thing, it feels like the right thing. Psychologist Robert Cialdini described this as one of the strongest levers of persuasion. It\'s why shops show "bestseller" badges and pop-ups say "500 people bought this today".</p><p><strong>Influencers add trust.</strong> When someone you watch every week recommends something, it feels like advice from a friend. Researchers call this a <em>parasocial relationship</em>: you feel you know them, even though they don\'t know you.</p><p><strong>But it\'s often an advert.</strong> Many creators are paid, given free products, or earn a commission from "link in bio". That doesn\'t make them liars. It does mean the recommendation isn\'t neutral. In many countries, paid posts must be clearly labelled ("#ad", "paid partnership"), but labels are often small, missing, or easy to scroll past.</p><p><strong>What to ask:</strong></p><ol><li><strong>Are they paid?</strong> Look for #ad, "sponsored", "partner", affiliate links or discount codes.</li><li><strong>Is it right for me?</strong> A $1,200 microphone is a game changer for a professional studio. For Niko\'s bedroom beats, a $300 one might do the same job.</li><li><strong>What do non-paid reviews say?</strong> Check two or three sources that don\'t earn from your purchase.</li><li><strong>Would I want it if nobody had it?</strong> If the answer is no, it\'s the crowd you want, not the thing.</li></ol>',
     },
     {
       kind: 'check',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The GH₵1,200 microphone.',
+    scenario: 'The $1,200 microphone.',
     items: [
       {
         kind: 'mcq',
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Then buy it.', why: 'Trust is fine; checking is better.' },
           { text: 'He\'s a liar.', why: 'Being paid doesn\'t make him a liar. It makes the advice not neutral.' },
-          { text: 'He might be right for his studio. Check if he\'s paid, and what a GH₵300 mic would do for your bedroom beats.' },
+          { text: 'He might be right for his studio. Check if he\'s paid, and what a $300 mic would do for your bedroom beats.' },
         ],
         answer: 2,
       },
@@ -85,8 +85,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵1,200 microphone vs a GH₵300 one. How much more is the creator\'s pick?',
-        answers: ['900', 'GH₵900', '900 cedis'],
+        prompt: '$1,200 microphone vs a $300 one. How much more is the creator\'s pick?',
+        answers: ['900', '$900'],
         placeholder: 'A number',
       },
       {
@@ -94,8 +94,8 @@ const lesson: OriginalLesson = {
         prompt: 'Which thought is social proof at work?',
         lines: [
           'I need a better mic for clearer vocals.',
-          'A GH₵300 one has good unpaid reviews.',
-          'Every producer I follow has the GH₵1,200 one, so it must be the right one for me.',
+          'A $300 one has good unpaid reviews.',
+          'Every producer I follow has the $1,200 one, so it must be the right one for me.',
         ],
         bug: 2,
         fix: 'The right mic is the one that fits my needs and budget.',
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi mutes three creators whose posts always trigger urges. What is he doing?',
+        prompt: 'Niko mutes three creators whose posts always trigger urges. What is he doing?',
         options: [
           { text: 'Changing the moment: fewer cues, fewer urges' },
           { text: 'Being rude', why: 'Muting is private and healthy.' },

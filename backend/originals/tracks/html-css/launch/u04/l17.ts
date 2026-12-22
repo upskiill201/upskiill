@@ -3,8 +3,8 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 /** Course 3 · Chapter 4 · Lesson 17 — fake reviews and bought links vs honest growth and Search Console. Story choice. */
 const lesson: OriginalLesson = {
   key: 'l17',
-  title: '"500 five-star reviews, GHS 150"',
-  summary: 'A message arrives: "Boost your music site! 500 five-star reviews and 1,000 backlinks, only GHS 150." The launch is in two days and Kofi is tempted. Choose what he does.',
+  title: '"500 five-star reviews, $150"',
+  summary: 'A message arrives: "Boost your music site! 500 five-star reviews and 1,000 backlinks, only $150." The launch is in two days and Niko is tempted. Choose what he does.',
   minutes: 11,
   outcomes: ['Explain why fake reviews and bought links are harmful', 'Grow honestly: real testimonials and real links', 'Use a search console to see how the site is found'],
   learn: [
@@ -13,12 +13,12 @@ const lesson: OriginalLesson = {
       title: 'A tempting offer',
       beats: [
         { speaker: 'narrator', text: 'The message has a lot of exclamation marks. "500 five-star reviews! 1,000 backlinks! Top of Google!"' },
-        { speaker: 'kofi', text: 'It\'s only GHS 150, and the launch is in two days.' },
+        { speaker: 'kofi', text: 'It\'s only $150, and the launch is in two days.' },
         { speaker: 'efua', text: 'You\'d have 500 reviews from people who\'ve never heard your music.' },
         { speaker: 'miracle', text: 'And search engines are good at spotting exactly this. It\'s the fastest way to lose trust, from people and from search.' },
       ],
       choice: {
-        prompt: 'What should Kofi do?',
+        prompt: 'What should Niko do?',
         options: [
           {
             text: 'Decline. Ask the organiser and two real clients for short quotes he can show, ask partner sites to link to him, and add the site to a search console to see how it\'s found.',
@@ -38,14 +38,14 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Honest growth:</strong> real quotes from real people, with their permission ("Kofi had the whole room dancing." Organiser, Sound Up Saturdays). Real links from sites you actually work with. And a free <strong>search console</strong>, like Google Search Console, which shows which searches lead to your site, which pages are indexed, and any problems. Check its current terms when you sign up.</p>',
+      html: '<p><strong>Honest growth:</strong> real quotes from real people, with their permission ("Niko had the whole room dancing." Organiser, Sound Up Saturdays). Real links from sites you actually work with. And a free <strong>search console</strong>, like Google Search Console, which shows which searches lead to your site, which pages are indexed, and any problems. Check its current terms when you sign up.</p>',
     },
     {
       kind: 'tryIt',
       title: 'Real words from real people',
       caption: 'A quote with permission, marked up with blockquote and a clear source.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  blockquote { border-left: 4px solid #FFC83D; margin: 16px 0; padding: 4px 16px; }\n</style>\n<section>\n  <h2>What people say</h2>\n  <blockquote>\n    <p>"Kofi had the whole room dancing until the lights came on."</p>\n    <footer>The organiser, Sound Up Saturdays</footer>\n  </blockquote>\n</section>\n',
-      challenge: 'Add a second real-sounding quote from Efua, as a client who booked him for a party.',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  blockquote { border-left: 4px solid #FFC83D; margin: 16px 0; padding: 4px 16px; }\n</style>\n<section>\n  <h2>What people say</h2>\n  <blockquote>\n    <p>"Niko had the whole room dancing until the lights came on."</p>\n    <footer>The organiser, Sound Up Saturdays</footer>\n  </blockquote>\n</section>\n',
+      challenge: 'Add a second real-sounding quote from Emma, as a client who booked him for a party.',
     },
     {
       kind: 'callout',
@@ -68,9 +68,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add a real quote: a blockquote with the paragraph "Kofi had the whole room dancing." and a footer "The organiser, Sound Up Saturdays"',
+        prompt: 'Add a real quote: a blockquote with the paragraph "Niko had the whole room dancing." and a footer "The organiser, Sound Up Saturdays"',
         starter: '<section>\n  <h2>What people say</h2>\n\n</section>\n',
-        solution: '<section>\n  <h2>What people say</h2>\n  <blockquote>\n    <p>"Kofi had the whole room dancing."</p>\n    <footer>The organiser, Sound Up Saturdays</footer>\n  </blockquote>\n</section>\n',
+        solution: '<section>\n  <h2>What people say</h2>\n  <blockquote>\n    <p>"Niko had the whole room dancing."</p>\n    <footer>The organiser, Sound Up Saturdays</footer>\n  </blockquote>\n</section>\n',
         hint: '<blockquote><p>...</p><footer>...</footer></blockquote>',
         checks: [
           { message: 'A quote', dom: { selector: 'blockquote p', text: 'dancing' } },
@@ -111,17 +111,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the quote Kofi shouldn\'t publish.',
+        prompt: 'Tap the quote Niko shouldn\'t publish.',
         language: 'html',
-        lines: ['<blockquote>"Kofi had the whole room dancing." The organiser, Sound Up Saturdays</blockquote>', '<blockquote>"Best producer in the world!!!" A. Customer</blockquote>', '<blockquote>"Easy to book, arrived on time." Efua, party host</blockquote>'],
+        lines: ['<blockquote>"Niko had the whole room dancing." The organiser, Sound Up Saturdays</blockquote>', '<blockquote>"Best producer in the world!!!" A. Customer</blockquote>', '<blockquote>"Easy to book, arrived on time." Emma, party host</blockquote>'],
         bug: 1,
         explanation: 'No real person said it. Only publish real quotes, with permission.',
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'What can a search console show Kofi?',
-        code: 'Search console: mensahbeats.example.app',
+        prompt: 'What can a search console show Niko?',
+        code: 'Search console: mendesbeats.example.app',
         language: 'html',
         options: [
           { text: 'His bank balance', why: 'It\'s about search.' },
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Mark up a real quote.',
         language: 'html',
-        template: '<[[1]]>\n  <p>"Easy to book."</p>\n  <[[2]]>Efua, party host</footer>\n</blockquote>',
+        template: '<[[1]]>\n  <p>"Easy to book."</p>\n  <[[2]]>Emma, party host</footer>\n</blockquote>',
         blanks: [['blockquote'], ['footer']],
         distractors: ['quote', 'cite-box', 'header'],
       },
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Before publishing someone\'s quote, what should Kofi do?',
+        prompt: 'Before publishing someone\'s quote, what should Niko do?',
         options: [
           { text: 'Nothing, quotes are free to use', why: 'Ask first.' },
           { text: 'Ask their permission' },

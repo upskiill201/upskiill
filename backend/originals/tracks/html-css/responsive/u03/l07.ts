@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Before Flexbox',
-  summary: 'Miracle started building websites before Flexbox existed. "You have no idea how lucky you are," she tells Kofi. Here\'s how people lined things up before, and why a new tool had to be invented.',
+  summary: 'Miracle started building websites before Flexbox existed. "You have no idea how lucky you are," she tells Niko. Here\'s how people lined things up before, and why a new tool had to be invented.',
   minutes: 12,
   outcomes: ['Describe how layouts were built before Flexbox', 'Explain why tables and floats were poor layout tools', 'Explain what problem Flexbox was designed to solve'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Float\'s real job',
       caption: 'This is what float was made for: text flowing around a cover.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  img { float: left; width: 100px; margin: 0 16px 8px 0; border-radius: 8px; }\n</style>\n<p><img src="cover-1.png" alt="Album cover for Sunrise in Osu">Sunrise in Osu was made at 5am on a phone, on a balcony in Osu, while the city woke up. It\'s slow and warm, built around one keyboard loop and the sound of the first tro-tros of the day. The text flows around the cover, like a magazine.</p>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n  img { float: left; width: 100px; margin: 0 16px 8px 0; border-radius: 8px; }\n</style>\n<p><img src="cover-1.png" alt="Album cover for Sunrise in Rio">Sunrise in Rio was made at 5am on a phone, on a balcony in Baker, while the city woke up. It\'s slow and warm, built around one keyboard loop and the sound of the first buses of the day. The text flows around the cover, like a magazine.</p>\n',
       challenge: 'Change float: left to float: right.',
     },
   ],
@@ -58,8 +58,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Use float for its real job: float the cover left so the text wraps around it',
-        starter: '<style>\n  img { width: 100px; }\n</style>\n<p><img src="cover-1.png" alt="Album cover for Sunrise in Osu">Sunrise in Osu was made at 5am on a balcony.</p>\n',
-        solution: '<style>\n  img { width: 100px; float: left; }\n</style>\n<p><img src="cover-1.png" alt="Album cover for Sunrise in Osu">Sunrise in Osu was made at 5am on a balcony.</p>\n',
+        starter: '<style>\n  img { width: 100px; }\n</style>\n<p><img src="cover-1.png" alt="Album cover for Sunrise in Rio">Sunrise in Rio was made at 5am on a balcony.</p>\n',
+        solution: '<style>\n  img { width: 100px; float: left; }\n</style>\n<p><img src="cover-1.png" alt="Album cover for Sunrise in Rio">Sunrise in Rio was made at 5am on a balcony.</p>\n',
         hint: 'float: left;',
         checks: [
           { message: 'The cover floats left', dom: { selector: 'img', style: 'float', styleValue: 'left' } },

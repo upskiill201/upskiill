@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Feedback to a peer',
-  summary: 'Thursday. A customer forwards Remi a sales email from Pauline\'s team: "Great news: refunds now in 5 days!" The pilot isn\'t finished. Wanjiku has seen it too, and she is not happy. Pauline is Remi\'s ally. She doesn\'t report to him. He asks Tey what to do.',
+  summary: 'Thursday. A customer forwards Remi a sales email from Pauline\'s team: "Great news: refunds now in 5 days!" The pilot isn\'t finished. Ingrid has seen it too, and she is not happy. Pauline is Remi\'s ally. She doesn\'t report to him. He asks Tey what to do.',
   minutes: 11,
   outcomes: [
     'Give feedback to someone you have no authority over',
@@ -17,14 +17,14 @@ const lesson: OriginalLesson = {
       turns: [
         {
           tey: 'How are you feeling about it?',
-          replies: ['Annoyed. We agreed the wording together.', 'Worried Wanjiku will quit the project.'],
+          replies: ['Annoyed. We agreed the wording together.', 'Worried Ingrid will quit the project.'],
         },
         {
           tey: "Both fair. Before anything else: talk to Pauline directly, today, and in private. Not in the group chat, not through Brian. Feedback to a peer works best one-to-one, before the story spreads.",
           replies: ['But I\'m not her manager. Can I even give her feedback?'],
         },
         {
-          tey: "You can, if you ask first. \"Can I share something about the sales email?\" Asking permission matters more with peers: it says \"I'm not your boss, I'm your partner.\" Then use what you know: Situation, Behaviour, Impact. \"Thursday's sales email said 5-day refunds. Wanjiku saw it, and she's worried we've promised something the test hasn't proved.\"",
+          tey: "You can, if you ask first. \"Can I share something about the sales email?\" Asking permission matters more with peers: it says \"I'm not your boss, I'm your partner.\" Then use what you know: Situation, Behaviour, Impact. \"Thursday's sales email said 5-day refunds. Ingrid saw it, and she's worried we've promised something the test hasn't proved.\"",
           replies: ['And then?'],
         },
         {
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
           replies: ['What if it was her?'],
         },
         {
-          tey: "Then agree a fix together, and make it about the shared goal: \"How do we fix it so customers trust us and Wanjiku trusts us?\" And afterwards, tell Wanjiku what you did. Both of them need to see you protect the goal without picking a side.",
+          tey: "Then agree a fix together, and make it about the shared goal: \"How do we fix it so customers trust us and Ingrid trusts us?\" And afterwards, tell Ingrid what you did. Both of them need to see you protect the goal without picking a side.",
         },
       ],
     },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'You should check your team\'s emails.', why: 'Piles on. She already feels bad.' },
           { text: 'It\'s fine, forget it.', why: 'It isn\'t fine: customers have the wrong promise.' },
-          { text: 'Thanks for telling me. These things happen. Shall we send a correction together, and tell Wanjiku what we\'re doing?' },
+          { text: 'Thanks for telling me. These things happen. Shall we send a correction together, and tell Ingrid what we\'re doing?' },
         ],
         answer: 2,
       },
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Situation', '"Thursday\'s sales email..."'],
           ['Behaviour', '"...said 5-day refunds."'],
-          ['Impact', '"Wanjiku\'s worried we promised too soon."'],
+          ['Impact', '"Ingrid\'s worried we promised too soon."'],
         ],
       },
       {
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why say "I\'m worried" instead of "everyone\'s upset"?',
         options: [
           { text: 'It sounds weaker', why: 'It sounds fairer.' },
-          { text: 'Nobody else is upset', why: 'Wanjiku is. Let her speak for herself.' },
+          { text: 'Nobody else is upset', why: 'Ingrid is. Let her speak for herself.' },
           { text: 'Speaking for yourself is honest and doesn\'t gang up on her' },
         ],
         answer: 2,
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         prompt: 'Remi\'s planned message to Pauline. Which line breaks the advice?',
         lines: [
           'Can I share something about Thursday\'s sales email?',
-          'Wanjiku, Felix and Brian all think it was careless.',
+          'Ingrid, Felix and Brian all think it was careless.',
           'What happened? Let\'s fix it together.',
         ],
         bug: 1,

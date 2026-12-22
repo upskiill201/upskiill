@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Half of every raise',
-  summary: 'Miracle\'s first payslip at ₦1,250,000 is ten days away. Three cards for splitting a raise so that both future Miracle and present Miracle win.',
+  summary: 'Miracle\'s first payslip at $12,500 is ten days away. Three cards for splitting a raise so that both future Miracle and present Miracle win.',
   minutes: 10,
   outcomes: [
     'Split a raise between future you and now',
@@ -14,11 +14,11 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Card 1: split it before it lands.</strong> Miracle\'s raise is ₦250,000. She decides now: ₦125,000 to future her, ₦125,000 to life now. The saving part is set up as an automatic transfer on payday, so it never sits in her current account.</p>',
+      html: '<p><strong>Card 1: split it before it lands.</strong> Miracle\'s raise is $2,500. She decides now: $1,250 to future her, $1,250 to life now. The saving part is set up as an automatic transfer on payday, so it never sits in her current account.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>Card 2: give the "now" half a plan too.</strong> Her ₦125,000 for life now: ₦50,000 for a better flat in Yaba, ₦75,000 for more of what she loves (trips to see her dad, books, dinners with friends). Planned upgrades feel better than creeping ones, because she chose them.</p>',
+      html: '<p><strong>Card 2: give the "now" half a plan too.</strong> Her $1,250 for life now: $500 for a better flat in York, $750 for more of what she loves (trips to see her dad, books, dinners with friends). Planned upgrades feel better than creeping ones, because she chose them.</p>',
     },
     {
       kind: 'text',
@@ -26,10 +26,10 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Miracle gets a ₦400,000 bonus. Using her rule, how much goes to future her?',
-      options: ['₦400,000', '₦100,000', '₦200,000'],
+      question: 'Miracle gets a $4,000 bonus. Using her rule, how much goes to future her?',
+      options: ['$4,000', '$1,000', '$2,000'],
       answer: 2,
-      explanation: 'Half of ₦400,000.',
+      explanation: 'Half of $4,000.',
     },
     {
       kind: 'callout',
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'A ₦250,000 raise, split in half. How much goes to life now?',
-        answers: ['125000', '125,000', '₦125,000', '₦125000'],
+        prompt: 'A $2,500 raise, split in half. How much goes to life now?',
+        answers: ['1250', '1,250', '$1,250', '$1250'],
         placeholder: 'A number',
       },
       {
@@ -55,9 +55,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each part of the "now" half to its amount.',
         pairs: [
-          ['Better flat', '₦50,000'],
-          ['Trips, books, dinners', '₦75,000'],
-          ['Total for now', '₦125,000'],
+          ['Better flat', '$500'],
+          ['Trips, books, dinners', '$750'],
+          ['Total for now', '$1,250'],
         ],
       },
       {
@@ -104,8 +104,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which plan breaks the rule?',
         lines: [
-          'Bonus ₦400,000: ₦200,000 to saving.',
-          'Raise ₦250,000: ₦125,000 to saving.',
+          'Bonus $4,000: $2,000 to saving.',
+          'Raise $2,500: $1,250 to saving.',
           'Side income: spend it all, it\'s "extra".',
         ],
         bug: 2,
@@ -114,8 +114,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Emmanuel starts with a quarter. His raise is ₦80,000. How much does he save?',
-        answers: ['20000', '20,000', '₦20,000', '₦20000'],
+        prompt: 'Emmanuel starts with a quarter. His raise is $800. How much does he save?',
+        answers: ['200', '$200'],
         placeholder: 'A number',
       },
       {

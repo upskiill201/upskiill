@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'What does "going live" mean?',
-  summary: 'The page looks right. Now Kofi needs the web address for the poster, and he has no idea how a file on his phone becomes something anyone can open. Tey explains it in four messages.',
+  summary: 'The page looks right. Now Niko needs the web address for the poster, and he has no idea how a file on his phone becomes something anyone can open. Tey explains it in four messages.',
   minutes: 11,
   outcomes: ['Explain what a web host does', 'Explain why the main page is called index.html', 'Describe how a web address points to your files'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Right now Mensah Beats is a file only your phone can open. Going live means copying your files to a computer that\'s always on and always connected, so anyone can ask for them. That computer is a web host.',
+          tey: 'Right now Mendes Beats is a file only your phone can open. Going live means copying your files to a computer that\'s always on and always connected, so anyone can ask for them. That computer is a web host.',
           replies: ['Do I need my own computer for that?'],
         },
         {
@@ -32,8 +32,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The page the host will send',
       caption: 'This will be index.html. The title in the head is what shows in the browser tab and in search results.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mensah Beats</title>\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n  <p>Beats from Accra.</p>\n</body>\n</html>\n',
-      challenge: 'Change the title to "Mensah Beats | Producer from Accra".',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mendes Beats</title>\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n  <p>Beats from Denver.</p>\n</body>\n</html>\n',
+      challenge: 'Change the title to "Mendes Beats | Producer from Denver".',
     },
     {
       kind: 'callout',
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi learns what going live means.',
+    scenario: 'Niko learns what going live means.',
     items: [
       {
         kind: 'mcq',
@@ -62,13 +62,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Goes in the folder Kofi uploads, or not?',
+        prompt: 'Goes in the folder Niko uploads, or not?',
         groups: ['Upload it', 'Not needed'],
         items: [
           { text: 'index.html', group: 0 },
           { text: 'page-old-version-2.html', group: 1 },
           { text: 'His cover images', group: 0 },
-          { text: 'A screenshot of his chat with Efua', group: 1 },
+          { text: 'A screenshot of his chat with Emma', group: 1 },
         ],
       },
       {
@@ -85,12 +85,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Give the page the title Mensah Beats',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n</body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mensah Beats</title>\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n</body>\n</html>\n',
-        hint: '<title>Mensah Beats</title> inside the head.',
+        prompt: 'Give the page the title Mendes Beats',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n</body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mendes Beats</title>\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n</body>\n</html>\n',
+        hint: '<title>Mendes Beats</title> inside the head.',
         checks: [
-          { message: 'The page has a title', dom: { selector: 'title', text: 'Mensah Beats' } },
+          { message: 'The page has a title', dom: { selector: 'title', text: 'Mendes Beats' } },
         ],
       },
       {
@@ -105,8 +105,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'A fan opens Kofi\'s address with no file name after it. Which file does the host send?',
-        code: 'mensah-beats/\n  index.html\n  style.css\n  sunrise.jpg',
+        prompt: 'A fan opens Niko\'s address with no file name after it. Which file does the host send?',
+        code: 'mendes-beats/\n  index.html\n  style.css\n  sunrise.jpg',
         options: [
           { text: 'style.css', why: 'The stylesheet is loaded by the page, not sent first.' },
           { text: 'index.html' },
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What does Kofi need to pay for a simple site like his?',
+        prompt: 'What does Niko need to pay for a simple site like his?',
         options: [
           { text: 'A server in his bedroom', why: 'Hosts run the computers for you.' },
           { text: 'A designer', why: 'He built it himself.' },

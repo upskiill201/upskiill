@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'The list vs the scroll',
-  summary: 'Two ways to spend Black Friday morning. Last year\'s Kofi scrolled. This year\'s Kofi has a list. Same sale, same phone, same person. Side by side.',
+  summary: 'Two ways to spend Black Friday morning. Last year\'s Niko scrolled. This year\'s Niko has a list. Same sale, same phone, same person. Side by side.',
   minutes: 11,
   outcomes: [
     'Shop a sale from a list, not a feed',
@@ -17,17 +17,17 @@ const lesson: OriginalLesson = {
       title: 'Black Friday morning, two ways',
       before: {
         label: 'The scroll (last year)',
-        text: 'Wakes up, opens every app\nSees 200 "deals", feels he\'s missing out\nAdds things to baskets "just to see"\nCountdowns everywhere; buys 5 things in 40 minutes\nSaved card, one tap, pay later on two\nSpent: GH₵620. Still using any of it a month later: 1',
+        text: 'Wakes up, opens every app\nSees 200 "deals", feels he\'s missing out\nAdds things to baskets "just to see"\nCountdowns everywhere; buys 5 things in 40 minutes\nSaved card, one tap, pay later on two\nSpent: $620. Still using any of it a month later: 1',
       },
       after: {
         label: 'The list (this year)',
-        text: 'Wakes up, opens one app, types one search\nList: audio interface. Limit: GH₵800. Usual: GH₵880 to GH₵950\nFinds it at GH₵720, checks two other shops: GH₵890, GH₵910\nTypes card details in; no pay later\nCloses the app. Goes to play football\nSpent: GH₵720 on a planned item, GH₵160 below the lowest usual price',
+        text: 'Wakes up, opens one app, types one search\nList: audio interface. Limit: $800. Usual: $880 to $950\nFinds it at $720, checks two other shops: $890, $910\nTypes card details in; no pay later\nCloses the app. Goes to play football\nSpent: $720 on a planned item, $160 below the lowest usual price',
       },
       notes: [
         'A list turns a sale from a feed into a search: you look for one thing, instead of being shown everything.',
         'The price limit and usual price make it easy to tell a real deal from an anchor.',
         'Closing the app after buying is a big part of it: the longer you browse, the more the tricks work.',
-        'Last year: GH₵620 on things he barely used. This year: GH₵720 on something he\'ll use 400 times.',
+        'Last year: $620 on things he barely used. This year: $720 on something he\'ll use 400 times.',
       ],
     },
     {
@@ -46,8 +46,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Lowest usual price GH₵880, Black Friday price GH₵720. How much is genuinely saved?',
-        answers: ['160', 'GH₵160', '160 cedis'],
+        prompt: 'Lowest usual price $880, Black Friday price $720. How much is genuinely saved?',
+        answers: ['160', '$160'],
         placeholder: 'A number',
       },
       {
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Last year Kofi spent GH₵620 and still used 1 of 5 things a month later. What was the problem?',
+        prompt: 'Last year Niko spent $620 and still used 1 of 5 things a month later. What was the problem?',
         options: [
           { text: 'He bought from the wrong shops', why: 'The way he shopped was the problem.' },
           { text: 'The deals were too good', why: 'They were good at getting him to buy.' },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'You bought the interface. Now browse a bit, there might be other deals!',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Just five minutes.', why: 'Five minutes is how five purchases happen.' },
           { text: 'Nope. List done, app closed. Football?' },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which step lets the tricks back in?',
         lines: [
           'Search for the interface.',
-          'Compare with GH₵880 to GH₵950.',
+          'Compare with $880 to $950.',
           'After buying, browse the "recommended for you" section.',
         ],
         bug: 2,
@@ -104,8 +104,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'GH₵720 interface, used about 400 times. Cost per use, in cedis?',
-        answers: ['1.8', '1.80', 'GH₵1.80', 'GH₵1.8'],
+        prompt: '$720 interface, used about 400 times. Cost per use, in dollars?',
+        answers: ['1.8', '1.80', '$1.80'],
         placeholder: 'A number',
       },
       {
@@ -120,9 +120,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Kofi do right after buying?',
+        prompt: 'What did Niko do right after buying?',
         options: [
-          { text: 'Browsed for more deals', why: 'That\'s last year\'s Kofi.' },
+          { text: 'Browsed for more deals', why: 'That\'s last year\'s Niko.' },
           { text: 'Bought a case for the interface', why: 'Not on the list.' },
           { text: 'Closed the app and went to play football' },
         ],
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Lists work in markets too',
-    summary: 'Research on grocery shopping suggests lists reduce unplanned purchases. At Kejetia or Makola, a written list and a cash limit do the same job: you see everything, and buy what you came for.',
+    summary: 'Research on grocery shopping suggests lists reduce unplanned purchases. At Central Market or Union Market, a written list and a cash limit do the same job: you see everything, and buy what you came for.',
   },
   notes: 'Black Friday (fictional): interface 720; other shops 890, 910; last year 620 on 5 items. Shopping lists and unplanned purchases: e.g. Thomas & Garland (1993); Inman, Winer & Ferraro (2009); stated qualitatively.',
 };

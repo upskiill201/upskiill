@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The quiet thief: inflation',
-  summary: 'Miracle\'s dad remembers when a loaf of bread in Buea cost a fraction of today\'s price. Inflation quietly shrinks money over time. Here\'s how to think about "real" growth, the only kind that matters for the long term.',
+  summary: 'Miracle\'s dad remembers when a loaf of bread in Eugene cost a fraction of today\'s price. Inflation quietly shrinks money over time. Here\'s how to think about "real" growth, the only kind that matters for the long term.',
   minutes: 12,
   outcomes: [
     'Explain inflation and real returns',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Real growth',
-      html: '<p><strong>Inflation</strong> is prices rising over time. When prices rise, each naira or franc buys less.</p><p>On a Sunday call, Dad laughs: "When I started teaching, my whole month\'s salary would buy what one week of groceries costs now." That\'s 35 years of inflation.</p><p><strong>The real return</strong> is how much your money grows <em>after</em> inflation. Roughly:</p><p><strong>real return ≈ growth rate − inflation rate</strong></p><ul><li>Savings paying 5% while prices rise 2%: real return about +3%. Your money buys more each year.</li><li>Savings paying 5% while prices rise 20%: real return about −15%. The number goes up; what it buys goes down.</li></ul><p><strong>Why it matters most for the long term:</strong> for money you\'ll spend next month, inflation barely matters. For money you won\'t touch for 30 years, it decides everything. A small negative real return, repeated for decades, can quietly eat most of your savings.</p><p><strong>What people do about it:</strong> keep only short-term and emergency money in cash, and give long-term money a chance to grow faster than prices, usually through long-term, spread-out investments, accepting ups and downs along the way. Inflation varies a lot between countries and years, so check what it is where you live.</p>',
+      html: '<p><strong>Inflation</strong> is prices rising over time. When prices rise, each dollar buys less.</p><p>On a Sunday call, Dad laughs: "When I started teaching, my whole month\'s salary would buy what one week of groceries costs now." That\'s 35 years of inflation.</p><p><strong>The real return</strong> is how much your money grows <em>after</em> inflation. Roughly:</p><p><strong>real return ≈ growth rate − inflation rate</strong></p><ul><li>Savings paying 5% while prices rise 2%: real return about +3%. Your money buys more each year.</li><li>Savings paying 5% while prices rise 20%: real return about −15%. The number goes up; what it buys goes down.</li></ul><p><strong>Why it matters most for the long term:</strong> for money you\'ll spend next month, inflation barely matters. For money you won\'t touch for 30 years, it decides everything. A small negative real return, repeated for decades, can quietly eat most of your savings.</p><p><strong>What people do about it:</strong> keep only short-term and emergency money in cash, and give long-term money a chance to grow faster than prices, usually through long-term, spread-out investments, accepting ups and downs along the way. Inflation varies a lot between countries and years, so check what it is where you live.</p>',
     },
     {
       kind: 'check',
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'So should I put my emergency fund in investments too, to beat inflation?',
-        prompt: 'Folake\'s best reply?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'Yes, all of it.', why: 'Then it might be down when you need it.' },
           { text: 'Inflation doesn\'t matter.', why: 'It matters for long-term money.' },
@@ -92,13 +92,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which thought misunderstands inflation?',
         lines: [
-          'My savings grew from ₦390,000 to ₦405,000.',
+          'My savings grew from $3,900 to $4,050.',
           'Prices rose 20% this year.',
           'So I\'m definitely richer than last year.',
         ],
         bug: 2,
         fix: 'In buying power, I\'m poorer than last year.',
-        explanation: '₦405,000 buys less than ₦390,000 bought a year ago if prices rose 20%.',
+        explanation: '$4,050 buys less than $3,900 bought a year ago if prices rose 20%.',
       },
       {
         kind: 'mcq',
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Look up your country\'s inflation',
     summary: 'National statistics offices and central banks publish inflation figures, usually monthly. Checking it once or twice a year tells you whether your savings are really growing.',
   },
-  notes: 'Real return approximation (Fisher). Examples illustrative; inflation varies by country and year (Nigeria and Ghana have had high inflation recently; Cameroon lower, CFA franc pegged). Dad\'s anecdote fictional.',
+  notes: 'Real return approximation (Fisher). Examples illustrative; inflation varies by country and year (Nigeria and Ghana have had high inflation recently; Cameroon lower, CFA dollar pegged). Dad\'s anecdote fictional.',
 };
 
 export default lesson;

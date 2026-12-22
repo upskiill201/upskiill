@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Grid: myth or fact?',
-  summary: 'Clinton watched one video about CSS Grid and now has opinions. Some are right. Sort his claims before Kofi rebuilds anything because of them.',
+  summary: 'Clinton watched one video about CSS Grid and now has opinions. Some are right. Sort his claims before Niko rebuilds anything because of them.',
   minutes: 11,
   outcomes: ['Separate Grid myths from facts', 'Explain what fr really measures', 'Know when Grid and Flexbox each fit'],
   learn: [
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
         { text: '1fr is the same as 100%.', isFact: false, explain: '1fr is one share of the free space after gaps and fixed columns. Three 1fr columns each get a third, not 100%.' },
         { text: 'You have to set the number of rows.', isFact: false, explain: 'Grid makes rows automatically for as many items as you have.' },
         { text: 'Grid is only for whole-page layouts.', isFact: false, explain: 'It\'s great for small things too: a gallery, a form, the inside of a card.' },
-        { text: 'A grid item can span more than one cell.', isFact: true, explain: 'grid-column: span 2 and grid-row: span 2, like Kofi\'s feature cover.' },
+        { text: 'A grid item can span more than one cell.', isFact: true, explain: 'grid-column: span 2 and grid-row: span 2, like Niko\'s feature cover.' },
       ],
     },
     {
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'So should Kofi rebuild his nav bar in Grid?',
+        message: 'So should Niko rebuild his nav bar in Grid?',
         options: [
           { text: 'Yes, Grid is always better.', why: 'One direction is Flexbox\'s job.' },
           { text: 'No need: a nav bar is one row, which is exactly Flexbox\'s job. It\'s working.' },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'Read more',
     summary: 'Search "MDN relationship of grid layout to other layout methods" and read how Grid and Flexbox compare.',
   },
-  notes: 'gap shorthand: row-gap then column-gap. auto track sizing fits content. "92 BPM" and "2:48" are story details for Sunrise in Osu.',
+  notes: 'gap shorthand: row-gap then column-gap. auto track sizing fits content. "92 BPM" and "2:48" are story details for Sunrise in Rio.',
 };
 
 export default lesson;

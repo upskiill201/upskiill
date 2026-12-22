@@ -11,8 +11,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'compare',
       title: 'Meaningless boxes vs landmarks',
-      before: { label: 'All div', text: '<div class="top">\n  <div class="links">...</div>\n</div>\n<div class="content">...</div>\n<div class="bottom">...</div>\n\ndiv is a box with no meaning. It\'s useful for styling, but a screen reader can\'t tell the menu from the content from the footer. Kwesi hears one long page.' },
-      after: { label: 'Landmarks', text: '<header>\n  <nav>...</nav>\n</header>\n<main>...</main>\n<footer>...</footer>\n\nSame boxes, same CSS, but each one says what it is. Screen readers list them as landmarks, so Kwesi can jump straight to the navigation, the main content or the footer.' },
+      before: { label: 'All div', text: '<div class="top">\n  <div class="links">...</div>\n</div>\n<div class="content">...</div>\n<div class="bottom">...</div>\n\ndiv is a box with no meaning. It\'s useful for styling, but a screen reader can\'t tell the menu from the content from the footer. Kevin hears one long page.' },
+      after: { label: 'Landmarks', text: '<header>\n  <nav>...</nav>\n</header>\n<main>...</main>\n<footer>...</footer>\n\nSame boxes, same CSS, but each one says what it is. Screen readers list them as landmarks, so Kevin can jump straight to the navigation, the main content or the footer.' },
       notes: [
         'div is a generic box. Use it only when no meaningful element fits.',
         'header, nav, main and footer are landmarks people can jump between.',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The landmark skeleton',
       caption: 'Every part of the page is a landmark. Style them like any other box.',
-      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  header, main, footer { padding: 16px; }\n  header, footer { background-color: #1F2E52; }\n  nav a { color: #FF9600; margin-right: 12px; }\n</style>\n<header>\n  <strong>Mensah Beats</strong>\n  <nav><a href="#beats">Beats</a> <a href="#gigs">Gigs</a> <a href="#book">Book me</a></nav>\n</header>\n<main>\n  <h1>Beats from Accra</h1>\n</main>\n<footer><small>Mensah Beats v1.8</small></footer>\n',
+      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  header, main, footer { padding: 16px; }\n  header, footer { background-color: #1F2E52; }\n  nav a { color: #FF9600; margin-right: 12px; }\n</style>\n<header>\n  <strong>Mendes Beats</strong>\n  <nav><a href="#beats">Beats</a> <a href="#gigs">Gigs</a> <a href="#book">Book me</a></nav>\n</header>\n<main>\n  <h1>Beats from Denver</h1>\n</main>\n<footer><small>Mendes Beats v1.8</small></footer>\n',
       challenge: 'Change footer to div. Does it look any different? (It doesn\'t. That\'s the trap.)',
     },
     {
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Turn the boxes into landmarks: the top div becomes header, the middle main, the bottom footer',
-        starter: '<div class="top">Mensah Beats</div>\n<div class="content"><h1>Beats from Accra</h1></div>\n<div class="bottom">v1.8</div>\n',
-        solution: '<header class="top">Mensah Beats</header>\n<main class="content"><h1>Beats from Accra</h1></main>\n<footer class="bottom">v1.8</footer>\n',
+        starter: '<div class="top">Mendes Beats</div>\n<div class="content"><h1>Beats from Denver</h1></div>\n<div class="bottom">v1.8</div>\n',
+        solution: '<header class="top">Mendes Beats</header>\n<main class="content"><h1>Beats from Denver</h1></main>\n<footer class="bottom">v1.8</footer>\n',
         hint: 'Replace each div (opening and closing tags) with header, main and footer.',
         checks: [
           { message: 'A header', dom: { selector: 'header', count: 1 } },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         from: 'clinton',
         message: 'But divs look exactly the same!',
         options: [
-          { text: 'Then keep the divs.', why: 'Kwesi can\'t navigate them.' },
+          { text: 'Then keep the divs.', why: 'Kevin can\'t navigate them.' },
           { text: 'Landmarks are only for big sites.', why: 'Every site benefits.' },
           { text: 'They look the same, but they don\'t mean the same. Landmarks let screen reader users jump around.' },
         ],
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the box that should be a landmark.',
         language: 'html',
-        lines: ['<header>Mensah Beats</header>', '<div class="menu"><a href="#beats">Beats</a> <a href="#gigs">Gigs</a></div>', '<main>...</main>'],
+        lines: ['<header>Mendes Beats</header>', '<div class="menu"><a href="#beats">Beats</a> <a href="#gigs">Gigs</a></div>', '<main>...</main>'],
         bug: 1,
         explanation: 'A set of main links is navigation. Use nav.',
         fix: '<nav class="menu"><a href="#beats">Beats</a> <a href="#gigs">Gigs</a></nav>',

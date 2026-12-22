@@ -1,9 +1,9 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Course 3 · Chapter 2 · Lesson 20 — Chapter Challenge: Mensah Beats v1.7, alive without making anyone dizzy. */
+/** Course 3 · Chapter 2 · Lesson 20 — Chapter Challenge: Mendes Beats v1.7, alive without making anyone dizzy. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: Mensah Beats v1.7',
+  title: 'Chapter Challenge: Mendes Beats v1.7',
   summary: 'Three days to the end-of-year show. The site needs to feel alive for the fans arriving from the poster, and calm for Grandma. Build the motion for v1.7 from memory.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: Mensah Beats v1.7.',
+    scenario: 'Chapter Challenge: Mendes Beats v1.7.',
     items: [
       {
         kind: 'writeCode',
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats is alive without making anyone dizzy? (e.g. v1.6)',
+        prompt: 'What version of Mendes Beats is alive without making anyone dizzy? (e.g. v1.6)',
         answers: ['v1.7', '1.7'],
         placeholder: 'A version',
       },

@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Volatility',
-      html: '<p><strong>Volatility</strong> is how much, and how fast, something\'s value swings up and down. A fixed deposit barely moves. A single company\'s shares can move 10% in a day. Crypto can move more.</p><p><strong>Why it matters: the maths of losing.</strong> Vikram says: "My trades went up 30%, then down 30%. So I\'m back where I started." Arjun checks:</p><ul><li>Start: ₹1,00,000.</li><li>Up 30%: ₹1,30,000.</li><li>Down 30% of ₹1,30,000 (₹39,000): ₹91,000.</li></ul><p>He\'s <strong>down ₹9,000</strong>, not even. And the order doesn\'t help: down 30% first (₹70,000), then up 30% (₹91,000). Same result.</p><p><strong>Recovering from a loss takes a bigger gain:</strong></p><ul><li>Lose 20% → need +25% to get back.</li><li>Lose 50% → need +100% to get back.</li><li>Lose 90% → need +900% to get back.</li></ul><p>That\'s why big losses are so dangerous, and why people who swing wildly often end up behind even when their "average" looks fine.</p><p><strong>Volatility isn\'t always bad.</strong> For money you won\'t touch for decades, ups and downs along the way matter much less, as long as you don\'t sell in a fall. For money you need soon, volatility can be a disaster.</p>',
+      html: '<p><strong>Volatility</strong> is how much, and how fast, something\'s value swings up and down. A fixed deposit barely moves. A single company\'s shares can move 10% in a day. Crypto can move more.</p><p><strong>Why it matters: the maths of losing.</strong> Vikram says: "My trades went up 30%, then down 30%. So I\'m back where I started." Arjun checks:</p><ul><li>Start: $1,000.</li><li>Up 30%: $1,300.</li><li>Down 30% of $1,300 ($390): $910.</li></ul><p>He\'s <strong>down $90</strong>, not even. And the order doesn\'t help: down 30% first ($700), then up 30% ($910). Same result.</p><p><strong>Recovering from a loss takes a bigger gain:</strong></p><ul><li>Lose 20% → need +25% to get back.</li><li>Lose 50% → need +100% to get back.</li><li>Lose 90% → need +900% to get back.</li></ul><p>That\'s why big losses are so dangerous, and why people who swing wildly often end up behind even when their "average" looks fine.</p><p><strong>Volatility isn\'t always bad.</strong> For money you won\'t touch for decades, ups and downs along the way matter much less, as long as you don\'t sell in a fall. For money you need soon, volatility can be a disaster.</p>',
     },
     {
       kind: 'check',
-      question: '₹1,00,000 falls 50%. What gain does it need to get back to ₹1,00,000?',
+      question: '$1,000 falls 50%. What gain does it need to get back to $1,000?',
       options: ['+50%', '+100%', '+25%'],
       answer: 1,
-      explanation: '₹50,000 has to double to reach ₹1,00,000.',
+      explanation: '$500 has to double to reach $1,000.',
     },
     {
       kind: 'callout',
@@ -35,14 +35,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₹1,00,000 goes up 30%. What\'s it worth?',
-        answers: ['130000', '1,30,000', '130,000', '₹1,30,000', '₹130000'],
+        prompt: '$1,000 goes up 30%. What\'s it worth?',
+        answers: ['1300', '1,300', '$1,300', '$1300'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Then ₹1,30,000 falls 30%. What\'s it worth now?',
-        answers: ['91000', '91,000', '₹91,000', '₹91000'],
+        prompt: 'Then $1,300 falls 30%. What\'s it worth now?',
+        answers: ['910', '$910'],
         placeholder: 'A number',
       },
       {
@@ -50,8 +50,8 @@ const lesson: OriginalLesson = {
         prompt: 'Why isn\'t "up 30%, down 30%" even?',
         options: [
           { text: 'Fees', why: 'Even with no fees, it\'s a loss.' },
-          { text: 'It is even', why: 'It ends at ₹91,000.' },
-          { text: 'The 30% fall is taken from a bigger number, so it removes more rupees' },
+          { text: 'It is even', why: 'It ends at $910.' },
+          { text: 'The 30% fall is taken from a bigger number, so it removes more dollars' },
         ],
         answer: 2,
       },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
         ],
         bug: 2,
         fix: 'A 20% loss needs a 25% gain to recover.',
-        explanation: '₹80,000 × 1.25 = ₹1,00,000.',
+        explanation: '$800 × 1.25 = $1,000.',
       },
       {
         kind: 'mcq',
@@ -118,8 +118,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Start ₹1,00,000. Down 30% first, then up 30%. Final value?',
-        answers: ['91000', '91,000', '₹91,000', '₹91000'],
+        prompt: 'Start $1,000. Down 30% first, then up 30%. Final value?',
+        answers: ['910', '$910'],
         placeholder: 'A number',
       },
     ],

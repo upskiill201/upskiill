@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u03',
   title: 'Everyone can use it',
   marker: '5 days to uni',
-  story: 'Kwesi, a fan who uses a screen reader, says the site reads as "link, link, image". He can\'t find the gigs.',
+  story: 'Kevin, a fan who uses a screen reader, says the site reads as "link, link, image". He can\'t find the gigs.',
   goal: 'Make a site everyone can use: landmarks, headings, names, keyboard access, a skip link, and a real testing routine.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

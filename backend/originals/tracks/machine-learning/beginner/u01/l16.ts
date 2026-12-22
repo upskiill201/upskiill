@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Asking a good question',
-  summary: 'Before writing another line, Miracle makes Halima write the question at the top of a page. Halima\'s first try is "Why do patients miss?" Miracle crosses it out.',
+  summary: 'Before writing another line, Miracle makes Yasmin write the question at the top of a page. Yasmin\'s first try is "Why do patients miss?" Miracle crosses it out.',
   minutes: 11,
   outcomes: [
     'Turn a vague goal into a question a model can answer',
@@ -24,10 +24,10 @@ const lesson: OriginalLesson = {
         { speaker: 'miracle', text: 'Then that\'s our question.' },
       ],
       choice: {
-        prompt: 'Which question should go at the top of Halima\'s page?',
+        prompt: 'Which question should go at the top of Yasmin\'s page?',
         options: [
           {
-            text: 'Which of tomorrow\'s bookings are most likely to be missed, so Bisi can call them the evening before?',
+            text: 'Which of tomorrow\'s bookings are most likely to be missed, so Beth can call them the evening before?',
             outcome: 'A prediction, with data to learn from, clues known in advance, and a clear action. That\'s a good ML question.',
             best: true,
           },
@@ -53,18 +53,18 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Which bookings are likely to be missed?', group: 0 },
           { text: 'Why do people feel nervous at clinics?', group: 1 },
-          { text: 'How many patients will Ikeja see next week?', group: 0 },
+          { text: 'How many patients will Essex see next week?', group: 0 },
           { text: 'How can AI fix everything?', group: 1 },
         ],
       },
       {
         kind: 'writeCode',
-        prompt: "Print \"Bisi calls 10 of 40 bookings\" using the variables",
+        prompt: "Print \"Beth calls 10 of 40 bookings\" using the variables",
         starter: "calls = 10\nbookings = 40\n",
-        solution: "calls = 10\nbookings = 40\nprint(f\"Bisi calls {calls} of {bookings} bookings\")\n",
-        hint: "print(f\"Bisi calls {calls} of {bookings} bookings\")",
+        solution: "calls = 10\nbookings = 40\nprint(f\"Beth calls {calls} of {bookings} bookings\")\n",
+        hint: "print(f\"Beth calls {calls} of {bookings} bookings\")",
         checks: [
-          { message: "Print Bisi calls 10 of 40 bookings", outputEquals: "Bisi calls 10 of 40 bookings" },
+          { message: "Print Beth calls 10 of 40 bookings", outputEquals: "Beth calls 10 of 40 bookings" },
         ],
       },
       {
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Let\'s predict which patients are lazy.',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Sure, I\'ll add a lazy column.', why: 'There\'s no such data, and labelling people is harmful.' },
           { text: 'There\'s no "lazy" in the data, and it\'s unfair to the patient. Let\'s predict who\'s likely to miss, so we can help them come.' },
@@ -107,10 +107,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Bisi will call the top 10 risky bookings the evening before. What does that tell Halima?',
+        prompt: 'Beth will call the top 10 risky bookings the evening before. What does that tell Yasmin?',
         options: [
-          { text: 'Nothing: Bisi\'s plans don\'t matter to the model', why: 'The action decides what the model must produce, and when.' },
-          { text: 'The model should call the patients', why: 'Bisi calls. The model ranks.' },
+          { text: 'Nothing: Beth\'s plans don\'t matter to the model', why: 'The action decides what the model must produce, and when.' },
+          { text: 'The model should call the patients', why: 'Beth calls. The model ranks.' },
           { text: 'The model must be ready by 4 p.m. and rank bookings by risk' },
         ],
         answer: 2,
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
           'Question: which bookings will be missed?',
           'Examples: last year\'s bookings, with who came.',
           'Clue: whether the nurse called after they missed.',
-          'Action: Bisi calls the riskiest the night before.',
+          'Action: Beth calls the riskiest the night before.',
         ],
         bug: 2,
         fix: 'Clue: whether an SMS reminder was sent before the day.',
@@ -130,11 +130,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match the check to Halima\'s answer.',
+        prompt: 'Match the check to Yasmin\'s answer.',
         pairs: [
           ['Past examples with answers?', 'Two years of bookings'],
           ['Clues known in advance?', 'Wait, reminder, distance'],
-          ['Someone will act?', 'Bisi calls the top ten'],
+          ['Someone will act?', 'Beth calls the top ten'],
         ],
       },
       {
@@ -161,7 +161,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Why still matters',
-    summary: 'Patterns from the model can point Halima at good "why" questions: "Patients from far away miss more. Is it the bus fare?" Then she asks patients. Models and conversations work together.',
+    summary: 'Patterns from the model can point Yasmin at good "why" questions: "Patients from far away miss more. Is it the bus fare?" Then she asks patients. Models and conversations work together.',
   },
   notes: 'Problem framing: prediction target, data availability at prediction time, and an actionable decision. Story only; no data claims.',
 };

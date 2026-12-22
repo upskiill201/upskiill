@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Give first',
-  summary: 'Felix said "maybe". Then he mentioned, almost in passing, that he\'s drowning in a spreadsheet of 400 broken customer records. Zanele hears this and her eyes light up. On the way home, Remi reads about why that matters.',
+  summary: 'Felix said "maybe". Then he mentioned, almost in passing, that he\'s drowning in a spreadsheet of 400 broken customer records. Yuna hears this and her eyes light up. On the way home, Remi reads about why that matters.',
   minutes: 12,
   outcomes: [
     'Know why giving first builds influence',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The favour that comes back',
-      html: "<p>Psychologist <strong>Robert Cialdini</strong> lists <strong>reciprocity</strong> as one of the most powerful principles of influence: when someone helps us, we feel a strong pull to help them back. It shows up across cultures. Notice the order: help first, ask later.</p><h3>Givers, takers and matchers</h3><p>Wharton professor <strong>Adam Grant</strong>, in <em>Give and Take</em>, describes three styles at work:</p><ul><li><strong>Takers</strong> try to get more than they give.</li><li><strong>Matchers</strong> keep score: I'll help you if you help me.</li><li><strong>Givers</strong> help others without keeping score.</li></ul><p>His surprising finding: givers are over-represented at the <strong>bottom</strong> of success measures (they get exhausted and used), <em>and</em> at the <strong>top</strong>. The difference: successful givers help in ways that don't sink their own work, and they don't keep giving to obvious takers.</p><h3>What it looks like for Remi</h3><p>Zanele can clean Felix's 400 broken records in an afternoon. It costs her little and saves Felix days. That's a smart gift: big for him, small for her. It isn't a trade (\"we'll fix yours if you fix ours\"). It's just help. But Felix will remember who helped when he was drowning.</p><h3>Give honestly</h3><p>Reciprocity works best when it's genuine. Gifts with strings attached feel like bribes, and people notice.</p>",
+      html: "<p>Psychologist <strong>Robert Cialdini</strong> lists <strong>reciprocity</strong> as one of the most powerful principles of influence: when someone helps us, we feel a strong pull to help them back. It shows up across cultures. Notice the order: help first, ask later.</p><h3>Givers, takers and matchers</h3><p>Wharton professor <strong>Adam Grant</strong>, in <em>Give and Take</em>, describes three styles at work:</p><ul><li><strong>Takers</strong> try to get more than they give.</li><li><strong>Matchers</strong> keep score: I'll help you if you help me.</li><li><strong>Givers</strong> help others without keeping score.</li></ul><p>His surprising finding: givers are over-represented at the <strong>bottom</strong> of success measures (they get exhausted and used), <em>and</em> at the <strong>top</strong>. The difference: successful givers help in ways that don't sink their own work, and they don't keep giving to obvious takers.</p><h3>What it looks like for Remi</h3><p>Yuna can clean Felix's 400 broken records in an afternoon. It costs her little and saves Felix days. That's a smart gift: big for him, small for her. It isn't a trade (\"we'll fix yours if you fix ours\"). It's just help. But Felix will remember who helped when he was drowning.</p><h3>Give honestly</h3><p>Reciprocity works best when it's genuine. Gifts with strings attached feel like bribes, and people notice.</p>",
     },
     {
       kind: 'check',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The matatu home, reading.',
+    scenario: 'The bus home, reading.',
     items: [
       {
         kind: 'mcq',
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         prompt: 'Smart gift or bad gift?',
         groups: ['Smart gift', 'Bad gift'],
         items: [
-          { text: 'Zanele cleans 400 records in an afternoon', group: 0 },
+          { text: 'Yuna cleans 400 records in an afternoon', group: 0 },
           { text: 'Remi does Felix\'s job for a week', group: 1 },
           { text: 'Sharing a useful refund report with Pauline', group: 0 },
           { text: '"I\'ll help if you sign this first."', group: 1 },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Remi\'s giving plan. Which line is a burnout trap?',
         lines: [
-          'Zanele cleans Felix\'s records one afternoon.',
+          'Yuna cleans Felix\'s records one afternoon.',
           'I\'ll say yes to every favour anyone asks, all six weeks.',
           'Share the refund report with Pauline.',
         ],
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Zanele\'s message to Felix.',
+        prompt: 'Build Yuna\'s message to Felix.',
         tiles: ['Send', 'me', 'the', 'records.', 'I\'ll', 'clean', 'them.'],
         distractors: ['if'],
       },

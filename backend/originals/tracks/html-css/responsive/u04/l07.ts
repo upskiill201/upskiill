@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'reading',
       title: 'From newspaper columns to CSS Grid',
       html:
-        '<p>Long before websites, newspapers and posters were laid out on <strong>grids</strong>: invisible columns and rows that keep everything lined up. A designer like Efua thinks in grids without trying. On the web, for years, there was no real tool for it: just tables, floats and, later, Flexbox, which handles one direction at a time.</p>' +
+        '<p>Long before websites, newspapers and posters were laid out on <strong>grids</strong>: invisible columns and rows that keep everything lined up. A designer like Emma thinks in grids without trying. On the web, for years, there was no real tool for it: just tables, floats and, later, Flexbox, which handles one direction at a time.</p>' +
         '<p>Engineers at Microsoft proposed an early version of a grid layout for CSS around 2011, and Internet Explorer 10 shipped it in 2012, using an early syntax. The idea was then developed in the open at the <strong>W3C</strong>, the group that looks after CSS, with people from several browser makers writing and testing the specification together.</p>' +
         '<p>Then something unusual happened. In <strong>2017</strong>, the modern version of CSS Grid arrived in Chrome, Firefox and Safari within a few weeks of each other, and in Microsoft Edge later that year. Usually a new feature trickles out one browser at a time over years. Because they worked on it together, developers could start using Grid almost straight away.</p>' +
         '<p>Today Grid and Flexbox work side by side. Grid draws the big structure: the page areas, the gallery, the calendar. Flexbox lines things up inside them: the nav links, the contents of a card. Most modern sites use both.</p>',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Grid outside, Flexbox inside',
       caption: 'The gallery is a grid. Each card inside it is a flex column.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }\n  .card { display: flex; flex-direction: column; gap: 8px; background-color: #1F2E52; border-radius: 12px; padding: 12px; }\n  .card img { max-width: 100%; border-radius: 6px; }\n</style>\n<section class="gallery">\n  <article class="card"><img src="cover-1.png" alt="Sunrise in Osu cover"><strong>Sunrise in Osu</strong></article>\n  <article class="card"><img src="cover-2.png" alt="Jollof Bounce cover"><strong>Jollof Bounce</strong></article>\n  <article class="card"><img src="cover-3.png" alt="Night Bus to Kumasi cover"><strong>Night Bus to Kumasi</strong></article>\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }\n  .card { display: flex; flex-direction: column; gap: 8px; background-color: #1F2E52; border-radius: 12px; padding: 12px; }\n  .card img { max-width: 100%; border-radius: 6px; }\n</style>\n<section class="gallery">\n  <article class="card"><img src="cover-1.png" alt="Sunrise in Rio cover"><strong>Sunrise in Rio</strong></article>\n  <article class="card"><img src="cover-2.png" alt="Jelly Bounce cover"><strong>Jelly Bounce</strong></article>\n  <article class="card"><img src="cover-3.png" alt="Night Bus to Boulder cover"><strong>Night Bus to Boulder</strong></article>\n</section>\n',
       challenge: 'Change the gallery to repeat(2, 1fr). The grid changes; each card\'s inside stays the same.',
     },
   ],
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Grid outside, Flexbox inside: make each .card a flex column',
-        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }\n\n</style>\n<section class="gallery"><article class="card"><img src="cover-1.png" alt="Sunrise in Osu cover"><strong>Sunrise in Osu</strong></article></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }\n  .card { display: flex; flex-direction: column; }\n</style>\n<section class="gallery"><article class="card"><img src="cover-1.png" alt="Sunrise in Osu cover"><strong>Sunrise in Osu</strong></article></section>\n',
+        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }\n\n</style>\n<section class="gallery"><article class="card"><img src="cover-1.png" alt="Sunrise in Rio cover"><strong>Sunrise in Rio</strong></article></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }\n  .card { display: flex; flex-direction: column; }\n</style>\n<section class="gallery"><article class="card"><img src="cover-1.png" alt="Sunrise in Rio cover"><strong>Sunrise in Rio</strong></article></section>\n',
         hint: '.card { display: flex; flex-direction: column; }',
         checks: [
           { message: 'The card is a flex container', dom: { selector: '.card', style: 'display', styleValue: 'flex' } },

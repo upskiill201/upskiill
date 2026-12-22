@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Loading a CSV with pandas',
-  summary: 'Emmanuel\'s export is a CSV file: plain text, one booking per line, commas between the columns. Two lines of Python turn it into a table Halima can ask questions of.',
+  summary: 'Emmanuel\'s export is a CSV file: plain text, one booking per line, commas between the columns. Two lines of Python turn it into a table Yasmin can ask questions of.',
   minutes: 11,
   outcomes: [
     'Import pandas and load a CSV with read_csv',
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Is a CSV some kind of special database?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, you need a licence to open one.', why: 'It\'s plain text. Anything can open it.' },
           { text: 'No, it\'s plain text: one row per line, commas between the columns. That\'s why every tool can open it.' },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Halima checked the row count against what Emmanuel said he sent. Why is that a good habit with any file someone gives you?',
+    prompt: 'Yasmin checked the row count against what Emmanuel said he sent. Why is that a good habit with any file someone gives you?',
     starters: ['It\'s a good habit because...', 'If the numbers didn\'t match...'],
   },
   deepen: {

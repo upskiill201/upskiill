@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Only 3 left! (Are there?)',
-  summary: 'That evening Kofi opens the boots page again. The countdown says 04:59, exactly as it did weeks ago. He refreshes. 04:59 again. Real scarcity vs fake scarcity, side by side.',
+  summary: 'That evening Niko opens the boots page again. The countdown says 04:59, exactly as it did weeks ago. He refreshes. 04:59 again. Real scarcity vs fake scarcity, side by side.',
   minutes: 11,
   outcomes: [
     'Explain why scarcity makes things feel more valuable',
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi refreshes and the timer says 04:59 again. What does that tell him?',
+        prompt: 'Niko refreshes and the timer says 04:59 again. What does that tell him?',
         options: [
           { text: 'The countdown is fake: there\'s no real deadline' },
           { text: 'He got lucky', why: 'It restarts every time.' },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'yaw',
         message: 'The site says 12 people are looking at these sneakers RIGHT NOW. I have to buy!',
-        prompt: 'Kofi\'s best reply?',
+        prompt: 'Niko\'s best reply?',
         options: [
           { text: 'Quick, buy them!', why: 'An unverifiable number designed to rush him.' },
           { text: 'Can you check that? Neither can I. Screenshot it and look again tomorrow. I bet it still says 12.' },
@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which claim on this sale page can\'t be checked?',
         lines: [
           'Size 44, black, rubber studs.',
-          'Price: GH₵480.',
+          'Price: $480.',
           'Hurry! 47 people bought this in the last hour.',
           'Returns: not accepted on sale items.',
         ],
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Concert tickets really are scarce. Should Kofi buy them because of that?',
+        prompt: 'Concert tickets really are scarce. Should Niko buy them because of that?',
         options: [
           { text: 'Yes, scarcity means buy', why: 'Missing something you didn\'t want costs nothing.' },
           { text: 'Only if he really wants to go and it fits his budget' },
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The boots\' 04:59 countdown resets every time. How many minutes does Kofi really have to decide? (Type "unlimited" or a number.)',
+        prompt: 'The boots\' 04:59 countdown resets every time. How many minutes does Niko really have to decide? (Type "unlimited" or a number.)',
         answers: ['unlimited', 'infinite', 'as long as he likes', 'no limit'],
         placeholder: 'Your answer',
       },
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Scarcity research',
-    summary: 'In a classic study, people rated cookies from a jar with two cookies as more desirable than identical cookies from a jar with ten (Worchel, Lee and Adewole, 1975). Same cookies. Fewer of them. More wanted.',
+    summary: 'In a classic study, people rated cookies from a jar with two cookies as more desirable than identical cookies from a jar with ten (Worchel, Lee and Adler, 1975). Same cookies. Fewer of them. More wanted.',
   },
   notes: 'Cialdini, R. B. Influence (scarcity principle). Worchel, Lee & Adewole (1975), JPSP: cookie jar study. Fake countdown timers documented in Mathur et al. (2019) dark-patterns crawl (see L06).',
 };

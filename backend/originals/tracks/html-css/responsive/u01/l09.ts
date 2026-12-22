@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'The card that won\'t fit',
-  summary: 'Kofi gives a card width: 100% so it fills Ama\'s phone, then adds padding and a border. It sticks out again, by exactly the padding and border. Here\'s the same page with one line at the top.',
+  summary: 'Niko gives a card width: 100% so it fills Zoe\'s phone, then adds padding and a border. It sticks out again, by exactly the padding and border. Here\'s the same page with one line at the top.',
   minutes: 11,
   outcomes: ['Spot a box made wider by its padding and border', 'Switch every box to border-box with one rule', 'Use the * selector'],
   learn: [
     {
       kind: 'compare',
       title: 'Content-box vs border-box',
-      before: { label: 'Sticks out', text: 'article {\n  width: 100%;\n  padding: 16px;\n  border: 2px solid #FF9600;\n}\n\n100% of the screen, plus 32px of padding, plus 4px of border. On Ama\'s phone it\'s 36px too wide, and the page scrolls sideways.' },
+      before: { label: 'Sticks out', text: 'article {\n  width: 100%;\n  padding: 16px;\n  border: 2px solid #FF9600;\n}\n\n100% of the screen, plus 32px of padding, plus 4px of border. On Zoe\'s phone it\'s 36px too wide, and the page scrolls sideways.' },
       after: { label: 'Fits exactly', text: '* { box-sizing: border-box; }\n\narticle {\n  width: 100%;\n  padding: 16px;\n  border: 2px solid #FF9600;\n}\n\n* means "every element". Now every box counts padding and border inside its width. 100% means 100%.' },
       notes: [
         'With the default content-box, padding and border are added to the width.',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'One line at the top',
       caption: 'Switch the preview to phone size. The card sticks out. Then add the first line.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  article { width: 100%; padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article><h2>Jollof Bounce</h2><p>Fast, loud, for dancing.</p></article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  article { width: 100%; padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article><h2>Jelly Bounce</h2><p>Fast, loud, for dancing.</p></article>\n',
       challenge: 'Add * { box-sizing: border-box; } as the first line inside <style>. The card fits.',
     },
     {
@@ -41,15 +41,15 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Its padding and border are added on top of the 100%' },
           { text: '100% is too small', why: 'The extra comes from padding and border.' },
-          { text: 'Ama\'s phone adds space', why: 'It\'s content-box adding padding and border.' },
+          { text: 'Zoe\'s phone adds space', why: 'It\'s content-box adding padding and border.' },
         ],
         answer: 0,
       },
       {
         kind: 'writeCode',
         prompt: 'Add the rule that switches every element to border-box',
-        starter: '<style>\n\n  article { width: 100%; padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article><h2>Jollof Bounce</h2></article>\n',
-        solution: '<style>\n  * { box-sizing: border-box; }\n  article { width: 100%; padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article><h2>Jollof Bounce</h2></article>\n',
+        starter: '<style>\n\n  article { width: 100%; padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article><h2>Jelly Bounce</h2></article>\n',
+        solution: '<style>\n  * { box-sizing: border-box; }\n  article { width: 100%; padding: 16px; border: 2px solid #FF9600; }\n</style>\n<article><h2>Jelly Bounce</h2></article>\n',
         hint: '* { box-sizing: border-box; }',
         checks: [
           { message: 'The card is border-box', dom: { selector: 'article', style: 'box-sizing', styleValue: 'border-box' } },

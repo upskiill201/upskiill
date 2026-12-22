@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the first look',
-  summary: 'The export is open in Python: 2,412 rows, 14 columns, one column stored as text and one impossible wait. Halima hasn\'t changed anything yet, and that\'s the point. Quick check before she starts asking it questions.',
+  summary: 'The export is open in Python: 2,412 rows, 14 columns, one column stored as text and one impossible wait. Yasmin hasn\'t changed anything yet, and that\'s the point. Quick check before she starts asking it questions.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Load a CSV and take a first look without notes', 'Use variables, lists, if and loops'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'A list of worries',
       beats: [
-        { speaker: 'narrator', text: 'Halima\'s notes after the first look: "2,412 rows (Emmanuel said 2,412). distance_km is text. One wait is 400 days."' },
+        { speaker: 'narrator', text: 'Yasmin\'s notes after the first look: "2,412 rows (Emmanuel said 2,412). distance_km is text. One wait is 400 days."' },
         { speaker: 'miracle', text: 'Perfect. Write down what\'s wrong before you fix anything.' },
       ],
     },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'You found a 400-day wait. Shall I fix it in the spreadsheet?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, fix it quietly.', why: 'Quiet hand edits can\'t be checked or repeated.' },
           { text: 'Leave the export as it is. I\'ll fix it in the Python steps, so the fix is written down and repeatable.' },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'When do we train the AI?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'After the data is clean and we can trust it. A model trained on a 400-day wait would learn nonsense.' },
           { text: 'Right now, on the raw file.', why: 'Messy in, messy out.' },

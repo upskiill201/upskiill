@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the first payslip',
-  summary: 'Payday. ₦1,250,000 lands, and ₦355,000 leaves for saving before Miracle opens her banking app. Check what you know about the gap, lifestyle creep, savings rates and splitting raises.',
+  summary: 'Payday. $12,500 lands, and $3,550 leaves for saving before Miracle opens her banking app. Check what you know about the gap, lifestyle creep, savings rates and splitting raises.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Work out a savings rate and split a raise', 'Spot lifestyle creep'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Payday',
       beats: [
-        { speaker: 'narrator', text: 'A notification: ₦1,250,000 in. Two minutes later: ₦355,000 out, to pension and the long-term pots.' },
+        { speaker: 'narrator', text: 'A notification: $12,500 in. Two minutes later: $3,550 out, to pension and the long-term pots.' },
         { speaker: 'miracle', text: 'I didn\'t even have to be strong. It was gone before I could argue with myself.' },
       ],
     },
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Take-home ₦600,000; saves ₦90,000. Savings rate, in percent?',
+        prompt: 'Take-home $6,000; saves $900. Savings rate, in percent?',
         answers: ['15', '15%'],
         placeholder: 'A percent',
       },
@@ -45,13 +45,13 @@ const lesson: OriginalLesson = {
           { text: 'Upgrades that "just happened"', group: 0 },
           { text: 'Half the raise saved on payday', group: 1 },
           { text: 'A car loan because of your title', group: 0 },
-          { text: 'A chosen ₦50,000 rent upgrade', group: 1 },
+          { text: 'A chosen $500 rent upgrade', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A ₦300,000 bonus. Half to future you. How much?',
-        answers: ['150000', '150,000', '₦150,000', '₦150000'],
+        prompt: 'A $3,000 bonus. Half to future you. How much?',
+        answers: ['1500', '1,500', '$1,500', '$1500'],
         placeholder: 'A number',
       },
       {
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'chidi',
-        message: 'I earn more than Ifeoma did. Why would she end up richer?',
+        message: 'I earn more than Ivanna did. Why would she end up richer?',
         prompt: 'Miracle\'s best reply?',
         options: [
           { text: 'She wouldn\'t.', why: 'She did.' },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
     prompt: 'What would "gone before I could argue with myself" look like for your money?',
     starters: ['On payday...', 'I\'d set up...'],
   },
-  notes: 'Checkpoint for Chapter 4 lessons 1–4 with Chapter 2 and 3 review. ₦355,000 = previous ₦230,000 + ₦125,000.',
+  notes: 'Checkpoint for Chapter 4 lessons 1–4 with Chapter 2 and 3 review. $3,550 = previous $2,300 + $1,250.',
 };
 
 export default lesson;

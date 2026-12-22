@@ -52,8 +52,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '₹2,00,000 with a 1.5% yearly fee. First year\'s fee?',
-        answers: ['3000', '3,000', '₹3,000', '₹3000'],
+        prompt: '$2,000 with a 1.5% yearly fee. First year\'s fee?',
+        answers: ['30', '$30'],
         placeholder: 'A number',
       },
       {

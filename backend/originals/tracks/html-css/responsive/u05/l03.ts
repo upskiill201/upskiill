@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The line every phone needs',
-  summary: 'Kofi\'s media query works in the preview, but on his real phone the live site looks tiny, like a laptop page shrunk down, and the query never kicks in. Miracle spots it in two seconds: one missing line in the head.',
+  summary: 'Niko\'s media query works in the preview, but on his real phone the live site looks tiny, like a laptop page shrunk down, and the query never kicks in. Miracle spots it in two seconds: one missing line in the head.',
   minutes: 12,
   outcomes: ['Explain what the viewport meta tag does', 'Add it to the head of a page', 'Recognise the "tiny zoomed-out page" symptom'],
   learn: [
@@ -14,15 +14,15 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. The symptom', body: 'Without help, most phone browsers pretend the screen is about 980px wide, draw the page at that size, then shrink it to fit. Text is tiny, and min-width: 700px is true even on a phone.' },
         { title: '2. The fix', body: 'One meta tag in the head tells the browser: use the real width of the device, at normal zoom.', code: '<meta name="viewport" content="width=device-width, initial-scale=1">', language: 'html' },
-        { title: '3. Where it goes', body: 'In the head, next to the charset and the title.', code: '<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mensah Beats</title>\n  <link rel="stylesheet" href="style.css">\n</head>', language: 'html' },
+        { title: '3. Where it goes', body: 'In the head, next to the charset and the title.', code: '<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mendes Beats</title>\n  <link rel="stylesheet" href="style.css">\n</head>', language: 'html' },
         { title: '4. Test on a real phone', body: 'Upload, then open the live site on a phone. The text should be a normal size, and your phone layout should appear.' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'A phone-ready head',
-      caption: 'The full head of Kofi\'s page, with the viewport line. Every page you publish should have it.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mensah Beats</title>\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n  <p>Beats from Accra.</p>\n</body>\n</html>\n',
+      caption: 'The full head of Niko\'s page, with the viewport line. Every page you publish should have it.',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mendes Beats</title>\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n  <p>Beats from Denver.</p>\n</body>\n</html>\n',
       challenge: 'Find the viewport line and read it out: "width equals device width, initial scale one".',
     },
     {
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add the viewport tag to the head: name viewport, content width=device-width, initial-scale=1',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n\n  <title>Mensah Beats</title>\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mensah Beats</title>\n</head>\n<body><h1>Mensah Beats</h1></body>\n</html>\n',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n\n  <title>Mendes Beats</title>\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Mendes Beats</title>\n</head>\n<body><h1>Mendes Beats</h1></body>\n</html>\n',
         hint: '<meta name="viewport" content="width=device-width, initial-scale=1">',
         checks: [
           { message: 'A viewport tag', dom: { selector: 'meta[name="viewport"]', count: 1 } },
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line that hurts people with low vision.',
         language: 'html',
-        lines: ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">', '<title>Mensah Beats</title>'],
+        lines: ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">', '<title>Mendes Beats</title>'],
         bug: 1,
         explanation: 'user-scalable=no stops people zooming in. Remove it.',
         fix: '<meta name="viewport" content="width=device-width, initial-scale=1">',

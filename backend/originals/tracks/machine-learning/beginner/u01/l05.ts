@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the first page',
-  summary: 'One page, twelve patients, one rule that\'s right 11 times out of 12. Halima tapes it above her desk. Quick check before she meets the man who gave machine learning its name.',
+  summary: 'One page, twelve patients, one rule that\'s right 11 times out of 12. Yasmin tapes it above her desk. Quick check before she meets the man who gave machine learning its name.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain rules vs learning without notes', 'Name features and labels, and test a rule'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The sticky note',
       beats: [
-        { speaker: 'narrator', text: 'Halima writes the rule on a sticky note: "Waited over 14 days, no reminder: likely to miss."' },
+        { speaker: 'narrator', text: 'Yasmin writes the rule on a sticky note: "Waited over 14 days, no reminder: likely to miss."' },
         { speaker: 'bisi', text: 'If that\'s right, I know who to call first tomorrow.' },
       ],
     },
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Rule: wait > 14 and no reminder → miss. Hauwa: 16 days, no reminder. Prediction?',
+        prompt: 'Rule: wait > 14 and no reminder → miss. Heidi: 16 days, no reminder. Prediction?',
         options: [
           { text: 'Will miss' },
           { text: 'Will come', why: '16 > 14 and no reminder: both parts true.' },
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Let\'s add "how long the visit took" as a feature.',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Sure, more is better.', why: 'A feature from after the event can\'t help you predict it.' },
           { text: 'We only know that after the visit. We have to predict before, so it can\'t be a clue.' },
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Chidi wants to add "or the name is Obi" to make the rule perfect. What\'s wrong?',
+        prompt: 'Cyrus wants to add "or the name is Oli" to make the rule perfect. What\'s wrong?',
         options: [
           { text: 'Nothing: 12 out of 12 is better', why: 'Perfect on old examples isn\'t the goal. New patients are.' },
           { text: 'Names are too long', why: 'The problem is that it won\'t work for anyone new.' },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Order the steps a model (or Halima) follows.',
+        prompt: 'Order the steps a model (or Yasmin) follows.',
         lines: ['Collect examples with answers', 'Find a pattern', 'Turn it into a rule', 'Check how often it\'s right'],
       },
       {
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'So is this "AI" or not?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Yes, it\'s fully finished AI.', why: 'It\'s a hand-made rule from 12 rows: a start.' },
           { text: 'It\'s the first step. Right now it\'s a rule I found by hand. Soon a computer will find better ones from thousands of appointments.' },

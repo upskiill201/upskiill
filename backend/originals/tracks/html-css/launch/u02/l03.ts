@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The three parts of a transition',
-  summary: 'Miracle shows Kofi that a transition is a short sentence: what changes, how long it takes, and how it speeds up and slows down. Four steps.',
+  summary: 'Miracle shows Niko that a transition is a short sentence: what changes, how long it takes, and how it speeds up and slows down. Four steps.',
   minutes: 12,
   outcomes: ['Write a transition with property, duration and easing', 'Transition more than one property', 'Choose an easing that feels natural'],
   learn: [

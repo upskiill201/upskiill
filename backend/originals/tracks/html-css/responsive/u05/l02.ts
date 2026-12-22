@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Mobile-first areas',
       caption: 'The base is three stacked areas. From 700px, the media query arranges them in two columns.',
-      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .page { display: grid; gap: 16px; padding: 16px; grid-template-areas: "head" "beats" "gigs"; }\n  header, section { background-color: #1F2E52; border-radius: 12px; padding: 16px; }\n  header { grid-area: head; } .beats { grid-area: beats; } .gigs { grid-area: gigs; }\n  @media (min-width: 700px) {\n    .page { grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n  }\n</style>\n<main class="page">\n  <header>Mensah Beats</header>\n  <section class="beats">Beats</section>\n  <section class="gigs">Gigs</section>\n</main>\n',
+      code: '<style>\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .page { display: grid; gap: 16px; padding: 16px; grid-template-areas: "head" "beats" "gigs"; }\n  header, section { background-color: #1F2E52; border-radius: 12px; padding: 16px; }\n  header { grid-area: head; } .beats { grid-area: beats; } .gigs { grid-area: gigs; }\n  @media (min-width: 700px) {\n    .page { grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n  }\n</style>\n<main class="page">\n  <header>Mendes Beats</header>\n  <section class="beats">Beats</section>\n  <section class="gigs">Gigs</section>\n</main>\n',
       challenge: 'At laptop size, change "beats gigs" to "gigs beats" inside the media query. The phone layout doesn\'t change.',
     },
     {
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make it mobile-first: stack the areas by default ("head" "beats" "gigs") on .page, outside any media query',
-        starter: '<style>\n  .page { display: grid; }\n  header { grid-area: head; } .beats { grid-area: beats; } .gigs { grid-area: gigs; }\n  @media (min-width: 700px) {\n    .page { grid-template-areas: "head head" "beats gigs"; }\n  }\n</style>\n<main class="page"><header>Mensah Beats</header><section class="beats">Beats</section><section class="gigs">Gigs</section></main>\n',
-        solution: '<style>\n  .page { display: grid; grid-template-areas: "head" "beats" "gigs"; }\n  header { grid-area: head; } .beats { grid-area: beats; } .gigs { grid-area: gigs; }\n  @media (min-width: 700px) {\n    .page { grid-template-areas: "head head" "beats gigs"; }\n  }\n</style>\n<main class="page"><header>Mensah Beats</header><section class="beats">Beats</section><section class="gigs">Gigs</section></main>\n',
+        starter: '<style>\n  .page { display: grid; }\n  header { grid-area: head; } .beats { grid-area: beats; } .gigs { grid-area: gigs; }\n  @media (min-width: 700px) {\n    .page { grid-template-areas: "head head" "beats gigs"; }\n  }\n</style>\n<main class="page"><header>Mendes Beats</header><section class="beats">Beats</section><section class="gigs">Gigs</section></main>\n',
+        solution: '<style>\n  .page { display: grid; grid-template-areas: "head" "beats" "gigs"; }\n  header { grid-area: head; } .beats { grid-area: beats; } .gigs { grid-area: gigs; }\n  @media (min-width: 700px) {\n    .page { grid-template-areas: "head head" "beats gigs"; }\n  }\n</style>\n<main class="page"><header>Mendes Beats</header><section class="beats">Beats</section><section class="gigs">Gigs</section></main>\n',
         hint: 'Add grid-template-areas: "head" "beats" "gigs"; to the first .page rule.',
         checks: [
           { message: 'Stacked areas for phones', codeIncludes: '"beats" "gigs"' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Pack the folder',
-  summary: 'Before anything goes online, Kofi\'s files need to live in one tidy folder, and his CSS needs to move out of the page into its own file. Four steps, then the folder is ready to upload.',
+  summary: 'Before anything goes online, Niko\'s files need to live in one tidy folder, and his CSS needs to move out of the page into its own file. Four steps, then the folder is ready to upload.',
   minutes: 12,
   outcomes: ['Put a site\'s files in one folder', 'Move CSS into style.css', 'Connect a stylesheet with <link>'],
   learn: [
@@ -12,21 +12,21 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Four steps to a ready folder',
       steps: [
-        { title: '1. One folder for everything', body: 'Make a folder called mensah-beats. Inside: the page, the images and the music. Lowercase names, hyphens instead of spaces.', code: 'mensah-beats/\n  index.html\n  style.css\n  sunrise-in-osu.jpg' },
-        { title: '2. Rename the page', body: 'The main page becomes index.html, so the host sends it by default.', code: 'mensah-beats.html  ->  index.html' },
+        { title: '1. One folder for everything', body: 'Make a folder called mendes-beats. Inside: the page, the images and the music. Lowercase names, hyphens instead of spaces.', code: 'mendes-beats/\n  index.html\n  style.css\n  sunrise-in-rio.jpg' },
+        { title: '2. Rename the page', body: 'The main page becomes index.html, so the host sends it by default.', code: 'mendes-beats.html  ->  index.html' },
         { title: '3. Move the CSS into style.css', body: 'Cut everything between <style> and </style> and paste it into a new file called style.css. No <style> tags in that file, just the rules.', code: 'body { background-color: #14213D; color: #FFF6E5; }\nh1 { color: #FF9600; }', language: 'css' },
         { title: '4. Link it from the head', body: 'In index.html, where the <style> block was, add one line. The browser now fetches style.css and uses it.', code: '<link rel="stylesheet" href="style.css">', language: 'html' },
       ],
     },
     {
       kind: 'text',
-      html: '<p><strong>Why a separate file?</strong> When Kofi adds a second page, like a bookings page, both pages can link the same style.css. Change the orange once, and every page updates.</p>',
+      html: '<p><strong>Why a separate file?</strong> When Niko adds a second page, like a bookings page, both pages can link the same style.css. Change the orange once, and every page updates.</p>',
     },
     {
       kind: 'tryIt',
       title: 'The head, after the move',
       caption: 'In a real folder this line loads style.css. Here there\'s no style.css next to the page, so nothing is styled: exactly what you\'d see if the file name were wrong.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mensah Beats</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n</body>\n</html>\n',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mendes Beats</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n</body>\n</html>\n',
       challenge: 'Find the one line that connects the stylesheet. What would happen if it said styles.css?',
     },
     {
@@ -46,8 +46,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add the line that connects style.css to the page',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mensah Beats</title>\n\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n</body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mensah Beats</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n</body>\n</html>\n',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mendes Beats</title>\n\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n</body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mendes Beats</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n</body>\n</html>\n',
         hint: '<link rel="stylesheet" href="style.css">',
         checks: [
           { message: 'A stylesheet link', dom: { selector: 'link[rel="stylesheet"]', count: 1 } },
@@ -60,14 +60,14 @@ const lesson: OriginalLesson = {
         groups: ['style.css', 'index.html'],
         items: [
           { text: 'h1 { color: #FF9600; }', group: 0 },
-          { text: '<h1>Mensah Beats</h1>', group: 1 },
+          { text: '<h1>Mendes Beats</h1>', group: 1 },
           { text: 'body { font-size: 1rem; }', group: 0 },
           { text: '<link rel="stylesheet" href="style.css">', group: 1 },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi\'s live page has no colours at all. His file is called Style.css. What\'s wrong?',
+        prompt: 'Niko\'s live page has no colours at all. His file is called Style.css. What\'s wrong?',
         options: [
           { text: 'The link says style.css, but the file is Style.css. Names must match exactly.' },
           { text: 'Hosts don\'t allow CSS', why: 'They do. The name doesn\'t match.' },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['index.html', 'The content and the <link>'],
           ['style.css', 'The CSS rules'],
-          ['sunrise-in-osu.jpg', 'A cover image'],
+          ['sunrise-in-rio.jpg', 'A cover image'],
         ],
       },
       {
@@ -123,8 +123,8 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which file name is best for a cover image?',
         options: [
-          { text: 'Sunrise In Osu FINAL.jpg', why: 'Spaces and capitals make links fiddly.' },
-          { text: 'sunrise-in-osu.jpg' },
+          { text: 'Sunrise In Baker FINAL.jpg', why: 'Spaces and capitals make links fiddly.' },
+          { text: 'sunrise-in-rio.jpg' },
           { text: 'IMG_20261003_2214.jpg', why: 'Works, but tells you nothing.' },
         ],
         answer: 1,

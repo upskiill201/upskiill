@@ -15,9 +15,9 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Arjun\'s risk map v3',
-      text: 'TOTAL: ₹13,50,000. POT 1, APPA\'S OPERATION: ₹2,50,000, two months, savings account. PAID. POT 2, EMERGENCY FUND: ₹3,60,000, six months of costs, any time, savings, reachable in a day. POT 3, HOME DEPOSIT: ₹3,00,000, about five years, mostly protected, getting safer each year. POT 4, LONG TERM: ₹4,40,000, 20 years or more, can take ups and downs. NOT YET INVESTED: still learning how to spread it. MY RISK: tolerance medium, capacity medium (freelance income, now with a full emergency fund). RULE: the date decides the risk.',
+      text: 'TOTAL: $13,500. POT 1, APPA\'S OPERATION: $2,500, two months, savings account. PAID. POT 2, EMERGENCY FUND: $3,600, six months of costs, any time, savings, reachable in a day. POT 3, HOME DEPOSIT: $3,000, about five years, mostly protected, getting safer each year. POT 4, LONG TERM: $4,400, 20 years or more, can take ups and downs. NOT YET INVESTED: still learning how to spread it. MY RISK: tolerance medium, capacity medium (freelance income, now with a full emergency fund). RULE: the date decides the risk.',
       hotspots: [
-        { phrase: 'PAID', note: 'The operation went well. Not a rupee of investments was sold.' },
+        { phrase: 'PAID', note: 'The operation went well. Not a dollar of investments was sold.' },
         { phrase: 'six months of costs', note: 'Nearer six than three because his income is uneven.' },
         { phrase: 'getting safer each year', note: 'The glide path from lesson 7.' },
         { phrase: '20 years or more, can take ups and downs', note: 'The only pot that faces bigger market risk.' },
@@ -37,8 +37,8 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Add the pots: ₹2,50,000 + ₹3,60,000 + ₹3,00,000 + ₹4,40,000. Total?',
-        answers: ['1350000', '13,50,000', '1,350,000', '₹13,50,000'],
+        prompt: 'Add the pots: $2,500 + $3,600 + $3,000 + $4,400. Total?',
+        answers: ['13500', '13,500', '$13,500'],
         placeholder: 'A number',
       },
       {
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
         message: 'What share of your money can actually take big risks?',
         prompt: 'Arjun\'s best answer?',
         options: [
-          { text: 'Only the long-term pot, ₹4.4 lakh, about a third. The rest has dates too close.' },
+          { text: 'Only the long-term pot, $4,400, about a third. The rest has dates too close.' },
           { text: 'All of it.', why: 'Most pots have near dates.' },
           { text: 'None of it.', why: 'The long-term pot can.' },
         ],
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The long-term pot is ₹4,40,000 of ₹13,50,000. Roughly what percent? (Nearest whole number.)',
+        prompt: 'The long-term pot is $4,400 of $13,500. Roughly what percent? (Nearest whole number.)',
         answers: ['33', '33%', '32.6', '32.59'],
         placeholder: 'A percent',
       },

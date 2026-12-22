@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'What "long-term investing" actually means',
-  summary: 'Miracle hears "invest" and pictures traders shouting at screens. Folake\'s version is much quieter. Tey explains, in plain words, what long-term investing is, without telling you what to buy.',
+  summary: 'Miracle hears "invest" and pictures traders shouting at screens. Freya\'s version is much quieter. Tey explains, in plain words, what long-term investing is, without telling you what to buy.',
   minutes: 12,
   outcomes: [
     'Explain the main kinds of long-term investments in plain words',

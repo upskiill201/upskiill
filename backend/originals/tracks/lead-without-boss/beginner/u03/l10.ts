@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 10 — Chapter Challenge: Pauline and Wanjiku clash in the workshop. */
+/** Chapter 3 · Lesson 10 — Chapter Challenge: Pauline and Ingrid clash in the workshop. */
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the clash',
-  summary: 'Week 4, Monday. The workshop is going perfectly. Then the open question. Pauline: "We tell customers 5-day refunds now. It\'s a win." Wanjiku: "We tell them nothing until the test is done." Everyone looks at Remi. Brian, as promised, says nothing.',
+  summary: 'Week 4, Monday. The workshop is going perfectly. Then the open question. Pauline: "We tell customers 5-day refunds now. It\'s a win." Ingrid: "We tell them nothing until the test is done." Everyone looks at Remi. Brian, as promised, says nothing.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'pauline', text: 'Customers have waited 21 days for years. We tell them now: five-day refunds are coming. It\'s the best news we\'ve had all year.' },
         { speaker: 'wanjiku', text: 'And if the test fails? Then we\'ve promised something we can\'t do, in writing, to our biggest customers.' },
-        { speaker: 'narrator', text: 'Pauline\'s arms are folded. Wanjiku\'s glasses are off. Felix studies the ceiling. Emeka has politely muted himself. Brian keeps his promise and says nothing.' },
+        { speaker: 'narrator', text: 'Pauline\'s arms are folded. Ingrid\'s glasses are off. Felix studies the ceiling. Enzo has politely muted himself. Brian keeps his promise and says nothing.' },
         { speaker: 'narrator', text: 'Ten minutes left on the timer. Both of them are right about something. You\'re with Remi.' },
       ],
     },
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What should Remi do first?',
         options: [
-          { text: 'Name what each one is protecting: Pauline wants customers to feel the win; Wanjiku wants no broken promises' },
+          { text: 'Name what each one is protecting: Pauline wants customers to feel the win; Ingrid wants no broken promises' },
           { text: 'Pick Pauline\'s side: good news is good', why: 'Picking a side loses the other ally.' },
           { text: 'Park it for next week', why: 'It\'s THE decision for today. Park it and nothing goes out.' },
         ],
@@ -40,11 +40,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'sortGroups',
         prompt: 'Whose interest is it?',
-        groups: ['Pauline', 'Wanjiku', 'Both'],
+        groups: ['Pauline', 'Ingrid', 'Both'],
         items: [
           { text: 'Customers feel progress now', group: 0 },
           { text: 'No promise we can\'t keep', group: 1 },
-          { text: 'Keeping Mama Mboga Fresh', group: 2 },
+          { text: 'Keeping Green Corner Fresh', group: 2 },
           { text: 'The satisfaction score', group: 0 },
           { text: 'A clean audit', group: 1 },
           { text: 'Synergix\'s reputation', group: 2 },
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
         message: 'So are we telling them or not?',
         prompt: 'Remi\'s best reply?',
         options: [
-          { text: 'Not. Wanjiku\'s right.', why: 'Picks a winner and loses Pauline.' },
-          { text: 'Yes. Pauline\'s right.', why: 'Picks a winner and loses Wanjiku.' },
+          { text: 'Not. Ingrid\'s right.', why: 'Picks a winner and loses Pauline.' },
+          { text: 'Yes. Pauline\'s right.', why: 'Picks a winner and loses Ingrid.' },
           { text: 'What if we tell them what\'s true today: "We\'re fixing refunds. You\'ll hear from us on the 30th with a firm date." Progress, and no promise we can\'t keep.' },
         ],
         answer: 2,
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         prompt: 'The decision Remi reads out. Which line breaks Chapter 3?',
         lines: [
           'Pauline drafts the "we\'re fixing it" message by Wednesday.',
-          'Wanjiku checks it says nothing we can\'t keep.',
+          'Ingrid checks it says nothing we can\'t keep.',
           'And we\'ll sort out the firm date at some point.',
         ],
         bug: 2,
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'After the meeting, what\'s the best thing Remi can do for Pauline and Wanjiku?',
+        prompt: 'After the meeting, what\'s the best thing Remi can do for Pauline and Ingrid?',
         options: [
           { text: 'Tell Brian who "won"', why: 'Nobody won. Both got something.' },
           { text: 'Thank both privately, and tell each that the other was right about something' },

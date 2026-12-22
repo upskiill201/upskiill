@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Eleven covers, one grid',
       caption: 'Four columns. The last row has an empty cell, and nothing stretches.',
-      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; }\n  .gallery img { max-width: 100%; border-radius: 6px; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"><img src="cover-3.png" alt="Night Bus to Kumasi cover"><img src="cover-1.png" alt="Accra Sunrise Mix cover">\n  <img src="cover-2.png" alt="Harmattan Morning cover"><img src="cover-3.png" alt="Kente Code cover"><img src="cover-1.png" alt="Labadi Waves cover"><img src="cover-2.png" alt="Tro-tro Talk cover">\n  <img src="cover-3.png" alt="Midnight Makola cover"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Last Light Jamestown cover">\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; }\n  .gallery img { max-width: 100%; border-radius: 6px; }\n</style>\n<section class="gallery">\n  <img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"><img src="cover-3.png" alt="Night Bus to Boulder cover"><img src="cover-1.png" alt="Denver Sunrise Mix cover">\n  <img src="cover-2.png" alt="Misty Morning cover"><img src="cover-3.png" alt="Silk Code cover"><img src="cover-1.png" alt="Lakeside Waves cover"><img src="cover-2.png" alt="City Bus Talk cover">\n  <img src="cover-3.png" alt="Midnight Market cover"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Last Light City Park cover">\n</section>\n',
       challenge: 'Swap the gallery rule for display: flex; flex-wrap: wrap; and give the images flex: 1 1 100px. Watch the last row.',
     },
     {
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Switch the gallery from Flexbox to Grid: display grid with four equal columns',
-        starter: '<style>\n  .gallery { display: flex; flex-wrap: wrap; gap: 8px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover"></section>\n',
+        starter: '<style>\n  .gallery { display: flex; flex-wrap: wrap; gap: 8px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover"></section>\n',
         hint: 'display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;',
         checks: [
           { message: 'A grid', dom: { selector: '.gallery', style: 'display', styleValue: 'grid' } },

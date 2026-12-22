@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Motion: myth or fact?',
-  summary: 'Clinton watched a "10 insane CSS animations" video and is full of ideas. Some of what he learned is right. Sort the myths from the facts before any of it reaches Mensah Beats.',
+  summary: 'Clinton watched a "10 insane CSS animations" video and is full of ideas. Some of what he learned is right. Sort the myths from the facts before any of it reaches Mendes Beats.',
   minutes: 11,
   outcomes: ['Separate motion myths from facts', 'Explain why more motion isn\'t better', 'Remember who motion can hurt'],
   learn: [
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'The video had a whole page that spins on load. Can Kofi have that?',
+        message: 'The video had a whole page that spins on load. Can Niko have that?',
         options: [
           { text: 'Yes, spin it twice.', why: 'Big spins are disorienting.' },
           { text: 'Spin only on phones.', why: 'Not kind on any screen.' },

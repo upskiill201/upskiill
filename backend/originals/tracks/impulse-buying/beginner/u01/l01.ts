@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '2:14 a.m.',
-  summary: 'The inter-hall final, lost on penalties. Kofi can\'t sleep. At 2:14 a.m., a flash sale: boots, 70% off, three left, four minutes to go. He taps. Four days later, the box arrives. Wrong size. No returns.',
+  summary: 'The inter-hall final, lost on penalties. Niko can\'t sleep. At 2:14 a.m., a flash sale: boots, 70% off, three left, four minutes to go. He taps. Four days later, the box arrives. Wrong size. No returns.',
   minutes: 12,
   outcomes: [
     'See how an impulse buy happens, moment by moment',
@@ -16,21 +16,21 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Penalties',
       beats: [
-        { speaker: 'narrator', text: 'Saturday night. The inter-hall final. Kofi\'s hall loses 4–3 on penalties. He took the fourth one. He hit the post.' },
+        { speaker: 'narrator', text: 'Saturday night. The inter-hall final. Niko\'s hall loses 4–3 on penalties. He took the fourth one. He hit the post.' },
         { speaker: 'narrator', text: 'Back in Room 214, 2:14 a.m. He can\'t sleep. He\'s scrolling. His laptop is paid for, his beat money came in on Friday, and his account has more in it than it has ever had.' },
-        { speaker: 'narrator', text: 'An ad. The exact boots the winning captain wears. "FLASH SALE. 70% OFF. Was GH₵1,600, now GH₵480. Only 3 left. Ends in 04:59."' },
+        { speaker: 'narrator', text: 'An ad. The exact boots the winning captain wears. "FLASH SALE. 70% OFF. Was $1,600, now $480. Only 3 left. Ends in 04:59."' },
         { speaker: 'narrator', text: '04:58. 04:57. His thumb is already on "Buy now".' },
         { speaker: 'narrator', text: '2:15 a.m. "Order confirmed!" For about four minutes, he feels great.' },
         { speaker: 'narrator', text: 'Four days later, the box. Size 43. He\'s a 44. The seller\'s page, in small grey text: "Sale items cannot be returned."' },
-        { speaker: 'yaw', text: 'Chale. GH₵480. At 2 a.m. You?' },
-        { speaker: 'tey', text: 'Here\'s the question for this whole course: why did Kofi buy those boots? Not "because they were cheap". Something else was going on at 2:14. First, what does he do now?' },
+        { speaker: 'yaw', text: 'Chale. $480. At 2 a.m. You?' },
+        { speaker: 'tey', text: 'Here\'s the question for this whole course: why did Niko buy those boots? Not "because they were cheap". Something else was going on at 2:14. First, what does he do now?' },
       ],
       choice: {
-        prompt: 'The boots don\'t fit and can\'t be returned. What should Kofi do?',
+        prompt: 'The boots don\'t fit and can\'t be returned. What should Niko do?',
         options: [
-          { text: 'Keep them in the box "in case my feet change".', outcome: 'Feet don\'t shrink. The boots would sit there as a GH₵480 reminder, and the money stays lost.' },
-          { text: 'Sell them to someone they fit, accept the loss, and work out why it happened.', outcome: 'Yes. Kojo on the third floor is a 43 and offers GH₵300. Kofi takes it. GH₵180 lost, but recovered what he could, and he starts the most useful habit of the course: writing down every urge.', best: true },
-          { text: 'Buy the right size too, so at least he has boots.', outcome: 'That doubles the problem: another GH₵480, decided while still upset.' },
+          { text: 'Keep them in the box "in case my feet change".', outcome: 'Feet don\'t shrink. The boots would sit there as a $480 reminder, and the money stays lost.' },
+          { text: 'Sell them to someone they fit, accept the loss, and work out why it happened.', outcome: 'Yes. Kurt on the third floor is a 43 and offers $300. Niko takes it. $180 lost, but recovered what he could, and he starts the most useful habit of the course: writing down every urge.', best: true },
+          { text: 'Buy the right size too, so at least he has boots.', outcome: 'That doubles the problem: another $480, decided while still upset.' },
         ],
       },
     },
@@ -45,14 +45,14 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Kofi paid GH₵480 and sold the boots for GH₵300. How much did he lose?',
-        answers: ['180', 'GH₵180', '180 cedis'],
+        prompt: 'Niko paid $480 and sold the boots for $300. How much did he lose?',
+        answers: ['180', '$180'],
         placeholder: 'A number',
       },
       {
         kind: 'orderLines',
         prompt: 'Order what happened.',
-        lines: ['Hall loses the final on penalties', 'Kofi can\'t sleep and scrolls', 'A flash-sale ad with a countdown', 'He taps "Buy now"', 'Wrong size, no returns'],
+        lines: ['Hall loses the final on penalties', 'Niko can\'t sleep and scrolls', 'A flash-sale ad with a countdown', 'He taps "Buy now"', 'Wrong size, no returns'],
       },
       {
         kind: 'sortGroups',
@@ -67,10 +67,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did the ad say "Was GH₵1,600"?',
+        prompt: 'Why did the ad say "Was $1,600"?',
         options: [
-          { text: 'To make GH₵480 feel like a bargain' },
-          { text: 'Because the boots were definitely worth GH₵1,600', why: 'Nobody checked. "Was" prices are often there to make the sale price look small.' },
+          { text: 'To make $480 feel like a bargain' },
+          { text: 'Because the boots were definitely worth $1,600', why: 'Nobody checked. "Was" prices are often there to make the sale price look small.' },
           { text: 'For no reason', why: 'Everything on a sales page is there for a reason.' },
         ],
         answer: 0,
@@ -78,10 +78,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'GH₵480. At 2 a.m. You? Mr Laptop Jar?',
-        prompt: 'Kofi\'s most honest reply?',
+        message: '$480. At 2 a.m. You? Mr Laptop Jar?',
+        prompt: 'Niko\'s most honest reply?',
         options: [
-          { text: 'It was a bargain!', why: 'GH₵480 for boots that don\'t fit isn\'t a bargain.' },
+          { text: 'It was a bargain!', why: '$480 for boots that don\'t fit isn\'t a bargain.' },
           { text: 'I know. I was upset about the penalty and tired, and the timer got me. I want to understand why.' },
           { text: 'Mind your business.', why: 'Defensive. Honesty is where change starts.' },
         ],
@@ -100,15 +100,15 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"Ends in 04:59"', 'No time to think'],
           ['"Only 3 left"', 'Fear of missing out'],
-          ['"Was GH₵1,600"', 'Makes the price feel small'],
+          ['"Was $1,600"', 'Makes the price feel small'],
           ['The captain\'s boots', 'Who he wanted to be'],
         ],
       },
       {
         kind: 'findBug',
-        prompt: 'Which of Kofi\'s thoughts after the purchase is the trap?',
+        prompt: 'Which of Niko\'s thoughts after the purchase is the trap?',
         lines: [
-          'I lost GH₵180.',
+          'I lost $180.',
           'I want to know why I did it.',
           'I\'ll buy the right size too, to make it worth it.',
         ],
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At GH₵37.50 an hour from beats, how many hours is GH₵180? (Round to the nearest hour.)',
+        prompt: 'At $37.50 an hour from beats, how many hours is $180? (Round to the nearest hour.)',
         answers: ['5', 'five', '5 hours', '4.8'],
         placeholder: 'A number',
       },
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
     title: 'Check returns before you buy',
     summary: 'Many sale items, especially from online sellers, can\'t be returned. Before buying anything on impulse, find the returns policy. If it says "no returns", treat the purchase as final, and give it the extra thought that deserves.',
   },
-  notes: 'Course 3 running numbers in tracks/impulse-buying.ts. Fictional ad: "was GH₵1,600, now GH₵480". Sold to Kojo (a hallmate, narrated, no speaker id) for GH₵300. Kofi\'s beat rate GH₵37.50/hour (Course 2).',
+  notes: 'Course 3 running numbers in tracks/impulse-buying.ts. Fictional ad: "was $1,600, now $480". Sold to Kojo (a hallmate, narrated, no speaker id) for $300. Niko\'s beat rate $37.50/hour (Course 2).',
 };
 
 export default lesson;

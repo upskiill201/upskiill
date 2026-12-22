@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Why is it so slow?',
-  summary: 'On Ama\'s old phone, on mobile data, the gallery takes ages to appear. Kofi checks: his twelve covers are huge photos straight from Efua\'s design files. Tey explains why speed matters and where it usually goes.',
+  summary: 'On Zoe\'s old phone, on mobile data, the gallery takes ages to appear. Niko checks: his twelve covers are huge photos straight from Emma\'s design files. Tey explains why speed matters and where it usually goes.',
   minutes: 11,
   outcomes: ['Explain why page speed matters to visitors and search', 'Identify images as the usual cause of slow pages', 'Choose fixes: resize, compress, modern formats, lazy loading'],
   learn: [
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
           replies: ['What makes my page slow?'],
         },
         {
-          tey: 'Usually images. Each of Efua\'s covers is about 4,000 pixels wide and several megabytes. On a phone they\'re shown about 300 pixels wide. The phone downloads ten times more than it shows.',
+          tey: 'Usually images. Each of Emma\'s covers is about 4,000 pixels wide and several megabytes. On a phone they\'re shown about 300 pixels wide. The phone downloads ten times more than it shows.',
           replies: ['How do I fix that?'],
         },
         {
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Lazy images',
       caption: 'The first cover loads straight away. The ones lower down wait until you scroll near them.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin-bottom: 24px; }\n</style>\n<h1>Mensah Beats</h1>\n<img src="cover-1.png" alt="Sunrise in Osu cover: an orange sun rising over the sea" width="400" height="400">\n<p>Scroll down for more covers.</p>\n<img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400" loading="lazy">\n<img src="cover-3.png" alt="Night Bus to Kumasi cover" width="400" height="400" loading="lazy">\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin-bottom: 24px; }\n</style>\n<h1>Mendes Beats</h1>\n<img src="cover-1.png" alt="Sunrise in Rio cover: an orange sun rising over the sea" width="400" height="400">\n<p>Scroll down for more covers.</p>\n<img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400" loading="lazy">\n<img src="cover-3.png" alt="Night Bus to Boulder cover" width="400" height="400" loading="lazy">\n',
       challenge: 'Which image should NOT be lazy? Why?',
     },
     {
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why is the gallery slow on Ama\'s phone?',
+        prompt: 'Why is the gallery slow on Zoe\'s phone?',
         options: [
           { text: 'Her phone can\'t show images', why: 'It can; there\'s just too much to download.' },
           { text: 'The CSS is too long', why: 'Images are usually the biggest cost.' },
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Lazy-load the lower cover: add loading="lazy" to the second image only',
-        starter: '<img src="cover-1.png" alt="Sunrise in Osu cover" width="400" height="400">\n<p>More covers below.</p>\n<img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400">\n',
-        solution: '<img src="cover-1.png" alt="Sunrise in Osu cover" width="400" height="400">\n<p>More covers below.</p>\n<img src="cover-2.png" alt="Jollof Bounce cover" width="400" height="400" loading="lazy">\n',
+        starter: '<img src="cover-1.png" alt="Sunrise in Rio cover" width="400" height="400">\n<p>More covers below.</p>\n<img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400">\n',
+        solution: '<img src="cover-1.png" alt="Sunrise in Rio cover" width="400" height="400">\n<p>More covers below.</p>\n<img src="cover-2.png" alt="Jelly Bounce cover" width="400" height="400" loading="lazy">\n',
         hint: 'loading="lazy" on the second img.',
         checks: [
           { message: 'The lower cover is lazy', dom: { selector: 'img[src="cover-2.png"][loading="lazy"]', count: 1 } },
@@ -102,10 +102,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the image that shouldn\'t be lazy.',
         language: 'html',
-        lines: ['<img src="hero.webp" alt="Mensah Beats on stage" width="1200" height="630" loading="lazy">', '<img src="cover-9.webp" alt="Rain on Zinc cover" width="400" height="400" loading="lazy">', '<img src="footer-photo.webp" alt="The crowd at Sound Up Saturdays" width="800" height="450" loading="lazy">'],
+        lines: ['<img src="hero.webp" alt="Mendes Beats on stage" width="1200" height="630" loading="lazy">', '<img src="cover-9.webp" alt="Rain on Zinc cover" width="400" height="400" loading="lazy">', '<img src="footer-photo.webp" alt="The crowd at Sound Up Saturdays" width="800" height="450" loading="lazy">'],
         bug: 0,
         explanation: 'The big image at the very top is needed first. Making it lazy can slow down what people see first.',
-        fix: '<img src="hero.webp" alt="Mensah Beats on stage" width="1200" height="630">',
+        fix: '<img src="hero.webp" alt="Mendes Beats on stage" width="1200" height="630">',
       },
       {
         kind: 'mcq',

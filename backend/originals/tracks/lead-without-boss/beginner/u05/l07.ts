@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Make it last without you',
-  summary: 'Mrs Achieng\'s warning, over tea: "I\'ve seen five projects fix something for a month, and then it went back. The day the project person left." Remi has one week left on this project. He reads how to make the change stick.',
+  summary: 'Mrs Petrova\'s warning, over tea: "I\'ve seen five projects fix something for a month, and then it went back. The day the project person left." Remi has one week left on this project. He reads how to make the change stick.',
   minutes: 12,
   outcomes: [
     'Know why fixes slide back after a project ends',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'After the project',
-      html: "<p>Many changes fade after the project ends. People slip back to old habits, the new form gets lost, and the person who kept chasing has moved on. John Kotter's last stage of change is about this: <strong>anchoring</strong> the new way in how the organisation normally works, so it no longer needs a project to keep it alive.</p><h3>1. A permanent owner for every fix</h3><p>Not \"the project\". A role: the warehouse supervisor owns the signature form; Finance owns the sample-check; Lagos logistics owns the reference field. If nobody owns it, it slowly stops happening.</p><h3>2. Put it in the routine</h3><p>Fixes last when they're part of what people already do: the sample-check in Finance's weekly checklist, the new form in warehouse training for every new starter.</p><h3>3. Keep one measure visible</h3><p>Average refund days, on the monthly operations report Kamau already reads. If it starts creeping up, someone notices before customers do.</p><h3>4. Write the \"why\" down</h3><p>A one-page note: what the problem was, what we changed, and why. When a new manager asks \"why do we sample-check?\", the answer is there, so the fix isn't undone by someone who never knew the reason.</p><h3>5. Step back on purpose</h3><p>The test of leading without authority: does it keep working when you stop showing up? Hand over the chart, stop chasing, and check in once after a month.</p>",
+      html: "<p>Many changes fade after the project ends. People slip back to old habits, the new form gets lost, and the person who kept chasing has moved on. John Kotter's last stage of change is about this: <strong>anchoring</strong> the new way in how the organisation normally works, so it no longer needs a project to keep it alive.</p><h3>1. A permanent owner for every fix</h3><p>Not \"the project\". A role: the warehouse supervisor owns the signature form; Finance owns the sample-check; Denver logistics owns the reference field. If nobody owns it, it slowly stops happening.</p><h3>2. Put it in the routine</h3><p>Fixes last when they're part of what people already do: the sample-check in Finance's weekly checklist, the new form in warehouse training for every new starter.</p><h3>3. Keep one measure visible</h3><p>Average refund days, on the monthly operations report Berg already reads. If it starts creeping up, someone notices before customers do.</p><h3>4. Write the \"why\" down</h3><p>A one-page note: what the problem was, what we changed, and why. When a new manager asks \"why do we sample-check?\", the answer is there, so the fix isn't undone by someone who never knew the reason.</p><h3>5. Step back on purpose</h3><p>The test of leading without authority: does it keep working when you stop showing up? Hand over the chart, stop chasing, and check in once after a month.</p>",
     },
     {
       kind: 'check',
@@ -31,7 +31,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Tea with Mrs Achieng, then reading.',
+    scenario: 'Tea with Mrs Petrova, then reading.',
     items: [
       {
         kind: 'mcq',
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Signature form', 'Warehouse supervisor'],
           ['Sample-check', 'Finance'],
-          ['Reference field', 'Lagos logistics'],
+          ['Reference field', 'Denver logistics'],
         ],
       },
       {
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Sample-check in Finance\'s weekly checklist', group: 0 },
           { text: '"Remi will keep an eye on it."', group: 1 },
-          { text: 'Refund days on Kamau\'s monthly report', group: 0 },
+          { text: 'Refund days on Berg\'s monthly report', group: 0 },
           { text: 'The chart on Remi\'s laptop only', group: 1 },
         ],
       },

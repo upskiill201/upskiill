@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Arthur Samuel\'s checkers',
-  summary: 'Halima wonders who came up with "machine learning". Miracle sends her a story from the 1950s: a scientist at IBM, a game of checkers, and a program that got better than the person who wrote it.',
+  summary: 'Yasmin wonders who came up with "machine learning". Miracle sends her a story from the 1950s: a scientist at IBM, a game of checkers, and a program that got better than the person who wrote it.',
   minutes: 11,
   outcomes: [
     'Tell the story of Arthur Samuel\'s checkers program',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'The program that played itself',
-      html: '<p>In the 1950s, <strong>Arthur Samuel</strong>, a scientist at IBM in the United States, wrote a program to play <strong>checkers</strong> (draughts). Computers then filled whole rooms and were far slower than any phone today.</p><p>Samuel couldn\'t write down every good move: there are far too many. So he did something new. His program:</p><ul><li><strong>scored</strong> each board position (how good does this look for me?),</li><li><strong>remembered</strong> positions it had seen before, and</li><li><strong>played against itself</strong>, again and again, adjusting its scores after each game.</li></ul><p>Over time it played better than Samuel himself. Nobody had typed in the better moves. It found them from experience.</p><p>In <strong>1959</strong> he published a paper called <em>Some Studies in Machine Learning Using the Game of Checkers</em>. It is usually credited with popularising the term <strong>machine learning</strong>.</p><p>His idea is often summed up as giving computers the ability to learn without being explicitly programmed. (That famous line is a later summary, not a quote from his paper.)</p><p><strong>The link to Halima:</strong> Samuel\'s program learned from games, with the result of each game as the answer. Halima\'s model will learn from appointments, with "did they come?" as the answer. It\'s the same idea, nearly 70 years later.</p>',
+      html: '<p>In the 1950s, <strong>Arthur Samuel</strong>, a scientist at IBM in the United States, wrote a program to play <strong>checkers</strong> (draughts). Computers then filled whole rooms and were far slower than any phone today.</p><p>Samuel couldn\'t write down every good move: there are far too many. So he did something new. His program:</p><ul><li><strong>scored</strong> each board position (how good does this look for me?),</li><li><strong>remembered</strong> positions it had seen before, and</li><li><strong>played against itself</strong>, again and again, adjusting its scores after each game.</li></ul><p>Over time it played better than Samuel himself. Nobody had typed in the better moves. It found them from experience.</p><p>In <strong>1959</strong> he published a paper called <em>Some Studies in Machine Learning Using the Game of Checkers</em>. It is usually credited with popularising the term <strong>machine learning</strong>.</p><p>His idea is often summed up as giving computers the ability to learn without being explicitly programmed. (That famous line is a later summary, not a quote from his paper.)</p><p><strong>The link to Yasmin:</strong> Samuel\'s program learned from games, with the result of each game as the answer. Yasmin\'s model will learn from appointments, with "did they come?" as the answer. It\'s the same idea, nearly 70 years later.</p>',
     },
     {
       kind: 'check',
@@ -77,7 +77,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match Samuel\'s checkers to Halima\'s no-shows.',
+        prompt: 'Match Samuel\'s checkers to Yasmin\'s no-shows.',
         pairs: [
           ['One game', 'One appointment'],
           ['Won or lost', 'Came or missed'],
@@ -130,9 +130,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'chidi',
         message: 'A 1950s board game. What does that have to do with clinics?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
-          { text: 'Nothing. It\'s just history.', why: 'It\'s the same core idea Halima is using.' },
+          { text: 'Nothing. It\'s just history.', why: 'It\'s the same core idea Yasmin is using.' },
           { text: 'Same idea: learn from past results to make a better choice next time. His examples were games; ours are appointments.' },
           { text: 'We\'ll make patients play checkers.', why: 'Funny, but no.' },
         ],

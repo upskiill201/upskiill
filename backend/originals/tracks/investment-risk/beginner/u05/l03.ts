@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Vikram\'s confession',
-  summary: 'Vikram finally tells Arjun the truth about options. The ₹2 lakh month was real. So were the other months. Then Arjun finds the regulator\'s own numbers on people like Vikram.',
+  summary: 'Vikram finally tells Arjun the truth about options. The $2,000 month was real. So were the other months. Then Arjun finds the regulator\'s own numbers on people like Vikram.',
   minutes: 12,
   outcomes: [
     'Know what regulators found about individual derivatives traders',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'What the numbers say',
-      html: '<p>Vikram, at last: "The ₹2 lakh month was real. But over two years I\'m down about ₹3.2 lakh. I kept trying to win it back."</p><p>Arjun looks up what India\'s market regulator, SEBI, found when it studied individual traders in futures and options (F&amp;O), the kind of trading Vikram does:</p><ul><li>In a study of the 2021–22 financial year, SEBI found that about <strong>89%</strong> of individual F&amp;O traders lost money.</li><li>In a later study covering 2021–22 to 2023–24, SEBI found that about <strong>93%</strong> of over a crore individual traders lost money, with combined losses of more than ₹1.8 lakh crore over the three years.</li></ul><p><strong>What that means:</strong> trading derivatives, especially with leverage, is not like long-term investing. In long-term investing, a spread of businesses can grow over time. In short-term derivatives trading, for every winner there\'s a loser, and costs and taxes come out of everyone. Most individuals end up on the losing side.</p><p><strong>Why people stay in:</strong> one good month is vivid and shareable. The losing months are quiet. And trying to "win it back" makes losses bigger.</p><p>This isn\'t a judgement of Vikram. It\'s why "my cousin made ₹2 lakh last month" was never evidence.</p>',
+      html: '<p>Vikram, at last: "The $2,000 month was real. But over two years I\'m down about $3,200. I kept trying to win it back."</p><p>Arjun looks up what India\'s market regulator, SEBI, found when it studied individual traders in futures and options (F&amp;O), the kind of trading Vikram does:</p><ul><li>In a study of the 2021–22 financial year, SEBI found that about <strong>89%</strong> of individual F&amp;O traders lost money.</li><li>In a later study covering 2021–22 to 2023–24, SEBI found that about <strong>93%</strong> of more than ten million individual traders lost money, with combined losses of more than $20 billion over the three years.</li></ul><p><strong>What that means:</strong> trading derivatives, especially with leverage, is not like long-term investing. In long-term investing, a spread of businesses can grow over time. In short-term derivatives trading, for every winner there\'s a loser, and costs and taxes come out of everyone. Most individuals end up on the losing side.</p><p><strong>Why people stay in:</strong> one good month is vivid and shareable. The losing months are quiet. And trying to "win it back" makes losses bigger.</p><p>This isn\'t a judgement of Vikram. It\'s why "my cousin made $2,000 last month" was never evidence.</p>',
     },
     {
       kind: 'check',
@@ -45,8 +45,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Vikram made ₹2 lakh in one month but is down ₹3.2 lakh overall. How much did he lose in the other months combined, in lakh?',
-        answers: ['5.2', '5.2 lakh', '520000', '5,20,000'],
+        prompt: 'Vikram made $2,000 in one month but is down $3,200 overall. How much did he lose in the other months combined, in dollars?',
+        answers: ['5200', '5,200'],
         placeholder: 'A number',
       },
       {
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did the ₹2 lakh month make Vikram keep trading?',
+        prompt: 'Why did the $2,000 month make Vikram keep trading?',
         options: [
           { text: 'It proved he was skilled', why: 'One month proves nothing.' },
           { text: 'Good months are vivid; losing months are quiet' },
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
     title: 'Read the regulator, not the reel',
     summary: 'Regulators publish studies, warnings and investor education material, free. Before following a trading influencer, read what the regulator says about the same activity.',
   },
-  notes: 'SEBI study (Jan 2023): 89% of individual F&O traders lost money in FY22, average loss ~₹1.1 lakh. SEBI study (Sept 2024): 93% of 1.13 crore individual traders lost money FY22–FY24; aggregate losses > ₹1.8 lakh crore. Vikram narrated; 2 + 5.2 loss... (2 − 5.2 = −3.2).',
+  notes: 'SEBI study (Jan 2023): 89% of individual F&O traders lost money in FY22, average loss ~1.1 lakh rupees. SEBI study (Sept 2024): 93% of 1.13 crore individual traders lost money FY22–FY24; aggregate losses > 1.8 lakh crore rupees (about $21bn). Vikram narrated; 2 + 5.2 loss... (2 − 5.2 = −3.2).',
 };
 
 export default lesson;

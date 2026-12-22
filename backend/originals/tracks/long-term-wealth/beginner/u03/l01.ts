@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Growing and shrinking',
-  summary: 'Miracle\'s long-term pot sits in a basic savings account while prices rise much faster. Emmanuel\'s cousin has a "sure thing" stock tip. Folake has a different idea. What does Miracle do with money she won\'t need for 30 years?',
+  summary: 'Miracle\'s long-term pot sits in a basic savings account while prices rise much faster. Emmanuel\'s cousin has a "sure thing" stock tip. Freya has a different idea. What does Miracle do with money she won\'t need for 30 years?',
   minutes: 12,
   outcomes: [
     'See why long-term money usually needs to grow faster than prices',
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Three options',
       beats: [
-        { speaker: 'narrator', text: 'Miracle\'s long-term pot: ₦390,000, in a basic account paying a few percent a year. Prices are rising much faster.' },
+        { speaker: 'narrator', text: 'Miracle\'s long-term pot: $3,900, in a basic account paying a few percent a year. Prices are rising much faster.' },
         { speaker: 'emmanuel', text: 'My cousin says put it all in one company\'s shares. He doubled his money in three months. Sure thing.' },
         { speaker: 'folake', text: 'Or leave it where it is, safe and slowly shrinking. Or learn how long-term investing actually works, and make a plan you understand.' },
         { speaker: 'miracle', text: 'Option one sounds exciting. Option two sounds safe. Option three sounds like homework.' },
@@ -113,8 +113,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'If prices rise 20% in a year, ₦390,000 buys what about how much bought a year earlier? (Round to the nearest thousand: 390,000 ÷ 1.2)',
-        answers: ['325000', '325,000', '₦325,000', '₦325000'],
+        prompt: 'If prices rise 20% in a year, $3,900 buys what about how much bought a year earlier? (Round to the nearest ten: 3,900 ÷ 1.2)',
+        answers: ['3250', '3,250', '$3,250', '$3250'],
         placeholder: 'A number',
       },
       {

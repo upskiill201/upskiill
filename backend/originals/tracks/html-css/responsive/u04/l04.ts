@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Inside a grid rule',
-  summary: 'Kofi\'s gallery CSS is four lines long, but each line is doing a lot. Tap each part to see what it does, and what happens to the covers.',
+  summary: 'Niko\'s gallery CSS is four lines long, but each line is doing a lot. Tap each part to see what it does, and what happens to the covers.',
   minutes: 11,
   outcomes: ['Read a grid rule', 'Set different row and column gaps', 'Predict how items fill the cells'],
   learn: [
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Filling in order',
       caption: 'Items fill the first row left to right, then wrap to the next row. Rows appear as they\'re needed.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 16px; row-gap: 24px; }\n  .gallery figure { margin: 0; }\n  .gallery img { max-width: 100%; border-radius: 6px; }\n  .gallery figcaption { font-size: 0.875rem; }\n</style>\n<section class="gallery">\n  <figure><img src="cover-1.png" alt="Sunrise in Osu cover"><figcaption>Sunrise in Osu</figcaption></figure>\n  <figure><img src="cover-2.png" alt="Jollof Bounce cover"><figcaption>Jollof Bounce</figcaption></figure>\n  <figure><img src="cover-3.png" alt="Night Bus to Kumasi cover"><figcaption>Night Bus to Kumasi</figcaption></figure>\n  <figure><img src="cover-1.png" alt="Accra Sunrise Mix cover"><figcaption>Accra Sunrise Mix</figcaption></figure>\n  <figure><img src="cover-2.png" alt="Harmattan Morning cover"><figcaption>Harmattan Morning</figcaption></figure>\n</section>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 16px; row-gap: 24px; }\n  .gallery figure { margin: 0; }\n  .gallery img { max-width: 100%; border-radius: 6px; }\n  .gallery figcaption { font-size: 0.875rem; }\n</style>\n<section class="gallery">\n  <figure><img src="cover-1.png" alt="Sunrise in Rio cover"><figcaption>Sunrise in Rio</figcaption></figure>\n  <figure><img src="cover-2.png" alt="Jelly Bounce cover"><figcaption>Jelly Bounce</figcaption></figure>\n  <figure><img src="cover-3.png" alt="Night Bus to Boulder cover"><figcaption>Night Bus to Boulder</figcaption></figure>\n  <figure><img src="cover-1.png" alt="Denver Sunrise Mix cover"><figcaption>Denver Sunrise Mix</figcaption></figure>\n  <figure><img src="cover-2.png" alt="Misty Morning cover"><figcaption>Misty Morning</figcaption></figure>\n</section>\n',
       challenge: 'Change row-gap to 48px. Only the space between rows changes.',
     },
     {
@@ -128,8 +128,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Remove the figures\' default margin inside the gallery: .gallery figure gets margin 0',
-        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }\n\n</style>\n<section class="gallery"><figure><figcaption>Sunrise in Osu</figcaption></figure></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }\n  .gallery figure { margin: 0; }\n</style>\n<section class="gallery"><figure><figcaption>Sunrise in Osu</figcaption></figure></section>\n',
+        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }\n\n</style>\n<section class="gallery"><figure><figcaption>Sunrise in Rio</figcaption></figure></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }\n  .gallery figure { margin: 0; }\n</style>\n<section class="gallery"><figure><figcaption>Sunrise in Rio</figcaption></figure></section>\n',
         hint: '.gallery figure { margin: 0; }',
         checks: [
           { message: 'No figure margin', dom: { selector: 'figure', style: 'margin-left', styleValue: '0px' } },

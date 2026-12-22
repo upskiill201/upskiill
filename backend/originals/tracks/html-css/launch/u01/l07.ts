@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'From read-only to two-way',
       html:
         '<p>The very first websites were like a library: you could read pages and follow links, but you couldn\'t send anything back. Then browsers added <strong>forms</strong>, and pages could ask questions. Search boxes, sign-up pages, orders and comments all grew from that one idea.</p>' +
-        '<p>Forms were written into <strong>HTML 2.0</strong>, the first formal HTML standard, published in <strong>1995</strong>. It had text boxes, checkboxes, radio buttons, menus and a submit button: much of what Kofi uses today.</p>' +
+        '<p>Forms were written into <strong>HTML 2.0</strong>, the first formal HTML standard, published in <strong>1995</strong>. It had text boxes, checkboxes, radio buttons, menus and a submit button: much of what Niko uses today.</p>' +
         '<p>For years after that, every box was basically a text box. If you wanted a date or a valid email, developers wrote extra code to check it, and people typed dates in every format imaginable.</p>' +
         '<p><strong>HTML5</strong>, which became a W3C Recommendation in <strong>2014</strong>, added new input types like email, date, number and tel, and built-in checks like required and min. That\'s why one word, type="date", now gives Grandma a calendar on her phone.</p>' +
         '<p>One thing hasn\'t changed since 1995: a form needs somewhere to send its answers. That\'s a server, or a service that collects form answers for you. You\'ll see the options later in this chapter.</p>',
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'If forms are from 1995, why does Kofi\'s form still need somewhere to send?',
+        message: 'If forms are from 1995, why does Niko\'s form still need somewhere to send?',
         options: [
           { text: 'It doesn\'t, forms email themselves.', why: 'They need somewhere to send.' },
           { text: 'A form only collects answers. Something has to receive them: a server or a form service.' },

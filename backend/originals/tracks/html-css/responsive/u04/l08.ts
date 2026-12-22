@@ -31,8 +31,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The feature cover',
       caption: 'The first cover spans two columns and two rows. The others fill in around it.',
-      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }\n  .gallery img { width: 100%; border-radius: 6px; }\n  .feature { grid-column: span 2; grid-row: span 2; }\n</style>\n<section class="gallery">\n  <img class="feature" src="cover-3.png" alt="Night Bus to Kumasi cover, the newest beat">\n  <img src="cover-1.png" alt="Sunrise in Osu cover"><img src="cover-2.png" alt="Jollof Bounce cover">\n  <img src="cover-1.png" alt="Accra Sunrise Mix cover"><img src="cover-2.png" alt="Harmattan Morning cover">\n  <img src="cover-3.png" alt="Kente Code cover"><img src="cover-1.png" alt="Labadi Waves cover">\n</section>\n',
-      challenge: 'Move class="feature" to the Kente Code cover.',
+      code: '<style>\n  body { background-color: #14213D; font-family: Verdana, sans-serif; }\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }\n  .gallery img { width: 100%; border-radius: 6px; }\n  .feature { grid-column: span 2; grid-row: span 2; }\n</style>\n<section class="gallery">\n  <img class="feature" src="cover-3.png" alt="Night Bus to Boulder cover, the newest beat">\n  <img src="cover-1.png" alt="Sunrise in Rio cover"><img src="cover-2.png" alt="Jelly Bounce cover">\n  <img src="cover-1.png" alt="Denver Sunrise Mix cover"><img src="cover-2.png" alt="Misty Morning cover">\n  <img src="cover-3.png" alt="Silk Code cover"><img src="cover-1.png" alt="Lakeside Waves cover">\n</section>\n',
+      challenge: 'Move class="feature" to the Silk Code cover.',
     },
     {
       kind: 'callout',
@@ -56,8 +56,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the .feature cover two columns wide: grid-column span 2',
-        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Kumasi cover"></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n  .feature { grid-column: span 2; }\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Kumasi cover"></section>\n',
+        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Boulder cover"></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n  .feature { grid-column: span 2; }\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Boulder cover"></section>\n',
         hint: '.feature { grid-column: span 2; }',
         checks: [
           { message: 'Spans columns', dom: { selector: '.feature', style: 'grid-column' } },
@@ -134,8 +134,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the feature two rows tall too: add grid-row span 2',
-        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n  .feature { grid-column: span 2; }\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Kumasi cover"></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n  .feature { grid-column: span 2; grid-row: span 2; }\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Kumasi cover"></section>\n',
+        starter: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n  .feature { grid-column: span 2; }\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Boulder cover"></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); }\n  .feature { grid-column: span 2; grid-row: span 2; }\n</style>\n<section class="gallery"><img class="feature" src="cover-3.png" alt="Night Bus to Boulder cover"></section>\n',
         hint: 'grid-row: span 2;',
         checks: [
           { message: 'Spans rows', dom: { selector: '.feature', style: 'grid-row' } },

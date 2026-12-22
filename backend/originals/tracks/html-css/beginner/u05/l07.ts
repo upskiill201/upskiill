@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
         '<p>One of the best-known rules is about <strong>contrast</strong>. Normal text should have a contrast ratio of at least <strong>4.5 to 1</strong> with its background. Large text (roughly 24px, or about 19px if bold) can go down to <strong>3 to 1</strong>, because bigger letters are easier to make out.</p>' +
         '<p>Who does it help? People with low vision or colour blindness, and older readers whose eyes need more contrast. But also anyone reading in bright sunlight, on a cracked or dim screen, or at 2am with the brightness down. In other words: almost everyone, some of the time.</p>' +
         '<p>Colour should never be the only signal, either. A link shown only by being a different colour can be missed by someone who can\'t see that difference. Browsers underline links by default, and that\'s a good thing to keep.</p>' +
-        '<p>For Kofi, the rule is simple: his fans read on phones, outside, often at night. Contrast isn\'t a nice extra. It\'s whether they can find the play button.</p>',
+        '<p>For Niko, the rule is simple: his fans read on phones, outside, often at night. Contrast isn\'t a nice extra. It\'s whether they can find the play button.</p>',
     },
     {
       kind: 'tryIt',
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make the small print readable: change it from pink to Kofi\'s cream #FFF6E5',
+        prompt: 'Make the small print readable: change it from pink to Niko\'s cream #FFF6E5',
         starter: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  small { color: #F0438A; }\n</style>\n<p><small>Out Friday at 6pm</small></p>\n',
         solution: '<style>\n  body { background-color: #14213D; color: #FFF6E5; }\n  small { color: #FFF6E5; }\n</style>\n<p><small>Out Friday at 6pm</small></p>\n',
         hint: 'small { color: #FFF6E5; }',
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Someone with low vision', 'Letters need to stand out more'],
           ['A fan outside at noon', 'Sunlight washes out the screen'],
-          ['Ama on her old phone', 'A dim, older screen'],
+          ['Zoe on her old phone', 'A dim, older screen'],
         ],
       },
       {
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which pair should Kofi use for small print?',
+        prompt: 'Which pair should Niko use for small print?',
         options: [
           { text: 'Pink on night blue', why: 'Just under 4.5 to 1: too faint for small text.' },
           { text: 'Night blue on night blue', why: 'Invisible.' },

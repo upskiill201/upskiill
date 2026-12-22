@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Don\'t let it send half empty',
-  summary: 'A test booking arrives with a name and nothing else. No date, no email, no way to reply. Kofi asks Tey whether the form can stop that happening.',
+  summary: 'A test booking arrives with a name and nothing else. No date, no email, no way to reply. Niko asks Tey whether the form can stop that happening.',
   minutes: 11,
   outcomes: ['Make a field required with the required attribute', 'Explain the browser\'s built-in checks', 'Tell people which fields are required, in words'],
   learn: [
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         prompt: 'For a gig booking: required or optional?',
         groups: ['Required', 'Optional'],
         items: [
-          { text: 'Email, so Kofi can reply', group: 0 },
+          { text: 'Email, so Niko can reply', group: 0 },
           { text: 'Phone number', group: 1 },
           { text: 'Date of the event', group: 0 },
           { text: '"Anything else?"', group: 1 },

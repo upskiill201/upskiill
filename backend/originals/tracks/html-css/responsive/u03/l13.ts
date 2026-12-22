@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Moving just one item',
-  summary: 'Kofi\'s header now has four items: name, Beats, Gigs, and a bright Book me button. He wants the name on the left, the two links in the middle area, and Book me on its own at the far right. Tey shows him how to move one item without touching the rest.',
+  summary: 'Niko\'s header now has four items: name, Beats, Gigs, and a bright Book me button. He wants the name on the left, the two links in the middle area, and Book me on its own at the far right. Tey shows him how to move one item without touching the rest.',
   minutes: 11,
   outcomes: ['Push one item away with margin-left: auto', 'Align one item differently with align-self', 'Explain why changing order can confuse keyboard and screen reader users'],
   learn: [
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Book me, on its own',
       caption: 'The Book me item has margin-left: auto, so it\'s pushed to the far right.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  nav ul { display: flex; align-items: center; gap: 16px; list-style: none; margin: 0; padding: 16px; background-color: #1F2E52; }\n  a { color: #FF9600; }\n  .book { margin-left: auto; }\n  .book a { display: inline-block; background-color: #FF9600; color: #14213D; padding: 12px 16px; border-radius: 8px; }\n</style>\n<nav>\n  <ul>\n    <li><strong>Mensah Beats</strong></li>\n    <li><a href="#beats">Beats</a></li>\n    <li><a href="#gigs">Gigs</a></li>\n    <li class="book"><a href="#book">Book me</a></li>\n  </ul>\n</nav>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0; }\n  nav ul { display: flex; align-items: center; gap: 16px; list-style: none; margin: 0; padding: 16px; background-color: #1F2E52; }\n  a { color: #FF9600; }\n  .book { margin-left: auto; }\n  .book a { display: inline-block; background-color: #FF9600; color: #14213D; padding: 12px 16px; border-radius: 8px; }\n</style>\n<nav>\n  <ul>\n    <li><strong>Mendes Beats</strong></li>\n    <li><a href="#beats">Beats</a></li>\n    <li><a href="#gigs">Gigs</a></li>\n    <li class="book"><a href="#book">Book me</a></li>\n  </ul>\n</nav>\n',
       challenge: 'Move class="book" to the Gigs item. Now Gigs and Book me both go right.',
     },
     {
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Push Book me to the far right: margin-left auto on .book',
-        starter: '<style>\n  nav ul { display: flex; gap: 16px; }\n\n</style>\n<nav><ul><li>Mensah Beats</li><li><a href="#beats">Beats</a></li><li class="book"><a href="#book">Book me</a></li></ul></nav>\n',
-        solution: '<style>\n  nav ul { display: flex; gap: 16px; }\n  .book { margin-left: auto; }\n</style>\n<nav><ul><li>Mensah Beats</li><li><a href="#beats">Beats</a></li><li class="book"><a href="#book">Book me</a></li></ul></nav>\n',
+        starter: '<style>\n  nav ul { display: flex; gap: 16px; }\n\n</style>\n<nav><ul><li>Mendes Beats</li><li><a href="#beats">Beats</a></li><li class="book"><a href="#book">Book me</a></li></ul></nav>\n',
+        solution: '<style>\n  nav ul { display: flex; gap: 16px; }\n  .book { margin-left: auto; }\n</style>\n<nav><ul><li>Mendes Beats</li><li><a href="#beats">Beats</a></li><li class="book"><a href="#book">Book me</a></li></ul></nav>\n',
         hint: '.book { margin-left: auto; }',
         checks: [
           { message: 'Pushed right', dom: { selector: '.book', style: 'margin-left', styleValue: 'auto' } },

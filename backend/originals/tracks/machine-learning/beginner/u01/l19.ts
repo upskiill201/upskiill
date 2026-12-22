@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'The plan',
-  summary: 'Miracle and Halima sketch the road ahead on the whiteboard: one model, improved chapter by chapter, from a sticky note to the board meeting. Every step has a version number.',
+  summary: 'Miracle and Yasmin sketch the road ahead on the whiteboard: one model, improved chapter by chapter, from a sticky note to the board meeting. Every step has a version number.',
   minutes: 10,
   outcomes: [
     'See the whole journey from v0.1 to v1.0',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>The plan, as Miracle wrote it on the whiteboard. Each chapter makes the same predictor better:</p><ul><li><strong>v0.1</strong> (this chapter): a rule found by hand, written in Python.</li><li><strong>v0.2</strong>: the Python and pandas you need, and a clean table of bookings.</li><li><strong>v0.3</strong>: a predictor that finds similar past patients ("neighbours").</li><li><strong>v0.4</strong>: a fair test, and the leak that fooled Chidi.</li><li><strong>v0.5–v0.6</strong>: real models with scikit-learn: predicting numbers, then yes or no.</li><li><strong>v0.7</strong>: honest scores: baselines, precision and recall.</li><li><strong>v0.8–v0.95</strong>: better features, no overfitting, and forests of trees.</li><li><strong>v0.97</strong>: finding kinds of clinics, with no labels.</li><li><strong>v0.99</strong>: fair and safe for every clinic and every patient.</li><li><strong>v1.0</strong>: the model, documented and presented at the board meeting.</li></ul><p><strong>Already know some of this?</strong> Every chapter on the map has a <strong>Jump here</strong> test. Pass it and that chapter unlocks. If you already know pandas, you can skip Chapter 2.</p>',
+      html: '<p>The plan, as Miracle wrote it on the whiteboard. Each chapter makes the same predictor better:</p><ul><li><strong>v0.1</strong> (this chapter): a rule found by hand, written in Python.</li><li><strong>v0.2</strong>: the Python and pandas you need, and a clean table of bookings.</li><li><strong>v0.3</strong>: a predictor that finds similar past patients ("neighbours").</li><li><strong>v0.4</strong>: a fair test, and the leak that fooled Cyrus.</li><li><strong>v0.5–v0.6</strong>: real models with scikit-learn: predicting numbers, then yes or no.</li><li><strong>v0.7</strong>: honest scores: baselines, precision and recall.</li><li><strong>v0.8–v0.95</strong>: better features, no overfitting, and forests of trees.</li><li><strong>v0.97</strong>: finding kinds of clinics, with no labels.</li><li><strong>v0.99</strong>: fair and safe for every clinic and every patient.</li><li><strong>v1.0</strong>: the model, documented and presented at the board meeting.</li></ul><p><strong>Already know some of this?</strong> Every chapter on the map has a <strong>Jump here</strong> test. Pass it and that chapter unlocks. If you already know pandas, you can skip Chapter 2.</p>',
     },
     {
       kind: 'tryIt',
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Why not skip to the fancy forest model now?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Sure, let\'s skip everything.', why: 'Skipping the fair test is how teams fool themselves.' },
           { text: 'Because a forest trained on messy data with an unfair test would fool us. The early steps make the later scores trustworthy.' },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version is Halima\'s predictor at the end of Chapter 1?',
+        prompt: 'What version is Yasmin\'s predictor at the end of Chapter 1?',
         answers: ['v0.1', '0.1'],
         placeholder: 'A version',
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Birthdays, trips and contributions',
-  summary: 'Some of the hardest spending to control isn\'t yours alone: the group birthday, the team trip, the "everyone\'s putting in GH₵50" for a gift. Four cards on group spending, and how to take part without breaking your budget.',
+  summary: 'Some of the hardest spending to control isn\'t yours alone: the group birthday, the team trip, the "everyone\'s putting in $50" for a gift. Four cards on group spending, and how to take part without breaking your budget.',
   minutes: 10,
   outcomes: [
     'Plan for group spending in your budget',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Plan for it.</strong> Group spending is predictable: birthdays, end-of-semester trips, weddings, funerals, church harvest. Put a "people" line or sinking fund in your budget. Kofi has GH₵30 a month for gifts and contributions.</p>',
+      html: '<p><strong>Plan for it.</strong> Group spending is predictable: birthdays, end-of-semester trips, weddings, funerals, church harvest. Put a "people" line or sinking fund in your budget. Niko has $30 a month for gifts and contributions.</p>',
     },
     {
       kind: 'text',
@@ -26,11 +26,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Give what fits.</strong> When a contribution is asked, give what your people line allows, warmly and without apology: "I can do GH₵20. Count me in for the card." No one should have to borrow to give a gift. Time and effort count too: organising, cooking, decorating.</p>',
+      html: '<p><strong>Give what fits.</strong> When a contribution is asked, give what your people line allows, warmly and without apology: "I can do $20. Count me in for the card." No one should have to borrow to give a gift. Time and effort count too: organising, cooking, decorating.</p>',
     },
     {
       kind: 'check',
-      question: 'The group is choosing between a restaurant (GH₵120 each) and a hall cookout (GH₵30 each). When is the best time to suggest the cookout?',
+      question: 'The group is choosing between a restaurant ($120 each) and a hall cookout ($30 each). When is the best time to suggest the cookout?',
       options: ['After everyone has booked', 'Before the plan is made', 'Never; go along with it'],
       answer: 1,
       explanation: 'Early suggestions shape the plan. Late ones feel like backing out.',
@@ -57,18 +57,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Restaurant GH₵120 each vs cookout GH₵30 each. How much does each person save with the cookout?',
-        answers: ['90', 'GH₵90', '90 cedis'],
+        prompt: 'Restaurant $120 each vs cookout $30 each. How much does each person save with the cookout?',
+        answers: ['90', '$90'],
         placeholder: 'A number',
       },
       {
         kind: 'chatReply',
         from: 'yaw',
-        message: 'Everyone\'s putting GH₵100 into the captain\'s birthday gift. You in?',
-        prompt: 'Kofi\'s best reply?',
+        message: 'Everyone\'s putting $100 into the captain\'s birthday gift. You in?',
+        prompt: 'Niko\'s best reply?',
         options: [
-          { text: 'I can do GH₵20, and I\'ll organise the cake and the card. Count me in.' },
-          { text: 'Sure, GH₵100.', why: 'His people line is GH₵30 a month.' },
+          { text: 'I can do $20, and I\'ll organise the cake and the card. Count me in.' },
+          { text: 'Sure, $100.', why: 'His people line is $30 a month.' },
           { text: 'No, gifts are a waste.', why: 'Cold. Give what fits, plus effort.' },
         ],
         answer: 0,
@@ -101,11 +101,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which response to a contribution request will hurt Kofi\'s budget?',
+        prompt: 'Which response to a contribution request will hurt Niko\'s budget?',
         lines: [
-          'I can do GH₵20 from my people line.',
+          'I can do $20 from my people line.',
           'I\'ll help decorate.',
-          'I\'ll borrow GH₵80 so I can give the same as everyone.',
+          'I\'ll borrow $80 so I can give the same as everyone.',
         ],
         bug: 2,
         fix: 'Give what fits; effort counts too.',
@@ -113,8 +113,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A people line of GH₵30 a month. How much is that over a year?',
-        answers: ['360', 'GH₵360', '360 cedis'],
+        prompt: 'A people line of $30 a month. How much is that over a year?',
+        answers: ['360', '$360'],
         placeholder: 'A number',
       },
       {

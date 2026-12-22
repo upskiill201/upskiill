@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Write the bad-year plan in a good year',
-  summary: 'Folake keeps a single page in her drawer called "When it falls". She wrote it on a calm day, so panicking-Folake doesn\'t have to think. Step by step, Miracle writes hers.',
+  summary: 'Freya keeps a single page in her drawer called "When it falls". She wrote it on a calm day, so panicking-Freya doesn\'t have to think. Step by step, Miracle writes hers.',
   minutes: 11,
   outcomes: [
     'Write a short plan for market falls in advance',
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
         { title: '3. What I keep doing', body: '"Keep the monthly transfers going. Lower prices mean my money buys more."' },
         { title: '4. What I don\'t do', body: '"No selling in the first month of a fall. No borrowing to invest. No new hot tips."' },
         { title: '5. When I look', body: '"Quarterly, on my map review day. Not daily."' },
-        { title: '6. Who I talk to', body: '"Folake, or a qualified adviser. Not the group chat."' },
+        { title: '6. Who I talk to', body: '"Freya, or a qualified adviser. Not the group chat."' },
         { title: '7. Sign it', body: 'She signs and dates it. On the red-screen morning, she reads it instead of deciding from scratch.' },
       ],
     },
@@ -86,7 +86,7 @@ const lesson: OriginalLesson = {
           ['"I won\'t need it for 30 years"', 'Reminds her of the time horizon'],
           ['"I use the emergency fund"', 'Means she never has to sell'],
           ['"Quarterly, not daily"', 'Stops panic checking'],
-          ['"Folake, not the group chat"', 'Gets calm advice'],
+          ['"Freya, not the group chat"', 'Gets calm advice'],
         ],
       },
       {

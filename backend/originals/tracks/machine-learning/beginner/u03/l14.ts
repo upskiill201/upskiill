@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Of the 20 riskiest week-12 bookings, 12 really missed. Picking 20 at random would find about 3.7. What does that mean for Bisi?',
+        prompt: 'Of the 20 riskiest week-12 bookings, 12 really missed. Picking 20 at random would find about 3.7. What does that mean for Beth?',
         options: [
           { text: 'Nothing: 12 isn\'t 20', why: 'No list is perfect. 12 vs 3.7 is a big difference.' },
           { text: 'Calling from the top of the risk list finds about three times as many no-shows' },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emmanuel',
         message: 'Next year we\'ll have 50,000 bookings. Will this still work?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'It would get slow, because every prediction checks every booking. That\'s why we\'ll switch to a library in Chapter 5 that skips most of them.' },
           { text: 'It gets faster with more data.', why: 'More training patients means more distances.' },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'The predictor got about three times better than random at finding no-shows. Is that good enough to change how Bisi works? What would you want to know first?',
+    prompt: 'The predictor got about three times better than random at finding no-shows. Is that good enough to change how Beth works? What would you want to know first?',
     starters: ['I think it\'s...', 'I\'d want to know...'],
   },
   deepen: {

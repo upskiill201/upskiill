@@ -121,8 +121,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the gallery four equal columns using repeat()',
-        starter: '<style>\n  .gallery { display: grid; gap: 8px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"></section>\n',
-        solution: '<style>\n  .gallery { display: grid; gap: 8px; grid-template-columns: repeat(4, 1fr); }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Osu cover"></section>\n',
+        starter: '<style>\n  .gallery { display: grid; gap: 8px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"></section>\n',
+        solution: '<style>\n  .gallery { display: grid; gap: 8px; grid-template-columns: repeat(4, 1fr); }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Sunrise in Rio cover"></section>\n',
         hint: 'grid-template-columns: repeat(4, 1fr);',
         checks: [
           { message: 'Columns set', dom: { selector: '.gallery', style: 'grid-template-columns' } },

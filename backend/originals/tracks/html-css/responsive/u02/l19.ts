@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'A stylesheet you can change',
-  summary: 'Kofi\'s new style.css is shorter than the old one, and every rule has one job. Miracle reads it and says, "I could hand this to anyone." Tap each part.',
+  summary: 'Niko\'s new style.css is shorter than the old one, and every rule has one job. Miracle reads it and says, "I could hand this to anyone." Tap each part.',
   minutes: 11,
   outcomes: ['Read a class-based stylesheet', 'Explain why each rule\'s specificity is low and even', 'Spot the one line that restyles every card'],
   learn: [
@@ -23,9 +23,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Mensah Beats v1.2',
+      title: 'Mendes Beats v1.2',
       caption: 'The whole class plan: beat cards, a gig card, a featured beat, play buttons and a tag.',
-      code: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  main { max-width: 640px; margin: 0 auto; padding: 16px; }\n  .card { background-color: #1F2E52; border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .card h2 { margin: 0 0 8px; }\n  .gig-card { border-color: #FFF6E5; }\n  .featured { border-color: #F0438A; }\n  .play-button { display: inline-block; padding: 12px 16px; background-color: #FF9600; color: #14213D; border-radius: 8px; }\n  .tag { background-color: #FFC83D; color: #14213D; padding: 2px 8px; border-radius: 8px; }\n</style>\n<main>\n  <article class="card beat-card featured"><h2>Sunrise in Osu</h2><a class="play-button" href="#play">Play</a></article>\n  <article class="card beat-card"><h2>Jollof Bounce</h2><a class="play-button" href="#play">Play</a></article>\n  <article class="card gig-card"><h2>Sound Up Saturdays <span class="tag">Sold out</span></h2></article>\n</main>\n',
+      code: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  main { max-width: 640px; margin: 0 auto; padding: 16px; }\n  .card { background-color: #1F2E52; border: 2px solid #FF9600; border-radius: 12px; padding: 16px; margin-bottom: 16px; }\n  .card h2 { margin: 0 0 8px; }\n  .gig-card { border-color: #FFF6E5; }\n  .featured { border-color: #F0438A; }\n  .play-button { display: inline-block; padding: 12px 16px; background-color: #FF9600; color: #14213D; border-radius: 8px; }\n  .tag { background-color: #FFC83D; color: #14213D; padding: 2px 8px; border-radius: 8px; }\n</style>\n<main>\n  <article class="card beat-card featured"><h2>Sunrise in Rio</h2><a class="play-button" href="#play">Play</a></article>\n  <article class="card beat-card"><h2>Jelly Bounce</h2><a class="play-button" href="#play">Play</a></article>\n  <article class="card gig-card"><h2>Sound Up Saturdays <span class="tag">Sold out</span></h2></article>\n</main>\n',
       challenge: 'Change border-radius in .card to 24px. One line, every card.',
     },
     {
@@ -59,9 +59,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make the Jollof Bounce link a play button: give it class="play-button"',
-        starter: '<style>\n  .play-button { display: inline-block; padding: 12px 16px; background-color: #FF9600; color: #14213D; }\n</style>\n<article class="card"><h2>Jollof Bounce</h2><a href="#play">Play</a></article>\n',
-        solution: '<style>\n  .play-button { display: inline-block; padding: 12px 16px; background-color: #FF9600; color: #14213D; }\n</style>\n<article class="card"><h2>Jollof Bounce</h2><a class="play-button" href="#play">Play</a></article>\n',
+        prompt: 'Make the Jelly Bounce link a play button: give it class="play-button"',
+        starter: '<style>\n  .play-button { display: inline-block; padding: 12px 16px; background-color: #FF9600; color: #14213D; }\n</style>\n<article class="card"><h2>Jelly Bounce</h2><a href="#play">Play</a></article>\n',
+        solution: '<style>\n  .play-button { display: inline-block; padding: 12px 16px; background-color: #FF9600; color: #14213D; }\n</style>\n<article class="card"><h2>Jelly Bounce</h2><a class="play-button" href="#play">Play</a></article>\n',
         hint: '<a class="play-button" href="#play">',
         checks: [
           { message: 'It\'s a play button', dom: { selector: 'a.play-button', count: 1 } },

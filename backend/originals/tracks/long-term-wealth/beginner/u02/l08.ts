@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'The fund that protects the future',
-  summary: 'Why does Folake insist on a big emergency fund before any long-term investing? Because the worst time to sell an investment is in an emergency, and emergencies love bad timing.',
+  summary: 'Why does Freya insist on a big emergency fund before any long-term investing? Because the worst time to sell an investment is in an emergency, and emergencies love bad timing.',
   minutes: 12,
   outcomes: [
     'Explain why the emergency fund protects long-term money',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Bad timing',
-      html: '<p>Long-term investments go up and down. Over many years, the hope is they grow. But in any single year, they might be down.</p><p>Now imagine: a year when investments have fallen 20%. The same month, you lose your job, or a parent needs surgery. If you have no emergency fund, you have to sell your investments, at the bottom, and lock in the loss. Money meant to grow for 30 years is gone in a week.</p><p><strong>This happens a lot</strong>, because emergencies and market falls often come together. Recessions bring job losses <em>and</em> falling prices.</p><p><strong>The emergency fund\'s real job</strong> isn\'t just paying for the clinic or the bus home. It\'s protecting your long-term money from ever having to be sold at a bad time.</p><p><strong>How big?</strong> Three to six months of must-have costs for most working people. More if your income is irregular, if others depend on you, or if your job is less secure. Folake keeps six months; Miracle starts with three, aiming for six.</p><p><strong>Where?</strong> Somewhere safe and reachable within a day or two: a separate savings account, not invested in anything that can fall. Earning a little interest is nice; safety is the point.</p>',
+      html: '<p>Long-term investments go up and down. Over many years, the hope is they grow. But in any single year, they might be down.</p><p>Now imagine: a year when investments have fallen 20%. The same month, you lose your job, or a parent needs surgery. If you have no emergency fund, you have to sell your investments, at the bottom, and lock in the loss. Money meant to grow for 30 years is gone in a week.</p><p><strong>This happens a lot</strong>, because emergencies and market falls often come together. Recessions bring job losses <em>and</em> falling prices.</p><p><strong>The emergency fund\'s real job</strong> isn\'t just paying for the clinic or the bus home. It\'s protecting your long-term money from ever having to be sold at a bad time.</p><p><strong>How big?</strong> Three to six months of must-have costs for most working people. More if your income is irregular, if others depend on you, or if your job is less secure. Freya keeps six months; Miracle starts with three, aiming for six.</p><p><strong>Where?</strong> Somewhere safe and reachable within a day or two: a separate savings account, not invested in anything that can fall. Earning a little interest is nice; safety is the point.</p>',
     },
     {
       kind: 'check',
@@ -45,8 +45,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Investments worth ₦1,000,000 fall 20%. What are they worth now?',
-        answers: ['800000', '800,000', '₦800,000', '₦800000'],
+        prompt: 'Investments worth $10,000 fall 20%. What are they worth now?',
+        answers: ['8000', '8,000', '$8,000', '$8000'],
         placeholder: 'A number',
       },
       {
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'miracle',
         message: 'Isn\'t six months of costs sitting in a savings account wasted?',
-        prompt: 'Folake\'s best reply?',
+        prompt: 'Freya\'s best reply?',
         options: [
           { text: 'It\'s insurance for everything else. In 2020 I needed it, and my investments stayed untouched while they recovered.' },
           { text: 'Yes, invest it all.', why: 'Then a bad month could force a sale at a loss.' },
@@ -101,8 +101,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Folake\'s must-haves are ₦700,000 a month. Six months is how much?',
-        answers: ['4200000', '4,200,000', '₦4,200,000', '₦4200000'],
+        prompt: 'Freya\'s must-haves are $7,000 a month. Six months is how much?',
+        answers: ['42000', '42,000', '$42,000', '$42000'],
         placeholder: 'A number',
       },
       {
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     title: 'Sequence matters',
     summary: 'The order in which good and bad years arrive can matter a lot for anyone selling investments, especially near retirement. Having safe money to draw from in bad years, instead of selling, is one of the main ways people protect themselves.',
   },
-  notes: 'Emergency fund sizing (3–6 months) common guidance. Folake 2020 (COVID) anecdote fictional. Sequence-of-returns risk mentioned generally.',
+  notes: 'Emergency fund sizing (3–6 months) common guidance. Freya 2020 (COVID) anecdote fictional. Sequence-of-returns risk mentioned generally.',
 };
 
 export default lesson;

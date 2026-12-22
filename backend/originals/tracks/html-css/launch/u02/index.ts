@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: 'Make it move',
   marker: '1 week to uni',
-  story: 'Efua says the site is clean but still, like a poster on a wall. Kofi wants everything to spin; Miracle wants motion with a purpose.',
+  story: 'Emma says the site is clean but still, like a poster on a wall. Niko wants everything to spin; Miracle wants motion with a purpose.',
   goal: 'Add motion that helps people: hover and focus feedback, smooth transitions, gentle animations, and respect for reduced motion.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Why won\'t my link get bigger?',
-  summary: 'Kofi wants the "Play" link in each card to look like a button. He adds padding, and it spills over the text above and below instead of pushing it away. Tey explains the two kinds of box.',
+  summary: 'Niko wants the "Play" link in each card to look like a button. He adds padding, and it spills over the text above and below instead of pushing it away. Tey explains the two kinds of box.',
   minutes: 11,
   outcomes: ['Tell block and inline boxes apart', 'Turn a link into a button-style box with inline-block', 'Predict how width and margin behave on each kind'],
   learn: [
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did the padding on Kofi\'s plain link overlap the lines above and below?',
+        prompt: 'Why did the padding on Niko\'s plain link overlap the lines above and below?',
         options: [
           { text: 'He used too much padding', why: 'Any amount overlaps on an inline box.' },
           { text: 'Links can\'t have padding', why: 'They can. Inline boxes just don\'t push other lines.' },
@@ -137,8 +137,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the Play link a full-width bar across the card: display block',
-        starter: '<style>\n  a { background-color: #FF9600; color: #14213D; padding: 12px; }\n</style>\n<article><h2>Sunrise in Osu</h2><a href="#play">Play</a></article>\n',
-        solution: '<style>\n  a { background-color: #FF9600; color: #14213D; padding: 12px; display: block; }\n</style>\n<article><h2>Sunrise in Osu</h2><a href="#play">Play</a></article>\n',
+        starter: '<style>\n  a { background-color: #FF9600; color: #14213D; padding: 12px; }\n</style>\n<article><h2>Sunrise in Rio</h2><a href="#play">Play</a></article>\n',
+        solution: '<style>\n  a { background-color: #FF9600; color: #14213D; padding: 12px; display: block; }\n</style>\n<article><h2>Sunrise in Rio</h2><a href="#play">Play</a></article>\n',
         hint: 'display: block;',
         checks: [
           { message: 'A full-width bar', dom: { selector: 'a', style: 'display', styleValue: 'block' } },

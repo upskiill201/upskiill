@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Write for people, not robots',
-  summary: 'Kofi\'s About section says "Kofi is a creative sonic architect crafting vibes." Beautiful, maybe. But nobody searches for "sonic architect". Tey explains how to use the words real people use.',
+  summary: 'Niko\'s About section says "Niko is a creative sonic architect crafting vibes." Beautiful, maybe. But nobody searches for "sonic architect". Tey explains how to use the words real people use.',
   minutes: 11,
   outcomes: ['Use the plain words people actually search for', 'Put them naturally in headings and text', 'Give each page one clear topic'],
   learn: [
@@ -12,11 +12,11 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Think about what the wedding planner typed: "beat producer Accra", maybe "DJ for wedding Accra". If those plain words never appear on your page, it\'s hard for a search engine to know you match.',
+          tey: 'Think about what the wedding planner typed: "beat producer Denver", maybe "DJ for wedding Denver". If those plain words never appear on your page, it\'s hard for a search engine to know you match.',
           replies: ['So I should repeat them?'],
         },
         {
-          tey: 'Use them naturally, where a person would. "Kofi Mensah is a beat producer in Accra. Book him for weddings, parties and club nights." That reads well and says exactly what you do.',
+          tey: 'Use them naturally, where a person would. "Niko Mendes is a beat producer in Denver. Book him for weddings, parties and club nights." That reads well and says exactly what you do.',
           replies: ['What about headings?'],
         },
         {
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Plain words, natural',
       caption: 'The words people search for are here, in sentences and headings a person would actually write.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n</style>\n<main>\n  <h1>Mensah Beats: beat producer in Accra</h1>\n  <p>Kofi Mensah makes highlife-inspired beats in Accra, Ghana.</p>\n  <h2>Book a producer for your wedding or party</h2>\n  <p>Kofi plays weddings, parties and club nights across Ghana.</p>\n</main>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; line-height: 1.6; }\n</style>\n<main>\n  <h1>Mendes Beats: beat producer in Denver</h1>\n  <p>Niko Mendes makes samba-inspired beats in Denver, Colorado.</p>\n  <h2>Book a producer for your wedding or party</h2>\n  <p>Niko plays weddings, parties and club nights across Colorado.</p>\n</main>\n',
       challenge: 'Rewrite the second heading as something vague, like "Let\'s vibe!". What would a stranger think the section is about?',
     },
     {
@@ -46,9 +46,9 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why won\'t "creative sonic architect" help the wedding planner find Kofi?',
+        prompt: 'Why won\'t "creative sonic architect" help the wedding planner find Niko?',
         options: [
-          { text: 'Nobody searches those words; she searched "beat producer Accra"' },
+          { text: 'Nobody searches those words; she searched "beat producer Denver"' },
           { text: 'It\'s too short', why: 'It\'s the wrong words, not the length.' },
           { text: 'Search engines can\'t read adjectives', why: 'They can. People don\'t search for it.' },
         ],
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the heading say what the section is: change "Let\'s vibe!" to "Book a producer for your wedding or party"',
-        starter: '<main>\n  <h1>Mensah Beats: beat producer in Accra</h1>\n  <h2>Let\'s vibe!</h2>\n</main>\n',
-        solution: '<main>\n  <h1>Mensah Beats: beat producer in Accra</h1>\n  <h2>Book a producer for your wedding or party</h2>\n</main>\n',
+        starter: '<main>\n  <h1>Mendes Beats: beat producer in Denver</h1>\n  <h2>Let\'s vibe!</h2>\n</main>\n',
+        solution: '<main>\n  <h1>Mendes Beats: beat producer in Denver</h1>\n  <h2>Book a producer for your wedding or party</h2>\n</main>\n',
         hint: '<h2>Book a producer for your wedding or party</h2>',
         checks: [
           { message: 'A clear section heading', dom: { selector: 'h2', text: 'wedding' } },
@@ -69,9 +69,9 @@ const lesson: OriginalLesson = {
         prompt: 'Plain words people search for, or not?',
         groups: ['Plain search words', 'Not what people type'],
         items: [
-          { text: 'beat producer Accra', group: 0 },
+          { text: 'beat producer Denver', group: 0 },
           { text: 'sonic architect crafting vibes', group: 1 },
-          { text: 'DJ for wedding Ghana', group: 0 },
+          { text: 'DJ for wedding Colorado', group: 0 },
           { text: 'Let\'s vibe!', group: 1 },
         ],
       },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each page to its one topic.',
         pairs: [
           ['gigs.html', 'Upcoming gigs'],
-          ['book.html', 'Booking Kofi'],
+          ['book.html', 'Booking Niko'],
           ['beats.html', 'All the beats'],
         ],
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'kofi',
-        message: 'Should I write "beat producer Accra" in every paragraph?',
+        message: 'Should I write "beat producer Denver" in every paragraph?',
         options: [
           { text: 'Yes, every paragraph.', why: 'That\'s keyword stuffing.' },
           { text: 'Once or twice where it fits naturally is enough. Repeating it everywhere reads badly and can count as spam.' },
@@ -99,15 +99,15 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the stuffed sentence.',
-        lines: ['Kofi Mensah is a beat producer in Accra.', 'Beat producer Accra beats Accra producer beats Accra best beat producer.', 'Book Kofi for weddings and parties.'],
+        lines: ['Niko Mendes is a beat producer in Denver.', 'Beat producer Denver beats Denver producer beats Denver best beat producer.', 'Book Niko for weddings and parties.'],
         bug: 1,
         explanation: 'It\'s keywords piled up, not a sentence. It reads badly and search engines treat it as spam.',
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Which page is more likely to match "book DJ for wedding Accra"?',
-        code: 'A: <h2>Let\'s vibe!</h2>\nB: <h2>Book a producer for your wedding or party</h2> <p>...weddings in Accra...</p>',
+        prompt: 'Which page is more likely to match "book DJ for wedding Denver"?',
+        code: 'A: <h2>Let\'s vibe!</h2>\nB: <h2>Book a producer for your wedding or party</h2> <p>...weddings in Denver...</p>',
         language: 'html',
         options: [
           { text: 'A', why: 'A says nothing about weddings.' },
@@ -119,8 +119,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'A natural first sentence.',
-        template: 'Kofi Mensah is a beat [[1]] in [[2]].',
-        blanks: [['producer'], ['Accra']],
+        template: 'Niko Mendes is a beat [[1]] in [[2]].',
+        blanks: [['producer'], ['Denver']],
         distractors: ['architect', 'vibe', 'everywhere'],
       },
       {

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Testing on patients it hasn\'t seen',
-  summary: 'Chidi runs the predictor on 50 bookings and announces: "50 out of 50. Perfect." Miracle asks which 50. They were bookings the predictor had already stored. Every patient\'s nearest neighbour was... themselves.',
+  summary: 'Cyrus runs the predictor on 50 bookings and announces: "50 out of 50. Perfect." Miracle asks which 50. They were bookings the predictor had already stored. Every patient\'s nearest neighbour was... themselves.',
   minutes: 12,
   outcomes: [
     'Split the data into a training part and a test part',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'story',
-      title: 'Chidi\'s 100%',
+      title: 'Cyrus\'s 100%',
       beats: [
         { speaker: 'chidi', text: '50 out of 50 with one neighbour. Book the board room.' },
         { speaker: 'miracle', text: 'Which 50?' },
@@ -24,11 +24,11 @@ const lesson: OriginalLesson = {
         { speaker: 'narrator', text: 'train = df[df["week"] <= 11] gives 2,200 bookings. test = df[df["week"] == 12] gives 200 the predictor has never seen.' },
       ],
       choice: {
-        prompt: 'What should Halima test on?',
+        prompt: 'What should Yasmin test on?',
         options: [
           { text: 'Week 12: bookings kept out of the training data.', outcome: 'A fair test: the predictor has never seen them, just like tomorrow\'s real bookings.', best: true },
           { text: 'Any 50 bookings from the whole table.', outcome: 'Some of them would be in the training data, and those would score perfectly by looking themselves up.' },
-          { text: 'The training data: it\'s bigger.', outcome: 'That measures memory, not prediction. Chidi\'s 100% shows why.' },
+          { text: 'The training data: it\'s bigger.', outcome: 'That measures memory, not prediction. Cyrus\'s 100% shows why.' },
         ],
       },
     },
@@ -53,7 +53,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Chidi get 50 out of 50?',
+        prompt: 'Why did Cyrus get 50 out of 50?',
         options: [
           { text: 'The predictor is perfect', why: 'It was looking up answers it already had.' },
           { text: 'Each test patient was in the training data, so its nearest neighbour was itself' },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'folake',
         message: 'Why hide week 12 from the predictor? Use all the data!',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'Week 12 plays the part of tomorrow. If the predictor has seen it, the test tells us nothing about real new bookings.' },
           { text: 'You\'re right, use everything for both.', why: 'Then the score measures memory, not prediction.' },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Chidi\'s test was like a student marking their own exam with the answer sheet open. Where else does "testing on what you already know" give false confidence?',
+    prompt: 'Cyrus\'s test was like a student marking their own exam with the answer sheet open. Where else does "testing on what you already know" give false confidence?',
     starters: ['It\'s like...', 'The fair version is...'],
   },
   deepen: {

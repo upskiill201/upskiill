@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Space you didn\'t ask for',
-  summary: 'Kofi sets his page background to night blue, and there\'s a thin gap around the edge of the page he never added. His headings have space above them he never added either. Tey explains the browser\'s built-in margins.',
+  summary: 'Niko sets his page background to night blue, and there\'s a thin gap around the edge of the page he never added. His headings have space above them he never added either. Tey explains the browser\'s built-in margins.',
   minutes: 11,
   outcomes: ['Explain that browsers add default margins', 'Remove the body\'s default margin', 'Predict the gap between two stacked boxes'],
   learn: [
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Remove the mystery gap',
       caption: 'The header\'s background stops short of the edges. That\'s the body\'s default margin.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  header { background-color: #FF9600; color: #14213D; padding: 16px; }\n</style>\n<header><h1>Mensah Beats</h1></header>\n<p>Beats from Accra.</p>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; }\n  header { background-color: #FF9600; color: #14213D; padding: 16px; }\n</style>\n<header><h1>Mendes Beats</h1></header>\n<p>Beats from Denver.</p>\n',
       challenge: 'Add margin: 0; to the body rule. Now the header reaches the edges. (The p loses no space: it has its own margins.)',
     },
     {
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Where does the thin gap around Kofi\'s page come from?',
+        prompt: 'Where does the thin gap around Niko\'s page come from?',
         options: [
           { text: 'A bug in his CSS', why: 'The browser adds it before any CSS.' },
           { text: 'The phone screen', why: 'It\'s the body\'s margin.' },
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Remove the body\'s default margin',
-        starter: '<style>\n  body { background-color: #14213D; }\n</style>\n<header><h1>Mensah Beats</h1></header>\n',
-        solution: '<style>\n  body { background-color: #14213D; margin: 0; }\n</style>\n<header><h1>Mensah Beats</h1></header>\n',
+        starter: '<style>\n  body { background-color: #14213D; }\n</style>\n<header><h1>Mendes Beats</h1></header>\n',
+        solution: '<style>\n  body { background-color: #14213D; margin: 0; }\n</style>\n<header><h1>Mendes Beats</h1></header>\n',
         hint: 'Add margin: 0; to the body rule.',
         checks: [
           { message: 'No gap at the top', dom: { selector: 'body', style: 'margin-top', styleValue: '0px' } },

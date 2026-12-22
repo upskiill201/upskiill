@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Counting with value_counts',
-  summary: 'Folake wants a quick picture: which clinics are busiest, and how many people actually miss? One command counts every value in a column.',
+  summary: 'Freya wants a quick picture: which clinics are busiest, and how many people actually miss? One command counts every value in a column.',
   minutes: 10,
   outcomes: [
     'Count each value in a column with value_counts()',
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><code>df["clinic"].value_counts()</code> counts how many rows have each clinic, biggest first:</p><pre><code>Yaba            363\nIkeja           353\nSurulere        348\n...\nGumel           134</code></pre><p>On the label column it answers the most important question of the project:</p><pre><code>df["no_show"].value_counts()\n0    1961\n1     439</code></pre><p><strong>439 of 2,400 bookings were missed.</strong> Add <code>normalize=True</code> to get shares instead of counts: <code>0.817</code> came, <code>0.183</code> missed. That\'s the "about 1 in 5" Folake talks about. It also means a lazy guess of "everyone comes" would be right about 82% of the time. Remember that number.</p>',
+      html: '<p><code>df["clinic"].value_counts()</code> counts how many rows have each clinic, biggest first:</p><pre><code>York            363\nEssex           353\nStamford        348\n...\nDover           134</code></pre><p>On the label column it answers the most important question of the project:</p><pre><code>df["no_show"].value_counts()\n0    1961\n1     439</code></pre><p><strong>439 of 2,400 bookings were missed.</strong> Add <code>normalize=True</code> to get shares instead of counts: <code>0.817</code> came, <code>0.183</code> missed. That\'s the "about 1 in 5" Freya talks about. It also means a lazy guess of "everyone comes" would be right about 82% of the time. Remember that number.</p>',
     },
     {
       kind: 'tryIt',
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\ndf = pd.read_csv("appointments.csv")\nprint(df["clinic"].value_counts())\n',
         hint: 'print(df["clinic"].value_counts())',
         checks: [
-          { message: 'Show Yaba 363', outputIncludes: 'Yaba 363' },
-          { message: 'Show Gumel 134', outputIncludes: 'Gumel 134' },
+          { message: 'Show York 363', outputIncludes: 'York 363' },
+          { message: 'Show Dover 134', outputIncludes: 'Dover 134' },
         ],
       },
       {
@@ -73,14 +73,14 @@ const lesson: OriginalLesson = {
         pairs: [
           ['df["no_show"].sum()', '439'],
           ['len(df)', '2400'],
-          ['df["clinic"].value_counts().index[0]', 'Yaba'],
+          ['df["clinic"].value_counts().index[0]', 'York'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'folake',
         message: 'So 82% of patients come. Good news?',
-        prompt: "Halima's best reply?",
+        prompt: "Yasmin's best reply?",
         options: [
           { text: 'It means the model will be 82% accurate.', why: 'It means a lazy guess already is.' },
           { text: 'It means no-shows don\'t matter.', why: '439 empty chairs in 12 weeks matter.' },

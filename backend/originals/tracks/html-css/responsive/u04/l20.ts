@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Course 2 · Chapter 4 · Lesson 20 — Chapter Challenge: Mensah Beats v1.4, the beat grid and the gig table. */
+/** Course 2 · Chapter 4 · Lesson 20 — Chapter Challenge: Mendes Beats v1.4, the beat grid and the gig table. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: Mensah Beats v1.4',
-  summary: 'A record shop in Osu wants to feature local producers on a screen by their door, showing artists\' websites. They pick Mensah Beats. On a big screen, the cover wall has to look its best. Build v1.4 from memory.',
+  title: 'Chapter Challenge: Mendes Beats v1.4',
+  summary: 'A record shop in Baker wants to feature local producers on a screen by their door, showing artists\' websites. They pick Mendes Beats. On a big screen, the cover wall has to look its best. Build v1.4 from memory.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build a gallery that counts its own columns', 'Feature one item that spans cells', 'Use Grid for layout and a table for data'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'On the record shop screen',
       beats: [
-        { speaker: 'narrator', text: 'Four weeks to uni. A record shop in Osu puts Mensah Beats on the big screen by the door.' },
+        { speaker: 'narrator', text: 'Four weeks to uni. A record shop in Baker puts Mendes Beats on the big screen by the door.' },
         { speaker: 'narrator', text: 'Eight columns of covers on the wide screen. Rain on Zinc, the newest, big in the top-left corner. The gig table beside it.' },
         { speaker: 'efua', text: 'It looks like a real record shop wall. Inside a real record shop.' },
         { speaker: 'kofi', text: 'And on Grandma\'s phone, it\'s two columns. Same CSS.' },
@@ -32,13 +32,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: Mensah Beats v1.4.',
+    scenario: 'Chapter Challenge: Mendes Beats v1.4.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Step 1: the wall. .gallery becomes a grid that counts its columns, repeat(auto-fill, minmax(150px, 1fr)), with a 16px gap',
-        starter: '<style>\n\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Jollof Bounce cover"></section>\n',
-        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Jollof Bounce cover"></section>\n',
+        starter: '<style>\n\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Jelly Bounce cover"></section>\n',
+        solution: '<style>\n  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }\n</style>\n<section class="gallery"><img src="cover-1.png" alt="Rain on Zinc cover"><img src="cover-2.png" alt="Jelly Bounce cover"></section>\n',
         hint: 'display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px;',
         checks: [
           { message: 'A grid', dom: { selector: '.gallery', style: 'display', styleValue: 'grid' } },
@@ -84,8 +84,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Step 3: the gigs. Add the heading row to the table: th cells Date and Venue',
-        starter: '<table>\n  <caption>Upcoming gigs</caption>\n\n  <tr><td>18 Oct</td><td>Labadi Beach</td></tr>\n</table>\n',
-        solution: '<table>\n  <caption>Upcoming gigs</caption>\n  <tr><th>Date</th><th>Venue</th></tr>\n  <tr><td>18 Oct</td><td>Labadi Beach</td></tr>\n</table>\n',
+        starter: '<table>\n  <caption>Upcoming gigs</caption>\n\n  <tr><td>18 Oct</td><td>Lakeside Beach</td></tr>\n</table>\n',
+        solution: '<table>\n  <caption>Upcoming gigs</caption>\n  <tr><th>Date</th><th>Venue</th></tr>\n  <tr><td>18 Oct</td><td>Lakeside Beach</td></tr>\n</table>\n',
         hint: '<tr><th>Date</th><th>Venue</th></tr>',
         checks: [
           { message: 'Two headings', dom: { selector: 'th', count: 2 } },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the reason the newest beat is announced last by screen readers.',
         language: 'html',
-        lines: ['<section class="gallery">', '  <img src="cover-2.png" alt="Jollof Bounce cover">', '  <img class="feature" src="cover-1.png" alt="Rain on Zinc cover">'],
+        lines: ['<section class="gallery">', '  <img src="cover-2.png" alt="Jelly Bounce cover">', '  <img class="feature" src="cover-1.png" alt="Rain on Zinc cover">'],
         bug: 2,
         explanation: 'The newest beat is last in the HTML. Move it to the top of the gallery, not just on screen.',
       },
@@ -125,8 +125,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Final step: the page. .page gets display grid, columns 2fr 1fr and areas "head head" "beats gigs"',
-        starter: '<style>\n  header { grid-area: head; }\n  .gallery { grid-area: beats; }\n  .gigs { grid-area: gigs; }\n\n</style>\n<main class="page"><header>Mensah Beats</header><section class="gallery">Covers</section><section class="gigs">Gigs</section></main>\n',
-        solution: '<style>\n  header { grid-area: head; }\n  .gallery { grid-area: beats; }\n  .gigs { grid-area: gigs; }\n  .page { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n</style>\n<main class="page"><header>Mensah Beats</header><section class="gallery">Covers</section><section class="gigs">Gigs</section></main>\n',
+        starter: '<style>\n  header { grid-area: head; }\n  .gallery { grid-area: beats; }\n  .gigs { grid-area: gigs; }\n\n</style>\n<main class="page"><header>Mendes Beats</header><section class="gallery">Covers</section><section class="gigs">Gigs</section></main>\n',
+        solution: '<style>\n  header { grid-area: head; }\n  .gallery { grid-area: beats; }\n  .gigs { grid-area: gigs; }\n  .page { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }\n</style>\n<main class="page"><header>Mendes Beats</header><section class="gallery">Covers</section><section class="gigs">Gigs</section></main>\n',
         hint: '.page { display: grid; grid-template-columns: 2fr 1fr; grid-template-areas: "head head" "beats gigs"; }',
         checks: [
           { message: 'A grid', dom: { selector: '.page', style: 'display', styleValue: 'grid' } },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats was on the record shop screen? (e.g. v1.3)',
+        prompt: 'What version of Mendes Beats was on the record shop screen? (e.g. v1.3)',
         answers: ['v1.4', '1.4'],
         placeholder: 'A version',
       },

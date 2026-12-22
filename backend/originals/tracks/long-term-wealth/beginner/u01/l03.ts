@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       title: 'The team lunch',
       beats: [
         { speaker: 'emmanuel', text: 'Wealth is for people with rich parents. The rest of us just survive.' },
-        { speaker: 'folake', text: 'My father was a bus driver. I started saving 20% at 23. It\'s mostly patience, Emmanuel. Pass the chin chin.' },
+        { speaker: 'folake', text: 'My father was a bus driver. I started saving 20% at 23. It\'s mostly patience, Emmanuel. Pass the pretzels.' },
       ],
     },
     {
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Folake say built her wealth?',
+        prompt: 'What did Freya say built her wealth?',
         options: [
           { text: 'Rich parents', why: 'Her father was a bus driver.' },
           { text: 'Saving 20% from 23, and patience' },
@@ -122,7 +122,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Folake started at 23 and is now 45. How many years has she been saving?',
+        prompt: 'Freya started at 23 and is now 45. How many years has she been saving?',
         answers: ['22', 'twenty-two'],
         placeholder: 'A number',
       },
@@ -161,7 +161,7 @@ const lesson: OriginalLesson = {
     title: 'Habits beat headlines',
     summary: 'Stories about overnight millionaires get attention because they\'re rare. The common story, saving a part of every pay cheque for decades, is too boring to make headlines, and it\'s how most people who build wealth actually do it.',
   },
-  notes: 'Emmanuel and Folake per CAST (Motivate a Team / ML; Emmanuel always eating chin chin). Folake\'s backstory (father a bus driver, saving 20% from 23) is new detail.',
+  notes: 'Emmanuel and Freya per CAST (Motivate a Team / ML; Emmanuel always eating chin chin). Freya\'s backstory (father a bus driver, saving 20% from 23) is new detail.',
 };
 
 export default lesson;

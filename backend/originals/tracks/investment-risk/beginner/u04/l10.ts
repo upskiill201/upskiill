@@ -15,24 +15,24 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Vikram, quietly, no screenshots this time: "It\'s down 40%. What do I do?"' },
         { speaker: 'arjun', text: 'First, nothing in a panic. Then let\'s look at what you actually own.' },
-        { speaker: 'narrator', text: 'Midnight. Joel: "My neighbour\'s scheme stopped paying. The group is deleted. He put in ₹8 lakh. My aunt put in ₹3 lakh."' },
-        { speaker: 'joel', text: 'I almost put my ₹3 lakh in. I was one click away.' },
+        { speaker: 'narrator', text: 'Midnight. Joel: "My neighbour\'s scheme stopped paying. The group is deleted. He put in $8,000. My aunt put in $3,000."' },
+        { speaker: 'joel', text: 'I almost put my $3,000 in. I was one click away.' },
         { speaker: 'tey', text: 'That\'s Chapter 4: one stock vs many, layers of spreading, correlation, fees, funds, rebalancing. The last chapter is about the offers that skip all of this: too good to be true. First, Vikram.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Chapter 4 challenge: Vikram, 31. All ₹6,00,000 of his long-term savings in one tech stock, now down 40%. He also works for a tech company. No bonds, nothing outside India. He wants to "win it back fast" with options.',
+    scenario: 'Chapter 4 challenge: Vikram, 31. All $6,000 of his long-term savings in one tech stock, now down 40%. He also works for a tech company. No bonds, nothing outside India. He wants to "win it back fast" with options.',
     items: [
       {
         kind: 'typeAnswer',
-        prompt: '₹6,00,000 down 40%. What\'s it worth now?',
-        answers: ['360000', '3,60,000', '360,000', '₹3,60,000'],
+        prompt: '$6,000 down 40%. What\'s it worth now?',
+        answers: ['3600', '3,600', '$3,600'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'What gain does ₹3,60,000 need to get back to ₹6,00,000? (Roughly.)',
+        prompt: 'What gain does $3,600 need to get back to $6,000? (Roughly.)',
         options: [
           { text: '40%', why: 'A 40% loss needs about 67% to recover.' },
           { text: '20%', why: 'Much more than that.' },
@@ -109,13 +109,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Joel\'s neighbour lost ₹8 lakh and his aunt ₹3 lakh. Total, in lakh?',
-        answers: ['11', '11 lakh', 'eleven', '1100000', '11,00,000'],
+        prompt: 'Joel\'s neighbour lost $8,000 and his aunt $3,000. Total, in dollars?',
+        answers: ['11000', '11,000'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'What saved Joel\'s ₹3 lakh?',
+        prompt: 'What saved Joel\'s $3,000?',
         options: [
           { text: 'Luck alone', why: 'His pause and checks did.' },
           { text: 'Pausing and checking before clicking' },

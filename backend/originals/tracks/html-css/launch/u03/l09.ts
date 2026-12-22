@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Make the text bigger',
       caption: 'Change body\'s font-size to 2rem, as if Grandma had big text on. The first card overflows; the second grows.',
-      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; font-size: 1rem; }\n  .gig-card { background-color: #1F2E52; border-radius: 12px; padding: 12px; margin-bottom: 12px; max-width: 300px; }\n  .fixed { height: 90px; }\n  .grows { min-height: 90px; }\n</style>\n<article class="gig-card fixed"><h3>End-of-year show</h3><p>Sat 20 Dec, Accra</p></article>\n<article class="gig-card grows"><h3>End-of-year show</h3><p>Sat 20 Dec, Accra</p></article>\n',
+      code: '<style>\n  body { background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; font-size: 1rem; }\n  .gig-card { background-color: #1F2E52; border-radius: 12px; padding: 12px; margin-bottom: 12px; max-width: 300px; }\n  .fixed { height: 90px; }\n  .grows { min-height: 90px; }\n</style>\n<article class="gig-card fixed"><h3>End-of-year show</h3><p>Sat 20 Dec, Denver</p></article>\n<article class="gig-card grows"><h3>End-of-year show</h3><p>Sat 20 Dec, Denver</p></article>\n',
       challenge: 'Set body font-size to 2rem and compare the two cards.',
     },
     {
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Let the card grow: replace height: 120px with min-height: 120px',
-        starter: '<style>\n  .gig-card { height: 120px; padding: 12px; }\n</style>\n<article class="gig-card"><h3>End-of-year show</h3><p>Sat 20 Dec, Accra</p></article>\n',
-        solution: '<style>\n  .gig-card { min-height: 120px; padding: 12px; }\n</style>\n<article class="gig-card"><h3>End-of-year show</h3><p>Sat 20 Dec, Accra</p></article>\n',
+        starter: '<style>\n  .gig-card { height: 120px; padding: 12px; }\n</style>\n<article class="gig-card"><h3>End-of-year show</h3><p>Sat 20 Dec, Denver</p></article>\n',
+        solution: '<style>\n  .gig-card { min-height: 120px; padding: 12px; }\n</style>\n<article class="gig-card"><h3>End-of-year show</h3><p>Sat 20 Dec, Denver</p></article>\n',
         hint: 'Change height to min-height.',
         checks: [
           { message: 'At least 120px', dom: { selector: '.gig-card', style: 'min-height', styleValue: '120px' } },

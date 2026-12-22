@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Course 2 · Chapter 1 · Lesson 20 — Chapter Challenge: Mensah Beats v1.1, beat cards with room to breathe. */
+/** Course 2 · Chapter 1 · Lesson 20 — Chapter Challenge: Mendes Beats v1.1, beat cards with room to breathe. */
 const lesson: OriginalLesson = {
   key: 'l20',
-  title: 'Chapter Challenge: Mensah Beats v1.1',
-  summary: 'The organiser wants to feature Kofi\'s beats on the next Sound Up Saturdays poster. "Send me the page with the cards," she says. Build v1.1 from memory, then upload it.',
+  title: 'Chapter Challenge: Mendes Beats v1.1',
+  summary: 'The organiser wants to feature Niko\'s beats on the next Sound Up Saturdays poster. "Send me the page with the cards," she says. Build v1.1 from memory, then upload it.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build a centred column of roomy beat cards', 'Make buttons thumbs can hit', 'Keep every box inside a phone screen'],
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'Room to breathe',
       beats: [
         { speaker: 'narrator', text: 'Saturday. Seven weeks to uni. The organiser: "I\'m putting three of your beats on the next poster. Send me the page with the cards."' },
-        { speaker: 'kofi', text: 'Centred column. Six cards, 16px of room inside, a gap between each. Play buttons Ama can actually hit.' },
+        { speaker: 'kofi', text: 'Centred column. Six cards, 16px of room inside, a gap between each. Play buttons Zoe can actually hit.' },
         { speaker: 'ama', text: 'I pressed Play. It played.' },
         { speaker: 'efua', text: 'The cards look like they belong on a real music site.' },
         { speaker: 'tey', text: 'Let\'s build v1.1 one more time, from memory. Next chapter: making every card match with one line.' },
@@ -31,13 +31,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: Mensah Beats v1.1.',
+    scenario: 'Chapter Challenge: Mendes Beats v1.1.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Step 1: the base. Every element border-box, and no margin on the body',
-        starter: '<style>\n\n</style>\n<main><article><h2>Sunrise in Osu</h2></article></main>\n',
-        solution: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; }\n</style>\n<main><article><h2>Sunrise in Osu</h2></article></main>\n',
+        starter: '<style>\n\n</style>\n<main><article><h2>Sunrise in Rio</h2></article></main>\n',
+        solution: '<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; }\n</style>\n<main><article><h2>Sunrise in Rio</h2></article></main>\n',
         hint: '* { box-sizing: border-box; } and body { margin: 0; }',
         checks: [
           { message: 'Border-box everywhere', dom: { selector: 'article', style: 'box-sizing', styleValue: 'border-box' } },
@@ -47,8 +47,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Step 2: the column. main gets max-width 640px, margin 0 auto and padding 16px',
-        starter: '<style>\n\n</style>\n<main><article><h2>Sunrise in Osu</h2></article></main>\n',
-        solution: '<style>\n  main { max-width: 640px; margin: 0 auto; padding: 16px; }\n</style>\n<main><article><h2>Sunrise in Osu</h2></article></main>\n',
+        starter: '<style>\n\n</style>\n<main><article><h2>Sunrise in Rio</h2></article></main>\n',
+        solution: '<style>\n  main { max-width: 640px; margin: 0 auto; padding: 16px; }\n</style>\n<main><article><h2>Sunrise in Rio</h2></article></main>\n',
         hint: 'main { max-width: 640px; margin: 0 auto; padding: 16px; }',
         checks: [
           { message: 'Up to 640px', dom: { selector: 'main', style: 'max-width', styleValue: '640px' } },
@@ -70,8 +70,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Step 3: the cards. 16px padding, 2px solid #FF9600 border, 12px rounded corners, 16px gap below',
-        starter: '<style>\n\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
-        solution: '<style>\n  article { padding: 16px; border: 2px solid #FF9600; border-radius: 12px; margin-bottom: 16px; }\n</style>\n<article><h2>Sunrise in Osu</h2></article>\n<article><h2>Jollof Bounce</h2></article>\n',
+        starter: '<style>\n\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
+        solution: '<style>\n  article { padding: 16px; border: 2px solid #FF9600; border-radius: 12px; margin-bottom: 16px; }\n</style>\n<article><h2>Sunrise in Rio</h2></article>\n<article><h2>Jelly Bounce</h2></article>\n',
         hint: 'One article rule with padding, border, border-radius and margin-bottom.',
         checks: [
           { message: 'Room inside', dom: { selector: 'article', style: 'padding-top', styleValue: '16px' } },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Tap the line that breaks the layout on Ama\'s phone.',
+        prompt: 'Tap the line that breaks the layout on Zoe\'s phone.',
         language: 'css',
         lines: ['img { width: 700px; }', 'article { padding: 16px; }', 'main { max-width: 640px; margin: 0 auto; }'],
         bug: 0,
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What version of Mensah Beats has the beat cards? (e.g. v1.0)',
+        prompt: 'What version of Mendes Beats has the beat cards? (e.g. v1.0)',
         answers: ['v1.1', '1.1'],
         placeholder: 'A version',
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Draw the page with words',
-  summary: 'Efua sketches the laptop version of the whole page: header across the top, beats on the left, gigs on the right, footer along the bottom. Tey shows Kofi how to type that sketch straight into CSS.',
+  summary: 'Emma sketches the laptop version of the whole page: header across the top, beats on the left, gigs on the right, footer along the bottom. Tey shows Niko how to type that sketch straight into CSS.',
   minutes: 11,
   outcomes: ['Name areas with grid-area', 'Lay out a page with grid-template-areas', 'Rearrange a page by editing the area map'],
   learn: [
@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
           replies: ['So it\'s like a little map?'],
         },
         {
-          tey: 'Exactly. "head head" / "beats gigs" / "foot foot", with grid-template-columns: 2fr 1fr. Read it from top to bottom and you can see Efua\'s sketch.',
+          tey: 'Exactly. "head head" / "beats gigs" / "foot foot", with grid-template-columns: 2fr 1fr. Read it from top to bottom and you can see Emma\'s sketch.',
           replies: ['Can I change it easily?'],
         },
         {
@@ -30,9 +30,9 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'Efua\'s sketch, in CSS',
+      title: 'Emma\'s sketch, in CSS',
       caption: 'The area map reads like the sketch. Each section is placed by its name.',
-      code: '<style>\n  body {\n    background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0;\n    display: grid;\n    grid-template-columns: 2fr 1fr;\n    grid-template-areas:\n      "head head"\n      "beats gigs"\n      "foot foot";\n    gap: 16px;\n    padding: 16px;\n  }\n  header, section, footer { background-color: #1F2E52; border-radius: 12px; padding: 16px; }\n  header { grid-area: head; }\n  .beats { grid-area: beats; }\n  .gigs { grid-area: gigs; }\n  footer { grid-area: foot; }\n</style>\n<header>Mensah Beats</header>\n<section class="beats">Beats</section>\n<section class="gigs">Gigs</section>\n<footer>Mensah Beats v1.4</footer>\n',
+      code: '<style>\n  body {\n    background-color: #14213D; color: #FFF6E5; font-family: Verdana, sans-serif; margin: 0;\n    display: grid;\n    grid-template-columns: 2fr 1fr;\n    grid-template-areas:\n      "head head"\n      "beats gigs"\n      "foot foot";\n    gap: 16px;\n    padding: 16px;\n  }\n  header, section, footer { background-color: #1F2E52; border-radius: 12px; padding: 16px; }\n  header { grid-area: head; }\n  .beats { grid-area: beats; }\n  .gigs { grid-area: gigs; }\n  footer { grid-area: foot; }\n</style>\n<header>Mendes Beats</header>\n<section class="beats">Beats</section>\n<section class="gigs">Gigs</section>\n<footer>Mendes Beats v1.4</footer>\n',
       challenge: 'Change "beats gigs" to "gigs beats". The two sections swap sides.',
     },
     {
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Efua\'s page sketch.',
+    scenario: 'Emma\'s page sketch.',
     items: [
       {
         kind: 'mcq',
@@ -57,8 +57,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Name the beats section: .beats gets grid-area beats',
-        starter: '<style>\n  .page { display: grid; grid-template-areas: "head head" "beats gigs"; }\n  header { grid-area: head; }\n\n</style>\n<section class="page"><header>Mensah Beats</header><section class="beats">Beats</section></section>\n',
-        solution: '<style>\n  .page { display: grid; grid-template-areas: "head head" "beats gigs"; }\n  header { grid-area: head; }\n  .beats { grid-area: beats; }\n</style>\n<section class="page"><header>Mensah Beats</header><section class="beats">Beats</section></section>\n',
+        starter: '<style>\n  .page { display: grid; grid-template-areas: "head head" "beats gigs"; }\n  header { grid-area: head; }\n\n</style>\n<section class="page"><header>Mendes Beats</header><section class="beats">Beats</section></section>\n',
+        solution: '<style>\n  .page { display: grid; grid-template-areas: "head head" "beats gigs"; }\n  header { grid-area: head; }\n  .beats { grid-area: beats; }\n</style>\n<section class="page"><header>Mendes Beats</header><section class="beats">Beats</section></section>\n',
         hint: '.beats { grid-area: beats; }',
         checks: [
           { message: 'Beats has its area', dom: { selector: '.beats', style: 'grid-area', styleValue: 'beats' } },
