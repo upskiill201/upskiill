@@ -19,6 +19,8 @@ import { HOME } from '~/lib/nav';
 import { raceOf, ranksLastTime, rememberRanks } from '~/lib/league';
 import { useWornBy } from '~/lib/shop';
 import { play } from '~/lib/sounds';
+import { calm, lively } from '~/theme/motion';
+import { shadow } from '~/theme/shadow';
 import { color } from '~/theme/tokens';
 import { useTabSpace } from '~/components/TabBar';
 
@@ -43,6 +45,10 @@ export default function Leagues() {
   useEffect(() => {
     board.current = data;
   }, [data]);
+  // Asked again every time you come to look.
+  useEffect(() => {
+    if (focused) void mutate();
+  }, [focused, mutate]);
   const week = data?.weekStart;
   useEffect(() => {
     if (!focused || !week) return;
@@ -66,7 +72,7 @@ export default function Leagues() {
       <Animated.FlatList
         data={rows}
         keyExtractor={(r) => r.userId}
-        itemLayoutAnimation={reduce ? undefined : LinearTransition.springify().damping(18)}
+        itemLayoutAnimation={reduce ? undefined : calm(LinearTransition)}
         onViewableItemsChanged={onViewable}
         viewabilityConfig={VIEWABLE}
         showsVerticalScrollIndicator={false}
@@ -105,7 +111,7 @@ function Head({ board, failed, busy, onRetry }: { board: LeagueBoard | undefined
   return (
     <>
       <Scene height={232}>
-        <Animated.View key={tier} entering={ZoomIn.springify().damping(11).stiffness(150)} style={styles.trophy}>
+        <Animated.View key={tier} entering={lively(ZoomIn)} style={styles.trophy}>
           {board && (
             <Living size={170}>
               <Trophy tier={tier} size={170} />
@@ -270,5 +276,5 @@ const styles = StyleSheet.create({
   side: { paddingHorizontal: 12 },
   zone: { height: 34, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12 },
   rule: { flex: 1, height: 2, borderRadius: 1, opacity: 0.25 },
-  pinned: { position: 'absolute', left: 12, right: 12, bottom: 10, borderRadius: 22, shadowColor: color.ink, shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 4 } },
+  pinned: { position: 'absolute', left: 12, right: 12, bottom: 10, borderRadius: 22, ...shadow(color.ink, 0.16, 14, 4) },
 });

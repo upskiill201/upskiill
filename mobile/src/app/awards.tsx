@@ -1,8 +1,9 @@
 /** Every award: the best ones on the podium, the closest one, and the whole collection. */
 import { useState } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Tap } from '~/components/Tap';
 import { AwardSheet } from '~/components/awards/AwardSheet';
 import { Medal } from '~/components/awards/Medal';
 import { BackButton } from '~/components/BackButton';
@@ -16,8 +17,6 @@ import { page } from '~/components/Scene';
 import { Skeleton } from '~/components/Skeleton';
 import { Txt } from '~/components/Txt';
 import { bestWon, closest, countOf, progressLine, useAwards, type Award } from '~/lib/awards';
-import { haptic } from '~/lib/haptics';
-import { play } from '~/lib/sounds';
 import { color, mix } from '~/theme/tokens';
 
 const ROOM = mix(color.indigo, 74, color.ink);
@@ -30,8 +29,6 @@ export default function Awards() {
   const { won, total } = countOf(awards ?? []);
   const near = awards ? closest(awards) : null;
   const show = (a: Award) => {
-    haptic.tap();
-    play('next');
     setOpen(a);
   };
   return (
@@ -120,7 +117,7 @@ function Top({ awards }: { awards: Award[] | undefined }) {
 function Nearly({ award, onPress }: { award: Award; onPress: () => void }) {
   if (!award.next) return null;
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`Closest to winning: ${award.next.name}. ${progressLine(award)}`} onPress={onPress} style={styles.nearly}>
+    <Tap sound="next" accessibilityRole="button" accessibilityLabel={`Closest to winning: ${award.next.name}. ${progressLine(award)}`} onPress={onPress} style={styles.nearly}>
       <Medal award={award} level={award.next.level} size={84} />
       <View style={styles.flex}>
         <Txt size={13.5} weight="heavy" color={color.textSecondary}>
@@ -136,7 +133,7 @@ function Nearly({ award, onPress }: { award: Award; onPress: () => void }) {
           {progressLine(award)}
         </Txt>
       </View>
-    </Pressable>
+    </Tap>
   );
 }
 
@@ -145,7 +142,8 @@ function Family({ award, onPress }: { award: Award; onPress: () => void }) {
   const held = award.won > 0;
   const name = held ? award.tiers[award.won - 1].name : (award.next?.name ?? award.title);
   return (
-    <Pressable
+    <Tap
+      sound="next"
       accessibilityRole="button"
       accessibilityLabel={`${name}. ${held ? `Level ${award.won} of ${award.tiers.length}.` : 'Not won yet.'} ${progressLine(award) ?? ''}`}
       onPress={onPress}
@@ -172,7 +170,7 @@ function Family({ award, onPress }: { award: Award; onPress: () => void }) {
       <Txt size={13.5} weight="bold" center leading={1.3} color={color.textSecondary} maxFontSizeMultiplier={1.2}>
         {award.next ? (progressLine(award) ?? award.next.description) : award.tiers.length > 1 ? 'Every level won' : 'Won'}
       </Txt>
-    </Pressable>
+    </Tap>
   );
 }
 

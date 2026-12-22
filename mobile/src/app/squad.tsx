@@ -1,7 +1,7 @@
 /** The squad's camp: one chest, filled by everyone's lessons, every week. */
 import { router , useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { Art } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
 import { Bar } from '~/components/Bar';
@@ -35,7 +35,7 @@ export default function SquadPage() {
   const { data, error, isValidating, mutate } = useSquad();
   const s = data?.squad;
   return (
-    <View style={page.root}>
+    <KeyboardAvoidingView behavior="padding" enabled={Platform.OS === 'android'} style={page.root}>
       <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <Scene height={214} time={campSky()}>
           <View style={styles.camp}>
@@ -65,7 +65,7 @@ export default function SquadPage() {
         </View>
       </ScrollView>
       <BackButton />
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

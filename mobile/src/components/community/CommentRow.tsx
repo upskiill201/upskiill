@@ -1,5 +1,6 @@
 /** One answer, and what people said back to it. */
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Tap } from '~/components/Tap';
 import { Clap } from '~/components/friends/Bits';
 import { Glyph } from '~/components/Glyph';
 import { Txt } from '~/components/Txt';
@@ -14,19 +15,19 @@ export function CommentRow({ comment: c, hidden, onReply, onMore }: { comment: C
     <View style={inner ? styles.inner : styles.outer}>
       <View style={styles.head}>
         <Byline author={c.author} when={c.createdAt} size={inner ? 34 : 42} />
-        <Pressable accessibilityRole="button" accessibilityLabel={`More about ${c.author.fullName}'s answer`} hitSlop={8} onPress={() => onMore(c)} style={styles.dots}>
+        <Tap accessibilityRole="button" accessibilityLabel={`More about ${c.author.fullName}'s answer`} hitSlop={8} onPress={() => onMore(c)} style={styles.dots}>
           <Glyph name="more" size={20} color={color.textMuted} />
-        </Pressable>
+        </Tap>
       </View>
       <Words text={c.contentText} size={16} />
       <View style={styles.foot}>
         <Clap kind="like" on={c.likedByMe} count={c.likeCount} about={`${c.author.fullName}'s answer`} send={likeComment(c.id)} />
         {onReply && (
-          <Pressable accessibilityRole="button" accessibilityLabel={`Reply to ${c.author.fullName}`} onPress={() => onReply(c)} style={styles.reply}>
+          <Tap accessibilityRole="button" accessibilityLabel={`Reply to ${c.author.fullName}`} onPress={() => onReply(c)} style={styles.reply}>
             <Txt size={15} weight="heavy" color={color.textSecondary} maxFontSizeMultiplier={1.15}>
               Reply
             </Txt>
-          </Pressable>
+          </Tap>
         )}
       </View>
       {c.replies

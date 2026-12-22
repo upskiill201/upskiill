@@ -28,6 +28,7 @@ import { useMe } from '~/lib/queries';
 import { play } from '~/lib/sounds';
 import { say } from '~/lib/voice';
 import type { Duel, DuelQuestion, Person } from '~/shared/network-types';
+import { wild } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 export default function DuelPage() {
@@ -69,7 +70,7 @@ export default function DuelPage() {
 function Side({ who, score, won, order }: { who: Person; /** Left out before the duel. */ score?: number | null; won: boolean; order: number }) {
   const reduce = useReducedMotion();
   return (
-    <Animated.View entering={reduce ? undefined : ZoomIn.delay(120 + order * 160).springify().damping(13)} style={styles.side}>
+    <Animated.View entering={reduce ? undefined : wild(ZoomIn.delay(120 + order * 160))} style={styles.side}>
       <View style={[styles.frame, won && styles.gold]}>
         <Face userId={who.id} url={who.avatar} size={104} />
       </View>
@@ -114,7 +115,7 @@ function Ready({ duel: d, onStart }: { duel: Duel; onStart: () => void }) {
   return (
     <Stage
       tone={color.purple}
-      says={{ line: `The same ${d.total} questions for you both. Take your time!`, pose: 'pointing' }}
+      says={{ line: `The same ${d.total} questions for you both. Take your time!`, act: 'point' }}
       footer={
         <View>
           <Button kind="inverted" tone={color.purple} label="Start" onPress={onStart} />
@@ -204,11 +205,11 @@ const Prompt = ({ q }: { q: DuelQuestion }) => (
 );
 
 const LOOK = {
-  won: { tone: color.amber, pose: 'cheering', sound: 'duelWin' },
-  tied: { tone: color.purple, pose: 'cheering', sound: 'duelTie' },
-  lost: { tone: color.indigo, pose: 'waving', sound: 'duelLose' },
-  waiting: { tone: color.purple, pose: 'pointing', sound: 'sent' },
-  over: { tone: color.textSecondary, pose: 'waving', sound: 'weekDone' },
+  won: { tone: color.amber, act: 'yes', sound: 'duelWin' },
+  tied: { tone: color.purple, act: 'yes', sound: 'duelTie' },
+  lost: { tone: color.indigo, act: 'nice', sound: 'duelLose' },
+  waiting: { tone: color.purple, act: 'scheme', sound: 'sent' },
+  over: { tone: color.textSecondary, act: 'sleep', sound: 'weekDone' },
 } as const;
 
 /** Results already cheered, so coming back from the answers stays quiet. */
@@ -217,7 +218,7 @@ const told = new Set<string>();
 function Result({ duel: d, onAnswers }: { duel: Duel; onAnswers: () => void }) {
   const end = duelEnd(d);
   const name = first(d.opponent.name);
-  const { tone, pose, sound } = LOOK[end];
+  const { tone, act, sound } = LOOK[end];
   useMusic(end === 'over' ? null : 'glow');
   const [spoken] = useState(() => say.duel(end, name));
   const [again, setAgain] = useState(false);
@@ -232,7 +233,7 @@ function Result({ duel: d, onAnswers }: { duel: Duel; onAnswers: () => void }) {
     <View style={styles.page}>
       <Stage
         tone={tone}
-        says={{ line: spoken, pose }}
+        says={{ line: spoken, act }}
         footer={
           end === 'waiting' ? (
             <Button kind="inverted" tone={tone} label="Done" onPress={() => router.back()} />
@@ -269,7 +270,7 @@ function Answers({ duel: d, onClose }: { duel: Duel; onClose: () => void }) {
         <Txt size={26} weight="display" center leading={1.5} accessibilityRole="header">
           The answers
         </Txt>
-        {d.questions.every((q) => q.mine === q.correct) && <TeySays pose="cheering" lineKey="all" line="Every single one right. Show-off!" />}
+        {d.questions.every((q) => q.mine === q.correct) && <TeySays act="nice" lineKey="all" line="Every single one right. Show-off!" />}
         {d.questions.map((q, i) => (
           <View key={q.id} style={[styles.one, i > 0 && styles.line]}>
             <Prompt q={q} />

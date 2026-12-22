@@ -26,6 +26,7 @@ import { useTry } from '~/lib/network';
 import { useProStatus } from '~/lib/pro';
 import { play } from '~/lib/sounds';
 import type { AmbassadorFriend, AmbassadorMe } from '~/shared/ambassador-types';
+import { lively } from '~/theme/motion';
 import { color, mix, shade, tint } from '~/theme/tokens';
 
 const ROOM = mix(color.purple, 74, color.ink);
@@ -119,7 +120,7 @@ function Seats({ me }: { me: AmbassadorMe }) {
         {Array.from({ length: total }, (_, i) => {
           const f = counted[i] as AmbassadorFriend | undefined;
           return (
-            <Animated.View key={f?.id ?? i} entering={ZoomIn.delay(160 + i * 90).springify().damping(10)} style={[styles.seat, { width: size, height: size, borderRadius: size / 2 }, f ? styles.taken : styles.free, f?.state === 'AT_RISK' && styles.slipping]}>
+            <Animated.View key={f?.id ?? i} entering={lively(ZoomIn.delay(160 + i * 90))} style={[styles.seat, { width: size, height: size, borderRadius: size / 2 }, f ? styles.taken : styles.free, f?.state === 'AT_RISK' && styles.slipping]}>
               {f ? <Face userId={f.id} url={f.avatarUrl} size={size - 8} /> : <Glyph name="plus" size={size * 0.4} strokeWidth={3.4} color={color.onColorSoft} />}
             </Animated.View>
           );

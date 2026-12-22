@@ -16,15 +16,19 @@
     "expo-image-manipulator": "~58.0.16",
     "expo-image-picker": "~58.0.10",
     "expo-linking": "~58.0.17",
+    "expo-notifications": "~58.1.12",
     "expo-router": "~58.1.0",
+    "expo-sharing": "~58.0.24",
     "expo-splash-screen": "~58.0.15",
     "expo-sqlite": "~58.0.19",
     "expo-status-bar": "~58.0.6",
+    "expo-updates": "~58.0.24",
     "expo-video": "~58.0.14",
     "expo-web-browser": "~58.1.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.2",
+    "react-native-audio-api": "^1.0.2",
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",
@@ -47,6 +51,7 @@
   "scripts": {
     "start": "expo start",
     "ios": "expo start --ios",
+    "android": "expo start --android",
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
@@ -73,5 +78,8 @@
     "setupFiles": [
       "<rootDir>/jest.setup.js"
     ]
+  },
+  "react-native-audio-api": {
+    "enableFFmpeg": false
   }
 }

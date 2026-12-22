@@ -9,10 +9,11 @@ import Svg, { Circle, Defs, Ellipse, LinearGradient, Path, RadialGradient, Stop 
 import { Art, type ArtName } from '~/components/Art';
 import { GOLD, type Stuff } from '~/components/prize/kit';
 import { Living } from '~/components/prize/Living';
-import { Tey, type TeyPose } from '~/components/Tey';
+import { Tey, type Act } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
 import { haptic } from '~/lib/haptics';
-import { play } from '~/lib/sounds';
+import { play, playCount } from '~/lib/sounds';
+import { LIVELY, WILD, CALM } from '~/theme/motion';
 import { color, font, mix, shade, tint } from '~/theme/tokens';
 
 /** The smallest phones: everything a size down. */
@@ -57,8 +58,11 @@ export function useCountUp(to: number, wait = 0, ms = 750): number {
     const tick = setInterval(() => {
       const p = Math.min(1, Math.max(0, (Date.now() - t0) / ms));
       setN(Math.round(to * (1 - (1 - p) ** 3)));
-      if (p > 0 && p < 0.9 && beat++ % 2 === 0) play('count');
-      if (p === 1) clearInterval(tick);
+      if (p > 0 && p < 0.9 && beat++ % 2 === 0) playCount(beat, ms / 40);
+      if (p === 1) {
+        clearInterval(tick);
+        play('countDone');
+      }
     }, 40);
     return () => clearInterval(tick);
   }, [to, wait, ms, reduce]);
@@ -138,9 +142,9 @@ export function ScoreRing({ art, value, sign = '', label, s, full = 1, order = 0
   const thump = useSharedValue(1);
   useEffect(() => {
     if (!reduce) {
-      pop.set(withDelay(wait - 120, withSpring(1, { damping: 11, stiffness: 190 })));
+      pop.set(withDelay(wait - 120, withSpring(1, LIVELY)));
       fill.set(withDelay(wait, withTiming(full, { duration: 850, easing: Easing.out(Easing.cubic) })));
-      thump.set(withDelay(wait + 740, withSequence(withTiming(1.22, { duration: 90 }), withSpring(1, { damping: 8, stiffness: 240 }))));
+      thump.set(withDelay(wait + 740, withSequence(withTiming(1.22, { duration: 90 }), withSpring(1, WILD))));
     }
     const a = setTimeout(() => play('stat'), wait);
     const b = setTimeout(() => haptic.tap(), wait + 740);
@@ -187,7 +191,7 @@ export function Title({ children, size = 40, tone }: { children: string; size?: 
 const LETTER_MS = 22;
 
 /** Tey says it, letter by letter. Beside him, or over his head when he is the one on the podium. */
-export function TeyLine({ line, pose = 'waving', over = false, wait = 500 }: { line: string; pose?: TeyPose; over?: boolean; wait?: number }) {
+export function TeyLine({ line, act = 'hey', over = false, wait = 500 }: { line: string; act?: Act; over?: boolean; wait?: number }) {
   const reduce = useReducedMotion();
   const [typed, setTyped] = useState({ line, n: 0 });
   useEffect(() => {
@@ -203,7 +207,7 @@ export function TeyLine({ line, pose = 'waving', over = false, wait = 500 }: { l
   const n = reduce ? line.length : typed.line === line ? typed.n : 0;
   const t = useSharedValue(reduce ? 1 : 0);
   useEffect(() => {
-    if (!reduce) t.set(withDelay(Math.max(0, wait - 260), withSpring(1, { damping: 13, stiffness: 190 })));
+    if (!reduce) t.set(withDelay(Math.max(0, wait - 260), withSpring(1, CALM)));
   }, [reduce, t, wait]);
   const come = useAnimatedStyle(() => ({ opacity: Math.min(1, t.get() * 2), transform: [{ scale: 0.88 + t.get() * 0.12 }] }));
   const bubble = (
@@ -221,7 +225,7 @@ export function TeyLine({ line, pose = 'waving', over = false, wait = 500 }: { l
   );
   return (
     <Animated.View style={[over ? styles.over : styles.row, come]} accessible accessibilityLabel={`Tey says: ${line}`} accessibilityLiveRegion="polite">
-      {!over && <Tey pose={pose} size={70} still={reduce} />}
+      {!over && <Tey act={act} size={78} says={line} wait={wait} />}
       {bubble}
     </Animated.View>
   );

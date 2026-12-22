@@ -12,7 +12,10 @@ import { NODE_H, NODE_W } from '@/lib/path/journey';
 import type { PathNode } from '@/lib/path/model';
 import { haptic } from '~/lib/haptics';
 import { play } from '~/lib/sounds';
-import { color, shade, tint } from '~/theme/tokens';
+import { useStill } from '~/lib/still';
+import { SWIPE_MS, touch } from '~/lib/touch';
+import { WILD, LIVELY } from '~/theme/motion';
+import { alpha, color, shade, tint } from '~/theme/tokens';
 import { NodeIcon, type NodeIconName } from './map/NodeIcon';
 import { Txt } from './Txt';
 
@@ -83,12 +86,28 @@ function Ring({ tone, part }: { tone: string; part: number }) {
   );
 }
 
+/** Light breathing out from under the next lesson, so the eye lands there first. */
+function Halo({ tone }: { tone: string }) {
+  const still = useStill();
+  const t = useSharedValue(0);
+  useEffect(() => {
+    t.set(still ? withTiming(0) : withRepeat(withTiming(1, { duration: 1700, easing: Easing.out(Easing.quad) }), -1));
+  }, [still, t]);
+  const near = useAnimatedStyle(() => ({ opacity: 0.34 * (1 - t.get()), transform: [{ scale: 1 + t.get() * 0.5 }] }));
+  return (
+    <>
+      <View style={[styles.halo, { backgroundColor: alpha(tone, 0.16) }]} />
+      <Animated.View style={[styles.halo, { backgroundColor: tone }, near]} />
+    </>
+  );
+}
+
 function StartFlag({ tone, label }: { tone: string; label: string }) {
-  const reduce = useReducedMotion();
+  const still = useStill();
   const y = useSharedValue(0);
   useEffect(() => {
-    if (!reduce) y.set(withDelay(300, withRepeat(withTiming(-6, { duration: 760, easing: Easing.inOut(Easing.quad) }), -1, true)));
-  }, [reduce, y]);
+    y.set(still ? withTiming(0) : withDelay(300, withRepeat(withTiming(-6, { duration: 760, easing: Easing.inOut(Easing.quad) }), -1, true)));
+  }, [still, y]);
   const bob = useAnimatedStyle(() => ({ transform: [{ translateY: y.get() }] }));
   return (
     <Animated.View pointerEvents="none" style={[styles.flagWrap, bob]}>
@@ -165,19 +184,19 @@ export const PathNodeButton = memo(function PathNodeButton({ node, tone, part = 
     if (!unlocking || reduce) return;
     const at = unlocking.at;
     if (unlocking.role === 'from') {
-      pop.set(withDelay(at, withSequence(withTiming(1.14, { duration: 160 }), withSpring(1, { damping: 7, stiffness: 260 }))));
+      pop.set(withDelay(at, withSequence(withTiming(1.14, { duration: 160 }), withSpring(1, WILD))));
       return;
     }
     // Shown locked first, then it breaks open.
     grey.set(1);
     extras.set(0);
     const t = setTimeout(() => {
-      play('ignite');
+      play('run2');
       haptic.success();
     }, at + 420);
     shake.set(withDelay(at, withSequence(withTiming(-1, { duration: 70 }), withRepeat(withTiming(1, { duration: 70 }), 5, true), withTiming(0, { duration: 70 }))));
     grey.set(withDelay(at + 420, withTiming(0, { duration: 260 })));
-    pop.set(withDelay(at + 380, withSequence(withTiming(0.8, { duration: 90 }), withTiming(1.28, { duration: 170, easing: Easing.out(Easing.quad) }), withSpring(1, { damping: 6, stiffness: 200, mass: 0.8 }))));
+    pop.set(withDelay(at + 380, withSequence(withTiming(0.8, { duration: 90 }), withTiming(1.28, { duration: 170, easing: Easing.out(Easing.quad) }), withSpring(1, WILD))));
     extras.set(withDelay(at + 700, withTiming(1, { duration: 300 })));
     return () => clearTimeout(t);
   }, [unlocking, reduce, pop, shake, grey, extras]);
@@ -191,6 +210,7 @@ export const PathNodeButton = memo(function PathNodeButton({ node, tone, part = 
     <View style={styles.box}>
       {isNext && (
         <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, later]}>
+          {node.state === 'current' && <Halo tone={tone} />}
           <Ring tone={node.state === 'paywalled' ? color.textMuted : tone} part={part} />
         </Animated.View>
       )}
@@ -200,12 +220,13 @@ export const PathNodeButton = memo(function PathNodeButton({ node, tone, part = 
           accessibilityRole="button"
           accessibilityLabel={`Lesson ${node.number}: ${node.lesson.title}, ${STATE_LABEL[node.state]}`}
           hitSlop={8}
-          onPressIn={() => press.set(withTiming(1, { duration: 70 }))}
-          onPressOut={() => press.set(withSpring(0, { damping: 12, stiffness: 400 }))}
-          onPress={() => {
-            haptic.tap();
-            onOpen(node);
+          unstable_pressDelay={SWIPE_MS}
+          onPressIn={() => {
+            press.set(withTiming(1, { duration: 50 }));
+            touch('tap', locked ? 'locked' : 'tap');
           }}
+          onPressOut={() => press.set(withSpring(0, LIVELY))}
+          onPress={() => onOpen(node)}
           style={styles.box}
         >
           <Svg width={NODE_W} height={FACE_H} style={styles.lip}>
@@ -241,6 +262,7 @@ const styles = StyleSheet.create({
   box: { width: NODE_W, height: NODE_H },
   lip: { position: 'absolute', top: DEPTH, left: 0 },
   ring: { position: 'absolute' },
+  halo: { position: 'absolute', left: -24, right: -24, top: -22, bottom: -22, borderRadius: 70 },
   flagWrap: { position: 'absolute', bottom: NODE_H + RING + 4, left: -40, right: -40, alignItems: 'center' },
   flag: { backgroundColor: color.white, borderRadius: 14, borderWidth: 2, borderColor: color.border, paddingHorizontal: 16, paddingVertical: 8 },
   tail: { width: 13, height: 13, marginTop: -7.5, backgroundColor: color.white, borderRightWidth: 2, borderBottomWidth: 2, borderColor: color.border, transform: [{ rotate: '45deg' }] },

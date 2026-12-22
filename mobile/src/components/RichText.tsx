@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { Fragment, useMemo, type ReactNode } from 'react';
+import { createContext, Fragment, use, useMemo, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { isText, parseHtml, textOf, type HtmlElement, type HtmlNode } from '~/lib/html';
 import { color, font } from '~/theme/tokens';
@@ -8,15 +8,29 @@ import { Txt } from './Txt';
 const BLOCK = new Set(['p', 'div', 'section', 'article', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'li', 'table', 'pre', 'blockquote', 'img', 'hr', 'figure']);
 const isBlock = (n: HtmlNode): n is HtmlElement => !isText(n) && BLOCK.has(n.tag);
 
+/** Bold words can hide under a block until they're tapped. */
+export const Covered = createContext<{ open: (words: string) => boolean; lift: (words: string) => void } | null>(null);
+
+function Strong({ text, children }: { text: string; children: ReactNode }) {
+  const cover = use(Covered);
+  if (!cover) return <Text style={styles.strong}>{children}</Text>;
+  const open = cover.open(text);
+  return (
+    <Text style={[styles.strong, open ? styles.lifted : styles.covered]} accessibilityRole={open ? undefined : 'button'} accessibilityLabel={open ? undefined : 'Hidden words'} onPress={open ? undefined : () => cover.lift(text)}>
+      {children}
+    </Text>
+  );
+}
+
 function inline(nodes: HtmlNode[]): ReactNode {
   return nodes.map((n, i) => {
     if (isText(n)) return <Fragment key={i}>{n.text.replace(/\s+/g, ' ')}</Fragment>;
     if (n.tag === 'br') return <Fragment key={i}>{'\n'}</Fragment>;
     if (n.tag === 'strong' || n.tag === 'b' || n.tag === 'th')
       return (
-        <Text key={i} style={styles.strong}>
+        <Strong key={i} text={textOf(n.children)}>
           {inline(n.children)}
-        </Text>
+        </Strong>
       );
     if (n.tag === 'em' || n.tag === 'i')
       return (
@@ -78,7 +92,7 @@ function Block({ el, size, tone }: { el: HtmlElement; size: number; tone: string
               <View key={i} style={styles.item}>
                 {el.tag === 'ol' ? (
                   <Txt size={size} weight="heavy" color={color.brand} leading={1.5} style={styles.number}>
-                    {i + 1}.
+                    {Number(el.attrs.start ?? 1) + i}.
                   </Txt>
                 ) : (
                   <View style={[styles.dot, { marginTop: size * 0.75 - 4 }]} />
@@ -176,6 +190,8 @@ export function InlineText({ text, size = 16, tone = color.ink, weight = 'semibo
 const styles = StyleSheet.create({
   stack: { gap: 14 },
   strong: { fontFamily: font.heavy },
+  covered: { color: color.brand, backgroundColor: color.brand },
+  lifted: { color: color.brandDeep, backgroundColor: color.selectBg },
   em: { fontStyle: 'italic' },
   code: { fontFamily: font.mono, color: color.brandDeep, backgroundColor: color.band },
   list: { gap: 10 },

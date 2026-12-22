@@ -6,7 +6,7 @@ import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as WebBrowser from 'expo-web-browser';
 import { useState, type ReactNode } from 'react';
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import Animated, { FadeInDown, useSharedValue, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PlanView, ProPlan } from '@/lib/pro/api';
@@ -14,6 +14,7 @@ import { ctaFor, formatDay, formatPrice, headlineFor } from '@/lib/pro/copy';
 import { Art, type ArtName } from '~/components/Art';
 import { Button } from '~/components/Button';
 import { Glyph } from '~/components/Glyph';
+import { Tap } from '~/components/Tap';
 import { arrive } from '~/components/onboarding/Option';
 import { PressFace } from '~/components/PressFace';
 import { Sheet } from '~/components/Sheet';
@@ -23,13 +24,12 @@ import { Hills, LAND_H, LAND_W } from '~/components/world/Hills';
 import { Sky } from '~/components/world/Sky';
 import { useAmbassador } from '~/lib/ambassador';
 import { apiOrigin } from '~/lib/api';
-import { haptic } from '~/lib/haptics';
 import { useMusic } from '~/lib/music';
 import { readJoined, useProPlans, useProStatus } from '~/lib/pro';
-import { buy, canBuy } from '~/lib/purchases';
+import { buy, canBuy, store } from '~/lib/purchases';
 import { useMe } from '~/lib/queries';
 import { useSession } from '~/lib/session';
-import { play } from '~/lib/sounds';
+import { lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 const DAY = 86_400_000;
@@ -101,14 +101,14 @@ export default function Pro() {
   return (
     <View style={styles.page}>
       <StatusBar style="light" />
-      <ScrollView bounces={false} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
+      <ScrollView bounces={false} overScrollMode="never" showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
         <View style={[styles.scene, { height: scene }]}>
           <Sky time="evening" />
           <View style={[styles.land, { left: (width - LAND_W * scale) / 2, height: LAND_H * scale }]}>
             <Hills dark pan={pan} scale={scale} />
           </View>
-          <Animated.View entering={ZoomIn.springify().damping(12)} style={styles.tey}>
-            <Tey pose="cheering" size={scene * 0.66} />
+          <Animated.View entering={lively(ZoomIn)} style={styles.tey}>
+            <Tey act="hey" size={scene * 0.66} />
           </Animated.View>
         </View>
 
@@ -140,7 +140,7 @@ export default function Pro() {
               ))}
             </View>
           ) : plans.error ? (
-            <TeySays pose="thinking" lineKey="plans" line="I couldn't load the plans. Are you online?" />
+            <TeySays act="oops" lineKey="plans" line="I couldn't load the plans. Are you online?" />
           ) : (
             <ActivityIndicator size="large" color={color.brand} style={styles.loading} accessibilityLabel="Loading the plans" />
           )}
@@ -190,12 +190,12 @@ export default function Pro() {
 
       <Sheet open={soon} onClose={() => setSoon(false)} label="Payments open soon">
         <View style={styles.soon}>
-          <Tey pose="pointing" size={130} still />
+          <Tey act="point" size={130} />
           <Txt size={25} weight="display" center leading={1.12}>
             Payments open soon
           </Txt>
           <Txt center color={color.textSecondary}>
-            {checked ?? 'You can start your plan here once Teyro is on the App Store. If this account already has one, I can check again.'}
+            {checked ?? `You can start your plan here once Teyro is on ${store.place}. If this account already has one, I can check again.`}
           </Txt>
           <View style={styles.wide}>
             <Button label="Check again" busy={busy} onPress={() => void check()} />
@@ -219,9 +219,9 @@ function Plan({ view, on, order, onPick }: { view: PlanView; on: boolean; order:
         lip={on ? color.brand : color.border}
         border={on ? color.brand : color.border}
         radius={22}
+        feel="select"
+        sound="select"
         onPress={() => {
-          haptic.select();
-          play('select');
           onPick();
         }}
         style={styles.plan}
@@ -280,11 +280,11 @@ function Step({ art, title, body, last }: { art: ArtName; title: string; body: s
 
 function Link({ label, onPress }: { label: string; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={styles.link}>
+    <Tap accessibilityRole="button" onPress={onPress} style={styles.link}>
       <Txt size={14} weight="bold" color={color.textSecondary} maxFontSizeMultiplier={1.2}>
         {label}
       </Txt>
-    </Pressable>
+    </Tap>
   );
 }
 

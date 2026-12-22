@@ -4,7 +4,7 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSWRConfig } from 'swr';
 import { Button } from '~/components/Button';
-import { courseArt } from '~/components/CourseCover';
+import { courseArt } from '~/components/TopicTile';
 import { After } from '~/components/lesson/After';
 import { Company } from '~/components/lesson/Company';
 import { LessonPlayer } from '~/components/lesson/LessonPlayer';
@@ -13,8 +13,9 @@ import { Onward } from '~/components/lesson/Onward';
 import { TeySays } from '~/components/Tey';
 import { climbOf, movedQuests, type Snapshot } from '~/lib/afterLesson';
 import { api, ApiError, tz } from '~/lib/api';
+import { useBack } from '~/lib/back';
 import { awardKeys, isAward, useNewAwards, type NewAward } from '~/lib/awards';
-import { useLeague, useQuests, useRefreshHabits } from '~/lib/habits';
+import { useCreditLeague, useLeague, useQuests, useRefreshHabits } from '~/lib/habits';
 import { countLesson, nextOpenLesson } from '~/lib/onward';
 import { PRO_STATUS } from '~/lib/pro';
 import { keys, useEnrollments, useLesson, usePath, usePrefetchLesson, useStats } from '~/lib/queries';
@@ -69,6 +70,7 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
   const league = useLeague();
   const unseen = useNewAwards();
   const refresh = useRefreshHabits();
+  const creditLeague = useCreditLeague();
   const [before, setBefore] = useState<Snapshot | null>(null);
   const [after, setAfter] = useState<Snapshot | null>(null);
   const [awards, setAwards] = useState<NewAward[]>([]);
@@ -88,9 +90,10 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
     if (result.isNewCompletion !== false) setToday(countLesson());
     setRoom(result.communityUnlock ?? null);
     setBefore({ quests: quests.data?.missions, board: league.data });
-    // The server counts XP and quests just after it answers.
+    creditLeague(result.xpEarned ?? 0);
+    // The server counts quests just after it answers.
     setTimeout(() => {
-      void refresh();
+      void refresh({ league: !result.xpEarned });
       void mutate(awardKeys.unseen);
       void mutate(awardKeys.all);
     }, 500);
@@ -115,6 +118,11 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
     } else wrapUp();
   };
 
+  // After the lesson each screen has its own button on; only the last one is a way home.
+  useBack(() => {
+    if (onward) router.back();
+  }, reached !== null || onward || after !== null);
+
   if (reached && path) return <Milestone what={reached} courseId={courseId} art={courseArt(path.course)} onDone={moveOn} />;
   if (onward && next)
     return <Onward title={next.title} tone={next.tone} today={today} onGo={() => router.replace({ pathname: '/lesson/[courseId]/[lessonId]', params: { courseId, lessonId: next.id } })} onHome={() => router.back()} />;
@@ -133,6 +141,7 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
           firstEver={firstEver}
           forgivingHearts={path?.original?.forgivingHearts ?? false}
           stats={stats}
+          opening={!isReview && path?.sections[0]?.lessons[0]?.id === lessonId}
           onSaved={onSaved}
           onFinished={onFinished}
           share={before && !isReview && !milestoneOf(path, lessonId) ? countCard(path, lessonId) : null}
@@ -146,9 +155,9 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
     <View style={[styles.page, { paddingTop: insets.top, paddingBottom: insets.bottom + 12 }]}>
       <View style={styles.middle}>
         {blocked ? (
-          <TeySays pose="pointing" line={blocked} lineKey="blocked" />
+          <TeySays act="point" line={blocked} lineKey="blocked" />
         ) : error ? (
-          <TeySays pose="thinking" line={error instanceof Error ? error.message : "I couldn't open this lesson."} lineKey="error" />
+          <TeySays act="oops" line={error instanceof Error ? error.message : "I couldn't open this lesson."} lineKey="error" />
         ) : (
           <ActivityIndicator size="large" color={color.brand} accessibilityLabel="Loading the lesson" />
         )}

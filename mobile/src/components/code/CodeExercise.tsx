@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import type { ExerciseResponse, WriteCodeExercise } from '@/lib/lesson/blocks';
 import { CodeBlock } from '~/components/RichText';
+import { Tap } from '~/components/Tap';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
 import { color } from '~/theme/tokens';
 import { CodePad } from './CodePad';
 import { LessonNetwork } from './LessonNetwork';
@@ -32,11 +32,10 @@ export function CodeExercise({ ex, response, onChange, checked }: { ex: WriteCod
         onRan={({ code, passed }) => onChange({ ...r, code, passedCode: passed ? code : r.passedCode, failedRuns: r.failedRuns + (passed ? 0 : 1) })}
       />
       {!checked && r.passedCode !== r.code && r.failedRuns >= RUNS_BEFORE_SOLUTION && !showSolution && (
-        <Pressable
+        <Tap
           accessibilityRole="button"
           style={styles.link}
           onPress={() => {
-            haptic.tap();
             setShowSolution(true);
             onChange({ ...r, usedSolution: true });
           }}
@@ -44,7 +43,7 @@ export function CodeExercise({ ex, response, onChange, checked }: { ex: WriteCod
           <Txt weight="heavy" size={15} color={color.brand}>
             Show me the solution
           </Txt>
-        </Pressable>
+        </Tap>
       )}
       {!checked && <LessonNetwork language={ex.language} stuck={r.failedRuns > 0} passedCode={r.passedCode !== null && !r.usedSolution ? r.passedCode : null} />}
       {showSolution && !checked && (

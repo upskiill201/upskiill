@@ -1,11 +1,12 @@
 /** What goes by on the Friends page: things friends did, and a question of your own now and then. */
 import { router } from 'expo-router';
 import { memo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { Art } from '~/components/Art';
+import { Tap } from '~/components/Tap';
 import { Chunky } from '~/components/celebrate/Glory';
-import { CourseCover } from '~/components/CourseCover';
+import { TopicTile } from '~/components/TopicTile';
 import { Face } from '~/components/Face';
 import { Glyph } from '~/components/Glyph';
 import { Choice } from '~/components/lesson/Choice';
@@ -77,7 +78,7 @@ function Moment({ card: a }: { card: Activity }) {
       return (
         course && (
           <View style={[styles.panel, styles.row, styles.course]}>
-            <CourseCover course={course} url={a.course?.thumbnailUrl} width={84} height={84} radius={20} />
+            <TopicTile course={course} size={76} />
             <View style={styles.flex}>
               <Txt size={19} weight="display" leading={1.16} numberOfLines={3} maxFontSizeMultiplier={1.2}>
                 {a.type === 'LESSON_COMPLETED' && a.lessonTitle ? a.lessonTitle : course.title}
@@ -107,7 +108,8 @@ export const ActivityCard = memo(function ActivityCard({ card: a, at, bare, onMo
             <Txt size={14} weight="bold" color={color.textMuted}>{`  ${ago(a.createdAt)}`}</Txt>
           </Txt>
         ) : (
-          <Pressable
+          <Tap
+            sound="next"
             accessibilityRole="button"
             accessibilityLabel={`${a.author.name} ${what}, ${ago(a.createdAt)}. See their profile.`}
             onPress={() => {
@@ -129,12 +131,12 @@ export const ActivityCard = memo(function ActivityCard({ card: a, at, bare, onMo
                 {a.inspiredBy ? `, because of ${first(a.inspiredBy.name)}` : ''}
               </Txt>
             </View>
-          </Pressable>
+          </Tap>
         )}
         {!a.isMine && onMore && (
-          <Pressable accessibilityRole="button" accessibilityLabel={`More about ${name}'s card`} hitSlop={8} onPress={() => onMore(a)} style={styles.dots}>
+          <Tap accessibilityRole="button" accessibilityLabel={`More about ${name}'s card`} hitSlop={8} onPress={() => onMore(a)} style={styles.dots}>
             <Glyph name="more" size={22} color={color.textMuted} />
-          </Pressable>
+          </Tap>
         )}
       </View>
       <Moment card={a} />
@@ -202,7 +204,7 @@ export const ReviewCard = memo(function ReviewCard({ review: r }: { review: Revi
             onPress={() => {
               const ok = o.id === r.correctOptionId;
               setPicked(o.id);
-              play(ok ? 'correct1' : 'wrong');
+              play(ok ? 'right1' : 'wrong');
               haptic[ok ? 'success' : 'error']();
             }}
           />
@@ -224,7 +226,8 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   stack: { gap: 6 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  card: { gap: 11, paddingTop: 18, paddingBottom: 4, borderTopWidth: 1.5, borderTopColor: color.section },
+  // Edge to edge, with a band of the page between one card and the next.
+  card: { gap: 11, marginHorizontal: -20, paddingHorizontal: 20, paddingTop: 16, paddingBottom: 4, borderTopWidth: 8, borderTopColor: color.section },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   author: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   dots: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
@@ -232,7 +235,7 @@ const styles = StyleSheet.create({
   course: { backgroundColor: color.band },
   foot: { minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   cheers: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  review: { gap: 12, borderRadius: 28, backgroundColor: tint(color.purple, 10), padding: 16, marginVertical: 8 },
+  review: { gap: 12, borderRadius: 28, backgroundColor: tint(color.purple, 10), padding: 16, marginVertical: 14 },
   message: { borderRadius: 18, backgroundColor: color.white, padding: 14 },
   options: { gap: 8 },
 });

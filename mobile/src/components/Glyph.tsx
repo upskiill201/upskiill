@@ -149,6 +149,7 @@ const shapes = {
       <Path d="M15.4 15.4l4.6 4.6" />
     </>
   ),
+  bookmark: (c: string) => <Path d="M7.2 3.8h9.6a1.2 1.2 0 0 1 1.2 1.2v15.2l-6-4.4-6 4.4V5a1.2 1.2 0 0 1 1.2-1.2Z" fill={c} />,
   pin: (c: string) => (
     <>
       <Path d="M9 3.6h6l-1.2 5.2 3.6 3.6v1.6H6.6v-1.6l3.6-3.6Z" fill={c} />

@@ -1,12 +1,12 @@
 /** The "more" menu on anything a person wrote: take it down if it's yours, report it or block them if it isn't. */
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Button } from '~/components/Button';
 import { Glyph, type GlyphName } from '~/components/Glyph';
 import { Sheet } from '~/components/Sheet';
+import { Tap } from '~/components/Tap';
 import { TeySays } from '~/components/Tey';
 import { Txt } from '~/components/Txt';
-import { haptic } from '~/lib/haptics';
 import { first, report, useFriendActions, useTry, type ReportReason, type ReportTarget } from '~/lib/network';
 import type { Person } from '~/shared/network-types';
 import { color } from '~/theme/tokens';
@@ -64,7 +64,7 @@ function Body({ about, onClose, onGone }: { about: About; onClose: () => void; o
   if (step === 'thanks')
     return (
       <View style={styles.box}>
-        <TeySays pose="waving" lineKey="thanks" line="Thank you for telling us. A real person at Teyro will look at it." />
+        <TeySays act="hey" lineKey="thanks" line="Thank you for telling us. A real person at Teyro will look at it." />
         {who && <Button kind="quiet" tone={color.wrongInk} label={`Block ${first(who.name)}`} onPress={() => setStep('block')} />}
         <Button label="Done" onPress={onClose} />
       </View>
@@ -110,11 +110,10 @@ const Title = ({ children }: { children: React.ReactNode }) => (
 
 function Line({ icon, label, tone = color.ink, disabled, onPress }: { icon?: GlyphName; label: string; tone?: string; disabled?: boolean; onPress: () => void }) {
   return (
-    <Pressable
+    <Tap
       accessibilityRole="button"
       disabled={disabled}
       onPress={() => {
-        haptic.tap();
         onPress();
       }}
       style={({ pressed }) => [styles.line, (pressed || disabled) && styles.faint]}
@@ -124,7 +123,7 @@ function Line({ icon, label, tone = color.ink, disabled, onPress }: { icon?: Gly
         {label}
       </Txt>
       {!icon && <Glyph name="chevron" size={17} color={color.textMuted} />}
-    </Pressable>
+    </Tap>
   );
 }
 

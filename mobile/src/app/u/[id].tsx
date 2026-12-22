@@ -1,15 +1,16 @@
 /** Another learner: who they are, how it's going, what you share, and what they've been up to. */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getLeagueMeta } from '@/lib/leagues';
 import { Art } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
 import { Bar } from '~/components/Bar';
 import { Button } from '~/components/Button';
-import { CourseCover } from '~/components/CourseCover';
+import { TopicTile } from '~/components/TopicTile';
 import { Face } from '~/components/Face';
+import { Tap } from '~/components/Tap';
 import { Heading, Problem } from '~/components/friends/Bits';
 import { DuelPick } from '~/components/friends/BuddySheet';
 import { ActivityCard } from '~/components/friends/Cards';
@@ -52,17 +53,16 @@ export default function LearnerPage() {
         <Scene height={236} backdrop={worn.BACKGROUND}>
           <View style={styles.portrait}>{p && <Face userId={id} url={p.avatarUrl} size={128} frame={worn.FRAME} turning />}</View>
           {p && !p.isMe && (
-            <Pressable
+            <Tap
               accessibilityRole="button"
               accessibilityLabel="More"
               onPress={() => {
-                haptic.tap();
                 setAbout({ target: 'USER', id, thing: name, who });
               }}
               style={[styles.more, { top: insets.top + 6 }]}
             >
               <Glyph name="more" size={22} />
-            </Pressable>
+            </Tap>
           )}
         </Scene>
         <View style={page.body}>
@@ -114,7 +114,7 @@ export default function LearnerPage() {
                   <Heading>{p.isMe ? 'Your courses' : 'You both learn'}</Heading>
                   {p.sharedCourses.map((c) => (
                     <View key={c.id} style={styles.course}>
-                      <CourseCover course={{ title: c.title, category: null }} url={c.thumbnailUrl} width={70} height={56} radius={16} />
+                      <TopicTile course={{ title: c.title, category: null }} size={58} />
                       <View style={[styles.flex, styles.tight]}>
                         <Txt size={16} weight="heavy" numberOfLines={1} leading={1.25}>
                           {c.title}
@@ -131,7 +131,7 @@ export default function LearnerPage() {
                   timeline.data.items.length ? (
                     timeline.data.items.map((a) => <ActivityCard key={a.id} card={a} bare onMore={(x) => setAbout({ target: 'ACTIVITY', id: x.id, thing: 'this card', who })} />)
                   ) : (
-                    <TeySays pose="thinking" lineKey="none" line={p.isMe ? 'Finish a lesson, and it shows up here for your friends.' : `Nothing from ${name} yet. Maybe a little company would help.`} />
+                    <TeySays act="hmm" lineKey="none" line={p.isMe ? 'Finish a lesson, and it shows up here for your friends.' : `Nothing from ${name} yet. Maybe a little company would help.`} />
                   )
                 ) : timeline.error ? (
                   <LoadFailed line="I couldn't load this part. Try again?" busy={timeline.isValidating} onRetry={() => void timeline.mutate()} />
@@ -159,10 +159,10 @@ function Connect({ learner: p, relation, name, onDuel }: { learner: Learner; rel
   if (!relation) return <Skeleton height={56} radius={20} />;
   const s = relation.status;
   const asking = () =>
-    void run('ask', async () => {
-      await ask(p.id, p.sharedCourses[0]?.id);
+    void run('ask', () => {
       haptic.success();
       play('friend');
+      return ask(p.id, p.sharedCourses[0]?.id);
     });
   return (
     <View style={styles.list}>
@@ -179,11 +179,11 @@ function Connect({ learner: p, relation, name, onDuel }: { learner: Learner; rel
           <Button label={`Duel ${name}`} tone={color.purple} onPress={onDuel} />
         </>
       ) : s === 'INCOMING' ? (
-        <Button label={`Say yes to ${name}`} busy={busy === 'ask'} onPress={asking} />
+        <Button label={`Say yes to ${name}`} onPress={asking} />
       ) : s === 'OUTGOING' ? (
         <Button kind="quiet" label="Asked. Take it back?" busy={busy === 'remove'} onPress={() => void run('remove', () => remove(p.id))} />
       ) : (
-        <Button label="Add friend" busy={busy === 'ask'} onPress={asking} />
+        <Button label="Add friend" onPress={asking} />
       )}
       <View style={styles.small}>
         <Small label={p.isFollowing ? 'Following' : p.followsYou ? 'Follow back' : 'Follow'} on={p.isFollowing} disabled={busy !== null} onPress={() => void run('follow', () => follow(p.id, !p.isFollowing))} />
@@ -235,13 +235,12 @@ function Blocked({ who }: { who: Person }) {
 }
 
 const Small = ({ label, on, disabled, onPress }: { label: string; on?: boolean; disabled?: boolean; onPress: () => void }) => (
-  <Pressable
+  <Tap
     accessibilityRole="button"
     accessibilityState={{ selected: on }}
     disabled={disabled}
     hitSlop={6}
     onPress={() => {
-      haptic.tap();
       onPress();
     }}
     style={[styles.textButton, disabled && styles.faint]}
@@ -250,7 +249,7 @@ const Small = ({ label, on, disabled, onPress }: { label: string; on?: boolean; 
     <Txt size={15.5} weight="heavy" color={on ? color.correctInk : color.brandDeep}>
       {label}
     </Txt>
-  </Pressable>
+  </Tap>
 );
 
 const Stat = ({ icon, value, label }: { icon: React.ReactNode; value: number | string; label: string }) => (

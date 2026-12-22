@@ -16,6 +16,7 @@ import { useHidden } from '~/lib/network';
 import { play } from '~/lib/sounds';
 import { say } from '~/lib/voice';
 import type { CommunityUnlock } from '~/shared/community-types';
+import { lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 export function Welcome({ room, onDone }: { room: CommunityUnlock; onDone: () => void }) {
@@ -33,7 +34,7 @@ export function Welcome({ room, onDone }: { room: CommunityUnlock; onDone: () =>
     <Stage
       tone={tone}
       at={0.32}
-      says={{ line, pose: 'waving' }}
+      says={{ line, act: 'hey' }}
       footer={
         <View>
           <Button
@@ -62,7 +63,7 @@ export function Welcome({ room, onDone }: { room: CommunityUnlock; onDone: () =>
       </View>
       <View style={styles.faces}>
         {faces.map((m, i) => (
-          <Animated.View key={m.id} entering={reduce ? undefined : ZoomIn.delay(350 + i * 110).springify().damping(12)} style={[styles.face, i > 0 && styles.over]}>
+          <Animated.View key={m.id} entering={reduce ? undefined : lively(ZoomIn.delay(350 + i * 110))} style={[styles.face, i > 0 && styles.over]}>
             <Face userId={m.id} url={m.avatarUrl} size={60} />
           </Animated.View>
         ))}

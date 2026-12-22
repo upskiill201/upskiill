@@ -6,8 +6,9 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View, type AccessibilityState, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { SWIPE_MS, touch, type Touch } from '~/lib/touch';
 
-export interface PressFaceProps {
+export interface PressFaceProps extends Touch {
   face: string;
   lip: string;
   depth?: number;
@@ -15,6 +16,8 @@ export interface PressFaceProps {
   border?: string;
   onPress?: () => void;
   disabled?: boolean;
+  /** One of many in a page that scrolls: a swipe that starts here stays silent. */
+  inList?: boolean;
   label?: string;
   role?: 'button' | 'radio';
   state?: AccessibilityState;
@@ -25,7 +28,7 @@ export interface PressFaceProps {
   children: ReactNode;
 }
 
-export function PressFace({ face, lip, depth = 4, radius, border, onPress, disabled, label, role = 'button', state, style, containerStyle, children }: PressFaceProps) {
+export function PressFace({ face, lip, depth = 4, radius, border, onPress, disabled, inList, feel = 'press', sound = 'tap', label, role = 'button', state, style, containerStyle, children }: PressFaceProps) {
   const down = useSharedValue(0);
   const moved = useAnimatedStyle(() => ({ transform: [{ translateY: down.value * depth }] }));
   return (
@@ -35,7 +38,9 @@ export function PressFace({ face, lip, depth = 4, radius, border, onPress, disab
       accessibilityState={{ disabled, ...state }}
       disabled={disabled}
       onPress={onPress}
+      unstable_pressDelay={inList ? SWIPE_MS : 0}
       onPressIn={() => {
+        touch(feel, sound);
         down.value = withTiming(1, { duration: 50 });
       }}
       onPressOut={() => {

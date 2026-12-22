@@ -6,6 +6,8 @@
  *   node scripts/mix-sounds.mjs tap wrong    only these
  *   node scripts/mix-sounds.mjs use perfect=B2 pro=A    choose a version, then mix it
  *
+ * Also writes src/lib/soundFiles.ts, the list of files the app loads.
+ *
  * A is the score; B1, B2, B3 are the jingles ElevenLabs produced. The choices
  * are kept in scripts/sounds-picked.json. Needs ffmpeg on PATH.
  */
@@ -18,6 +20,8 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { RAW } = require('./sounds-raw.cjs');
 const { SOUNDS, STINGS, MUSIC } = require('./sounds.cjs');
+const { SONGS, LAYERS } = require('./songs.cjs');
+const { voice, drum } = require('./synth.cjs');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const raw = path.join(root, '.preview/sounds/raw');
@@ -57,9 +61,9 @@ function midi(note) {
 // ── Playing ───────────────────────────────────────────────────────────
 
 class Mix {
-  constructor() {
-    this.l = new Float32Array(R * 5);
-    this.r = new Float32Array(R * 5);
+  constructor(secs = 5) {
+    this.l = new Float32Array(Math.ceil(R * secs));
+    this.r = new Float32Array(Math.ceil(R * secs));
   }
   put(d, rate, at, level, { len, pan = 0, cut, end } = {}) {
     let total = Math.floor((d.length - 4) / rate);
@@ -106,6 +110,12 @@ class Mix {
   n(name, note, at, level, o) {
     const s = RAW[name];
     this.put(source(name, s.use), 2 ** ((midi(note) - midi(s.at) - (s.cents ?? 0) / 100) / 12), at, level, o);
+  }
+  s(name, note, at, level, o) {
+    this.put(voice(name, midi(note)), 1, at, level, o);
+  }
+  d(name, at, level, { rate = 1, ...o } = {}) {
+    this.put(drum(name), rate, at, level, o);
   }
   chord(name, notes, at, level, { strum = 0, ...o } = {}) {
     const all = notes.split(' ');
@@ -235,10 +245,10 @@ function finish(l, r, loud) {
   return [l, r];
 }
 
-function score(name) {
+function score(name, take) {
   const { play, loud, room = 0 } = SOUNDS[name];
   const m = new Mix();
-  play(m);
+  play(m, take);
   let { l, r } = m;
   if (room > 0) {
     const [a, b] = [reverb(l, heard[0]), reverb(r, heard[1])];
@@ -264,7 +274,8 @@ function save(file, [l, r], wide) {
     both[i * 2] = l[i];
     both[i * 2 + 1] = r[i];
   }
-  const codec = wide ? ['-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart'] : ['-ac', '1', '-c:a', 'pcm_s16le'];
+  // No AAC: the app's sound engine would need a whole FFmpeg inside it to read that.
+  const codec = wide ? ['-c:a', 'libmp3lame', '-b:a', '160k'] : ['-ac', '1', '-c:a', 'pcm_s16le'];
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'f32le', '-ar', String(R), '-ac', '2', '-i', '-', ...codec, file], { input: Buffer.from(both.buffer) });
 }
 
@@ -315,6 +326,38 @@ function loop(name, n) {
   console.log(`${name} ${n}: loops after ${(to - from).toFixed(1)} s, match ${best.toFixed(2)}`);
 }
 
+/**
+ * A song's layers, each long enough to run past the loop's end into its own
+ * beginning, so the app can loop between two points inside it with no join.
+ */
+const LEAD_IN = 0.1;
+function song(name) {
+  const s = SONGS[name];
+  const step = 60 / s.bpm / 4;
+  const secs = step * 16 * s.chords.length;
+  const L = Math.round(secs * R);
+  const parts = Object.entries(LAYERS).map(([layer, write]) => {
+    const m = new Mix(secs + 4);
+    s.chords.forEach((_, bar) => write(m, s, bar, (i) => (bar * 16 + i + (i % 2 ? s.swing : 0)) * step, step));
+    // Whatever rings on past the end belongs at the start.
+    const wrap = (d) => {
+      const o = d.slice(0, L);
+      for (let i = L; i < d.length; i++) o[i - L] += d[i];
+      return highpass(o, 45);
+    };
+    return [layer, wrap(m.l), wrap(m.r)];
+  });
+  const all = [0, 1].map((side) => parts.reduce((sum, p) => sum.map((v, i) => v + p[side + 1][i]), new Float32Array(L)));
+  const gain = 10 ** ((-15 - loudness(...all)) / 20);
+  for (const [layer, l, r] of parts) {
+    const long = (d) => Float32Array.from({ length: L + Math.round(R * 0.4) }, (_, i) => soft(d[(i - Math.round(LEAD_IN * R) + L) % L] * gain));
+    const [a, b] = [long(l), long(r)];
+    const mono = a.map((v, i) => (v + b[i]) / 2);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'f32le', '-ar', String(R), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '80k', path.join(out, `song-${name}-${layer}.mp3`)], { input: Buffer.from(mono.buffer), maxBuffer: 1 << 28 });
+  }
+  return secs;
+}
+
 // ── All of it ─────────────────────────────────────────────────────────
 
 const picked = fs.existsSync(pickedPath) ? JSON.parse(fs.readFileSync(pickedPath, 'utf8')) : {};
@@ -332,18 +375,38 @@ fs.mkdirSync(listen, { recursive: true });
 fs.mkdirSync(out, { recursive: true });
 const wants = (name) => names.length === 0 || names.includes(name);
 
+const ext = (s) => (s.wide ? 'mp3' : 'wav');
 for (const [name, s] of Object.entries(SOUNDS)) {
   if (!wants(name)) continue;
-  const ext = s.wide ? 'm4a' : 'wav';
-  save(path.join(listen, `${name}-A.${ext}`), score(name), s.wide);
-  for (let n = 1; STINGS[name] && n <= 3; n++) {
-    if (fs.existsSync(path.join(raw, `sting-${name}-${n}.mp3`))) save(path.join(listen, `${name}-B${n}.${ext}`), sting(name, n), s.wide);
-  }
-  fs.copyFileSync(path.join(listen, `${name}-${picked[name] ?? 'A'}.${ext}`), path.join(out, `${name}.${ext}`));
+  for (let take = 0; take < (s.takes ?? 1); take++) save(path.join(out, `${name}${s.takes ? `-${take + 1}` : ''}.${ext(s)}`), score(name, take), s.wide);
+  const n = /^B(\d)$/.exec(picked[name] ?? '')?.[1];
+  if (STINGS[name] && n) save(path.join(out, `${name}.${ext(s)}`), sting(name, n), s.wide);
 }
+for (const name of Object.keys(SONGS)) if (wants(name)) song(name);
 for (const name of Object.keys(MUSIC)) {
   if (!wants(name) || !fs.existsSync(path.join(raw, `${name}-1.mp3`))) continue;
   for (let n = 1; n <= 2; n++) if (fs.existsSync(path.join(raw, `${name}-${n}.mp3`))) loop(name, n);
   fs.copyFileSync(path.join(listen, `${name}-${picked[name] ?? 'B1'}.m4a`), path.join(out, `${name}.m4a`));
 }
+
+const file = (f) => `require('~assets/sounds/${f}')`;
+const lines = Object.entries(SOUNDS).map(([name, s]) => `  ${name}: [${Array.from({ length: s.takes ?? 1 }, (_, i) => file(`${name}${s.takes ? `-${i + 1}` : ''}.${ext(s)}`)).join(', ')}],`);
+const songs = Object.entries(SONGS).map(([name, s]) => `  ${name}: {\n    secs: ${(60 / s.bpm / 4) * 16 * s.chords.length},\n    layers: {\n${Object.keys(LAYERS).map((l) => `      ${l}: ${file(`song-${name}-${l}.mp3`)},`).join('\n')}\n    },\n  },`);
+fs.writeFileSync(
+  path.join(root, 'src/lib/soundFiles.ts'),
+  `/** Written by scripts/mix-sounds.mjs. Change the scores, not this. */
+/* eslint-disable @typescript-eslint/no-require-imports */
+
+/** Every sound, with all its takes. */
+export const SOUND_FILES = {
+${lines.join('\n')}
+} satisfies Record<string, number[]>;
+
+/** A lesson's songs: layers that start together, looping from LEAD_IN for \`secs\`. */
+export const LEAD_IN = ${LEAD_IN};
+export const SONG_FILES = {
+${songs.join('\n')}
+};
+`,
+);
 console.log('Mixed');

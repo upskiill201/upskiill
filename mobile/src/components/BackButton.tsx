@@ -1,27 +1,27 @@
-/** The round way out, over the top left of a page. */
+/** The round way out, over the top left of a page. Android's back button does the same. */
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { haptic } from '~/lib/haptics';
-import { playTap } from '~/lib/sounds';
+import { useBack } from '~/lib/back';
 import { color } from '~/theme/tokens';
 import { Glyph } from './Glyph';
+import { Tap } from './Tap';
 
-export function BackButton({ tone, close, onPress = () => router.back() }: { /** What it sits in, on a coloured page. */ tone?: string; close?: boolean; onPress?: () => void }) {
+export function BackButton({ tone, close, onPress }: { /** What it sits in, on a coloured page. */ tone?: string; close?: boolean; onPress?: () => void }) {
   const insets = useSafeAreaInsets();
+  const leave = onPress ?? (() => router.back());
+  useBack(leave, onPress !== undefined);
   return (
-    <Pressable
+    <Tap
+      sound="back"
+      unstable_pressDelay={0}
       accessibilityRole="button"
       accessibilityLabel={close ? 'Close' : 'Back'}
-      onPress={() => {
-        haptic.tap();
-        playTap('back');
-        onPress();
-      }}
+      onPress={leave}
       style={[styles.back, { top: insets.top + 6 }, tone ? { backgroundColor: tone } : styles.plain]}
     >
       <Glyph name={close ? 'close' : 'back'} size={24} color={tone ? color.white : color.ink} />
-    </Pressable>
+    </Tap>
   );
 }
 

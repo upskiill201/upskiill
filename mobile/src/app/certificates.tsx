@@ -2,7 +2,7 @@
 import { Image } from 'expo-image';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Linking, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CERTIFICATE_SIZE, credentialId, formatCertificateDate, linkedInAddUrl, practiceTime, verifyUrl, type Certificate } from '@/lib/certificates/types';
@@ -10,6 +10,7 @@ import { Art } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
 import { Bar } from '~/components/Bar';
 import { Button } from '~/components/Button';
+import { Tap } from '~/components/Tap';
 import { Halo } from '~/components/celebrate/Glory';
 import { NamePage } from '~/components/certificates/NamePage';
 import { Problem } from '~/components/friends/Bits';
@@ -23,10 +24,8 @@ import { Skeleton } from '~/components/Skeleton';
 import { Txt } from '~/components/Txt';
 import { apiOrigin } from '~/lib/api';
 import { certificatePicture, nameMode, shareCertificate, useCertificateName, useCertificates } from '~/lib/certificates';
-import { haptic } from '~/lib/haptics';
 import { useTry } from '~/lib/network';
 import { useEnrollments } from '~/lib/queries';
-import { play } from '~/lib/sounds';
 import { color, mix, tint } from '~/theme/tokens';
 
 const ROOM = mix(color.brandDeep, 60, color.ink);
@@ -120,10 +119,9 @@ export default function Certificates() {
             </View>
           )}
           {name.data && held && held.length > 0 && (
-            <Pressable
+            <Tap
               accessibilityRole="button"
               onPress={() => {
-                haptic.tap();
                 setNaming(true);
               }}
               style={styles.name}
@@ -137,7 +135,7 @@ export default function Certificates() {
                 </Txt>
               </View>
               <Glyph name="chevron" size={18} color={color.textSecondary} />
-            </Pressable>
+            </Tap>
           )}
         </View>
       </ScrollView>
@@ -152,16 +150,14 @@ function One({ certificate: c, width }: { certificate: Certificate; width: numbe
   const [ready, setReady] = useState(false);
   const height = (width * CERTIFICATE_SIZE.height) / CERTIFICATE_SIZE.width;
   const see = () => {
-    haptic.tap();
-    play('next');
     void WebBrowser.openBrowserAsync(verifyUrl(c.code, apiOrigin));
   };
   return (
     <View style={styles.one}>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Certificate for ${c.data.courseTitle}. Open its page.`} onPress={see} style={[styles.picture, { width, height }]}>
+      <Tap sound="next" accessibilityRole="button" accessibilityLabel={`Certificate for ${c.data.courseTitle}. Open its page.`} onPress={see} style={[styles.picture, { width, height }]}>
         {!ready && <Skeleton height={height} width={width} radius={14} />}
         <Image source={certificatePicture(c)} style={StyleSheet.absoluteFill} contentFit="cover" transition={200} onLoad={() => setReady(true)} />
-      </Pressable>
+      </Tap>
       <View>
         <Txt size={23} weight="display" leading={1.14}>
           {c.data.courseTitle}

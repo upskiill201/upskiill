@@ -1,17 +1,17 @@
 /** One family of medals up close: every level, when it was won, and what the next one takes. */
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import { Bar } from '~/components/Bar';
 import { Button } from '~/components/Button';
+import { Tap } from '~/components/Tap';
 import { AWARD_LOOK } from '~/components/prize/Award';
 import { Living } from '~/components/prize/Living';
 import { ShareButton } from '~/components/share/ShareButton';
 import { Sheet } from '~/components/Sheet';
 import { Txt } from '~/components/Txt';
 import { progressLine, useMarkSeen, type Award } from '~/lib/awards';
-import { haptic } from '~/lib/haptics';
-import { play } from '~/lib/sounds';
+import { lively } from '~/theme/motion';
 import { color, tint } from '~/theme/tokens';
 import { Medal } from './Medal';
 
@@ -40,7 +40,7 @@ function Body({ award, onClose }: { award: Award; onClose: () => void }) {
   return (
     <ScrollView bounces={false} showsVerticalScrollIndicator={false} contentContainerStyle={styles.body}>
       <View style={[styles.top, { height: size * 1.12 }]}>
-        <Animated.View key={level} entering={ZoomIn.springify().damping(12).stiffness(170)}>
+        <Animated.View key={level} entering={lively(ZoomIn)}>
           {tier.isUnlocked ? <Living size={size}>{medal}</Living> : medal}
         </Animated.View>
         {tier.isUnlocked && (
@@ -78,20 +78,20 @@ function Body({ award, onClose }: { award: Award; onClose: () => void }) {
       {award.tiers.length > 1 && (
         <View style={styles.levels} accessibilityRole="radiogroup">
           {award.tiers.map((t) => (
-            <Pressable
+            <Tap
               key={t.level}
               accessibilityRole="radio"
               accessibilityState={{ checked: t.level === level }}
               accessibilityLabel={`${t.name}, ${t.isUnlocked ? 'won' : 'not won yet'}`}
+              feel="select"
+              sound="next"
               onPress={() => {
-                haptic.select();
-                play('next');
                 setLevel(t.level);
               }}
               style={[styles.level, t.level === level && { backgroundColor: tint(tone, 16) }]}
             >
               <Medal award={award} level={t.level} size={50} />
-            </Pressable>
+            </Tap>
           ))}
         </View>
       )}

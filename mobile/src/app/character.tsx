@@ -1,7 +1,7 @@
 /** Build your character. Every choice is shown on you, so you see it before you tap it. */
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AVATAR_PARTS, avatarFromUrl, builtAvatarUrl, encodeAvatar, randomAvatar, seedAvatar, type AvatarConfig, type AvatarPart } from '@/lib/avatar/avatar';
@@ -12,11 +12,13 @@ import { Button } from '~/components/Button';
 import { Face } from '~/components/Face';
 import { Glyph } from '~/components/Glyph';
 import { LeaveSheet } from '~/components/LeaveSheet';
+import { Tap } from '~/components/Tap';
 import { Txt } from '~/components/Txt';
 import { haptic } from '~/lib/haptics';
 import { useSaveProfile } from '~/lib/profile';
 import { useMe } from '~/lib/queries';
 import { play } from '~/lib/sounds';
+import { LIVELY } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 
 interface Section {
@@ -95,8 +97,6 @@ function Builder({ start }: { start: AvatarConfig }) {
   const tile = Math.floor((width - 40 - GAP * 3) / 4);
 
   const wear = (next: AvatarConfig) => {
-    haptic.select();
-    play('next');
     setProblem(null);
     setLook(next);
   };
@@ -133,13 +133,13 @@ function Builder({ start }: { start: AvatarConfig }) {
       <View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs} accessibilityRole="tablist">
           {TABS.map((t, i) => (
-            <Pressable
+            <Tap
               key={t.label}
               accessibilityRole="tab"
               accessibilityState={{ selected: i === tab }}
+              feel="select"
+              sound="next"
               onPress={() => {
-                haptic.select();
-                play('next');
                 setTab(i);
                 list.current?.scrollTo({ y: 0, animated: false });
               }}
@@ -148,7 +148,7 @@ function Builder({ start }: { start: AvatarConfig }) {
               <Txt size={15.5} weight="heavy" color={i === tab ? color.white : color.inkSoft} maxFontSizeMultiplier={1.2}>
                 {t.label}
               </Txt>
-            </Pressable>
+            </Tap>
           ))}
         </ScrollView>
       </View>
@@ -160,7 +160,7 @@ function Builder({ start }: { start: AvatarConfig }) {
               {PERSONAS.map((p) => {
                 const on = encodeAvatar(p.config) === code;
                 return (
-                  <Pressable key={p.id} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={`${p.name}. ${p.vibe}`} onPress={() => wear(p.config)} style={[styles.persona, { width: (width - 40 - GAP * 2) / 3 }]}>
+                  <Tap feel="select" sound="next" key={p.id} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={`${p.name}. ${p.vibe}`} onPress={() => wear(p.config)} style={[styles.persona, { width: (width - 40 - GAP * 2) / 3 }]}>
                     <View style={[styles.ring, on && styles.ringOn]}>
                       <Face userId="" url={builtAvatarUrl(p.config)} size={(width - 40 - GAP * 2) / 3 - 22} />
                     </View>
@@ -170,7 +170,7 @@ function Builder({ start }: { start: AvatarConfig }) {
                     <Txt size={12.5} weight="bold" center color={color.textSecondary} leading={1.2} maxFontSizeMultiplier={1.15}>
                       {p.vibe}
                     </Txt>
-                  </Pressable>
+                  </Tap>
                 );
               })}
             </View>
@@ -184,16 +184,18 @@ function Builder({ start }: { start: AvatarConfig }) {
                   {range(AVATAR_PARTS[s.part]).map((v) => {
                     const on = look[s.part] === v;
                     return (
-                      <Pressable
+                      <Tap
                         key={v}
                         accessibilityRole="radio"
                         accessibilityState={{ checked: on }}
                         accessibilityLabel={`${s.title} ${v + 1}`}
+                        feel="select"
+                        sound="next"
                         onPress={() => wear({ ...look, [s.part]: v })}
                         style={[styles.ring, on && styles.ringOn]}
                       >
                         {s.dots ? <View style={[styles.dot, { backgroundColor: s.dots[v] }]} /> : <Face userId="" url={builtAvatarUrl({ ...look, [s.part]: v })} size={tile - 10} />}
-                      </Pressable>
+                      </Tap>
                     );
                   })}
                 </View>
@@ -213,12 +215,12 @@ function Builder({ start }: { start: AvatarConfig }) {
       </View>
 
       <BackButton close onPress={() => (changed ? setLeaving(true) : router.back())} />
-      <Pressable
+      <Tap
         accessibilityRole="button"
         accessibilityLabel="Surprise me"
+        feel="press"
+        sound="plant"
         onPress={() => {
-          haptic.press();
-          play('plant');
           setProblem(null);
           setLook(randomAvatar());
         }}
@@ -228,7 +230,7 @@ function Builder({ start }: { start: AvatarConfig }) {
         <Txt size={15} weight="heavy" maxFontSizeMultiplier={1.15}>
           Surprise me
         </Txt>
-      </Pressable>
+      </Tap>
       <LeaveSheet open={leaving} line="Your new look isn't saved yet." onStay={() => setLeaving(false)} />
     </View>
   );
@@ -242,7 +244,7 @@ function Bouncing({ code, children }: { code: string; children: React.ReactNode 
   useEffect(() => {
     if (was.current === code) return;
     was.current = code;
-    if (!reduce) t.set(withSequence(withTiming(0.94, { duration: 70 }), withSpring(1, { damping: 7, stiffness: 260 })));
+    if (!reduce) t.set(withSequence(withTiming(0.94, { duration: 70 }), withSpring(1, LIVELY)));
   }, [code, reduce, t]);
   const hop = useAnimatedStyle(() => ({ transform: [{ scale: t.get() }] }));
   return <Animated.View style={[styles.bust, hop]}>{children}</Animated.View>;

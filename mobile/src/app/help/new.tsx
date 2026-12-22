@@ -1,11 +1,12 @@
 /** Writing to us. */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Art } from '~/components/Art';
 import { BackButton } from '~/components/BackButton';
 import { Button } from '~/components/Button';
+import { Tap } from '~/components/Tap';
 import { Problem } from '~/components/friends/Bits';
 import { LeaveSheet } from '~/components/LeaveSheet';
 import { MoodFace, MOODS } from '~/components/MoodFace';
@@ -37,7 +38,7 @@ export default function NewMessage() {
     });
 
   return (
-    <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={styles.page} behavior="padding">
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.body, { paddingTop: insets.top + 12 }]}>
         <View style={styles.hero}>
           <Art name={ask.art} size={88} />
@@ -50,14 +51,14 @@ export default function NewMessage() {
             {MOODS.map((m) => {
               const on = mood === m.value;
               return (
-                <Pressable
+                <Tap
                   key={m.value}
                   accessibilityRole="radio"
                   accessibilityLabel={m.label}
                   accessibilityState={{ checked: on }}
+                  feel="select"
+                  sound="select"
                   onPress={() => {
-                    haptic.select();
-                    play('select');
                     setMood(m.value);
                   }}
                   style={[styles.mood, mood !== null && !on && styles.faint]}
@@ -65,7 +66,7 @@ export default function NewMessage() {
                   <View style={on && styles.grown}>
                     <MoodFace value={m.value} size={54} />
                   </View>
-                </Pressable>
+                </Tap>
               );
             })}
           </View>
@@ -80,13 +81,13 @@ export default function NewMessage() {
             {TOPICS.map((t) => {
               const on = t.kind === topic;
               return (
-                <Pressable
+                <Tap
                   key={t.kind}
                   accessibilityRole="radio"
                   accessibilityState={{ checked: on }}
+                  feel="select"
+                  sound="select"
                   onPress={() => {
-                    haptic.select();
-                    play('select');
                     setTopic(t.kind);
                   }}
                   style={[styles.topic, on && { backgroundColor: tint(ask.tone, 22) }]}
@@ -94,7 +95,7 @@ export default function NewMessage() {
                   <Txt size={15.5} weight="heavy" color={on ? mix(ask.tone, 70, color.ink) : color.textSecondary} maxFontSizeMultiplier={1.15}>
                     {t.label}
                   </Txt>
-                </Pressable>
+                </Tap>
               );
             })}
           </View>

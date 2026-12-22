@@ -13,8 +13,10 @@ import { Txt } from '~/components/Txt';
 import { haptic } from '~/lib/haptics';
 import { play } from '~/lib/sounds';
 import { say } from '~/lib/voice';
+import { lively, CALM, LIVELY } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 import { Chunky, Podium, Title, useCountUp } from './Glory';
+import { Impact } from './Reveal';
 import { Stage } from './Stage';
 
 const TAPS = 3;
@@ -104,7 +106,7 @@ export function Gift({ title, prizes, openLine = 'Save your progress to keep the
   // Opened, the chest sinks back so what was in it has the light to itself.
   const back = useSharedValue(0);
   useEffect(() => {
-    if (open) back.set(reduce ? 1 : withDelay(620, withSpring(1, { damping: 16, stiffness: 130 })));
+    if (open) back.set(reduce ? 1 : withDelay(620, withSpring(1, CALM)));
   }, [open, reduce, back]);
   const sink = useAnimatedStyle(() => ({ transform: [{ scale: 1 - back.get() * 0.42 }] }));
 
@@ -112,7 +114,7 @@ export function Gift({ title, prizes, openLine = 'Save your progress to keep the
     <Stage
       tone={tone}
       at={0.42}
-      says={open ? { line: lines.open, pose: 'cheering', wait: 1300 } : { line: stuck ?? (taps === 0 ? lines.shut : LINE[taps]), pose: stuck ? 'thinking' : 'pointing', wait: taps === 0 && !stuck ? 700 : 0 }}
+      says={open ? { line: lines.open, act: 'yes', wait: 1300 } : { line: stuck ?? (taps === 0 ? lines.shut : LINE[taps]), act: stuck ? 'oops' : taps === 0 ? 'scheme' : 'wow', wait: taps === 0 && !stuck ? 700 : 0 }}
       footer={
         <Animated.View key={open ? 'won' : 'shut'} entering={open ? FadeIn.delay(reduce ? 0 : 1100) : undefined} style={building && styles.hush} pointerEvents={building ? 'none' : 'auto'}>
           <Button kind="inverted" tone={tone} label={open ? doneLabel : 'Tap the chest'} onPress={open ? () => onDone(true) : tap} />
@@ -121,8 +123,9 @@ export function Gift({ title, prizes, openLine = 'Save your progress to keep the
         </Animated.View>
       }
     >
-      {open && <Confetti pieces={60} top={0.44} />}
-      <Animated.View key={open ? 'won' : 'shut'} entering={FadeInDown.delay(open && !reduce ? 220 : 0).springify().damping(15)} style={styles.words}>
+      {open && <Impact at={0.5} big={rarity !== undefined && !/common/i.test(rarity)} />}
+      {open && <Confetti pieces={70} top={0.44} />}
+      <Animated.View key={open ? 'won' : 'shut'} entering={lively(FadeInDown.delay(open && !reduce ? 220 : 0))} style={styles.words}>
         <Title size={36} tone={tone}>
           {open ? 'All yours!' : title}
         </Title>
@@ -161,7 +164,7 @@ function Rising({ from, toward, wait, children }: { from: number; toward: number
   const reduce = useReducedMotion();
   const t = useSharedValue(reduce ? 1 : 0);
   useEffect(() => {
-    if (!reduce) t.set(withDelay(wait, withSpring(1, { damping: 11, stiffness: 110 })));
+    if (!reduce) t.set(withDelay(wait, withSpring(1, LIVELY)));
   }, [reduce, t, wait]);
   const fly = useAnimatedStyle(() => {
     const p = t.get();

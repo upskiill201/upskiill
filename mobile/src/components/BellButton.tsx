@@ -1,11 +1,11 @@
 /** The way to what's new, with how many. */
 import { router } from 'expo-router';
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withTiming, ZoomIn } from 'react-native-reanimated';
-import { haptic } from '~/lib/haptics';
+import { Tap } from '~/components/Tap';
 import { useUnread } from '~/lib/notices';
-import { play } from '~/lib/sounds';
+import { lively } from '~/theme/motion';
 import { color } from '~/theme/tokens';
 import { Art } from './Art';
 import { Txt } from './Txt';
@@ -21,12 +21,11 @@ export function BellButton() {
   }, [count, reduce, swing]);
   const ring = useAnimatedStyle(() => ({ transformOrigin: '50% 8%', transform: [{ rotate: `${swing.get()}deg` }] }));
   return (
-    <Pressable
+    <Tap
       accessibilityRole="button"
       accessibilityLabel={count > 0 ? `What's new. ${count} you haven't seen.` : "What's new"}
+      sound="next"
       onPress={() => {
-        haptic.tap();
-        play('next');
         router.push('/notifications');
       }}
       style={styles.round}
@@ -35,7 +34,7 @@ export function BellButton() {
         <Art name="bell" size={30} />
       </Animated.View>
       {count > 0 && (
-        <Animated.View entering={ZoomIn.springify().damping(9)} style={styles.badge}>
+        <Animated.View entering={lively(ZoomIn)} style={styles.badge}>
           <View>
             <Txt size={11.5} weight="heavy" color={color.white} leading={1.2} maxFontSizeMultiplier={1}>
               {count > 9 ? '9+' : count}
@@ -43,7 +42,7 @@ export function BellButton() {
           </View>
         </Animated.View>
       )}
-    </Pressable>
+    </Tap>
   );
 }
 

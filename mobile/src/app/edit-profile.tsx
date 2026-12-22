@@ -3,7 +3,7 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { launchImageLibraryAsync } from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackButton } from '~/components/BackButton';
 import { Button } from '~/components/Button';
@@ -113,7 +113,7 @@ function Form({ profile }: { profile: Profile }) {
   };
 
   return (
-    <View style={styles.page}>
+    <KeyboardAvoidingView behavior="padding" enabled={Platform.OS === 'android'} style={styles.page}>
       <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.body, { paddingTop: insets.top + 8 }]}>
         <Txt size={26} weight="display" center leading={1.6} accessibilityRole="header">
           Edit profile
@@ -177,7 +177,7 @@ function Form({ profile }: { profile: Profile }) {
               }
         }
       />
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

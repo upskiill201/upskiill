@@ -1,9 +1,10 @@
 /** One post with everything under it, and a place to answer. */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackButton, TopStrip } from '~/components/BackButton';
+import { Tap } from '~/components/Tap';
 import { CommentRow } from '~/components/community/CommentRow';
 import { PostCard } from '~/components/community/PostCard';
 import { Face } from '~/components/Face';
@@ -46,7 +47,6 @@ export default function PostPage() {
   const asked = p?.postType === 'QUESTION';
 
   const answer = (c: Comment | null) => {
-    haptic.tap();
     setTo(c);
     box.current?.focus();
   };
@@ -62,7 +62,6 @@ export default function PostPage() {
       if (!to) setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 350);
     });
   const moreOnComment = (c: Comment) => {
-    haptic.tap();
     const own = c.author.id === me?.id;
     setAbout({
       target: 'COMMENT',
@@ -75,7 +74,7 @@ export default function PostPage() {
   const quiet = !p ? '' : p.author.id === me?.id ? "It's up! Answers will land right here." : asked ? `${first(p.author.fullName)} is waiting. Know this one?` : 'Nobody has said anything yet. Go first!';
 
   return (
-    <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={styles.page} behavior="padding">
       <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" showsVerticalScrollIndicator={false} contentContainerStyle={[styles.body, { paddingTop: insets.top + 64 }]}>
         {p ? (
           <>
@@ -85,7 +84,6 @@ export default function PostPage() {
               from={p.community?.name}
               onReply={() => answer(null)}
               onMore={() => {
-                haptic.tap();
                 setAbout(aboutPost(p, me?.id, () => removePost(p.id), p.canModerate));
               }}
             />
@@ -97,7 +95,7 @@ export default function PostPage() {
                 <Skeleton height={90} radius={22} />
               </View>
             ) : shown.length === 0 ? (
-              !p.isLocked && <TeySays pose="pointing" lineKey="first" line={quiet} />
+              !p.isLocked && <TeySays act="point" lineKey="first" line={quiet} />
             ) : (
               <View>
                 <Heading>{asked ? countOf(comments.data.total, 'answer') : countOf(comments.data.total, 'reply', 'replies')}</Heading>
@@ -108,7 +106,7 @@ export default function PostPage() {
             )}
           </>
         ) : gone ? (
-          <TeySays pose="thinking" lineKey="gone" line="This post isn't here any more. Its writer may have taken it down." />
+          <TeySays act="oops" lineKey="gone" line="This post isn't here any more. Its writer may have taken it down." />
         ) : post.error ? (
           <LoadFailed line="I couldn't open that post. Check your connection?" busy={post.isValidating} onRetry={() => void post.mutate()} />
         ) : (
@@ -132,9 +130,9 @@ export default function PostPage() {
                   <Txt size={14} weight="heavy" color={color.brandDeep} style={styles.flex} numberOfLines={1}>
                     Replying to {to.author.fullName}
                   </Txt>
-                  <Pressable accessibilityRole="button" accessibilityLabel="Answer the post instead" hitSlop={12} onPress={() => setTo(null)}>
+                  <Tap accessibilityRole="button" accessibilityLabel="Answer the post instead" hitSlop={12} onPress={() => setTo(null)}>
                     <Glyph name="close" size={18} color={color.textSecondary} />
-                  </Pressable>
+                  </Tap>
                 </View>
               )}
               <Problem>{problem}</Problem>

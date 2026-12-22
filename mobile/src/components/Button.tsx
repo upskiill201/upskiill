@@ -1,8 +1,8 @@
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
-import { haptic } from '~/lib/haptics';
-import { playTap } from '~/lib/sounds';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import type { Touch } from '~/lib/touch';
 import { color, radius, shade } from '~/theme/tokens';
 import { PressFace } from './PressFace';
+import { Tap } from './Tap';
 import { Txt } from './Txt';
 
 export function Button({
@@ -12,7 +12,8 @@ export function Button({
   kind = 'solid',
   busy = false,
   disabled = false,
-}: {
+  sound,
+}: Pick<Touch, 'sound'> & {
   label: string;
   onPress: () => void;
   tone?: string;
@@ -22,18 +23,13 @@ export function Button({
   disabled?: boolean;
 }) {
   const off = disabled || busy;
-  const press = () => {
-    haptic.press();
-    onPress();
-    playTap();
-  };
   if (kind === 'plain')
     return (
-      <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={off} onPress={press} style={({ pressed }) => [styles.plain, pressed && styles.pressed]}>
+      <Tap feel="press" sound={sound} accessibilityRole="button" accessibilityLabel={label} disabled={off} onPress={onPress} style={({ pressed }) => [styles.plain, pressed && styles.pressed]}>
         <Txt size={17} weight="heavy" center color={color.white}>
           {label}
         </Txt>
-      </Pressable>
+      </Tap>
     );
   const face = disabled ? color.border : kind === 'solid' ? tone : color.white;
   const ink = disabled ? color.textMuted : kind === 'solid' ? color.white : tone;
@@ -47,7 +43,8 @@ export function Button({
       disabled={off}
       state={{ busy }}
       label={label}
-      onPress={press}
+      sound={sound}
+      onPress={onPress}
       style={styles.face}
     >
       {busy ? <ActivityIndicator color={ink} /> : <View><Txt size={16} weight="heavy" caps center color={ink}>{label}</Txt></View>}

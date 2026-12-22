@@ -1,7 +1,5 @@
 /** A small 3D button for the end of a row. */
 import { ActivityIndicator, StyleSheet } from 'react-native';
-import { haptic } from '~/lib/haptics';
-import { playTap } from '~/lib/sounds';
 import { color, shade } from '~/theme/tokens';
 import { Glyph, type GlyphName } from './Glyph';
 import { PressFace } from './PressFace';
@@ -19,11 +17,8 @@ export function Pill({ label, says, icon, tone = color.brand, quiet, busy, disab
       label={says ?? label}
       state={{ busy }}
       disabled={disabled || busy}
-      onPress={() => {
-        haptic.press();
-        onPress();
-        playTap();
-      }}
+      inList
+      onPress={onPress}
       style={styles.face}
     >
       {busy ? (
