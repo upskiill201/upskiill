@@ -8,13 +8,13 @@
  */
 
 import React, { useMemo, useState } from 'react';
-import Avatar from '@/components/ui/Avatar';
 import { Glyph } from '@/components/art/Glyph';
-import { AVATAR_PARTS, builtAvatarUrl, encodeAvatar, randomAvatar, type AvatarConfig, type AvatarPart } from '@/lib/avatar/avatar';
-import { AVATAR_BG, AVATAR_HAIR, AVATAR_SHIRT, AVATAR_SKIN } from '@/lib/avatar/draw';
+import { AVATAR_PARTS, encodeAvatar, randomAvatar, type AvatarConfig, type AvatarPart } from '@/lib/avatar/avatar';
+import { AVATAR_BG, AVATAR_CLOSE_PARTS, AVATAR_HAIR, AVATAR_SHIRT, AVATAR_SKIN } from '@/lib/avatar/draw';
 import { PERSONAS } from '@/lib/avatar/personas';
 import { playSound } from '@/lib/audio/lessonSounds';
 import { playHaptic } from '@/lib/haptics';
+import { AvatarArt } from './AvatarArt';
 import styles from './AvatarStudio.module.css';
 
 type TabId = 'vibe' | 'face' | 'hair' | 'eyes' | 'mouth' | 'style';
@@ -78,7 +78,9 @@ export default function AvatarBuilder({ initial, busy, onCancel, onSave }: Props
   return (
     <div className={styles.builder}>
       <div className={styles.preview}>
-        <Avatar src={builtAvatarUrl(config)} px={136} name="Your character" />
+        <div className={styles.stage} role="img" aria-label="Your character" style={{ background: AVATAR_BG[config.bg] }}>
+          <AvatarArt config={config} className={styles.figure} />
+        </div>
         <div className={styles.previewText}>
           <strong>{persona ? persona.name : 'Your character'}</strong>
           <span>{persona ? `${persona.vibe} · "${persona.line}"` : 'Tap anything below to change it.'}</span>
@@ -131,7 +133,7 @@ export default function AvatarBuilder({ initial, busy, onCancel, onSave }: Props
                     setConfig(p.config);
                   }}
                 >
-                  <Avatar src={builtAvatarUrl(p.config)} px={72} name={p.name} />
+                  <AvatarArt config={p.config} className={styles.art} />
                   <span className={styles.personaName}>{p.name}</span>
                   <span className={styles.personaVibe}>{p.vibe}</span>
                 </button>
@@ -168,7 +170,7 @@ export default function AvatarBuilder({ initial, busy, onCancel, onSave }: Props
                       aria-pressed={config[sec.part] === i}
                       onClick={() => set(sec.part, i)}
                     >
-                      <Avatar src={builtAvatarUrl({ ...config, [sec.part]: i })} px={60} name="" />
+                      <AvatarArt config={{ ...config, [sec.part]: i }} close={AVATAR_CLOSE_PARTS.has(sec.part)} className={styles.art} />
                     </button>
                   ))}
                 </div>

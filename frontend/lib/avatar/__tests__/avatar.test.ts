@@ -43,6 +43,30 @@ describe('Teyro characters', () => {
     }
   });
 
+  it('still reads and draws every character saved before the 2026-12-22 redraw', () => {
+    // The highest option of every part back then, and a few real codes.
+    for (const code of ['772e8736143987', '022e0714010071', '16050000000856']) {
+      const c = decodeAvatar(code);
+      expect(c).not.toBeNull();
+      expect(encodeAvatar(c!)).toBe(code);
+      expect(avatarSvg(c!)).not.toMatch(/undefined|NaN/);
+    }
+  });
+
+  it('the face given to someone who never chose one only uses the original options', () => {
+    const first = { bg: 8, skin: 8, head: 3, hair: 15, hairColor: 9, eyes: 8, brows: 4, mouth: 7, blush: 2, beard: 5, glasses: 4, extra: 10, shirt: 9, outfit: 8 };
+    for (let i = 0; i < 300; i++) {
+      const c = seedAvatar(`learner-${i}`);
+      for (const [part, n] of Object.entries(first)) expect(c[part as keyof typeof first]).toBeLessThan(n);
+    }
+  });
+
+  it('draws bare, for the builder, with no circle or background', () => {
+    const svg = avatarSvg(PERSONAS[0].config, { shape: 'bare', close: true });
+    expect(svg).not.toContain('<circle cx="180" cy="180"');
+    expect(svg).toContain('viewBox="76 118 208 208"');
+  });
+
   it('draws every option without broken markup', () => {
     const base = PERSONAS[0].config;
     for (const [part, n] of Object.entries(AVATAR_PARTS)) {

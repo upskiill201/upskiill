@@ -1,15 +1,15 @@
 /** Build your character. Every choice is shown on you, so you see it before you tap it. */
 import { router } from 'expo-router';
-import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 import Animated, { FadeIn, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AVATAR_PARTS, avatarFromUrl, builtAvatarUrl, encodeAvatar, randomAvatar, seedAvatar, type AvatarConfig, type AvatarPart } from '@/lib/avatar/avatar';
-import { AVATAR_BG, AVATAR_HAIR, AVATAR_SHIRT, AVATAR_SKIN } from '@/lib/avatar/draw';
+import { AVATAR_BG, AVATAR_CLOSE_PARTS, AVATAR_HAIR, AVATAR_SHIRT, AVATAR_SKIN, avatarSvg } from '@/lib/avatar/draw';
 import { PERSONAS } from '@/lib/avatar/personas';
 import { BackButton } from '~/components/BackButton';
 import { Button } from '~/components/Button';
-import { Face } from '~/components/Face';
 import { Glyph } from '~/components/Glyph';
 import { LeaveSheet } from '~/components/LeaveSheet';
 import { Tap } from '~/components/Tap';
@@ -93,8 +93,8 @@ function Builder({ start }: { start: AvatarConfig }) {
   const changed = code !== encodeAvatar(first);
   const persona = useMemo(() => PERSONAS.find((p) => encodeAvatar(p.config) === code), [code]);
   const list = useRef<ComponentRef<typeof ScrollView>>(null);
-  const big = Math.min(180, height * 0.2);
-  const tile = Math.floor((width - 40 - GAP * 3) / 4);
+  const big = Math.min(250, height * 0.27, width - 40);
+  const tile = Math.floor((width - 40 - GAP * 2) / 3);
 
   const wear = (next: AvatarConfig) => {
     setProblem(null);
@@ -116,18 +116,19 @@ function Builder({ start }: { start: AvatarConfig }) {
 
   return (
     <View style={styles.page}>
-      <View style={[styles.stage, { backgroundColor: AVATAR_BG[look.bg], paddingTop: insets.top + 14 }]}>
+      <View style={[styles.stage, { backgroundColor: AVATAR_BG[look.bg], paddingTop: insets.top + 48 }]}>
         <Bouncing code={code}>
-          <Face userId="" url={builtAvatarUrl(look)} size={big} />
+          <Look look={look} size={big} />
         </Bouncing>
-        <View style={styles.words} accessibilityLiveRegion="polite">
-          <Txt size={22} weight="display" center leading={1.1} numberOfLines={1}>
-            {persona ? persona.name : 'Your character'}
-          </Txt>
-          <Txt size={14.5} weight="bold" center color={color.inkSoft} numberOfLines={1}>
-            {persona ? persona.line : 'Tap anything to change it.'}
-          </Txt>
-        </View>
+      </View>
+
+      <View style={styles.words} accessibilityLiveRegion="polite">
+        <Txt size={22} weight="display" center leading={1.1} numberOfLines={1}>
+          {persona ? persona.name : 'Your character'}
+        </Txt>
+        <Txt size={14.5} weight="bold" center color={color.inkSoft} numberOfLines={1}>
+          {persona ? persona.line : 'Tap anything to change it.'}
+        </Txt>
       </View>
 
       <View>
@@ -160,9 +161,9 @@ function Builder({ start }: { start: AvatarConfig }) {
               {PERSONAS.map((p) => {
                 const on = encodeAvatar(p.config) === code;
                 return (
-                  <Tap feel="select" sound="next" key={p.id} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={`${p.name}. ${p.vibe}`} onPress={() => wear(p.config)} style={[styles.persona, { width: (width - 40 - GAP * 2) / 3 }]}>
+                  <Tap feel="select" sound="next" key={p.id} accessibilityRole="radio" accessibilityState={{ checked: on }} accessibilityLabel={`${p.name}. ${p.vibe}`} onPress={() => wear(p.config)} style={[styles.persona, { width: tile }]}>
                     <View style={[styles.ring, on && styles.ringOn]}>
-                      <Face userId="" url={builtAvatarUrl(p.config)} size={(width - 40 - GAP * 2) / 3 - 22} />
+                      <Look look={p.config} size={tile - 12} />
                     </View>
                     <Txt size={13.5} weight="heavy" center leading={1.2} maxFontSizeMultiplier={1.15}>
                       {p.name}
@@ -192,9 +193,9 @@ function Builder({ start }: { start: AvatarConfig }) {
                         feel="select"
                         sound="next"
                         onPress={() => wear({ ...look, [s.part]: v })}
-                        style={[styles.ring, on && styles.ringOn]}
+                        style={[s.dots ? styles.dotRing : styles.ring, on && styles.ringOn]}
                       >
-                        {s.dots ? <View style={[styles.dot, { backgroundColor: s.dots[v] }]} /> : <Face userId="" url={builtAvatarUrl({ ...look, [s.part]: v })} size={tile - 10} />}
+                        {s.dots ? <View style={[styles.dot, { backgroundColor: s.dots[v] }]} /> : <Look look={{ ...look, [s.part]: v }} close={AVATAR_CLOSE_PARTS.has(s.part)} size={tile - 12} />}
                       </Tap>
                     );
                   })}
@@ -236,6 +237,18 @@ function Builder({ start }: { start: AvatarConfig }) {
   );
 }
 
+/** A character on their own colour, edge to edge. `close` comes in on the face. */
+const Look = memo(
+  function Look({ look, size, close }: { look: AvatarConfig; size: number; close?: boolean }) {
+    return (
+      <View style={[styles.look, { width: size, height: size, backgroundColor: AVATAR_BG[look.bg] }]} accessible={false}>
+        <SvgXml xml={avatarSvg(look, { shape: 'bare', close })} width={size} height={size} />
+      </View>
+    );
+  },
+  (a, b) => a.size === b.size && a.close === b.close && encodeAvatar(a.look) === encodeAvatar(b.look),
+);
+
 /** A small hop whenever something changes. */
 function Bouncing({ code, children }: { code: string; children: React.ReactNode }) {
   const reduce = useReducedMotion();
@@ -244,18 +257,19 @@ function Bouncing({ code, children }: { code: string; children: React.ReactNode 
   useEffect(() => {
     if (was.current === code) return;
     was.current = code;
-    if (!reduce) t.set(withSequence(withTiming(0.94, { duration: 70 }), withSpring(1, LIVELY)));
+    if (!reduce) t.set(withSequence(withTiming(0.95, { duration: 70 }), withSpring(1, LIVELY)));
   }, [code, reduce, t]);
   const hop = useAnimatedStyle(() => ({ transform: [{ scale: t.get() }] }));
-  return <Animated.View style={[styles.bust, hop]}>{children}</Animated.View>;
+  return <Animated.View style={[styles.hop, hop]}>{children}</Animated.View>;
 }
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: color.white },
   flex: { flex: 1 },
-  stage: { alignItems: 'center', gap: 8, paddingBottom: 16, paddingHorizontal: 20 },
-  bust: { borderRadius: 999, borderWidth: 6, borderColor: color.white, backgroundColor: color.white, marginTop: 40 },
-  words: { alignSelf: 'stretch' },
+  stage: { alignItems: 'center', overflow: 'hidden' },
+  hop: { transformOrigin: 'bottom' },
+  look: { overflow: 'hidden', borderRadius: 18 },
+  words: { paddingHorizontal: 20, paddingTop: 12, gap: 2 },
   tabs: { gap: 8, paddingHorizontal: 20, paddingVertical: 12 },
   tab: { minHeight: 44, justifyContent: 'center', borderRadius: 22, backgroundColor: color.section, paddingHorizontal: 16 },
   tabOn: { backgroundColor: color.brand },
@@ -264,7 +278,8 @@ const styles = StyleSheet.create({
   section: { gap: 10 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
   persona: { alignItems: 'center', gap: 2, paddingBottom: 8 },
-  ring: { borderRadius: 999, borderWidth: 4, borderColor: color.white, padding: 1 },
+  ring: { borderRadius: 24, borderWidth: 4, borderColor: color.white, padding: 2 },
+  dotRing: { borderRadius: 999, borderWidth: 4, borderColor: color.white, padding: 1 },
   ringOn: { borderColor: color.brand },
   dot: { width: 50, height: 50, borderRadius: 25, borderWidth: 1.5, borderColor: color.border },
   foot: { paddingHorizontal: 20, paddingTop: 10, gap: 8, borderTopWidth: 1.5, borderTopColor: color.border },

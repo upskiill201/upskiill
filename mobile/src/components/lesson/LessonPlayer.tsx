@@ -63,8 +63,9 @@ import { Offer } from './run/Offer';
 import { Over } from './run/Over';
 import { Quit } from './run/Quit';
 import { RunBar } from './run/RunBar';
-import { RUN_MOMENT_MS, RunMoment } from './run/RunMoment';
 import { Stops } from './run/Stops';
+import { Storm } from './run/Storm';
+import { Strike, type Power } from './run/Strike';
 import { SurpriseCard, type SurpriseKind } from './run/SurpriseCard';
 import { VerdictPanel, type Verdict } from './run/Verdict';
 
@@ -97,13 +98,13 @@ const CONFIDENCE = [
 /** Left on a fuse lit then. */
 const secondsLeft = (lit: number) => Math.ceil((SPEED_MS - (Date.now() - lit)) / 1000);
 
-/** The sparks land first, then a new rung takes the room. */
-const MOMENT_WAIT_MS = 620;
+/** The sparks land, the bar takes a breath, and then it lets go. */
+const STRIKE_WAIT_MS = FLIGHT_MS + 190;
 const BEAT_MS = 1900;
 /** The bar fills, and only then the score. */
 const CLOSING_MS = 1250;
 
-/** A run that just reached a rung, and the XP it's about to drop in the pot. */
+/** A run that just reached a rung: Tey's show, and the XP it's about to drop in the pot. */
 interface Moment {
   run: number;
   rung: ComboRung;
@@ -214,6 +215,16 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
   const [record] = useState(bestRunSoFar);
   const answered = useRef<Spot | null>(null);
   const lastMissed = useRef(false);
+  /** The bolt: `charge` swells the bar, then it strikes. */
+  const [charge, setCharge] = useState(0);
+  const [strike, setStrike] = useState<{ id: number; power: Power; from: Spot; via: Spot } | null>(null);
+  const bolts = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const calmDown = () => {
+    bolts.current.forEach(clearTimeout);
+    bolts.current = [];
+    setStrike(null);
+  };
+  useEffect(() => () => bolts.current.forEach(clearTimeout), []);
   const [tally, setTally] = useState({ missed: from?.missed ?? [], bestCombo: from?.bestCombo ?? 0, wrong: from?.wrong ?? 0, hintsUsed: from?.hintsUsed ?? 0, skipped: from?.skipped ?? 0 });
   /** The learning card's own next page, while it has one. */
   const [cue, setCue] = useState<Cue | null>(null);
@@ -230,7 +241,8 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
   const touched = useRef<Spot | null>(null);
   const flights = useRef(0);
   const shake = useSharedValue(0);
-  const shaken = useAnimatedStyle(() => ({ transform: [{ translateX: shake.get() }] }));
+  const drop = useSharedValue(0);
+  const shaken = useAnimatedStyle(() => ({ transform: [{ translateX: shake.get() }, { translateY: drop.get() }] }));
 
   const heartsAtRisk = !isReview && !firstEver && !stats?.unlimitedHearts;
   const lives = stats?.lives;
@@ -258,24 +270,6 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
     if (urls.length) void Image.prefetch(urls);
     warmEngines(cards, exercises);
   }, [cards, exercises]);
-
-  // A new rung waits for the sparks, celebrates, then gets out of the way.
-  const momentOn = moment?.on ?? null;
-  const momentRun = moment?.run ?? 0;
-  useEffect(() => {
-    if (momentOn === null) return;
-    const t = setTimeout(
-      () => {
-        if (momentOn) return setMoment(null);
-        play(momentRun >= 15 ? 'run15' : momentRun >= 10 ? 'run10' : momentRun >= 7 ? 'run7' : momentRun >= 5 ? 'run5' : 'run3');
-        haptic.heavy();
-        setTimeout(haptic.heavy, 130);
-        setMoment((m) => m && { ...m, on: true });
-      },
-      momentOn ? RUN_MOMENT_MS : MOMENT_WAIT_MS,
-    );
-    return () => clearTimeout(t);
-  }, [momentOn, momentRun]);
 
   useEffect(() => {
     if (!flight) return;
@@ -464,6 +458,29 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
 
   // ── Practice ──────────────────────────────────────────────────────────
 
+  /** The bar lets go: through the answer, into the button, and into Tey. */
+  const letGo = (power: Power, via: Spot, tip: number) => {
+    if (reduce || !place) return;
+    const id = ++flights.current;
+    const from = { x: place.x + place.width * Math.min(1, tip), y: place.y };
+    const later = (ms: number, f: () => void) => bolts.current.push(setTimeout(f, ms));
+    later(STRIKE_WAIT_MS - 170, () => {
+      setCharge(id);
+      play('surge');
+    });
+    later(STRIKE_WAIT_MS, () => {
+      setStrike({ id, power, from, via });
+      play(power === 3 ? 'thunder' : 'bolt', { rate: power === 2 ? 0.88 : 1 });
+    });
+    later(STRIKE_WAIT_MS + 85, () => {
+      haptic.heavy();
+      const k = [0, 7, 12, 20][power];
+      shake.set(withSequence(withTiming(-k, { duration: 40 }), withTiming(k * 0.8, { duration: 55 }), withTiming(-k * 0.55, { duration: 55 }), withTiming(k * 0.3, { duration: 60 }), withTiming(0, { duration: 70 })));
+      drop.set(withSequence(withTiming(k * 0.9, { duration: 45 }), withTiming(-k * 0.5, { duration: 65 }), withTiming(k * 0.25, { duration: 65 }), withTiming(0, { duration: 80 })));
+    });
+    if (power > 1) later(STRIKE_WAIT_MS + 210, haptic.heavy);
+  };
+
   const splash = (at: Spot, heat: Heat, worth: number) => {
     if (reduce) return;
     flights.current += 1;
@@ -527,8 +544,12 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
       const rightNow = rightFirst + (tally.missed.includes(exercise.id) ? 0 : 1);
       const reached = rungReached(run, tally.bestCombo, rightNow);
       const gain = pays && !playsPot ? (reached?.gain ?? 0) : 0;
-      if (reached) setMoment({ run, rung: reached.rung, gain, news: !playsPot || fixing ? null : run === 5 ? 'Every right answer now pays 2' : run === 10 ? 'Every right answer now pays 3' : null, on: false });
-      else if (run === 2) play('run2', { wait: FLIGHT_MS / 1000 });
+      const flawless = !fixing && questionsLeft === 1 && perfect;
+      if (reached && run >= 5) setMoment({ run, rung: reached.rung, gain, news: !playsPot || fixing ? null : run === 5 ? 'Every right answer now pays 2' : run === 10 ? 'Every right answer now pays 3' : null, on: false });
+      else if (reached) {
+        play('run3', { wait: STRIKE_WAIT_MS / 1000 });
+        setTimeout(() => setBanner(`${run} in a row! ${gain > 0 ? `+${gain} XP` : 'You woke him up.'}`), STRIKE_WAIT_MS + 420);
+      } else if (run === 2) play('run2', { wait: FLIGHT_MS / 1000 });
       splash(spot, heatOf(run), moved);
       const quick = fuse?.pos === quiz.pos ? secondsLeft(fuse.at) : 0;
       if (quick > 0) setTimeout(() => setBanner(`Beat the fuse with ${quick} ${quick === 1 ? 'second' : 'seconds'} left!`), FLIGHT_MS + 200);
@@ -540,9 +561,10 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
         setTimeout(haptic.tap, FLIGHT_MS);
         const tip = lessonProgress(content, { phase, questionsDone: quiz.solved.length + 1, learnCards: cards.length, learnDone: cards.length }) / whole;
         launchSparks(spot, tip, Math.min(7, 3 + heatOf(run)));
+        if (reached || flawless) letGo(flawless || run >= 10 ? 3 : run >= 5 ? 2 : 1, spot, tip);
       }
       const next = reached || fixing ? null : aim(run, questionsLeft - 1);
-      setVerdict({ kind: 'right', title: special ?? pick(fixing ? FIXED : run >= 5 ? HOT : RIGHT), body: exercise.explanation ?? null, aim: next && { run, ...next } });
+      setVerdict({ kind: 'right', title: special ?? pick(fixing ? FIXED : run >= 5 ? HOT : RIGHT), body: exercise.explanation ?? null, aim: next && { run, ...next }, struck: Boolean(reached || flawless) && !reduce });
       return;
     }
     lastMissed.current = true;
@@ -561,7 +583,7 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
       body = exercise.options.find((o) => o.id === response.optionId)?.misconception ?? body;
     }
     const safe = held ? held.banked : pays ? comboBonus(tally.bestCombo, rightFirst) : 0;
-    setVerdict({ kind: 'wrong', title: firstEver ? 'Not quite, and no heart lost' : 'Not quite', body, note: `You'll get another go at the end.${moved < 0 ? ` ${-moved} XP spilled.` : ''}${(held || combo >= 3) && safe > 0 ? ` Your +${safe} XP is safe.` : ''}` });
+    setVerdict({ kind: 'wrong', title: firstEver ? 'Not quite, and no heart lost' : 'Not quite', lost: combo >= 5, body, note: `You'll get another go at the end.${moved < 0 ? ` ${-moved} XP spilled.` : ''}${(held || combo >= 3) && safe > 0 ? ` Your +${safe} XP is safe.` : ''}` });
     if (heartsAtRisk) {
       void api<{ lives?: number; shieldAbsorbed?: boolean }>('/api/gamification/lose-life', { method: 'POST' })
         .then((r) => {
@@ -596,8 +618,16 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
   };
 
   const afterAnswer = () => {
+    calmDown();
+    // He gets his moment before anything else happens.
+    if (moment && !moment.on) {
+      setMoment({ ...moment, on: true });
+      return;
+    }
+    carryOn();
+  };
+  const carryOn = () => {
     if (!isFixing(quiz) && playsPot && offerDue(trace, questionsLeft, mood.surprise === 'allIn')) {
-      setMoment(null);
       setOffering(true);
       return;
     }
@@ -651,7 +681,7 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
 
   useBack(() => {
     // The score is on its way, or has its own button.
-    if (closing || offering || surprise || counting || (save && save.status !== 'failed')) return;
+    if (closing || moment?.on || offering || surprise || counting || (save && save.status !== 'failed')) return;
     if (save) leave();
     else if (leaving !== null) stay();
     else askToLeave();
@@ -743,7 +773,7 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
               answered.current = touched.current;
               setResponse(r);
             }}
-             checked={verdict !== null} memory={memory} />
+             checked={verdict !== null} memory={memory} zap={strike?.id} />
         </LessonPlace.Provider>
         {hintLine && <TeySays act="hmm" line={hintLine} lineKey={`${tally.hintsUsed}-${hintLine}`} />}
       </View>
@@ -838,11 +868,11 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
       }}
     >
       <Embers heat={heatOf(run)} />
-      <View style={styles.bar}>
+      <View style={[styles.bar, moment?.on && styles.above]}>
         <Tap sound={null} accessibilityRole="button" accessibilityLabel="Leave the lesson" hitSlop={6} disabled={closing} onPress={askToLeave} style={styles.close}>
           <Glyph name="close" size={26} color={color.textMuted} />
         </Tap>
-        <RunBar value={progress} tone={tone} stations={stations} run={run} xp={pot === null ? null : pot - (moment?.gain ?? 0)} wait={flying ? FLIGHT_MS : 0} onPlace={setPlace} />
+        <RunBar value={progress} tone={tone} stations={stations} run={run} xp={pot === null ? null : pot - (moment?.gain ?? 0)} wait={flying ? FLIGHT_MS : 0} charge={charge} rainbow={phase === 'apply' && perfect && questionsLeft === 0 && run >= PERFECT_MIN} onPlace={setPlace} />
         {heartsAtRisk && lives !== undefined && <Hearts lives={lives} />}
       </View>
       {phase === 'apply' && !closing && <ComboStrip run={run} pot={held} />}
@@ -897,7 +927,8 @@ export function LessonPlayer({ courseId, lesson, isReview, firstEver, forgivingH
       {spill && <Spill key={`s${spill.id}`} from={{ x: width - 60, y: insets.top + 82 }} floor={height} count={spill.count} />}
 
       {flight && <Flights key={flight.id} from={flight.from} to={flight.to} count={flight.count} />}
-      {moment?.on && <RunMoment run={moment.run} rung={moment.rung} gain={moment.gain} news={moment.news} />}
+      {strike && <Strike key={`z${strike.id}`} power={strike.power} from={strike.from} via={strike.via} floor={height - insets.bottom - 66} />}
+      {moment?.on && <Storm run={moment.run} rung={moment.rung} gain={moment.gain} news={moment.news} from={{ x: (place?.x ?? 0) + (place?.width ?? width) * Math.min(1, progress), y: place?.y ?? insets.top + 24 }} onLeave={carryOn} onDone={() => setMoment(null)} />}
       {offering && held && <Offer pot={held} last={questionsLeft === 1} onBank={() => decided('B')} onRide={() => decided('L')} />}
       {surprise && !launching && <SurpriseCard key={quiz.pos} kind={surprise.kind} line={surprise.line} onDone={surprised} />}
       {counting && gate && <Countdown tone={PHASE_INK[gate.to]} onDone={() => enter(gate.to)} />}
@@ -999,6 +1030,8 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   gap: { gap: 20 },
   options: { gap: 10 },
+  /** The live wire stays on top of the show it's feeding. */
+  above: { zIndex: 12 },
   bar: { height: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16 },
   close: { width: 36, height: 44, alignItems: 'center', justifyContent: 'center', marginLeft: -6 },
   hearts: { flexDirection: 'row', alignItems: 'center', gap: 4 },

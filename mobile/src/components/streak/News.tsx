@@ -5,6 +5,7 @@ import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
 import { Art } from '~/components/Art';
 import { Button } from '~/components/Button';
 import { OnPodium, Title } from '~/components/celebrate/Glory';
+import { Impact } from '~/components/celebrate/Reveal';
 import { Stage } from '~/components/celebrate/Stage';
 import { ICE } from '~/components/prize/kit';
 import { Txt } from '~/components/Txt';
@@ -42,8 +43,9 @@ export function StreakSaved({ days, freezesLeft, onDone }: { days: number; freez
   }, []);
   return (
     <Stage tone={color.brandDeep} at={0.36} says={{ line: spoken, act: 'yes', wait: 1100 }} footer={<Button kind="inverted" tone={color.brandDeep} label="Thaw it with a lesson" onPress={onDone} />}>
+      <Impact at={0.36} />
       <Animated.View entering={wild(ZoomIn)}>
-        <OnPodium size={size} tone={color.brandDeep} glow={ICE.m}>
+        <OnPodium size={size} tone={color.brandDeep} blaze={ICE.m}>
           <Art name="ice" size={size} />
         </OnPodium>
       </Animated.View>
@@ -79,7 +81,7 @@ export function StreakEnded({ offer, onRepaired, onDone }: { offer: Offer; onRep
       }
     >
       <Animated.View entering={wild(ZoomIn)}>
-        <OnPodium size={size} tone={NIGHT} glow={color.amber}>
+        <OnPodium size={size} tone={NIGHT} >
           <Art name="pace5" size={size} />
         </OnPodium>
       </Animated.View>

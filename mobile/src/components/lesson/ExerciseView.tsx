@@ -423,7 +423,7 @@ const BUBBLE_MAX = 150;
 const DOWN = { x: 0.5, y: 0.85 };
 
 /** Tey puts the question in his own bubble. */
-export function TeyAsks({ act, text, cue }: { act: Act; text: string; /** Changes make him look up. */ cue?: string | number }) {
+export function TeyAsks({ act, text, cue, zap }: { act: Act; text: string; /** Changes put a bolt through him. */ zap?: number; /** Changes make him look up. */ cue?: string | number }) {
   // Left alone too long, he takes it personally.
   const [bored, setBored] = useState<string>();
   const now = `${act}${text}${cue}`;
@@ -433,7 +433,7 @@ export function TeyAsks({ act, text, cue }: { act: Act; text: string; /** Change
   }, [now]);
   return (
     <View style={styles.ask}>
-      <Tey act={bored === now ? 'sulk' : act} size={86} says={text} look={DOWN} cue={cue} />
+      <Tey act={bored === now ? 'sulk' : act} size={86} says={text} look={DOWN} cue={cue} zap={zap} />
       <View style={styles.asked}>
         <View style={styles.askTail} />
         <InlineText text={text} size={19} weight="heavy" />
@@ -442,7 +442,7 @@ export function TeyAsks({ act, text, cue }: { act: Act; text: string; /** Change
   );
 }
 
-export function ExerciseView(props: ViewProps<Exercise>) {
+export function ExerciseView({ zap, ...props }: ViewProps<Exercise> & { /** The bar just struck. */ zap?: number }) {
   const { ex, response, checked } = props;
   const spoken = ex.kind !== 'writeCode' && ex.prompt.length <= BUBBLE_MAX;
   const act: Act = !checked ? (response ? 'chill' : 'hmm') : gradeExercise(ex, response) ? 'nice' : 'oops';
@@ -454,7 +454,7 @@ export function ExerciseView(props: ViewProps<Exercise>) {
           {TITLE[ex.kind]}
         </Txt>
         {spoken ? (
-          <TeyAsks act={act} text={ex.prompt} cue={JSON.stringify(response ?? null)} />
+          <TeyAsks act={act} text={ex.prompt} cue={JSON.stringify(response ?? null)} zap={zap} />
         ) : (
           <InlineText text={ex.prompt} size={21} weight="heavy" />
         )}

@@ -28,7 +28,7 @@ export function Milestone(props: MilestoneProps) {
   const tone = course ? color.brandDeep : color.purple;
   useMusic('glow');
   return (
-    <Quake on={hit} big>
+    <Quake tone={tone} on={hit} big>
       {hit ? (
         <Reached {...props} />
       ) : (
@@ -60,7 +60,7 @@ function Reached({ what, courseId, art, onDone }: MilestoneProps) {
     <Stage corner={<ShareButton card={what.card} tone={tone} />}
       tone={tone}
       at={0.36}
-      says={{ line, act: 'yes', wait: 1300 }}
+      says={{ line, act: course ? 'bow' : 'dab', wait: 1300 }}
       footer={
         claim || issued ? (
           <View>
@@ -83,7 +83,7 @@ function Reached({ what, courseId, art, onDone }: MilestoneProps) {
       <Impact at={0.34} big />
       <Confetti pieces={course ? 110 : 80} top={0.32} />
       <Slam from={2.6}>
-        <OnPodium size={size} tone={tone} glow={color.gold}>
+        <OnPodium size={size} tone={tone} blaze={color.gold}>
           <Art name={course ? 'certificateGoal' : art} size={size} />
         </OnPodium>
       </Slam>

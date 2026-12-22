@@ -22,6 +22,10 @@ export interface Verdict {
   body: string | null;
   /** Said under a miss: what's safe, what comes next. */
   note?: string | null;
+  /** A run worth something just ended. */
+  lost?: boolean;
+  /** A bolt is about to come through here. */
+  struck?: boolean;
   /** The next rung, when there are questions left to reach it. */
   aim?: { run: number; away: number; rung: ComboRung } | null;
 }
@@ -43,7 +47,7 @@ export function VerdictPanel({ verdict, bottom, onNext }: { verdict: Verdict; bo
           {verdict.title}
         </Txt>
         <Animated.View entering={wild(ZoomIn.delay(140))} style={styles.tey}>
-          <Tey act={!right ? (verdict.kind === 'skip' ? 'sulk' : 'oops') : verdict.aim && verdict.aim.run >= 3 ? 'fire' : 'nice'} size={84} />
+          <Tey act={!right ? (verdict.kind === 'skip' || verdict.lost ? 'sulk' : 'oops') : verdict.struck ? 'wow' : verdict.aim && verdict.aim.run >= 3 ? 'fire' : 'nice'} size={84} />
         </Animated.View>
       </View>
       {verdict.body && (

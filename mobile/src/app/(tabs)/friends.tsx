@@ -205,7 +205,7 @@ function Requests({ data }: { data: Buddies }) {
             says={`Say yes to ${p.name}`}
             onPress={() => {
               haptic.success();
-              play('friend');
+              play('next');
               void run(p.id, () => ask(p.id));
             }}
           />

@@ -6,6 +6,7 @@ import Animated, { useReducedMotion, ZoomIn } from 'react-native-reanimated';
 import { Art } from '~/components/Art';
 import { Button } from '~/components/Button';
 import { OnPodium, Title } from '~/components/celebrate/Glory';
+import { Impact } from '~/components/celebrate/Reveal';
 import { Stage } from '~/components/celebrate/Stage';
 import { Confetti } from '~/components/Confetti';
 import { Face } from '~/components/Face';
@@ -51,8 +52,9 @@ export function Welcome({ room, onDone }: { room: CommunityUnlock; onDone: () =>
         </View>
       }
     >
+      <Impact at={0.3} />
       <Confetti pieces={36} top={0.28} />
-      <OnPodium size={Math.min(170, height * 0.2)} tone={tone} glow={color.white}>
+      <OnPodium size={Math.min(170, height * 0.2)} tone={tone} blaze={color.white}>
         <Art name={art} size={Math.min(170, height * 0.2)} />
       </OnPodium>
       <View>

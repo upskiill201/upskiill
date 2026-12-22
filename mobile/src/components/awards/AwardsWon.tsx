@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown, ZoomIn } from 'react-native-reanimated';
-import { Art } from '~/components/Art';
 import { Button } from '~/components/Button';
 import { OnPodium, Title, useSmall } from '~/components/celebrate/Glory';
 import { Buildup, hitMs, Impact, Quake, Slam, useHit } from '~/components/celebrate/Reveal';
@@ -16,16 +15,20 @@ import { say } from '~/lib/voice';
 import { wild, lively } from '~/theme/motion';
 import { color, deep, mix } from '~/theme/tokens';
 
+const toneOf = (id: AwardId) => deep(mix(AWARD_LOOK[id].tone, 80, color.purple), 60);
+
 export function AwardsWon(props: { /** At least one the app knows. */ unseen: NewAward[]; onDone: () => void }) {
   const hit = useHit('award');
+  const [first] = useState(() => newest(props.unseen)[0]);
+  const tone = toneOf(first.badgeId);
   return (
-    <Quake on={hit}>
+    <Quake tone={tone} on={hit}>
       {hit ? (
         <Won {...props} />
       ) : (
-        <View style={styles.dark}>
-          <Buildup tone={color.purple} ms={hitMs('award')} lights={8}>
-            <Art name="seal" size={96} />
+        <View style={[styles.dark, { backgroundColor: tone }]}>
+          <Buildup tone={tone} ms={hitMs('award')} lights={8}>
+            <Drawing id={first.badgeId} grade={gradeOf(first.tier, first.maxTier)} size={150} />
           </Buildup>
         </View>
       )}
@@ -47,7 +50,7 @@ function Won({ unseen, onDone }: { unseen: NewAward[]; onDone: () => void }) {
   const [spoken] = useState(() => say.award(first.tier, first.maxTier));
   const size = Math.round(Math.max(130, Math.min(230, height * (rest.length ? 0.23 : 0.28))));
   const look = AWARD_LOOK[first.badgeId];
-  const tone = deep(mix(look.tone, 80, color.purple), 60);
+  const tone = toneOf(first.badgeId);
   const mark = (id: AwardId, level: number) => {
     const target = awards?.find((a) => a.id === id)?.tiers[level - 1]?.target;
     return target === undefined ? undefined : markOf(id, target);
@@ -61,7 +64,7 @@ function Won({ unseen, onDone }: { unseen: NewAward[]; onDone: () => void }) {
       <Impact at={0.36} />
       <Confetti pieces={64} top={0.34} />
       <Slam from={2.8}>
-        <OnPodium size={size} tone={tone} glow={look.tone}>
+        <OnPodium size={size} tone={tone} blaze={mix(look.tone, 60, color.gold)}>
           <Drawing id={first.badgeId} grade={gradeOf(first.tier, first.maxTier)} size={size} mark={mark(first.badgeId, first.tier)} />
         </OnPodium>
       </Slam>
@@ -84,4 +87,4 @@ function Won({ unseen, onDone }: { unseen: NewAward[]; onDone: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({ dark: { flex: 1, backgroundColor: color.purple }, row: { flexDirection: 'row', justifyContent: 'center', gap: 10 } });
+const styles = StyleSheet.create({ dark: { flex: 1 }, row: { flexDirection: 'row', justifyContent: 'center', gap: 10 } });

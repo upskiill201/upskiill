@@ -161,7 +161,7 @@ function Connect({ learner: p, relation, name, onDuel }: { learner: Learner; rel
   const asking = () =>
     void run('ask', () => {
       haptic.success();
-      play('friend');
+      play(s === 'INCOMING' ? 'next' : 'friend');
       return ask(p.id, p.sharedCourses[0]?.id);
     });
   return (

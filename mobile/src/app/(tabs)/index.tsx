@@ -33,6 +33,7 @@ import { daysWord, useRefreshHabits, useStreak } from '~/lib/habits';
 import { streakWaiting } from '~/lib/lessonRun';
 import { remindAbout } from '~/lib/reminders';
 import { POT_VERSION } from '~/lib/pot';
+import { dive } from '~/lib/moments';
 import { play } from '~/lib/sounds';
 import { flushOutbox } from '~/lib/outbox';
 import { HEADER_H, headerTop, mapRows, type MapRow } from '~/lib/path';
@@ -167,19 +168,25 @@ export default function Home() {
   }, [currentY, homeOffset, courseId]);
 
 
-  const startLesson = (node: PathNode) => {
+  const startLesson = (node: PathNode, from?: { x: number; y: number }) => {
     if (!courseId) return;
     setOpened(null);
-    router.push({ pathname: '/lesson/[courseId]/[lessonId]', params: { courseId, lessonId: node.lesson.id } });
+    const go = () => router.push({ pathname: '/lesson/[courseId]/[lessonId]', params: { courseId, lessonId: node.lesson.id } });
+    dive.set({ ...(from ?? { x: width / 2, y: height * 0.86 }), go });
   };
 
+  /** Where the next lesson stands on the screen right now. */
+  const spot = useRef(() => ({ x: 0, y: 0 }));
+  useEffect(() => {
+    spot.current = () => ({ x: width / 2, y: insets.top + TOP_BAR_H + (currentY ?? 0) + NODE_H / 2 - scroll.get() });
+  });
   /** The next lesson starts at the tap. Any other says what it is first. */
   const onNode = useRef(startLesson);
   useEffect(() => {
     onNode.current = startLesson;
   });
   const open = useCallback((node: PathNode) => {
-    if (node.state === 'current') onNode.current(node);
+    if (node.state === 'current') onNode.current(node, spot.current());
     else setOpened(node);
   }, []);
 
@@ -363,7 +370,7 @@ export default function Home() {
 
       {next && (
         <View pointerEvents="box-none" style={[styles.next, { bottom: tabSpace - 6 }]}>
-          <NextUp node={next} tone={unitColor(currentUnit?.color ?? '')} nudge={nudge} pot={stats?.pot === POT_VERSION} onStart={() => startLesson(next)} onPlace={canPlace(path.data, model) && !away ? () => openTest() : undefined} />
+          <NextUp node={next} tone={unitColor(currentUnit?.color ?? '')} nudge={nudge} pot={stats?.pot === POT_VERSION} onStart={() => startLesson(next, { x: width * 0.82, y: height - tabSpace - 40 })} onPlace={canPlace(path.data, model) && !away ? () => openTest() : undefined} />
         </View>
       )}
 

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSWRConfig } from 'swr';
+import { levelProgress } from '@/lib/level';
 import { Button } from '~/components/Button';
 import { courseArt } from '~/components/TopicTile';
 import { After } from '~/components/lesson/After';
@@ -74,6 +75,7 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
   const [before, setBefore] = useState<Snapshot | null>(null);
   const [after, setAfter] = useState<Snapshot | null>(null);
   const [awards, setAwards] = useState<NewAward[]>([]);
+  const [level, setLevel] = useState<{ xp: number; gained: number } | null>(null);
   const [room, setRoom] = useState<CommunityUnlock | null>(null);
   const [today, setToday] = useState(0);
   const [onward, setOnward] = useState(false);
@@ -89,6 +91,8 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
   const onSaved = (result: LessonResult) => {
     if (result.isNewCompletion !== false) setToday(countLesson());
     setRoom(result.communityUnlock ?? null);
+    const [xp, gained] = [result.newXp ?? 0, result.xpEarned ?? 0];
+    setLevel(gained > 0 && levelProgress(xp).level > levelProgress(xp - gained).level ? { xp, gained } : null);
     setBefore({ quests: quests.data?.missions, board: league.data });
     creditLeague(result.xpEarned ?? 0);
     // The server counts quests just after it answers.
@@ -112,7 +116,7 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
     };
     const won = (unseen.data?.unseen ?? []).filter((n) => isAward(n.badgeId));
     // Nothing moved, or the answer isn't here yet: straight back to the map.
-    if (before && (movedQuests(before, now).length > 0 || climbOf(before, now) || won.length > 0 || room)) {
+    if (before && (movedQuests(before, now).length > 0 || climbOf(before, now) || won.length > 0 || level || room)) {
       setAwards(won);
       setAfter(now);
     } else wrapUp();
@@ -126,7 +130,7 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
   if (reached && path) return <Milestone what={reached} courseId={courseId} art={courseArt(path.course)} onDone={moveOn} />;
   if (onward && next)
     return <Onward title={next.title} tone={next.tone} today={today} onGo={() => router.replace({ pathname: '/lesson/[courseId]/[lessonId]', params: { courseId, lessonId: next.id } })} onHome={() => router.back()} />;
-  if (before && after) return <After before={before} after={after} awards={awards} room={room} onDone={wrapUp} />;
+  if (before && after) return <After before={before} after={after} awards={awards} level={level} room={room} onDone={wrapUp} />;
 
   const error: unknown = lesson.error;
   const blocked = refused ?? (error instanceof ApiError && error.status === 403 ? (REFUSED[String(error.body?.reason)] ?? error.message) : null);
@@ -151,15 +155,16 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
     );
   }
 
+  const loading = !blocked && !error;
   return (
-    <View style={[styles.page, { paddingTop: insets.top, paddingBottom: insets.bottom + 12 }]}>
+    <View style={[styles.page, loading && styles.flooded, { paddingTop: insets.top, paddingBottom: insets.bottom + 12 }]}>
       <View style={styles.middle}>
         {blocked ? (
           <TeySays act="point" line={blocked} lineKey="blocked" />
         ) : error ? (
           <TeySays act="oops" line={error instanceof Error ? error.message : "I couldn't open this lesson."} lineKey="error" />
         ) : (
-          <ActivityIndicator size="large" color={color.brand} accessibilityLabel="Loading the lesson" />
+          <ActivityIndicator size="large" color={color.white} accessibilityLabel="Loading the lesson" />
         )}
       </View>
       {error !== undefined && !blocked && <Button label="Try again" busy={lesson.isValidating} onPress={() => void lesson.mutate()} />}
@@ -170,5 +175,7 @@ function OneLesson({ courseId, lessonId }: { courseId: string; lessonId: string 
 
 const styles = StyleSheet.create({
   page: { flex: 1, gap: 10, paddingHorizontal: 24, backgroundColor: color.white },
+  /** The colour that flooded in from Start stays until the lesson is here. */
+  flooded: { backgroundColor: color.brand },
   middle: { flex: 1, justifyContent: 'center' },
 });

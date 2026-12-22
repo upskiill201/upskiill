@@ -14,12 +14,15 @@ import { haptic } from '~/lib/haptics';
 import { play } from '~/lib/sounds';
 import { say } from '~/lib/voice';
 import { lively, CALM, LIVELY } from '~/theme/motion';
-import { color } from '~/theme/tokens';
+import { color, mix, shade } from '~/theme/tokens';
 import { Chunky, Podium, Title, useCountUp } from './Glory';
-import { Impact } from './Reveal';
+import { Blaze } from './parts';
+import { Impact, Quake } from './Reveal';
 import { Stage } from './Stage';
 
 const TAPS = 3;
+/** The room changes colour with every tap, hotter each time. */
+const HEATED = [null, color.brand, mix(color.purple, 55, color.wrong), shade(mix(color.amber, 40, color.wrong), 90)];
 const LINE = ['', 'It moved! Again!', 'One more tap!', 'Here it comes…'];
 
 export interface Prize {
@@ -45,7 +48,7 @@ interface GiftProps {
   onDone: (won: boolean) => void;
 }
 
-export function Gift({ title, prizes, openLine = 'Save your progress to keep them.', doneLabel = 'Keep them safe', tone = color.purple, also, chest, rarity, onDone }: GiftProps) {
+export function Gift({ title, prizes, openLine = 'Save your progress to keep them.', doneLabel = 'Keep them safe', tone: own = color.purple, also, chest, rarity, onDone }: GiftProps) {
   const reduce = useReducedMotion();
   const [taps, setTaps] = useState(0);
   const [won, setWon] = useState<Prize[] | null>(Array.isArray(prizes) ? prizes : null);
@@ -62,6 +65,7 @@ export function Gift({ title, prizes, openLine = 'Save your progress to keep the
   }, [taps, reduce]);
   const open = built && taps >= TAPS && won !== null;
   const building = taps >= TAPS && !open;
+  const tone = open ? own : (HEATED[Math.min(taps, TAPS)] ?? own);
 
   const burst = useRef(false);
   useEffect(() => {
@@ -102,19 +106,22 @@ export function Gift({ title, prizes, openLine = 'Save your progress to keep the
   const hero = Math.round(Math.max(236, Math.min(400, height * 0.44)));
   const box = Math.min(250, hero * 0.82);
   const one = won?.length === 1;
-  const art = Math.round(Math.min(one ? 150 : 118, hero * (one ? 0.36 : 0.3)));
+  const small = height < 700;
+  const art = Math.round(Math.min(one ? 150 : 118, hero * (one && !small ? 0.36 : 0.3)));
   // Opened, the chest sinks back so what was in it has the light to itself.
   const back = useSharedValue(0);
   useEffect(() => {
     if (open) back.set(reduce ? 1 : withDelay(620, withSpring(1, CALM)));
   }, [open, reduce, back]);
-  const sink = useAnimatedStyle(() => ({ transform: [{ scale: 1 - back.get() * 0.42 }] }));
+  const sink = useAnimatedStyle(() => ({ transform: [{ scale: 1 - back.get() * (small ? 0.54 : 0.42) }] }));
 
   const scene = (
+    <Quake tone={tone} on={taps > 0} beat={open ? TAPS + 1 : taps} big={open}>
+    <View style={[styles.fill, { backgroundColor: tone }]}>
     <Stage
       tone={tone}
       at={0.42}
-      says={open ? { line: lines.open, act: 'yes', wait: 1300 } : { line: stuck ?? (taps === 0 ? lines.shut : LINE[taps]), act: stuck ? 'oops' : taps === 0 ? 'scheme' : 'wow', wait: taps === 0 && !stuck ? 700 : 0 }}
+      says={open ? { line: lines.open, act: 'blown', wait: 1300 } : { line: stuck ?? (taps === 0 ? lines.shut : LINE[taps]), act: stuck ? 'oops' : taps === 0 ? 'scheme' : 'wow', wait: taps === 0 && !stuck ? 700 : 0 }}
       footer={
         <Animated.View key={open ? 'won' : 'shut'} entering={open ? FadeIn.delay(reduce ? 0 : 1100) : undefined} style={building && styles.hush} pointerEvents={building ? 'none' : 'auto'}>
           <Button kind="inverted" tone={tone} label={open ? doneLabel : 'Tap the chest'} onPress={open ? () => onDone(true) : tap} />
@@ -148,13 +155,15 @@ export function Gift({ title, prizes, openLine = 'Save your progress to keep the
           <View style={styles.prizes}>
             {won.map((prize, i) => (
               <Rising key={prize.label} from={hero * 0.45} toward={one ? 0 : i === 0 ? 70 : -70} wait={560 + i * 190}>
-                <PrizeInLight prize={prize} size={art} number={one ? 60 : 46} wait={800 + i * 190} />
+                <PrizeInLight prize={prize} size={art} number={one && !small ? 60 : 46} wait={800 + i * 190} />
               </Rising>
             ))}
           </View>
         )}
       </View>
     </Stage>
+    </View>
+    </Quake>
   );
   return chest ? <ChestSkin.Provider value={CHEST_SKIN[chest]}>{scene}</ChestSkin.Provider> : scene;
 }
@@ -179,6 +188,7 @@ function PrizeInLight({ prize, size, number, wait }: { prize: Prize; size: numbe
   const n = useCountUp(Number(amount?.replace(/,/g, '') ?? 0), wait);
   return (
     <View style={styles.middle} accessible accessibilityLabel={prize.label}>
+      <Blaze size={size} />
       <Living size={size}>{prize.draw?.(size) ?? (prize.art && <Art name={prize.art} size={size} />)}</Living>
       {amount ? (
         <View style={[styles.middle, styles.amount]}>
@@ -206,6 +216,7 @@ export function GiftModal({ gift }: { gift: (GiftProps & { id: string }) | null 
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   words: { gap: 4, minHeight: 64, justifyContent: 'flex-end' },
   hero: { alignSelf: 'stretch', justifyContent: 'flex-end', alignItems: 'center' },
   floor: { position: 'absolute', bottom: -24 },

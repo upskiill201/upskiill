@@ -258,9 +258,27 @@
 }
 
 .preview {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 16px;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+/* The character stands on their own colour, feet on the bottom edge. */
+.stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  height: clamp(150px, 26vh, 220px);
+  border-radius: 20px;
+}
+
+.figure {
+  display: block;
+  height: 100%;
+  aspect-ratio: 1;
 }
 
 .previewText {
@@ -285,12 +303,13 @@
 }
 
 .shuffleBtn {
-  flex: none;
-  align-self: flex-start;
+  position: absolute;
+  top: 12px;
+  right: 12px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -368,7 +387,7 @@
 
 .partGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
   gap: 8px;
 }
 
@@ -378,11 +397,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 6px;
-  border: 2px solid transparent;
-  border-radius: 14px;
-  background: var(--bg-section);
+  gap: 2px;
+  padding: 4px;
+  border: 3px solid transparent;
+  border-radius: 20px;
+  background: transparent;
   font-family: inherit;
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease;
@@ -390,7 +409,15 @@
 
 .partTile:hover,
 .personaTile:hover {
-  background: color-mix(in srgb, var(--color-brand) 6%, var(--bg-section));
+  background: var(--bg-section);
+}
+
+.art {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
 }
 
 .tileOn,
@@ -406,7 +433,12 @@
 }
 
 .personaTile {
-  padding: 12px 6px;
+  justify-content: flex-start;
+  padding-bottom: 10px;
+}
+
+.personaTile .art {
+  margin-bottom: 6px;
 }
 
 .personaName {
@@ -443,10 +475,6 @@
 }
 
 @media (max-width: 480px) {
-  .preview {
-    flex-wrap: wrap;
-  }
-
   .partGrid {
     grid-template-columns: repeat(4, 1fr);
   }

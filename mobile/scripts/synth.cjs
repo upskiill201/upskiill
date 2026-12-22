@@ -95,6 +95,31 @@ const DRUMS = {
   },
   tom: () => make(0.4, (t) => Math.sin(TAU * (92 * t + 30 * (1 - Math.exp(-t * 22)) / 11)) * Math.exp(-t * 8) + noise() * 0.18 * Math.exp(-t * 120)),
   beat: () => make(0.3, (t) => Math.sin(TAU * (46 * t + 3 * (1 - Math.exp(-t * 30)))) * Math.exp(-t * 12)),
+  /** The crack of it: dry, bright, and torn. */
+  crack: () => {
+    let hp = 0;
+    let last = 0;
+    return make(0.45, (t) => {
+      const n = noise();
+      hp = 0.8 * (hp + n - last);
+      last = n;
+      const tear = Math.sin(TAU * (38 + 60 * Math.exp(-t * 9)) * t) > 0.2 - t ? 1 : 0.25;
+      return Math.tanh(hp * 2.6 * tear) * (Math.exp(-t * 13) + 0.35 * Math.exp(-Math.abs(t - 0.09) * 60));
+    });
+  },
+  /** And what rolls away after it. */
+  rumble: () => {
+    let low = 0;
+    let lower = 0;
+    return make(2.1, (t) => {
+      low += 0.05 * (noise() - low);
+      lower += 0.09 * (low - lower);
+      const roll = 0.55 + 0.45 * Math.sin(TAU * 3.1 * t + Math.sin(t * 9));
+      return Math.tanh((lower * 15 + low * 3) * roll) * Math.min(1, t * 30) * Math.exp(-t * 1.9);
+    });
+  },
+  /** Current in a wire. */
+  buzz: () => make(0.5, (t) => Math.tanh(3 * Math.sin(TAU * 110 * t) * Math.sin(TAU * (900 + 1700 * t) * t) + noise() * 0.5) * (Math.sin(TAU * 27 * t) > -0.2 ? 1 : 0.15) * Math.min(1, t * 8) * (t < 0.42 ? 1 : (0.5 - t) / 0.08)),
   slam: () => make(0.7, (t) => Math.tanh(2.2 * Math.sin(TAU * (44 * t + 5 * (1 - Math.exp(-t * 26))))) * Math.exp(-t * 6.5) + noise() * 0.5 * Math.exp(-t * 55)),
 };
 

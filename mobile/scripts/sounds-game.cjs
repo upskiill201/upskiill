@@ -119,6 +119,10 @@ module.exports = {
   // The run ───────────────────────────────────────────────────────────
   // Each rung: a pull upwards that peaks at the very end, then the hit.
   run2: { ...SMALL, loud: -19, play: (m) => (m.fx('fire', 0, 0.55, { len: 0.6 }), seq(m, 'pluck', 'G5 C6 E6', 0.05, 0.07, 0.5)) },
+  /** The bar fills to bursting, lets go, and at ten brings the sky down. */
+  surge: { ...SMALL, loud: -21, takes: 2, play: (m, k) => (m.d('buzz', 0, 0.5, { rate: [1.5, 1.7][k], len: 0.24 }), seq(m, 'blip', ['C6 E6 G6 C7', 'D6 F#6 A6 D7'][k], 0, 0.04, 0.16)) },
+  bolt: { ...BIG, loud: -17, takes: 2, play: (m, k) => (m.d('crack', 0, 0.85, { rate: [1, 1.12][k] }), m.fx('zap', 0.02, 0.6), m.d('slam', 0.05, 0.65), m.d('buzz', 0.12, 0.22, { rate: 1.2 }), m.d('rumble', 0.08, 0.35, { len: 0.9 }), m.n('glock', ['C7', 'E7'][k], 0.06, 0.25, { len: 0.5 })) },
+  thunder: { ...BIG, loud: -15, play: (m) => (m.d('crack', 0, 1), m.d('crack', 0.07, 0.7, { rate: 0.7 }), m.fx('zap', 0.02, 0.6), m.d('slam', 0.04, 1), m.d('slam', 0.2, 0.6, { rate: 0.8 }), m.d('rumble', 0.05, 0.9), m.d('buzz', 0.16, 0.3, { rate: 0.9 }), m.fx('glass', 0.42, 0.3, { rate: 1.1 }), m.d('crack', 0.45, 0.35, { rate: 1.3 })) },
   run3: {
     ...BIG,
     loud: -17,
@@ -355,6 +359,24 @@ module.exports = {
       seq(m, 'lead', 'A6 D7 F#7', 1.16, 0.13, 0.17, { len: 0.16 });
       [1.32, 1.46, 1.6].forEach((t) => m.fx('timpani', t, 0.5));
       m.fx('confetti', 1, 0.35);
+    },
+  },
+
+  /** C: he takes off, goes up the whole scale, and arrives. The hit is at 1.0. */
+  levelUp: {
+    ...BIG,
+    loud: -15,
+    room: 0.24,
+    play: (m) => {
+      m.d('slam', 0, 0.5);
+      m.fx('riser', 0.98, 0.45, { end: true, len: 0.98 });
+      seq(m, 'pluck', 'C5 D5 E5 F5 G5 A5 B5 C6 D6 E6 F6 G6', 0.08, 0.072, 0.4);
+      roll(m, 0.4, 0.96, 0.4);
+      m.fx('whoosh', 0.98, 0.5, { end: true });
+      hit(m, 1, 'C5 E5 G5 C6 E6', 'C2', 1.2, 1.7);
+      m.chord('brass', 'C5 E5 G5', 1, 0.24, { len: 0.8, cut: 7000 });
+      seq(m, 'blip', 'G6 C7 E7 G7', 1.2, 0.09, 0.3);
+      m.fx('shimmer', 1.05, 0.3);
     },
   },
 

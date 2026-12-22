@@ -15,6 +15,7 @@ import { haptic } from '~/lib/haptics';
 import { play, playCount } from '~/lib/sounds';
 import { LIVELY, WILD, CALM } from '~/theme/motion';
 import { color, font, mix, shade, tint } from '~/theme/tokens';
+import { Blaze } from './parts';
 
 /** The smallest phones: everything a size down. */
 export const useSmall = () => useWindowDimensions().height < 640;
@@ -119,10 +120,13 @@ export function Podium({ width = 240, tone }: { width?: number; tone: string }) 
 }
 
 /** Something to look up at: the thing itself turning, and the podium under it (no glow behind it: clean, one colour). */
-export function OnPodium({ size, tone, still, children }: { size: number; tone: string; glow?: string; /** Moves by itself already. */ still?: boolean; children: ReactNode }) {
+export function OnPodium({ size, tone, still, blaze, children }: { size: number; tone: string; glow?: string; /** Light bursts out behind it as it lands, this colour. */ blaze?: string; /** Moves by itself already. */ still?: boolean; children: ReactNode }) {
   return (
     <View style={styles.stand}>
-      <View style={{ marginBottom: -size * 0.15, zIndex: 1 }}>{still ? children : <Living size={size}>{children}</Living>}</View>
+      <View style={{ marginBottom: -size * 0.15, zIndex: 1 }}>
+        {blaze && <Blaze size={size} fill={blaze} />}
+        {still ? children : <Living size={size}>{children}</Living>}
+      </View>
       <Podium width={size * 1.12} tone={tone} />
     </View>
   );

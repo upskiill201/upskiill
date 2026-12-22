@@ -171,7 +171,7 @@ function ActButton({ act, tone }: { act: Act; tone: string }) {
         if (act.kind === 'go') return router.navigate(act.to);
         setDone(true);
         haptic.success();
-        play('friend');
+        play(act.kind === 'accept' ? 'next' : 'friend');
         (act.kind === 'accept' ? ask(act.who) : follow(act.who, true)).catch(() => {
           setDone(false);
           play('error');

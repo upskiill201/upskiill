@@ -6,6 +6,8 @@ import { memo, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedProps, useAnimatedStyle, type SharedValue } from 'react-native-reanimated';
 import Svg, { ClipPath, Defs, Ellipse, G, Path, Rect } from 'react-native-svg';
+import { FlameShape } from '~/components/prize/Everyday';
+import { FIRE, GOLD, Paint } from '~/components/prize/kit';
 import type { Body, Mouth, Pose } from './acts';
 import { COAT, TEY, type Coat } from './palette';
 
@@ -66,22 +68,57 @@ function Arms({ clock, k, coat }: { clock: Clock; k: number; coat: Coat }) {
     const l = curve(p.aL, p.bL, p.rL, false);
     const r = curve(p.aR, p.bR, p.rR, true);
     const f = (n: number) => n.toFixed(1);
-    return { d: `M${f(l.from)} ${SHOULDER.y}Q${f(l.cx)} ${f(l.cy)} ${f(l.x)} ${f(l.y)}M${f(r.from)} ${SHOULDER.y}Q${f(r.cx)} ${f(r.cy)} ${f(r.x)} ${f(r.y)}` };
+    return { strokeWidth: SLEEVE * (1 + Math.max(0, p.buff) * 0.62), d: `M${f(l.from)} ${SHOULDER.y}Q${f(l.cx)} ${f(l.cy)} ${f(l.x)} ${f(l.y)}M${f(r.from)} ${SHOULDER.y}Q${f(r.cx)} ${f(r.cy)} ${f(r.x)} ${f(r.y)}` };
+  });
+  // The muscle he hasn't got, until he has.
+  const muscle = useAnimatedProps(() => {
+    const { p } = clock.get();
+    const on = Math.max(0, Math.min(1.3, (p.buff - 0.5) * 2));
+    const n = BONE * p.rR;
+    const dx = Math.sin(p.aR * RAD) * n * 0.66;
+    const y = SHOULDER.y + Math.cos(p.aR * RAD) * n * 0.66 - 13 * on;
+    return { strokeWidth: 47 * on, opacity: on > 0.05 ? 1 : 0, d: `M${(SHOULDER.x - dx - 5).toFixed(1)} ${y.toFixed(1)}h10M${(300 - SHOULDER.x + dx - 5).toFixed(1)} ${y.toFixed(1)}h10` };
+  });
+  const shine = useAnimatedProps(() => {
+    const { p } = clock.get();
+    const on = Math.max(0, Math.min(1.3, (p.buff - 0.5) * 2));
+    const n = BONE * p.rR;
+    const dx = Math.sin(p.aR * RAD) * n * 0.66;
+    const y = SHOULDER.y + Math.cos(p.aR * RAD) * n * 0.66 - 24 * on;
+    return { opacity: on > 0.6 ? 0.55 : 0, d: `M${(SHOULDER.x - dx - 9).toFixed(1)} ${y.toFixed(1)}q5 -6 13 -4M${(300 - SHOULDER.x + dx - 4).toFixed(1)} ${(y - 4).toFixed(1)}q8 -2 13 4` };
   });
   return (
     <Piece k={k} {...ARMS}>
-      <Line animatedProps={both} stroke={COAT[coat].deep} strokeWidth={SLEEVE} strokeLinecap="round" fill="none" />
+      <Line animatedProps={both} stroke={COAT[coat].deep} strokeLinecap="round" fill="none" />
+      <Line animatedProps={muscle} stroke={COAT[coat].hoodie} strokeLinecap="round" fill="none" />
+      <Line animatedProps={shine} stroke={COAT[coat].feet} strokeWidth={5} strokeLinecap="round" fill="none" />
     </Piece>
   );
 }
 
-function Hand({ clock, k, right }: { clock: Clock; k: number; right?: boolean }) {
+function Hand({ clock, k, right, lit }: { clock: Clock; k: number; right?: boolean; lit?: boolean }) {
   const move = useAnimatedStyle(() => {
     const { p } = clock.get();
     const { x, y } = right ? curve(p.aR, p.bR, p.rR, true) : curve(p.aL, p.bL, p.rL, false);
-    return { transform: [{ translateX: (x - HAND) * k }, { translateY: (y - HAND) * k }] };
+    return { transform: [{ translateX: (x - HAND) * k }, { translateY: (y - HAND) * k }, { scale: 1 + Math.max(0, p.buff) * 0.5 }] };
   });
-  return <Animated.View style={[styles.free, { width: HAND * 2 * k, height: HAND * 2 * k, borderRadius: HAND * k, backgroundColor: TEY.skin }, move]} />;
+  const burn = useAnimatedStyle(() => {
+    const t = clock.get().t * 19 + (right ? 1.4 : 0);
+    return { transform: [{ scaleY: 1 + Math.sin(t) * 0.13 }, { rotate: `${Math.sin(t * 0.7) * 8}deg` }] };
+  });
+  return (
+    <Animated.View style={[styles.free, { width: HAND * 2 * k, height: HAND * 2 * k }, move]}>
+      {lit && (
+        <Animated.View style={[styles.free, { left: -HAND * 1.3 * k, top: -HAND * 3.1 * k, transformOrigin: 'center bottom' }, burn]}>
+          <Svg viewBox="0 0 120 120" width={HAND * 4.6 * k} height={HAND * 4.6 * k}>
+            <Paint of={[FIRE, GOLD]} />
+            <FlameShape fire={FIRE} core={GOLD} />
+          </Svg>
+        </Animated.View>
+      )}
+      <View style={{ width: HAND * 2 * k, height: HAND * 2 * k, borderRadius: HAND * k, backgroundColor: TEY.skin }} />
+    </Animated.View>
+  );
 }
 
 function Foot({ clock, k, right, coat }: { clock: Clock; k: number; right?: boolean; coat: Coat }) {
@@ -163,6 +200,12 @@ export function Lips({ clock, k, kind, id }: { clock: Clock; k: number; kind: Mo
       <Piece k={k} x={118} y={146} w={64} h={48}>
         {line && <Path d={line} stroke={TEY.ink} strokeWidth={6.5} strokeLinecap="round" fill="none" />}
         {kind === 'wow' && <Ellipse cx={151} cy={167} rx={9} ry={12} fill={TEY.mouth} />}
+        {kind === 'grit' && (
+          <>
+            <Rect x={129} y={154} width={42} height={18} rx={8} fill={TEY.white} stroke={TEY.ink} strokeWidth={6} />
+            <Path d="M140 155V171M150 155V171M160 155V171M130 163H170" stroke={TEY.ink} strokeWidth={3} />
+          </>
+        )}
         {kind === 'sleep' && <Ellipse cx={152} cy={165} rx={7} ry={6} fill={TEY.mouth} />}
         {open && (
           <G transform={`rotate(${open[2]} 150 161)`}>
@@ -191,6 +234,23 @@ const Book = ({ k }: { k: number }) => (
   </Piece>
 );
 
+/** Sunglasses. They fall from nowhere and land exactly right. */
+function Shades({ clock, k }: { clock: Clock; k: number }) {
+  const drop = useAnimatedStyle(() => {
+    const p = Math.min(1, clock.get().s / 0.34);
+    const after = Math.min(1, Math.max(0, (clock.get().s - 0.34) / 0.3));
+    return { opacity: p > 0 ? 1 : 0, transform: [{ translateY: (-(1 - p * p) * 150 - Math.sin(after * Math.PI) * 7) * k }, { rotate: `${(1 - p) * -40}deg` }] };
+  });
+  return (
+    <Animated.View style={[styles.free, drop]}>
+      <Piece k={k} x={78} y={92} w={144} h={62}>
+        <Path d="M84 100H216L212 126C210 146 170 148 162 126L158 114H142L138 126C130 148 90 146 88 126Z" fill={TEY.ink} stroke={TEY.ink} strokeWidth={7} strokeLinejoin="round" />
+        <Path d="M98 108L112 108L102 128L95 124ZM172 108L186 108L176 128L169 124Z" fill={TEY.white} opacity={0.85} />
+      </Piece>
+    </Animated.View>
+  );
+}
+
 export interface RigProps {
   clock: Clock;
   k: number;
@@ -200,11 +260,15 @@ export interface RigProps {
   /** Arms over his hoodie, not behind it. */
   front?: boolean;
   book?: boolean;
+  /** Fists on fire. */
+  lit?: boolean;
+  /** Sunglasses on. */
+  shades?: boolean;
   /** The ground under him. */
   ground?: boolean;
 }
 
-export function Rig({ clock, k, id, coat, mouth, front, book, ground }: RigProps) {
+export function Rig({ clock, k, id, coat, mouth, front, book, lit, shades, ground }: RigProps) {
   const c = COAT[coat];
   const all = { width: 300 * k, height: 290 * k };
   const pivot = (x: number, y: number) => ({ transformOrigin: [x * k, y * k, 0] });
@@ -258,11 +322,12 @@ export function Rig({ clock, k, id, coat, mouth, front, book, ground }: RigProps
             <Lips clock={clock} k={k} kind={mouth} id={`${id}m`} />
             <Brow clock={clock} k={k} />
             <Brow clock={clock} k={k} right />
+            {shades && <Shades clock={clock} k={k} />}
           </Animated.View>
         </Animated.View>
         <Animated.View style={[styles.free, all, pivot(150, 262), lower]}>
-          <Hand clock={clock} k={k} />
-          <Hand clock={clock} k={k} right />
+          <Hand clock={clock} k={k} lit={lit} />
+          <Hand clock={clock} k={k} right lit={lit} />
         </Animated.View>
       </Animated.View>
     </View>
