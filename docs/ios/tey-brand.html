@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tey and Teyro's blue</title><style>*{box-sizing:border-box;margin:0}body{font-family:"Baloo 2","Plus Jakarta Sans",system-ui,sans-serif;color:#0C2557;padding:22px 18px 34px;width:1240px;background:#fff}h1{font-size:30px}h2{font-size:22px;margin:20px 0 8px}.row{display:grid;grid-template-columns:270px 270px 190px 1fr;gap:14px}.b{border-radius:26px;height:270px;display:grid;place-items:center;overflow:hidden;background:#F3F7FD}.b svg{display:block}.blue{background:#0172FD}.tile{width:132px;height:132px;border-radius:31px;background:#0172FD;overflow:hidden;box-shadow:0 8px 20px #0c255733}.ph{background:#E9F2FF;display:flex;flex-direction:column;justify-content:space-between;padding:16px;align-items:stretch}.m{display:flex;gap:10px;align-items:flex-end}.m div{background:#fff;border-radius:18px 18px 18px 5px;padding:12px 15px;font-size:18px;font-weight:600;line-height:1.35}.m svg{width:62px;height:62px;border-radius:50%;background:#C2DCFF;flex:none}.me{align-self:flex-end;background:#0172FD;color:#fff;font-weight:700;border-radius:18px 18px 5px 18px;padding:11px 15px;font-size:18px}.go{background:#0172FD;color:#fff;font-weight:800;text-align:center;border-radius:16px;padding:13px;font-size:17px;border-bottom:4px solid #0A55BD}</style><h1>Tey next to Teyro’s blue</h1><div id="g"></div><script>
+const N='#152349',W='#fff';
+const sh=(w=110)=>`<rect x="${150-w/2}" y="270" width="${w}" height="11" rx="5.500" fill="${N}" opacity=".13"/>`;
+const L=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+const F=(d,c,x='')=>`<path d="${d}" fill="${c}" ${x}/>`;
+const E=(x,y,a,b,c,t=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" ${t?`transform="rotate(${t} ${x} ${y})"`:''}/>`;
+const B=(x,y,w,h,r,c,t=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${t?`transform="rotate(${t} ${x+w/2} ${y+h/2})"`:''}/>`;
+let n=0;
+/** A shape with a darker rim along its lower right. */
+const V=(d,c,s,inside='',dx=-7,dy=-9)=>{const i='v'+n++;return `<clipPath id="${i}"><path d="${d}"/></clipPath><g clip-path="url(#${i})"><rect width="300" height="300" fill="${s}"/><path d="${d}" fill="${c}" transform="translate(${dx} ${dy})"/>${inside}</g>`};
+/** A rounded box as a path. */
+const Q=(x,y,w,h,r)=>`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}z`;
+const dot=(x,y,r=9,c=N)=>E(x,y,r,r*1.18,c)+E(x-r*.3,y-r*.42,r*.34,r*.34,W);
+const big=(x,y,r=21,px=3,py=2,c=N)=>E(x,y,r,r*1.14,W)+E(x+px,y+py,r*.58,r*.72,c)+E(x+px-r*.2,y+py-r*.3,r*.22,r*.22,W);
+const arc=(x,y,w,c=N,t=6)=>L(`M${x-w} ${y+w*.45}q${w} ${-w*1.3} ${w*2} 0`,c,t);
+const smile=(x,y,w=11,c=N,t=5.5)=>L(`M${x-w} ${y}q${w} ${w*.95} ${w*2} 0`,c,t);
+const grin=(x,y,w=17,h=19,c='#8E1F45',g='#FF6F86')=>{const i='v'+n++,d=`M${x-w} ${y}q${w} 5 ${w*2} 0q1 ${h} ${-w} ${h}t${-w} ${-h}z`;return `<clipPath id="${i}"><path d="${d}"/></clipPath>${F(d,c)}<g clip-path="url(#${i})">${E(x-1,y+h,w*.7,h*.42,g)}</g>`};
+const hex=(x,y,r,c,l)=>{const p=k=>[0,1,2,3,4,5].map(i=>{const a=(i*60-90)*Math.PI/180;return `${(x+Math.cos(a)*r*k).toFixed(1)} ${(y+Math.sin(a)*r*k).toFixed(1)}`}).join('L');return `<path d="M${p(1)}z" fill="${c}" stroke="${c}" stroke-width="${r*.35}" stroke-linejoin="round"/>`+(l?`<path d="M${p(.5)}z" fill="${l}" stroke="${l}" stroke-width="${r*.25}" stroke-linejoin="round"/>`:'')};
+const foot=(x,c,t=0)=>B(x-19,254,38,17,8.500,c,t);
+const cheeks=(a,b,y,c,r=11)=>E(a,y,r,r*.74,c)+E(b,y,r,r*.74,c);
+
+const BASE={skin:'#FFC933',skinD:'#F2A900',hood:'#7A55F0',hoodD:'#5B38C9',phone:'#FF5A6E',phoneD:'#DB3F55',band:N,feet:'#fff',cord:W};
+/** The kid you liked. Everything not named stays as he was. */
+function kid(o={}){const c={...BASE,...o},ink=c.screen?W:N,lid=c.screen?'#3A4C86':c.skinD;
+ const e=(x,p)=>{const i='v'+n++;return `<clipPath id="${i}"><ellipse cx="${x}" cy="124" rx="23" ry="26"/></clipPath><g clip-path="url(#${i})">${big(x,124,23,p,4)}<rect x="${x-30}" y="90" width="60" height="26" fill="${lid}"/></g>`};
+ return sh(100)+foot(126,c.feet)+foot(174,c.feet)
+ +L('M108 210Q76 222 90 244',c.hoodD,26)+(c.chill?L('M192 210Q224 222 210 244',c.hoodD,26):L('M194 210Q240 212 246 176',c.hoodD,26))
+ +V('M150 168C200 168 208 200 208 226S184 262 150 262 92 252 92 226 100 168 150 168z',c.hood,c.hoodD)
+ +E(97,246,13,13,c.skin)+(c.chill?E(203,246,13,13,c.skin):'')
+ +(c.hex?hex(150,226,14,c.hex,c.hexL):L('M138 198V218M162 198V214',c.cord,5.5))
+ +(c.antenna?L('M170 60Q174 36 192 27',c.antInk??c.skinD,8)+E(197,24,10,10,c.phone):'')
+ +L('M58 118C54 36 246 36 242 118',c.band,13)
+ +V('M150 56C218 56 240 84 240 126S218 194 150 194 60 168 60 126 82 56 150 56z',c.skin,c.skinD)
+ +(c.screen?B(80,76,140,102,44,N):'')
+ +V('M54 98Q72 98 72 115V139Q72 156 54 156T36 139V115Q36 98 54 98z',c.phone,c.phoneD,'',0,-7)+V('M246 98Q264 98 264 115V139Q264 156 246 156T228 139V115Q228 98 246 98z',c.phone,c.phoneD,'',0,-7)
+ +(c.chill?'':E(247,164,15,15,c.skin))
+ +e(118,6)+e(182,6)+L('M136 162q16 8 30-6',ink,6.5)+L('M168 86q14-8 28 0',ink,7)}
+
+const K=[['A. Yellow, purple hoodie',{antenna:1}],['B. Yellow, Teyro blue hoodie',{antenna:1,hood:'#0172FD',hoodD:'#0A55BD'}],['C. Blue, yellow hoodie',{antenna:1,skin:'#4DB1FF',skinD:'#1F8AEE',hood:'#FFC933',hoodD:'#F2A900',cord:N,feet:N}]];
+let u=0;const v=(o,box,w,x='')=>{u++;return `<svg viewBox="${box}" width="${w}" style="${x}">${kid(o).replace(/v(\d+)/g,`q${u}_$1`)}</svg>`};
+document.getElementById('g').innerHTML=K.map(([a,o])=>`<h2>${a}</h2><div class="row"><div class="b">${v(o,'10 0 280 288',245)}</div><div class="b blue">${v(o,'10 0 280 288',245)}</div><div class="b"><div class="tile">${v(o,'22 2 256 256',132)}</div></div><div class="b ph"><div class="m">${v(o,'26 4 248 248',62)}<div>You’re back. Knew it.</div></div><div class="me">Let’s go</div><div class="go">CONTINUE</div></div></div>`).join('');
+</script></html>

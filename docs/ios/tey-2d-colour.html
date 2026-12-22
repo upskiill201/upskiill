@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tey in 2D, in colour</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"Baloo 2","Plus Jakarta Sans",system-ui,sans-serif;background:#fff;color:#071233;padding:20px 16px 48px;max-width:640px;margin:auto}
+h1{font-size:28px;line-height:1.15}p{color:#4A5673;font-weight:600;font-size:15px;line-height:1.45}
+svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 12px}.pick button{padding:10px 6px 8px;background:#F3F7FD;color:#4A5673}.pick button.on{background:#E1EFFF;color:#0A55BD;box-shadow:inset 0 0 0 3px #0172FD}
+#big{border-radius:28px;background:#E9F3FF;padding:8px 0 14px;touch-action:none;cursor:pointer;overflow:hidden}#big svg{width:min(88%,380px);margin:auto}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:9px;margin-top:14px}
+button{font:800 15px/1.2 inherit;font-family:inherit;font-weight:800;border:0;border-radius:16px;min-height:48px;cursor:pointer;background:#EEF3FA;color:#26375F}.moves button.on{background:#0172FD;color:#fff}
+button:focus-visible{outline:3px solid #0172FD;outline-offset:2px}
+</style>
+<h1>Pick your Tey</h1><p>Tap one of the three, then try the moves. Touch him and he looks at your finger.</p>
+<div class="pick" id="pick"></div><div id="big"></div><div class="moves" id="moves"></div>
+<script>
+const NAVY='#0C2557';
+const DESIGNS=[
+ {name:'1. Blue',shell:'#1E90FF',shade:'#0D74E6',light:'#6DBBFF',arm:'#0D74E6',hand:'#6DBBFF',screen:NAVY,ear:'#FFC21A',earD:'#F09A00',foot:'#FFA51F',gem:'#FFC21A',gemL:'#FFE27A',mouth:'#FF4F64',tongue:'#FF9DAA',line:'#fff'},
+ {name:'2. Classic',shell:'#fff',shade:'#C9DFFB',light:'#fff',arm:'#0D74E6',hand:'#fff',screen:'#0F3B8F',ear:'#1E90FF',earD:'#0D74E6',foot:'#1E90FF',gem:'#22C7F2',gemL:'#A5EEFF',mouth:'#FF4F64',tongue:'#FF9DAA',line:'#fff',torso:'#1E90FF',torsoD:'#0D74E6'},
+ {name:'3. Bean',bean:1,shell:'#1E90FF',shade:'#0D74E6',light:'#8CCBFF',arm:'#0D74E6',hand:'#0D74E6',plate:'#A9D9FF',ear:'#FFC21A',earD:'#F09A00',foot:'#FFA51F',gem:'#FFC21A',gemL:'#FFE27A',mouth:'#8E1F45',tongue:'#FF6F86',line:NAVY,cheek:'#FF9DB5'}];
+const S=Math.sin,C=Math.cos,R=Math.PI/180;
+/** One arm: a thick bent line and a mitten. `a` turns it from hanging down, `b` bends the elbow. */
+function arm(D,x,y,a,b){const A=(a+90)*R,B=(a+b+90)*R,ex=x+C(A)*46,ey=y+S(A)*46,hx=ex+C(B)*46,hy=ey+S(B)*46;
+ return `<path d="M${x} ${y}Q${ex} ${ey} ${hx} ${hy}" stroke="${D.arm}" stroke-width="34" stroke-linecap="round" fill="none"/>${D.hand==D.arm?'':`<circle cx="${hx}" cy="${hy}" r="21" fill="${D.hand}"/>`}`}
+function eye(D,id,cx,cy,side,m,p){const w=m=='wow'?31:28,h=m=='wow'?37:33;
+ if(m=='happy')return `<path d="M${cx-24} ${cy+10}q24-36 48 0" stroke="${D.line}" stroke-width="13" stroke-linecap="round" fill="none"/>`;
+ if(m=='sleep')return `<path d="M${cx-23} ${cy+2}q23 18 46 0" stroke="${D.line}" stroke-width="11" stroke-linecap="round" fill="none"/>`;
+ const lid=D.screen??D.plate,px=cx+p.x*10-side*4,py=cy+p.y*11+(m=='wow'?0:2),s=m=='wow'?.72:1;
+ // eyelids carry the feeling: how far down, and which way they slope
+ const L={sad:[-13,22*side],think:[side>0?-20:-4,side>0?0:0],fire:[-14,-20*side],type:[-27,0]}[m];
+ return `<clipPath id="${id}"><rect x="${cx-w}" y="${cy-h}" width="${w*2}" height="${h*2}" rx="${w}"/></clipPath><g transform="translate(0 ${cy}) scale(1 ${Math.max(.06,p.bl)}) translate(0 ${-cy})"><g clip-path="url(#${id})"><rect x="${cx-w}" y="${cy-h}" width="${w*2}" height="${h*2}" fill="#fff"/><rect x="${px-15*s}" y="${py-20*s}" width="${30*s}" height="${40*s}" rx="${15*s}" fill="${D.plate?NAVY:'#1B2A4D'}"/><circle cx="${px-6*s}" cy="${py-10*s}" r="${7*s}" fill="#fff"/>${L?`<rect x="${cx-60}" y="${cy+L[0]-80}" width="120" height="80" fill="${lid}" transform="rotate(${L[1]} ${cx} ${cy+L[0]})"/>`:''}</g></g>`}
+function mouth(D,id,x,y,m,talk){const st=`stroke="${D.line}" stroke-width="9" stroke-linecap="round" fill="none"`;
+ const open=(w,h)=>`<clipPath id="${id}"><path d="M${x-w} ${y-8}q${w} 7 ${w*2} 0q2 ${h} ${-w} ${h}t${-w} ${-h}z"/></clipPath><g clip-path="url(#${id})"><rect x="${x-60}" y="${y-30}" width="120" height="90" fill="${D.mouth}"/><ellipse cx="${x-3}" cy="${y+h-6}" rx="${w*.62}" ry="${h*.42}" fill="${D.tongue}"/></g>`;
+ if(talk!=null)return open(17+talk*5,9+talk*22);
+ return {happy:open(29,36),fire:open(25,30),wow:`<ellipse cx="${x}" cy="${y+8}" rx="12" ry="15" fill="${D.mouth}"/>`,sad:`<path d="M${x-17} ${y+12}q17-19 34 0" ${st}/>`,think:`<path d="M${x-14} ${y+7}q15 3 27-6" ${st}/>`,sleep:`<ellipse cx="${x}" cy="${y+8}" rx="9" ry="8" fill="${D.mouth}"/>`,type:`<path d="M${x-12} ${y+4}q12 9 25-1" ${st}/>`,open:`<path d="M${x-20} ${y+1}q24 21 42-5" ${st}/>`}[m]}
+function tey(D,id,p){const m=p.m,b=D.bean,fx=p.x*9,fy=p.y*7,ground=404;
+ const gem=(y,k)=>`<g transform="translate(200 ${y}) scale(${k})"><path d="M0-25L22-12.500V12.500L0 25-22 12.500V-12.500z" fill="${D.gem}" stroke="${D.gem}" stroke-width="7" stroke-linejoin="round"/><path d="M0-13L11-6.500V6.500L0 13-11 6.500V-6.500z" fill="${D.gemL}" stroke="${D.gemL}" stroke-width="5" stroke-linejoin="round"/></g>`;
+ const ears=y=>`<rect x="${b?70:46}" y="${y}" width="44" height="76" rx="20" fill="${D.earD}"/><rect x="${b?286:310}" y="${y}" width="44" height="76" rx="20" fill="${D.earD}"/><rect x="${b?70:46}" y="${y}" width="44" height="64" rx="20" fill="${D.ear}"/><rect x="${b?286:310}" y="${y}" width="44" height="64" rx="20" fill="${D.ear}"/>`;
+ const antenna=y=>`<path d="M200 ${y}q${-p.wob*.5} -18 ${-p.wob} -34" stroke="${D.name[0]=='2'?D.ear:D.shade}" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="${200-p.wob}" cy="${y-40}" r="16" fill="${p.hot?'#FF7A1A':b||D.name[0]=='1'?D.ear:'#FFC21A'}"/>`;
+ const face=(y)=>`<g transform="translate(${fx} ${fy})">${D.cheek?`<ellipse cx="128" cy="${y+42}" rx="15" ry="11" fill="${D.cheek}"/><ellipse cx="272" cy="${y+42}" rx="15" ry="11" fill="${D.cheek}"/>`:''}${eye(D,id+'l',b?163:156,y,-1,m,p)}${eye(D,id+'r',b?237:244,y,1,m,p)}${m=='think'?`<path d="M${b?216:222} ${y-44}q20-13 40-1" stroke="${D.line}" stroke-width="9" stroke-linecap="round" fill="none"/>`:''}${mouth(D,id+'m',204,y+(b?52:49),m,p.talk)}</g>`;
+ const feet=`<rect x="-30" y="-13" width="60" height="26" rx="13" fill="${D.foot}"`;
+ const foot=(x,s)=>`<g transform="translate(${x+s*p.lg*.5} ${ground-14-Math.abs(p.lg)*.15}) rotate(${-s*p.lg*1.3})">${feet}/></g>`;
+ const arms=y=>arm(D,b?116:142,y,p.al,p.e1)+arm(D,b?284:258,y,p.ar,p.e2);
+ const headShape='M200 58C300 58 334 82 334 158S300 258 200 258 66 234 66 158 100 58 200 58z';
+ const beanShape='M200 72C276 72 306 118 306 200V290C306 352 268 382 200 382S94 352 94 290V200C94 118 124 72 200 72z';
+ let g;
+ if(b)g=`<g transform="rotate(${p.tilt*.8} 200 382) translate(0 ${p.br*-1.5+p.dr*5})">${antenna(80)}${ears(150)}<clipPath id="${id}b"><path d="${beanShape}"/></clipPath><g clip-path="url(#${id}b)"><rect x="60" y="40" width="280" height="360" fill="${D.shade}"/><path d="${beanShape}" transform="translate(-9 -13)" fill="${D.shell}"/></g><path d="M200 108C262 108 284 132 284 182S258 262 200 262 116 232 116 182 138 108 200 108z" fill="${D.plate}" transform="translate(${fx*.5} ${fy*.5})"/>${gem(312,1)}${face(168)}${arms(268)}</g>`;
+ else{const t=D.torso??D.shell,td=D.torsoD??D.shade;
+ g=`<g transform="rotate(${p.tilt*.3} 200 380) translate(0 ${p.br*-1+p.dr*5})"><clipPath id="${id}t"><rect x="128" y="222" width="144" height="156" rx="62"/></clipPath><g clip-path="url(#${id}t)"><rect x="120" y="210" width="170" height="180" fill="${td}"/><rect x="121" y="206" width="144" height="162" rx="62" fill="${t}"/></g>${gem(317,.95)}${arms(284)}<g transform="translate(${p.x*4} ${p.br*-2+p.dr*9}) rotate(${p.tilt+p.x*3} 200 258)">${antenna(64)}${ears(120)}<clipPath id="${id}h"><path d="${headShape}"/></clipPath><g clip-path="url(#${id}h)"><rect x="50" y="40" width="300" height="230" fill="${D.shade}"/><path d="${headShape}" transform="translate(-5 -13)" fill="${D.shell}"/></g><rect x="${92+fx*.4}" y="${84+fy*.4}" width="216" height="150" rx="64" fill="${D.screen}"/>${face(147)}</g></g>`}
+ const sq=1-p.q*.11-p.pop*.12;
+ return `<rect x="${200-74+p.j*22}" y="412" width="${148-p.j*44}" height="15" rx="7.500" fill="#BDD6F5"/><g transform="translate(200 ${ground-p.j*70}) scale(${2-sq} ${sq}) translate(-200 ${-ground})">${foot(166,-1)}${foot(234,1)}${g}</g>`}
+/** What each move asks for; springs do the rest. */
+const MOVES={hello:['Hello',s=>({m:'happy',al:104+S(s*11)*10,e1:58+S(s*11)*24,ar:-24,tilt:S(s*5.5)*4})],stand:['Just waiting',s=>({m:'open',tilt:S(s*1.2)*2.5})],talk:['Talking',s=>({m:'open',talk:Math.abs(S(s*9)*S(s*5.3+1)),al:48+S(s*3.1)*16,e1:46+S(s*3.1)*24,ar:-40-S(s*2.3)*14,e2:-44,tilt:S(s*2.6)*5})],right:['You got it!',s=>{const p=(s*1.5)%1,j=p<.6?S(p/.6*Math.PI):0;return{m:'happy',al:128,ar:-128,e1:14,e2:-14,j,q:p>.6?S((p-.6)/.4*Math.PI):0,lg:j*26,tilt:S(s*9.4)*5,fx:'stars'}}],fire:['On fire',s=>({m:'fire',al:78+S(s*13)*44,ar:-78+S(s*13)*44,e1:58,e2:-58,tilt:S(s*13)*8,j:Math.abs(S(s*13))*.2,lg:S(s*13)*12,hot:1,fx:'fire'})],wow:['Surprised',s=>({m:'wow',al:62,ar:-62,e1:92,e2:-92,j:s<.35?S(s/.35*Math.PI)*.5:0})],think:['Thinking',s=>({m:'think',ar:-54,e2:-100,al:22,e1:10,tilt:7,look:{x:.5,y:-.8},fx:'dots'})],type:['Typing',s=>({m:'type',al:34+S(s*22)*5,ar:-34+S(s*22)*5,e1:-62,e2:62,look:{x:S(s*3)*.5,y:.7},tilt:2})],sad:['Streak lost',s=>({m:'sad',al:8,ar:-8,e1:2,e2:-2,tilt:5,dr:1,look:{x:-.2,y:.7},fx:'tear'})],sleep:['Asleep',s=>({m:'sleep',tilt:9+S(s*1.6)*2.5,dr:.6,al:10,ar:-10,fx:'zzz'})]};
+function effects(k,s,bean){let f='';
+ if(k=='stars')for(let i=0;i<8;i++){const p=(s*.9+i/8)%1,a=i*2.4;f+=`<path transform="translate(${200+C(a)*(110+p*75)} ${170+S(a)*(100+p*70)}) scale(${S(p*Math.PI)*1.4}) rotate(${p*160})" d="M0-11L3.400-3.400 11 0 3.400 3.400 0 11-3.400 3.400-11 0-3.400-3.400z" fill="${['#FFC21A','#1E90FF','#58CC02','#FF4F64'][i%4]}" stroke="${['#FFC21A','#1E90FF','#58CC02','#FF4F64'][i%4]}" stroke-width="4" stroke-linejoin="round"/>`}
+ if(k=='fire')for(let i=0;i<10;i++){const p=(s*1.3+i*.37)%1;f+=`<circle cx="${70+i*29+S(s*4+i)*8}" cy="${405-p*330}" r="${11*(1-p)}" fill="${['#FFC21A','#FF9600','#FF5A3C'][i%3]}"/>`}
+ if(k=='dots')for(let i=0;i<3;i++){const u=Math.max(0,S(s*4-i*.7));f+=`<circle cx="${322+i*22}" cy="${62-i*18-u*7}" r="${7+i*3}" fill="#1E90FF" opacity="${.35+u*.65}"/>`}
+ if(k=='tear'){const p=(s*.6)%1;f+=`<path transform="translate(${bean?128:112} ${190+p*190}) scale(${Math.min(1.2,p*6)})" d="M0-15q14 15 0 27q-14-12 0-27z" fill="#4DB8FF" stroke="#4DB8FF" stroke-width="3" stroke-linejoin="round" opacity="${1-p**4}"/>`}
+ if(k=='zzz')for(let i=0;i<3;i++){const p=(s*.35+i/3)%1;f+=`<path transform="translate(${312+p*50} ${80-p*70}) scale(${.6+p}) rotate(${S(p*6)*12})" d="M-9-9H9L-9 9H9" stroke="#1E90FF" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity="${S(p*Math.PI)}"/>`}
+ return f}
+const V={};const to=(k,x,s=190,d=13)=>{const v=V[k]??={x,v:0};v.to=x;v.s=s;v.d=d;return v.x};
+let mode='hello',since=0,T=0,look={x:0,y:0},blinkAt=1.5,which=0,last=performance.now(),fixed=null;
+const $=i=>document.getElementById(i),box='viewBox="0 -64 400 500"';
+DESIGNS.forEach((D,i)=>{const b=document.createElement('button');b.innerHTML=`<svg ${box} role="img" aria-label="Tey ${D.name}"></svg>${D.name}`;b.onclick=()=>choose(i);$('pick').append(b)});
+for(const k in MOVES){const b=document.createElement('button');b.id='b-'+k;b.textContent=MOVES[k][0];b.onclick=()=>go(k);$('moves').append(b)}
+$('big').innerHTML=`<svg ${box} role="img" aria-label="Tey"></svg>`;
+function choose(i){which=i;[...$('pick').children].forEach((b,n)=>b.classList.toggle('on',n==i))}
+function go(k){mode=k;since=T;[...$('moves').children].forEach(b=>b.classList.toggle('on',b.id=='b-'+k))}
+$('big').onpointermove=e=>{const r=$('big').getBoundingClientRect(),c=v=>Math.max(-1,Math.min(1,v));look={x:c(((e.clientX-r.x)/r.width-.5)*2.6),y:c(((e.clientY-r.y)/r.height-.4)*3)}};
+$('big').onpointerleave=()=>look={x:0,y:0};$('big').onpointerdown=()=>{V.pop.v=9};
+function frame(now){const dt=Math.min(.033,(now-last)/1000);last=now;T+=dt;const s=T-since,w=MOVES[mode][1](s),L=w.look??look,br=S(T*2.3);
+ const p={m:w.m,talk:w.talk,hot:w.hot,br,x:to('x',L.x),y:to('y',L.y),tilt:to('tilt',w.tilt??0,220,15),al:to('al',w.al??16+br*3),ar:to('ar',w.ar??-16-br*3),e1:to('e1',w.e1??12),e2:to('e2',w.e2??-12),j:Math.max(-.08,to('j',w.j??0,900,50)),q:to('q',w.q??0,700,30),dr:to('dr',w.dr??0),lg:to('lg',w.lg??0,300,18),pop:to('pop',0,260,9)};
+ // the antenna trails behind the head
+ p.wob=to('wob',(V.tilt.v*.12)+p.tilt*1.2,120,7);
+ for(const k in V){const v=V[k];v.v+=((v.to-v.x)*v.s-v.v*v.d)*dt;v.x+=v.v*dt}
+ if(T>blinkAt+.16)blinkAt=T+1.6+Math.random()*2.6;p.bl=T>blinkAt?Math.abs((T-blinkAt)/.08-1):1;
+ document.querySelectorAll('.pick svg').forEach((e,i)=>e.innerHTML=tey(DESIGNS[i],'s'+i,p));
+ $('big').firstChild.innerHTML=tey(DESIGNS[which],'b',p)+effects(w.fx,s,DESIGNS[which].bean);requestAnimationFrame(frame)}
+choose(0);go('hello');requestAnimationFrame(frame);
+</script></html>
