@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'View source',
-  summary: 'Kofi finds a producer\'s website he loves and wonders how it\'s built. Here\'s a secret most beginners don\'t know: you can read the HTML of almost any page on the web.',
+  summary: 'Niko finds a producer\'s website he loves and wonders how it\'s built. Here\'s a secret most beginners don\'t know: you can read the HTML of almost any page on the web.',
   minutes: 11,
   outcomes: ['Open the source of a web page', 'Read a page\'s HTML and find its parts', 'Learn from other pages without copying them'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Kofi has found a producer in Lagos with a gorgeous website. He\'s been staring at it for twenty minutes. "How did they DO that?"',
+          tey: 'Niko has found a producer in Boston with a gorgeous website. He\'s been staring at it for twenty minutes. "How did they DO that?"',
           replies: ['No idea', 'Can he look inside?'],
         },
         {
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
           replies: ['Can I copy it?'],
         },
         {
-          tey: 'Learn from it, don\'t copy it. Reading how someone built a heading is learning. Copying their whole page, words and pictures, is taking their work. Kofi wants HIS site, not a copy of someone else\'s.',
+          tey: 'Learn from it, don\'t copy it. Reading how someone built a heading is learning. Copying their whole page, words and pictures, is taking their work. Niko wants HIS site, not a copy of someone else\'s.',
         },
       ],
     },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi reads other people\'s pages.',
+    scenario: 'Niko reads other people\'s pages.',
     items: [
       {
         kind: 'mcq',
@@ -78,19 +78,19 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Kofi views the source and sees this. What does the browser tab say?',
-        code: '<head>\n  <title>Tunde Beats | Lagos</title>\n</head>\n<body>\n  <h1>Tunde</h1>\n</body>',
+        prompt: 'Niko views the source and sees this. What does the browser tab say?',
+        code: '<head>\n  <title>Timur Beats | Boston</title>\n</head>\n<body>\n  <h1>Timur</h1>\n</body>',
         language: 'html',
         options: [
-          { text: 'Tunde', why: 'That\'s the h1, shown on the page. The tab uses the title.' },
+          { text: 'Timur', why: 'That\'s the h1, shown on the page. The tab uses the title.' },
           { text: 'index.html', why: 'The page has a title, so the tab uses it.' },
-          { text: 'Tunde Beats | Lagos' },
+          { text: 'Timur Beats | Boston' },
         ],
         answer: 2,
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match what Kofi sees in the source to what it does.',
+        prompt: 'Match what Niko sees in the source to what it does.',
         pairs: [
           ['<title>', 'The name on the tab'],
           ['lang="en"', 'Says the page is in English'],
@@ -101,19 +101,19 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'efua',
-        message: 'I saw your page. Why don\'t you just copy that Lagos producer\'s website? It\'s nicer.',
+        message: 'I saw your page. Why don\'t you just copy that Boston producer\'s website? It\'s nicer.',
         options: [
-          { text: 'Fine, I\'ll copy it all.', why: 'That\'s someone else\'s work, and it wouldn\'t be Kofi\'s site anyway.' },
+          { text: 'Fine, I\'ll copy it all.', why: 'That\'s someone else\'s work, and it wouldn\'t be Niko\'s site anyway.' },
           { text: 'I\'m learning how they built it, but the site has to be mine.' },
-          { text: 'Their website is ugly.', why: 'Kofi literally stared at it for twenty minutes. Learn from it instead.' },
+          { text: 'Their website is ugly.', why: 'Niko literally stared at it for twenty minutes. Learn from it instead.' },
         ],
         answer: 1,
       },
       {
         kind: 'findBug',
-        prompt: 'Kofi is reading a page\'s source. Tap the line that\'s a comment, not something shown.',
+        prompt: 'Niko is reading a page\'s source. Tap the line that\'s a comment, not something shown.',
         language: 'html',
-        lines: ['<h1>Tunde Beats</h1>', '<!-- TODO: add new beat -->', '<p>Producer from Lagos.</p>'],
+        lines: ['<h1>Timur Beats</h1>', '<!-- TODO: add new beat -->', '<p>Producer from Boston.</p>'],
         bug: 1,
         explanation: 'That\'s a comment, a note the developer left for themselves. You can read it in the source, but it never shows on the page.',
       },
@@ -132,9 +132,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Kofi liked the producer\'s idea of a heading per section. Add an h2 Beats and an h2 Gigs under his title',
-        starter: '<h1>Mensah Beats</h1>\n',
-        solution: '<h1>Mensah Beats</h1>\n<h2>Beats</h2>\n<h2>Gigs</h2>\n',
+        prompt: 'Niko liked the producer\'s idea of a heading per section. Add an h2 Beats and an h2 Gigs under his title',
+        starter: '<h1>Mendes Beats</h1>\n',
+        solution: '<h1>Mendes Beats</h1>\n<h2>Beats</h2>\n<h2>Gigs</h2>\n',
         hint: 'Two h2 lines under the h1.',
         checks: [
           { message: 'A section heading Beats', dom: { selector: 'h2', text: 'Beats' } },

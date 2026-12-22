@@ -11,16 +11,16 @@ import l09 from './l09';
 import l10 from './l10';
 
 /**
- * Chapter 5 — Kamau week. "The answer." Correlation vs causation (the
+ * Chapter 5 — Berg week. "The answer." Correlation vs causation (the
  * trucks), spurious correlations, testing an explanation, trends, a what-if,
- * one headline, limits, the rehearsal and the presentation to Mr Kamau.
+ * one headline, limits, the rehearsal and the presentation to Mr Berg.
  * Outline: docs/originals/data-science-for-beginners-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u05',
   title: 'The answer',
-  marker: 'Kamau week',
-  story: 'Emeka wants six new trucks. Remi finds a 0.99 correlation with Zanele\'s tea. On Friday, Mr Kamau wants one honest answer.',
+  marker: 'Berg week',
+  story: 'Enzo wants six new trucks. Remi finds a 0.99 correlation with Yuna\'s tea. On Friday, Mr Berg wants one honest answer.',
   goal: 'Tell a cause from a correlation, test your explanation and present an honest answer that leads to a decision.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

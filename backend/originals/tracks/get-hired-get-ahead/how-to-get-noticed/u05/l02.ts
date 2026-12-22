@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
         '<p><strong>LinkedIn</strong> is a professional social network: profiles instead of photo albums, jobs instead of memes. LinkedIn says it has more than a billion members worldwide, and many recruiters use it every day.</p>' +
         '<p>Recruiters use your profile in two ways:</p>' +
         '<ul><li><strong>Checking you.</strong> After you apply, they look you up to confirm your CV and see more: projects, recommendations, posts.</li>' +
-        '<li><strong>Finding you.</strong> Before you apply, they search for people: by skill ("JavaScript"), job title ("graduate developer"), location ("Douala") and school. If your profile uses those words, you can show up even when you didn\'t apply anywhere.</li></ul>' +
+        '<li><strong>Finding you.</strong> Before you apply, they search for people: by skill ("JavaScript"), job title ("graduate developer"), location ("Portland") and school. If your profile uses those words, you can show up even when you didn\'t apply anywhere.</li></ul>' +
         '<p><strong>What decides whether they click?</strong> In search results they see only three things: your <strong>photo</strong>, your <strong>name</strong> and your <strong>headline</strong>. That\'s why those three matter most. Once they click, the <strong>About</strong> section and your <strong>experience</strong> decide whether they keep reading.</p>' +
         '<p>Other networks matter too: GitHub for developers, Behance for designers, local job boards. The same rules apply everywhere: a clear photo, words that say what you do, and proof.</p>',
     },
@@ -50,11 +50,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Helps Clinton show up in a search for "graduate developer Douala", or not?',
+        prompt: 'Helps Clinton show up in a search for "graduate developer Portland", or not?',
         groups: ['Helps', 'Doesn\'t help'],
         items: [
           { text: 'Headline mentions "developer" and his skills', group: 0 },
-          { text: 'Location set to Buea/Douala area', group: 0 },
+          { text: 'Location set to Eugene/Portland area', group: 0 },
           { text: 'Headline: "Living my best life"', group: 1 },
           { text: 'Skills listed: JavaScript, Python', group: 0 },
         ],
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the profile part that won\'t help Clinton get found.',
-        lines: ['Headline: Final-year CS student · JavaScript, Python', 'Location: Buea, Cameroon', 'Headline: Just vibing'],
+        lines: ['Headline: Final-year CS student · JavaScript, Python', 'Location: Eugene, Oregon', 'Headline: Just vibing'],
         bug: 2,
         explanation: 'Nobody searches for "vibing". Use the words recruiters type.',
       },

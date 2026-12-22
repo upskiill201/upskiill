@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the weekend hold',
-  summary: '2 weeks to Kamau. Friday, Emeka\'s deadline. Zanele puts the whole pattern into one table: orders that miss the Friday 2 p.m. truck or arrive on Saturday are late 88% of the time. Every other order: 19%. And those weekend orders are more than half of all late deliveries.',
+  summary: '2 weeks to Berg. Friday, Enzo\'s deadline. Yuna puts the whole pattern into one table: orders that miss the Friday 2 p.m. truck or arrive on Saturday are late 88% of the time. Every other order: 19%. And those weekend orders are more than half of all late deliveries.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Build a grouping column from two conditions and compare the groups', 'Work out what share of a problem one group explains'],
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put this week\'s detective work in order.',
-        lines: ['Sort: the slowest are Fridays and Saturdays', 'Filter: Saturday is late everywhere', 'Two conditions: the 2 p.m. truck', 'Like with like: Baraka\'s routes', 'One layer down: every depot', 'The weekend hold: 88% vs 19%'],
+        lines: ['Sort: the slowest are Fridays and Saturdays', 'Filter: Saturday is late everywhere', 'Two conditions: the 2 p.m. truck', 'Like with like: Benito\'s routes', 'One layer down: every depot', 'The weekend hold: 88% vs 19%'],
       },
       {
         kind: 'matchPairs',
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'emeka',
         message: 'Trucks are late 57% of the time. So we buy new trucks too?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Yes, great idea.', why: 'Trucks only do the long routes. New trucks wouldn\'t shorten the roads.' },
           { text: 'Trucks are the long routes: anything over 250 km. Before we buy anything, let\'s check whether it\'s the truck or the distance.' },
@@ -147,12 +147,12 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'The answer came from Mrs Achieng\'s unwritten rule plus Zanele\'s data. Why do you think it needed both?',
+    prompt: 'The answer came from Mrs Petrova\'s unwritten rule plus Yuna\'s data. Why do you think it needed both?',
     starters: ['The data alone...', 'The rule alone...'],
   },
   deepen: {
     title: 'Next week: the answer',
-    summary: 'Emeka wants new trucks. Before next chapter: what else is different about deliveries that go by truck?',
+    summary: 'Enzo wants new trucks. Before next chapter: what else is different about deliveries that go by truck?',
   },
   notes: 'Unit Challenge for Chapter 4. deliveries_clean.csv weekend hold ((Fri & hour >= 14) | Sat): 85 orders, 75 late (0.88); others 315, 60 late (0.19); 75/135 = 0.556 of late deliveries. Trucks: 108, late 0.565; every truck trip is > 250 km in the generator (vehicle = Truck if km > 250). Sets up Chapter 5 (correlation is not causation).',
 };

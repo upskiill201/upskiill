@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u02',
   title: 'Name the tactic',
   marker: 'Deal sheet v2',
-  story: 'Thirty minutes with Mr Pryce and Ms Okafor-Lane. Kavya keeps a tally of tactics on a sticky note. It ends with five marks.',
+  story: 'Thirty minutes with Mr Pryce and Ms Osborne-Lane. Kavya keeps a tally of tactics on a sticky note. It ends with five marks.',
   goal: 'Recognise the flinch, extreme anchors, good cop / bad cop, deadlines, higher authority, nibbles and ultimatums, and answer each calmly.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

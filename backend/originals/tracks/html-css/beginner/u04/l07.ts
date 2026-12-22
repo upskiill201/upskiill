@@ -16,13 +16,13 @@ const lesson: OriginalLesson = {
         '<p>On <strong>10 October 1994</strong>, <strong>Håkon Wium Lie</strong>, working at <strong>CERN</strong> with Tim Berners-Lee, published a proposal for <strong>Cascading HTML Style Sheets</strong>. The big idea: keep HTML for what things <em>are</em>, and put how they <em>look</em> in a separate set of rules.</p>' +
         '<p><strong>Bert Bos</strong>, who had been designing his own style language, joined him, and together they shaped what became CSS. The first official version, <strong>CSS level 1</strong>, became a W3C recommendation in <strong>December 1996</strong>.</p>' +
         '<p>Why "cascading"? Because styles can come from several places at once: the browser\'s defaults, the site\'s rules, and more specific rules. They flow down and combine, like water down steps, and CSS has rules for which one wins. You\'ll meet those rules in lesson 13.</p>' +
-        '<p>Thirty years later, the idea still holds. The same HTML can look completely different with a different stylesheet, which is exactly what you\'re about to do to Mensah Beats.</p>',
+        '<p>Thirty years later, the idea still holds. The same HTML can look completely different with a different stylesheet, which is exactly what you\'re about to do to Mendes Beats.</p>',
     },
     {
       kind: 'tryIt',
       title: 'Same HTML, new look',
       caption: 'The HTML doesn\'t change. Only the CSS does. Swap the two colours and run it again.',
-      code: '<style>\n  body { background-color: darkslateblue; color: gold; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Same HTML. A whole new look.</p>\n',
+      code: '<style>\n  body { background-color: darkslateblue; color: gold; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Same HTML. A whole new look.</p>\n',
       challenge: 'Make a third look: background-color: seashell; color: maroon;',
     },
   ],
@@ -61,8 +61,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Same HTML, new look: give the page a darkslateblue background and gold text',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n',
-        solution: '<style>\n  body { background-color: darkslateblue; color: gold; }\n</style>\n<h1>Mensah Beats</h1>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n',
+        solution: '<style>\n  body { background-color: darkslateblue; color: gold; }\n</style>\n<h1>Mendes Beats</h1>\n',
         hint: 'body { background-color: darkslateblue; color: gold; }',
         checks: [
           { message: 'A darkslateblue page', dom: { selector: 'body', style: 'background-color', styleValue: 'darkslateblue' } },

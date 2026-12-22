@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Just Saturdays',
-  summary: '2 weeks to Kamau. Zanele zooms in. She keeps only Saturday deliveries and looks again: which depots, which drivers, which hours? A filter gives you a smaller table that works exactly like the big one.',
+  summary: '2 weeks to Berg. Yuna zooms in. She keeps only Saturday deliveries and looks again: which depots, which drivers, which hours? A filter gives you a smaller table that works exactly like the big one.',
   minutes: 11,
   outcomes: [
     'Keep only the rows you want with a filter',
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\nsat = df[df["day"] == "Sat"]\nprint(sat["driver"].value_counts())\n',
         hint: 'Make sat, then print(sat["driver"].value_counts()).',
         checks: [
-          { message: 'Show all six drivers, including Kiprop', outputIncludes: 'Kiprop' },
+          { message: 'Show all six drivers, including Kieran', outputIncludes: 'Kieran' },
           { message: 'Filter to Saturday', codeIncludes: '"Sat"' },
         ],
       },
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'Saturday is late at every depot, with every driver. What does that tell you?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'That all six drivers are bad.', why: 'If everyone fails the same way, look at the system, not the people.' },
           { text: 'That something about how Saturdays work is the problem, not one person. I need someone who knows the depots.' },

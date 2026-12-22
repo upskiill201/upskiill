@@ -10,7 +10,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>1. A real handover.</strong> Document what you own: how the sync service works, open issues, decisions and why. Pair with whoever takes over. Clinton\'s handover goes to Kemi.</p>',
+      html: '<p><strong>1. A real handover.</strong> Document what you own: how the sync service works, open issues, decisions and why. Pair with whoever takes over. Clinton\'s handover goes to Kira.</p>',
     },
     {
       kind: 'text',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>3. Thank your old team, specifically.</strong> Paul for the hard reviews. Ngozi for the "not yet" that became a plan. Kemi for taking on the sync service.</p>',
+      html: '<p><strong>3. Thank your old team, specifically.</strong> Paul for the hard reviews. Naomi for the "not yet" that became a plan. Kira for taking on the sync service.</p>',
     },
     {
       kind: 'check',
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good transition habit, or not?',
         groups: ['Good', 'Not good'],
         items: [
-          { text: 'Documenting the sync service for Kemi', group: 0 },
+          { text: 'Documenting the sync service for Kira', group: 0 },
           { text: 'Leaving half-built work without notes', group: 1 },
           { text: 'Thanking Paul for hard reviews', group: 0 },
           { text: 'Never talking to engineering again', group: 1 },
@@ -71,15 +71,15 @@ const lesson: OriginalLesson = {
         prompt: 'Match each person to Clinton\'s thanks.',
         pairs: [
           ['Paul', 'The hard reviews'],
-          ['Ngozi', 'Turning "not yet" into a plan'],
-          ['Kemi', 'Taking on the sync service'],
+          ['Naomi', 'Turning "not yet" into a plan'],
+          ['Kira', 'Taking on the sync service'],
         ],
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick Clinton\'s handover message to Kemi.',
+        prompt: 'Pick Clinton\'s handover message to Kira.',
         from: 'clinton',
-        message: 'What do I send Kemi about the handover?',
+        message: 'What do I send Kira about the handover?',
         options: [
           { text: '"Good luck!"', why: 'Give a real handover.' },
           { text: 'Nothing; she\'ll figure it out.', why: 'Hand over properly.' },
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put the transition in order.',
-        lines: ['Write the handover doc', 'Pair with Kemi', 'Thank the team', 'Start a new 30-60-90 plan with Aïcha'],
+        lines: ['Write the handover doc', 'Pair with Kira', 'Thank the team', 'Start a new 30-60-90 plan with Aïcha'],
       },
       {
         kind: 'mcq',
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'Who takes over the sync service? (one word)',
-        answers: ['kemi'],
+        answers: ['kira'],
         placeholder: 'A name',
       },
       {

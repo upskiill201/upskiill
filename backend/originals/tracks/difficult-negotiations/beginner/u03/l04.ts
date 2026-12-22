@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Trade-offs: "what should we drop?"',
-  summary: 'The 20-minute sorting call with Ms Okafor-Lane. Tey explains the triangle every project lives in, and the question that turns an argument into a planning session.',
+  summary: 'The 20-minute sorting call with Ms Osborne-Lane. Tey explains the triangle every project lives in, and the question that turns an argument into a planning session.',
   minutes: 12,
   outcomes: [
     'Explain the scope, time and cost triangle',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Every project is a triangle: scope, time and cost. Fix two, and the third has to move. Harlow & Finch fixed time (spring) and cost (around £40,000).', replies: ['So scope has to move.'] },
+        { tey: 'Every project is a triangle: scope, time and cost. Fix two, and the third has to move. Harlow & Finch fixed time (spring) and cost (around $40,000).', replies: ['So scope has to move.'] },
         { tey: 'Exactly. Don\'t argue about it. Sort it together. Put every feature into one of three boxes: must-have for spring, should-have, and later.', replies: ['And if she says they\'re all must-haves?'] },
         { tey: 'Ask: "If we could only launch with four, which four would you choose?" People prioritise honestly when the choice is real.', replies: ['What did she pick?'] },
         { tey: 'Points, scan in shop, a welcome reward, and the app itself. Gift cards and referrals moved to phase two. She chose. You didn\'t refuse anything.' },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of Arjun\'s sorting plan breaks the triangle?',
         lines: [
           'Time is fixed: spring launch.',
-          'Cost is fixed: around £40,000.',
+          'Cost is fixed: around $40,000.',
           'So we\'ll add all 14 and keep both fixed.',
           'Sort features into must, should, later.',
         ],

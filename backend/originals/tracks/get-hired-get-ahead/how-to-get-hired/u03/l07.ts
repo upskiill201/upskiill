@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
           replies: ['So what should I say?'],
         },
         {
-          tey: 'A real weakness that isn\'t central to the job, plus what you\'re doing about it. Clinton: "I used to say yes to everything and end up overloaded. At Kmer I started writing my week\'s priorities every Monday and saying \'not this week\' to extras. It\'s better, and I\'m still practising."',
+          tey: 'A real weakness that isn\'t central to the job, plus what you\'re doing about it. Clinton: "I used to say yes to everything and end up overloaded. At Cascade I started writing my week\'s priorities every Monday and saying \'not this week\' to extras. It\'s better, and I\'m still practising."',
           replies: ['What should I avoid?'],
         },
         {

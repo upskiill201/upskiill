@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
         { title: '2. Look at the evidence', body: 'Energy audit notes, impact record, feedback. What did you learn about yourself this quarter?' },
         { title: '3. Check the direction', body: 'Still right? Clearer? Changed? Clinton\'s: "Closer to deciding what we build" is getting clearer, not weaker.' },
         { title: '4. Update skills and steps', body: 'User research: progressing. Specs: one written. Next quarter: lead a small product decision.' },
-        { title: '5. Share the update', body: 'Two lines to Ngozi and Miracle. People who know your plan can spot chances for you.' },
+        { title: '5. Share the update', body: 'Two lines to Naomi and Miracle. People who know your plan can spot chances for you.' },
       ],
     },
     {
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best update to share.',
         from: 'clinton',
-        message: 'What do I send Ngozi and Miracle after my review?',
+        message: 'What do I send Naomi and Miracle after my review?',
         options: [
           { text: 'Nothing, it\'s private.', why: 'Sharing lets people spot chances.' },
           { text: 'The whole 10-page plan.', why: 'Two lines.' },

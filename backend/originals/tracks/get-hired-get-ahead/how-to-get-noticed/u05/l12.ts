@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Staying safe',
-  summary: 'Two days after his profile goes live, Clinton gets a message: "Congratulations! You\'ve been selected for a remote job paying 800,000 francs a month. Just pay a 25,000-franc training fee to start." It\'s his first job scam. It won\'t be his last.',
+  summary: 'Two days after his profile goes live, Clinton gets a message: "Congratulations! You\'ve been selected for a remote job paying $8,000 a month. Just pay a $250 training fee to start." It\'s his first job scam. It won\'t be his last.',
   minutes: 11,
   outcomes: ['Recognise the signs of a job scam', 'Protect your personal information online', 'Know what to do if something feels wrong'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'A "recruiter" asks for a 25,000-franc training fee before you start. What is it?',
+      question: 'A "recruiter" asks for a $250 training fee before you start. What is it?',
       options: ['A normal step', 'Almost certainly a scam', 'A good deal'],
       answer: 1,
       explanation: 'Real employers don\'t charge you to work for them.',
@@ -66,9 +66,9 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'The message says "800,000 francs a month, no interview, just pay the training fee". Should I pay?',
+        message: 'The message says "$8,000 a month, no interview, just pay the training fee". Should I pay?',
         options: [
-          { text: 'Yes, 25,000 is nothing compared to 800,000.', why: 'That\'s exactly how the scam works.' },
+          { text: 'Yes, $250 is nothing compared to $8,000.', why: 'That\'s exactly how the scam works.' },
           { text: 'Send my ID first to show I\'m serious.', why: 'Never send ID to an unverified contact.' },
           { text: 'No. Paying to work, no interview and a huge salary are three red flags. I\'ll report it and stop replying.' },
         ],
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Check your profile\'s visibility settings, remove any personal phone number or address, and save your careers office\'s contact for when something feels wrong.',
   },
-  notes: 'Advance-fee job scams and fake recruiter messages are widely reported worldwide (e.g. warnings from consumer-protection agencies such as the US FTC on job scams, and platforms\' own safety pages). Principles, not legal advice. 800,000 XAF/month is an implausibly high graduate salary for the region, used as a "too good to be true" signal.',
+  notes: 'Advance-fee job scams and fake recruiter messages are widely reported worldwide (e.g. warnings from consumer-protection agencies such as the US FTC on job scams, and platforms\' own safety pages). Principles, not legal advice. 8,000 USD/month is an implausibly high graduate salary for the region, used as a "too good to be true" signal.',
 };
 
 export default lesson;

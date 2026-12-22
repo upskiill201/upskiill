@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Connect with a note',
-  summary: 'Clinton has 23 connections, mostly classmates. He wants to connect with Brenda, two Njangi Pay developers and the speakers from his meet-up. Miracle shows him how, and why a blank request often gets ignored.',
+  summary: 'Clinton has 23 connections, mostly classmates. He wants to connect with Brenda, two Penny Pay developers and the speakers from his meet-up. Miracle shows him how, and why a blank request often gets ignored.',
   minutes: 12,
   outcomes: ['Decide who to connect with', 'Write a short, personal connection note', 'Grow your network without spamming'],
   learn: [
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Connect in four steps',
       steps: [
         { title: '1. Start with people you\'ve met', body: 'Classmates, lecturers, careers staff, people from events, your meet-up speakers, people from your volunteering. These connections say yes, and they\'re the base of your network.' },
-        { title: '2. Then people in the field you want', body: 'People who work where you\'d like to work, or do the job you want. Two Njangi Pay developers. A fintech founder who spoke in Douala. Not random strangers: people with a reason to connect.' },
+        { title: '2. Then people in the field you want', body: 'People who work where you\'d like to work, or do the job you want. Two Penny Pay developers. A fintech founder who spoke in Portland. Not random strangers: people with a reason to connect.' },
         { title: '3. Always add a short note', body: 'Two lines: how you know them or why you\'re reaching out, and something specific. "Hi Brenda, thanks for your talk at UB last month: your advice to show, not tell, changed my CV. I\'d love to stay in touch." No sales pitch, no "please hire me".' },
         { title: '4. Don\'t ask for a job in the request', body: 'A connection request is a hello, not an application. Ask for nothing at first. If you want advice later, ask then, politely (the next course, How to Get Hired, goes deeper).' },
       ],
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '(no note)', why: 'Blank requests are easy to ignore.' },
           { text: '"Hi Brenda, thanks for your talk at UB: your advice to show, not tell, changed my CV. I\'d love to stay in touch."' },
-          { text: '"Please give me a job at Njangi Pay."', why: 'A request is a hello, not an application.' },
+          { text: '"Please give me a job at Penny Pay."', why: 'A request is a hello, not an application.' },
         ],
         answer: 1,
       },
@@ -49,16 +49,16 @@ const lesson: OriginalLesson = {
         groups: ['Good to connect', 'Not yet'],
         items: [
           { text: 'A speaker from his meet-up', group: 0 },
-          { text: 'Mrs Ewane from the careers office', group: 0 },
+          { text: 'Mrs Evans from the careers office', group: 0 },
           { text: 'A random celebrity with no link to his field', group: 1 },
-          { text: 'A developer at Njangi Pay, with a note', group: 0 },
+          { text: 'A developer at Penny Pay, with a note', group: 0 },
           { text: '500 strangers in one evening', group: 1 },
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Tap the line that breaks the rules in this note.',
-        lines: ['Hi Tchami, I loved your talk on mobile money at our meet-up.', 'Can you get me an interview at your company tomorrow?', 'I\'d love to stay in touch.'],
+        lines: ['Hi Chandler, I loved your talk on mobile money at our meet-up.', 'Can you get me an interview at your company tomorrow?', 'I\'d love to stay in touch.'],
         bug: 1,
         explanation: 'Too big an ask in a first hello. Connect first, ask for advice later.',
       },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Brenda', 'Thanks for your talk at UB'],
           ['A meet-up speaker', 'I loved your session on mobile money'],
-          ['A Njangi Pay developer', 'I\'m a CS student who built a savings-group tracker'],
+          ['A Penny Pay developer', 'I\'m a CS student who built a savings-group tracker'],
         ],
       },
       {
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Send five connection requests this week, each with a personal two-line note. Start with people you\'ve actually met.',
   },
-  notes: 'Connection-request guidance (personalised note, no immediate ask) follows common networking advice. Free LinkedIn accounts may limit notes per month (platform rules change); the principle holds. Tchami is a named extra (a meet-up speaker). Sets up Level 2, Chapter 1 (networking when you know nobody).',
+  notes: 'Connection-request guidance (personalised note, no immediate ask) follows common networking advice. Free LinkedIn accounts may limit notes per month (platform rules change); the principle holds. Chandler is a named extra (a meet-up speaker). Sets up Level 2, Chapter 1 (networking when you know nobody).',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Tags inside tags',
-  summary: 'Kofi wants ONE word in his paragraph to stand out. That means putting a tag inside a tag, and closing them in the right order, like boxes inside boxes.',
+  summary: 'Niko wants ONE word in his paragraph to stand out. That means putting a tag inside a tag, and closing them in the right order, like boxes inside boxes.',
   minutes: 12,
   outcomes: ['Put an element inside another one', 'Close nested tags in the right order', 'Use strong for important words'],
   learn: [
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Boxes inside boxes',
       steps: [
         { title: '1. Start with a paragraph', body: 'Here\'s a normal paragraph. The p element is a box with words in it.', code: '<p>Free entry before 9pm</p>', language: 'html' },
-        { title: '2. Put a tag inside it', body: 'Kofi wants "Free entry" to stand out. The strong tag marks words as important, and browsers show them in bold. It goes inside the p box, around just those words.', code: '<p><strong>Free entry</strong> before 9pm</p>', language: 'html' },
+        { title: '2. Put a tag inside it', body: 'Niko wants "Free entry" to stand out. The strong tag marks words as important, and browsers show them in bold. It goes inside the p box, around just those words.', code: '<p><strong>Free entry</strong> before 9pm</p>', language: 'html' },
         { title: '3. Close the inside box first', body: 'Open p, open strong, close strong, close p. The last box you opened is the first one you close, like putting a small box inside a big one and closing the small lid first.', code: '<p> <strong> ... </strong> </p>', language: 'html' },
         { title: '4. Never cross them', body: 'This is crossed: strong opens inside p but closes outside it. Browsers try to guess what you meant, and sometimes guess wrong. Always close in the right order.', code: '<p><strong>Free entry</p></strong>', language: 'html' },
       ],
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s gig details need to stand out.',
+    scenario: 'Niko\'s gig details need to stand out.',
     items: [
       {
         kind: 'mcq',
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line where the tags are crossed.',
         language: 'html',
-        lines: ['<h1>Gig night</h1>', '<p><strong>Saturday</p></strong>', '<p>Osu, Accra</p>'],
+        lines: ['<h1>Gig night</h1>', '<p><strong>Saturday</p></strong>', '<p>Baker, Denver</p>'],
         bug: 1,
         fix: '<p><strong>Saturday</strong></p>',
         explanation: 'strong was opened last, so it closes first: </strong></p>.',

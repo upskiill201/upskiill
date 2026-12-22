@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
       turns: [
         { tey: 'Every negotiation has two things in it: the problem (price, scope, dates) and the people. Mixing them causes most fights.', replies: ['What does mixing look like?'] },
         { tey: '"Your offer shows you don\'t respect our work." That turns a price problem into a personal attack. Now he has to defend himself, not discuss the price.', replies: ['So what do we write?'] },
-        { tey: 'Soft on him, hard on the problem: "Thanks for coming back quickly. £28,000 doesn\'t cover the work in the quote. Could we talk about which parts matter most to you?"', replies: ['That still says no.'] },
+        { tey: 'Soft on him, hard on the problem: "Thanks for coming back quickly. $28,000 doesn\'t cover the work in the quote. Could we talk about which parts matter most to you?"', replies: ['That still says no.'] },
         { tey: 'Exactly. It says no to the number and yes to the conversation. You can respect someone completely and still not accept their price.' },
       ],
     },
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         groups: ['Person', 'Problem'],
         items: [
           { text: '"You don\'t respect our work."', group: 0 },
-          { text: '"£28,000 doesn\'t cover the work in the quote."', group: 1 },
+          { text: '"$28,000 doesn\'t cover the work in the quote."', group: 1 },
           { text: '"You\'re being unreasonable."', group: 0 },
           { text: '"Which parts matter most to you?"', group: 1 },
         ],
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the heated line to a better one.',
         pairs: [
-          ['"You don\'t respect our work."', '"£28,000 doesn\'t cover this scope."'],
+          ['"You don\'t respect our work."', '"$28,000 doesn\'t cover this scope."'],
           ['"You\'re being ridiculous."', '"Help me understand how you got there."'],
           ['"Take it or leave it."', '"Could we talk about what matters most?"'],
         ],
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of the team\'s reply attacks the person?',
         lines: [
           'Thanks for coming back so quickly.',
-          '£28,000 doesn\'t cover the work in our quote.',
+          '$28,000 doesn\'t cover the work in our quote.',
           'Clearly you don\'t understand software.',
           'Could we have a call this week?',
         ],
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         groups: ['Soft on the person', 'Hard on the problem'],
         items: [
           { text: '"Thanks for coming back quickly."', group: 0 },
-          { text: '"We can\'t do this scope for £28,000."', group: 1 },
+          { text: '"We can\'t do this scope for $28,000."', group: 1 },
           { text: '"I understand you\'re under budget pressure."', group: 0 },
           { text: '"Our price reflects 16 weeks of work."', group: 1 },
         ],

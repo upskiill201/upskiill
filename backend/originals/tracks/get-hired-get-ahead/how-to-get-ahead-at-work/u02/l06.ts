@@ -11,11 +11,11 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Tap each line of Q3 Offline Goals',
-      text: 'Goal 1: Cut failed driver confirmations from 8% to 4%.\nGoal 2: Reduce "where is my confirmation?" support calls by a third.\nGoal 3: Support phones with less than 2 GB of memory.\nNot this quarter: the new driver app design.\nOwner: Ngozi. Reviewed every two weeks.',
+      text: 'Goal 1: Cut failed driver confirmations from 8% to 4%.\nGoal 2: Reduce "where is my confirmation?" support calls by a third.\nGoal 3: Support phones with less than 2 GB of memory.\nNot this quarter: the new driver app design.\nOwner: Naomi. Reviewed every two weeks.',
       hotspots: [
         { phrase: 'Cut failed driver confirmations from 8% to 4%.', note: 'The number everyone watches. Any work that moves this is high value.' },
         { phrase: 'Reduce "where is my confirmation?" support calls by a third.', note: 'Sync status already moved this. Clinton can now say his work hit a team goal.' },
-        { phrase: 'Support phones with less than 2 GB of memory.', note: 'The old-phones problem from Kmer, again. Clinton has real experience here, which is a rare skill on this team.' },
+        { phrase: 'Support phones with less than 2 GB of memory.', note: 'The old-phones problem from Cascade, again. Clinton has real experience here, which is a rare skill on this team.' },
         { phrase: 'Not this quarter: the new driver app design.', note: 'The most useful line. It tells him what NOT to spend time on, however exciting.' },
         { phrase: 'Reviewed every two weeks.', note: 'A rhythm. If he brings progress on these goals to those reviews, his work gets noticed.' },
       ],
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each goal to Clinton\'s connection.',
         pairs: [
           ['Fewer support calls', 'Sync status already helped'],
-          ['Phones under 2 GB', 'His Kmer experience'],
+          ['Phones under 2 GB', 'His Cascade experience'],
           ['Failed confirmations 8% to 4%', 'His next big target'],
         ],
       },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Building for phones with little memory and no data' },
           { text: 'App design', why: 'That\'s not this quarter; his rare skill is old phones.' },
-          { text: 'None', why: 'His Kmer experience is rare here.' },
+          { text: 'None', why: 'His Cascade experience is rare here.' },
         ],
         answer: 0,
       },

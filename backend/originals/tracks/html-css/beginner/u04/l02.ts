@@ -76,14 +76,14 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Your way is broken.', why: 'It works. It\'s just harder to change.' },
           { text: 'No reason, just style.', why: 'There\'s a real reason: one place to change.' },
-          { text: 'It works, but if Kofi wants pink tomorrow, my way means editing every heading. One rule is one edit.' },
+          { text: 'It works, but if Niko wants pink tomorrow, my way means editing every heading. One rule is one edit.' },
         ],
         answer: 2,
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Kofi changes the rule to teal. What happens?',
+        prompt: 'Niko changes the rule to teal. What happens?',
         code: '<style>\n  h2 { color: teal; }\n</style>\n<h2>My beats</h2>\n<h2>Gigs</h2>\n<h2>Book me</h2>',
         language: 'html',
         options: [

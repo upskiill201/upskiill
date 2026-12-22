@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Paragraph two is "why them". Clinton writes: "Njangi Pay is a leading fintech with a great reputation." Swap-the-name test?',
+          tey: 'Paragraph two is "why them". Clinton writes: "Penny Pay is a leading fintech with a great reputation." Swap-the-name test?',
           replies: ['Fails', 'Could be any company'],
         },
         {
@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
           replies: ['What do I do with it?'],
         },
         {
-          tey: 'Pick one or two details that genuinely connect to you. Clinton finds that Njangi Pay just launched contribution reminders, the very thing his mum\'s treasurer wanted. That\'s gold: "Your new reminders feature is the thing my mum\'s treasurer asked me for in week one."',
+          tey: 'Pick one or two details that genuinely connect to you. Clinton finds that Penny Pay just launched contribution reminders, the very thing his mum\'s treasurer wanted. That\'s gold: "Your new reminders feature is the thing my mum\'s treasurer asked me for in week one."',
           replies: ['What if nothing connects?'],
         },
         {
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton researches Njangi Pay.',
+    scenario: 'Clinton researches Penny Pay.',
     items: [
       {
         kind: 'matchPairs',
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which "why them" sentence is best?',
         options: [
-          { text: '"Njangi Pay is a leading fintech with a great reputation."', why: 'Fails the swap-the-name test.' },
+          { text: '"Penny Pay is a leading fintech with a great reputation."', why: 'Fails the swap-the-name test.' },
           { text: '"Your new contribution reminders are exactly what my mum\'s treasurer asked me for in week one."' },
           { text: '"I need a job and you\'re famous."', why: 'Honest, but not the reason to lead with.' },
         ],
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the invented connection.',
-        lines: ['Your reminders feature is what my mum\'s treasurer wanted.', 'I have used Njangi Pay every day for five years.', 'You serve groups like the one my mum belongs to.'],
+        lines: ['Your reminders feature is what my mum\'s treasurer wanted.', 'I have used Penny Pay every day for five years.', 'You serve groups like the one my mum belongs to.'],
         bug: 1,
         explanation: 'He hasn\'t, and they could easily find out. Only say what\'s true.',
       },
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Do the four-place research for one real company. Write your "why them" paragraph in three sentences, using one real detail.',
   },
-  notes: 'Company research for applications (website, news, social, employees) is standard careers advice. Njangi Pay\'s reminders launch is a fictional story detail. Reused in Ch8 for "Why do you want to work here?"',
+  notes: 'Company research for applications (website, news, social, employees) is standard careers advice. Penny Pay\'s reminders launch is a fictional story detail. Reused in Ch8 for "Why do you want to work here?"',
 };
 
 export default lesson;

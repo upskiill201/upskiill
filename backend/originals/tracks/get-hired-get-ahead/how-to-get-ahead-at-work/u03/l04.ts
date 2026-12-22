@@ -12,8 +12,8 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Four ways to find the criteria',
       steps: [
-        { title: '1. Read the career ladder', body: 'Njangi Pay has one: a table of levels and expectations. Read your level and the next one side by side. Note the differences.' },
-        { title: '2. Ask your manager', body: '"What\'s the biggest difference between a Graduate Developer and a Developer here, in practice?" Ngozi: "Developers don\'t wait to be told what to do next."' },
+        { title: '1. Read the career ladder', body: 'Penny Pay has one: a table of levels and expectations. Read your level and the next one side by side. Note the differences.' },
+        { title: '2. Ask your manager', body: '"What\'s the biggest difference between a Graduate Developer and a Developer here, in practice?" Naomi: "Developers don\'t wait to be told what to do next."' },
         { title: '3. Watch people at the next level', body: 'What do Developers on the team do that Clinton doesn\'t yet? They write design docs, lead small projects, review others\' designs.' },
         { title: '4. Write it in your own words', body: 'Clinton\'s version: "Own features end to end. Lead work that involves others. Make design decisions and explain them. Help others grow."' },
       ],
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What did Ngozi say is the biggest difference?',
+        prompt: 'What did Naomi say is the biggest difference?',
         options: [
           { text: '"Developers work longer hours."', why: 'Independence, not hours.' },
           { text: '"Developers don\'t wait to be told what to do next."' },
@@ -63,9 +63,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best question for Ngozi.',
+        prompt: 'Pick the best question for Naomi.',
         from: 'clinton',
-        message: 'What do I ask Ngozi about the criteria?',
+        message: 'What do I ask Naomi about the criteria?',
         options: [
           { text: '"Why didn\'t you promote me?"', why: 'Ask about the criteria, forward-looking.' },
           { text: '"Can I see everyone\'s salary?"', why: 'Ask about criteria.' },

@@ -53,8 +53,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'They anchor at £20,000; your price is £40,000. What\'s the middle, in pounds?',
-        answers: ['30000', '30,000', '£30,000'],
+        prompt: 'They anchor at $20,000; your price is $40,000. What\'s the middle, in dollars?',
+        answers: ['30000', '30,000', '$30,000'],
         placeholder: 'A number',
       },
       {

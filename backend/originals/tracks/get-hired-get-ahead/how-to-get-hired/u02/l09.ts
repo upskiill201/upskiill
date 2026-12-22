@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Busy isn\'t useful',
-  summary: 'Nadia, another intern, is always busy: three tabs, two chats, headphones on. Clinton\'s days look calmer. At the end of week three, Mr Tamba asks each intern one question: "What changed because you were here?"',
+  summary: 'Nadia, another intern, is always busy: three tabs, two chats, headphones on. Clinton\'s days look calmer. At the end of week three, Mr Tanner asks each intern one question: "What changed because you were here?"',
   minutes: 11,
   outcomes: ['Tell busy apart from useful', 'Describe your work as what changed', 'Focus on the work that matters most'],
   learn: [
     {
       kind: 'compare',
       title: 'Two answers to "What changed?"',
-      before: { label: 'Busy', text: '"I\'ve done loads! I redesigned the logo, set up a team chat, made a presentation about our values, and tidied the shared drive."\n\nAll real work, none of it in her brief, and none of it touches the problem Mr Tamba worries about. He nods politely.' },
-      after: { label: 'Useful', text: '"One driver confirmed 23 deliveries on Saturday with no data. Customers got updates by 2pm instead of evening. Next: two more drivers."\n\nOne change, with a number, tied to the problem that matters most. Mr Tamba writes it down.' },
+      before: { label: 'Busy', text: '"I\'ve done loads! I redesigned the logo, set up a team chat, made a presentation about our values, and tidied the shared drive."\n\nAll real work, none of it in her brief, and none of it touches the problem Mr Tanner worries about. He nods politely.' },
+      after: { label: 'Useful', text: '"One driver confirmed 23 deliveries on Saturday with no data. Customers got updates by 2pm instead of evening. Next: two more drivers."\n\nOne change, with a number, tied to the problem that matters most. Mr Tanner writes it down.' },
       notes: [
         'Useful work is tied to what your supervisor worries about most.',
         'Say what changed, with a number if you can.',
@@ -26,14 +26,14 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Mr Tamba asks what changed.',
+    scenario: 'Mr Tanner asks what changed.',
     items: [
       {
         kind: 'mcq',
         prompt: 'Why did Nadia\'s answer land badly?',
         options: [
           { text: 'She didn\'t work hard', why: 'She worked hard, on the wrong things.' },
-          { text: 'None of it touched the problem Mr Tamba worries about' },
+          { text: 'None of it touched the problem Mr Tanner worries about' },
           { text: 'Her logo was ugly', why: 'It\'s about what matters, not the logo.' },
         ],
         answer: 1,
@@ -64,8 +64,8 @@ const lesson: OriginalLesson = {
         message: 'Nadia says I\'m lazy because I don\'t look busy. Should I look busier?',
         options: [
           { text: 'Yes, open more tabs.', why: 'Looking busy doesn\'t change anything.' },
-          { text: 'Tell Mr Tamba Nadia is wasting time.', why: 'Not his job. Focus on his own results.' },
-          { text: 'No: I\'ll keep focusing on what changes things for Mr Tamba, and show results.' },
+          { text: 'Tell Mr Tanner Nadia is wasting time.', why: 'Not his job. Focus on his own results.' },
+          { text: 'No: I\'ll keep focusing on what changes things for Mr Tanner, and show results.' },
         ],
         answer: 2,
       },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Mr Tamba\'s question.',
+        prompt: 'Complete Mr Tanner\'s question.',
         template: 'What [[1]] because you were [[2]]?',
         blanks: [['changed'], ['here']],
         distractors: ['broke', 'away', 'cost'],

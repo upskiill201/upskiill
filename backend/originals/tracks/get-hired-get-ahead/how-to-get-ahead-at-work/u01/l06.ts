@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       text: 'Name this retryFailedSync, not doStuff2.\nAdd a test for the case where the phone is offline.\nWe log errors with the request ID here, not console.log.\nThis is good. Small and clear.\nCheck the README for how we write commit messages.',
       hotspots: [
         { phrase: 'Name this retryFailedSync, not doStuff2.', note: 'A naming standard: names say what code does. Fix it once, and you\'ll never get this comment again.' },
-        { phrase: 'Add a test for the case where the phone is offline.', note: 'The team expects tests for edge cases. Clinton already learned this from Njangi Pay\'s "light on testing" feedback.' },
+        { phrase: 'Add a test for the case where the phone is offline.', note: 'The team expects tests for edge cases. Clinton already learned this from Penny Pay\'s "light on testing" feedback.' },
         { phrase: 'We log errors with the request ID here', note: '"Here" is the key word: a team habit you couldn\'t know on day 10. Write it in your notes doc.' },
         { phrase: 'This is good. Small and clear.', note: 'Praise from Paul, rare and specific. It tells Clinton what to keep doing: small, clear changes.' },
         { phrase: 'Check the README for how we write commit messages.', note: 'Paul points him to the docs instead of explaining. Read them, and don\'t ask this one again.' },

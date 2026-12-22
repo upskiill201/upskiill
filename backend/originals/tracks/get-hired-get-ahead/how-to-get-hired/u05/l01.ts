@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 5 · Lesson 1 — opens the chapter: the Njangi Pay offer, lower than he hoped. Story choice. */
+/** Level 2 · Chapter 5 · Lesson 1 — opens the chapter: the Penny Pay offer, lower than he hoped. Story choice. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The offer call',
-  summary: 'Monday\'s final conversation is with Ngozi Bate, who leads the offline team. On Tuesday, Brenda calls: "We\'d love to offer you the role. The salary is 300,000 francs a month." Clinton had hoped for 350,000. His mouth opens before he\'s decided what to say.',
+  summary: 'Monday\'s final conversation is with Naomi Bates, who leads the offline team. On Tuesday, Brenda calls: "We\'d love to offer you the role. The salary is $3,000 a month." Clinton had hoped for $3,500. His mouth opens before he\'s decided what to say.',
   minutes: 11,
   outcomes: ['Respond to an offer call well', 'Avoid deciding on the phone', 'Show enthusiasm without accepting yet'],
   learn: [
@@ -12,9 +12,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Tuesday, 3pm',
       beats: [
-        { speaker: 'narrator', text: 'One week to graduation. Monday\'s conversation with Ngozi Bate, the offline team\'s engineering manager, went well: direct questions, real answers, a nod at the end.' },
-        { speaker: 'brenda', text: 'Clinton, we\'d love to offer you the Graduate Developer role on the offline team. The salary is 300,000 francs a month. How does that sound?' },
-        { speaker: 'clinton', text: '(to himself) YES. But... I hoped for 350,000. And Kmer\'s offer is close. What do I say right now?' },
+        { speaker: 'narrator', text: 'One week to graduation. Monday\'s conversation with Naomi Bates, the offline team\'s engineering manager, went well: direct questions, real answers, a nod at the end.' },
+        { speaker: 'brenda', text: 'Clinton, we\'d love to offer you the Graduate Developer role on the offline team. The salary is $3,000 a month. How does that sound?' },
+        { speaker: 'clinton', text: '(to himself) YES. But... I hoped for $3,500. And Cascade\'s offer is close. What do I say right now?' },
         { speaker: 'tey', text: 'An offer call is the start of a conversation, not the end. You don\'t have to decide on the phone. Thank them, show you\'re excited, and ask for it in writing.' },
       ],
       choice: {
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
             outcome: 'Done in five seconds. He never asks about the salary, and spends a year wondering what would have happened if he had.',
           },
           {
-            text: '"300,000? That\'s too low."',
+            text: '"$3,000? That\'s too low."',
             outcome: 'The call goes cold. It\'s the right question, asked the wrong way, before he\'s even seen the full offer.',
           },
         ],
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply to Brenda.',
         from: 'brenda',
-        message: 'The salary is 300,000 francs a month. How does that sound?',
+        message: 'The salary is $3,000 a month. How does that sound?',
         options: [
           { text: '"Too low."', why: 'Right question later, better words.' },
           { text: '"Perfect, yes!" (he hoped for more)', why: 'Take time to look first.' },
@@ -107,11 +107,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Who is Ngozi Bate?',
+        prompt: 'Who is Naomi Bates?',
         options: [
           { text: 'The engineering manager of the offline team' },
           { text: 'The recruiter', why: 'That\'s Brenda.' },
-          { text: 'The Kmer founder', why: 'That\'s Mr Tamba.' },
+          { text: 'The Cascade founder', why: 'That\'s Mr Tanner.' },
         ],
         answer: 0,
       },
@@ -124,8 +124,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What monthly salary in francs did Njangi Pay offer? (a number)',
-        answers: ['300000', '300,000', '300 000'],
+        prompt: 'What monthly salary in dollars did Penny Pay offer? (a number)',
+        answers: ['3000', '3,000', '$3,000'],
         placeholder: 'A number',
       },
       {
@@ -149,7 +149,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write your offer-call script in three lines: thanks and enthusiasm, ask for it in writing, agree a date to reply.',
   },
-  notes: 'Opens L2 Ch5 (founder topic: How to Negotiate a Job Offer). Salaries are story numbers in CFA francs, not benchmarks for Douala. Ngozi Bate (CastId ngozi) becomes Clinton\'s manager in Level 3.',
+  notes: 'Opens L2 Ch5 (founder topic: How to Negotiate a Job Offer). Salaries are story numbers in US dollars, not benchmarks for Portland. Naomi Bates (CastId naomi) becomes Clinton\'s manager in Level 3.',
 };
 
 export default lesson;

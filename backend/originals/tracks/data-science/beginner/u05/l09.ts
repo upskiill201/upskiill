@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'The rehearsal',
-  summary: 'Kamau week. Thursday night. Mrs Achieng lets Zanele and Remi rehearse in the empty boardroom. Before they start, she tells them about a nurse who changed an army with one chart. Then Zanele writes the script that prints every number she\'ll say.',
+  summary: 'Berg week. Thursday night. Mrs Petrova lets Yuna and Remi rehearse in the empty boardroom. Before they start, she tells them about a nurse who changed an army with one chart. Then Yuna writes the script that prints every number she\'ll say.',
   minutes: 12,
   outcomes: [
     'Know how a clear chart has changed real decisions',
@@ -15,20 +15,20 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Florence Nightingale\'s chart',
-      html: "<p>In the Crimean War (1853 to 1856), Florence Nightingale found that far more British soldiers were dying of diseases caught in dirty, crowded hospitals than of their battle wounds. Tables of numbers hadn't moved anyone. So in 1858 she drew her \"rose\" diagrams: wedges for each month, coloured by cause of death, with preventable disease towering over everything else.</p><p>The charts helped her persuade the government to back sanitary reforms in army hospitals. She was later the first woman elected a Fellow of the Royal Statistical Society.</p><p>Her lesson for Zanele: the point of the analysis is a <strong>decision</strong>. One clear picture of the biggest cause, shown to the person who can act, can matter more than a hundred tables.</p>",
+      html: "<p>In the Crimean War (1853 to 1856), Florence Nightingale found that far more British soldiers were dying of diseases caught in dirty, crowded hospitals than of their battle wounds. Tables of numbers hadn't moved anyone. So in 1858 she drew her \"rose\" diagrams: wedges for each month, coloured by cause of death, with preventable disease towering over everything else.</p><p>The charts helped her persuade the government to back sanitary reforms in army hospitals. She was later the first woman elected a Fellow of the Royal Statistical Society.</p><p>Her lesson for Yuna: the point of the analysis is a <strong>decision</strong>. One clear picture of the biggest cause, shown to the person who can act, can matter more than a hundred tables.</p>",
     },
     {
       kind: 'tryIt',
       title: 'The talk, in one script',
       code: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\ndf["weekend"] = ((df["day"] == "Fri") & (df["hour"] >= 14)) | (df["day"] == "Sat")\n\nrates = df.groupby("weekend")["is_late"].mean()\nboth = len(df[df["is_late"] & df["weekend"]])\nothers = df[~df["weekend"]]\nnew_rate = (others["is_late"].sum() + df["weekend"].sum() * rates[False]) / len(df)\n\nprint(f"Late now: {df[\'is_late\'].mean():.0%}")\nprint(f"Weekend-hold orders late: {rates[True]:.0%}, others {rates[False]:.0%}")\nprint(f"Weekend holds are {both} of {df[\'is_late\'].sum()} late deliveries")\nprint(f"If fixed: about {new_rate:.0%}")\n',
-      caption: 'Press Run. Every number Zanele will say, from one script. Next month, Felix sends April and she presses Run.',
+      caption: 'Press Run. Every number Yuna will say, from one script. Next month, Felix sends April and she presses Run.',
       challenge: 'Add a line for the Friday 2 p.m. test: the late rate before and after 2 p.m. on Fridays.',
     },
     {
       kind: 'story',
       beats: [
-        { speaker: 'achieng', text: 'Mr Kamau will ask three things. Is it true? Is it getting worse? What do you want from me?' },
-        { speaker: 'zanele', text: 'True: tested three ways. Worse: no, steady at a third. What we want: a Saturday dispatch pilot at Nairobi for one month.' },
+        { speaker: 'achieng', text: 'Mr Berg will ask three things. Is it true? Is it getting worse? What do you want from me?' },
+        { speaker: 'zanele', text: 'True: tested three ways. Worse: no, steady at a third. What we want: a Saturday dispatch pilot at Toronto for one month.' },
         { speaker: 'achieng', text: 'Then you\'ll be out in twelve minutes. He likes that.' },
       ],
     },
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match Kamau\'s question to Zanele\'s answer.',
+        prompt: 'Match Berg\'s question to Yuna\'s answer.',
         pairs: [
           ['Is it true?', 'Tested three ways'],
           ['Is it getting worse?', 'No: steady at a third'],
@@ -99,10 +99,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'achieng',
         message: 'What do you want from him? Say it in one sentence.',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'We\'d like you to think about the weekends.', why: 'Too vague to say yes to.' },
-          { text: 'Approve a one-month Saturday dispatch pilot at Nairobi, and we\'ll measure exactly what it changes.' },
+          { text: 'Approve a one-month Saturday dispatch pilot at Toronto, and we\'ll measure exactly what it changes.' },
           { text: 'Fire the depot managers.', why: 'The data blames a rule, not people.' },
         ],
         answer: 1,

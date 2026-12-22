@@ -14,8 +14,8 @@ const lesson: OriginalLesson = {
       title: 'Thursday, the bus stop',
       beats: [
         { speaker: 'narrator', text: 'The woman at the bus stop: "Oh, are you in tech? What do you do?"' },
-        { speaker: 'ada', text: '"I make money apps simple enough that people actually use them. I built one for my office\'s ajo; no more arguments about who paid. What about you?"' },
-        { speaker: 'narrator', text: 'Woman: "An ajo app? My church women\'s group needs that! We have forty members and one very tired treasurer." The bus is twenty minutes late. They talk the whole time. She takes Ada\'s number.' },
+        { speaker: 'ada', text: '"I make money apps simple enough that people actually use them. I built one for my office\'s savings club; no more arguments about who paid. What about you?"' },
+        { speaker: 'narrator', text: 'Woman: "A savings club app? My church women\'s group needs that! We have forty members and one very tired treasurer." The bus is twenty minutes late. They talk the whole time. She takes Ada\'s number.' },
         { speaker: 'ada', text: '(texting Arjun) A CHURCH GROUP WANTS MY APP. From a bus stop.' },
       ],
     },
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: '"What about you?"', group: 0 },
           { text: '"It\'s not very exciting."', group: 1 },
-          { text: '"I built one for my office\'s ajo."', group: 0 },
+          { text: '"I built one for my office\'s savings club."', group: 0 },
           { text: '"Just design, really."', group: 1 },
         ],
       },

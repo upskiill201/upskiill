@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'linkedin.com/in/davidmbah', group: 0 },
           { text: 'linkedin.com/in/david-m-91f2a7c0', group: 1 },
-          { text: 'linkedin.com/in/ngumfru', group: 0 },
+          { text: 'linkedin.com/in/ninafrost', group: 0 },
           { text: 'linkedin.com/in/medboi2003xx', group: 1 },
         ],
       },
@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Help one friend set up or fix their profile using the Sunday-afternoon checklist: photo, headline, About, experience, Featured, link.',
   },
-  notes: 'Checkpoint 2 of Chapter 5 reviews l06–l09. David\'s surname Mbah is introduced in his example link (Cameroonian surname). These exercises double as Jump ahead / placement questions.',
+  notes: 'Checkpoint 2 of Chapter 5 reviews l06–l09. David\'s surname Mbah is introduced in his example link (local surname). These exercises double as Jump ahead / placement questions.',
 };
 
 export default lesson;

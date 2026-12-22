@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'CVs around the world',
-  summary: 'Clinton wants to apply to a Lagos start-up, a Toronto remote role and a Paris internship. His cousin in Toronto says "never put a photo". His aunt in Paris says "always put a photo". They\'re both right.',
+  summary: 'Clinton wants to apply to a Boston start-up, a Toronto remote role and a Paris internship. His cousin in Toronto says "never put a photo". His aunt in Paris says "always put a photo". They\'re both right.',
   minutes: 11,
   outcomes: ['Explain how CVs differ between countries', 'Decide on photo, length and personal details for each place', 'Check local norms before you apply'],
   learn: [
@@ -14,11 +14,11 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>1. CV or résumé?</strong> In most of Africa, the UK, Europe, India and Australia, the document is called a <strong>CV</strong>. In the US and Canada, it\'s a <strong>résumé</strong>, and a "CV" there usually means a long academic document. Same idea, different name.</p>',
+      html: '<p><strong>1. CV or résumé?</strong> In most of the country, the UK, Europe, India and Australia, the document is called a <strong>CV</strong>. In the US and Canada, it\'s a <strong>résumé</strong>, and a "CV" there usually means a long academic document. Same idea, different name.</p>',
     },
     {
       kind: 'text',
-      html: '<p><strong>2. The photo.</strong> In the US, Canada and the UK, photos are usually left off, partly to reduce bias. In parts of Europe (Germany, France), the Middle East and Asia, a professional photo is still common. In many African countries both happen. When in doubt, follow the advert or leave it off.</p>',
+      html: '<p><strong>2. The photo.</strong> In the US, Canada and the UK, photos are usually left off, partly to reduce bias. In parts of Europe (Germany, France), the Middle East and Asia, a professional photo is still common. In many countries both happen. When in doubt, follow the advert or leave it off.</p>',
     },
     {
       kind: 'text',
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each place to its usual convention.',
         pairs: [
-          ['Cameroon', 'Called a CV; photo practice varies'],
+          ['Oregon', 'Called a CV; photo practice varies'],
           ['United States', 'Called a résumé; usually one page, no photo'],
           ['Germany', 'Called a CV; a professional photo is common'],
         ],
@@ -149,7 +149,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Find two real CVs or résumés from people working in your target country (LinkedIn, careers pages). Note: photo or not, length, personal details.',
   },
-  notes: 'Global CV conventions per playbook §9 (career advice is global): CV vs résumé naming (US/Canada résumé; academic CV), photo norms (commonly omitted in US/UK/Canada due to anti-discrimination practice; common in Germany, France, parts of Asia and the Middle East; mixed in Africa), length (US graduate résumés usually one page; UK up to two). Stated as general patterns with "check locally".',
+  notes: 'Global CV conventions per playbook §9 (career advice is global): CV vs résumé naming (US/Canada résumé; academic CV), photo norms (commonly omitted in US/UK/Canada due to anti-discrimination practice; common in Germany, France, parts of Asia and the Middle East; mixed in the country), length (US graduate résumés usually one page; UK up to two). Stated as general patterns with "check locally".',
 };
 
 export default lesson;

@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 4. Story: Baraka only drives long routes. Comparing like with like. */
+/** Chapter 4 · Lesson 4. Story: Benito only drives long routes. Comparing like with like. */
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Like with like',
-  summary: '2 weeks to Kamau. Zanele checks Baraka\'s trips. His average distance is 381 km. Everyone else\'s is between 102 and 139. Every one of his 73 trips is a long route. Comparing him with drivers doing city runs isn\'t fair. So she compares long routes with long routes.',
+  summary: '2 weeks to Berg. Yuna checks Benito\'s trips. His average distance is 381 km. Everyone else\'s is between 102 and 139. Every one of his 73 trips is a long route. Comparing him with drivers doing city runs isn\'t fair. So she compares long routes with long routes.',
   minutes: 12,
   outcomes: [
     'Spot when two groups aren\'t comparable',
@@ -14,39 +14,39 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'compare',
-      title: 'Baraka, two ways',
+      title: 'Benito, two ways',
       before: {
         label: 'All trips',
-        text: 'Baraka: 60% late. Juma: 20%. "Baraka is three times worse than Juma."',
+        text: 'Benito: 60% late. Juan: 20%. "Benito is three times worse than Juan."',
       },
       after: {
         label: 'Long routes only (over 250 km)',
-        text: 'Baraka: 60% late (73 trips). Everyone else on long routes: 49% (35 trips). Short routes: 25%, whoever drives. The gap between drivers is much smaller than it looked.',
+        text: 'Benito: 60% late (73 trips). Everyone else on long routes: 49% (35 trips). Short routes: 25%, whoever drives. The gap between drivers is much smaller than it looked.',
       },
       notes: [
-        'Baraka gets most of the long routes (73 of 108): Mombasa to Nairobi, Nairobi to Eldoret and Kisumu. Long routes are late far more often, whoever drives them.',
+        'Benito gets most of the long routes (73 of 108): Sudbury to Toronto, Toronto to Cornwall and Kingston. Long routes are late far more often, whoever drives them.',
         'When two groups differ in something else that matters (here, distance), compare inside matching slices.',
-        'Honest finding: Baraka may be a bit slower on long routes, and 35 trips for everyone else is not much. That\'s a conversation about long routes, not an HR email.',
+        'Honest finding: Benito may be a bit slower on long routes, and 35 trips for everyone else is not much. That\'s a conversation about long routes, not an HR email.',
       ],
     },
     {
       kind: 'tryIt',
       title: 'Compare long with long',
-      code: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nprint(df.groupby("driver")["distance_km"].mean().round(0))\n\nlong = df[df["distance_km"] > 250]\nbaraka = long[long["driver"] == "Baraka"]\nothers = long[long["driver"] != "Baraka"]\nprint("Baraka", len(baraka), round(baraka["is_late"].mean(), 2))\nprint("Others", len(others), round(others["is_late"].mean(), 2))\n',
+      code: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nprint(df.groupby("driver")["distance_km"].mean().round(0))\n\nlong = df[df["distance_km"] > 250]\nbenito = long[long["driver"] == "Benito"]\nothers = long[long["driver"] != "Benito"]\nprint("Benito", len(benito), round(benito["is_late"].mean(), 2))\nprint("Others", len(others), round(others["is_late"].mean(), 2))\n',
       caption: 'Press Run. First each driver\'s average distance, then long routes only.',
-      challenge: 'Compare short routes (distance_km <= 250): what\'s the late rate for everyone? (Baraka has none.)',
+      challenge: 'Compare short routes (distance_km <= 250): what\'s the late rate for everyone? (Benito has none.)',
     },
     {
       kind: 'story',
       beats: [
-        { speaker: 'emeka', text: '(long silence, then unmuting) I gave Baraka the long routes. He\'s the only one who doesn\'t complain about them.' },
+        { speaker: 'emeka', text: '(long silence, then unmuting) I gave Benito the long routes. He\'s the only one who doesn\'t complain about them.' },
         { speaker: 'zanele', text: 'So the driver who takes the hardest trips without complaining was about to be reported to HR.' },
         { speaker: 'emeka', text: 'I\'m deleting the email.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Is it Baraka, or his routes?',
+    scenario: 'Is it Benito, or his routes?',
     items: [
       {
         kind: 'writeCode',
@@ -55,26 +55,26 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\nprint(df.groupby("driver")["distance_km"].mean().round(0))\n',
         hint: 'df.groupby("driver")["distance_km"].mean().round(0)',
         checks: [
-          { message: 'Show Baraka 381', outputIncludes: 'Baraka 381' },
+          { message: 'Show Benito 381', outputIncludes: 'Benito 381' },
           { message: 'Group by driver', codeIncludes: 'groupby("driver")' },
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why is "Baraka 60% vs Juma 20%" an unfair comparison?',
+        prompt: 'Why is "Benito 60% vs Juan 20%" an unfair comparison?',
         options: [
-          { text: 'Juma is more experienced', why: 'Nothing in the data says that.' },
+          { text: 'Juan is more experienced', why: 'Nothing in the data says that.' },
           { text: 'The numbers are wrong', why: 'They\'re right. They\'re just not comparable.' },
-          { text: 'Baraka drives long routes, which are late more often whoever drives' },
+          { text: 'Benito drives long routes, which are late more often whoever drives' },
         ],
         answer: 2,
       },
       {
         kind: 'writeCode',
-        prompt: 'On long routes (over 250 km), print the late rate of everyone except Baraka, rounded to 2.',
+        prompt: 'On long routes (over 250 km), print the late rate of everyone except Benito, rounded to 2.',
         starter: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nlong = df[df["distance_km"] > 250]\n',
-        solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nlong = df[df["distance_km"] > 250]\nothers = long[long["driver"] != "Baraka"]\nprint(round(others["is_late"].mean(), 2))\n',
-        hint: 'others = long[long["driver"] != "Baraka"]',
+        solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nlong = df[df["distance_km"] > 250]\nothers = long[long["driver"] != "Benito"]\nprint(round(others["is_late"].mean(), 2))\n',
+        hint: 'others = long[long["driver"] != "Benito"]',
         checks: [
           { message: 'Print 0.49', outputIncludes: '0.49' },
           { message: 'Use !=', codeIncludes: '!=' },
@@ -85,8 +85,8 @@ const lesson: OriginalLesson = {
         prompt: 'A fair comparison, or not?',
         groups: ['Fair', 'Unfair'],
         items: [
-          { text: 'Baraka\'s long trips vs others\' long trips', group: 0 },
-          { text: 'Baraka\'s long trips vs Juma\'s city runs', group: 1 },
+          { text: 'Benito\'s long trips vs others\' long trips', group: 0 },
+          { text: 'Benito\'s long trips vs Juan\'s city runs', group: 1 },
           { text: 'Saturday vs Wednesday, all depots', group: 0 },
           { text: 'A big depot\'s count vs a small depot\'s count', group: 1 },
         ],
@@ -102,8 +102,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emeka',
-        message: 'So Baraka\'s fine?',
-        prompt: 'Zanele\'s most honest reply?',
+        message: 'So Benito\'s fine?',
+        prompt: 'Yuna\'s most honest reply?',
         options: [
           { text: 'He\'s perfect.', why: 'On long routes he\'s still a bit higher: 60% vs 49%.' },
           { text: 'Mostly it\'s the routes. On long trips he\'s a bit higher than the others, but they\'ve only done 35. Worth a chat about long routes, not an HR case.' },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which conclusion goes too far?',
-        lines: ['Baraka drives most of the long routes.', 'Long routes are late more often.', 'So long routes are late because Baraka drives them.'],
+        lines: ['Benito drives most of the long routes.', 'Long routes are late more often.', 'So long routes are late because Benito drives them.'],
         bug: 2,
         fix: 'Other drivers\' long routes are late often too: 49%.',
         explanation: 'The others are late on long routes too. The route length matters whoever drives.',
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the group to its late rate.',
         pairs: [
-          ['Baraka, long routes', '60%'],
+          ['Benito, long routes', '60%'],
           ['Others, long routes', '49%'],
           ['Everyone, short routes', '25%'],
         ],

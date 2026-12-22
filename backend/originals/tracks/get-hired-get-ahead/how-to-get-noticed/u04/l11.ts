@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Can AI just write it?',
-  summary: 'It\'s 1am. Clinton types "write me a cover letter for Njangi Pay graduate developer" into an AI chatbot. Ten seconds later: a perfect-looking letter. "Passionate... dynamic... I am confident I would be a valuable asset..." Send?',
+  summary: 'It\'s 1am. Clinton types "write me a cover letter for Penny Pay graduate developer" into an AI chatbot. Ten seconds later: a perfect-looking letter. "Passionate... dynamic... I am confident I would be a valuable asset..." Send?',
   minutes: 12,
   outcomes: ['Explain what goes wrong with a fully AI-written letter', 'Use AI to sharpen your own draft', 'Keep the letter honest and in your own voice'],
   learn: [
@@ -12,10 +12,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Ten seconds',
       beats: [
-        { speaker: 'narrator', text: '1am. Clinton has been staring at paragraph three for an hour. He opens an AI chatbot and types: "Write me a cover letter for Njangi Pay, graduate developer."' },
+        { speaker: 'narrator', text: '1am. Clinton has been staring at paragraph three for an hour. He opens an AI chatbot and types: "Write me a cover letter for Penny Pay, graduate developer."' },
         { speaker: 'narrator', text: 'Ten seconds. A full page appears. "I am writing to express my keen interest in... As a passionate and dynamic Computer Science graduate... I am confident I would be a valuable asset to your innovative team..."' },
         { speaker: 'clinton', text: 'It\'s... perfect? It sounds so professional.' },
-        { speaker: 'miracle', text: 'Read it again. Is your mum\'s njangi in it? The phone stall? The 40 people at the library? It\'s a letter from nobody, to anybody. And Brenda reads a hundred of these a week now. They all sound the same.' },
+        { speaker: 'miracle', text: 'Read it again. Is your mum\'s savings club in it? The phone stall? The 40 people at the library? It\'s a letter from nobody, to anybody. And Brenda reads a hundred of these a week now. They all sound the same.' },
         { speaker: 'tey', text: 'AI is a great editor and a poor author of YOUR story. It doesn\'t know what you did unless you tell it, and it tends to invent polished claims you can\'t back up. Used well, it sharpens your draft. Used as a replacement, it erases you.' },
       ],
       choice: {

@@ -1,17 +1,17 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 3 · Chapter 4 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14. Story beat: Ngozi says yes to the experiment. */
+/** Level 3 · Chapter 4 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14. Story beat: Naomi says yes to the experiment. */
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: "Let\'s try it"',
-  summary: 'Clinton tells Ngozi about product. She\'s quiet, then says: "I\'d rather you grow here than leave. Take the user research for the split, and join Aïcha\'s planning once a month." Then Miracle quizzes him. Family, skills, telling your manager, reviews.',
+  summary: 'Clinton tells Naomi about product. She\'s quiet, then says: "I\'d rather you grow here than leave. Take the user research for the split, and join Aïcha\'s planning once a month." Then Miracle quizzes him. Family, skills, telling your manager, reviews.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Handle family expectations', 'Build skills through stretch work', 'Share and review your plan'],
   learn: [
     {
       kind: 'story',
-      title: 'Ngozi\'s answer',
+      title: 'Naomi\'s answer',
       beats: [
         { speaker: 'ngozi', text: 'I\'d rather you grow here than leave. Take the user research for the split, and join Aïcha\'s planning once a month. Keep your engineering work strong.' },
         { speaker: 'clinton', text: 'Thank you. I will.' },
@@ -20,11 +20,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint 3: Ngozi said yes.',
+    scenario: 'Checkpoint 3: Naomi said yes.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'What did Ngozi offer?',
+        prompt: 'What did Naomi offer?',
         options: [
           { text: 'A product manager job now', why: 'A small experiment.' },
           { text: 'User research for the split, and monthly product planning' },
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best answer to Miracle.',
         from: 'miracle',
-        message: 'Why do you think Ngozi said yes?',
+        message: 'Why do you think Naomi said yes?',
         options: [
           { text: 'Luck.', why: 'The framing and the ask helped.' },
           { text: 'I threatened to leave.', why: 'He didn\'t.' },
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each situation to the skill.',
         pairs: [
           ['Mum\'s bank job', 'Find the concern behind it'],
-          ['Telling Ngozi', 'Frame it as growth'],
+          ['Telling Naomi', 'Frame it as growth'],
           ['Quarterly review', 'Update with evidence'],
         ],
       },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Ngozi\'s line.',
+        prompt: 'Complete Naomi\'s line.',
         template: 'I\'d rather you [[1]] here than [[2]].',
         blanks: [['grow'], ['leave']],
         distractors: ['stay', 'quit', 'hide'],

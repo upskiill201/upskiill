@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 5 · Lesson 7. Story: Zanele's first draft has 14 slides. One headline, three numbers; f-strings for clean output. */
+/** Chapter 5 · Lesson 7. Story: Yuna's first draft has 14 slides. One headline, three numbers; f-strings for clean output. */
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'One headline',
-  summary: 'Kamau week. Zanele\'s first draft has 14 slides, 31 numbers and a slide titled "Methodology (Part 2)". Brian reads it and says: "If Kamau remembers one sentence, which one?" She cuts it to one headline and three numbers.',
+  summary: 'Berg week. Yuna\'s first draft has 14 slides, 31 numbers and a slide titled "Methodology (Part 2)". Brian reads it and says: "If Berg remembers one sentence, which one?" She cuts it to one headline and three numbers.',
   minutes: 11,
   outcomes: [
     'Lead with the answer, not the method',
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
         text: 'Headline: Orders that wait over the weekend cause most of our late deliveries. Three numbers: 88% of them arrive late (other orders: 19%). They\'re 75 of our 135 late deliveries. Fixing them could take us from 1 in 3 late to about 1 in 5.',
       },
       notes: [
-        'Answer first. Kamau can ask "how do you know?", and the method is ready as back-up.',
+        'Answer first. Berg can ask "how do you know?", and the method is ready as back-up.',
         'Three numbers is about what people remember from one slide. Each one does a job: the size of the gap, the share of the problem, the prize.',
         'Plain words: "wait over the weekend", not "elevated lateness".',
       ],
@@ -39,7 +39,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'story',
       beats: [
-        { speaker: 'brian', text: 'If Kamau remembers one sentence, which one?' },
+        { speaker: 'brian', text: 'If Berg remembers one sentence, which one?' },
         { speaker: 'zanele', text: '"Orders that wait over the weekend cause most of our late deliveries."' },
         { speaker: 'brian', text: 'Then that\'s slide one. The other thirteen are for when he asks.' },
       ],
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Which is the best headline for Kamau?',
+        prompt: 'Which is the best headline for Berg?',
         options: [
           { text: 'Weekend-hold orders appear to have elevated lateness', why: 'Vague and stiff. Say what happens.' },
           { text: 'Orders that wait over the weekend cause most of our late deliveries' },
@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'brian',
-        message: 'If Kamau remembers one sentence, which one?',
-        prompt: 'Zanele\'s best reply?',
+        message: 'If Berg remembers one sentence, which one?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: '"Orders that wait over the weekend cause most of our late deliveries."' },
           { text: '"We used pandas."', why: 'He doesn\'t care how. He cares what and what next.' },

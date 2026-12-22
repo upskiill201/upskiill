@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'What counts as an internship',
-  summary: 'David\'s hospital "internship" is a year of required training. Kofi\'s was a summer building websites. Clinton\'s is part-time at a start-up. All three are called internships. Here\'s what the word can mean, and what to check wherever you live.',
+  summary: 'David\'s hospital "internship" is a year of required training. Niko\'s was a summer building websites. Clinton\'s is part-time at a start-up. All three are called internships. Here\'s what the word can mean, and what to check wherever you live.',
   minutes: 12,
   outcomes: ['Describe the main kinds of internship', 'Know which questions to check locally', 'Recognise an internship that\'s really unpaid work'],
   learn: [
@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each person to their kind of internship.',
         pairs: [
-          ['Clinton at Kmer', 'Informal, part-time, found through people'],
+          ['Clinton at Cascade', 'Informal, part-time, found through people'],
           ['David at the hospital', 'Required placement for his degree'],
           ['A big bank\'s summer programme', 'Formal scheme with an application window'],
         ],
@@ -71,11 +71,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'david',
-        message: 'A company says I can intern if I pay them 50,000 francs for "placement". Good deal?',
+        message: 'A company says I can intern if I pay them $500 for "placement". Good deal?',
         options: [
           { text: 'Yes, it\'s an investment.', why: 'Paying for an internship is a red flag.' },
           { text: 'Pay half.', why: 'Don\'t pay at all.' },
-          { text: 'No: never pay to get an internship. Ask Mrs Ewane about real placements.' },
+          { text: 'No: never pay to get an internship. Ask Mrs Evans about real placements.' },
         ],
         answer: 2,
       },
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What should Clinton check about Kmer\'s internship first?',
+        prompt: 'What should Clinton check about Cascade\'s internship first?',
         options: [
           { text: 'The office wallpaper', why: 'Check the real terms.' },
           { text: 'Nothing, just start', why: 'Always get the basics in writing.' },

@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'One job per paragraph',
       steps: [
-        { title: '1. The hook (2 to 3 sentences)', body: 'Open with something only you could say that connects you to them, then name the role. "My mum\'s savings group kept its accounts in a school exercise book until I built them a tracker. That\'s why I\'m applying for Njangi Pay\'s Graduate Developer role."' },
+        { title: '1. The hook (2 to 3 sentences)', body: 'Open with something only you could say that connects you to them, then name the role. "My mum\'s savings group kept its accounts in a school exercise book until I built them a tracker. That\'s why I\'m applying for Penny Pay\'s Graduate Developer role."' },
         { title: '2. Why them (2 to 3 sentences)', body: 'Show you know what they do and why it matters to you. One or two real details from your research: their product, a recent launch, their customers, their values.' },
         { title: '3. Why you (3 to 5 sentences)', body: 'Two short proofs that match their must-haves. Not your whole CV: the two things they care about most. "You need someone who can explain technical ideas. Every Saturday I explain phone repairs to customers at my aunt\'s stall..."' },
         { title: '4. The close (2 sentences)', body: 'Say what you\'d like to happen next, politely and confidently, and thank them. "I\'d love to talk about how I could help. Thank you for reading."' },
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each sentence to its paragraph.',
         pairs: [
-          ['My mum\'s njangi kept its accounts in an exercise book until I built a tracker.', 'The hook'],
+          ['My mum\'s savings club kept its accounts in an exercise book until I built a tracker.', 'The hook'],
           ['Your reminders feature solves the exact thing my mum\'s group needed.', 'Why them'],
           ['Every Saturday I explain phone repairs to customers.', 'Why you'],
           ['I\'d love to talk about how I could help.', 'The close'],
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the paragraph doing too many jobs.',
-        lines: ['Hook: my mum\'s njangi and the tracker.', 'Why them: their mission, my GPA, my football captaincy, my French, my hobbies and my salary hopes.', 'Close: I\'d love to talk. Thank you.'],
+        lines: ['Hook: my mum\'s savings club and the tracker.', 'Why them: their mission, my GPA, my football captaincy, my Spanish, my hobbies and my salary hopes.', 'Close: I\'d love to talk. Thank you.'],
         bug: 1,
         explanation: 'That paragraph is trying to be the whole CV. Keep "Why them" about them.',
       },

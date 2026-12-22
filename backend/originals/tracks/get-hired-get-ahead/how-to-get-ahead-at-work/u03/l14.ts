@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'The promotion case',
-  summary: 'Two weeks before 1 March, Clinton writes his promotion case. Ngozi says it\'s the document she\'ll take into the promotion meeting, so he should make it easy for her to argue for him.',
+  summary: 'Two weeks before 1 March, Clinton writes his promotion case. Naomi says it\'s the document she\'ll take into the promotion meeting, so he should make it easy for her to argue for him.',
   minutes: 12,
   outcomes: ['Write a one-page promotion case', 'Map evidence to each criterion', 'Make your manager\'s job easy'],
   learn: [
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'One page, five parts',
       steps: [
         { title: '1. The ask', body: 'One line: "I\'m asking to move from Graduate Developer to Developer."' },
-        { title: '2. Criteria and evidence, side by side', body: 'A short table: each ladder line, then one or two pieces of evidence with numbers and links. "Leads work with others: led the retry-service rebuild with Kemi; shipped on time."' },
+        { title: '2. Criteria and evidence, side by side', body: 'A short table: each ladder line, then one or two pieces of evidence with numbers and links. "Leads work with others: led the retry-service rebuild with Kira; shipped on time."' },
         { title: '3. The gaps you closed', body: '"In December we agreed two gaps. Both are closed: design doc reviewed by Paul; retry project led and shipped."' },
         { title: '4. What others say', body: 'Two short quotes: Paul on the design doc, the support lead on sync status.' },
         { title: '5. What you\'ll do next', body: 'One or two lines on how you\'d grow at the new level. It shows you\'re thinking ahead, not just collecting a title.' },
@@ -37,9 +37,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Who is the promotion case mainly for?',
         options: [
-          { text: 'Only Clinton', why: 'It\'s Ngozi\'s tool in the meeting.' },
+          { text: 'Only Clinton', why: 'It\'s Naomi\'s tool in the meeting.' },
           { text: 'His manager, to argue for him in the promotion meeting' },
-          { text: 'HR\'s filing cabinet', why: 'It\'s for Ngozi to argue with.' },
+          { text: 'HR\'s filing cabinet', why: 'It\'s for Naomi to argue with.' },
         ],
         answer: 1,
       },
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
         prompt: 'Strong case content, or weak?',
         groups: ['Strong', 'Weak'],
         items: [
-          { text: 'Led the retry rebuild with Kemi; shipped on time', group: 0 },
+          { text: 'Led the retry rebuild with Kira; shipped on time', group: 0 },
           { text: 'I\'ve worked really hard', group: 1 },
           { text: 'Paul: "Clear trade-offs, well argued."', group: 0 },
           { text: 'I\'ve been here nine months', group: 1 },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that weakens the case.',
-        lines: ['Design doc reviewed by Paul.', 'Kemi is promoted next, so I should be first.', 'Retry project shipped on time.'],
+        lines: ['Design doc reviewed by Paul.', 'Kira is promoted next, so I should be first.', 'Retry project shipped on time.'],
         bug: 1,
         explanation: 'Comparisons with others weaken it. Stick to criteria and evidence.',
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each criterion to its evidence.',
         pairs: [
-          ['Leads work with others', 'Retry rebuild with Kemi'],
+          ['Leads work with others', 'Retry rebuild with Kira'],
           ['Explains trade-offs', 'Design doc reviewed by Paul'],
           ['Raises standards', 'Onboarding doc and mentoring'],
         ],
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Makes Ngozi\'s job easier, or harder?',
+        prompt: 'Makes Naomi\'s job easier, or harder?',
         groups: ['Easier', 'Harder'],
         items: [
           { text: 'Evidence with links', group: 0 },

@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Tap each career in Miracle\'s message',
       text: 'Accounting: build a simple budget and cash book for a club or family business. Marketing: run one month of social posts for a local shop and track what changed. Writing: start a short newsletter for your church, club or class. Nursing and health: make a one-page leaflet answering the questions patients ask most. Teaching: plan and run three lessons for younger students, and record how they did. Design: redesign a real poster or menu, and show before and after. Customer service: write a guide to the five questions customers ask most.',
       hotspots: [
-        { phrase: 'build a simple budget and cash book for a club or family business', note: 'Shows bookkeeping, accuracy and honesty with money. Add the result: "the choir trip came in 20,000 francs under budget".' },
+        { phrase: 'build a simple budget and cash book for a club or family business', note: 'Shows bookkeeping, accuracy and honesty with money. Add the result: "the choir trip came in $200 under budget".' },
         { phrase: 'run one month of social posts for a local shop and track what changed', note: 'The tracking is the key part: followers, messages, sales. A number makes it proof.' },
         { phrase: 'start a short newsletter for your church, club or class', note: 'Three issues is a portfolio. It shows writing, consistency and knowing your readers.' },
         { phrase: 'answering the questions patients ask most', note: 'Shows you listen to patients and explain clearly. Ask a supervisor to check it for accuracy first.' },
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Ngum wants an accounting job. Which first piece should she pick?',
+        prompt: 'Nina wants an accounting job. Which first piece should she pick?',
         options: [
           { text: 'A list of accounting words', why: 'Not proof of doing the work.' },
           { text: 'A photo of her calculator', why: 'Shows nothing she did.' },
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write your portfolio idea in one line using Miracle\'s pattern: "[Career]: [what I\'ll make] for [who], and track [result]."',
   },
-  notes: 'Ideas follow common careers-service guidance for portfolios outside design (accounting, marketing, writing, health, teaching, customer service). Health leaflet: always reviewed by a qualified person (playbook §9 safety). Ngum is the classmate named in Ch1 l17.',
+  notes: 'Ideas follow common careers-service guidance for portfolios outside design (accounting, marketing, writing, health, teaching, customer service). Health leaflet: always reviewed by a qualified person (playbook §9 safety). Nina is the classmate named in Ch1 l17.',
 };
 
 export default lesson;

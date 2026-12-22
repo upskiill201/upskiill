@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The final meeting',
-  summary: 'Wednesday. Ms Okafor-Lane wants the app. Mr Pryce wants a saving he can report. Arjun wants a deal that beats Kinwell. Pryce opens: "£37,000, and we\'re done." It\'s exactly Arjun\'s walk-away.',
+  summary: 'Wednesday. Ms Osborne-Lane wants the app. Mr Pryce wants a saving he can report. Arjun wants a deal that beats Kinwell. Pryce opens: "$37,000, and we\'re done." It\'s exactly Arjun\'s walk-away.',
   minutes: 11,
   outcomes: [
     'See that a deal at your walk-away isn\'t a good deal',
@@ -16,8 +16,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Wednesday, 2 p.m. UK',
       beats: [
-        { speaker: 'narrator', text: 'Ms Okafor-Lane: "We want you. The board wants you. Let\'s finish this today."' },
-        { speaker: 'narrator', text: 'Mr Pryce: "£37,000 for phase one, and we\'re done. That\'s a big move from £35,000."' },
+        { speaker: 'narrator', text: 'Ms Osborne-Lane: "We want you. The board wants you. Let\'s finish this today."' },
+        { speaker: 'narrator', text: 'Mr Pryce: "$37,000 for phase one, and we\'re done. That\'s a big move from $35,000."' },
         { speaker: 'joel', text: '(in the team chat) That\'s our walk-away! Take it!' },
         { speaker: 'kavya', text: '(in the team chat) At the walk-away we\'re only just better off than Kinwell. That\'s not a win.' },
         { speaker: 'grace', text: '(earlier that morning) She also said they need help through the spring sale. Don\'t forget that.' },
@@ -26,9 +26,9 @@ const lesson: OriginalLesson = {
       choice: {
         prompt: 'What should Arjun say?',
         options: [
-          { text: '"Thank you, that\'s a real move. Can I suggest a package: phase one plus support through the spring sale?"', outcome: 'Good. He adds value they need instead of haggling over £37,000.', best: true },
+          { text: '"Thank you, that\'s a real move. Can I suggest a package: phase one plus support through the spring sale?"', outcome: 'Good. He adds value they need instead of haggling over $37,000.', best: true },
           { text: '"Deal!"', outcome: 'Barely better than Kinwell, and they\'ll need support in spring that isn\'t paid for.' },
-          { text: '"No. £48,000 or nothing."', outcome: 'Back to the start, after weeks of progress.' },
+          { text: '"No. $48,000 or nothing."', outcome: 'Back to the start, after weeks of progress.' },
         ],
       },
     },
@@ -43,13 +43,13 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'At £37,000 with £25,000 costs, how much does Arjun keep, in pounds?',
-        answers: ['12000', '12,000', '£12,000'],
+        prompt: 'At $37,000 with $25,000 costs, how much does Arjun keep, in dollars?',
+        answers: ['12000', '12,000', '$12,000'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Why is £37,000 "acceptable, not good"?',
+        prompt: 'Why is $37,000 "acceptable, not good"?',
         options: [
           { text: 'It\'s below his walk-away', why: 'It\'s exactly at it.' },
           { text: 'It only matches what he\'d keep at Kinwell' },
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each person to what they need to say yes.',
         pairs: [
-          ['Ms Okafor-Lane', 'The app live, with help through spring'],
+          ['Ms Osborne-Lane', 'The app live, with help through spring'],
           ['Mr Pryce', 'A saving he can report'],
           ['Arjun', 'A deal that beats Kinwell'],
         ],
@@ -72,9 +72,9 @@ const lesson: OriginalLesson = {
         groups: ['Adding value', 'Haggling'],
         items: [
           { text: 'Offer support through the spring sale', group: 0 },
-          { text: '"£38,000?" "£37,500?"', group: 1 },
+          { text: '"$38,000?" "$37,500?"', group: 1 },
           { text: 'A phase-two review after launch', group: 0 },
-          { text: 'Arguing over £500', group: 1 },
+          { text: 'Arguing over $500', group: 1 },
         ],
       },
       {
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         prompt: 'What did Grace remind Arjun about?',
         options: [
           { text: 'Harlow & Finch needs help through the spring sale' },
-          { text: 'To ask for £48,000 again', why: 'She pointed to an unmet need.' },
+          { text: 'To ask for $48,000 again', why: 'She pointed to an unmet need.' },
           { text: 'To be tougher', why: 'She pointed to value.' },
         ],
         answer: 0,
@@ -110,8 +110,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in Joel\'s team-chat advice is the mistake?',
         lines: [
-          'They\'ve moved from £35,000 to £37,000.',
-          'Ms Okafor-Lane wants to finish today.',
+          'They\'ve moved from $35,000 to $37,000.',
+          'Ms Osborne-Lane wants to finish today.',
           'So take it before they change their minds.',
           'They also need spring support.',
         ],
@@ -126,8 +126,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How much did Pryce move, from £35,000 to £37,000, in pounds?',
-        answers: ['2000', '2,000', '£2,000'],
+        prompt: 'How much did Pryce move, from $35,000 to $37,000, in dollars?',
+        answers: ['2000', '2,000', '$2,000'],
         placeholder: 'A number',
       },
     ],
@@ -140,7 +140,7 @@ const lesson: OriginalLesson = {
     title: 'Don\'t stop at "acceptable"',
     summary: 'Research on negotiations often finds deals that leave joint value unclaimed. When you reach a number both can accept, it\'s worth one more question: is there anything that would make this better for both of us?',
   },
-  notes: 'Fictional: Pryce offers £37,000 (Arjun\'s walk-away); costs £25,000; Ms Okafor-Lane needs support through the spring sale.',
+  notes: 'Fictional: Pryce offers $37,000 (Arjun\'s walk-away); costs $25,000; Ms Okafor-Lane needs support through the spring sale.',
 };
 
 export default lesson;

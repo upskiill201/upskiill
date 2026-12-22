@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'A handshake vs a statement of work',
       before: {
         label: 'Handshake',
-        text: '"Great, £42,000, phase one plus support, let\'s go!"\nWhat exactly is in phase one?\nWhen is each payment due?\nWhat counts as "support"?\nIn week nine, everyone remembers it differently.',
+        text: '"Great, $42,000, phase one plus support, let\'s go!"\nWhat exactly is in phase one?\nWhen is each payment due?\nWhat counts as "support"?\nIn week nine, everyone remembers it differently.',
       },
       after: {
         label: 'Statement of work',
-        text: 'Scope: app, points, scan in shop, welcome reward. Not included: gift cards, referrals, staff dashboard.\nTimeline: 12 weeks from signing.\nPrice: £42,000, including 3 months\' launch support (bug fixes, up to 10 hours a month of help).\nPayment: 40% at signing, 30% at the midpoint demo, 30% at launch, 30-day invoices.\nChanges: £450 a day, approved by email first.\nReview: phase two discussed after launch.',
+        text: 'Scope: app, points, scan in shop, welcome reward. Not included: gift cards, referrals, staff dashboard.\nTimeline: 12 weeks from signing.\nPrice: $42,000, including 3 months\' launch support (bug fixes, up to 10 hours a month of help).\nPayment: 40% at signing, 30% at the midpoint demo, 30% at launch, 30-day invoices.\nChanges: $450 a day, approved by email first.\nReview: phase two discussed after launch.',
       },
       notes: [
         'Write what\'s included, what\'s not, and what each word means ("support" = bug fixes plus 10 hours a month).',
@@ -61,8 +61,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '40% of £42,000 at signing. How much, in pounds?',
-        answers: ['16800', '16,800', '£16,800'],
+        prompt: '40% of $42,000 at signing. How much, in dollars?',
+        answers: ['16800', '16,800', '$16,800'],
         placeholder: 'A number',
       },
       {
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Scope', 'App, points, scan, welcome reward'],
           ['Not included', 'Gift cards, referrals, dashboard'],
-          ['Changes', '£450 a day, approved first'],
+          ['Changes', '$450 a day, approved first'],
           ['Review', 'Phase two after launch'],
         ],
       },
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
           'Payment: 40/30/30, 30-day invoices.',
         ],
         bug: 2,
-        fix: 'Changes: £450 a day, approved by email first.',
+        fix: 'Changes: $450 a day, approved by email first.',
         explanation: '"Anything small, at no charge" is scope creep in writing.',
       },
       {
@@ -138,7 +138,7 @@ const lesson: OriginalLesson = {
     title: 'Get legal help for big deals',
     summary: 'For large contracts, a lawyer should check the final document. The statement of work is the business part: what you\'ll deliver, when, and for how much.',
   },
-  notes: 'Statement of work: standard project-contract practice. Fictional terms: £42,000 incl. 3 months\' support (bug fixes + 10 h/month), 40/30/30, 30-day invoices, £450/day changes. 40% of £42,000 = £16,800. Not legal advice.',
+  notes: 'Statement of work: standard project-contract practice. Fictional terms: $42,000 incl. 3 months\' support (bug fixes + 10 h/month), 40/30/30, 30-day invoices, $450/day changes. 40% of $42,000 = $16,800. Not legal advice.',
 };
 
 export default lesson;

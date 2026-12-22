@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Bullet lists',
-  summary: 'Kofi\'s "What I make" paragraph lists five kinds of music separated by commas, and nobody can read it. A bullet list turns a long sentence into something you take in at a glance.',
+  summary: 'Niko\'s "What I make" paragraph lists five kinds of music separated by commas, and nobody can read it. A bullet list turns a long sentence into something you take in at a glance.',
   minutes: 11,
   outcomes: ['Make a bullet list with ul and li', 'Turn a long comma sentence into a list', 'Know when a list beats a paragraph'],
   learn: [
@@ -12,17 +12,17 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'From a comma sentence to a list',
       steps: [
-        { title: '1. Spot the list hiding in a sentence', body: 'This sentence is really a list. Every comma is a new item.', code: '<p>I make afrobeats, amapiano, drill, highlife and R&B.</p>', language: 'html' },
+        { title: '1. Spot the list hiding in a sentence', body: 'This sentence is really a list. Every comma is a new item.', code: '<p>I make afrobeats, amapiano, drill, samba and R&B.</p>', language: 'html' },
         { title: '2. Open an unordered list', body: 'ul means "unordered list": a list where the order doesn\'t matter. It\'s the box that holds the items.', code: '<ul>\n</ul>', language: 'html' },
         { title: '3. One li per item', body: 'li means "list item". Each one goes inside the ul, and each gets its own bullet.', code: '<ul>\n  <li>Afrobeats</li>\n  <li>Amapiano</li>\n  <li>Drill</li>\n</ul>', language: 'html' },
-        { title: '4. Only li goes directly inside ul', body: 'Don\'t put plain text or a p straight inside the ul. Everything in the list goes in an li.', code: '<ul>\n  <li>Highlife</li>\n  <li>R&B</li>\n</ul>', language: 'html' },
+        { title: '4. Only li goes directly inside ul', body: 'Don\'t put plain text or a p straight inside the ul. Everything in the list goes in an li.', code: '<ul>\n  <li>Samba</li>\n  <li>R&B</li>\n</ul>', language: 'html' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'What I make',
-      caption: 'Kofi\'s genres as a list. Look how much faster it is to read than the comma sentence.',
-      code: '<h2>What I make</h2>\n<ul>\n  <li>Afrobeats</li>\n  <li>Amapiano</li>\n  <li>Drill</li>\n  <li>Highlife</li>\n</ul>\n',
+      caption: 'Niko\'s genres as a list. Look how much faster it is to read than the comma sentence.',
+      code: '<h2>What I make</h2>\n<ul>\n  <li>Afrobeats</li>\n  <li>Amapiano</li>\n  <li>Drill</li>\n  <li>Samba</li>\n</ul>\n',
       challenge: 'Add a fifth item: R&B.',
     },
     {
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi lists what he makes.',
+    scenario: 'Niko lists what he makes.',
     items: [
       {
         kind: 'matchPairs',
@@ -45,14 +45,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make a bullet list of three genres: Afrobeats, Amapiano, Highlife',
+        prompt: 'Make a bullet list of three genres: Afrobeats, Amapiano, Samba',
         starter: '<ul>\n</ul>\n',
-        solution: '<ul>\n  <li>Afrobeats</li>\n  <li>Amapiano</li>\n  <li>Highlife</li>\n</ul>\n',
+        solution: '<ul>\n  <li>Afrobeats</li>\n  <li>Amapiano</li>\n  <li>Samba</li>\n</ul>\n',
         hint: 'Inside the ul, one <li>...</li> per genre.',
         checks: [
           { message: 'Three items in the list', dom: { selector: 'ul > li', count: 3 } },
           { message: 'Afrobeats is in the list', dom: { selector: 'li', text: 'Afrobeats' } },
-          { message: 'Highlife is in the list', dom: { selector: 'li', text: 'Highlife' } },
+          { message: 'Samba is in the list', dom: { selector: 'li', text: 'Samba' } },
         ],
       },
       {
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Put the list in order.',
         language: 'html',
-        lines: ['<ul>', '<li>Drill</li>', '<li>Highlife</li>', '</ul>'],
+        lines: ['<ul>', '<li>Drill</li>', '<li>Samba</li>', '</ul>'],
       },
       {
         kind: 'findBug',
@@ -85,8 +85,8 @@ const lesson: OriginalLesson = {
         prompt: 'List or paragraph?',
         groups: ['A list', 'A paragraph'],
         items: [
-          { text: 'The five genres Kofi makes', group: 0 },
-          { text: 'How Kofi started making beats', group: 1 },
+          { text: 'The five genres Niko makes', group: 0 },
+          { text: 'How Niko started making beats', group: 1 },
           { text: 'What to bring to the gig', group: 0 },
           { text: 'A thank-you message to his fans', group: 1 },
         ],
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
         message: 'Your genre sentence has nine commas. I counted.',
         options: [
           { text: 'Commas are fine.', why: 'Nine commas in a row is a list pretending to be a sentence.' },
-          { text: 'Then I\'ll take out some genres.', why: 'Kofi really does make all of them. The fix is the shape, not fewer genres.' },
+          { text: 'Then I\'ll take out some genres.', why: 'Niko really does make all of them. The fix is the shape, not fewer genres.' },
           { text: 'Fair. I\'ll turn it into a bullet list.' },
         ],
         answer: 2,

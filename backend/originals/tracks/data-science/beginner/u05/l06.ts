@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'What if we fixed it?',
-  summary: 'Kamau week. Remi: "Kamau won\'t ask why. He\'ll ask what happens if we fix it." Zanele builds a what-if: if weekend-hold orders were late as often as every other order, how many deliveries would be late? From 1 in 3 to about 1 in 5.',
+  summary: 'Berg week. Remi: "Berg won\'t ask why. He\'ll ask what happens if we fix it." Yuna builds a what-if: if weekend-hold orders were late as often as every other order, how many deliveries would be late? From 1 in 3 to about 1 in 5.',
   minutes: 12,
   outcomes: [
     'Flip True and False with ~',
@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
         { phrase: 'late 19% of the time', note: 'df[~df["weekend"]]["is_late"].mean(). The ~ flips True and False, so ~df["weekend"] means "not weekend hold".' },
         { phrase: 'about 16 would be late instead of 75', note: '85 x 0.19 = 16.2. The fix wouldn\'t make them perfect, just normal.' },
         { phrase: 'about 76 late out of 400', note: '60 + 16.2 = 76.2. Estimates aren\'t whole deliveries: say "about".' },
-        { phrase: 'from 34% to about 19%', note: 'From about 1 in 3 to about 1 in 5. The headline Kamau can act on.' },
+        { phrase: 'from 34% to about 19%', note: 'From about 1 in 3 to about 1 in 5. The headline Berg can act on.' },
         { phrase: 'assuming the weekend wait is the only difference', note: 'The honest part. Weekend orders might differ in other ways too. Say so.' },
       ],
     },
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'From 1 in 3 to 1 in 5. Can I put that in big letters?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Yes, with "about", and the "if" underneath: if weekend orders were handled like every other day.' },
           { text: 'No, estimates are guesses.', why: 'A reasoned estimate with its assumption is useful.' },

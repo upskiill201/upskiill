@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         message: 'If we miss Friday, it\'s gone!',
         prompt: "Arjun's best reply?",
         options: [
-          { text: 'You\'re right, accept £30,000 now.', why: 'That\'s exactly what the deadline is for.' },
+          { text: 'You\'re right, accept $30,000 now.', why: 'That\'s exactly what the deadline is for.' },
           { text: 'We\'re sending options on Thursday. And the real driver is the spring launch, which still needs a team. Let\'s not panic.' },
           { text: 'Ignore Friday completely.', why: 'Answer calmly and on time.' },
         ],

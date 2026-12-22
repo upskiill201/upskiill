@@ -69,8 +69,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'On £40,000, how much is the 40% paid at the start, in pounds?',
-        answers: ['16000', '16,000', '£16,000'],
+        prompt: 'On $40,000, how much is the 40% paid at the start, in dollars?',
+        answers: ['16000', '16,000', '$16,000'],
         placeholder: 'A number',
       },
       {
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'The Power of a Positive No',
     summary: 'William Ury\'s 2007 book argues that a good no protects what matters to you and the relationship at the same time. The key is that your no is rooted in a deeper yes.',
   },
-  notes: 'Ury, The Power of a Positive No (2007): "Yes! No. Yes?" structure. Fictional: 120-day terms requested; counter 40/30/30 milestone payments; 40% of £40,000 = £16,000.',
+  notes: 'Ury, The Power of a Positive No (2007): "Yes! No. Yes?" structure. Fictional: 120-day terms requested; counter 40/30/30 milestone payments; 40% of $40,000 = $16,000.',
 };
 
 export default lesson;

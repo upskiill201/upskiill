@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'A hook that makes them curious',
-  summary: 'Ada\'s pitch starts: "Hello, my name is Ada and my app is Ajo Tracker." Arjun: "That\'s a name badge, not a hook. Give them a reason to lean in."',
+  summary: 'Ada\'s pitch starts: "Hello, my name is Ada and my app is Club Tracker." Arjun: "That\'s a name badge, not a hook. Give them a reason to lean in."',
   minutes: 12,
   outcomes: [
     'Know why curiosity grabs attention',
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
         },
         {
           title: '2. Pick a hook type',
-          body: 'A surprising fact ("Ten colleagues. ₦200,000 a month. One notebook."), a question they\'ve lived ("Has anyone here ever sworn they\'d already paid?"), or a moment in the middle of the action ("Tunde swore he\'d paid in March.").',
+          body: 'A surprising fact ("Ten colleagues. $2,000 a month. One notebook."), a question they\'ve lived ("Has anyone here ever sworn they\'d already paid?"), or a moment in the middle of the action ("Timur swore he\'d paid in March.").',
         },
         {
           title: '3. Keep it short and relevant',
@@ -39,11 +39,11 @@ const lesson: OriginalLesson = {
       title: 'Name badge vs hook',
       before: {
         label: 'Name badge',
-        text: '"Hello, my name is Ada and my app is called Ajo Tracker."',
+        text: '"Hello, my name is Ada and my app is called Club Tracker."',
       },
       after: {
         label: 'Hook',
-        text: '"Ten colleagues. Two hundred thousand naira a month. One notebook. What could possibly go wrong?"',
+        text: '"Ten colleagues. Two thousand dollars a month. One notebook. What could possibly go wrong?"',
       },
       notes: [
         'Specific numbers create a picture.',
@@ -80,15 +80,15 @@ const lesson: OriginalLesson = {
         prompt: 'Which hook type is it?',
         groups: ['Surprising fact', 'Question', 'Mid-action moment'],
         items: [
-          { text: 'Ten colleagues. ₦200,000 a month. One notebook.', group: 0 },
+          { text: 'Ten colleagues. $2,000 a month. One notebook.', group: 0 },
           { text: 'Has anyone here sworn they\'d already paid?', group: 1 },
-          { text: 'Tunde swore he\'d paid in March.', group: 2 },
+          { text: 'Timur swore he\'d paid in March.', group: 2 },
         ],
       },
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'What if I open with "Nigeria loses billions to fraud every year!"? It\'s dramatic!',
+        message: 'What if I open with "The world loses billions to fraud every year!"? It\'s dramatic!',
         prompt: 'What does Arjun say?',
         options: [
           { text: 'Perfect, the bigger the number the better.', why: 'Relevance beats size.' },
@@ -117,7 +117,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Ada\'s opening. Which line kills the hook?',
         lines: [
-          'Ten colleagues. ₦200,000 a month. One notebook.',
+          'Ten colleagues. $2,000 a month. One notebook.',
           'What could possibly go wrong?',
           'Before I answer, let me explain my technical architecture for five minutes.',
         ],
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Ada\'s hook.',
-        template: 'Ten [[1]]. Two hundred thousand naira a [[2]]. One [[3]].',
+        template: 'Ten [[1]]. Two thousand dollars a [[2]]. One [[3]].',
         blanks: [['colleagues'], ['month'], ['notebook']],
         distractors: ['database', 'year'],
       },
@@ -157,7 +157,7 @@ const lesson: OriginalLesson = {
     title: 'Steal from headlines',
     summary: 'Look at five headlines that made you click this week. What gap did each open? Try writing your hook the same way, but make sure you close the gap honestly.',
   },
-  notes: 'Loewenstein (1994), Psychological Bulletin 116(1): "The psychology of curiosity: a review and reinterpretation" — information-gap theory. ₦200,000 = 10 × ₦20,000 monthly contributions.',
+  notes: 'Loewenstein (1994), Psychological Bulletin 116(1): "The psychology of curiosity: a review and reinterpretation" — information-gap theory. $2,000 = 10 × $200 monthly contributions.',
 };
 
 export default lesson;

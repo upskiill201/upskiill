@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Build your story bank',
       steps: [
         { title: '1. List the common themes', body: 'Most behavioural questions are about a few themes: solving a problem, a mistake, working with others, a disagreement, learning fast, leading or taking initiative, handling pressure.' },
-        { title: '2. Pick about six real stories', body: 'Clinton\'s: the offline confirmations, the broken sync, the Njangi Tracker, the credit mix-up with Nadia, starting the meet-up, and fixing phones at his aunt\'s stall.' },
+        { title: '2. Pick about six real stories', body: 'Clinton\'s: the offline confirmations, the broken sync, the Club Tracker, the credit mix-up with Nadia, starting the meet-up, and fixing phones at his aunt\'s stall.' },
         { title: '3. Write each in STAR, with a number', body: 'Five lines per story. One line each for S and T, two for A, one for R.' },
         { title: '4. Map stories to themes', body: 'Each story answers several questions. The Nadia story covers "disagreement", "working with others" and "handling a difficult situation".' },
         { title: '5. Practise picking fast', body: 'David reads a random question; Clinton picks a story in five seconds and tells it. That\'s the skill the real interview needs.' },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the weak story bank entry.',
-        lines: ['Offline confirmations: 11 drivers, 0 lost.', 'I\'m good with people (no story).', 'Broken sync: told Mr Tamba in 10 minutes.'],
+        lines: ['Offline confirmations: 11 drivers, 0 lost.', 'I\'m good with people (no story).', 'Broken sync: told Mr Tanner in 10 minutes.'],
         bug: 1,
         explanation: 'A claim isn\'t a story. Every entry needs a real STAR example.',
       },

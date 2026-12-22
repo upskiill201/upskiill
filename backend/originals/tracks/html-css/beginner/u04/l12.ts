@@ -4,26 +4,26 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Shaping the words',
-  summary: 'Colour done. Now the words themselves: how big, how bold, where they sit, and how much air between the lines. Tap each line of Kofi\'s text rules.',
+  summary: 'Colour done. Now the words themselves: how big, how bold, where they sit, and how much air between the lines. Tap each line of Niko\'s text rules.',
   minutes: 11,
   outcomes: ['Change text size, weight and alignment', 'Add space between lines with line-height', 'Make headings bigger with CSS, not extra h1s'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap each line of Kofi\'s text rules',
+      title: 'Tap each line of Niko\'s text rules',
       text: 'h1 {\n  font-size: 48px;\n  text-align: center;\n}\np {\n  line-height: 1.6;\n  font-weight: bold;\n}',
       hotspots: [
         { phrase: 'font-size: 48px;', note: 'How big the text is. px means pixels. In Chapter 5 you\'ll switch to rem, which respects the reader\'s own settings.' },
         { phrase: 'text-align: center;', note: 'Where the text sits across its line: left, center or right. Centre short headings; keep long paragraphs left so they\'re easy to read.' },
         { phrase: 'line-height: 1.6;', note: 'Space between lines, as a multiple of the text size. 1.5 to 1.6 makes paragraphs much easier to read, especially on phones.' },
-        { phrase: 'font-weight: bold;', note: 'How heavy the letters are. Careful: a whole page of bold is like a whole page of shouting. Kofi will undo this one.' },
+        { phrase: 'font-weight: bold;', note: 'How heavy the letters are. Careful: a whole page of bold is like a whole page of shouting. Niko will undo this one.' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'Big, centred, breathing',
       caption: 'A big centred heading, and paragraphs with room between the lines.',
-      code: '<style>\n  h1 { font-size: 48px; text-align: center; }\n  p { line-height: 1.6; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Kofi makes beats on his phone in Accra. Late nights, warm basslines and a lot of jollof. This page is where they live now.</p>\n',
+      code: '<style>\n  h1 { font-size: 48px; text-align: center; }\n  p { line-height: 1.6; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Niko makes beats on his phone in Denver. Late nights, warm basslines and a lot of jelly. This page is where they live now.</p>\n',
       challenge: 'Change line-height to 1 and then to 2. Which is easiest to read?',
     },
     {
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi shapes his text.',
+    scenario: 'Niko shapes his text.',
     items: [
       {
         kind: 'matchPairs',
@@ -48,8 +48,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the h1 48px and centred',
-        starter: '<style>\n  h1 {\n\n  }\n</style>\n<h1>Mensah Beats</h1>\n',
-        solution: '<style>\n  h1 {\n    font-size: 48px;\n    text-align: center;\n  }\n</style>\n<h1>Mensah Beats</h1>\n',
+        starter: '<style>\n  h1 {\n\n  }\n</style>\n<h1>Mendes Beats</h1>\n',
+        solution: '<style>\n  h1 {\n    font-size: 48px;\n    text-align: center;\n  }\n</style>\n<h1>Mendes Beats</h1>\n',
         hint: 'font-size: 48px; and text-align: center;',
         checks: [
           { message: 'The heading is 48px', dom: { selector: 'h1', style: 'font-size', styleValue: '48px' } },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi\'s story paragraph is long. How should it be aligned?',
+        prompt: 'Niko\'s story paragraph is long. How should it be aligned?',
         options: [
           { text: 'Centred, like the heading', why: 'Long centred text is hard to read: every line starts somewhere new.' },
           { text: 'Left, so each line starts in the same place' },
@@ -69,8 +69,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give the paragraphs a line-height of 1.6',
-        starter: '<style>\n\n</style>\n<p>Kofi makes beats on his phone in Accra.</p>\n',
-        solution: '<style>\n  p { line-height: 1.6; }\n</style>\n<p>Kofi makes beats on his phone in Accra.</p>\n',
+        starter: '<style>\n\n</style>\n<p>Niko makes beats on his phone in Denver.</p>\n',
+        solution: '<style>\n  p { line-height: 1.6; }\n</style>\n<p>Niko makes beats on his phone in Denver.</p>\n',
         hint: 'p { line-height: 1.6; }',
         checks: [
           { message: 'Paragraphs have line-height 1.6', dom: { selector: 'p', style: 'line-height', styleValue: '1.6' } },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Ama says the page is shouting. Tap the line.',
+        prompt: 'Zoe says the page is shouting. Tap the line.',
         language: 'css',
         lines: ['h1 { font-size: 48px; }', 'p { line-height: 1.6; }', 'body { font-weight: bold; }'],
         bug: 2,

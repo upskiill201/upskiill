@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'How spread out?',
-  summary: '3 weeks to Kamau. Brian asks the question that ruins every average: "Two days, typical. But do most deliveries take about two days, or is it all over the place?" An average without its spread is half a story.',
+  summary: '3 weeks to Berg. Brian asks the question that ruins every average: "Two days, typical. But do most deliveries take about two days, or is it all over the place?" An average without its spread is half a story.',
   minutes: 11,
   outcomes: [
     'Describe spread with min, max and range',
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'brian',
         message: 'Two days, typical. But is it all over the place?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'No, it\'s always 2.', why: 'Only 119 of 400 took exactly 2 days.' },
           { text: 'The average is 2.465, isn\'t that enough?', why: 'That\'s exactly what Brian is challenging.' },

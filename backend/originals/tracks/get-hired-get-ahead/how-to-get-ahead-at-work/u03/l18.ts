@@ -4,18 +4,18 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Clinton\'s case',
-  summary: 'The night before 1 March, Clinton reads his one-page case one last time. Ngozi has already said she\'ll take it into the promotion meeting as it is. Tap each line.',
+  summary: 'The night before 1 March, Clinton reads his one-page case one last time. Naomi has already said she\'ll take it into the promotion meeting as it is. Tap each line.',
   minutes: 11,
   outcomes: ['Recognise a strong promotion case', 'See how evidence maps to criteria', 'Spot what makes it easy to argue for'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each line of the case',
-      text: 'Ask: move from Graduate Developer to Developer.\nLeads work with others: led the retry-service rebuild with Kemi; shipped on time, failed retries down 60%.\nDesign and trade-offs: wrote the retry design doc; Paul: "Clear trade-offs, well argued."\nBeyond the team: fixed the Monday payout report with finance; no broken Mondays since.\nNext: lead the sync-service split; mentor the next graduate hire.',
+      text: 'Ask: move from Graduate Developer to Developer.\nLeads work with others: led the retry-service rebuild with Kira; shipped on time, failed retries down 60%.\nDesign and trade-offs: wrote the retry design doc; Paul: "Clear trade-offs, well argued."\nBeyond the team: fixed the Monday payout report with finance; no broken Mondays since.\nNext: lead the sync-service split; mentor the next graduate hire.',
       hotspots: [
         { phrase: 'Ask: move from Graduate Developer to Developer.', note: 'The ask in one line, at the top. Nobody has to guess what he wants.' },
         { phrase: 'shipped on time, failed retries down 60%', note: 'One of the two December gaps, closed, with a number.' },
-        { phrase: 'Paul: "Clear trade-offs, well argued."', note: 'The other gap, closed, with a quote from a respected senior. Ngozi can repeat this in the meeting.' },
+        { phrase: 'Paul: "Clear trade-offs, well argued."', note: 'The other gap, closed, with a quote from a respected senior. Naomi can repeat this in the meeting.' },
         { phrase: 'no broken Mondays since', note: 'Impact beyond his team. Promotion meetings often look for this.' },
         { phrase: 'mentor the next graduate hire', note: 'What he\'ll do at the new level. It shows he\'s thinking about the team, not just the title.' },
       ],
@@ -38,8 +38,8 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Why include Paul\'s quote?',
         options: [
-          { text: 'To flatter Paul', why: 'It\'s evidence Ngozi can use.' },
-          { text: 'Ngozi can repeat a respected senior\'s words in the meeting' },
+          { text: 'To flatter Paul', why: 'It\'s evidence Naomi can use.' },
+          { text: 'Naomi can repeat a respected senior\'s words in the meeting' },
           { text: 'It\'s filler', why: 'It\'s strong evidence.' },
         ],
         answer: 1,
@@ -49,7 +49,7 @@ const lesson: OriginalLesson = {
         prompt: 'Gap closed, or extra value?',
         groups: ['Gap closed', 'Extra value'],
         items: [
-          { text: 'Led the retry rebuild with Kemi', group: 0 },
+          { text: 'Led the retry rebuild with Kira', group: 0 },
           { text: 'Payout report fixed with finance', group: 1 },
           { text: 'Wrote the retry design doc', group: 0 },
           { text: 'Onboarding doc for new starters', group: 1 },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that would weaken this case.',
-        lines: ['Failed retries down 60%.', 'Also, Amadou got promoted, so it\'s my turn.', 'Paul: "Clear trade-offs."'],
+        lines: ['Failed retries down 60%.', 'Also, Amir got promoted, so it\'s my turn.', 'Paul: "Clear trade-offs."'],
         bug: 1,
         explanation: 'Comparisons weaken a case. Evidence strengthens it.',
       },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
           { text: 'A senior\'s quote', group: 0 },
           { text: 'A complaint about the process', group: 1 },
           { text: 'What he\'ll do next', group: 0 },
-          { text: 'A comparison with Amadou', group: 1 },
+          { text: 'A comparison with Amir', group: 1 },
         ],
       },
     ],

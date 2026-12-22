@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
           replies: ['That I\'m not good enough', 'That everyone else has a job'],
         },
         {
-          tey: 'Let\'s check it like a bug. Is it a fact or a feeling? Facts: it was "very close". Eleven drivers use your tool. Mr Tamba will be your reference. Several classmates don\'t have jobs yet either.',
+          tey: 'Let\'s check it like a bug. Is it a fact or a feeling? Facts: it was "very close". Eleven drivers use your tool. Mr Tanner will be your reference. Several classmates don\'t have jobs yet either.',
           replies: ['So the voice is wrong?'],
         },
         {
@@ -46,7 +46,7 @@ const lesson: OriginalLesson = {
           { text: 'I\'m not good enough', group: 1 },
           { text: 'It was very close', group: 0 },
           { text: 'Everyone else is ahead', group: 1 },
-          { text: 'Mr Tamba will be my reference', group: 0 },
+          { text: 'Mr Tanner will be my reference', group: 0 },
         ],
       },
       {
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['I\'m not good enough', 'It was very close'],
           ['I have nothing to show', 'Eleven drivers use my tool'],
-          ['Nobody will vouch for me', 'Mr Tamba will be my reference'],
+          ['Nobody will vouch for me', 'Mr Tanner will be my reference'],
         ],
       },
       {

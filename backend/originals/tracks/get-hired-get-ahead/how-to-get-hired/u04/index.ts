@@ -21,11 +21,11 @@ import l19 from './l19';
 import l20 from './l20';
 
 /**
- * Level 2 · Chapter 4 — When it's a no. Njangi Pay rejects Clinton on his 22nd
+ * Level 2 · Chapter 4 — When it's a no. Penny Pay rejects Clinton on his 22nd
  * birthday. Waiting before replying, why companies say no, gracious replies,
  * the first 48 hours, feedback to plan, self-talk, momentum, family pressure,
- * supporting a friend. Kmer offers a full-time role; Brenda calls about a
- * second Njangi Pay role. Outline: docs/originals/get-hired-get-ahead-outline.md.
+ * supporting a friend. Cascade offers a full-time role; Brenda calls about a
+ * second Penny Pay role. Outline: docs/originals/get-hired-get-ahead-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u04',

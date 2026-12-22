@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Learning fast',
-  summary: 'Njangi Pay has hundreds of files, dozens of acronyms and a meeting called "PSR" that nobody explains. Clinton feels like he\'s drinking from a fire hose. Tey shows him how to learn a new workplace faster.',
+  summary: 'Penny Pay has hundreds of files, dozens of acronyms and a meeting called "PSR" that nobody explains. Clinton feels like he\'s drinking from a fire hose. Tey shows him how to learn a new workplace faster.',
   minutes: 11,
   outcomes: ['Map a new workplace quickly', 'Keep a glossary of unknown words', 'Check your understanding by explaining it back'],
   learn: [
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton learns Njangi Pay fast.',
+    scenario: 'Clinton learns Penny Pay fast.',
     items: [
       {
         kind: 'mcq',
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What does PSR mean at Njangi Pay?',
+        prompt: 'What does PSR mean at Penny Pay?',
         options: [
           { text: 'Payment status report' },
           { text: 'Paul\'s secret rules', why: 'Ha. Payment status report.' },

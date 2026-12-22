@@ -86,9 +86,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which headline is best for Ngum?',
+        prompt: 'Which headline is best for Nina?',
         options: [
-          { text: '"Accounting graduate · Excel & Sage · Ran a club\'s accounts to a 40,000-franc surplus"' },
+          { text: '"Accounting graduate · Excel & Sage · Ran a club\'s accounts to a $400 surplus"' },
           { text: '"Numbers person"', why: 'Too vague to search or trust.' },
           { text: '"CFO in training"', why: 'Clever but overclaims.' },
         ],

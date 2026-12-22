@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'The gap plan',
-  summary: 'Clinton has the criteria, his evidence and a date: 1 March. Now he needs a plan to close the two gaps in three months, alongside his normal work. Here\'s how he and Ngozi build it.',
+  summary: 'Clinton has the criteria, his evidence and a date: 1 March. Now he needs a plan to close the two gaps in three months, alongside his normal work. Here\'s how he and Naomi build it.',
   minutes: 12,
   outcomes: ['Pick the gaps that matter most', 'Choose real projects that close them', 'Track progress monthly'],
   learn: [
@@ -13,10 +13,10 @@ const lesson: OriginalLesson = {
       title: 'Five steps to a gap plan',
       steps: [
         { title: '1. Pick two gaps, not five', body: 'Leading work with others, and writing design docs. Focus beats a long list.' },
-        { title: '2. Find a real project for each', body: 'The retry service needs rebuilding: Clinton will lead it with Kemi (gap 1) and write its design doc (gap 2). One project closes both.' },
-        { title: '3. Agree what "done" looks like', body: 'Design doc reviewed by Paul. Project shipped. Kemi says she learned from it.' },
+        { title: '2. Find a real project for each', body: 'The retry service needs rebuilding: Clinton will lead it with Kira (gap 1) and write its design doc (gap 2). One project closes both.' },
+        { title: '3. Agree what "done" looks like', body: 'Design doc reviewed by Paul. Project shipped. Kira says she learned from it.' },
         { title: '4. Check in monthly', body: 'In the 1:1 on the first Tuesday of each month: progress on each gap, evidence collected, anything blocking.' },
-        { title: '5. Collect evidence as you go', body: 'Design doc link, Paul\'s review comments, the shipped result, a message from Kemi. Straight into the impact record.' },
+        { title: '5. Collect evidence as you go', body: 'Design doc link, Paul\'s review comments, the shipped result, a message from Kira. Straight into the impact record.' },
       ],
     },
     {
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good gap-closing project, or not?',
         groups: ['Good', 'Not good'],
         items: [
-          { text: 'Lead the retry-service rebuild with Kemi', group: 0 },
+          { text: 'Lead the retry-service rebuild with Kira', group: 0 },
           { text: 'Read about leadership but never lead', group: 1 },
           { text: 'Write the retry-service design doc', group: 0 },
           { text: 'A side project nobody needs', group: 1 },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'No, I need ten projects.', why: 'One well-chosen project can do both.' },
           { text: 'Only if Paul does it.', why: 'Clinton has to lead it.' },
-          { text: 'Yes: leading the retry rebuild with Kemi and writing its design doc covers both.' },
+          { text: 'Yes: leading the retry rebuild with Kira and writing its design doc covers both.' },
         ],
         answer: 2,
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each gap to the action.',
         pairs: [
-          ['Leading work with others', 'Lead the retry rebuild with Kemi'],
+          ['Leading work with others', 'Lead the retry rebuild with Kira'],
           ['Design docs and trade-offs', 'Write the retry-service design doc'],
           ['Evidence', 'Paul\'s review comments saved'],
         ],
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Project shipped', group: 0 },
           { text: 'Be more senior', group: 1 },
-          { text: 'Kemi says she learned from it', group: 0 },
+          { text: 'Kira says she learned from it', group: 0 },
           { text: 'Feel confident', group: 1 },
         ],
       },

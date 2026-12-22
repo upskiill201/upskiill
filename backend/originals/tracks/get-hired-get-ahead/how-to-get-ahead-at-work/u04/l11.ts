@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Mum\'s plan',
-  summary: 'Sunday lunch in Buea. Clinton\'s mum has news: a cousin can get him an interview at a big state bank. "Stable. Pension. Respect." She\'s proud and she\'s worried. Clinton\'s plan points somewhere else.',
+  summary: 'Sunday lunch in Eugene. Clinton\'s mum has news: a cousin can get him an interview at a big state bank. "Stable. Pension. Respect." She\'s proud and she\'s worried. Clinton\'s plan points somewhere else.',
   minutes: 11,
   outcomes: ['Handle family expectations about your career', 'Find the real concern behind the request', 'Include what matters to family in your plan'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Sunday lunch',
       beats: [
-        { speaker: 'narrator', text: 'Sunday lunch at home in Buea. Fufu and eru. His mum puts down her spoon.' },
+        { speaker: 'narrator', text: 'Sunday lunch at home in Eugene. Roast chicken and greens. His mum puts down her spoon.' },
         { speaker: 'narrator', text: '"Your cousin can get you an interview at the bank. Stable work. A pension. People respect it. These start-up things can close any day."' },
         { speaker: 'clinton', text: '(to himself) She\'s not wrong to worry. But I don\'t want a bank job.' },
         { speaker: 'tey', text: 'Family advice usually comes from love and real concerns: security, respect, worry about risk. Listening for the concern behind the request helps more than arguing about the job.' },
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Ask someone in your family: "What worries you most about my work?" Listen fully before you answer.',
   },
-  notes: 'Family expectations about stable careers are strong in many cultures. Fufu and eru is a Cameroonian dish.',
+  notes: 'Family expectations about stable careers are strong in many cultures. Roast chicken and greens is a local dish.',
 };
 
 export default lesson;

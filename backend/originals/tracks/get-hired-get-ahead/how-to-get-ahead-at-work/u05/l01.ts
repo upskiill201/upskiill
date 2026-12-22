@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The leap or the bridge',
-  summary: 'Almost a year in. Aïcha\'s associate product manager role is opening next quarter. David has a dramatic idea: "Quit, do a three-month product bootcamp in Lagos, come back a PM!" Clinton is tempted. The outline of his career depends on what he does next.',
+  summary: 'Almost a year in. Aïcha\'s associate product manager role is opening next quarter. David has a dramatic idea: "Quit, do a three-month product bootcamp in Boston, come back a PM!" Clinton is tempted. The outline of his career depends on what he does next.',
   minutes: 11,
   outcomes: ['Compare a big leap with a tested move', 'Explain why testing first reduces risk', 'Choose a strategic first step'],
   learn: [
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'David\'s idea',
       beats: [
         { speaker: 'narrator', text: 'Eleven months in. A Friday evening. David is excited again.' },
-        { speaker: 'david', text: 'Bro. Quit. Do a product bootcamp in Lagos. Three months. Come back a product manager. Bold moves!' },
+        { speaker: 'david', text: 'Bro. Quit. Do a product bootcamp in Boston. Three months. Come back a product manager. Bold moves!' },
         { speaker: 'clinton', text: 'Or... Aïcha\'s associate PM role opens next quarter. At my own company. Where people already know my work.' },
         { speaker: 'tey', text: 'Career changes can be big leaps or tested bridges. Leaps sometimes work, but they risk money, momentum and the advantages you\'ve built. Testing first usually costs less and teaches more.' },
       ],
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Clinton do?',
         options: [
           {
-            text: 'Test the switch inside Njangi Pay first: more product work now, then apply for Aïcha\'s role.',
+            text: 'Test the switch inside Penny Pay first: more product work now, then apply for Aïcha\'s role.',
             outcome: 'He keeps his salary, his reputation and his sponsors, and builds real product evidence. When the role opens, he\'s the obvious internal candidate.',
             best: true,
           },
@@ -61,11 +61,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Advantage of moving inside Njangi Pay, or not?',
+        prompt: 'Advantage of moving inside Penny Pay, or not?',
         groups: ['Advantage', 'Not an advantage'],
         items: [
           { text: 'People already know his work', group: 0 },
-          { text: 'Sponsors like Paul and Ngozi', group: 0 },
+          { text: 'Sponsors like Paul and Naomi', group: 0 },
           { text: 'Spending all his savings', group: 1 },
           { text: 'Keeping his salary while testing', group: 0 },
           { text: 'Starting with no relationships', group: 1 },
@@ -154,7 +154,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'List the advantages you already have where you are (people, reputation, skills) that a big leap would throw away.',
   },
-  notes: 'Opens L3 Ch5 (founder topic: How to Change Careers Strategically). Outline choice: quit to "go into product" with no plan, or test it inside Njangi Pay first.',
+  notes: 'Opens L3 Ch5 (founder topic: How to Change Careers Strategically). Outline choice: quit to "go into product" with no plan, or test it inside Penny Pay first.',
 };
 
 export default lesson;

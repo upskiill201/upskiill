@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       statements: [
         { text: 'Admitting you don\'t know something makes you look weak.', isFact: false, explain: 'New people aren\'t expected to know everything. Asking good questions, after trying, usually builds trust.' },
         { text: 'Working very late every night is the best way to impress.', isFact: false, explain: 'Reliability and results matter more than hours. Constant late nights lead to tired mistakes.' },
-        { text: 'Telling people quickly when you break something builds trust.', isFact: true, explain: 'Clinton\'s 7:15am message led to a ten-minute rollback and praise from Ngozi.' },
+        { text: 'Telling people quickly when you break something builds trust.', isFact: true, explain: 'Clinton\'s 7:15am message led to a ten-minute rollback and praise from Naomi.' },
         { text: 'Your manager will always tell you if something\'s wrong.', isFact: false, explain: 'Many managers are busy or avoid awkward talks. Ask for feedback regularly, so you\'re never surprised.' },
         { text: 'Relationships outside your team can make your job easier.', isFact: true, explain: 'Support, QA and others often help most when things go wrong.' },
       ],

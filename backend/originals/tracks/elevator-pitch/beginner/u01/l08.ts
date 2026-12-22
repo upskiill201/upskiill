@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'The first ten seconds decide',
-  summary: 'Arjun sends Ada an article with one line underlined: "People decide fast." Ada reads it on the bus home, and realises she lost Mrs Adeyemi before floor 3.',
+  summary: 'Arjun sends Ada an article with one line underlined: "People decide fast." Ada reads it on the bus home, and realises she lost Mrs Romano before floor 3.',
   minutes: 12,
   outcomes: [
     'Know what research says about first impressions',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'People decide fast',
-      html: "<p>Ada's bus is stuck in Lagos traffic, so she reads the whole thing.</p><h3>Thin slices</h3><p>In 1993, psychologists Nalini Ambady and Robert Rosenthal showed students silent video clips of teachers, some as short as a few seconds. The students rated the teachers. Their quick ratings matched, surprisingly well, the ratings from the teachers' real students at the end of a whole term.</p><p>Later research found something even faster. In a 2006 study by Janine Willis and Alexander Todorov, people formed impressions of faces, such as how trustworthy someone seemed, after seeing them for just a tenth of a second. Looking for longer mostly made them more confident in the same judgement.</p><h3>What this means for a pitch</h3><p>It doesn't mean first impressions are always right. They're often wrong. It means they happen <strong>fast</strong>, and people then listen for evidence that agrees with them.</p><p>So your first ten seconds matter more than any other ten. In the lift, Mrs Adeyemi's first ten seconds of Ada were: <em>\"Oh! Um. Hi. So, it's built in Python...\"</em> By floor 3, she'd filed Ada under \"technical, unclear\".</p><h3>How to win the first ten seconds</h3><ul><li><strong>Start with your one sentence</strong>, or a short hook (Chapter 3).</li><li><strong>Skip the warm-up</strong>: no \"so, um, basically\".</li><li><strong>Look at them</strong>, not at your phone.</li><li><strong>Smile, and breathe first.</strong> A one-second pause before you start makes you look calm, even if you aren't.</li></ul>",
+      html: "<p>Ada's bus is stuck in Boston traffic, so she reads the whole thing.</p><h3>Thin slices</h3><p>In 1993, psychologists Nalini Ambady and Robert Rosenthal showed students silent video clips of teachers, some as short as a few seconds. The students rated the teachers. Their quick ratings matched, surprisingly well, the ratings from the teachers' real students at the end of a whole term.</p><p>Later research found something even faster. In a 2006 study by Janine Willis and Alexander Todorov, people formed impressions of faces, such as how trustworthy someone seemed, after seeing them for just a tenth of a second. Looking for longer mostly made them more confident in the same judgement.</p><h3>What this means for a pitch</h3><p>It doesn't mean first impressions are always right. They're often wrong. It means they happen <strong>fast</strong>, and people then listen for evidence that agrees with them.</p><p>So your first ten seconds matter more than any other ten. In the lift, Mrs Romano's first ten seconds of Ada were: <em>\"Oh! Um. Hi. So, it's built in Python...\"</em> By floor 3, she'd filed Ada under \"technical, unclear\".</p><h3>How to win the first ten seconds</h3><ul><li><strong>Start with your one sentence</strong>, or a short hook (Chapter 3).</li><li><strong>Skip the warm-up</strong>: no \"so, um, basically\".</li><li><strong>Look at them</strong>, not at your phone.</li><li><strong>Smile, and breathe first.</strong> A one-second pause before you start makes you look calm, even if you aren't.</li></ul>",
     },
     {
       kind: 'check',
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'So Mrs Adeyemi decided about me by floor 3? That\'s so unfair.',
+        message: 'So Mrs Romano decided about me by floor 3? That\'s so unfair.',
         prompt: 'What does Arjun say?',
         options: [
           { text: 'It\'s hopeless now.', why: 'There are 32 floors and five weeks.' },

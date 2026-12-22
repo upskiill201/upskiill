@@ -4,13 +4,13 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Colour words',
-  summary: 'CSS knows about 140 colour names, from red to rebeccapurple. Kofi wants to use them all. Tey walks him through the few colour ideas that matter most, before Chapter 5 turns them into a real palette.',
+  summary: 'CSS knows about 140 colour names, from red to rebeccapurple. Niko wants to use them all. Tey walks him through the few colour ideas that matter most, before Chapter 5 turns them into a real palette.',
   minutes: 11,
   outcomes: ['Use named colours in CSS', 'Tell color from background-color', 'Restyle links so they fit the page'],
   learn: [
     {
       kind: 'text',
-      html: '<p><strong>Named colours.</strong> CSS understands words like <code>orange</code>, <code>teal</code>, <code>ivory</code> and <code>midnightblue</code>: about 140 of them. They\'re perfect for learning. In Chapter 5 you\'ll use colour codes for exact shades from Kofi\'s album art.</p>',
+      html: '<p><strong>Named colours.</strong> CSS understands words like <code>orange</code>, <code>teal</code>, <code>ivory</code> and <code>midnightblue</code>: about 140 of them. They\'re perfect for learning. In Chapter 5 you\'ll use colour codes for exact shades from Niko\'s album art.</p>',
     },
     {
       kind: 'text',
@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Kofi wants a gold button label on a black button. Which property makes the label gold?',
+      question: 'Niko wants a gold button label on a black button. Which property makes the label gold?',
       options: ['background-color', 'color', 'gold'],
       answer: 1,
       explanation: 'color is the text. background-color would make the button itself gold.',
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Three colours',
       caption: 'One background, one text colour, one accent for the heading and the link.',
-      code: '<style>\n  body { background-color: midnightblue; color: white; }\n  h1 { color: orange; }\n  a { color: orange; }\n</style>\n<h1>Mensah Beats</h1>\n<p>Follow me on <a href="https://instagram.com">Instagram</a>.</p>\n',
+      code: '<style>\n  body { background-color: midnightblue; color: white; }\n  h1 { color: orange; }\n  a { color: orange; }\n</style>\n<h1>Mendes Beats</h1>\n<p>Follow me on <a href="https://instagram.com">Instagram</a>.</p>\n',
       challenge: 'Swap the accent: change both oranges to hotpink.',
     },
     {
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi learns his colour words.',
+    scenario: 'Niko learns his colour words.',
     items: [
       {
         kind: 'sortGroups',
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make the link orange so it fits Kofi\'s night page',
+        prompt: 'Make the link orange so it fits Niko\'s night page',
         starter: '<style>\n  body { background-color: midnightblue; color: white; }\n\n</style>\n<p>Follow me on <a href="https://instagram.com">Instagram</a>.</p>\n',
         solution: '<style>\n  body { background-color: midnightblue; color: white; }\n  a { color: orange; }\n</style>\n<p>Follow me on <a href="https://instagram.com">Instagram</a>.</p>\n',
         hint: 'Links need their own rule: a { color: orange; }',
@@ -142,7 +142,7 @@ const lesson: OriginalLesson = {
         groups: ['Real name', 'Not a name'],
         items: [
           { text: 'midnightblue', group: 0 },
-          { text: 'osusunset', group: 1 },
+          { text: 'riosunset', group: 1 },
           { text: 'teal', group: 0 },
           { text: 'jollofred', group: 1 },
         ],

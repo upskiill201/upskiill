@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
   learn: [
     {
       kind: 'text',
-      html: '<p>Kavya\'s change request: one form for every addition after the scope is signed.</p><table><tr><th>Field</th><th>Example</th></tr><tr><td>What</td><td>Show last month\'s points on the home screen</td></tr><tr><td>Why</td><td>Customers keep asking at the till</td></tr><tr><td>Time</td><td>1 day</td></tr><tr><td>Cost</td><td>£450 (the agreed change rate of £450 a day)</td></tr><tr><td>Effect on date</td><td>None if approved this week</td></tr><tr><td>Approved by</td><td>Ms Okafor-Lane, by email</td></tr></table><p>Three rules make it work:</p><ul><li><strong>Agree the change rate in the contract</strong>, so nobody haggles over each change.</li><li><strong>Nothing starts before approval.</strong> A request isn\'t a change until it\'s approved.</li><li><strong>A shared log</strong> of every change, so both sides see the total.</li></ul><p>The process makes saying yes easy, because every yes is priced.</p>',
+      html: '<p>Kavya\'s change request: one form for every addition after the scope is signed.</p><table><tr><th>Field</th><th>Example</th></tr><tr><td>What</td><td>Show last month\'s points on the home screen</td></tr><tr><td>Why</td><td>Customers keep asking at the till</td></tr><tr><td>Time</td><td>1 day</td></tr><tr><td>Cost</td><td>$450 (the agreed change rate of $450 a day)</td></tr><tr><td>Effect on date</td><td>None if approved this week</td></tr><tr><td>Approved by</td><td>Ms Osborne-Lane, by email</td></tr></table><p>Three rules make it work:</p><ul><li><strong>Agree the change rate in the contract</strong>, so nobody haggles over each change.</li><li><strong>Nothing starts before approval.</strong> A request isn\'t a change until it\'s approved.</li><li><strong>A shared log</strong> of every change, so both sides see the total.</li></ul><p>The process makes saying yes easy, because every yes is priced.</p>',
     },
     {
       kind: 'callout',
@@ -32,8 +32,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A change takes 3 days at £450 a day. Cost, in pounds?',
-        answers: ['1350', '1,350', '£1,350'],
+        prompt: 'A change takes 3 days at $450 a day. Cost, in dollars?',
+        answers: ['1350', '1,350', '$1,350'],
         placeholder: 'A number',
       },
       {
@@ -100,18 +100,18 @@ const lesson: OriginalLesson = {
         prompt: 'Which line of this change request is missing something?',
         lines: [
           'What: show last month\'s points.',
-          'Time: 1 day. Cost: £450.',
+          'Time: 1 day. Cost: $450.',
           'Effect on date: none.',
           'Approved by: (we\'ll start anyway).',
         ],
         bug: 3,
-        fix: 'Approved by: Ms Okafor-Lane, before work starts.',
+        fix: 'Approved by: Ms Osborne-Lane, before work starts.',
         explanation: 'Nothing starts before approval.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What is the agreed change rate per day, in pounds?',
-        answers: ['450', '£450'],
+        prompt: 'What is the agreed change rate per day, in dollars?',
+        answers: ['450', '$450'],
         placeholder: 'A number',
       },
     ],
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
     title: 'Change control',
     summary: 'Formal projects call this change control. Even freelancers benefit from a light version: a day rate for extras and approval in writing before starting.',
   },
-  notes: 'Change control: standard project-management practice (PMI PMBOK). Fictional change rate £450/day.',
+  notes: 'Change control: standard project-management practice (PMI PMBOK). Fictional change rate $450/day.',
 };
 
 export default lesson;

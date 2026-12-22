@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'For one week, write down at the end of each day: one task that gave you energy, one that drained you.',
   },
-  notes: 'Opens L3 Ch4 (founder topic: How to Build a Career Development Plan). Outline: Paul asks "Where do you want to be in three years?" Ndolé is a Cameroonian dish.',
+  notes: 'Opens L3 Ch4 (founder topic: How to Build a Career Development Plan). Outline: Paul asks "Where do you want to be in three years?"',
 };
 
 export default lesson;

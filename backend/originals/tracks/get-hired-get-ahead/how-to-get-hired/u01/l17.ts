@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'When they go quiet',
-  summary: 'Thursday\'s chat at Kmer Logistics went brilliantly. The founder said, "I\'ll be in touch next week." That was ten days ago. Silence. And then, from nowhere, a message from Arjun, who never replied the first time.',
+  summary: 'Thursday\'s chat at Cascade Logistics went brilliantly. The founder said, "I\'ll be in touch next week." That was ten days ago. Silence. And then, from nowhere, a message from Arjun, who never replied the first time.',
   minutes: 11,
   outcomes: ['Handle silence after a good conversation', 'Write a follow-up that adds something', 'Keep going while you wait'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Ten days',
       beats: [
-        { speaker: 'narrator', text: 'Ten days since the chat at Kmer Logistics. Clinton checks his email every 20 minutes.' },
+        { speaker: 'narrator', text: 'Ten days since the chat at Cascade Logistics. Clinton checks his email every 20 minutes.' },
         { speaker: 'clinton', text: 'He said "next week". It\'s been ten days. He hates me. I said something wrong about the delivery tracker.' },
         { speaker: 'miracle', text: 'Or he\'s running a start-up that just won a huge contract. Founders are drowning in work. Silence isn\'t a no.' },
         { speaker: 'narrator', text: 'Then a notification. Arjun, from three weeks ago: "Sorry for the slow reply, Clinton! Crazy month. Great question. Honestly? Learn how payment webhooks fail. Happy to look at your tracker if you want."' },
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Send one follow-up that adds something useful, then keep working on other leads.',
-            outcome: 'He sends a one-page sketch of how Kmer could track deliveries, built over the weekend. The founder replies the next morning: "This is great. Sorry, mad week. Can we talk Monday?"',
+            outcome: 'He sends a one-page sketch of how Cascade could track deliveries, built over the weekend. The founder replies the next morning: "This is great. Sorry, mad week. Can we talk Monday?"',
             best: true,
           },
           {
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton waits for Kmer Logistics.',
+    scenario: 'Clinton waits for Cascade Logistics.',
     items: [
       {
         kind: 'mcq',
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         prompt: 'What should Clinton do while he waits?',
         options: [
           { text: 'Keep talking to other people on his map' },
-          { text: 'Stop everything until Kmer replies', why: 'Never put everything on one door.' },
+          { text: 'Stop everything until Cascade replies', why: 'Never put everything on one door.' },
           { text: 'Check email every 20 minutes', why: 'Exhausting, and changes nothing.' },
         ],
         answer: 0,
@@ -146,7 +146,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Think of one waiting situation in your life. Write a follow-up that adds something useful, rather than asking "any news?".',
   },
-  notes: 'Arjun (CastId arjun) replies late to l06\'s message. "Add value in the follow-up" is common careers advice. The founder (Mr Tamba, named extra) is not a CastId.',
+  notes: 'Arjun (CastId arjun) replies late to l06\'s message. "Add value in the follow-up" is common careers advice. The founder (Mr Tanner, named extra) is not a CastId.',
 };
 
 export default lesson;

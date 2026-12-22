@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Line breaks',
-  summary: 'Kofi wants the hook of Jollof Bounce on his page, four short lines. Four paragraphs look wrong, and one paragraph squashes it flat. The br tag breaks a line without starting a new paragraph.',
+  summary: 'Niko wants the hook of Jelly Bounce on his page, four short lines. Four paragraphs look wrong, and one paragraph squashes it flat. The br tag breaks a line without starting a new paragraph.',
   minutes: 11,
   outcomes: ['Break a line with br', 'Know when to use br and when to use p', 'Recognise an empty element with no closing tag'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Kofi wants the hook of Jollof Bounce on his page. Four lines that belong together, like a verse. He tries four p elements. What goes wrong?',
+          tey: 'Niko wants the hook of Jelly Bounce on his page. Four lines that belong together, like a verse. He tries four p elements. What goes wrong?',
           replies: ['Too much space?', 'No idea'],
         },
         {
@@ -34,14 +34,14 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'tryIt',
-      title: 'The hook of Jollof Bounce',
+      title: 'The hook of Jelly Bounce',
       caption: 'One paragraph, four lines. The br tags keep them together as one verse.',
-      code: '<h2>Jollof Bounce (the hook)</h2>\n<p>Pot on the fire,<br>\nmusic getting higher,<br>\nAccra on a Friday,<br>\neverybody bounce.</p>\n',
+      code: '<h2>Jelly Bounce (the hook)</h2>\n<p>Pot on the fire,<br>\nmusic getting higher,<br>\nDenver on a Friday,<br>\neverybody bounce.</p>\n',
       challenge: 'Delete one br and watch two lines join together.',
     },
   ],
   apply: {
-    scenario: 'Kofi puts lyrics and an address on his page.',
+    scenario: 'Niko puts lyrics and an address on his page.',
     items: [
       {
         kind: 'mcq',
@@ -101,7 +101,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'How many lines does this show?',
-        code: '<p>Osu<br>Accra<br>Ghana</p>',
+        code: '<p>Baker<br>Denver<br>Colorado</p>',
         language: 'html',
         options: [
           { text: 'One', why: 'Each br starts a new line.' },
@@ -112,9 +112,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Write the gig address as one paragraph on three lines: Sound Up Saturdays, Osu, Accra',
+        prompt: 'Write the gig address as one paragraph on three lines: Sound Up Saturdays, Baker, Denver',
         starter: '',
-        solution: '<p>Sound Up Saturdays<br>\nOsu<br>\nAccra</p>\n',
+        solution: '<p>Sound Up Saturdays<br>\nBaker<br>\nDenver</p>\n',
         hint: 'One p. A <br> after the first two lines.',
         checks: [
           { message: 'One paragraph', dom: { selector: 'p', count: 1 } },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: the first demo',
-  summary: 'Friday team demo. Clinton shows the "tap once" fix in 90 seconds. The support lead claps. Paul nods. Then Ngozi turns the stand-up into a quick quiz for the new starters. Reviews, learning fast, earning trust and early wins.',
+  summary: 'Friday team demo. Clinton shows the "tap once" fix in 90 seconds. The support lead claps. Paul nods. Then Naomi turns the stand-up into a quick quiz for the new starters. Reviews, learning fast, earning trust and early wins.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Read feedback as standards', 'Learn a workplace fast', 'Earn a senior colleague\'s trust and pick a good early win'],
@@ -19,7 +19,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checkpoint 2: Ngozi\'s quick quiz.',
+    scenario: 'Checkpoint 2: Naomi\'s quick quiz.',
     items: [
       {
         kind: 'mcq',
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best answer to Ngozi.',
+        prompt: 'Pick the best answer to Naomi.',
         from: 'ngozi',
         message: 'What makes a senior colleague willing to help you?',
         options: [
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Ngozi\'s praise.',
+        prompt: 'Complete Naomi\'s praise.',
         template: 'Small, [[1]], [[2]].',
         blanks: [['finished'], ['real']],
         distractors: ['flashy', 'huge', 'secret'],
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Show one small, finished piece of work to the people it helps this week. Keep it under 90 seconds.',
   },
-  notes: 'Checkpoint 2. Reviews l06–l09. Ngozi Bate (CastId ngozi) speaks.',
+  notes: 'Checkpoint 2. Reviews l06–l09. Naomi Bates (CastId naomi) speaks.',
 };
 
 export default lesson;

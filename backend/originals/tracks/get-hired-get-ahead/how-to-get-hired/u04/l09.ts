@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: '"Not yet"',
-  summary: 'Clinton\'s cousin asks how the Njangi Pay thing went. Clinton tries two different answers in his head. They\'re about the same facts, and they lead to two very different weeks.',
+  summary: 'Clinton\'s cousin asks how the Penny Pay thing went. Clinton tries two different answers in his head. They\'re about the same facts, and they lead to two very different weeks.',
   minutes: 11,
   outcomes: ['Describe a setback as a step, not an ending', 'Name what you\'ll change', 'Keep your story moving forward'],
   learn: [
@@ -66,7 +66,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'My cousin asks, "So did you get the Njangi Pay job?" What do I say?',
+        message: 'My cousin asks, "So did you get the Penny Pay job?" What do I say?',
         options: [
           { text: '"No, I\'m a failure."', why: 'Same facts, better story.' },
           { text: '"Yes." (it\'s a lie)', why: 'Never lie. Tell the "not yet" version.' },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'One small project this week', group: 0 },
           { text: 'No more applications ever', group: 1 },
-          { text: 'Checking back with Njangi Pay later', group: 0 },
+          { text: 'Checking back with Penny Pay later', group: 0 },
           { text: 'Deciding fintech isn\'t for him on day one', group: 1 },
         ],
       },

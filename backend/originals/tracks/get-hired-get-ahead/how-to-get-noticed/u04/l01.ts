@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"I am writing to apply"',
-  summary: 'Njangi Pay\'s form has a box: "Cover letter (optional, but we read them)." Clinton\'s first draft opens "I am writing to apply for the position of Graduate Developer as advertised on your website." Miracle sighs. She\'s read this letter a thousand times.',
+  summary: 'Penny Pay\'s form has a box: "Cover letter (optional, but we read them)." Clinton\'s first draft opens "I am writing to apply for the position of Graduate Developer as advertised on your website." Miracle sighs. She\'s read this letter a thousand times.',
   minutes: 12,
   outcomes: ['Explain why the default opening wastes the most-read line', 'Spot what makes a cover letter forgettable', 'Decide whether to send an "optional" cover letter'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'A thousand times',
       beats: [
-        { speaker: 'narrator', text: 'Monday. Five months to graduation. Njangi Pay\'s graduate applications open. Below the CV upload: "Cover letter (optional, but we read them)."' },
+        { speaker: 'narrator', text: 'Monday. Five months to graduation. Penny Pay\'s graduate applications open. Below the CV upload: "Cover letter (optional, but we read them)."' },
         { speaker: 'narrator', text: 'Clinton opens a blank page and types what everyone types: "Dear Sir/Madam, I am writing to apply for the position of Graduate Developer as advertised on your website. I am a hardworking and passionate final-year student..."' },
         { speaker: 'miracle', text: 'I\'ve read this letter a thousand times. Never by you. The first line tells me you\'re applying. I know. You\'re in the application form.' },
         { speaker: 'clinton', text: 'But it\'s optional. Maybe I just skip it?' },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the sentence that wastes the letter.',
-        lines: ['I built a tracker that ended my mum\'s njangi\'s monthly arguments.', 'Please find attached my CV, which lists my skills.', 'That\'s why Njangi Pay\'s mission matters to me.'],
+        lines: ['I built a tracker that ended my mum\'s savings club\'s monthly arguments.', 'Please find attached my CV, which lists my skills.', 'That\'s why Penny Pay\'s mission matters to me.'],
         bug: 1,
         explanation: 'They can see the CV. Use the space to say something new.',
       },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each habit to a better one.',
         pairs: [
           ['"I am writing to apply"', 'Open with your own story'],
-          ['"Dear Sir/Madam"', 'Use a name or "Dear Njangi Pay team"'],
+          ['"Dear Sir/Madam"', 'Use a name or "Dear Penny Pay team"'],
           ['"I am hardworking and passionate"', 'Show proof instead'],
         ],
       },
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which opening would Brenda keep reading?',
         options: [
           { text: '"To whom it may concern, I wish to apply..."', why: 'Formal and empty.' },
-          { text: '"Every month, my mum\'s savings group argued about who had paid. I built them a tracker. Njangi Pay is building that for 200,000 groups, and I want to help."' },
+          { text: '"Every month, my mum\'s savings group argued about who had paid. I built them a tracker. Penny Pay is building that for 200,000 groups, and I want to help."' },
           { text: '"I saw your advert and decided to apply."', why: 'True, but tells her nothing.' },
         ],
         answer: 1,
@@ -151,7 +151,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Search for "cover letter example" and read the first lines of five. How many start with "I am writing to apply"? That\'s what you\'re competing with.',
   },
-  notes: '"Optional, but we read them" is the fictional Njangi Pay\'s form wording. No statistic on how many recruiters read cover letters is claimed (published surveys vary widely and many are vendor-run). Ch4 replaces the cover-letter part of the old Acing Job Interviews plan.',
+  notes: '"Optional, but we read them" is the fictional Penny Pay\'s form wording. No statistic on how many recruiters read cover letters is claimed (published surveys vary widely and many are vendor-run). Ch4 replaces the cover-letter part of the old Acing Job Interviews plan.',
 };
 
 export default lesson;

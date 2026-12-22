@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Confident, not cocky',
-  summary: 'David\'s letter apologises in every paragraph. Clinton\'s first rewrite swings the other way: "I am exactly what Njangi Pay needs." Tey finds the tone in between: calm, warm, and backed by proof.',
+  summary: 'David\'s letter apologises in every paragraph. Clinton\'s first rewrite swings the other way: "I am exactly what Penny Pay needs." Tey finds the tone in between: calm, warm, and backed by proof.',
   minutes: 11,
   outcomes: ['Spot apologetic and arrogant language', 'Write in a calm, confident tone', 'Let proof do the boasting'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Two letters. David\'s: "Although I have little experience, I hope I might be considered..." Clinton\'s: "I am exactly what Njangi Pay needs and would be a huge asset from day one." Which one would you hire?',
+          tey: 'Two letters. David\'s: "Although I have little experience, I hope I might be considered..." Clinton\'s: "I am exactly what Penny Pay needs and would be a huge asset from day one." Which one would you hire?',
           replies: ['Neither?', 'Clinton\'s, it\'s confident'],
         },
         {
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is "I am exactly what Njangi Pay needs" a problem?',
+        prompt: 'Why is "I am exactly what Penny Pay needs" a problem?',
         options: [
           { text: 'It\'s too humble', why: 'The opposite: too big a claim.' },
           { text: 'He can\'t know that yet; it sounds arrogant and unproven' },

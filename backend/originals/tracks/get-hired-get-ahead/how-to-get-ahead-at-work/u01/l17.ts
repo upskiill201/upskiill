@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the thought that isn\'t a fact.',
-        lines: ['I don\'t know what backpressure means yet.', 'They hired the wrong person.', 'Ngozi praised my incident write-up.'],
+        lines: ['I don\'t know what backpressure means yet.', 'They hired the wrong person.', 'Naomi praised my incident write-up.'],
         bug: 1,
         explanation: 'A feeling, not a fact. The facts say otherwise.',
       },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'What evidence does Clinton have that he belongs?',
         options: [
-          { text: 'The tap-once fix, the incident write-up, Ngozi\'s praise' },
+          { text: 'The tap-once fix, the incident write-up, Naomi\'s praise' },
           { text: 'None at all', why: 'He has plenty of evidence.' },
           { text: 'Only his title', why: 'His work is the evidence.' },
         ],

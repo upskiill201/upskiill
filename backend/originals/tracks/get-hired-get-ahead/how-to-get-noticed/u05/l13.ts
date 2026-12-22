@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Post your work',
-  summary: 'Clinton has never posted on LinkedIn. "Isn\'t it just people bragging?" Tey shows him a way to share his Njangi Tracker that\'s useful, humble, and lands in front of people who hire.',
+  summary: 'Clinton has never posted on LinkedIn. "Isn\'t it just people bragging?" Tey shows him a way to share his Club Tracker that\'s useful, humble, and lands in front of people who hire.',
   minutes: 11,
   outcomes: ['Write a short post about something you built or learned', 'Share without bragging', 'Know what (and how often) to post'],
   learn: [
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         groups: ['Good', 'Not good'],
         items: [
           { text: 'A tracker I built, what I learned, and a question', group: 0 },
-          { text: '"I\'m the best developer in Buea. Hire me."', group: 1 },
+          { text: '"I\'m the best developer in Eugene. Hire me."', group: 1 },
           { text: 'Photos of the meet-up\'s 40th session, with thanks to speakers', group: 0 },
           { text: 'A screenshot showing members\' real names and debts', group: 1 },
           { text: 'A complaint about a lecturer', group: 1 },

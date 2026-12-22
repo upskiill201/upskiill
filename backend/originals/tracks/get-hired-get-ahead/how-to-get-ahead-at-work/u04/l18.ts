@@ -11,12 +11,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Tap each line of Clinton\'s plan',
-      text: 'Direction (2–3 years): help decide what we build for people like my mum\'s njangi and our drivers, probably in product.\nWhy: energy audit, Aïcha\'s feedback, my top value.\nSkills: user research; writing product specs.\nExperiences: Bafoussam workshop done; next, lead one small product decision.\nNext 3 months: two specs reviewed by Aïcha; talk to one engineer who moved into product.\nReview: first Saturday of every quarter.',
+      text: 'Direction (2–3 years): help decide what we build for people like my mum\'s savings club and our drivers, probably in product.\nWhy: energy audit, Aïcha\'s feedback, my top value.\nSkills: user research; writing product specs.\nExperiences: Bend workshop done; next, lead one small product decision.\nNext 3 months: two specs reviewed by Aïcha; talk to one engineer who moved into product.\nReview: first Saturday of every quarter.',
       hotspots: [
         { phrase: 'probably in product', note: '"Probably": honest uncertainty. The direction is clear; the exact title isn\'t fixed.' },
         { phrase: 'energy audit, Aïcha\'s feedback, my top value', note: 'The evidence behind the direction. Not a guess, not to impress.' },
         { phrase: 'user research; writing product specs', note: 'Two skills, not seventeen.' },
-        { phrase: 'Bafoussam workshop done', note: 'Progress recorded. A plan that shows what\'s already happened feels real.' },
+        { phrase: 'Bend workshop done', note: 'Progress recorded. A plan that shows what\'s already happened feels real.' },
         { phrase: 'first Saturday of every quarter', note: 'An if-then trigger to keep it alive.' },
       ],
     },

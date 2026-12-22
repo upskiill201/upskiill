@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Your first tag',
-  summary: 'Kofi forgets one tiny slash and his whole page turns into a heading. A tag has three parts, and the slash is the one that tells the browser where to stop.',
+  summary: 'Niko forgets one tiny slash and his whole page turns into a heading. A tag has three parts, and the slash is the one that tells the browser where to stop.',
   minutes: 11,
   outcomes: ['Name the three parts of a tag', 'Write an opening and closing tag', 'Spot a missing slash'],
   learn: [
     {
       kind: 'compare',
       title: 'One slash, two very different pages',
-      before: { label: 'Kofi\'s first try', text: '<h1>Mensah Beats<h1>\nBeats from Accra\n\nThe second <h1> has no slash, so the browser thinks the heading never ends. Everything after it turns into a giant heading.' },
-      after: { label: 'With the slash', text: '<h1>Mensah Beats</h1>\nBeats from Accra\n\nThe slash in </h1> says "the heading stops here". The next line is normal text again.' },
+      before: { label: 'Niko\'s first try', text: '<h1>Mendes Beats<h1>\nBeats from Denver\n\nThe second <h1> has no slash, so the browser thinks the heading never ends. Everything after it turns into a giant heading.' },
+      after: { label: 'With the slash', text: '<h1>Mendes Beats</h1>\nBeats from Denver\n\nThe slash in </h1> says "the heading stops here". The next line is normal text again.' },
       notes: [
         'An opening tag, like <h1>, says where something starts.',
         'A closing tag, like </h1>, has a slash and says where it ends.',
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Break it on purpose',
       caption: 'This page is correct. Delete the slash in </h1> and watch what happens to the second line. Then put it back.',
-      code: '<h1>Mensah Beats</h1>\nBeats from Accra\n',
+      code: '<h1>Mendes Beats</h1>\nBeats from Denver\n',
     },
     {
       kind: 'callout',
@@ -32,14 +32,14 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Miracle checks Kofi\'s tags.',
+    scenario: 'Miracle checks Niko\'s tags.',
     items: [
       {
         kind: 'matchPairs',
-        prompt: 'Match each part of <h1>Mensah Beats</h1>.',
+        prompt: 'Match each part of <h1>Mendes Beats</h1>.',
         pairs: [
           ['<h1>', 'Opening tag'],
-          ['Mensah Beats', 'Content'],
+          ['Mendes Beats', 'Content'],
           ['</h1>', 'Closing tag'],
         ],
       },
@@ -47,22 +47,22 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line that will turn the whole page into a heading.',
         language: 'html',
-        lines: ['<h1>Mensah Beats<h1>', 'Beats from Accra', 'Next gig: Saturday'],
+        lines: ['<h1>Mendes Beats<h1>', 'Beats from Denver', 'Next gig: Saturday'],
         bug: 0,
-        fix: '<h1>Mensah Beats</h1>',
+        fix: '<h1>Mendes Beats</h1>',
         explanation: 'The closing tag needs a slash: </h1>.',
       },
       {
         kind: 'writeCode',
-        prompt: 'Fix Kofi\'s page so only Mensah Beats is the heading',
-        starter: '<h1>Mensah Beats<h1>\nBeats from Accra\n',
-        solution: '<h1>Mensah Beats</h1>\nBeats from Accra\n',
+        prompt: 'Fix Niko\'s page so only Mendes Beats is the heading',
+        starter: '<h1>Mendes Beats<h1>\nBeats from Denver\n',
+        solution: '<h1>Mendes Beats</h1>\nBeats from Denver\n',
         hint: 'Add a slash to the second <h1>, so it becomes </h1>.',
         checks: [
           { message: 'Only one main heading', dom: { selector: 'h1', count: 1 } },
-          { message: 'The heading says Mensah Beats', dom: { selector: 'h1', text: 'Mensah Beats' } },
-          { message: 'Beats from Accra is not part of the heading', dom: { selector: 'h1', count: 1, text: 'Mensah Beats' } },
-          { message: 'The page still says Beats from Accra', outputIncludes: 'Beats from Accra' },
+          { message: 'The heading says Mendes Beats', dom: { selector: 'h1', text: 'Mendes Beats' } },
+          { message: 'Beats from Denver is not part of the heading', dom: { selector: 'h1', count: 1, text: 'Mendes Beats' } },
+          { message: 'The page still says Beats from Denver', outputIncludes: 'Beats from Denver' },
         ],
       },
       {
@@ -86,12 +86,12 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'How many lines are big headings on this page?',
-        code: '<h1>Mensah Beats</h1>\nBeats from Accra',
+        code: '<h1>Mendes Beats</h1>\nBeats from Denver',
         language: 'html',
         options: [
-          { text: 'One: Mensah Beats' },
-          { text: 'Two: both lines', why: 'The closing </h1> stops the heading, so Beats from Accra is normal text.' },
-          { text: 'None', why: 'h1 makes Mensah Beats a big main heading.' },
+          { text: 'One: Mendes Beats' },
+          { text: 'Two: both lines', why: 'The closing </h1> stops the heading, so Beats from Denver is normal text.' },
+          { text: 'None', why: 'h1 makes Mendes Beats a big main heading.' },
         ],
         answer: 0,
       },
@@ -123,12 +123,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make a main heading that says Mensah Beats, and under it the plain text 3 new beats',
+        prompt: 'Make a main heading that says Mendes Beats, and under it the plain text 3 new beats',
         starter: '',
-        solution: '<h1>Mensah Beats</h1>\n3 new beats\n',
+        solution: '<h1>Mendes Beats</h1>\n3 new beats\n',
         hint: 'One complete h1 element, with its closing tag. Then the plain text on the next line.',
         checks: [
-          { message: 'A main heading that says Mensah Beats', dom: { selector: 'h1', text: 'Mensah Beats' } },
+          { message: 'A main heading that says Mendes Beats', dom: { selector: 'h1', text: 'Mendes Beats' } },
           { message: 'The page says 3 new beats', outputIncludes: '3 new beats' },
           { message: '3 new beats is not inside the heading', dom: { selector: 'h1', count: 1 } },
         ],
@@ -136,14 +136,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'A single missing slash changed Kofi\'s whole page. Where else in life does one tiny detail change everything?',
+    prompt: 'A single missing slash changed Niko\'s whole page. Where else in life does one tiny detail change everything?',
     starters: ['One tiny detail that matters is...', 'It reminds me of...'],
   },
   deepen: {
     title: 'Try it now',
     summary: 'In the playground, make a heading, then break it by removing the slash. Get used to what a missing closing tag looks like, so you\'ll spot it fast.',
   },
-  notes: 'HTML Living Standard: elements have a start tag, contents and an end tag; the h1 end tag is required in practice for correct rendering here. A second <h1> start tag inside an open h1 is a parse error; browsers close the first h1 and start a new one, so "Beats from Accra" ends up inside the second h1 (it becomes heading-sized). The fix exercise checks count = 1 so the starter fails.',
+  notes: 'HTML Living Standard: elements have a start tag, contents and an end tag; the h1 end tag is required in practice for correct rendering here. A second <h1> start tag inside an open h1 is a parse error; browsers close the first h1 and start a new one, so "Beats from Denver" ends up inside the second h1 (it becomes heading-sized). The fix exercise checks count = 1 so the starter fails.',
 };
 
 export default lesson;

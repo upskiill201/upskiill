@@ -4,20 +4,20 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'What the no taught me',
-  summary: 'A week after the email, Miracle asks Clinton to write one short note to himself about the Njangi Pay process. Not about the result. About what he learned. Tap each line.',
+  summary: 'A week after the email, Miracle asks Clinton to write one short note to himself about the Penny Pay process. Not about the result. About what he learned. Tap each line.',
   minutes: 11,
   outcomes: ['Write a short review of a process, not just a result', 'Keep what worked', 'Choose what to change next time'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each line of Clinton\'s note',
-      text: 'Njangi Pay, what I learned.\nWorked: my opener, the STAR stories, the thank-you email, calling Brenda early when the bus broke.\nDidn\'t: my testing answers were thin.\nChanging: tests on every project from now; practise one technical question a week with Kofi.\nKeeping: several doors open. Kmer\'s offer exists because I didn\'t stop.\nNext: decide on Kmer by Friday; check Njangi Pay roles in two months.',
+      text: 'Penny Pay, what I learned.\nWorked: my opener, the STAR stories, the thank-you email, calling Brenda early when the bus broke.\nDidn\'t: my testing answers were thin.\nChanging: tests on every project from now; practise one technical question a week with Niko.\nKeeping: several doors open. Cascade\'s offer exists because I didn\'t stop.\nNext: decide on Cascade by Friday; check Penny Pay roles in two months.',
       hotspots: [
         { phrase: 'Worked: my opener, the STAR stories', note: 'Start with what worked. A no doesn\'t erase what you did well, and you\'ll want to repeat it.' },
         { phrase: 'Didn\'t: my testing answers were thin.', note: 'One specific thing, without drama. "Thin", not "terrible".' },
         { phrase: 'tests on every project from now', note: 'A change that\'s small and specific enough to actually happen.' },
-        { phrase: 'Kmer\'s offer exists because I didn\'t stop.', note: 'The evidence that momentum works. Worth writing down so he believes it next time.' },
-        { phrase: 'check Njangi Pay roles in two months', note: 'The open door, with a date. Without a date, it never happens.' },
+        { phrase: 'Cascade\'s offer exists because I didn\'t stop.', note: 'The evidence that momentum works. Worth writing down so he believes it next time.' },
+        { phrase: 'check Penny Pay roles in two months', note: 'The open door, with a date. Without a date, it never happens.' },
       ],
     },
     {
@@ -80,13 +80,13 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Changing', 'Tests on every project'],
           ['Keeping', 'Several doors open'],
-          ['Next', 'Decide on Kmer by Friday'],
+          ['Next', 'Decide on Cascade by Friday'],
         ],
       },
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Why add a date to "check Njangi Pay roles"?',
+        prompt: 'Why add a date to "check Penny Pay roles"?',
         options: [
           { text: 'Without a date, it never happens' },
           { text: 'To annoy them', why: 'It\'s for him, not them.' },

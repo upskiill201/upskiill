@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thursday',
       beats: [
-        { speaker: 'narrator', text: 'The statement of work comes back signed. The first invoice, £16,800, is approved for payment.' },
+        { speaker: 'narrator', text: 'The statement of work comes back signed. The first invoice, $16,800, is approved for payment.' },
         { speaker: 'joel', text: 'NOW can we start coding?' },
       ],
     },
@@ -28,8 +28,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A package of £30,000, costs of £20,000, extras costing £1,000. What do you keep, in pounds?',
-        answers: ['9000', '9,000', '£9,000'],
+        prompt: 'A package of $30,000, costs of $20,000, extras costing $1,000. What do you keep, in dollars?',
+        answers: ['9000', '9,000', '$9,000'],
         placeholder: 'A number',
       },
       {
@@ -96,8 +96,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What was the first invoice, in pounds?',
-        answers: ['16800', '16,800', '£16,800'],
+        prompt: 'What was the first invoice, in dollars?',
+        answers: ['16800', '16,800', '$16,800'],
         placeholder: 'A number',
       },
       {

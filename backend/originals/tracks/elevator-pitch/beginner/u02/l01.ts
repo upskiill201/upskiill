@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Ada\'s better answer.',
         template: 'I make money [[1]] simple enough that people actually [[2]] them. I built one for my office\'s [[3]] group.',
-        blanks: [['apps'], ['use'], ['savings', 'ajo']],
+        blanks: [['apps'], ['use'], ['savings', 'club']],
         distractors: ['just', 'boring'],
       },
       {

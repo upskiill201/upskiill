@@ -22,18 +22,18 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A page built on myths',
       caption: 'Clinton built this. It has a vague link, a picture with no alt, and autoplay. Fix all three.',
-      code: '<p>Beats <a href="https://instagram.com/mensahbeats">here</a></p>\n<img src="cover-1.png" width="150" height="150">\n<audio controls autoplay src="beat-1.mp3"></audio>\n',
+      code: '<p>Beats <a href="https://instagram.com/mendesbeats">here</a></p>\n<img src="cover-1.png" width="150" height="150">\n<audio controls autoplay src="beat-1.mp3"></audio>\n',
       challenge: 'Make the link say Hear my beats on Instagram, add an alt, and remove autoplay.',
     },
   ],
   apply: {
-    scenario: 'Kofi busts Clinton\'s myths.',
+    scenario: 'Niko busts Clinton\'s myths.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Fix Clinton\'s page: give the link clear text (Hear my beats on Instagram), give the picture alt text, and remove autoplay',
-        starter: '<p>Beats <a href="https://instagram.com/mensahbeats">here</a></p>\n<img src="cover-1.png" width="150" height="150">\n<audio controls autoplay src="beat-1.mp3"></audio>\n',
-        solution: '<p><a href="https://instagram.com/mensahbeats">Hear my beats on Instagram</a></p>\n<img src="cover-1.png" alt="Album cover for Sunrise in Osu" width="150" height="150">\n<audio controls src="beat-1.mp3"></audio>\n',
+        starter: '<p>Beats <a href="https://instagram.com/mendesbeats">here</a></p>\n<img src="cover-1.png" width="150" height="150">\n<audio controls autoplay src="beat-1.mp3"></audio>\n',
+        solution: '<p><a href="https://instagram.com/mendesbeats">Hear my beats on Instagram</a></p>\n<img src="cover-1.png" alt="Album cover for Sunrise in Rio" width="150" height="150">\n<audio controls src="beat-1.mp3"></audio>\n',
         hint: 'Three fixes: the link text, an alt on the img, and delete autoplay.',
         checks: [
           { message: 'The link says where it goes', dom: { selector: 'a', text: 'Hear my beats on Instagram' } },
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi\'s cover file is huge (5,000 pixels wide). He sets width="200". What happens?',
+        prompt: 'Niko\'s cover file is huge (5,000 pixels wide). He sets width="200". What happens?',
         options: [
           { text: 'It shows small, but visitors still download the huge file' },
           { text: 'The file shrinks automatically', why: 'width changes the display size, not the file. Resize the file itself.' },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         from: 'clinton',
         message: 'Alt text is only for blind people, so it doesn\'t matter for your fans.',
         options: [
-          { text: 'True, I\'ll skip it.', why: 'Some of Kofi\'s fans use screen readers. And alt shows for everyone when a picture fails to load.' },
+          { text: 'True, I\'ll skip it.', why: 'Some of Niko\'s fans use screen readers. And alt shows for everyone when a picture fails to load.' },
           { text: 'Some fans use screen readers. And when the network is slow, everyone sees the alt.' },
           { text: 'Alt text is only for search engines.', why: 'It helps search engines too, but people come first.' },
         ],
@@ -80,9 +80,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line built on a myth.',
         language: 'html',
-        lines: ['<a href="gigs.html">See all my gigs</a>', '<img src="wave.png" alt="">', '<a href="https://instagram.com/mensahbeats" target="_blank">Instagram</a>'],
+        lines: ['<a href="gigs.html">See all my gigs</a>', '<img src="wave.png" alt="">', '<a href="https://instagram.com/mendesbeats" target="_blank">Instagram</a>'],
         bug: 2,
-        fix: '<a href="https://instagram.com/mensahbeats">Mensah Beats on Instagram</a>',
+        fix: '<a href="https://instagram.com/mendesbeats">Mendes Beats on Instagram</a>',
         explanation: 'A surprise new tab with vague text. Same tab and clear text are kinder.',
       },
       {
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the linked cover.',
         language: 'html',
-        template: '<[[1]] href="https://instagram.com/mensahbeats"><img src="cover-2.png" alt="Jollof Bounce on Instagram"></[[2]]>',
+        template: '<[[1]] href="https://instagram.com/mendesbeats"><img src="cover-2.png" alt="Jelly Bounce on Instagram"></[[2]]>',
         blanks: [['a'], ['a']],
         distractors: ['img', 'link', 'figure'],
       },
@@ -123,9 +123,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'A decorative wave picture (wave.png) and a cover link: show wave.png with an empty alt, then cover-3.png inside a link to https://instagram.com/mensahbeats with alt Night Bus to Kumasi on Instagram',
+        prompt: 'A decorative wave picture (wave.png) and a cover link: show wave.png with an empty alt, then cover-3.png inside a link to https://instagram.com/mendesbeats with alt Night Bus to Boulder on Instagram',
         starter: '',
-        solution: '<img src="wave.png" alt="">\n<a href="https://instagram.com/mensahbeats"><img src="cover-3.png" alt="Night Bus to Kumasi on Instagram" width="150" height="150"></a>\n',
+        solution: '<img src="wave.png" alt="">\n<a href="https://instagram.com/mendesbeats"><img src="cover-3.png" alt="Night Bus to Boulder on Instagram" width="150" height="150"></a>\n',
         hint: 'One img with alt="", then an a wrapping the cover img.',
         checks: [
           { message: 'The wave has an empty alt', dom: { selector: 'img[src="wave.png"][alt=""]', count: 1 } },

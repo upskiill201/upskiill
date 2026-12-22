@@ -22,15 +22,15 @@ import l20 from './l20';
 
 /**
  * Chapter 3 — Links, pictures and sound. The organiser asks "Where's your
- * Instagram? Can I hear anything?" Kofi adds links, his photo and covers, and
- * beats you can press play on: Mensah Beats v0.3. Outline:
+ * Instagram? Can I hear anything?" Niko adds links, his photo and covers, and
+ * beats you can press play on: Mendes Beats v0.3. Outline:
  * docs/originals/html-css-beginner-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u03',
   title: 'Links, pictures and sound',
   marker: '10 weeks to uni',
-  story: 'The organiser opens Kofi\'s page and asks: "Where\'s your Instagram? Can I hear anything?"',
+  story: 'The organiser opens Niko\'s page and asks: "Where\'s your Instagram? Can I hear anything?"',
   goal: 'Add links, pictures with good alt text, and playable sound, so a page connects and comes alive.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

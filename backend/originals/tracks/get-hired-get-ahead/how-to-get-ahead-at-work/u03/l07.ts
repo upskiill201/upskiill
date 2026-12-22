@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'From "not yet" to "by when"',
-  summary: 'Ngozi says, "Let\'s revisit it in a few months." Clinton nods. Later, Tey asks him a question he can\'t answer: "Revisit it when, exactly? And against what?"',
+  summary: 'Naomi says, "Let\'s revisit it in a few months." Clinton nods. Later, Tey asks him a question he can\'t answer: "Revisit it when, exactly? And against what?"',
   minutes: 11,
   outcomes: ['Agree a date to revisit a promotion', 'Agree what success looks like', 'Write it down together'],
   learn: [
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
           replies: ['A date', 'I don\'t know'],
         },
         {
-          tey: 'Three things: a date, the specific things she needs to see, and how you\'ll check progress. For example: "Let\'s review on 1 March. By then: I\'ve led the retry-service project with Kemi and written its design doc. We\'ll check in monthly."',
+          tey: 'Three things: a date, the specific things she needs to see, and how you\'ll check progress. For example: "Let\'s review on 1 March. By then: I\'ve led the retry-service project with Kira and written its design doc. We\'ll check in monthly."',
           replies: ['Won\'t that feel pushy?'],
         },
         {
@@ -59,14 +59,14 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Review on 1 March', group: 0 },
           { text: 'Some time later', group: 1 },
-          { text: 'Lead the retry-service project with Kemi', group: 0 },
+          { text: 'Lead the retry-service project with Kira', group: 0 },
           { text: 'Do more stuff', group: 1 },
           { text: 'Monthly check-ins', group: 0 },
         ],
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick Clinton\'s best line to Ngozi.',
+        prompt: 'Pick Clinton\'s best line to Naomi.',
         from: 'clinton',
         message: 'How do I ask for a clear plan without sounding pushy?',
         options: [
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Why might Ngozi not promise a promotion?',
+        prompt: 'Why might Naomi not promise a promotion?',
         options: [
           { text: 'Budgets and promotion cycles may not be in her control' },
           { text: 'She doesn\'t like him', why: 'It\'s about budgets and cycles.' },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How often will Clinton and Ngozi check progress? (one word)',
+        prompt: 'How often will Clinton and Naomi check progress? (one word)',
         answers: ['monthly'],
         placeholder: 'One word',
       },

@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Present, past, future',
-  summary: 'Clinton\'s first answer started in Bamenda and ended in football. Miracle gives him a three-part shape: present, past, future. His second answer takes 55 seconds, and David forgets to be serious.',
+  summary: 'Clinton\'s first answer started in Medford and ended in football. Miracle gives him a three-part shape: present, past, future. His second answer takes 55 seconds, and David forgets to be serious.',
   minutes: 11,
   outcomes: ['Answer "Tell me about yourself" in three parts', 'Keep it to about a minute', 'End on why this job'],
   learn: [
     {
       kind: 'compare',
       title: 'Two answers',
-      before: { label: 'The life story', text: '"Well, I was born in Bamenda, then we moved to Buea, I like football, I\'m doing Computer Science, which I chose because I like computers, and I\'m a hard worker and a team player..."\n\nFour minutes. Chronological. Nothing proves anything, and the job isn\'t mentioned once.' },
-      after: { label: 'Present, past, future', text: '"Right now I\'m a final-year Computer Science student, and part-time at Kmer Logistics I\'m building offline delivery confirmations: eleven drivers use them.\nBefore that, I built a savings tracker for my mum\'s njangi that 60 people now use, and I run a 40-person tech meet-up.\nNext, I want to build payment tools people rely on every day, which is why I\'m so excited about this role at Njangi Pay."\n\n55 seconds. Proof in every part. Ends on the job.' },
+      before: { label: 'The life story', text: '"Well, I was born in Medford, then we moved to Eugene, I like football, I\'m doing Computer Science, which I chose because I like computers, and I\'m a hard worker and a team player..."\n\nFour minutes. Chronological. Nothing proves anything, and the job isn\'t mentioned once.' },
+      after: { label: 'Present, past, future', text: '"Right now I\'m a final-year Computer Science student, and part-time at Cascade Logistics I\'m building offline delivery confirmations: eleven drivers use them.\nBefore that, I built a savings tracker for my mum\'s savings club that 60 people now use, and I run a 40-person tech meet-up.\nNext, I want to build payment tools people rely on every day, which is why I\'m so excited about this role at Penny Pay."\n\n55 seconds. Proof in every part. Ends on the job.' },
       notes: [
         'Present: what you do now, with one piece of proof.',
         'Past: one or two things that led here, with results.',
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What was the biggest problem with the first answer?',
         options: [
-          { text: 'It mentioned Bamenda', why: 'Bamenda\'s fine. It lacked proof and relevance.' },
+          { text: 'It mentioned Medford', why: 'Medford\'s fine. It lacked proof and relevance.' },
           { text: 'No proof, and it never mentioned the job' },
           { text: 'It was too short', why: 'It was four minutes.' },
         ],
@@ -48,7 +48,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which part is this line?',
         groups: ['Present', 'Past'],
         items: [
-          { text: 'Part-time at Kmer, building offline confirmations', group: 0 },
+          { text: 'Part-time at Cascade, building offline confirmations', group: 0 },
           { text: 'Built a savings tracker 60 people use', group: 1 },
           { text: 'A final-year CS student', group: 0 },
           { text: 'Started a 40-person meet-up in first year', group: 1 },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that should be cut.',
-        lines: ['Right now I\'m building offline confirmations at Kmer.', 'I\'m a hard worker and a team player and a fast learner.', 'Next, I want to build payment tools people rely on.'],
+        lines: ['Right now I\'m building offline confirmations at Cascade.', 'I\'m a hard worker and a team player and a fast learner.', 'Next, I want to build payment tools people rely on.'],
         bug: 1,
         explanation: 'Adjectives with no proof. His stories already show it.',
       },
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Eleven drivers use it', group: 0 },
           { text: 'My favourite football team', group: 1 },
-          { text: 'Why Njangi Pay', group: 0 },
+          { text: 'Why Penny Pay', group: 0 },
           { text: 'I\'m a perfectionist', group: 1 },
         ],
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"Where do I click?"',
-  summary: 'The organiser opens Mensah Beats on her phone and sends two questions: "Where\'s your Instagram? Can I hear anything?" The page has words and nothing else. Time for the tag that made the web a web: the link.',
+  summary: 'The organiser opens Mendes Beats on her phone and sends two questions: "Where\'s your Instagram? Can I hear anything?" The page has words and nothing else. Time for the tag that made the web a web: the link.',
   minutes: 12,
   outcomes: ['Make a link with a and href', 'Explain what the href holds', 'Turn plain text into a link'],
   learn: [
@@ -12,15 +12,15 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Two questions',
       beats: [
-        { speaker: 'narrator', text: 'Monday. Ten weeks to uni. The organiser of Sound Up Saturdays has opened Kofi\'s page. A message arrives.' },
+        { speaker: 'narrator', text: 'Monday. Ten weeks to uni. The organiser of Sound Up Saturdays has opened Niko\'s page. A message arrives.' },
         { speaker: 'narrator', text: '"Nice page! Two things. Where\'s your Instagram? I want to tag you on the flyer. And can I hear anything? I need to know what you sound like."' },
-        { speaker: 'kofi', text: 'My Instagram is right there! It says "instagram.com/mensahbeats".' },
+        { speaker: 'kofi', text: 'My Instagram is right there! It says "instagram.com/mendesbeats".' },
         { speaker: 'miracle', text: 'It says it. Can she tap it?' },
-        { speaker: 'narrator', text: 'Kofi taps it on his own phone. Nothing happens. It\'s just text.' },
+        { speaker: 'narrator', text: 'Niko taps it on his own phone. Nothing happens. It\'s just text.' },
         { speaker: 'tey', text: 'Remember the H in HTML? HyperText: text with links. Berners-Lee\'s whole idea was pages you can jump between. A page with no links is a dead end. Let\'s fix that.' },
       ],
       choice: {
-        prompt: 'What should Kofi do first?',
+        prompt: 'What should Niko do first?',
         options: [
           {
             text: 'Turn his Instagram address into a real link she can tap.',
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Your first link',
       caption: 'a means "anchor", the link. href holds where it goes. The words between the tags are what people tap. Tap it in the page: the preview tells you where it would go.',
-      code: '<p>Follow me: <a href="https://instagram.com/mensahbeats">Mensah Beats on Instagram</a></p>\n',
-      challenge: 'Change the link text to Follow Mensah Beats.',
+      code: '<p>Follow me: <a href="https://instagram.com/mendesbeats">Mendes Beats on Instagram</a></p>\n',
+      challenge: 'Change the link text to Follow Mendes Beats.',
     },
     {
       kind: 'callout',
@@ -52,11 +52,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s first links.',
+    scenario: 'Niko\'s first links.',
     items: [
       {
         kind: 'matchPairs',
-        prompt: 'Match each part of <a href="https://instagram.com/mensahbeats">My Instagram</a>.',
+        prompt: 'Match each part of <a href="https://instagram.com/mendesbeats">My Instagram</a>.',
         pairs: [
           ['a', 'The link (anchor) tag'],
           ['href', 'The attribute that holds the address'],
@@ -65,12 +65,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Turn the Instagram line into a link to https://instagram.com/mensahbeats, with the text My Instagram',
+        prompt: 'Turn the Instagram line into a link to https://instagram.com/mendesbeats, with the text My Instagram',
         starter: '<p>My Instagram</p>\n',
-        solution: '<p><a href="https://instagram.com/mensahbeats">My Instagram</a></p>\n',
-        hint: 'Wrap My Instagram in <a href="https://instagram.com/mensahbeats"> and </a>.',
+        solution: '<p><a href="https://instagram.com/mendesbeats">My Instagram</a></p>\n',
+        hint: 'Wrap My Instagram in <a href="https://instagram.com/mendesbeats"> and </a>.',
         checks: [
-          { message: 'A link to Kofi\'s Instagram', dom: { selector: 'a[href*="instagram.com/mensahbeats"]', count: 1 } },
+          { message: 'A link to Niko\'s Instagram', dom: { selector: 'a[href*="instagram.com/mendesbeats"]', count: 1 } },
           { message: 'The link says My Instagram', dom: { selector: 'a', text: 'My Instagram' } },
         ],
       },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What can the visitor tap?',
-        code: '<p>Follow <a href="https://tiktok.com/@mensahbeats">me on TikTok</a> today</p>',
+        code: '<p>Follow <a href="https://tiktok.com/@mendesbeats">me on TikTok</a> today</p>',
         language: 'html',
         options: [
           { text: 'The whole sentence', why: 'Only the words inside the a are the link.' },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'It\'s a link. Tap it and it takes you to my Instagram.' },
           { text: 'It\'s a spelling mistake.', why: 'Browsers show links blue and underlined by default, so people know they can tap them.' },
-          { text: 'I coloured it blue for fun.', why: 'Kofi didn\'t: browsers style links that way so they stand out.' },
+          { text: 'I coloured it blue for fun.', why: 'Niko didn\'t: browsers style links that way so they stand out.' },
         ],
         answer: 0,
       },
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the link.',
         language: 'html',
-        template: '<a [[1]]="https://instagram.com/mensahbeats">My Instagram</[[2]]>',
+        template: '<a [[1]]="https://instagram.com/mendesbeats">My Instagram</[[2]]>',
         blanks: [['href'], ['a']],
         distractors: ['src', 'link', 'url'],
       },
@@ -128,9 +128,9 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the broken link.',
         language: 'html',
-        lines: ['<a href="https://instagram.com/mensahbeats">Instagram</a>', '<a link="https://tiktok.com/@mensahbeats">TikTok</a>', '<a href="https://teyro.app">Teyro</a>'],
+        lines: ['<a href="https://instagram.com/mendesbeats">Instagram</a>', '<a link="https://tiktok.com/@mendesbeats">TikTok</a>', '<a href="https://teyro.app">Teyro</a>'],
         bug: 1,
-        fix: '<a href="https://tiktok.com/@mensahbeats">TikTok</a>',
+        fix: '<a href="https://tiktok.com/@mendesbeats">TikTok</a>',
         explanation: 'The address goes in href, not "link". Without href, it isn\'t a link at all.',
       },
       {
@@ -141,9 +141,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add a Find me section: an h2 Find me, then a paragraph with a link to https://tiktok.com/@mensahbeats that says TikTok',
+        prompt: 'Add a Find me section: an h2 Find me, then a paragraph with a link to https://tiktok.com/@mendesbeats that says TikTok',
         starter: '',
-        solution: '<h2>Find me</h2>\n<p><a href="https://tiktok.com/@mensahbeats">TikTok</a></p>\n',
+        solution: '<h2>Find me</h2>\n<p><a href="https://tiktok.com/@mendesbeats">TikTok</a></p>\n',
         hint: 'h2, then <p><a href="...">TikTok</a></p>.',
         checks: [
           { message: 'A heading Find me', dom: { selector: 'h2', text: 'Find me' } },
@@ -160,7 +160,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Count the links on the first screen of any news site. Then imagine it with none. That\'s the difference a tags make.',
   },
-  notes: 'HTML Living Standard §4.5.1 a (with href = hyperlink). "a" = anchor, from early HTML. instagram.com/mensahbeats and tiktok.com/@mensahbeats are fictional handles for Kofi\'s fictional act. The preview catches link taps (components/code/HtmlPad.tsx catchLinks) and says where they would go.',
+  notes: 'HTML Living Standard §4.5.1 a (with href = hyperlink). "a" = anchor, from early HTML. instagram.com/mendesbeats and tiktok.com/@mendesbeats are fictional handles for Niko\'s fictional act. The preview catches link taps (components/code/HtmlPad.tsx catchLinks) and says where they would go.',
 };
 
 export default lesson;

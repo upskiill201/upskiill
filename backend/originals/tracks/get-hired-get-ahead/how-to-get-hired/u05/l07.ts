@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
           replies: ['How much should I ask for?'],
         },
         {
-          tey: 'Something your research supports, with a reason. Clinton\'s target, 330,000, is inside his range and tied to his proof: offline sync experience their team needs. Not double. Not a number that "felt right".',
+          tey: 'Something your research supports, with a reason. Clinton\'s target, $3,300, is inside his range and tied to his proof: offline sync experience their team needs. Not double. Not a number that "felt right".',
         },
       ],
     },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that turns an ask into a risk.',
-        lines: ['Thank you, I\'m excited about the role.', 'Pay me 500,000 or I walk.', 'Would an earlier review be possible?'],
+        lines: ['Thank you, I\'m excited about the role.', 'Pay me $5,000 or I walk.', 'Would an earlier review be possible?'],
         bug: 1,
         explanation: 'An ultimatum, far outside his research.',
       },
@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each ask to its reason.',
         pairs: [
-          ['330,000', 'Inside his range, plus offline sync experience'],
+          ['$3,300', 'Inside his range, plus offline sync experience'],
           ['Review after probation', 'Show his value sooner'],
           ['Training budget', 'Learn their payments stack faster'],
         ],

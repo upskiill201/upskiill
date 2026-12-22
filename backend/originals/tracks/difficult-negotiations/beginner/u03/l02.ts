@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Yes or no vs yes-if',
       before: {
         label: 'Yes or no',
-        text: '"Yes, we\'ll do all 14." (Team burns out, date slips.)\nor\n"No, the scope is agreed." (Ms Okafor-Lane feels blocked.)\nBoth answers treat the request as all or nothing.',
+        text: '"Yes, we\'ll do all 14." (Team burns out, date slips.)\nor\n"No, the scope is agreed." (Ms Osborne-Lane feels blocked.)\nBoth answers treat the request as all or nothing.',
       },
       after: {
         label: 'Yes, if...',
-        text: '"Yes, we can build all 14, if we either add six weeks and £12,000, or launch with the four that matter most for spring and do the other ten in phase two."\nShe gets a real choice. The team gets paid for real work. The date is protected.',
+        text: '"Yes, we can build all 14, if we either add six weeks and $12,000, or launch with the four that matter most for spring and do the other ten in phase two."\nShe gets a real choice. The team gets paid for real work. The date is protected.',
       },
       notes: [
         '"Yes, if" says yes to the goal and names the condition: more time, more money, or less scope.',
@@ -44,7 +44,7 @@ const lesson: OriginalLesson = {
         groups: ['Plain yes or no', 'Yes-if'],
         items: [
           { text: '"Sure, all 14!"', group: 0 },
-          { text: '"Yes, if we add six weeks and £12,000."', group: 1 },
+          { text: '"Yes, if we add six weeks and $12,000."', group: 1 },
           { text: '"No, the scope\'s agreed."', group: 0 },
           { text: '"Yes, if four go in now and ten in phase two."', group: 1 },
         ],
@@ -61,15 +61,15 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Six extra weeks at £2,000 a week. How much does that add, in pounds?',
-        answers: ['12000', '12,000', '£12,000'],
+        prompt: 'Six extra weeks at $2,000 a week. How much does that add, in dollars?',
+        answers: ['12000', '12,000', '$12,000'],
         placeholder: 'A number',
       },
       {
         kind: 'matchPairs',
         prompt: 'Match the request to a good "yes, if".',
         pairs: [
-          ['All 14 features', 'Yes, if six weeks and £12,000 more'],
+          ['All 14 features', 'Yes, if six weeks and $12,000 more'],
           ['Launch on time', 'Yes, if four now, ten in phase two'],
           ['Weekend work', 'Yes, if it\'s paid as extra time'],
         ],
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         prompt: 'Which line spoils Arjun\'s yes-if reply?',
         lines: [
           'Yes, we can build all 14.',
-          'If we add six weeks and £12,000,',
+          'If we add six weeks and $12,000,',
           'or launch with four now and ten in phase two.',
           'Or, honestly, we\'ll just do them all anyway.',
         ],
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Conditional yes',
     summary: 'Linking a yes to a condition is a core negotiation skill: it turns every concession into a trade. In project work it\'s how scope, time and budget stay in balance.',
   },
-  notes: 'Fictional: 14 features = ~6 extra weeks at £2,000/week = £12,000; or 4 in phase one and 10 in phase two. Conditional concessions: standard negotiation teaching (if-then linking).',
+  notes: 'Fictional: 14 features = ~6 extra weeks at $2,000/week = $12,000; or 4 in phase one and 10 in phase two. Conditional concessions: standard negotiation teaching (if-then linking).',
 };
 
 export default lesson;

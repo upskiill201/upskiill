@@ -11,8 +11,8 @@ const lesson: OriginalLesson = {
     {
       kind: 'compare',
       title: 'Two headlines',
-      before: { label: 'Stuck in the past', text: '"Developer at Njangi Pay | JavaScript | Built a savings tracker for my mum\'s njangi"\n\nTrue, but it only tells the developer story. Nothing hints at product.' },
-      after: { label: 'Pointing forward, honestly', text: '"Developer at Njangi Pay | Offline payments for drivers on basic phones | User research and product specs for low-connectivity users"\n\nStill true. Still his current title. But it now shows the bridge: the work that points towards product.' },
+      before: { label: 'Stuck in the past', text: '"Developer at Penny Pay | JavaScript | Built a savings tracker for my mum\'s savings club"\n\nTrue, but it only tells the developer story. Nothing hints at product.' },
+      after: { label: 'Pointing forward, honestly', text: '"Developer at Penny Pay | Offline payments for drivers on basic phones | User research and product specs for low-connectivity users"\n\nStill true. Still his current title. But it now shows the bridge: the work that points towards product.' },
       notes: [
         'Keep your real title. Never claim one you don\'t have.',
         'Add the skills and work that point to your new direction.',
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
         groups: ['Honest', 'Overclaiming'],
         items: [
           { text: 'User research for low-connectivity users', group: 0 },
-          { text: 'Product Manager at Njangi Pay (not yet)', group: 1 },
-          { text: 'Developer at Njangi Pay', group: 0 },
+          { text: 'Product Manager at Penny Pay (not yet)', group: 1 },
+          { text: 'Developer at Penny Pay', group: 0 },
           { text: 'Head of Product (he isn\'t)', group: 1 },
           { text: 'Product specs for offline features', group: 0 },
         ],
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the overclaim.',
-        lines: ['Developer at Njangi Pay.', 'Senior Product Leader.', 'User research for drivers.'],
+        lines: ['Developer at Penny Pay.', 'Senior Product Leader.', 'User research for drivers.'],
         bug: 1,
         explanation: 'He isn\'t one. Never claim a title you don\'t have.',
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each headline part to its purpose.',
         pairs: [
-          ['Developer at Njangi Pay', 'His honest current title'],
+          ['Developer at Penny Pay', 'His honest current title'],
           ['Offline payments for drivers', 'His core work'],
           ['User research and specs', 'Points towards product'],
         ],

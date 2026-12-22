@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Whose idea was it?',
-  summary: 'At the team meeting, Nadia presents "her" idea: a text-message fallback for drivers with very old phones. It\'s the idea Clinton explained to her at lunch on Tuesday. Mr Tamba loves it. Clinton\'s face goes hot.',
+  summary: 'At the team meeting, Nadia presents "her" idea: a text-message fallback for drivers with very old phones. It\'s the idea Clinton explained to her at lunch on Tuesday. Mr Tanner loves it. Clinton\'s face goes hot.',
   minutes: 11,
   outcomes: ['Handle someone taking credit calmly', 'Make your work visible without drama', 'Choose a private conversation over a public fight'],
   learn: [
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'The team meeting',
       beats: [
         { speaker: 'narrator', text: 'Thursday team meeting. Nadia stands up. "For drivers with very old phones, we could fall back to a text message. They just text the delivery code."' },
-        { speaker: 'narrator', text: 'Mr Tamba: "Brilliant. Nadia, take that on." Clinton explained exactly this to Nadia at lunch on Tuesday.' },
+        { speaker: 'narrator', text: 'Mr Tanner: "Brilliant. Nadia, take that on." Clinton explained exactly this to Nadia at lunch on Tuesday.' },
         { speaker: 'clinton', text: '(to himself) Do I stand up right now and say it was mine?' },
         { speaker: 'tey', text: 'Feeling angry is normal. A public fight usually makes both people look bad. Getting the facts straight, privately and calmly, usually works better.' },
       ],
@@ -22,12 +22,12 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Talk to Nadia privately, then make sure his written update shows his work.',
-            outcome: 'Nadia goes red: "I thought it was a group idea, sorry." She tells Mr Tamba they\'ll build it together. Clinton\'s Friday update already describes the old-phone risk he flagged in week two.',
+            outcome: 'Nadia goes red: "I thought it was a group idea, sorry." She tells Mr Tanner they\'ll build it together. Clinton\'s Friday update already describes the old-phone risk he flagged in week two.',
             best: true,
           },
           {
             text: 'Stand up in the meeting: "That was MY idea!"',
-            outcome: 'The room goes silent. Mr Tamba remembers the scene, not the idea.',
+            outcome: 'The room goes silent. Mr Tanner remembers the scene, not the idea.',
           },
           {
             text: 'Say nothing ever, and quietly resent her.',
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"You stole my idea, thief."', why: 'Accusations start a fight. State the facts calmly.' },
           { text: 'Nothing, ever.', why: 'Silence breeds resentment.' },
-          { text: '"Can I check something? The text fallback was the idea I shared on Tuesday. Could we tell Mr Tamba we\'ll build it together?"' },
+          { text: '"Can I check something? The text fallback was the idea I shared on Tuesday. Could we tell Mr Tanner we\'ll build it together?"' },
         ],
         answer: 2,
       },

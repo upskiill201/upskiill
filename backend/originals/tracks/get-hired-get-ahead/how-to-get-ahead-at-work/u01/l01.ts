@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 3 · Chapter 1 · Lesson 1 — free. Opens How to Get Ahead at Work: day one at Njangi Pay. Story choice. */
+/** Level 3 · Chapter 1 · Lesson 1 — free. Opens How to Get Ahead at Work: day one at Penny Pay. Story choice. */
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Day one',
-  summary: 'Clinton\'s first day at Njangi Pay. A laptop, a badge, a desk next to Paul Tabi, the senior developer who knows everything. Paul says four words all morning: "The docs are there." How should Clinton spend his first week?',
+  summary: 'Clinton\'s first day at Penny Pay. A laptop, a badge, a desk next to Paul Tate, the senior developer who knows everything. Paul says four words all morning: "The docs are there." How should Clinton spend his first week?',
   minutes: 11,
   outcomes: ['Explain why the first weeks of a job matter so much', 'Choose a smart first-week approach', 'Ask your manager what success looks like'],
   learn: [
@@ -12,18 +12,18 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday, 8:45am',
       beats: [
-        { speaker: 'narrator', text: 'Week one. Njangi Pay\'s fourth floor, Douala. Clinton has a laptop, a badge with a slightly terrible photo, and a desk next to Paul Tabi.' },
+        { speaker: 'narrator', text: 'Week one. Penny Pay\'s fourth floor, Portland. Clinton has a laptop, a badge with a slightly terrible photo, and a desk next to Paul Tate.' },
         { speaker: 'clinton', text: 'Morning, Paul! I\'m Clinton, the new graduate on the offline team. Where should I start?' },
         { speaker: 'paul', text: 'The docs are there.' },
-        { speaker: 'narrator', text: 'Paul puts his headphones back on. At 10am, Ngozi Bate stops by: "Settling in? Let\'s have a proper chat on Thursday."' },
+        { speaker: 'narrator', text: 'Paul puts his headphones back on. At 10am, Naomi Bates stops by: "Settling in? Let\'s have a proper chat on Thursday."' },
         { speaker: 'tey', text: 'The first weeks in a new job shape how people see you for a long time. The aim isn\'t to impress everyone by Friday. It\'s to learn fast and understand what "good" looks like here.' },
       ],
       choice: {
         prompt: 'How should Clinton spend week one?',
         options: [
           {
-            text: 'Read the docs, take notes, and use Thursday to ask Ngozi what success looks like at 30, 60 and 90 days.',
-            outcome: 'By Thursday he has 40 questions narrowed to 5. Ngozi gives clear answers, and adds: "Most new people never ask me that."',
+            text: 'Read the docs, take notes, and use Thursday to ask Naomi what success looks like at 30, 60 and 90 days.',
+            outcome: 'By Thursday he has 40 questions narrowed to 5. Naomi gives clear answers, and adds: "Most new people never ask me that."',
             best: true,
           },
           {
@@ -87,13 +87,13 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the week-one plan that backfires.',
-        lines: ['Take notes on how the team works.', 'Ship a big change by Friday to prove myself.', 'Ask Ngozi what success looks like.'],
+        lines: ['Take notes on how the team works.', 'Ship a big change by Friday to prove myself.', 'Ask Naomi what success looks like.'],
         bug: 1,
         explanation: 'Changing things before you understand them often creates work for others.',
       },
       {
         kind: 'mcq',
-        prompt: 'What did Ngozi say about Clinton\'s question?',
+        prompt: 'What did Naomi say about Clinton\'s question?',
         options: [
           { text: '"Most new people never ask me that."' },
           { text: '"Don\'t ask me questions."', why: 'She appreciated it.' },
@@ -105,14 +105,14 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each week-one choice to its result.',
         pairs: [
-          ['Learn and ask about success', 'Clear answers from Ngozi'],
+          ['Learn and ask about success', 'Clear answers from Naomi'],
           ['Ship big by Friday', 'Paul undoes it on Friday evening'],
           ['Wait silently', 'Learns little, unseen'],
         ],
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete the question for Ngozi.',
+        prompt: 'Complete the question for Naomi.',
         template: 'What does [[1]] look like at 30, 60 and [[2]] days?',
         blanks: [['success'], ['90', 'ninety']],
         distractors: ['failure', '365', 'lunch'],
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Ask all 40 on Thursday', why: 'Narrow them first.' },
           { text: 'Throw them away', why: 'They\'re useful. Narrow them down.' },
-          { text: 'Find answers in the docs, then bring the best few to Ngozi' },
+          { text: 'Find answers in the docs, then bring the best few to Naomi' },
         ],
         answer: 2,
       },
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'If you\'re in a job or course now, ask the person in charge: "What would success look like for me in the next 90 days?" Write down the answer.',
   },
-  notes: 'Opens How to Get Ahead at Work (Level 3, founder topic: How to Handle Your First 90 Days at Work). Paul Tabi (CastId paul) and Ngozi Bate (CastId ngozi) are course-only cast.',
+  notes: 'Opens How to Get Ahead at Work (Level 3, founder topic: How to Handle Your First 90 Days at Work). Paul Tate (CastId paul) and Naomi Bates (CastId naomi) are course-only cast.',
 };
 
 export default lesson;

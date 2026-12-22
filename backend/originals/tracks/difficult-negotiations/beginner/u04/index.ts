@@ -19,7 +19,7 @@ const unit: OriginalUnit = {
   key: 'u04',
   title: 'Your power',
   marker: 'Deal sheet v4',
-  story: '"Three other quotes around £30,000. £35,000 is our final offer." Arjun feels tiny, until Grace asks what he\'ll do if he walks away.',
+  story: '"Three other quotes around $30,000. $35,000 is our final offer." Arjun feels tiny, until Grace asks what he\'ll do if he walks away.',
   goal: 'Find where power comes from, strengthen your BATNA, test the other side\'s alternatives, and walk away well when you should.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

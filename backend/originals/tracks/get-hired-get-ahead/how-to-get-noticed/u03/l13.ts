@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'When you apply on a company\'s website, your CV usually goes into an applicant tracking system, or ATS. It\'s software that stores applications so recruiters can sort, search and track them. Njangi Pay uses one for its 900 applications.',
+          tey: 'When you apply on a company\'s website, your CV usually goes into an applicant tracking system, or ATS. It\'s software that stores applications so recruiters can sort, search and track them. Penny Pay uses one for its 900 applications.',
           replies: ['Does it reject people?', 'What about the 75%?'],
         },
         {

@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Njangi Pay says the salary is fixed. What could Clinton ask for instead?',
+      question: 'Penny Pay says the salary is fixed. What could Clinton ask for instead?',
       options: ['Nothing, ever', 'A review after probation', 'Double pay next year, guaranteed'],
       answer: 1,
       explanation: 'An earlier review is a common, reasonable ask when pay is fixed.',

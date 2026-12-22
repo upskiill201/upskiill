@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
       title: 'Thursday night. Ada\'s bedroom, phone on a stack of books.',
       beats: [
         { speaker: 'narrator', text: 'Take 1: Ada starts with "Hello, my name is Ada and my app is..." and stops herself. "Name badge. Again."' },
-        { speaker: 'narrator', text: 'Take 2: She forgets the Tunde line and says "...and then some stuff happened." She deletes it.' },
+        { speaker: 'narrator', text: 'Take 2: She forgets the Timur line and says "...and then some stuff happened." She deletes it.' },
         { speaker: 'ada', text: '(to the phone) Okay. Hook. Story. Picture. Numbers. Ask. Rhyme. Take 3.' },
         { speaker: 'narrator', text: 'This time you\'re the director. Help Ada record the take that goes to the judges.' },
       ],
@@ -31,16 +31,16 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What should the first five seconds of the video be?',
         options: [
-          { text: '"Hello, my name is Ada and my app is called Ajo Tracker."', why: 'The name badge.' },
+          { text: '"Hello, my name is Ada and my app is called Club Tracker."', why: 'The name badge.' },
           { text: '"Sorry, this is my third take..."', why: 'Never apologise in the first five seconds.' },
-          { text: '"Ten colleagues. Two hundred thousand naira a month. One notebook. What could possibly go wrong?"' },
+          { text: '"Ten colleagues. Two thousand dollars a month. One notebook. What could possibly go wrong?"' },
         ],
         answer: 2,
       },
       {
         kind: 'orderLines',
         prompt: 'Put the video pitch in order.',
-        lines: ['Hook', 'Tunde\'s story', 'What the app does', 'The Surulere treasurer', 'Numbers and growth', 'The ask', 'The rhyme'],
+        lines: ['Hook', 'Timur\'s story', 'What the app does', 'The Stamford treasurer', 'Numbers and growth', 'The ask', 'The rhyme'],
       },
       {
         kind: 'chatReply',
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         prompt: 'In the video, or cut?',
         groups: ['In the video', 'Cut'],
         items: [
-          { text: 'Tunde swore he\'d paid in March', group: 0 },
+          { text: 'Timur swore he\'d paid in March', group: 0 },
           { text: 'A seamless, innovative solution', group: 1 },
           { text: 'One group in June, three today', group: 0 },
           { text: 'A tour of the settings page', group: 1 },
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Before sending, Ada shows it to Tunde and asks: "What do you ___?" (one word)',
+        prompt: 'Before sending, Ada shows it to Timur and asks: "What do you ___?" (one word)',
         answers: ['remember'],
         placeholder: 'One word',
       },
@@ -86,8 +86,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'The script for take 3. Which line should Ada cut?',
         lines: [
-          'One day, Tunde swore he\'d paid in March.',
-          'Now a church treasurer in Surulere checks forty members in two seconds.',
+          'One day, Timur swore he\'d paid in March.',
+          'Now a church treasurer in Stamford checks forty members in two seconds.',
           'Soon it will be used by millions across the entire continent, guaranteed.',
           'I\'m looking for a mentor to take it to a hundred offices.',
         ],
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each moment to the Chapter 3 tool.',
         pairs: [
           ['"What could possibly go wrong?"', 'A curiosity hook'],
-          ['Tunde in March', 'The Pixar story'],
+          ['Timur in March', 'The Pixar story'],
           ['"Two seconds instead of WhatsApp"', 'Vivid, not vague'],
           ['"No more fights about who\'s paid"', 'The rhyming pitch'],
         ],
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'Tunde watched it. He repeated the whole hook and the rhyme back to me. Then he said "I\'m famous now." Sending it!',
+        message: 'Timur watched it. He repeated the whole hook and the rhyme back to me. Then he said "I\'m famous now." Sending it!',
         prompt: 'What does Arjun reply?',
         options: [
           { text: 'Record 20 more takes first.', why: 'It passed the memory test. Send it.' },
@@ -159,7 +159,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Next week: say it like you mean it',
-    summary: 'Ada rehearses for the office on Monday. She reads from her phone, looks at the floor, and finishes in 41 seconds. Tunde, kindly: "Great words. But it sounded like a hostage video." Next chapter: delivery.',
+    summary: 'Ada rehearses for the office on Monday. She reads from her phone, looks at the floor, and finishes in 41 seconds. Timur, kindly: "Great words. But it sounded like a hostage video." Next chapter: delivery.',
   },
   notes: 'Unit Challenge: reviews Chapter 3. The video submission is a fictional competition requirement.',
 };

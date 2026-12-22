@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 1 · Chapter 4 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: Ngum's letter. */
+/** Level 1 · Chapter 4 · Lesson 10 — Checkpoint 2. Reviews lessons 6–9. Story beat: Nina's letter. */
 const lesson: OriginalLesson = {
   key: 'l10',
-  title: 'Checkpoint: Ngum\'s letter',
-  summary: 'Ngum is applying for a Junior Accountant role at a Douala bakery chain and sends Clinton her letter at midnight: "Be honest. Is it bad?" It\'s... not great. Openings, research, proof and closes, mixed together.',
+  title: 'Checkpoint: Nina\'s letter',
+  summary: 'Nina is applying for a Junior Accountant role at a Portland bakery chain and sends Clinton her letter at midnight: "Be honest. Is it bad?" It\'s... not great. Openings, research, proof and closes, mixed together.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Fix an opening paragraph', 'Add a real "why them" detail', 'Strengthen "why you" and the close'],
@@ -13,30 +13,30 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Midnight',
       beats: [
-        { speaker: 'narrator', text: 'Thursday, 11:58pm. A message from Ngum, with a file attached: "Cover-letter-final-FINAL.docx".' },
-        { speaker: 'narrator', text: '"Applying to Mbanga Bakeries, Junior Accountant. Deadline tomorrow. Be honest. Is it bad?"' },
+        { speaker: 'narrator', text: 'Thursday, 11:58pm. A message from Nina, with a file attached: "Cover-letter-final-FINAL.docx".' },
+        { speaker: 'narrator', text: '"Applying to Maple Bakeries, Junior Accountant. Deadline tomorrow. Be honest. Is it bad?"' },
         { speaker: 'clinton', text: '(reading) "I am writing to apply... I am a hardworking and detail-oriented person... I know there are many better candidates..." Okay. Okay. We can fix this.' },
-        { speaker: 'tey', text: 'Ngum\'s letter has every classic mistake. Clinton knows all the fixes now. Let\'s help her before the deadline.' },
+        { speaker: 'tey', text: 'Nina\'s letter has every classic mistake. Clinton knows all the fixes now. Let\'s help her before the deadline.' },
       ],
     },
   ],
   apply: {
-    scenario: 'Checkpoint 2: fix Ngum\'s letter.',
+    scenario: 'Checkpoint 2: fix Nina\'s letter.',
     items: [
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Pick Ngum\'s new opening.',
+        prompt: 'Pick Nina\'s new opening.',
         options: [
           { text: '"I am writing to apply for the Junior Accountant position."', why: 'The most-read line, wasted.' },
-          { text: '"Last season my netball club\'s money lived in three notebooks and a WhatsApp chat. I built one cash book and we finished with a 40,000-franc surplus. Mbanga Bakeries runs 12 shops on tight margins, which is why I\'m applying to be your Junior Accountant."' },
+          { text: '"Last season my netball club\'s money lived in three notebooks and a WhatsApp chat. I built one cash book and we finished with a $400 surplus. Maple Bakeries runs 12 shops on tight margins, which is why I\'m applying to be your Junior Accountant."' },
           { text: '"I am a hardworking and detail-oriented person."', why: 'Adjectives, no story.' },
         ],
         answer: 1,
       },
       {
         kind: 'sortGroups',
-        prompt: 'Good "why them" detail for Mbanga Bakeries, or not?',
+        prompt: 'Good "why them" detail for Maple Bakeries, or not?',
         groups: ['Good', 'Not useful'],
         items: [
           { text: 'They opened their 12th shop this year', group: 0 },
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each Mbanga must-have to Ngum\'s proof.',
+        prompt: 'Match each Maple must-have to Nina\'s proof.',
         pairs: [
           ['Accurate records', 'Traced every netball club payment'],
           ['Excel skills', 'Built the club\'s cash book in Excel'],
@@ -65,40 +65,40 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Ngum asks: her last line is "I know there are many better candidates." Too honest? What do I tell her?',
+        message: 'Nina asks: her last line is "I know there are many better candidates." Too honest? What do I tell her?',
         options: [
           { text: 'Keep it, it\'s humble.', why: 'It plants doubt. Let them decide.' },
-          { text: 'Cut it: it talks you down. End with "I\'d love to talk about how I could help Mbanga keep its 12 shops on budget."' },
+          { text: 'Cut it: it talks you down. End with "I\'d love to talk about how I could help Maple keep its 12 shops on budget."' },
           { text: 'Say "I am the best candidate".', why: 'Too far the other way. Confident invitation instead.' },
         ],
         answer: 1,
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Ngum\'s opening in order.',
-        lines: ['Her club\'s money lived in three notebooks', 'She built one cash book; they finished with a surplus', 'Mbanga runs 12 shops on tight margins', 'So she\'s applying to be their Junior Accountant'],
+        prompt: 'Put Nina\'s opening in order.',
+        lines: ['Her club\'s money lived in three notebooks', 'She built one cash book; they finished with a surplus', 'Maple runs 12 shops on tight margins', 'So she\'s applying to be their Junior Accountant'],
       },
       {
         kind: 'mcq',
-        prompt: 'Ngum doesn\'t know the hiring manager\'s name. Which greeting?',
+        prompt: 'Nina doesn\'t know the hiring manager\'s name. Which greeting?',
         options: [
           { text: '"Dear Sir,"', why: 'Assumes a man. A team greeting is better.' },
           { text: '"Yo,"', why: 'Too casual.' },
-          { text: '"Dear Mbanga Bakeries team,"' },
+          { text: '"Dear Maple Bakeries team,"' },
         ],
         answer: 2,
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Ngum\'s proof.',
+        prompt: 'Complete Nina\'s proof.',
         template: 'You need someone who keeps records [[1]]. As treasurer, I traced every [[2]] for a season.',
         blanks: [['accurate'], ['payment']],
         distractors: ['secret', 'grade', 'photo'],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ngum\'s file was called "Cover-letter-final-FINAL.docx". What should it start with instead? (her first name)',
-        answers: ['ngum', 'ngum fru'],
+        prompt: 'Nina\'s file was called "Cover-letter-final-FINAL.docx". What should it start with instead? (her first name)',
+        answers: ['nina', 'nina fru'],
         placeholder: 'Her name',
       },
       {
@@ -114,9 +114,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which sign-off should Ngum use?',
+        prompt: 'Which sign-off should Nina use?',
         options: [
-          { text: '"Kind regards, Ngum Fru", then her email and phone' },
+          { text: '"Kind regards, Nina Frost", then her email and phone' },
           { text: '"Bye!"', why: 'Too casual.' },
           { text: 'No sign-off', why: 'Sign off with your full name and contact details.' },
         ],
@@ -125,14 +125,14 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Ngum made every classic mistake at midnight. Which one are you most likely to make when you\'re in a rush?',
+    prompt: 'Nina made every classic mistake at midnight. Which one are you most likely to make when you\'re in a rush?',
     starters: ['In a rush I\'d probably...', 'To avoid it I\'ll...'],
   },
   deepen: {
     title: 'Try it now',
-    summary: 'Swap cover letters with a friend and do what Clinton did for Ngum: fix the opening, the "why them", one proof and the close.',
+    summary: 'Swap cover letters with a friend and do what Clinton did for Nina: fix the opening, the "why them", one proof and the close.',
   },
-  notes: 'Checkpoint 2 of Chapter 4 reviews l06–l09. Ngum Fru is a named extra (not a cast id), so her question is relayed by Clinton in the chatReply. Mbanga Bakeries is fictional (Mbanga is a town in Cameroon\'s Littoral region). These exercises double as Jump ahead / placement questions.',
+  notes: 'Checkpoint 2 of Chapter 4 reviews l06–l09. Nina Frost is a named extra (not a cast id), so her question is relayed by Clinton in the chatReply. Maple Bakeries is fictional (Maple is a town in Oregon\'s Littoral region). These exercises double as Jump ahead / placement questions.',
 };
 
 export default lesson;

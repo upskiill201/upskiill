@@ -1,25 +1,25 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 1 · Chapter 5 · Lesson 18 — read a great graduate profile: Ngum's. Tap to explore. */
+/** Level 1 · Chapter 5 · Lesson 18 — read a great graduate profile: Nina's. Tap to explore. */
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Read a great graduate profile',
-  summary: 'Ngum landed her accounting job last year. Recruiters started messaging her before she\'d even applied anywhere. She lets Clinton read her profile, top to bottom. Tap each part to see why it worked.',
+  summary: 'Nina landed her accounting job last year. Recruiters started messaging her before she\'d even applied anywhere. She lets Clinton read her profile, top to bottom. Tap each part to see why it worked.',
   minutes: 12,
   outcomes: ['Recognise every part of a strong graduate profile', 'See how the parts work together', 'Borrow the structure for your own'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap each part of Ngum\'s profile',
-      text: 'Photo: Ngum by a window, smiling, plain wall.\nHeadline: Accounting graduate · Excel & Sage · Ran a club\'s accounts to a 40,000-franc surplus\nAbout: I keep money organised and honest, for clubs, families and now businesses. As treasurer of my netball club, I built our first cash book and cut overdue fees from 14 to 2. I\'m looking for a junior accounting role in Douala.\nFeatured: "How we fixed our club\'s money" (a short case study, names removed)\nExperience: Treasurer, UB Netball Club · Sept to May\nRecommendation: "Ngum turned three notebooks and a WhatsApp chat into one clean cash book. Every payment traceable." (Club coach)\nLink: linkedin.com/in/ngumfru',
+      title: 'Tap each part of Nina\'s profile',
+      text: 'Photo: Nina by a window, smiling, plain wall.\nHeadline: Accounting graduate · Excel & Sage · Ran a club\'s accounts to a $400 surplus\nAbout: I keep money organised and honest, for clubs, families and now businesses. As treasurer of my netball club, I built our first cash book and cut overdue fees from 14 to 2. I\'m looking for a junior accounting role in Portland.\nFeatured: "How we fixed our club\'s money" (a short case study, names removed)\nExperience: Treasurer, UB Netball Club · Sept to May\nRecommendation: "Nina turned three notebooks and a WhatsApp chat into one clean cash book. Every payment traceable." (Club coach)\nLink: linkedin.com/in/ninafrost',
       hotspots: [
-        { phrase: 'Ngum by a window, smiling, plain wall', note: 'A clear, friendly photo taken on a phone. Nothing fancy needed.' },
-        { phrase: 'Accounting graduate · Excel & Sage · Ran a club\'s accounts to a 40,000-franc surplus', note: 'The headline formula: who she is, the words recruiters search, one proof.' },
+        { phrase: 'Nina by a window, smiling, plain wall', note: 'A clear, friendly photo taken on a phone. Nothing fancy needed.' },
+        { phrase: 'Accounting graduate · Excel & Sage · Ran a club\'s accounts to a $400 surplus', note: 'The headline formula: who she is, the words recruiters search, one proof.' },
         { phrase: 'I keep money organised and honest, for clubs, families and now businesses.', note: 'A first-person hook that earns the "see more" click.' },
-        { phrase: 'I\'m looking for a junior accounting role in Douala.', note: 'She says what she wants and where, so recruiters searching "junior accountant Douala" find her.' },
+        { phrase: 'I\'m looking for a junior accounting role in Portland.', note: 'She says what she wants and where, so recruiters searching "junior accountant Portland" find her.' },
         { phrase: 'a short case study, names removed', note: 'Featured proof, with privacy handled.' },
         { phrase: 'Every payment traceable.', note: 'A specific recommendation from someone who saw her work. Worth more than fifty endorsements.' },
-        { phrase: 'linkedin.com/in/ngumfru', note: 'A clean link she can put on her CV and email signature.' },
+        { phrase: 'linkedin.com/in/ninafrost', note: 'A clean link she can put on her CV and email signature.' },
       ],
     },
     {
@@ -29,31 +29,31 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton studies Ngum\'s profile.',
+    scenario: 'Clinton studies Nina\'s profile.',
     items: [
       {
         kind: 'matchPairs',
-        prompt: 'Match each part of Ngum\'s profile to the lesson it shows.',
+        prompt: 'Match each part of Nina\'s profile to the lesson it shows.',
         pairs: [
           ['Headline with a proof', 'The headline'],
           ['"I keep money organised and honest"', 'The About section'],
           ['The club coach\'s two lines', 'Skills and recommendations'],
-          ['linkedin.com/in/ngumfru', 'A link you\'re proud of'],
+          ['linkedin.com/in/ninafrost', 'A link you\'re proud of'],
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why did recruiters find Ngum before she applied?',
+        prompt: 'Why did recruiters find Nina before she applied?',
         options: [
           { text: 'She paid for ads', why: 'A free profile with the right words did it.' },
-          { text: 'Her headline and About used the words they search for, like "junior accounting" and "Douala"' },
+          { text: 'Her headline and About used the words they search for, like "junior accounting" and "Portland"' },
           { text: 'Luck', why: 'Searchable words and clear proof did it.' },
         ],
         answer: 1,
       },
       {
         kind: 'sortGroups',
-        prompt: 'On Ngum\'s profile, or left out on purpose?',
+        prompt: 'On Nina\'s profile, or left out on purpose?',
         groups: ['On her profile', 'Left out'],
         items: [
           { text: 'A specific recommendation', group: 0 },
@@ -65,8 +65,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Which line would weaken Ngum\'s profile if she added it?',
-        lines: ['Treasurer, UB Netball Club · Sept to May', 'CFO & Founder, Ngum Financial Group', 'Excel & Sage'],
+        prompt: 'Which line would weaken Nina\'s profile if she added it?',
+        lines: ['Treasurer, UB Netball Club · Sept to May', 'CFO & Founder, Nina Financial Group', 'Excel & Sage'],
         bug: 1,
         explanation: 'An inflated title for a company that doesn\'t exist. Her real treasurer role is stronger.',
       },
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Ngum\'s whole profile tells one story. What\'s mine?',
+        message: 'Nina\'s whole profile tells one story. What\'s mine?',
         options: [
           { text: 'I can do everything.', why: 'Too broad. One clear story works.' },
           { text: 'I don\'t have one.', why: 'He does: tools people use, explained simply.' },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What should Clinton borrow from Ngum?',
+        prompt: 'What should Clinton borrow from Nina?',
         options: [
           { text: 'Saying what role he wants and where, and a specific recommendation' },
           { text: 'Her headline, word for word', why: 'Structure, not words.' },
@@ -95,25 +95,25 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Ngum\'s About.',
+        prompt: 'Complete Nina\'s About.',
         template: 'I keep money [[1]] and honest. I\'m looking for a junior accounting role in [[2]].',
-        blanks: [['organised', 'organized'], ['Douala']],
+        blanks: [['organised', 'organized'], ['Portland']],
         distractors: ['hidden', 'Paris', 'anywhere'],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ngum\'s recommendation came from her club\'s ___. (one word)',
+        prompt: 'Nina\'s recommendation came from her club\'s ___. (one word)',
         answers: ['coach'],
         placeholder: 'One word',
       },
       {
         kind: 'orderLines',
-        prompt: 'Put the parts of Ngum\'s profile in the order people see them.',
+        prompt: 'Put the parts of Nina\'s profile in the order people see them.',
         lines: ['Photo and headline', 'About', 'Featured', 'Experience', 'Recommendations'],
       },
       {
         kind: 'mcq',
-        prompt: 'What does Tey say every part of Ngum\'s profile does?',
+        prompt: 'What does Tey say every part of Nina\'s profile does?',
         options: [
           { text: 'Lists different random skills', why: 'The opposite: one consistent story.' },
           { text: 'Shows off as much as possible', why: 'It shows proof, consistently.' },
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Check every section of your profile against your one-sentence story. Change anything that tells a different one.',
   },
-  notes: 'Ngum Fru is a named extra (classmate; Ch3 l18 CV). Her profile is fictional and consistent with her CV.',
+  notes: 'Nina Frost is a named extra (classmate; Ch3 l18 CV). Her profile is fictional and consistent with her CV.',
 };
 
 export default lesson;

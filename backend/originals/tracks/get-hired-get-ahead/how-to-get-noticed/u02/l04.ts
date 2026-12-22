@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Find a problem worth solving',
-  summary: 'Not everyone has a mum with a messy njangi book. Miracle shows Clinton (and you) a four-step way to find a real problem in anyone\'s life, one small enough to fix and real enough to matter.',
+  summary: 'Not everyone has a mum with a messy savings club book. Miracle shows Clinton (and you) a four-step way to find a real problem in anyone\'s life, one small enough to fix and real enough to matter.',
   minutes: 12,
   outcomes: ['Find real problems in the people around you', 'Check a problem is worth solving', 'Shrink it to something you can finish'],
   learn: [
@@ -13,9 +13,9 @@ const lesson: OriginalLesson = {
       title: 'Four steps to a good problem',
       steps: [
         { title: '1. Listen for complaints', body: 'Problems hide in complaints. "Every month someone says they paid." "Nobody knows when the next practice is." "I keep running out of airtime cards." Write down every complaint you hear for a week.' },
-        { title: '2. Check it happens again and again', body: 'A one-off isn\'t worth a project. Ask: does it happen every week or every month? Does it annoy more than one person? Mum\'s njangi argues every single month. That passes.' },
+        { title: '2. Check it happens again and again', body: 'A one-off isn\'t worth a project. Ask: does it happen every week or every month? Does it annoy more than one person? Mum\'s savings club argues every single month. That passes.' },
         { title: '3. Check you can help', body: 'Pick a problem your skills can touch: a sheet, a guide, an app, a plan, a poster, a schedule. You don\'t need to solve it completely, just make it better.' },
-        { title: '4. Shrink it', body: 'Cut it to the smallest useful version. Not "a banking app for every njangi", but "a page that shows who paid this month and who\'s next". You can grow it later.' },
+        { title: '4. Shrink it', body: 'Cut it to the smallest useful version. Not "a banking app for every savings club", but "a page that shows who paid this month and who\'s next". You can grow it later.' },
       ],
     },
     {
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
         prompt: 'Worth a project, or not?',
         groups: ['Worth it', 'Not worth it'],
         items: [
-          { text: 'The njangi argues about payments every month', group: 0 },
+          { text: 'The savings club argues about payments every month', group: 0 },
           { text: 'Clinton lost his pen once', group: 1 },
           { text: 'Players never know when practice is', group: 0 },
           { text: 'It rained on one Saturday', group: 1 },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the idea that skipped step 4 (shrink it).',
-        lines: ['A one-page guide: 5 things to check before a phone repair.', 'An app that runs every phone repair shop in Africa.', 'A price list his aunt can share on WhatsApp.'],
+        lines: ['A one-page guide: 5 things to check before a phone repair.', 'An app that runs every phone repair shop in the country.', 'A price list his aunt can share on WhatsApp.'],
         bug: 1,
         explanation: 'Way too big to finish. The smallest useful version is the guide or the price list.',
       },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which version of the njangi project passes all four steps?',
+        prompt: 'Which version of the savings club project passes all four steps?',
         options: [
           { text: '"A national savings platform."', why: 'Fails step 4: far too big.' },
           { text: '"Something to do with money."', why: 'Too vague to build or finish.' },

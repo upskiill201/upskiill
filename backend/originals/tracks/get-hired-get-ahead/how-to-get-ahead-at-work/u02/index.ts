@@ -24,14 +24,14 @@ import l20 from './l20';
  * Level 3 · Chapter 2 — Worth more. Busy vs valuable, four kinds of value,
  * impact entries, team goals, urgent vs important, saying "not now", visible
  * work, the problem nobody owns (the Monday payout report), compounding skills,
- * making others better (Kemi), overload. Ends with the one-page summary.
+ * making others better (Kira), overload. Ends with the one-page summary.
  * Outline: docs/originals/get-hired-get-ahead-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u02',
   title: 'Worth more',
   marker: 'Month 3',
-  story: 'Eleven things done this week. Ngozi asks: "Which of those changed something for our drivers?"',
+  story: 'Eleven things done this week. Naomi asks: "Which of those changed something for our drivers?"',
   goal: 'Find the work that matters to your team, make it visible, and keep a record of your impact.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

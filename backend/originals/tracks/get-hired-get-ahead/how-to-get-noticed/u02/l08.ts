@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'A case study in four parts',
       steps: [
-        { title: '1. The problem', body: 'Two sentences. Who had it, and what went wrong. "My mum\'s njangi has 12 members who pay 25,000 francs a month. Payments were tracked in an exercise book, and every month someone disputed whether they\'d paid."' },
+        { title: '1. The problem', body: 'Two sentences. Who had it, and what went wrong. "My mum\'s savings club has 12 members who pay $250 a month. Payments were tracked in an exercise book, and every month someone disputed whether they\'d paid."' },
         { title: '2. What I did', body: 'Your choices, saying "I". Not every detail, just the important decisions. "I talked to three members about what confused them. I built a one-page tracker showing who\'s paid this month and whose turn it is to collect, and I kept it on the treasurer\'s phone so the data stayed private."' },
         { title: '3. The result', body: 'What changed, with a number if you can. "At the first meeting with the tracker, there were zero payment disputes, and the treasurer says it finished 20 minutes early."' },
         { title: '4. What I learned', body: 'One or two honest lines. This shows you think about your work. "I built a login and dark mode first, which nobody needed. Next time I\'ll build the useful part first and ask users sooner."' },
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton writes up the Njangi Tracker.',
+    scenario: 'Clinton writes up the Club Tracker.',
     items: [
       {
         kind: 'orderLines',
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that hides what Clinton did.',
-        lines: ['The njangi argued about payments every month.', 'Some stuff was built and it got better.', 'There were zero disputes at the first meeting with the tracker.'],
+        lines: ['The savings club argued about payments every month.', 'Some stuff was built and it got better.', 'There were zero disputes at the first meeting with the tracker.'],
         bug: 1,
         fix: 'I built a one-page tracker showing who has paid and whose turn it is.',
         explanation: 'No "I", no detail. The reader can\'t see what Clinton did.',
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
           { text: 'Who had the problem and what went wrong', group: 0 },
           { text: 'Every line of code, explained', group: 1 },
           { text: 'The result, with a number', group: 0 },
-          { text: 'A 2,000-word history of njangis', group: 1 },
+          { text: 'A 2,000-word history of savings clubs', group: 1 },
         ],
       },
       {

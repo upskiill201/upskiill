@@ -4,14 +4,14 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Read a great cover letter',
-  summary: 'Miracle knows someone who landed a competitive internship with a cover letter: Remi, in Nairobi, who got into Synergix\'s Strategy & Operations team. He agreed to share it. Tap each part to see how it works.',
+  summary: 'Miracle knows someone who landed a competitive internship with a cover letter: Remi, in Toronto, who got into Synergix\'s Strategy & Operations team. He agreed to share it. Tap each part to see how it works.',
   minutes: 12,
   outcomes: ['Recognise every part of a strong cover letter', 'See the four paragraphs working together', 'Borrow the structure, not the words'],
   learn: [
     {
       kind: 'explore',
       title: 'Tap each part of Remi\'s letter',
-      text: 'Dear Synergix Strategy & Operations team,\nLast year our university\'s hostel ran out of water three times in one month, and nobody could say why. I spent a weekend mapping when the tanks emptied and found the cleaners\' schedule clashed with the pump. One timetable change later, it hasn\'t happened since. Synergix untangles that kind of problem for whole supply chains, which is why I\'m applying for your 12-week Strategy & Operations internship.\nI\'ve followed your work on delivery times across East Africa, and your recent post about fixing late refunds stuck with me: the problem was a handover between two teams, not any one person.\nYou\'re looking for interns who can work with data and explain it to people who don\'t love spreadsheets. In my final-year project I analysed 6 months of matatu route data for a Nairobi SACCO and presented it to the drivers\' committee in Swahili and English; they changed two routes.\nI\'d love to talk about how I could help your team. Thank you for reading.\nKind regards,\nRemi',
+      text: 'Dear Synergix Strategy & Operations team,\nLast year our university\'s hostel ran out of water three times in one month, and nobody could say why. I spent a weekend mapping when the tanks emptied and found the cleaners\' schedule clashed with the pump. One timetable change later, it hasn\'t happened since. Synergix untangles that kind of problem for whole supply chains, which is why I\'m applying for your 12-week Strategy & Operations internship.\nI\'ve followed your work on delivery times across Canada, and your recent post about fixing late refunds stuck with me: the problem was a handover between two teams, not any one person.\nYou\'re looking for interns who can work with data and explain it to people who don\'t love spreadsheets. In my final-year project I analysed 6 months of bus route data for a Toronto bus co-op and presented it to the drivers\' committee in French and English; they changed two routes.\nI\'d love to talk about how I could help your team. Thank you for reading.\nKind regards,\nRemi',
       hotspots: [
         { phrase: 'Dear Synergix Strategy & Operations team,', note: 'No name found, so the specific team instead. Much better than "To whom it may concern".' },
         { phrase: 'our university\'s hostel ran out of water three times in one month', note: 'The hook: a picture you can see, and a problem with tension.' },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['The hostel ran out of water', 'The hook'],
           ['Your recent post about late refunds', 'Why them'],
-          ['Analysed matatu route data; they changed two routes', 'Why you'],
+          ['Analysed bus route data; they changed two routes', 'Why you'],
           ['I\'d love to talk about how I could help', 'The close'],
         ],
       },
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Which line would weaken Remi\'s letter if he added it?',
-        lines: ['I analysed 6 months of route data for a SACCO.', 'I am a passionate, results-driven team player.', 'They changed two routes.'],
+        lines: ['I analysed 6 months of route data for a bus co-op.', 'I am a passionate, results-driven team player.', 'They changed two routes.'],
         bug: 1,
         explanation: 'Adjectives. His proof already shows all of it.',
       },
@@ -96,11 +96,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What should Clinton borrow from Remi for his Njangi Pay letter?',
+        prompt: 'What should Clinton borrow from Remi for his Penny Pay letter?',
         options: [
-          { text: 'The water-tank story', why: 'That\'s Remi\'s story. Clinton has the njangi book.' },
+          { text: 'The water-tank story', why: 'That\'s Remi\'s story. Clinton has the savings club book.' },
           { text: 'Swahili', why: 'Fit the language to your audience, not Remi\'s.' },
-          { text: 'A real detail from Njangi Pay\'s news in "why them", and a proof with a clear result' },
+          { text: 'A real detail from Penny Pay\'s news in "why them", and a proof with a clear result' },
         ],
         answer: 2,
       },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete Remi\'s proof.',
         template: 'I analysed 6 months of [[1]] route data and presented it to the drivers\' committee; they changed two [[2]].',
-        blanks: [['matatu'], ['routes']],
+        blanks: [['bus'], ['routes']],
         distractors: ['bus', 'rules', 'prices'],
       },
       {
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Rewrite your own opening using Remi\'s pattern: a problem with tension, what you did, the result, and the bridge to the company.',
   },
-  notes: 'Remi (shared cast; 21, Nairobi, final-year CS) does a 12-week Strategy & Operations internship at Synergix after graduating (CAST.md, Corporate Jargon). His letter is fictional and consistent with that story; the late-refunds reference nods to How to Lead Without Being the Boss. Matatu = Kenyan minibus; SACCO = savings and credit cooperative.',
+  notes: 'Remi (shared cast; 21, Toronto, final-year CS) does a 12-week Strategy & Operations internship at Synergix after graduating (CAST.md, Corporate Jargon). His letter is fictional and consistent with that story; the late-refunds reference nods to How to Lead Without Being the Boss. SACCO = savings and credit cooperative.',
 };
 
 export default lesson;

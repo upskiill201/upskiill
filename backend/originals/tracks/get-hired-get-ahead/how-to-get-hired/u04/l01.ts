@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'On his birthday',
-  summary: 'Clinton\'s 22nd birthday. Cake at 7pm, friends on the way. At 4:12pm, an email from Njangi Pay: "Thank you for your time... we have decided to move forward with another candidate." His thumbs are already typing a reply.',
+  summary: 'Clinton\'s 22nd birthday. Cake at 7pm, friends on the way. At 4:12pm, an email from Penny Pay: "Thank you for your time... we have decided to move forward with another candidate." His thumbs are already typing a reply.',
   minutes: 11,
   outcomes: ['Recognise the urge to react instantly', 'Choose a response you won\'t regret', 'Know why a gracious reply matters'],
   learn: [
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Reply now: "Your process is a joke. You\'ll regret this."',
-            outcome: 'It feels good for ninety seconds. Brenda forwards it to the hiring manager. Fintech in Douala is a small world.',
+            outcome: 'It feels good for ninety seconds. Brenda forwards it to the hiring manager. Fintech in Portland is a small world.',
           },
           {
             text: 'Never reply, block their emails, pretend it didn\'t happen.',

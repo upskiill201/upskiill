@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: the goals review',
-  summary: 'The two-week goals review. Ngozi puts up the numbers: failed confirmations down from 8% to 6.5%. Then she asks the team a few questions, and looks at Clinton first. Goals docs, priorities, "not now", and visible work.',
+  summary: 'The two-week goals review. Naomi puts up the numbers: failed confirmations down from 8% to 6.5%. Then she asks the team a few questions, and looks at Clinton first. Goals docs, priorities, "not now", and visible work.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Use a goals doc to choose work', 'Prioritise and say "not now"', 'Make work visible usefully'],
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best answer to Ngozi.',
+        prompt: 'Pick the best answer to Naomi.',
         from: 'ngozi',
         message: 'Someone asks you for a dashboard that\'s not on our goals. What do you do?',
         options: [

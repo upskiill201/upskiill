@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that should move to the bottom.',
-        lines: ['My mum\'s njangi argued every month about who had paid.', 'This uses React, Node.js and PostgreSQL with three tables.', 'At the first meeting with it, there were zero disputes.'],
+        lines: ['My mum\'s savings club argued every month about who had paid.', 'This uses React, Node.js and PostgreSQL with three tables.', 'At the first meeting with it, there were zero disputes.'],
         bug: 1,
         explanation: 'Tools are useful, but they belong in one short line at the end.',
       },
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Project 4"', why: 'Says nothing.' },
           { text: '"React App"', why: 'Names a tool, not a benefit.' },
-          { text: '"Njangi Tracker: no more \'I already paid\'"' },
+          { text: '"Club Tracker: no more \'I already paid\'"' },
         ],
         answer: 2,
       },
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'But Njangi Pay hires developers. Won\'t they want the tech first?',
+        message: 'But Penny Pay hires developers. Won\'t they want the tech first?',
         options: [
           { text: 'They\'ll find it at the bottom. But the first person to read it is often a recruiter like Brenda, who cares about the problem and result.' },
           { text: 'Yes, put tech first.', why: 'The first reader is often not technical. Lead with the problem.' },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['I worked on it for three weeks', 'At the first meeting: zero disputes'],
           ['It has a login and dark mode', 'It shows who paid and whose turn it is'],
-          ['Project 4', 'Njangi Tracker: no more "I already paid"'],
+          ['Project 4', 'Club Tracker: no more "I already paid"'],
         ],
       },
       {
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Clinton\'s new write-up in order.',
-        lines: ['Title: Njangi Tracker: no more "I already paid"', 'The problem: 12 members argued every month', 'What I did: asked users, built a one-page tracker', 'The result: zero disputes at the first meeting', 'Built with: React, a simple database'],
+        lines: ['Title: Club Tracker: no more "I already paid"', 'The problem: 12 members argued every month', 'What I did: asked users, built a one-page tracker', 'The result: zero disputes at the first meeting', 'Built with: React, a simple database'],
       },
     ],
   },

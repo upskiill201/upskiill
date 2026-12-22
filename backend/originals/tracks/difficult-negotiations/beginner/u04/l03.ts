@@ -17,9 +17,9 @@ const lesson: OriginalLesson = {
       title: 'Five steps to a stronger BATNA',
       steps: [
         { title: '1. List every option', body: 'Kinwell might extend Arjun\'s contract. Two leads from last month never got a proposal. Or the team could build their own product.' },
-        { title: '2. Make the best one real', body: 'He calls Kinwell. Priya, Grace\'s manager, offers a 12-week extension: £18,000, needing Arjun and half of Kavya\'s time.' },
-        { title: '3. Put a number on it', body: 'Kinwell: £18,000 minus £6,000 in costs. Arjun keeps £12,000 for 12 weeks, with Joel free for other work.' },
-        { title: '4. Set your walk-away from it', body: 'Harlow & Finch phase one costs £25,000. To beat Kinwell, Arjun must keep more than £12,000. Walk-away: £37,000.' },
+        { title: '2. Make the best one real', body: 'He calls Kinwell. Priya, Grace\'s manager, offers a 12-week extension: $18,000, needing Arjun and half of Kavya\'s time.' },
+        { title: '3. Put a number on it', body: 'Kinwell: $18,000 minus $6,000 in costs. Arjun keeps $12,000 for 12 weeks, with Joel free for other work.' },
+        { title: '4. Set your walk-away from it', body: 'Harlow & Finch phase one costs $25,000. To beat Kinwell, Arjun must keep more than $12,000. Walk-away: $37,000.' },
         { title: '5. Keep improving', body: 'He sends proposals to both old leads. Even if neither lands by Friday, he feels the difference.' },
       ],
     },
@@ -39,23 +39,23 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Kinwell pays £18,000; costs are £6,000. What does Arjun keep, in pounds?',
-        answers: ['12000', '12,000', '£12,000'],
+        prompt: 'Kinwell pays $18,000; costs are $6,000. What does Arjun keep, in dollars?',
+        answers: ['12000', '12,000', '$12,000'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Phase one costs £25,000. To keep £12,000, what\'s the walk-away, in pounds?',
-        answers: ['37000', '37,000', '£37,000'],
+        prompt: 'Phase one costs $25,000. To keep $12,000, what\'s the walk-away, in dollars?',
+        answers: ['37000', '37,000', '$37,000'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'Pryce offers £35,000. Compared with the walk-away?',
+        prompt: 'Pryce offers $35,000. Compared with the walk-away?',
         options: [
-          { text: 'Above it', why: '£35,000 is less than £37,000.' },
-          { text: '£2,000 below it: Kinwell would be better' },
-          { text: 'Exactly at it', why: 'It\'s £2,000 short.' },
+          { text: 'Above it', why: '$35,000 is less than $37,000.' },
+          { text: '$2,000 below it: Kinwell would be better' },
+          { text: 'Exactly at it', why: 'It\'s $2,000 short.' },
         ],
         answer: 1,
       },
@@ -103,13 +103,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line in Arjun\'s BATNA working is wrong?',
         lines: [
-          'Kinwell: £18,000 for 12 weeks.',
-          'Costs: £6,000.',
-          'So Kinwell is worth £18,000 to me.',
-          'Walk-away for Harlow & Finch: £37,000.',
+          'Kinwell: $18,000 for 12 weeks.',
+          'Costs: $6,000.',
+          'So Kinwell is worth $18,000 to me.',
+          'Walk-away for Harlow & Finch: $37,000.',
         ],
         bug: 2,
-        fix: 'So Kinwell is worth £12,000 to me.',
+        fix: 'So Kinwell is worth $12,000 to me.',
         explanation: 'Compare what he keeps, not the headline.',
       },
       {
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Before, not during',
     summary: 'You can\'t build a BATNA in the middle of a meeting. The time to improve it is before you sit down, which is why the best negotiators are always quietly building alternatives.',
   },
-  notes: 'Fictional: Kinwell 12-week extension £18,000, costs £6,000 → £12,000; Harlow & Finch phase one costs £25,000 → walk-away £37,000; Pryce £35,000 is £2,000 short. BATNA improvement: Getting to Yes, ch. 6.',
+  notes: 'Fictional: Kinwell 12-week extension $18,000, costs $6,000 → $12,000; Harlow & Finch phase one costs $25,000 → walk-away $37,000; Pryce $35,000 is $2,000 short. BATNA improvement: Getting to Yes, ch. 6.',
 };
 
 export default lesson;

@@ -16,14 +16,14 @@ const lesson: OriginalLesson = {
         { speaker: 'clinton', text: 'Miracle, it\'s ready. Be honest, but also tell me it\'s amazing.' },
         { speaker: 'miracle', text: 'I\'ll do what I do at work. I give every CV a first look before I decide whether to read it properly. Timer: seven seconds. Go.' },
         { speaker: 'narrator', text: 'She scrolls. Header. Photo. "Career Objective: To obtain a challenging position in a dynamic organisation where I can utilise my skills..." Beep.' },
-        { speaker: 'miracle', text: 'I know your name, that you own a suit, and that you like purple. Where\'s the Njangi Tracker? Where\'s the meet-up? They\'re on page two. Nobody reaches page two.' },
+        { speaker: 'miracle', text: 'I know your name, that you own a suit, and that you like purple. Where\'s the Club Tracker? Where\'s the meet-up? They\'re on page two. Nobody reaches page two.' },
       ],
       choice: {
         prompt: 'What should Clinton do with his CV?',
         options: [
           {
             text: 'Cut it to one clear page, with his best proof near the top.',
-            outcome: 'Miracle times the new version. In seven seconds she sees: CS final year, Njangi Tracker used by 42 people, grew a meet-up to 40. "Now I\'d read the rest." This chapter builds that page.',
+            outcome: 'Miracle times the new version. In seven seconds she sees: CS final year, Club Tracker used by 42 people, grew a meet-up to 40. "Now I\'d read the rest." This chapter builds that page.',
             best: true,
           },
           {
@@ -61,9 +61,9 @@ const lesson: OriginalLesson = {
         prompt: 'Keep near the top, or cut or move down?',
         groups: ['Near the top', 'Cut or move down'],
         items: [
-          { text: 'Njangi Tracker: used by 42 people', group: 0 },
+          { text: 'Club Tracker: used by 42 people', group: 0 },
           { text: '"To obtain a challenging position in a dynamic organisation"', group: 1 },
-          { text: 'Final-year Computer Science, University of Buea', group: 0 },
+          { text: 'Final-year Computer Science, University of Eugene', group: 0 },
           { text: 'A skill bar: "Leadership 95%"', group: 1 },
           { text: 'Grew a tech meet-up from 6 to 40 members', group: 0 },
         ],
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that wastes the top of the CV.',
-        lines: ['Clinton Ndi, Buea, clinton.ndi@email.com', 'Career Objective: To obtain a challenging position where I can utilise my skills.', 'Built the Njangi Tracker, now used by 42 savings-group members.'],
+        lines: ['Clinton Nash, Eugene, clinton.nash@email.com', 'Career Objective: To obtain a challenging position where I can utilise my skills.', 'Built the Club Tracker, now used by 42 savings-group members.'],
         bug: 1,
         explanation: 'Every graduate writes this sentence. It uses the best spot on the page and says nothing about Clinton.',
       },
@@ -151,7 +151,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Ask a friend to look at your CV for seven seconds, then tell you what they remember. If you don\'t have one yet, do it with any CV template online.',
   },
-  notes: 'The seven-second timer echoes Ladders\' 2018 eye-tracking study (initial screen averaged 7.4 seconds), taught properly in l02. Clinton\'s surname Ndi is introduced here (Cameroonian surname; CAST.md lists first names only). Photo norms vary by country (l12).',
+  notes: 'The seven-second timer echoes Ladders\' 2018 eye-tracking study (initial screen averaged 7.4 seconds), taught properly in l02. Clinton\'s surname Nash is introduced here (local surname; CAST.md lists first names only). Photo norms vary by country (l12).',
 };
 
 export default lesson;

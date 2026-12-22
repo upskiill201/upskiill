@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         groups: ['In it', 'Not in it'],
         items: [
           { text: 'The one sentence', group: 0 },
-          { text: 'The Tunde story', group: 1 },
+          { text: 'The Timur story', group: 1 },
           { text: 'The ask', group: 0 },
           { text: 'The growth numbers', group: 1 },
         ],
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         lines: [
           'Ten colleagues, one notebook, what could go wrong?',
           'So I built an app that ended the arguments.',
-          'Let me also tell you about our second example, a youth group in Ikeja...',
+          'Let me also tell you about our second example, a youth group in Essex...',
           'I\'m looking for a mentor to reach a hundred offices.',
         ],
         bug: 2,

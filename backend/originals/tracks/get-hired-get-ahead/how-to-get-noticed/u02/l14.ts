@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Ngum has two free afternoons a week and wants accounting. Which is best?',
+        prompt: 'Nina has two free afternoons a week and wants accounting. Which is best?',
         options: [
           { text: 'Enter a coding hackathon', why: 'Fine, but it doesn\'t match accounting.' },
           { text: 'Wait until she graduates', why: 'She has time now. Use it for proof.' },

@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 7. Story: Kamau won't read a table. Honest bar charts; drawing text bars with a for loop. */
+/** Chapter 4 · Lesson 7. Story: Berg won't read a table. Honest bar charts; drawing text bars with a for loop. */
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Draw it',
-  summary: '2 weeks to Kamau. Mrs Achieng warns Zanele: "Mr Kamau doesn\'t read tables. He looks at one picture and decides." So Zanele learns what makes a chart honest, and draws her first one, out of # signs.',
+  summary: '2 weeks to Berg. Mrs Petrova warns Yuna: "Mr Berg doesn\'t read tables. He looks at one picture and decides." So Yuna learns what makes a chart honest, and draws her first one, out of # signs.',
   minutes: 12,
   outcomes: [
     'Know the rules of an honest bar chart',
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'One picture for Kamau.',
+    scenario: 'One picture for Berg.',
     items: [
       {
         kind: 'mcq',
@@ -112,8 +112,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'achieng',
-        message: 'Mr Kamau doesn\'t read tables. He looks at one picture and decides.',
-        prompt: 'Zanele\'s best reply?',
+        message: 'Mr Berg doesn\'t read tables. He looks at one picture and decides.',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Then the picture has to be honest: one bar per day, starting at zero, labelled. Saturday will speak for itself.' },
           { text: 'Then I\'ll make the gap look as big as possible.', why: 'He\'ll decide on a distorted picture.' },
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nrates = df.groupby("depot")["is_late"].mean()\nfor depot, rate in rates.items():\n    print(depot, "#" * round(rate * 20))\n',
         hint: 'Group by depot, then the same loop.',
         checks: [
-          { message: 'Nairobi\'s bar: 7 #', outputIncludes: 'Nairobi #######' },
+          { message: 'Toronto\'s bar: 7 #', outputIncludes: 'Toronto #######' },
           { message: 'Use a for loop', codeIncludes: 'for ' },
         ],
       },

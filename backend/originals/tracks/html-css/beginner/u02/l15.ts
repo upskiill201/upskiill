@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 2 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14. Story beat: Ama reads the page aloud. */
+/** Chapter 2 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14. Story beat: Zoe reads the page aloud. */
 const lesson: OriginalLesson = {
   key: 'l15',
-  title: 'Checkpoint: Ama reads it aloud',
-  summary: 'Ama turns on her phone\'s screen reader and lets it read Kofi\'s page out loud. Every tag changes what she hears. Quotes, breaks, small print, highlights and gig details, mixed together.',
+  title: 'Checkpoint: Zoe reads it aloud',
+  summary: 'Zoe turns on her phone\'s screen reader and lets it read Niko\'s page out loud. Every tag changes what she hears. Quotes, breaks, small print, highlights and gig details, mixed together.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Mark up real quotes with blockquote and cite', 'Use hr, small and mark for their meaning', 'Build a description list of gig details'],
@@ -13,11 +13,11 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The robot voice',
       beats: [
-        { speaker: 'narrator', text: 'Sunday. Ama has discovered her phone can read web pages out loud, and she thinks it\'s the funniest thing in the world.' },
-        { speaker: 'ama', text: 'Listen! It says "Heading level 2, What people say. Block quote. Hardest beat in Buea." It KNOWS it\'s a quote!' },
+        { speaker: 'narrator', text: 'Sunday. Zoe has discovered her phone can read web pages out loud, and she thinks it\'s the funniest thing in the world.' },
+        { speaker: 'ama', text: 'Listen! It says "Heading level 2, What people say. Block quote. Hardest beat in Eugene." It KNOWS it\'s a quote!' },
         { speaker: 'kofi', text: 'Because I used blockquote. The tags tell it what everything is.' },
         { speaker: 'ama', text: 'Then why did it say "separator" three times in a row at the bottom?' },
-        { speaker: 'tey', text: 'Ama just found a bug with her ears. Let\'s go through Kofi\'s page the way her phone does.' },
+        { speaker: 'tey', text: 'Zoe just found a bug with her ears. Let\'s go through Niko\'s page the way her phone does.' },
       ],
     },
   ],
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Fix the bug Ama heard: keep only one hr between the sections',
+        prompt: 'Fix the bug Zoe heard: keep only one hr between the sections',
         starter: '<h2>Gigs</h2>\n<p>Saturday, 8pm.</p>\n<hr>\n<hr>\n<hr>\n<h2>Book me</h2>\n',
         solution: '<h2>Gigs</h2>\n<p>Saturday, 8pm.</p>\n<hr>\n<h2>Book me</h2>\n',
         hint: 'Delete two of the three hr lines.',
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         from: 'ama',
         message: 'Can you make the phone say MY name in the quotes section?',
         options: [
-          { text: 'Sure, I\'ll make something up for you.', why: 'Even for Ama: real quotes only. That\'s the rule from lesson 11.' },
+          { text: 'Sure, I\'ll make something up for you.', why: 'Even for Zoe: real quotes only. That\'s the rule from lesson 11.' },
           { text: 'Only if you really said something about my beats. Real quotes only.' },
           { text: 'No, children can\'t be quoted.', why: 'Anyone can be quoted, if they really said it.' },
         ],
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Build the gig card Ama\'s phone can read as pairs: a dl with When / Saturday the 14th and Price / Free before 9pm',
+        prompt: 'Build the gig card Zoe\'s phone can read as pairs: a dl with When / Saturday the 14th and Price / Free before 9pm',
         starter: '',
         solution: '<dl>\n  <dt>When</dt>\n  <dd>Saturday the 14th</dd>\n  <dt>Price</dt>\n  <dd>Free before 9pm</dd>\n</dl>\n',
         hint: 'dl, then dt/dd, dt/dd.',
@@ -124,7 +124,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the credit.',
         language: 'html',
-        template: '<p>David, on <[[1]]>Night Bus to Kumasi</[[2]]></p>',
+        template: '<p>David, on <[[1]]>Night Bus to Boulder</[[2]]></p>',
         blanks: [['cite'], ['cite']],
         distractors: ['quote', 'mark', 'dt'],
       },
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Ama found a bug just by listening. Have you ever tried a phone\'s screen reader? What do you think it would say about your page?',
+    prompt: 'Zoe found a bug just by listening. Have you ever tried a phone\'s screen reader? What do you think it would say about your page?',
     starters: ['I think it would say...', 'I\'d want it to say...'],
   },
   deepen: {

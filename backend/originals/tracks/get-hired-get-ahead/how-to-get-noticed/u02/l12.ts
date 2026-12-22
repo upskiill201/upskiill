@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Where to put it',
-  summary: 'Clinton\'s case study is ready, but where does it live? And his screenshot shows Mama Bih\'s real name and phone number. Two questions every portfolio needs answering: where, and what to hide.',
+  summary: 'Clinton\'s case study is ready, but where does it live? And his screenshot shows Mama Bea\'s real name and phone number. Two questions every portfolio needs answering: where, and what to hide.',
   minutes: 11,
   outcomes: ['Pick a free place to show your portfolio', 'Keep other people\'s personal information out of it', 'Make one link that shows everything'],
   learn: [
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'check',
-      question: 'Clinton\'s screenshot shows Mama Bih\'s real name and number. What should he do?',
+      question: 'Clinton\'s screenshot shows Mama Bea\'s real name and number. What should he do?',
       options: ['Share it, she won\'t mind', 'Replace real details with made-up ones before sharing', 'Blur half the number'],
       answer: 1,
       explanation: 'Use made-up names and numbers in anything public. Ask permission before you describe real people.',
@@ -61,7 +61,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the screenshot caption that breaks privacy.',
-        lines: ['Tracker showing Member 1 to Member 12 (names changed).', 'Tracker showing Mama Bih, 6 Rue du Marché, 677 123 456, owes 25,000.', 'Treasurer view with made-up amounts.'],
+        lines: ['Tracker showing Member 1 to Member 12 (names changed).', 'Tracker showing Mama Bea, 6 Market Street, 541 555 0188, owes $250.', 'Treasurer view with made-up amounts.'],
         bug: 1,
         explanation: 'Real name, address and number of a real person. Swap in made-up details before sharing anything.',
       },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Do I need permission to describe Mum\'s njangi in my case study?',
+        message: 'Do I need permission to describe Mum\'s savings club in my case study?',
         options: [
           { text: 'No, it\'s your mum.', why: 'It\'s also eleven other women. Ask, and keep them anonymous.' },
           { text: 'Yes, ask. And keep members anonymous: "a 12-member savings group", no names.' },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which link should Clinton put on his CV?',
         options: [
-          { text: 'One link to his GitHub profile with the Njangi Tracker pinned at the top' },
+          { text: 'One link to his GitHub profile with the Club Tracker pinned at the top' },
           { text: 'Five different links to everything he\'s ever made', why: 'One clear link, best work first.' },
           { text: 'No link, they can search for him', why: 'They won\'t. Make it one tap.' },
         ],
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Create your portfolio\'s home today, even if it\'s empty: a GitHub profile, a shared folder or a free page. Open the link in a private window to check it works.',
   },
-  notes: 'GitHub READMEs, LinkedIn Featured section, shared-drive links: common free options (current as of 2026). Privacy: data-protection laws in many countries restrict sharing personal data (e.g. Cameroon\'s Law No. 2024/017 on personal data protection; GDPR in the EU); stated generally, not as legal advice. The address and number in the findBug are fictional.',
+  notes: 'GitHub READMEs, LinkedIn Featured section, shared-drive links: common free options (current as of 2026). Privacy: data-protection laws in many countries restrict sharing personal data (e.g. Oregon\'s Law No. 2024/017 on personal data protection; GDPR in the EU); stated generally, not as legal advice. The address and number in the findBug are fictional.',
 };
 
 export default lesson;

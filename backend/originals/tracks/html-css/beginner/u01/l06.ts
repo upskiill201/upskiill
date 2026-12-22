@@ -4,25 +4,25 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Paragraphs',
-  summary: 'Kofi writes three lines about himself and the browser squashes them into one. HTML ignores your Enter key. The p tag is how you tell it where a paragraph starts and ends.',
+  summary: 'Niko writes three lines about himself and the browser squashes them into one. HTML ignores your Enter key. The p tag is how you tell it where a paragraph starts and ends.',
   minutes: 11,
   outcomes: ['Explain why Enter doesn\'t make a new line in HTML', 'Write paragraphs with the p tag', 'Split text into paragraphs'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap the parts of Kofi\'s page',
-      text: '<h1>Mensah Beats</h1>\nI make beats on my phone.\nI live in Osu, Accra.\n<p>I make beats on my phone.</p>\n<p>I live in Osu, Accra.</p>',
+      title: 'Tap the parts of Niko\'s page',
+      text: '<h1>Mendes Beats</h1>\nI make beats on my phone.\nI live in Baker, Denver.\n<p>I make beats on my phone.</p>\n<p>I live in Baker, Denver.</p>',
       hotspots: [
-        { phrase: 'I make beats on my phone.\nI live in Osu, Accra.', note: 'Two lines in the code, but ONE line on the page. The browser treats Enter (and extra spaces) as a single space.' },
+        { phrase: 'I make beats on my phone.\nI live in Baker, Denver.', note: 'Two lines in the code, but ONE line on the page. The browser treats Enter (and extra spaces) as a single space.' },
         { phrase: '<p>I make beats on my phone.</p>', note: 'p means paragraph. Each p element starts on a new line, with a bit of space around it.' },
-        { phrase: '<p>I live in Osu, Accra.</p>', note: 'A second paragraph. Now the page shows the two sentences separately, the way Kofi meant.' },
+        { phrase: '<p>I live in Baker, Denver.</p>', note: 'A second paragraph. Now the page shows the two sentences separately, the way Niko meant.' },
       ],
     },
     {
       kind: 'tryIt',
       title: 'Watch the browser squash it',
       caption: 'Three lines in the code. Count how many lines you get on the page.',
-      code: '<h1>Mensah Beats</h1>\nI make beats on my phone.\nI live in Osu, Accra.\nI start university in September.\n',
+      code: '<h1>Mendes Beats</h1>\nI make beats on my phone.\nI live in Baker, Denver.\nI start university in September.\n',
       challenge: 'Wrap each sentence in <p> and </p>, and watch them separate.',
     },
     {
@@ -32,13 +32,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi writes his About section.',
+    scenario: 'Niko writes his About section.',
     items: [
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'How many lines does this show on the page (after the heading)?',
-        code: '<h1>Kofi</h1>\nI make beats.\nI play football.',
+        code: '<h1>Niko</h1>\nI make beats.\nI play football.',
         language: 'html',
         options: [
           { text: 'One line: I make beats. I play football.' },
@@ -49,14 +49,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Wrap Kofi\'s two sentences in paragraphs, so each one sits on its own line',
-        starter: '<h1>Mensah Beats</h1>\nI make beats on my phone.\nI live in Osu, Accra.\n',
-        solution: '<h1>Mensah Beats</h1>\n<p>I make beats on my phone.</p>\n<p>I live in Osu, Accra.</p>\n',
+        prompt: 'Wrap Niko\'s two sentences in paragraphs, so each one sits on its own line',
+        starter: '<h1>Mendes Beats</h1>\nI make beats on my phone.\nI live in Baker, Denver.\n',
+        solution: '<h1>Mendes Beats</h1>\n<p>I make beats on my phone.</p>\n<p>I live in Baker, Denver.</p>\n',
         hint: 'Put <p> before each sentence and </p> after it.',
         checks: [
           { message: 'Two paragraphs', dom: { selector: 'p', count: 2 } },
           { message: 'One paragraph about the beats', dom: { selector: 'p', text: 'I make beats on my phone' } },
-          { message: 'One paragraph about Osu', dom: { selector: 'p', text: 'I live in Osu, Accra' } },
+          { message: 'One paragraph about Baker', dom: { selector: 'p', text: 'I live in Baker, Denver' } },
         ],
       },
       {
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Page', why: 'A page can have many p elements. p is for paragraph.' },
           { text: 'Paragraph' },
-          { text: 'Phone', why: 'Kofi would love that, but no. p is for paragraph.' },
+          { text: 'Phone', why: 'Niko would love that, but no. p is for paragraph.' },
         ],
         answer: 1,
       },
@@ -115,7 +115,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Kofi wanted three separate lines. Tap the line that won\'t sit on its own.',
+        prompt: 'Niko wanted three separate lines. Tap the line that won\'t sit on its own.',
         language: 'html',
         lines: ['<p>New beat every Friday.</p>', 'Follow me for updates.', '<p>Book me for your event.</p>'],
         bug: 1,
@@ -124,9 +124,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Write Kofi\'s About section: a heading About me, then three paragraphs',
+        prompt: 'Write Niko\'s About section: a heading About me, then three paragraphs',
         starter: '<h1>About me</h1>\n',
-        solution: '<h1>About me</h1>\n<p>I make beats.</p>\n<p>I live in Accra.</p>\n<p>I start uni soon.</p>\n',
+        solution: '<h1>About me</h1>\n<p>I make beats.</p>\n<p>I live in Denver.</p>\n<p>I start uni soon.</p>\n',
         hint: 'Three <p>...</p> lines under the heading. Any sentences you like.',
         checks: [
           { message: 'A heading that says About me', dom: { selector: 'h1', text: 'About me' } },

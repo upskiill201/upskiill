@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'Other pages, other sites',
-  summary: 'Kofi\'s page is getting long, so Miracle suggests a second page just for gigs. Linking to Instagram needs the whole address. Linking to your own gigs page needs just its file name.',
+  summary: 'Niko\'s page is getting long, so Miracle suggests a second page just for gigs. Linking to Instagram needs the whole address. Linking to your own gigs page needs just its file name.',
   minutes: 12,
   outcomes: ['Link to another website with a full address', 'Link to your own page with its file name', 'Choose which kind of link you need'],
   learn: [
@@ -12,9 +12,9 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Two kinds of address',
       steps: [
-        { title: '1. Another website: the full address', body: 'To leave your site, give the whole address, starting with https://. That\'s an absolute address: it works from anywhere.', code: '<a href="https://instagram.com/mensahbeats">Instagram</a>', language: 'html' },
-        { title: '2. Your own site: a file name', body: 'A website is a folder of files. Kofi\'s site will have index.html (the home page) and gigs.html. To link between them, just use the file name. That\'s a relative address: relative to where you are.', code: '<a href="gigs.html">All my gigs</a>', language: 'html' },
-        { title: '3. Back home', body: 'Every site has a home page, usually called index.html. From gigs.html, link back with its name.', code: '<a href="index.html">Back to Mensah Beats</a>', language: 'html' },
+        { title: '1. Another website: the full address', body: 'To leave your site, give the whole address, starting with https://. That\'s an absolute address: it works from anywhere.', code: '<a href="https://instagram.com/mendesbeats">Instagram</a>', language: 'html' },
+        { title: '2. Your own site: a file name', body: 'A website is a folder of files. Niko\'s site will have index.html (the home page) and gigs.html. To link between them, just use the file name. That\'s a relative address: relative to where you are.', code: '<a href="gigs.html">All my gigs</a>', language: 'html' },
+        { title: '3. Back home', body: 'Every site has a home page, usually called index.html. From gigs.html, link back with its name.', code: '<a href="index.html">Back to Mendes Beats</a>', language: 'html' },
         { title: '4. Why not the full address for your own pages?', body: 'Relative links keep working when the site moves: on your computer, on a test address, and on the real internet in Chapter 13. A full address to your own site breaks the moment the address changes.' },
       ],
     },
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'One of each',
       caption: 'One link leaves the site, one stays in it. Tap each in the page and see where they say they go.',
-      code: '<h2>Find me</h2>\n<p><a href="https://instagram.com/mensahbeats">Mensah Beats on Instagram</a></p>\n<p><a href="gigs.html">All my gigs</a></p>\n',
+      code: '<h2>Find me</h2>\n<p><a href="https://instagram.com/mendesbeats">Mendes Beats on Instagram</a></p>\n<p><a href="gigs.html">All my gigs</a></p>\n',
       challenge: 'Add a third link to a page called beats.html with the text All my beats.',
     },
     {
@@ -32,14 +32,14 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s site gets a second page.',
+    scenario: 'Niko\'s site gets a second page.',
     items: [
       {
         kind: 'sortGroups',
         prompt: 'Full address, or just a file name?',
         groups: ['Full address', 'File name'],
         items: [
-          { text: 'Kofi\'s Instagram', group: 0 },
+          { text: 'Niko\'s Instagram', group: 0 },
           { text: 'His gigs page on his own site', group: 1 },
           { text: 'The Sound Up Saturdays website', group: 0 },
           { text: 'His home page, index.html', group: 1 },
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Link to Kofi\'s gigs page: a link to gigs.html that says All my gigs',
+        prompt: 'Link to Niko\'s gigs page: a link to gigs.html that says All my gigs',
         starter: '<h2>Next gig</h2>\n<p>Saturday the 14th.</p>\n',
         solution: '<h2>Next gig</h2>\n<p>Saturday the 14th.</p>\n<p><a href="gigs.html">All my gigs</a></p>\n',
         hint: '<a href="gigs.html">All my gigs</a>, inside a new p.',
@@ -70,10 +70,10 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the link to another website that won\'t work.',
         language: 'html',
-        lines: ['<a href="https://instagram.com/mensahbeats">Instagram</a>', '<a href="soundupsaturdays.com">Sound Up Saturdays</a>', '<a href="gigs.html">All my gigs</a>'],
+        lines: ['<a href="https://instagram.com/mendesbeats">Instagram</a>', '<a href="soundupsaturdays.com">Sound Up Saturdays</a>', '<a href="gigs.html">All my gigs</a>'],
         bug: 1,
         fix: '<a href="https://soundupsaturdays.com">Sound Up Saturdays</a>',
-        explanation: 'Without https://, the browser looks for a file called soundupsaturdays.com on Kofi\'s own site.',
+        explanation: 'Without https://, the browser looks for a file called soundupsaturdays.com on Niko\'s own site.',
       },
       {
         kind: 'mcq',
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'miracle',
-        message: 'Your gigs link says href="https://mensahbeats.com/gigs.html". You don\'t own that address yet. What happens?',
+        message: 'Your gigs link says href="https://mendesbeats.com/gigs.html". You don\'t own that address yet. What happens?',
         options: [
           { text: 'It breaks. I\'ll use just gigs.html, so it works wherever the site lives.' },
           { text: 'It\'ll work once I buy it.', why: 'Maybe, but only then. A relative link works everywhere now.' },
@@ -101,16 +101,16 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each link to where it goes.',
         pairs: [
-          ['https://instagram.com/mensahbeats', 'Another website'],
-          ['gigs.html', 'A page on Kofi\'s own site'],
-          ['index.html', 'Kofi\'s home page'],
+          ['https://instagram.com/mendesbeats', 'Another website'],
+          ['gigs.html', 'A page on Niko\'s own site'],
+          ['index.html', 'Niko\'s home page'],
         ],
       },
       {
         kind: 'fillBlank',
         prompt: 'Complete the link to another website.',
         language: 'html',
-        template: '<a href="[[1]]instagram.com/mensahbeats">Instagram</a>',
+        template: '<a href="[[1]]instagram.com/mendesbeats">Instagram</a>',
         blanks: [['https://']],
         distractors: ['www', 'http:', 'href='],
       },
@@ -122,9 +122,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'A small menu: three links in a list: index.html (Home), gigs.html (Gigs) and https://instagram.com/mensahbeats (Instagram)',
+        prompt: 'A small menu: three links in a list: index.html (Home), gigs.html (Gigs) and https://instagram.com/mendesbeats (Instagram)',
         starter: '<ul>\n</ul>\n',
-        solution: '<ul>\n  <li><a href="index.html">Home</a></li>\n  <li><a href="gigs.html">Gigs</a></li>\n  <li><a href="https://instagram.com/mensahbeats">Instagram</a></li>\n</ul>\n',
+        solution: '<ul>\n  <li><a href="index.html">Home</a></li>\n  <li><a href="gigs.html">Gigs</a></li>\n  <li><a href="https://instagram.com/mendesbeats">Instagram</a></li>\n</ul>\n',
         hint: 'Three li, each with an a inside.',
         checks: [
           { message: 'Three links in the list', dom: { selector: 'ul li a', count: 3 } },

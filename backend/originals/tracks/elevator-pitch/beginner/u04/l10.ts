@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Challenge: the dress rehearsal',
-  summary: 'Friday, four days before pitch night. Tunde has booked the big boardroom and invited the whole office: forty people, including the CEO. Someone has set up a microphone. Someone else has a stopwatch. Ada\'s heart is racing.',
+  summary: 'Friday, four days before pitch night. Timur has booked the big boardroom and invited the whole office: forty people, including the CEO. Someone has set up a microphone. Someone else has a stopwatch. Ada\'s heart is racing.',
   minutes: 14,
   milestone: 'UNIT_CHALLENGE',
   outcomes: [
@@ -17,9 +17,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 4 p.m. The boardroom.',
       beats: [
-        { speaker: 'narrator', text: 'Forty colleagues. The CEO in the front row. Tunde with a stopwatch and a whistle he refuses to explain.' },
+        { speaker: 'narrator', text: 'Forty colleagues. The CEO in the front row. Timur with a stopwatch and a whistle he refuses to explain.' },
         { speaker: 'ada', text: '(by the door, whispering) Breathe. I\'m excited. I\'m... very excited.' },
-        { speaker: 'narrator', text: 'Tunde: "Ladies and gentlemen, the finalist. Sixty seconds. Starting... now."' },
+        { speaker: 'narrator', text: 'Timur: "Ladies and gentlemen, the finalist. Sixty seconds. Starting... now."' },
       ],
     },
   ],
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         prompt: 'During the pitch: do it, or don\'t?',
         groups: ['Do it', 'Don\'t'],
         items: [
-          { text: 'Soften the voice for the Tunde story', group: 0 },
+          { text: 'Soften the voice for the Timur story', group: 0 },
           { text: 'Read from the phone', group: 1 },
           { text: 'Step forward for the ask', group: 0 },
           { text: 'Rush to finish in 40 seconds', group: 1 },
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Sorry, sorry, can I start again?"', why: 'Turns a pause into a big moment.' },
           { text: 'Read the full script from her phone', why: 'Back to the hostage video.' },
-          { text: 'Pause, breathe, repeat her last beat: "So, Tunde swore he\'d paid..." and carry on' },
+          { text: 'Pause, breathe, repeat her last beat: "So, Timur swore he\'d paid..." and carry on' },
         ],
         answer: 2,
       },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'The CEO laughs at the Tunde line. What should Ada do?',
+        prompt: 'The CEO laughs at the Timur line. What should Ada do?',
         options: [
           { text: 'Talk over the laugh', why: 'You\'ll lose your next line in the noise.' },
           { text: 'Pause and let the laugh finish, then carry on' },
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'ada',
-        message: '57 seconds. Tunde blew the whistle and shouted "NO HOSTAGES!" The CEO stood up and said, "Whatever happens on Tuesday, we\'re sponsoring your next ten offices." ARJUN.',
+        message: '57 seconds. Timur blew the whistle and shouted "NO HOSTAGES!" The CEO stood up and said, "Whatever happens on Tuesday, we\'re sponsoring your next ten offices." ARJUN.',
         prompt: 'What does Arjun reply?',
         options: [
           { text: 'Two weeks ago: 41 seconds of reading. Today: 57 seconds that got you a sponsor. That\'s Chapter 4.' },
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tunde\'s verdict.',
+        prompt: 'Build Timur\'s verdict.',
         tiles: ['No', 'hostages!', '57', 'seconds!'],
         distractors: ['41'],
       },
@@ -157,7 +157,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Next week: pitch night',
-    summary: 'Arjun: "The words work. The delivery works. Two things left before Tuesday. One: your ask has to be sharper. Two: the judges get two minutes of questions. And Mrs Adeyemi asks the hardest ones."',
+    summary: 'Arjun: "The words work. The delivery works. Two things left before Tuesday. One: your ask has to be sharper. Two: the judges get two minutes of questions. And Mrs Romano asks the hardest ones."',
   },
   notes: 'Unit Challenge: reviews Chapter 4. The CEO sponsorship and boardroom rehearsal are fictional.',
 };

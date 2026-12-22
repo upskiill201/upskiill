@@ -11,7 +11,7 @@ import l09 from './l09';
 import l10 from './l10';
 
 /**
- * Chapter 1 — 5 weeks to Kamau. "What's the question?" First Python (print,
+ * Chapter 1 — 5 weeks to Berg. "What's the question?" First Python (print,
  * numbers, variables, lists), loading a CSV with pandas, rows and columns,
  * value_counts, a good data question and column types. Lessons 1–5 are the
  * free stretch. Outline: docs/originals/data-science-for-beginners-outline.md.
@@ -19,8 +19,8 @@ import l10 from './l10';
 const unit: OriginalUnit = {
   key: 'u01',
   title: "What's the question?",
-  marker: '5 weeks to Kamau',
-  story: 'Kamau says 1 in 3 deliveries is late and wants to know why. Zanele has never written code. Emeka says it\'s one driver.',
+  marker: '5 weeks to Berg',
+  story: 'Berg says 1 in 3 deliveries is late and wants to know why. Yuna has never written code. Enzo says it\'s one driver.',
   goal: 'Write your first Python, load a dataset with pandas and turn a vague worry into a clear question.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],
 };

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Choosing between two',
-  summary: 'Njangi Pay: 315,000, a team, Ngozi, a review after probation, a 50-minute commute. Kmer: 280,000, Mr Tamba, the only developer, a 20-minute walk. Both are good. Clinton has two days. Here\'s how he decides.',
+  summary: 'Penny Pay: 3,150, a team, Naomi, a review after probation, a 50-minute commute. Cascade: $2,800, Mr Tanner, the only developer, a 20-minute walk. Both are good. Clinton has two days. Here\'s how he decides.',
   minutes: 12,
   outcomes: ['Use a simple method to choose between offers', 'Weigh what matters most to you', 'Check the decision with your gut and with people you trust'],
   learn: [
@@ -13,9 +13,9 @@ const lesson: OriginalLesson = {
       title: 'Four steps to a decision',
       steps: [
         { title: '1. Pick your top three priorities', body: 'Clinton\'s: learning from experienced developers, building payment tools, enough money to help his mum.' },
-        { title: '2. Score each offer on those three', body: 'Learning: Njangi 5, Kmer 2. Payments: Njangi 5, Kmer 3. Money: Njangi 4, Kmer 3. The total isn\'t magic, but it shows a clear pattern.' },
-        { title: '3. Do the gut check', body: 'Imagine phoning to accept each one. Which call feels like relief? Which feels like a loss? Clinton feels relief at Njangi, and sadness about leaving Mr Tamba, which is not the same as wanting Kmer.' },
-        { title: '4. Talk to one or two people', body: 'Miracle and Mrs Ewane. Not to decide for him, but to spot anything he\'s missed. Miracle asks: "Would you regret not learning from a team in your first job?"' },
+        { title: '2. Score each offer on those three', body: 'Learning: Penny Pay 5, Cascade 2. Payments: Penny Pay 5, Cascade 3. Money: Penny Pay 4, Cascade 3. The total isn\'t magic, but it shows a clear pattern.' },
+        { title: '3. Do the gut check', body: 'Imagine phoning to accept each one. Which call feels like relief? Which feels like a loss? Clinton feels relief at Penny Pay, and sadness about leaving Mr Tanner, which is not the same as wanting Cascade.' },
+        { title: '4. Talk to one or two people', body: 'Miracle and Mrs Evans. Not to decide for him, but to spot anything he\'s missed. Miracle asks: "Would you regret not learning from a team in your first job?"' },
       ],
     },
     {
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton chooses between Njangi Pay and Kmer.',
+    scenario: 'Clinton chooses between Penny Pay and Cascade.',
     items: [
       {
         kind: 'orderLines',
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Better at Njangi Pay or Kmer, for Clinton\'s priorities?',
-        groups: ['Njangi Pay', 'Kmer'],
+        prompt: 'Better at Penny Pay or Cascade, for Clinton\'s priorities?',
+        groups: ['Penny Pay', 'Cascade'],
         items: [
           { text: 'Learning from a team', group: 0 },
           { text: 'A shorter commute', group: 1 },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the confusion in Clinton\'s gut check.',
-        lines: ['Accepting Njangi feels like relief.', 'Feeling sad about Mr Tamba means I must choose Kmer.', 'Leaving someone kind can still be the right choice.'],
+        lines: ['Accepting Penny Pay feels like relief.', 'Feeling sad about Mr Tanner means I must choose Cascade.', 'Leaving someone kind can still be the right choice.'],
         bug: 1,
         explanation: 'Sadness about leaving isn\'t the same as wanting to stay.',
       },
@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each priority to its scores (Njangi Pay vs Kmer).',
+        prompt: 'Match each priority to its scores (Penny Pay vs Cascade).',
         pairs: [
           ['Learning', '5 vs 2'],
           ['Payments work', '5 vs 3'],

@@ -17,11 +17,11 @@ const lesson: OriginalLesson = {
       title: 'Two ways to read Mr Pryce',
       before: {
         label: '"He\'s a villain"',
-        text: 'He\'s trying to rob us.\n£28,000 is an insult.\nHe doesn\'t care about the app.\nSo we fight him, or we give in.',
+        text: 'He\'s trying to rob us.\n$28,000 is an insult.\nHe doesn\'t care about the app.\nSo we fight him, or we give in.',
       },
       after: {
         label: '"He\'s doing his job"',
-        text: 'Procurement managers are often measured on savings: how far below the first quote they land.\nThe low offer and the deadline are part of that job.\nMs Okafor-Lane, the digital director, wants the app live before the spring sale.\nSo: answer the tactics calmly, and talk to the person who needs the app.',
+        text: 'Procurement managers are often measured on savings: how far below the first quote they land.\nThe low offer and the deadline are part of that job.\nMs Osborne-Lane, the digital director, wants the app live before the spring sale.\nSo: answer the tactics calmly, and talk to the person who needs the app.',
       },
       notes: [
         'Hard on purpose: tactics like extreme offers and deadlines, used to move you.',
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the person to what they care about.',
         pairs: [
           ['Mr Pryce', 'Savings against the quote'],
-          ['Ms Okafor-Lane', 'The app live before the sale'],
+          ['Ms Osborne-Lane', 'The app live before the sale'],
           ['Arjun', 'A fair contract that pays the team'],
         ],
       },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why might Ms Okafor-Lane be a key person to talk to?',
+        prompt: 'Why might Ms Osborne-Lane be a key person to talk to?',
         options: [
           { text: 'She\'s nicer', why: 'Her interests differ, which helps the deal.' },
           { text: 'She needs the app to work and to launch on time, not just to be cheap' },
@@ -104,7 +104,7 @@ const lesson: OriginalLesson = {
           'Pryce is measured on savings.',
           'The spring sale is a real deadline.',
           'Pryce wants to destroy small agencies.',
-          'Ms Okafor-Lane owns the app.',
+          'Ms Osborne-Lane owns the app.',
         ],
         bug: 2,
         fix: 'Pryce is pushing for a low price; that\'s his job.',

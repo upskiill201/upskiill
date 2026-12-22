@@ -1,38 +1,38 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 1 · Chapter 1 · Lesson 11 — honest skill levels. Honesty choice: "Fluent in French"? */
+/** Level 1 · Chapter 1 · Lesson 11 — honest skill levels. Honesty choice: "Fluent in Spanish"? */
 const lesson: OriginalLesson = {
   key: 'l11',
-  title: '"Fluent in French"?',
-  summary: 'Njangi Pay\'s graduate advert says "French is a plus". Clinton\'s French is... schoolboy French. Cameroon is bilingual, and everyone writes "fluent" anyway. Should he?',
+  title: '"Fluent in Spanish"?',
+  summary: 'Penny Pay\'s graduate advert says "Spanish is a plus". Clinton\'s Spanish is... schoolboy Spanish. Half of Portland tech seems to speak it, and everyone writes "fluent" anyway. Should he?',
   minutes: 12,
   outcomes: ['Describe a skill level honestly and still make it a strength', 'Explain why overclaiming backfires', 'Use simple, clear levels for languages and tools'],
   learn: [
     {
       kind: 'story',
-      title: '"French is a plus"',
+      title: '"Spanish is a plus"',
       beats: [
-        { speaker: 'narrator', text: 'Sunday night. Njangi Pay posts its graduate developer role. Clinton reads it four times. At the bottom: "French is a plus."' },
-        { speaker: 'clinton', text: 'Cameroon is bilingual. I did French at school. I can order food, argue with a taxi driver, and understand most of a meeting if people speak slowly. That\'s basically fluent, right?' },
-        { speaker: 'narrator', text: 'He types "Languages: English (native), French (fluent)". It looks great.' },
-        { speaker: 'miracle', text: 'Njangi Pay\'s head office is in Douala. Half the team speaks French all day. What happens when Brenda switches to French in the interview?' },
+        { speaker: 'narrator', text: 'Sunday night. Penny Pay posts its graduate developer role. Clinton reads it four times. At the bottom: "Spanish is a plus."' },
+        { speaker: 'clinton', text: 'I did Spanish at school. I can order food, argue with a taxi driver, and understand most of a meeting if people speak slowly. That\'s basically fluent, right?' },
+        { speaker: 'narrator', text: 'He types "Languages: English (native), Spanish (fluent)". It looks great.' },
+        { speaker: 'miracle', text: 'Penny Pay\'s head office is in Portland. Half the team speaks Spanish all day. What happens when Brenda switches to Spanish in the interview?' },
         { speaker: 'tey', text: 'Overclaiming feels like a small shortcut. But skills on a CV get tested, in interviews and in the first week of the job. The good news: an honest level, said well, is still a strength.' },
       ],
       choice: {
         prompt: 'What should Clinton write?',
         options: [
           {
-            text: '"French: intermediate (comfortable in everyday conversation, improving my work French)."',
-            outcome: 'In the interview, Brenda asks two questions in French. Clinton answers simply and says he\'s taking an online course. She writes "honest, improving" in her notes. That\'s a plus.',
+            text: '"Spanish: intermediate (comfortable in everyday conversation, improving my work Spanish)."',
+            outcome: 'In the interview, Brenda asks two questions in Spanish. Clinton answers simply and says he\'s taking an online course. She writes "honest, improving" in her notes. That\'s a plus.',
             best: true,
           },
           {
-            text: '"French: fluent." Everyone exaggerates languages.',
-            outcome: 'Brenda switches to French. Clinton freezes, then stumbles. Now she wonders what else on the CV is stretched.',
+            text: '"Spanish: fluent." Everyone exaggerates languages.',
+            outcome: 'Brenda switches to Spanish. Clinton freezes, then stumbles. Now she wonders what else on the CV is stretched.',
           },
           {
-            text: 'Leave French off completely, since it\'s not perfect.',
-            outcome: 'Safe, but he hides a real "plus" the advert asked for. Intermediate French is worth saying.',
+            text: 'Leave Spanish off completely, since it\'s not perfect.',
+            outcome: 'Safe, but he hides a real "plus" the advert asked for. Intermediate Spanish is worth saying.',
           },
         ],
       },
@@ -61,21 +61,21 @@ const lesson: OriginalLesson = {
         prompt: 'Honest level, or overclaim?',
         groups: ['Honest', 'Overclaim'],
         items: [
-          { text: 'French: intermediate, comfortable in conversation', group: 0 },
+          { text: 'Spanish: intermediate, comfortable in conversation', group: 0 },
           { text: 'Expert in 12 programming languages (used 3 once)', group: 1 },
           { text: 'Excel: comfortable with formulas and charts', group: 0 },
-          { text: 'Fluent in French (can order food)', group: 1 },
+          { text: 'Fluent in Spanish (can order food)', group: 1 },
         ],
       },
       {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'brenda',
-        message: 'Je vois que vous parlez français. Pourquoi Njangi Pay?',
+        message: 'Veo que hablas español. ¿Por qué Penny Pay?',
         options: [
-          { text: '(Silence, then English) Sorry, I don\'t really speak French.', why: 'Only a problem because his CV said "fluent". With "intermediate", even a simple answer is fine.' },
-          { text: 'Parce que j\'aime votre application. Mon français est intermédiaire, je l\'améliore chaque semaine.' },
-          { text: 'Can we do this in English? My French is fluent but I\'m tired.', why: 'That sounds like exactly what it is: an excuse.' },
+          { text: '(Silence, then English) Sorry, I don\'t really speak Spanish.', why: 'Only a problem because his CV said "fluent". With "intermediate", even a simple answer is fine.' },
+          { text: 'Porque me gusta su aplicación. Mi español es intermedio y lo mejoro cada semana.' },
+          { text: 'Can we do this in English? My Spanish is fluent but I\'m tired.', why: 'That sounds like exactly what it is: an excuse.' },
         ],
         answer: 1,
       },
@@ -120,13 +120,13 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Taking an online course and naming it', group: 0 },
           { text: '"I plan to learn it one day"', group: 1 },
-          { text: 'Practising French with colleagues at the meet-up', group: 0 },
+          { text: 'Practising Spanish with colleagues at the meet-up', group: 0 },
           { text: 'Saying you\'re fluent and hoping', group: 1 },
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Clinton\'s honest French level, from the story? (one word)',
+        prompt: 'Clinton\'s honest Spanish level, from the story? (one word)',
         answers: ['intermediate'],
         placeholder: 'One word',
       },
@@ -152,7 +152,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Look up the CEFR language levels (A1 to C2). Work out your honest level for every language you speak, and how you\'d describe it in plain words.',
   },
-  notes: 'Cameroon\'s official languages are English and French (constitution, 1961/1996); Douala is predominantly francophone, Buea anglophone. CEFR (Common European Framework of Reference for Languages, Council of Europe) levels A1–C2 are widely used to state language levels on CVs. Honesty choice per playbook §8a.7. French in the chatReply: "I see you speak French. Why Njangi Pay?" / "Because I like your app. My French is intermediate; I improve it every week."',
+  notes: 'Oregon\'s official languages are English and Spanish (constitution, 1961/1996); Portland is predominantly Spanish-speaking, Eugene English-speaking. CEFR (Common European Framework of Reference for Languages, Council of Europe) levels A1–C2 are widely used to state language levels on CVs. Honesty choice per playbook §8a.7. Spanish in the chatReply: "I see you speak Spanish. Why Penny Pay?" / "Because I like your app. My Spanish is intermediate; I improve it every week."',
 };
 
 export default lesson;

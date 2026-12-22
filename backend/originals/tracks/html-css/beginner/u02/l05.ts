@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: Clinton\'s track list',
-  summary: 'Clinton sends Kofi his "official ranking" of every Mensah Beats track, as one enormous voice note. Kofi turns it into a page people can actually read. Scanning, emphasis and lists, mixed together.',
+  summary: 'Clinton sends Niko his "official ranking" of every Mendes Beats track, as one enormous voice note. Niko turns it into a page people can actually read. Scanning, emphasis and lists, mixed together.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Make a page scannable with headings and short paragraphs', 'Use strong and em for meaning', 'Build bullet and numbered lists'],
@@ -13,8 +13,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The official ranking',
       beats: [
-        { speaker: 'narrator', text: 'Thursday. A voice note from Clinton, six minutes long, titled "OFFICIAL MENSAH BEATS RANKING (do not argue)".' },
-        { speaker: 'clinton', text: 'Number one, Jollof Bounce, obviously. Number two, Sunrise in Osu, it\'s a vibe. Number three, Night Bus, it\'s sad but in a good way. Put this on your website. I\'m serious. Do not argue.' },
+        { speaker: 'narrator', text: 'Thursday. A voice note from Clinton, six minutes long, titled "OFFICIAL MENDES BEATS RANKING (do not argue)".' },
+        { speaker: 'clinton', text: 'Number one, Jelly Bounce, obviously. Number two, Sunrise in Rio, it\'s a vibe. Number three, Night Bus, it\'s sad but in a good way. Put this on your website. I\'m serious. Do not argue.' },
         { speaker: 'kofi', text: 'I\'m not putting a six-minute voice note on my website.' },
         { speaker: 'tey', text: 'But a "Fan favourites" section? That he could build in two minutes. Let\'s see if the first week of this chapter stuck.' },
       ],
@@ -35,23 +35,23 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Build Clinton\'s ranking: an h2 Fan favourites, then a numbered list: Jollof Bounce, Sunrise in Osu, Night Bus to Kumasi',
+        prompt: 'Build Clinton\'s ranking: an h2 Fan favourites, then a numbered list: Jelly Bounce, Sunrise in Rio, Night Bus to Boulder',
         starter: '',
-        solution: '<h2>Fan favourites</h2>\n<ol>\n  <li>Jollof Bounce</li>\n  <li>Sunrise in Osu</li>\n  <li>Night Bus to Kumasi</li>\n</ol>\n',
+        solution: '<h2>Fan favourites</h2>\n<ol>\n  <li>Jelly Bounce</li>\n  <li>Sunrise in Rio</li>\n  <li>Night Bus to Boulder</li>\n</ol>\n',
         hint: 'An h2, then an ol with three li, in Clinton\'s order.',
         checks: [
           { message: 'A heading Fan favourites', dom: { selector: 'h2', text: 'Fan favourites' } },
           { message: 'A numbered list of three tracks', dom: { selector: 'ol > li', count: 3 } },
-          { message: 'Jollof Bounce is in the ranking', dom: { selector: 'ol li', text: 'Jollof Bounce' } },
+          { message: 'Jelly Bounce is in the ranking', dom: { selector: 'ol li', text: 'Jelly Bounce' } },
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Tap the line that breaks the list.',
         language: 'html',
-        lines: ['<ol>', '  <li>Jollof Bounce</li>', '  <p>Sunrise in Osu</p>', '  <li>Night Bus to Kumasi</li>', '</ol>'],
+        lines: ['<ol>', '  <li>Jelly Bounce</li>', '  <p>Sunrise in Rio</p>', '  <li>Night Bus to Boulder</li>', '</ol>'],
         bug: 2,
-        fix: '  <li>Sunrise in Osu</li>',
+        fix: '  <li>Sunrise in Rio</li>',
         explanation: 'Only li goes directly inside a list. A p there breaks the numbering.',
       },
       {
@@ -68,8 +68,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add Clinton\'s note under the list: a paragraph Do not argue, with not in em',
-        starter: '<ol>\n  <li>Jollof Bounce</li>\n</ol>\n',
-        solution: '<ol>\n  <li>Jollof Bounce</li>\n</ol>\n<p>Do <em>not</em> argue.</p>\n',
+        starter: '<ol>\n  <li>Jelly Bounce</li>\n</ol>\n',
+        solution: '<ol>\n  <li>Jelly Bounce</li>\n</ol>\n<p>Do <em>not</em> argue.</p>\n',
         hint: 'A new p under the list: <p>Do <em>not</em> argue.</p>',
         checks: [
           { message: 'A paragraph that says Do not argue', dom: { selector: 'p', text: 'Do not argue' } },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         prompt: 'Why would a six-minute voice note make a bad web page?',
         options: [
           { text: 'Voice notes are illegal on websites', why: 'They aren\'t. But a long unstructured block, spoken or written, loses people.' },
-          { text: 'It wouldn\'t, it\'s perfect', why: 'Efua would close the tab in five seconds.' },
+          { text: 'It wouldn\'t, it\'s perfect', why: 'Emma would close the tab in five seconds.' },
           { text: 'People scan pages; a long block with no structure gets skipped' },
         ],
         answer: 2,
@@ -123,7 +123,7 @@ const lesson: OriginalLesson = {
         from: 'clinton',
         message: 'You changed my voice note into a LIST? Where\'s the passion?',
         options: [
-          { text: 'There was no passion.', why: 'There was a lot of passion. Kofi kept it, just in a shape people read.' },
+          { text: 'There was no passion.', why: 'There was a lot of passion. Niko kept it, just in a shape people read.' },
           { text: 'The passion is in the ranking. Now people can actually read it.' },
           { text: 'I\'ll put the voice note back.', why: 'Six minutes of audio is how fans get lost. The list works.' },
         ],
@@ -133,7 +133,7 @@ const lesson: OriginalLesson = {
         kind: 'writeCode',
         prompt: 'A What I make section: an h2 What I make, a short paragraph, then a bullet list of three genres',
         starter: '',
-        solution: '<h2>What I make</h2>\n<p>Beats for every mood.</p>\n<ul>\n  <li>Afrobeats</li>\n  <li>Amapiano</li>\n  <li>Highlife</li>\n</ul>\n',
+        solution: '<h2>What I make</h2>\n<p>Beats for every mood.</p>\n<ul>\n  <li>Afrobeats</li>\n  <li>Amapiano</li>\n  <li>Samba</li>\n</ul>\n',
         hint: 'h2, then p, then a ul with three li.',
         checks: [
           { message: 'A heading What I make', dom: { selector: 'h2', text: 'What I make' } },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Moving together',
-  summary: '2 weeks to Kamau. Remi asks: "Longer trips take longer, obviously. But how much does distance matter compared with, say, the time of day?" One number answers that: the correlation. It\'s also one of the most misunderstood numbers in data.',
+  summary: '2 weeks to Berg. Remi asks: "Longer trips take longer, obviously. But how much does distance matter compared with, say, the time of day?" One number answers that: the correlation. It\'s also one of the most misunderstood numbers in data.',
   minutes: 12,
   outcomes: [
     'Measure how two number columns move together with corr()',
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Hour and actual_days: -0.06. What can Zanele conclude?',
+        prompt: 'Hour and actual_days: -0.06. What can Yuna conclude?',
         options: [
           { text: 'Across all days, there\'s no straight-line link; check slices before ruling it out' },
           { text: 'The hour never matters', why: 'On Fridays it matters enormously.' },
@@ -120,7 +120,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         from: 'remi',
         message: 'Distance correlates 0.71 with delivery time. Can I say "distance explains 71%"?',
-        prompt: 'Zanele\'s best reply?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Yes, that\'s what it means.', why: 'A correlation isn\'t a percentage.' },
           { text: 'No. Say "longer trips take clearly longer: a strong link." 0.71 isn\'t a percentage of anything.' },

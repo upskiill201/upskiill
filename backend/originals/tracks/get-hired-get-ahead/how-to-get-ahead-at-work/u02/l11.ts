@@ -21,8 +21,8 @@ const lesson: OriginalLesson = {
         prompt: 'What should Clinton do?',
         options: [
           {
-            text: 'Bring it to Ngozi: what\'s happening, why he thinks it\'s caused by late syncs, and offer to own a fix with finance.',
-            outcome: 'Ngozi: "Yes. Two weeks, pair with someone in finance, and keep Goal 1 moving." Clinton has his problem nobody owned.',
+            text: 'Bring it to Naomi: what\'s happening, why he thinks it\'s caused by late syncs, and offer to own a fix with finance.',
+            outcome: 'Naomi: "Yes. Two weeks, pair with someone in finance, and keep Goal 1 moving." Clinton has his problem nobody owned.',
             best: true,
           },
           {
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'orderLines',
-        prompt: 'Put Clinton\'s pitch to Ngozi in order.',
+        prompt: 'Put Clinton\'s pitch to Naomi in order.',
         lines: ['What\'s happening', 'Why he thinks it happens', 'His offer to own a fix', 'Ask how much time he can spend'],
       },
       {
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good way to take ownership, or not?',
         groups: ['Good', 'Not good'],
         items: [
-          { text: 'Agree scope with Ngozi first', group: 0 },
+          { text: 'Agree scope with Naomi first', group: 0 },
           { text: 'Fix it secretly at the weekend', group: 1 },
           { text: 'Pair with someone in finance', group: 0 },
           { text: 'Complain louder in the chat', group: 1 },
@@ -74,9 +74,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick Clinton\'s message to Ngozi.',
+        prompt: 'Pick Clinton\'s message to Naomi.',
         from: 'clinton',
-        message: 'What do I say to Ngozi about the payout report?',
+        message: 'What do I say to Naomi about the payout report?',
         options: [
           { text: '"Finance is useless."', why: 'Describe the problem and offer to help.' },
           { text: 'Nothing, it\'s not ours.', why: 'He has the right knowledge to help.' },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each choice to its result.',
         pairs: [
-          ['Bring it to Ngozi with an offer', 'Two weeks, paired with finance'],
+          ['Bring it to Naomi with an offer', 'Two weeks, paired with finance'],
           ['Ignore it', 'Monday number five, six...'],
           ['Secret weekend fix', 'Two teams annoyed'],
         ],

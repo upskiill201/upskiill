@@ -11,13 +11,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Tap each part of Clinton\'s opening',
-      text: 'Dear Ms Fon,\nFor two years, my mum\'s savings group kept its accounts in a school exercise book, and every month someone swore they had paid. In March I built them a one-page tracker, and the arguments stopped. Njangi Pay is solving that same problem for 200,000 groups, which is why I\'m applying for your Graduate Developer role.',
+      text: 'Dear Ms Ford,\nFor two years, my mum\'s savings group kept its accounts in a school exercise book, and every month someone swore they had paid. In March I built them a one-page tracker, and the arguments stopped. Penny Pay is solving that same problem for 200,000 groups, which is why I\'m applying for your Graduate Developer role.',
       hotspots: [
-        { phrase: 'Dear Ms Fon,', note: 'A real name. He met her at the careers fair, so he uses it. If you don\'t know a name, "Dear Njangi Pay team" is fine. Avoid "To whom it may concern".' },
+        { phrase: 'Dear Ms Ford,', note: 'A real name. He met her at the careers fair, so he uses it. If you don\'t know a name, "Dear Penny Pay team" is fine. Avoid "To whom it may concern".' },
         { phrase: 'For two years, my mum\'s savings group kept its accounts in a school exercise book', note: 'A picture. Brenda can see the exercise book. Stories beat statements.' },
         { phrase: 'and every month someone swore they had paid', note: 'The problem, in human terms. A little tension makes people keep reading.' },
         { phrase: 'In March I built them a one-page tracker, and the arguments stopped.', note: 'His action and the result, in one sentence. Proof before he\'s even said the job title.' },
-        { phrase: 'Njangi Pay is solving that same problem for 200,000 groups', note: 'The bridge: his small story connects to their big mission. This is "why them" in a single line.' },
+        { phrase: 'Penny Pay is solving that same problem for 200,000 groups', note: 'The bridge: his small story connects to their big mission. This is "why them" in a single line.' },
         { phrase: 'which is why I\'m applying for your Graduate Developer role.', note: 'The role, named at the end of the paragraph, not the start. By now Brenda wants to know what he\'s applying for.' },
       ],
     },
@@ -50,9 +50,9 @@ const lesson: OriginalLesson = {
         prompt: 'Good greeting, or avoid?',
         groups: ['Good', 'Avoid'],
         items: [
-          { text: 'Dear Ms Fon,', group: 0 },
+          { text: 'Dear Ms Ford,', group: 0 },
           { text: 'To whom it may concern,', group: 1 },
-          { text: 'Dear Njangi Pay team,', group: 0 },
+          { text: 'Dear Penny Pay team,', group: 0 },
           { text: 'Hey guys!', group: 1 },
           { text: 'Dear Sir,', group: 1 },
         ],
@@ -63,13 +63,13 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Kept its accounts in a school exercise book', 'A picture the reader can see'],
           ['The arguments stopped', 'The result'],
-          ['Njangi Pay is solving that for 200,000 groups', 'The bridge to them'],
+          ['Penny Pay is solving that for 200,000 groups', 'The bridge to them'],
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Tap the line that would weaken this opening.',
-        lines: ['My mum\'s njangi kept its accounts in an exercise book.', 'I am a passionate and dynamic person who loves technology.', 'Njangi Pay is solving that problem for 200,000 groups.'],
+        lines: ['My mum\'s savings club kept its accounts in an exercise book.', 'I am a passionate and dynamic person who loves technology.', 'Penny Pay is solving that problem for 200,000 groups.'],
         bug: 1,
         explanation: 'Adjectives break the story. The other lines show passion without saying it.',
       },
@@ -81,14 +81,14 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Dear Sir" is safest.', why: 'It assumes a man and sounds old. A team greeting is better.' },
           { text: 'Skip the greeting.', why: 'A greeting is still expected. Use the team.' },
-          { text: '"Dear Njangi Pay team" or "Dear Hiring Team" works, and it\'s friendlier.' },
+          { text: '"Dear Penny Pay team" or "Dear Hiring Team" works, and it\'s friendlier.' },
         ],
         answer: 2,
       },
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Ngum\'s opening for an accounting role at a Douala bakery chain. Which is best?',
+        prompt: 'Nina\'s opening for an accounting role at a Portland bakery chain. Which is best?',
         options: [
           { text: '"Last season my netball club\'s money lived in three notebooks and a WhatsApp chat. I built one cash book and we finished with a surplus. You run 12 bakeries on tight margins, which is why I\'m applying for your Junior Accountant role."' },
           { text: '"I am writing to apply for the Junior Accountant role."', why: 'The most-read line, wasted.' },

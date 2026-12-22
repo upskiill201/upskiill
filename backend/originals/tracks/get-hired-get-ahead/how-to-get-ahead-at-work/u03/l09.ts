@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Don\'t hint, ask',
-  summary: 'Before his first ask, Clinton spent two months hinting: sighing about his title, mentioning friends who\'d been promoted. Ngozi never noticed. Miracle explains why hints almost never work.',
+  summary: 'Before his first ask, Clinton spent two months hinting: sighing about his title, mentioning friends who\'d been promoted. Naomi never noticed. Miracle explains why hints almost never work.',
   minutes: 11,
   outcomes: ['Recognise hinting', 'Ask clearly about growth', 'Keep the ask about you, not others'],
   learn: [
     {
       kind: 'compare',
       title: 'Hinting vs. asking',
-      before: { label: 'Hinting', text: '"My friend at another company just became a Developer after six months, haha." Sighs when "Graduate Developer" appears in an email. Jokes about his title in stand-up.\n\nNgozi hears small talk, or a complaint. She doesn\'t realise he wants a plan.' },
-      after: { label: 'Asking clearly', text: '"In our next 1:1, could we spend ten minutes on my growth? I\'d like to work towards Developer and want to understand what that takes."\n\nClear, calm, about him. Ngozi puts it on the agenda.' },
+      before: { label: 'Hinting', text: '"My friend at another company just became a Developer after six months, haha." Sighs when "Graduate Developer" appears in an email. Jokes about his title in stand-up.\n\nNaomi hears small talk, or a complaint. She doesn\'t realise he wants a plan.' },
+      after: { label: 'Asking clearly', text: '"In our next 1:1, could we spend ten minutes on my growth? I\'d like to work towards Developer and want to understand what that takes."\n\nClear, calm, about him. Naomi puts it on the agenda.' },
       notes: [
         'Hints are easy to miss or misread as complaints.',
         'Ask for time to talk about growth, explicitly.',
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why didn\'t Ngozi notice the hints?',
+        prompt: 'Why didn\'t Naomi notice the hints?',
         options: [
           { text: 'She ignores Clinton', why: 'Hints are just easy to miss.' },
           { text: 'Hints are easy to miss or sound like small talk or complaints' },
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that makes it about others.',
-        lines: ['I\'d like to work towards Developer.', 'If Kemi gets promoted before me I\'ll be upset.', 'What would that take?'],
+        lines: ['I\'d like to work towards Developer.', 'If Kira gets promoted before me I\'ll be upset.', 'What would that take?'],
         bug: 1,
         explanation: 'Keep it about your own criteria and growth.',
       },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'The room where you know nobody',
-  summary: 'Clinton runs a 40-person meet-up, but at the Douala fintech evening he knows nobody. He stands by the snacks for 20 minutes, holding a juice. Then he remembers Miracle\'s four steps.',
+  summary: 'Clinton runs a 40-person meet-up, but at the Portland fintech evening he knows nobody. He stands by the snacks for 20 minutes, holding a juice. Then he remembers Miracle\'s four steps.',
   minutes: 12,
   outcomes: ['Prepare for an event in five minutes', 'Start a conversation with a stranger', 'Leave a conversation politely and follow up'],
   learn: [
@@ -12,10 +12,10 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Four steps for any event',
       steps: [
-        { title: '1. Before: one goal, one line', body: 'Set a small goal: "Have three real conversations." Prepare one line about yourself: "I\'m Clinton, final-year CS at Buea. I built a savings-group tracker and I\'m trying to get into payments."' },
+        { title: '1. Before: one goal, one line', body: 'Set a small goal: "Have three real conversations." Prepare one line about yourself: "I\'m Clinton, final-year CS at Eugene. I built a savings-group tracker and I\'m trying to get into payments."' },
         { title: '2. Start: find someone alone', body: 'Look for someone standing on their own, or a group of two with an open circle. Ask about the event or the talk: "What did you think of the speaker?" Questions are easier than introductions.' },
-        { title: '3. During: listen more than you talk', body: 'Ask about their work, then their opinion. Say your one line when they ask. Remember one detail: Etienne works on fraud checks and loves football.' },
-        { title: '4. Leave and follow up', body: 'After ten minutes or so: "It\'s been great talking. I\'ll let you meet some more people. Can I connect with you on LinkedIn?" Within a day, connect with a note using the detail: "Great to meet you, Etienne. Hope your team wins on Sunday."' },
+        { title: '3. During: listen more than you talk', body: 'Ask about their work, then their opinion. Say your one line when they ask. Remember one detail: Ethan works on fraud checks and loves football.' },
+        { title: '4. Leave and follow up', body: 'After ten minutes or so: "It\'s been great talking. I\'ll let you meet some more people. Can I connect with you on LinkedIn?" Within a day, connect with a note using the detail: "Great to meet you, Ethan. Hope your team wins on Sunday."' },
       ],
     },
     {
@@ -25,7 +25,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton at the Douala fintech evening.',
+    scenario: 'Clinton at the Portland fintech evening.',
     items: [
       {
         kind: 'orderLines',
@@ -58,10 +58,10 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best line to leave the conversation.',
         from: 'clinton',
-        message: 'I\'ve been talking to Etienne for ten minutes. How do I leave without being rude?',
+        message: 'I\'ve been talking to Ethan for ten minutes. How do I leave without being rude?',
         options: [
           { text: 'Just walk away mid-sentence.', why: 'Rude. Close it warmly.' },
-          { text: 'Stay with Etienne all night.', why: 'Kind, but you both came to meet people.' },
+          { text: 'Stay with Ethan all night.', why: 'Kind, but you both came to meet people.' },
           { text: '"It\'s been great talking. I\'ll let you meet some more people. Can I connect with you on LinkedIn?"' },
         ],
         answer: 2,
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that breaks step 3.',
-        lines: ['Asks Etienne what he works on.', 'Talks about his own tracker for nine of the ten minutes.', 'Remembers Etienne loves football.'],
+        lines: ['Asks Ethan what he works on.', 'Talks about his own tracker for nine of the ten minutes.', 'Remembers Ethan loves football.'],
         bug: 1,
         explanation: 'Listen more than you talk. Share your line when they ask.',
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each step to Clinton\'s action.',
         pairs: [
           ['Before', 'Goal: three real conversations'],
-          ['During', 'Remembers Etienne works on fraud checks'],
+          ['During', 'Remembers Ethan works on fraud checks'],
           ['After', 'Connects with a note about Sunday\'s match'],
         ],
       },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Complete the follow-up note.',
-        template: 'Great to [[1]] you, Etienne. Hope your team [[2]] on Sunday.',
+        template: 'Great to [[1]] you, Ethan. Hope your team [[2]] on Sunday.',
         blanks: [['meet'], ['wins']],
         distractors: ['hire', 'loses', 'pays'],
       },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write your one-line introduction: who you are, one thing you\'ve done, what you\'re looking for. Say it out loud until it feels natural.',
   },
-  notes: 'Event networking steps are common careers guidance. Etienne is a named extra (not a CastId), a fraud-checks developer Clinton meets at a Douala fintech evening (Tchami suggested him in l08). Where you live: business-card and greeting customs vary; check locally.',
+  notes: 'Event networking steps are common careers guidance. Ethan is a named extra (not a CastId), a fraud-checks developer Clinton meets at a Portland fintech evening (Chandler suggested him in l08). Where you live: business-card and greeting customs vary; check locally.',
 };
 
 export default lesson;

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l14',
   title: 'Changing from outside',
-  summary: 'Clinton had an internal bridge. Many people don\'t. David\'s cousin, a bank clerk in Douala, wants to move into data analysis with no data team at her bank. Clinton and Miracle help her plan a change from the outside.',
+  summary: 'Clinton had an internal bridge. Many people don\'t. David\'s cousin, a bank clerk in Portland, wants to move into data analysis with no data team at her bank. Clinton and Miracle help her plan a change from the outside.',
   minutes: 12,
   outcomes: ['Plan a career change without an internal route', 'Build evidence through side projects and volunteering', 'Find a bridge role'],
   learn: [

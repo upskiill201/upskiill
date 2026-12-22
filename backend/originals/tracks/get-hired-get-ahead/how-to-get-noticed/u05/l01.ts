@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Five words',
       beats: [
-        { speaker: 'narrator', text: 'Saturday. Four months to graduation. The interview invitation from Njangi Pay is still on Clinton\'s screen. He reads the last line again: "Looking forward to it. I\'ll look you up first. Brenda."' },
+        { speaker: 'narrator', text: 'Saturday. Four months to graduation. The interview invitation from Penny Pay is still on Clinton\'s screen. He reads the last line again: "Looking forward to it. I\'ll look you up first. Brenda."' },
         { speaker: 'clinton', text: 'Look me up? Where?' },
         { speaker: 'narrator', text: 'He searches his own name. First result: his LinkedIn. The photo is him at a cousin\'s wedding, holding a drink, half his face cut off. Headline: "Student at UB". About: empty. Experience: empty.' },
         { speaker: 'miracle', text: 'When I invite someone to interview, I check their LinkedIn the same day. I\'m not looking for perfection. I\'m checking that the person in the CV is real, and seeing what else they\'ve done.' },
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Fix the basics tonight: photo, headline and About, then build the rest this week.',
-            outcome: 'By midnight he has a clear photo, a headline that says what he does, and a short About with the Njangi Tracker in it. When Brenda looks on Monday, she sees the same person as the CV.',
+            outcome: 'By midnight he has a clear photo, a headline that says what he does, and a short About with the Club Tracker in it. When Brenda looks on Monday, she sees the same person as the CV.',
             best: true,
           },
           {
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
           { text: 'A party photo with half his face cut off', group: 1 },
           { text: 'A headline that says what he does', group: 0 },
           { text: 'An empty About section', group: 1 },
-          { text: 'The Njangi Tracker in his profile', group: 0 },
+          { text: 'The Club Tracker in his profile', group: 0 },
         ],
       },
       {
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap what Clinton should fix first.',
-        lines: ['Name: Clinton Ndi', 'Headline: Student at UB', 'Location: Buea, Cameroon'],
+        lines: ['Name: Clinton Nash', 'Headline: Student at UB', 'Location: Eugene, Oregon'],
         bug: 1,
         fix: 'Headline: Final-year CS student · Built a savings tracker used by 42 people',
         explanation: '"Student at UB" says almost nothing. The headline shows up everywhere he appears.',
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
         prompt: 'Does it match his CV?',
         groups: ['Matches', 'Doesn\'t'],
         items: [
-          { text: 'Njangi Tracker in both', group: 0 },
+          { text: 'Club Tracker in both', group: 0 },
           { text: 'GPA 3.0 on LinkedIn, 2.94 on the CV', group: 1 },
           { text: 'Same dates for the meet-up role', group: 0 },
         ],

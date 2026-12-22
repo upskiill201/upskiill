@@ -18,7 +18,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: '<p><strong>Why sponsors matter for promotions.</strong> Many promotion decisions are discussed in rooms you\'re not in. A sponsor is your voice there. Ngozi is the obvious one; Paul could become another.</p>',
+      html: '<p><strong>Why sponsors matter for promotions.</strong> Many promotion decisions are discussed in rooms you\'re not in. A sponsor is your voice there. Naomi is the obvious one; Paul could become another.</p>',
     },
     {
       kind: 'check',
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each person to their role for Clinton.',
         pairs: [
           ['Miracle', 'Mentor'],
-          ['Ngozi', 'Main sponsor'],
+          ['Naomi', 'Main sponsor'],
           ['Paul', 'Possible future sponsor'],
         ],
       },

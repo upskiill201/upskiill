@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 5 · Lesson 17 — story choice: declining Kmer and Mr Tamba. */
+/** Level 2 · Chapter 5 · Lesson 17 — story choice: declining Cascade and Mr Tanner. */
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'The harder call',
-  summary: 'Mr Tamba gave Clinton his first real job. He waited for his answer. Now Clinton has to tell him no. He\'d honestly rather send a text and switch his phone off.',
+  summary: 'Mr Tanner gave Clinton his first real job. He waited for his answer. Now Clinton has to tell him no. He\'d honestly rather send a text and switch his phone off.',
   minutes: 11,
   outcomes: ['Decline an offer gracefully', 'Thank people who helped you', 'Keep a relationship after saying no'],
   learn: [
@@ -12,25 +12,25 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Friday, 10am',
       beats: [
-        { speaker: 'narrator', text: 'Friday, 10am. Njangi Pay has his yes. Now Clinton stares at Mr Tamba\'s number.' },
+        { speaker: 'narrator', text: 'Friday, 10am. Penny Pay has his yes. Now Clinton stares at Mr Tanner\'s number.' },
         { speaker: 'clinton', text: 'He believed in me before anyone else. What do I even say?' },
         { speaker: 'tey', text: 'Declining well is a skill. People remember how you said no as much as how you said yes, and the people who gave you your first chance often stay in your career for years.' },
       ],
       choice: {
-        prompt: 'How should Clinton tell Mr Tamba?',
+        prompt: 'How should Clinton tell Mr Tanner?',
         options: [
           {
             text: 'Call him, thank him specifically, explain briefly, and offer to help with the handover.',
-            outcome: 'Mr Tamba is quiet, then laughs. "I knew Njangi would take you. Go and learn. Finish the tracker handover, and come back and see us." He\'s still Clinton\'s reference.',
+            outcome: 'Mr Tanner is quiet, then laughs. "I knew Penny Pay would take you. Go and learn. Finish the tracker handover, and come back and see us." He\'s still Clinton\'s reference.',
             best: true,
           },
           {
             text: 'Send a one-line text: "Sorry, I\'m taking another job."',
-            outcome: 'It\'s done in five seconds, and Mr Tamba feels like the last three months meant little.',
+            outcome: 'It\'s done in five seconds, and Mr Tanner feels like the last three months meant little.',
           },
           {
             text: 'Say nothing, and stop answering his calls.',
-            outcome: 'Mr Tamba hears it from Tchami. A reference, a friendship and a reputation, gone.',
+            outcome: 'Mr Tanner hears it from Chandler. A reference, a friendship and a reputation, gone.',
           },
         ],
       },
@@ -42,11 +42,11 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton declines Kmer.',
+    scenario: 'Clinton declines Cascade.',
     items: [
       {
         kind: 'mcq',
-        prompt: 'Why call Mr Tamba rather than text?',
+        prompt: 'Why call Mr Tanner rather than text?',
         options: [
           { text: 'Texts are illegal', why: 'A call is about respect here.' },
           { text: 'He gave Clinton his first chance; a call shows respect' },
@@ -78,15 +78,15 @@ const lesson: OriginalLesson = {
         message: 'What\'s the first thing I say when he answers?',
         options: [
           { text: '"So, bad news..."', why: 'Start with genuine thanks.' },
-          { text: '"Njangi paid more, bye."', why: 'Thank him first, explain briefly.' },
-          { text: '"Mr Tamba, first, thank you. You gave me my first real chance, and I learned so much at Kmer."' },
+          { text: '"Penny Pay paid more, bye."', why: 'Thank him first, explain briefly.' },
+          { text: '"Mr Tanner, first, thank you. You gave me my first real chance, and I learned so much at Cascade."' },
         ],
         answer: 2,
       },
       {
         kind: 'findBug',
         prompt: 'Tap the line that would hurt.',
-        lines: ['Thank you for everything.', 'Honestly, Kmer was just a back-up.', 'I\'ll finish the handover.'],
+        lines: ['Thank you for everything.', 'Honestly, Cascade was just a back-up.', 'I\'ll finish the handover.'],
         bug: 1,
         explanation: 'Unkind, and unnecessary. Explain briefly and positively.',
       },
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['A call with thanks and handover', 'Still his reference'],
           ['A one-line text', 'Three months feel small'],
-          ['Silence', 'He hears it from Tchami'],
+          ['Silence', 'He hears it from Chandler'],
         ],
       },
       {
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
         prompt: 'How should Clinton explain his choice?',
         options: [
           { text: 'Briefly: "I\'ll be on a team building payments, which is where I want to learn."' },
-          { text: 'A long list of what Kmer lacks', why: 'Brief and positive.' },
+          { text: 'A long list of what Cascade lacks', why: 'Brief and positive.' },
           { text: 'Not at all', why: 'A short, honest reason is kind.' },
         ],
         answer: 0,
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What will Clinton hand over before leaving Kmer? The ___. (one word)',
+        prompt: 'What will Clinton hand over before leaving Cascade? The ___. (one word)',
         answers: ['tracker', 'project', 'code'],
         placeholder: 'One word',
       },
@@ -128,10 +128,10 @@ const lesson: OriginalLesson = {
         prompt: 'Keeps the relationship, or ends it?',
         groups: ['Keeps it', 'Ends it'],
         items: [
-          { text: 'Visiting after he starts at Njangi', group: 0 },
+          { text: 'Visiting after he starts at Penny Pay', group: 0 },
           { text: 'Never speaking again', group: 1 },
           { text: 'Updating him on how it goes', group: 0 },
-          { text: 'Badmouthing Kmer later', group: 1 },
+          { text: 'Badmouthing Cascade later', group: 1 },
         ],
       },
     ],

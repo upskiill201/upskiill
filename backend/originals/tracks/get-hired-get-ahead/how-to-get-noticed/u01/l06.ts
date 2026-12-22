@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Showing new members how to set up their laptops', group: 0 },
           { text: 'Designing the meet-up\'s poster', group: 1 },
-          { text: 'Keeping the choir trip\'s budget under 200,000 francs', group: 2 },
+          { text: 'Keeping the choir trip\'s budget under $2,000', group: 2 },
           { text: 'Writing a song for the end-of-year show', group: 1 },
         ],
       },
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Do Clinton\'s exercise for your hobby: five lines describing what you do, then the skill hiding in each. Add the best two to your skills list.',
   },
-  notes: '200,000 CFA francs (XAF) is a plausible small trip budget in Cameroon; currency in cast-appropriate local units, playbook voice rules.',
+  notes: '2,000 US dollars is a plausible small trip budget in Oregon; currency in cast-appropriate local units, playbook voice rules.',
 };
 
 export default lesson;

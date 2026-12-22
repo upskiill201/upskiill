@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put the transition in order.',
-        lines: ['Write the handover doc', 'Pair with Kemi', 'Thank the team', 'Start a new 30-60-90 plan'],
+        lines: ['Write the handover doc', 'Pair with Kira', 'Thank the team', 'Start a new 30-60-90 plan'],
       },
       {
         kind: 'sortGroups',
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'typeAnswer',
         prompt: 'Who did Clinton hand the sync service to? (one word)',
-        answers: ['kemi'],
+        answers: ['kira'],
         placeholder: 'A name',
       },
       {

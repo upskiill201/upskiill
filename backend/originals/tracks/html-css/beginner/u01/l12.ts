@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l12',
   title: 'Comments',
-  summary: 'Miracle asks why Kofi\'s page has a section called "stuff". Comments let you leave notes in your code, for yourself and for anyone who helps you, that never show on the page.',
+  summary: 'Miracle asks why Niko\'s page has a section called "stuff". Comments let you leave notes in your code, for yourself and for anyone who helps you, that never show on the page.',
   minutes: 11,
   outcomes: ['Write an HTML comment', 'Use comments to label sections and leave notes', 'Hide part of a page without deleting it'],
   learn: [
@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'code',
       language: 'html',
-      code: '<!-- About section: Miracle says keep it short -->\n<h2>About me</h2>\n<p>I make beats on my phone in Accra.</p>',
-      caption: 'The comment is a note for Kofi and Miracle. Visitors only see the heading and paragraph.',
+      code: '<!-- About section: Miracle says keep it short -->\n<h2>About me</h2>\n<p>I make beats on my phone in Denver.</p>',
+      caption: 'The comment is a note for Niko and Miracle. Visitors only see the heading and paragraph.',
     },
     {
       kind: 'text',
-      html: '<p><strong>Three ways Kofi uses comments.</strong> To label sections, so a long page is easy to find your way around. To leave notes for Miracle ("is this too long?"). And to hide something for now, like a gig that isn\'t confirmed yet, without deleting it.</p>',
+      html: '<p><strong>Three ways Niko uses comments.</strong> To label sections, so a long page is easy to find your way around. To leave notes for Miracle ("is this too long?"). And to hide something for now, like a gig that isn\'t confirmed yet, without deleting it.</p>',
     },
     {
       kind: 'callout',
@@ -31,12 +31,12 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Hide the gig that isn\'t confirmed',
       caption: 'The second gig isn\'t confirmed yet. It\'s inside a comment, so it doesn\'t show.',
-      code: '<h2>Gigs</h2>\n<p>Sound Up Saturdays, Osu</p>\n<!-- <p>Beach party, Labadi (not confirmed)</p> -->\n',
+      code: '<h2>Gigs</h2>\n<p>Sound Up Saturdays, Baker</p>\n<!-- <p>Beach party, Lakeside (not confirmed)</p> -->\n',
       challenge: 'The beach party is confirmed! Remove <!-- and --> so it shows.',
     },
   ],
   apply: {
-    scenario: 'Kofi tidies his code with comments.',
+    scenario: 'Niko tidies his code with comments.',
     items: [
       {
         kind: 'mcq',
@@ -59,8 +59,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Add a comment above the heading that says About section',
-        starter: '<h2>About me</h2>\n<p>I make beats in Accra.</p>\n',
-        solution: '<!-- About section -->\n<h2>About me</h2>\n<p>I make beats in Accra.</p>\n',
+        starter: '<h2>About me</h2>\n<p>I make beats in Denver.</p>\n',
+        solution: '<!-- About section -->\n<h2>About me</h2>\n<p>I make beats in Denver.</p>\n',
         hint: '<!-- About section --> on its own line, above the h2.',
         checks: [
           { message: 'A comment that starts with <!--', codeIncludes: '<!--' },
@@ -88,7 +88,7 @@ const lesson: OriginalLesson = {
         groups: ['Good', 'Not in a comment'],
         items: [
           { text: 'A label like "Gigs section"', group: 0 },
-          { text: 'Kofi\'s WhatsApp password', group: 1 },
+          { text: 'Niko\'s WhatsApp password', group: 1 },
           { text: 'A question for Miracle', group: 0 },
           { text: 'A secret discount code', group: 1 },
           { text: 'A gig that isn\'t confirmed yet', group: 0 },
@@ -100,7 +100,7 @@ const lesson: OriginalLesson = {
         from: 'miracle',
         message: 'Why is there a section in your code called "stuff"? What stuff?',
         options: [
-          { text: 'It\'s fine, I know what it is.', why: 'Today, maybe. In three weeks, nobody will. Clear labels help everyone, including future Kofi.' },
+          { text: 'It\'s fine, I know what it is.', why: 'Today, maybe. In three weeks, nobody will. Clear labels help everyone, including future Niko.' },
           { text: 'Good point. I\'ll label it with a comment: <!-- Gigs section -->.' },
           { text: 'I\'ll delete the whole section.', why: 'The section is fine. It just needs a clear label.' },
         ],
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the comment that will show on the page by mistake.',
         language: 'html',
-        lines: ['<!-- Header -->', '<h1>Mensah Beats</h1>', '<-- Gigs section -->', '<p>Sound Up Saturdays</p>'],
+        lines: ['<!-- Header -->', '<h1>Mendes Beats</h1>', '<-- Gigs section -->', '<p>Sound Up Saturdays</p>'],
         bug: 2,
         fix: '<!-- Gigs section -->',
         explanation: 'It\'s missing the ! after the <, so the browser doesn\'t see it as a comment and shows it as text.',
@@ -127,18 +127,18 @@ const lesson: OriginalLesson = {
         pairs: [
           ['<!-- Gigs section -->', 'Labelling a section'],
           ['<!-- Miracle: too long? -->', 'A note for a helper'],
-          ['<!-- <p>Labadi gig</p> -->', 'Hiding something for now'],
+          ['<!-- <p>Lakeside gig</p> -->', 'Hiding something for now'],
         ],
       },
       {
         kind: 'writeCode',
-        prompt: 'The Labadi gig isn\'t confirmed. Hide it with a comment, without deleting it',
-        starter: '<h2>Gigs</h2>\n<p>Sound Up Saturdays</p>\n<p>Labadi beach party</p>\n',
-        solution: '<h2>Gigs</h2>\n<p>Sound Up Saturdays</p>\n<!-- <p>Labadi beach party</p> -->\n',
-        hint: 'Put <!-- before <p>Labadi and --> after its </p>.',
+        prompt: 'The Lakeside gig isn\'t confirmed. Hide it with a comment, without deleting it',
+        starter: '<h2>Gigs</h2>\n<p>Sound Up Saturdays</p>\n<p>Lakeside beach party</p>\n',
+        solution: '<h2>Gigs</h2>\n<p>Sound Up Saturdays</p>\n<!-- <p>Lakeside beach party</p> -->\n',
+        hint: 'Put <!-- before <p>Lakeside and --> after its </p>.',
         checks: [
           { message: 'Only one gig shows', dom: { selector: 'p', count: 1, text: 'Sound Up Saturdays' } },
-          { message: 'The Labadi gig is still in the code', codeIncludes: 'Labadi' },
+          { message: 'The Lakeside gig is still in the code', codeIncludes: 'Lakeside' },
         ],
       },
     ],

@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'A link you\'re proud of',
-  summary: 'Clinton\'s profile link is "linkedin.com/in/clinton-ndi-8a7b3c21b". It goes on his CV, his email signature and his cover letter. Two minutes in settings makes it something he\'d say out loud.',
+  summary: 'Clinton\'s profile link is "linkedin.com/in/clinton-nash-8a7b3c21b". It goes on his CV, his email signature and his cover letter. Two minutes in settings makes it something he\'d say out loud.',
   minutes: 11,
   outcomes: ['Set a clean, custom profile link', 'Put your link everywhere it helps', 'Share contact details safely'],
   learn: [
     {
       kind: 'compare',
       title: 'Messy link vs. clean link',
-      before: { label: 'Default link', text: 'linkedin.com/in/clinton-ndi-8a7b3c21b\n\nRandom letters and numbers. Hard to type, hard to remember, and it looks like nobody set it up. It also takes space on his one-page CV.' },
-      after: { label: 'Custom link', text: 'linkedin.com/in/clintonndi\n\nSet in two minutes in profile settings. Clean on a CV, easy to say, and it matches his GitHub (github.com/clintonndi), so his online presence looks consistent.' },
+      before: { label: 'Default link', text: 'linkedin.com/in/clinton-nash-8a7b3c21b\n\nRandom letters and numbers. Hard to type, hard to remember, and it looks like nobody set it up. It also takes space on his one-page CV.' },
+      after: { label: 'Custom link', text: 'linkedin.com/in/clintonnash\n\nSet in two minutes in profile settings. Clean on a CV, easy to say, and it matches his GitHub (github.com/clintonnash), so his online presence looks consistent.' },
       notes: [
         'Set a custom profile URL using your name (add a middle initial or field if it\'s taken).',
         'Use the same handle on your other professional profiles if you can.',
@@ -33,9 +33,9 @@ const lesson: OriginalLesson = {
         prompt: 'Clean link or messy link?',
         groups: ['Clean', 'Messy'],
         items: [
-          { text: 'linkedin.com/in/clintonndi', group: 0 },
-          { text: 'linkedin.com/in/clinton-ndi-8a7b3c21b', group: 1 },
-          { text: 'linkedin.com/in/ngumfru', group: 0 },
+          { text: 'linkedin.com/in/clintonnash', group: 0 },
+          { text: 'linkedin.com/in/clinton-nash-8a7b3c21b', group: 1 },
+          { text: 'linkedin.com/in/ninafrost', group: 0 },
           { text: 'linkedin.com/in/coolboy-clint-99', group: 1 },
         ],
       },
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the contact detail that shouldn\'t be on a public profile.',
-        lines: ['Email: clinton.ndi@email.com', 'Profile: linkedin.com/in/clintonndi', 'Home: 14 Rue du Marché, Molyko, Buea'],
+        lines: ['Email: clinton.nash@email.com', 'Profile: linkedin.com/in/clintonnash', 'Home: 14 Market Street, Campus Hill, Eugene'],
         bug: 2,
         explanation: 'A home address on a public profile is a safety risk. Leave it off.',
       },
@@ -60,11 +60,11 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: '"clintonndi" is taken! What now?',
+        message: '"clintonnash" is taken! What now?',
         options: [
-          { text: 'Use "clintonndi12345678".', why: 'Too messy. A short variation works.' },
+          { text: 'Use "clintonnash12345678".', why: 'Too messy. A short variation works.' },
           { text: 'Use "bestdeveloper".', why: 'Not his name, and overclaims. Use his name.' },
-          { text: 'Try a small variation, like "clinton-ndi" or "clintonndi-dev", and use it everywhere.' },
+          { text: 'Try a small variation, like "clinton-nash" or "clintonnash-dev", and use it everywhere.' },
         ],
         answer: 2,
       },
@@ -72,9 +72,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each place to Clinton\'s handle.',
         pairs: [
-          ['LinkedIn', 'linkedin.com/in/clintonndi'],
-          ['GitHub', 'github.com/clintonndi'],
-          ['Email', 'clinton.ndi@email.com'],
+          ['LinkedIn', 'linkedin.com/in/clintonnash'],
+          ['GitHub', 'github.com/clintonnash'],
+          ['Email', 'clinton.nash@email.com'],
         ],
       },
       {
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Sent from my phone"', why: 'Misses the chance to share your link.' },
           { text: 'A long quote about success', why: 'Keep it professional and short.' },
-          { text: '"Clinton Ndi · Final-year CS, University of Buea · linkedin.com/in/clintonndi"' },
+          { text: '"Clinton Nash · Final-year CS, University of Eugene · linkedin.com/in/clintonnash"' },
         ],
         answer: 2,
       },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the link.',
         template: 'linkedin.com/[[1]]/[[2]]',
-        blanks: [['in'], ['clintonndi']],
+        blanks: [['in'], ['clintonnash']],
         distractors: ['me', 'user', 'coolboy'],
       },
       {

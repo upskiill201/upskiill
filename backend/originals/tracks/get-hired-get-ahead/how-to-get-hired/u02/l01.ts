@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'Five interns, one desk',
-  summary: 'First morning at Kmer Logistics. Clinton is one of five part-time interns. Mr Tamba is friendly, fast and honest: "In three months, I can afford to keep one of you." How should Clinton spend week one?',
+  summary: 'First morning at Cascade Logistics. Clinton is one of five part-time interns. Mr Tanner is friendly, fast and honest: "In three months, I can afford to keep one of you." How should Clinton spend week one?',
   minutes: 11,
   outcomes: ['Explain what an internship is really for', 'Choose a smart first week', 'Learn what matters to the person you work for'],
   learn: [
@@ -12,22 +12,22 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Monday, 8:30am',
       beats: [
-        { speaker: 'narrator', text: 'Ten weeks to graduation. Kmer Logistics is one floor above a phone shop in Bonamoussadi, Douala: six desks, a whiteboard covered in delivery routes, and a kettle. Five interns squeeze around one table.' },
-        { speaker: 'narrator', text: 'Mr Tamba, the founder, claps once. "Welcome. You\'ll each own a small project. In three months, I can afford to keep one of you full-time. Questions? No? Good. Go."' },
-        { speaker: 'clinton', text: 'One of five. And I still have the Njangi Pay interview. No pressure.' },
+        { speaker: 'narrator', text: 'Ten weeks to graduation. Cascade Logistics is one floor above a phone shop in Alberta, Portland: six desks, a whiteboard covered in delivery routes, and a kettle. Five interns squeeze around one table.' },
+        { speaker: 'narrator', text: 'Mr Tanner, the founder, claps once. "Welcome. You\'ll each own a small project. In three months, I can afford to keep one of you full-time. Questions? No? Good. Go."' },
+        { speaker: 'clinton', text: 'One of five. And I still have the Penny Pay interview. No pressure.' },
         { speaker: 'miracle', text: 'An internship is three things: learning, proof for your CV, and someone who\'ll vouch for you. Even if he keeps someone else, you can leave with all three.' },
       ],
       choice: {
         prompt: 'How should Clinton spend week one?',
         options: [
           {
-            text: 'Find out what Mr Tamba worries about most, and do his own project well.',
+            text: 'Find out what Mr Tanner worries about most, and do his own project well.',
             outcome: 'By Thursday he knows the biggest worry: drivers can\'t confirm deliveries without mobile data. His project now has a point.',
             best: true,
           },
           {
             text: 'Stay late every night so he looks the busiest.',
-            outcome: 'Mr Tamba leaves at 6pm and doesn\'t see it. Clinton is tired, and his project is no better.',
+            outcome: 'Mr Tanner leaves at 6pm and doesn\'t see it. Clinton is tired, and his project is no better.',
           },
           {
             text: 'Do exactly what he\'s told, nothing more, and wait to be noticed.',
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton\'s first week at Kmer Logistics.',
+    scenario: 'Clinton\'s first week at Cascade Logistics.',
     items: [
       {
         kind: 'mcq',
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         prompt: 'Smart week-one move, or not?',
         groups: ['Smart', 'Not smart'],
         items: [
-          { text: 'Ask what worries Mr Tamba most', group: 0 },
+          { text: 'Ask what worries Mr Tanner most', group: 0 },
           { text: 'Stay late so he looks busy', group: 1 },
           { text: 'Learn the other interns\' names', group: 0 },
           { text: 'Wait silently to be noticed', group: 1 },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
         prompt: 'What did Clinton learn by Thursday?',
         options: [
           { text: 'Drivers can\'t confirm deliveries without mobile data' },
-          { text: 'Mr Tamba likes tea', why: 'The useful thing was the biggest worry.' },
+          { text: 'Mr Tanner likes tea', why: 'The useful thing was the biggest worry.' },
           { text: 'The office closes at 6pm', why: 'He learned the biggest worry: offline delivery confirmations.' },
         ],
         answer: 0,
@@ -118,14 +118,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'How many interns does Kmer have? (a number)',
+        prompt: 'How many interns does Cascade have? (a number)',
         answers: ['5', 'five'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What\'s the best question for Mr Tamba in week one?',
+        prompt: 'What\'s the best question for Mr Tanner in week one?',
         options: [
           { text: '"Which one of us will you keep?"', why: 'Too early, and he won\'t know yet.' },
           { text: '"Can I leave early on Fridays?"', why: 'Ask about the work first.' },
@@ -139,7 +139,7 @@ const lesson: OriginalLesson = {
         groups: ['Lasts', 'Doesn\'t last'],
         items: [
           { text: 'A project for his CV', group: 0 },
-          { text: 'A reference from Mr Tamba', group: 0 },
+          { text: 'A reference from Mr Tanner', group: 0 },
           { text: 'Looking busy at 9pm', group: 1 },
           { text: 'New skills', group: 0 },
         ],
@@ -154,7 +154,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Ask someone who has done an internship: "What do you wish you\'d done in your first week?" Write down the answer.',
   },
-  notes: 'Opens L2 Ch2 (A foot in the door; founder topics: How to Get Your First Internship, How to Stand Out as a Graduate). Kmer Logistics and Mr Tamba are invented; Bonamoussadi is a real Douala neighbourhood. Interns other than Clinton are named extras.',
+  notes: 'Opens L2 Ch2 (A foot in the door; founder topics: How to Get Your First Internship, How to Stand Out as a Graduate). Cascade Logistics and Mr Tanner are invented; Alberta is a real Portland neighbourhood. Interns other than Clinton are named extras.',
 };
 
 export default lesson;

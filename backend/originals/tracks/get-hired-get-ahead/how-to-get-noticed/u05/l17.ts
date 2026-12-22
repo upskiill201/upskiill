@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '"Not impressive"',
       beats: [
-        { speaker: 'narrator', text: 'Friday. Clinton\'s first post about the Njangi Tracker has 60 likes, including one from Brenda Fon. He\'s floating.' },
+        { speaker: 'narrator', text: 'Friday. Clinton\'s first post about the Club Tracker has 60 likes, including one from Brenda Ford. He\'s floating.' },
         { speaker: 'narrator', text: 'Then a comment from someone he doesn\'t know: "A spreadsheet could do this. Not impressive."' },
         { speaker: 'clinton', text: '(typing) "Did YOU build anything this year? Thought not."' },
         { speaker: 'narrator', text: 'His thumb hovers over Post.' },

@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
   },
   deepen: {
     title: 'Your career kit, piece 2',
-    summary: 'Finish your five-box plan, ask for permission this week, and put the due date in your phone. When it\'s done, write the case study using Halima\'s structure. That\'s piece 2 of your kit.',
+    summary: 'Finish your five-box plan, ask for permission this week, and put the due date in your phone. When it\'s done, write the case study using Yasmin\'s structure. That\'s piece 2 of your kit.',
   },
   notes: 'Learner\'s career kit, piece 2 (outline engagement point 1). Pulls together l04 (problem), l07 (scope), l08 (case study), l12 (privacy).',
 };

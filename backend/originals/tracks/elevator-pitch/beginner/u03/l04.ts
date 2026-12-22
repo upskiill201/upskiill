@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
         prompt: 'Ada\'s closing lines. Which one should go?',
         lines: [
           'No more fights about who\'s paid.',
-          'Every naira, every trade.',
+          'Every dollar, every trade.',
           'Buy my app today, hooray, hip hip hooray, it\'s here to stay!',
         ],
         bug: 2,
@@ -119,7 +119,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Ada\'s rhyme.',
-        template: 'No more [[1]] about who\'s [[2]]. Every naira, every [[3]].',
+        template: 'No more [[1]] about who\'s [[2]]. Every dollar, every [[3]].',
         blanks: [['fights', 'arguments'], ['paid'], ['trade']],
         distractors: ['database', 'saved'],
       },

@@ -11,7 +11,7 @@ import l09 from './l09';
 import l10 from './l10';
 
 /**
- * Chapter 2 — 4 weeks to Kamau. "Messy data." Felix's raw export
+ * Chapter 2 — 4 weeks to Berg. "Messy data." Felix's raw export
  * (deliveries.csv, 408 rows): info and isna, duplicates, blanks, city
  * spellings, " km" text, the 99-day typo and a reproducible cleaning script.
  * Outline: docs/originals/data-science-for-beginners-outline.md.
@@ -19,7 +19,7 @@ import l10 from './l10';
 const unit: OriginalUnit = {
   key: 'u02',
   title: 'Messy data',
-  marker: '4 weeks to Kamau',
+  marker: '4 weeks to Berg',
   story: 'Felix sends the real export: 408 rows for 400 deliveries, 29 spellings of 10 cities, and one delivery that took 99 days.',
   goal: 'Clean a messy dataset in code, keep the raw data untouched and log every change.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10],

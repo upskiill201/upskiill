@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'Beats',
-        text: 'Seven beats: Hook. Tunde. App. Treasurer. Numbers. Ask. Rhyme. Ada knows what each beat says, and only two lines word for word: the hook and the closing rhyme. The rest comes out a little differently each time, and sounds like her talking.',
+        text: 'Seven beats: Hook. Timur. App. Treasurer. Numbers. Ask. Rhyme. Ada knows what each beat says, and only two lines word for word: the hook and the closing rhyme. The rest comes out a little differently each time, and sounds like her talking.',
       },
       notes: [
         'Beats are like stepping stones: miss a word and you just step to the next stone.',
@@ -55,7 +55,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Ada\'s seven beats in order.',
-        lines: ['Hook', 'Tunde', 'App', 'Treasurer', 'Numbers', 'Ask', 'Rhyme'],
+        lines: ['Hook', 'Timur', 'App', 'Treasurer', 'Numbers', 'Ask', 'Rhyme'],
       },
       {
         kind: 'sortGroups',
@@ -63,7 +63,7 @@ const lesson: OriginalLesson = {
         groups: ['Word for word', 'As a beat'],
         items: [
           { text: 'The opening hook', group: 0 },
-          { text: 'The Tunde story', group: 1 },
+          { text: 'The Timur story', group: 1 },
           { text: 'The closing rhyme', group: 0 },
           { text: 'The treasurer example', group: 1 },
         ],
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'findBug',
-        prompt: 'Ada forgets a word in the Tunde beat. What should she NOT do?',
+        prompt: 'Ada forgets a word in the Timur beat. What should she NOT do?',
         lines: [
           'Say it in different words and carry on.',
           'Stop, apologise, and start the whole pitch again from the hook.',

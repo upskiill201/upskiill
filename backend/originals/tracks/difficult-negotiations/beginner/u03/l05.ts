@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Tuesday',
       beats: [
-        { speaker: 'kavya', text: 'Fourteen features became four. Ms Okafor-Lane chose them herself. And she thanked us.' },
+        { speaker: 'kavya', text: 'Fourteen features became four. Ms Osborne-Lane chose them herself. And she thanked us.' },
         { speaker: 'arjun', text: 'And Pryce still wants 120 days. We hold the line.' },
       ],
     },
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Four extra weeks at £2,000 a week. Cost, in pounds?',
-        answers: ['8000', '8,000', '£8,000'],
+        prompt: 'Four extra weeks at $2,000 a week. Cost, in dollars?',
+        answers: ['8000', '8,000', '$8,000'],
         placeholder: 'A number',
       },
       {
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"Sure, no charge."', why: 'Two days given away.' },
           { text: '"No tweaks, ever."', why: 'Yes-if works better.' },
-          { text: '"Happy to. It\'s about two days, so it\'s £800, or it can go in phase two. Which would you prefer?"' },
+          { text: '"Happy to. It\'s about two days, so it\'s $800, or it can go in phase two. Which would you prefer?"' },
         ],
         answer: 2,
       },
@@ -101,8 +101,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Two days at £400 a day. Cost, in pounds?',
-        answers: ['800', '£800'],
+        prompt: 'Two days at $400 a day. Cost, in dollars?',
+        answers: ['800', '$800'],
         placeholder: 'A number',
       },
       {
@@ -116,7 +116,7 @@ const lesson: OriginalLesson = {
     prompt: 'Which unreasonable request do you face most often? Write your yes-if or positive no for it.',
     starters: ['The request:...', 'My answer:...'],
   },
-  notes: 'Checkpoint for Chapter 3 lessons 1-4. 4 weeks × £2,000 = £8,000; 2 days × £400 = £800.',
+  notes: 'Checkpoint for Chapter 3 lessons 1-4. 4 weeks × $2,000 = $8,000; 2 days × $400 = $800.',
 };
 
 export default lesson;

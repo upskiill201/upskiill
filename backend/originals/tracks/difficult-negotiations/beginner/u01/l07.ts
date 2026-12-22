@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
           { text: '"That doesn\'t work for us. Here\'s what could."', group: 0 },
           { text: '"Whatever you think is best."', group: 1 },
           { text: '"Let me come back to you tomorrow."', group: 0 },
-          { text: '"OK, we\'ll do it for £28,000."', group: 1 },
+          { text: '"OK, we\'ll do it for $28,000."', group: 1 },
         ],
       },
       {

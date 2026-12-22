@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'The swap-the-name test',
       before: { label: 'Generic', text: 'I am excited to apply to [Company]. [Company] is an innovative leader in its industry, and I admire its commitment to excellence. I am a motivated team player and I believe I would be a great fit for your dynamic team.\n\nSwap in any company name: a bank, a bakery, a phone company. Every sentence still "works". That means it says nothing about this company, or about Clinton.' },
-      after: { label: 'Specific', text: 'Njangi Pay turns the exercise books that savings groups have always used into something everyone can trust. My mum\'s njangi argued every month about who had paid until I built them a one-page tracker. Seeing 12 women stop arguing made me want to build that for 200,000 groups.\n\nSwap in "a bank" and it falls apart. That\'s the point: it could only be about Njangi Pay, and only be written by Clinton.' },
+      after: { label: 'Specific', text: 'Penny Pay turns the exercise books that savings groups have always used into something everyone can trust. My mum\'s savings club argued every month about who had paid until I built them a one-page tracker. Seeing 12 women stop arguing made me want to build that for 200,000 groups.\n\nSwap in "a bank" and it falls apart. That\'s the point: it could only be about Penny Pay, and only be written by Clinton.' },
       notes: [
         'Test: cover the company name. If the letter still works for anyone, it\'s generic.',
         'Specific beats impressive: one real detail about them, one real story about you.',
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
         groups: ['Specific (passes)', 'Generic (fails)'],
         items: [
           { text: 'Your company is an innovative leader.', group: 1 },
-          { text: 'Njangi Pay turns njangi exercise books into something everyone can trust.', group: 0 },
+          { text: 'Penny Pay turns savings club exercise books into something everyone can trust.', group: 0 },
           { text: 'I admire your commitment to excellence.', group: 1 },
           { text: 'Your app sends a reminder before each contribution is due, the exact thing my mum\'s group needed.', group: 0 },
         ],
@@ -52,9 +52,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the generic sentence.',
-        lines: ['My mum\'s njangi argued every month about who had paid.', 'I would be a great fit for your dynamic team.', 'Njangi Pay is building that for 200,000 groups.'],
+        lines: ['My mum\'s savings club argued every month about who had paid.', 'I would be a great fit for your dynamic team.', 'Penny Pay is building that for 200,000 groups.'],
         bug: 1,
-        explanation: 'Works for any company. Replace it with something about Njangi Pay.',
+        explanation: 'Works for any company. Replace it with something about Penny Pay.',
       },
       {
         kind: 'chatReply',
@@ -64,7 +64,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Any of them, that\'s the beauty of it!', why: 'That\'s the problem, not the beauty.' },
           { text: 'It\'s for whoever hires me.', why: 'Then it\'s for no one in particular.' },
-          { text: 'Fair, you can\'t tell. I\'ll add what Njangi Pay actually does and why it matters to me.' },
+          { text: 'Fair, you can\'t tell. I\'ll add what Penny Pay actually does and why it matters to me.' },
         ],
         answer: 2,
       },
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each generic phrase to a specific replacement.',
         pairs: [
-          ['An innovative leader', 'Turns njangi exercise books into a trusted app'],
+          ['An innovative leader', 'Turns savings club exercise books into a trusted app'],
           ['A great fit for your team', 'I\'ve built a small version of what you build'],
           ['Commitment to excellence', 'Reminders before each contribution is due'],
         ],
@@ -132,7 +132,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Take any cover letter (yours or an example online), cover the company name, and highlight every sentence that would still work for another company. Rewrite one.',
   },
-  notes: 'The "swap the name" test is a common careers-coach heuristic for tailoring. Njangi Pay\'s features (reminders, 200,000 groups) are fictional.',
+  notes: 'The "swap the name" test is a common careers-coach heuristic for tailoring. Penny Pay\'s features (reminders, 200,000 groups) are fictional.',
 };
 
 export default lesson;

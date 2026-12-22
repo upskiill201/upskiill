@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Miracle finds one title Clinton missed. Tap it.',
-        lines: ['Founder and organiser, CS Tech Meet-up (40 members)', 'Weekend assistant, phone-repair stall', 'Chief Technology Officer, Mum\'s Njangi'],
+        lines: ['Founder and organiser, CS Tech Meet-up (40 members)', 'Weekend assistant, phone-repair stall', 'Chief Technology Officer, Mum\'s savings club'],
         bug: 2,
         fix: 'Volunteer developer, savings-group tracker',
         explanation: 'A 12-member family savings group doesn\'t have a CTO. Say what he did.',
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'Which connection note would Miracle accept from a stranger?',
         options: [
-          { text: '"Hi Miracle, I read your post on hiring graduates at Afiya. I\'m a CS student in Buea and found it really useful. I\'d love to stay in touch."' },
+          { text: '"Hi Miracle, I read your post on hiring graduates at Afiya. I\'m a CS student in Eugene and found it really useful. I\'d love to stay in touch."' },
           { text: '"Add me."', why: 'No reason given.' },
           { text: '"Get me a job at Afiya."', why: 'Too big an ask in a first message.' },
         ],

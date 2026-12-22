@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 3: Make it picturable</h3><p>\"₦2 million tracked a month\" is good. \"That's about the price of a small car, every single month, with no arguments\" is easier to feel. Round numbers and familiar comparisons help.</p><h3>Card 4: Never inflate</h3><p>Don't round 110 up to \"hundreds\". Don't call 3 groups \"many organisations\". Judges, recruiters and investors check, and one exaggeration can cost all your trust.</p>",
+      html: "<h3>Card 3: Make it picturable</h3><p>\"$20,000 tracked a month\" is good. \"That's about the price of a small car, every single month, with no arguments\" is easier to feel. Round numbers and familiar comparisons help.</p><h3>Card 4: Never inflate</h3><p>Don't round 110 up to \"hundreds\". Don't call 3 groups \"many organisations\". Judges, recruiters and investors check, and one exaggeration can cost all your trust.</p>",
     },
     {
       kind: 'check',
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
     },
     {
       kind: 'text',
-      html: "<h3>Card 5: Pair it with the story</h3><p>The best order: story first, then the number that shows it isn't a one-off. \"Tunde swore he'd paid... (story). Now 110 people across three groups trust the app with their money (number).\"</p>",
+      html: "<h3>Card 5: Pair it with the story</h3><p>The best order: story first, then the number that shows it isn't a one-off. \"Timur swore he'd paid... (story). Now 110 people across three groups trust the app with their money (number).\"</p>",
     },
     {
       kind: 'callout',
@@ -62,7 +62,7 @@ const lesson: OriginalLesson = {
           { text: '"Three groups, 110 members"', group: 0 },
           { text: '"Hundreds of organisations"', group: 1 },
           { text: '"Two more groups on the waiting list"', group: 0 },
-          { text: '"Used all over Africa"', group: 1 },
+          { text: '"Used all over the world"', group: 1 },
         ],
       },
       {
@@ -86,13 +86,13 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put the story and numbers in the best order.',
-        lines: ['Tunde swore he\'d paid in March.', 'So I built an app that records every payment.', 'Now 110 people across three groups trust it.', 'Two more groups are waiting.'],
+        lines: ['Timur swore he\'d paid in March.', 'So I built an app that records every payment.', 'Now 110 people across three groups trust it.', 'Two more groups are waiting.'],
       },
       {
         kind: 'matchPairs',
         prompt: 'Match the number to a picturable version.',
         pairs: [
-          ['₦2 million a month', 'About the price of a small car, every month'],
+          ['$20,000 a month', 'About the price of a small car, every month'],
           ['110 members', 'Three groups, from an office to a church'],
           ['Two seconds', 'The time to see who\'s paid'],
         ],

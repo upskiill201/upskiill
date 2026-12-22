@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 3 · Lesson 20 — Chapter Challenge: the real interview with Brenda at Njangi Pay. */
+/** Level 2 · Chapter 3 · Lesson 20 — Chapter Challenge: the real interview with Brenda at Penny Pay. */
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: the interview',
-  summary: '10:20am, Njangi Pay, Douala. Brenda and a senior developer sit across the table. "So, Clinton. Tell me about yourself." Everything from this chapter, question by question.',
+  summary: '10:20am, Penny Pay, Portland. Brenda and a senior developer sit across the table. "So, Clinton. Tell me about yourself." Everything from this chapter, question by question.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Answer a full interview calmly', 'Use your story bank under pressure', 'Close the interview well'],
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: '10:20am',
       beats: [
         { speaker: 'narrator', text: '10:20am. A glass meeting room on the fourth floor. Brenda smiles. Beside her, a senior developer with a laptop and a serious face.' },
-        { speaker: 'brenda', text: 'Glad you made it. Your cover letter opened with your mum\'s njangi notebook; I still remember it. So, Clinton. Tell me about yourself.' },
+        { speaker: 'brenda', text: 'Glad you made it. Your cover letter opened with your mum\'s savings club notebook; I still remember it. So, Clinton. Tell me about yourself.' },
         { speaker: 'narrator', text: 'Present, past, future. Fifty-five seconds. Then question after question, and a story for every one.' },
         { speaker: 'brenda', text: 'Thank you, Clinton. We\'re seeing a few more people this week. You\'ll hear from us within ten days.' },
         { speaker: 'tey', text: 'Let\'s replay the interview, question by question.' },
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Chapter Challenge: the Njangi Pay interview.',
+    scenario: 'Chapter Challenge: the Penny Pay interview.',
     items: [
       {
         kind: 'chatReply',
@@ -40,8 +40,8 @@ const lesson: OriginalLesson = {
         from: 'brenda',
         message: 'So, Clinton. Tell me about yourself.',
         options: [
-          { text: 'I was born in Bamenda and I like football...', why: 'Present, past, future, with proof.' },
-          { text: 'Right now I\'m a final-year CS student building offline delivery confirmations at Kmer: eleven drivers use them. Before that, a savings tracker 60 people use. Next, payment tools people rely on, which is why I\'m here.' },
+          { text: 'I was born in Medford and I like football...', why: 'Present, past, future, with proof.' },
+          { text: 'Right now I\'m a final-year CS student building offline delivery confirmations at Cascade: eleven drivers use them. Before that, a savings tracker 60 people use. Next, payment tools people rely on, which is why I\'m here.' },
           { text: 'I\'m a hard worker and a team player.', why: 'Claims, not proof.' },
         ],
         answer: 1,
@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"I\'ve done that loads." (he hasn\'t)', why: 'Never bluff.' },
           { text: '"No idea."', why: 'Reason from what you know.' },
-          { text: '"I haven\'t handled that exactly, but at Kmer I queued confirmations offline and retried later. I\'d think about queuing payments safely, with unique IDs so nothing is charged twice."' },
+          { text: '"I haven\'t handled that exactly, but at Cascade I queued confirmations offline and retried later. I\'d think about queuing payments safely, with unique IDs so nothing is charged twice."' },
         ],
         answer: 2,
       },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'A mistake owned within ten minutes', group: 0 },
           { text: 'I\'m a perfectionist', group: 1 },
-          { text: 'Your offline mode is my Kmer problem', group: 0 },
+          { text: 'Your offline mode is my Cascade problem', group: 0 },
           { text: 'You\'re an innovative company', group: 1 },
           { text: 'Pausing to think before a hard answer', group: 0 },
         ],
@@ -97,7 +97,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'One short thank-you for moving the time, then focus' },
           { text: 'Ten minutes about the engine', why: 'Brief, then move on.' },
-          { text: 'Blame Njangi Pay\'s location', why: 'Never blame them.' },
+          { text: 'Blame Penny Pay\'s location', why: 'Never blame them.' },
         ],
         answer: 0,
       },
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         prompt: 'Brenda asks, "Any questions for us?" Which is best?',
         options: [
           { text: '"No, you covered everything."', why: 'A missed chance.' },
-          { text: '"When was Njangi Pay founded?"', why: 'It\'s on the website.' },
+          { text: '"When was Penny Pay founded?"', why: 'It\'s on the website.' },
           { text: '"What would success look like for a graduate developer in the first three months?"' },
         ],
         answer: 2,
@@ -158,7 +158,7 @@ const lesson: OriginalLesson = {
     title: 'Your kit, piece 3',
     summary: 'Finish your story bank and practise it out loud three times. After your next interview, write down what went well and one thing to improve.',
   },
-  notes: 'Chapter Challenge. Brenda Fon (CastId brenda) speaks. Brenda quoting the cover letter fulfils L1 Ch4\'s setup. The outcome (a no) comes in Ch4.',
+  notes: 'Chapter Challenge. Brenda Ford (CastId brenda) speaks. Brenda quoting the cover letter fulfils L1 Ch4\'s setup. The outcome (a no) comes in Ch4.',
 };
 
 export default lesson;

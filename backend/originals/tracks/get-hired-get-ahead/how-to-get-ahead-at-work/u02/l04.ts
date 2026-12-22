@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'What are we measured on?',
-  summary: 'Clinton realises he doesn\'t know what success looks like for his team, only for himself. Ngozi shows him where the team\'s goals live, and the one question that unlocks them.',
+  summary: 'Clinton realises he doesn\'t know what success looks like for his team, only for himself. Naomi shows him where the team\'s goals live, and the one question that unlocks them.',
   minutes: 12,
   outcomes: ['Find your team\'s goals', 'Connect your work to them', 'Check your priorities against them'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Four steps to find what matters',
       steps: [
-        { title: '1. Look for the written goals', body: 'Many teams have quarterly goals, a roadmap or targets. At Njangi Pay they\'re in a shared doc called "Q3 Offline Goals". Read them.' },
+        { title: '1. Look for the written goals', body: 'Many teams have quarterly goals, a roadmap or targets. At Penny Pay they\'re in a shared doc called "Q3 Offline Goals". Read them.' },
         { title: '2. Ask the unlock question', body: '"What are we measured on this quarter?" Ask your manager. The answer often reveals the one or two numbers everyone actually watches.' },
         { title: '3. Draw the line from your work', body: 'For each task, ask: "Which goal does this move?" Sync status moves "fewer support calls". A new colour theme moves nothing.' },
         { title: '4. Re-rank your week', body: 'Put goal-moving work in your best hours. Keep the essential small stuff (reviews, helping others). Question the rest.' },
@@ -63,9 +63,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick the best question for Ngozi.',
+        prompt: 'Pick the best question for Naomi.',
         from: 'clinton',
-        message: 'I read the Q3 goals doc. What else should I ask Ngozi?',
+        message: 'I read the Q3 goals doc. What else should I ask Naomi?',
         options: [
           { text: '"Why are there goals?"', why: 'Ask which matters most.' },
           { text: 'Nothing, I\'ve read the doc.', why: 'Ask which matters most.' },
@@ -85,7 +85,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Where are Njangi Pay\'s team goals?',
+        prompt: 'Where are Penny Pay\'s team goals?',
         options: [
           { text: 'In a shared doc called "Q3 Offline Goals"' },
           { text: 'Nowhere', why: 'In the Q3 Offline Goals doc.' },

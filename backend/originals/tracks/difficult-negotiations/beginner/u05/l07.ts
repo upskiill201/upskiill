@@ -4,12 +4,12 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Closing myths',
-  summary: 'Kavya thinks a hard negotiator will be a nightmare client. Joel thinks the last £500 matters most. Grace sorts fact from myth as the kick-off approaches.',
+  summary: 'Kavya thinks a hard negotiator will be a nightmare client. Joel thinks the last $500 matters most. Grace sorts fact from myth as the kick-off approaches.',
   minutes: 11,
   outcomes: [
     'Avoid common mistakes at the end of a hard deal',
     'Know that hard negotiators can be good partners',
-    'Stop fighting for the last pound',
+    'Stop fighting for the last dollar',
   ],
   learn: [
     {
@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
           explain: 'Myth. Negotiation behaviour often comes from targets and roles. Many tough buyers are fair, reliable partners once a deal is signed.',
         },
         {
-          text: 'Fighting for the last £500 is usually worth it.',
+          text: 'Fighting for the last $500 is usually worth it.',
           isFact: false,
           explain: 'Myth. At the end, small amounts rarely matter more than goodwill, speed and a clean start. Know your walk-away, then let small things go.',
         },
@@ -52,7 +52,7 @@ const lesson: OriginalLesson = {
         groups: ['Myth', 'Fact'],
         items: [
           { text: 'Hard negotiators make terrible clients', group: 0 },
-          { text: 'The last £500 is usually worth fighting for', group: 0 },
+          { text: 'The last $500 is usually worth fighting for', group: 0 },
           { text: 'Clear written deals reduce later conflict', group: 1 },
           { text: 'Early wins build trust faster than words', group: 1 },
         ],
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match the myth to the truth.',
         pairs: [
           ['"Tough buyers are nightmares"', 'Many become fair partners'],
-          ['"Win every last pound"', 'Let small things go'],
+          ['"Win every last dollar"', 'Let small things go'],
           ['"Words build trust"', 'Early wins build it faster'],
         ],
       },

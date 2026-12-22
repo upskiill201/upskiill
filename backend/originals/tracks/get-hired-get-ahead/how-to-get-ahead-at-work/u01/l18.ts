@@ -1,16 +1,16 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 3 · Chapter 1 · Lesson 18 — Ngozi's 90-day review notes. Tap to explore. */
+/** Level 3 · Chapter 1 · Lesson 18 — Naomi's 90-day review notes. Tap to explore. */
 const lesson: OriginalLesson = {
   key: 'l18',
-  title: 'Ngozi\'s notes',
-  summary: 'Before Clinton\'s 90-day check-in, Ngozi shares her notes so he can read them first. Five lines. Tap each one to see what she\'s really telling him.',
+  title: 'Naomi\'s notes',
+  summary: 'Before Clinton\'s 90-day check-in, Naomi shares her notes so he can read them first. Five lines. Tap each one to see what she\'s really telling him.',
   minutes: 11,
   outcomes: ['Read a manager\'s review notes', 'Spot strengths, growth areas and next steps', 'Prepare for a review conversation'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap each line of Ngozi\'s notes',
+      title: 'Tap each line of Naomi\'s notes',
       text: 'Learning: fast. Notes doc now used by every new starter.\nDelivery: tap-once fix shipped; retry button nearly done.\nIncident: flagged early, owned it, wrote a clear review.\nGrow: speak up more in design meetings. He has ideas and keeps them to himself.\nNext 90 days: own the "sync status" feature for support, end to end.',
       hotspots: [
         { phrase: 'Notes doc now used by every new starter.', note: 'Impact beyond his own work. Managers notice when you make things easier for others.' },
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton reads Ngozi\'s notes.',
+    scenario: 'Clinton reads Naomi\'s notes.',
     items: [
       {
         kind: 'sortGroups',
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         variant: 'pickPrompt',
         prompt: 'What does a bigger next feature signal?',
         options: [
-          { text: 'Ngozi trusts him with more' },
+          { text: 'Naomi trusts him with more' },
           { text: 'She wants him to fail', why: 'It\'s trust.' },
           { text: 'Nothing', why: 'It\'s a sign of trust.' },
         ],

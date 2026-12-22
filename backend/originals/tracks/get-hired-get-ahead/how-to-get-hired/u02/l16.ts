@@ -43,7 +43,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'Samuel says if Mr Tamba keeps Nadia, the rest of us wasted three months. True?',
+        message: 'Samuel says if Mr Tanner keeps Nadia, the rest of us wasted three months. True?',
         options: [
           { text: 'Yes, let\'s quit now.', why: 'Three lasting wins remain.' },
           { text: 'No: we\'ll all leave with skills, a project, a reference and contacts.' },
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which CV line from Kmer is strongest?',
+        prompt: 'Which CV line from Cascade is strongest?',
         options: [
           { text: '"Built offline delivery confirmations; one driver confirmed 23 deliveries with no data."' },
           { text: '"Intern at a small company."', why: 'Say what you did and what changed.' },

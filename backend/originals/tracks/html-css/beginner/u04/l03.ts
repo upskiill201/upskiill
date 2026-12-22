@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'How a rule works',
-  summary: 'Every CSS rule has the same five parts. Get them right and the browser does exactly what you say. Get one wrong and it quietly ignores you. Kofi builds his first rules one part at a time.',
+  summary: 'Every CSS rule has the same five parts. Get them right and the browser does exactly what you say. Get one wrong and it quietly ignores you. Niko builds his first rules one part at a time.',
   minutes: 12,
   outcomes: ['Write a CSS rule from its five parts', 'Put more than one property in a rule', 'Spot a missing brace or semicolon'],
   learn: [
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Two properties, one rule',
       caption: 'One rule, two changes: the text colour and the colour behind it.',
-      code: '<style>\n  h1 {\n    color: orange;\n    background-color: black;\n  }\n</style>\n<h1>Mensah Beats</h1>\n',
+      code: '<style>\n  h1 {\n    color: orange;\n    background-color: black;\n  }\n</style>\n<h1>Mendes Beats</h1>\n',
       challenge: 'Add a third line inside the braces: text-align: center;',
     },
     {
@@ -33,7 +33,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi writes his first rules.',
+    scenario: 'Niko writes his first rules.',
     items: [
       {
         kind: 'orderLines',
@@ -44,8 +44,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Give the h1 orange text on a black background',
-        starter: '<style>\n  h1 {\n\n  }\n</style>\n<h1>Mensah Beats</h1>\n',
-        solution: '<style>\n  h1 {\n    color: orange;\n    background-color: black;\n  }\n</style>\n<h1>Mensah Beats</h1>\n',
+        starter: '<style>\n  h1 {\n\n  }\n</style>\n<h1>Mendes Beats</h1>\n',
+        solution: '<style>\n  h1 {\n    color: orange;\n    background-color: black;\n  }\n</style>\n<h1>Mendes Beats</h1>\n',
         hint: 'Two lines inside the braces: color: orange; and background-color: black;',
         checks: [
           { message: 'Orange text', dom: { selector: 'h1', style: 'color', styleValue: 'orange' } },
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Kofi forgets one semicolon. What happens?',
+        prompt: 'Niko forgets one semicolon. What happens?',
         code: 'h1 {\n  color: orange\n  background-color: black;\n}',
         language: 'css',
         options: [

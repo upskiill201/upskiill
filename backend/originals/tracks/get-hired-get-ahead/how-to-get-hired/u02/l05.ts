@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the first Friday',
-  summary: 'Friday, 12:45pm. Clinton\'s first 15-minute check-in with Mr Tamba. Before it, Miracle runs a quick quiz on the phone. What internships are for, offers in writing, finding one, and a smart first week.',
+  summary: 'Friday, 12:45pm. Clinton\'s first 15-minute check-in with Mr Tanner. Before it, Miracle runs a quick quiz on the phone. What internships are for, offers in writing, finding one, and a smart first week.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain what an internship should give you', 'Check an offer for missing details', 'Plan an internship search'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Fifteen minutes',
       beats: [
-        { speaker: 'narrator', text: 'Friday, 12:45pm. Fifteen minutes until Clinton\'s first check-in with Mr Tamba. Samuel is still arguing about his hours.' },
+        { speaker: 'narrator', text: 'Friday, 12:45pm. Fifteen minutes until Clinton\'s first check-in with Mr Tanner. Samuel is still arguing about his hours.' },
         { speaker: 'miracle', text: 'Before you go in: quick quiz. If you can answer these, you\'re ready.' },
       ],
     },
@@ -58,7 +58,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'miracle',
-        message: 'What will you tell Mr Tamba you\'ve learned this week?',
+        message: 'What will you tell Mr Tanner you\'ve learned this week?',
         options: [
           { text: 'That I stayed late every night.', why: 'Hours aren\'t results. Share what you learned.' },
           { text: 'Nothing, I\'ll wait for him to ask.', why: 'Come with something useful.' },
@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each kind of internship to an example.',
         pairs: [
           ['Formal scheme', 'A bank\'s advertised summer programme'],
-          ['Informal', 'Clinton at Kmer'],
+          ['Informal', 'Clinton at Cascade'],
           ['Required placement', 'David\'s medical training'],
         ],
       },
@@ -114,7 +114,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Samuel\'s hours are still unclear. What should he do?',
         options: [
-          { text: 'Shout at Mr Tamba', why: 'Ask calmly to confirm in writing.' },
+          { text: 'Shout at Mr Tanner', why: 'Ask calmly to confirm in writing.' },
           { text: 'Quit', why: 'It\'s easy to fix in writing.' },
           { text: 'Ask politely to confirm days, hours and project in a short email' },
         ],

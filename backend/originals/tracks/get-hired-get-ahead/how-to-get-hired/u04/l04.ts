@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
         { title: '1. Let it hurt (today)', body: 'Disappointment is normal. You don\'t have to pretend you\'re fine. Clinton lets himself be sad for the evening and eats a lot of birthday cake.' },
         { title: '2. Talk to one person', body: 'Say it out loud to someone who\'s on your side: a friend, family member or mentor. Clinton calls David. Saying it shrinks it.' },
         { title: '3. No big decisions', body: 'Not "I\'m quitting tech" or "I\'ll take any job". Big decisions made while hurting are often regretted. Wait at least two days.' },
-        { title: '4. One small normal thing', body: 'Sleep, eat, walk, go to the Kmer shift, play football. A normal routine reminds you your life is bigger than one email.' },
+        { title: '4. One small normal thing', body: 'Sleep, eat, walk, go to the Cascade shift, play football. A normal routine reminds you your life is bigger than one email.' },
         { title: '5. Day two: one small step', body: 'Send the gracious reply. Open your tracker. Pick one conversation to continue. Small, not heroic.' },
       ],
     },

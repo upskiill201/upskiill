@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: you\'re hired',
-  summary: 'Graduation day in Buea. A gown, a hat, his mum crying in the third row. In his pocket, a signed contract from Njangi Pay. Then a message from Brenda. Everything from this chapter, and the end of How to Get Hired.',
+  summary: 'Graduation day in Eugene. A gown, a hat, his mum crying in the third row. In his pocket, a signed contract from Penny Pay. Then a message from Brenda. Everything from this chapter, and the end of How to Get Hired.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use the whole offer toolkit together', 'Negotiate honestly and accept well', 'Finish your job-search kit'],
@@ -13,10 +13,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Graduation',
       beats: [
-        { speaker: 'narrator', text: 'Graduation day, University of Buea. Clinton crosses the stage. His mum is crying in the third row. David is filming and shouting. Mrs Ewane gives one small nod.' },
-        { speaker: 'narrator', text: 'In his pocket: a signed contract. Graduate Developer, offline team. 315,000 francs, a review after probation, starting in two weeks.' },
-        { speaker: 'narrator', text: 'His phone buzzes. Brenda: "Congratulations, graduate. Ngozi says see you on the 2nd. You\'re hired."' },
-        { speaker: 'miracle', text: '(on video, from Lagos) Eight months ago you said, "I don\'t have any experience." Look at you.' },
+        { speaker: 'narrator', text: 'Graduation day, University of Eugene. Clinton crosses the stage. His mum is crying in the third row. David is filming and shouting. Mrs Evans gives one small nod.' },
+        { speaker: 'narrator', text: 'In his pocket: a signed contract. Graduate Developer, offline team. $3,150, a review after probation, starting in two weeks.' },
+        { speaker: 'narrator', text: 'His phone buzzes. Brenda: "Congratulations, graduate. Naomi says see you on the 2nd. You\'re hired."' },
+        { speaker: 'miracle', text: '(on video, from Boston) Eight months ago you said, "I don\'t have any experience." Look at you.' },
         { speaker: 'tey', text: 'Let\'s put the whole chapter together, one last time.' },
       ],
     },
@@ -29,7 +29,7 @@ const lesson: OriginalLesson = {
         { title: 'Piece 3', body: 'A story bank.' },
         { title: 'Piece 4', body: 'A resilience plan.' },
         { title: 'Piece 5 (this chapter)', body: 'An offer checklist.' },
-        { title: 'Next course: How to Get Ahead at Work', body: 'Week one at Njangi Pay. Clinton meets Paul, a senior developer who explains nothing, and in week two he breaks something.' },
+        { title: 'Next course: How to Get Ahead at Work', body: 'Week one at Penny Pay. Clinton meets Paul, a senior developer who explains nothing, and in week two he breaks something.' },
       ],
     },
   ],
@@ -40,7 +40,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick Clinton\'s best reply on the offer call.',
         from: 'brenda',
-        message: 'We\'d love to offer you the role at 300,000 francs a month. How does that sound?',
+        message: 'We\'d love to offer you the role at $3,000 a month. How does that sound?',
         options: [
           { text: '"Yes!" (without seeing anything)', why: 'Ask for it in writing first.' },
           { text: '"Thank you, I\'m really excited. Could you send it in writing, and I\'ll come back to you by Thursday?"' },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Clinton\'s ask in order.',
-        lines: ['Start with enthusiasm', 'Give his reason', 'Ask for 330,000, or a review after probation', 'Stay silent', 'Listen to the answer'],
+        lines: ['Start with enthusiasm', 'Give his reason', 'Ask for $3,300, or a review after probation', 'Stay silent', 'Listen to the answer'],
       },
       {
         kind: 'sortGroups',
@@ -59,10 +59,10 @@ const lesson: OriginalLesson = {
         groups: ['Did', 'Didn\'t'],
         items: [
           { text: 'Researched a fair range', group: 0 },
-          { text: 'Invented a 380k offer', group: 1 },
+          { text: 'Invented a $3,800 offer', group: 1 },
           { text: 'Compared the whole offers in a table', group: 0 },
           { text: 'Accepted on the phone without details', group: 1 },
-          { text: 'Declined Kmer by phone, with thanks', group: 0 },
+          { text: 'Declined Cascade by phone, with thanks', group: 0 },
         ],
       },
       {
@@ -78,12 +78,12 @@ const lesson: OriginalLesson = {
         pairs: [
           ['The offer call', 'Thank, ask in writing, set a date'],
           ['David\'s "say 380"', 'Never invent an offer'],
-          ['Brenda\'s 315k counter', 'Compare with the plan, accept with thanks'],
+          ['Brenda\'s $3,150 counter', 'Compare with the plan, accept with thanks'],
         ],
       },
       {
         kind: 'mcq',
-        prompt: 'Why did Clinton accept 315,000 rather than push for 330,000?',
+        prompt: 'Why did Clinton accept 3,150 rather than push for $3,300?',
         options: [
           { text: 'He was scared', why: 'He used his plan.' },
           { text: 'He forgot his target', why: 'He compared with his plan.' },
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What makes Njangi Pay the right choice for Clinton?',
+        prompt: 'What makes Penny Pay the right choice for Clinton?',
         options: [
           { text: 'His top priority is learning from a team, and it scored highest there' },
           { text: 'Only the bigger salary', why: 'Pay was one row.' },
@@ -122,8 +122,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What is Clinton\'s final monthly salary, in francs? (a number)',
-        answers: ['315000', '315,000', '315 000'],
+        prompt: 'What is Clinton\'s final monthly salary, in dollars? (a number)',
+        answers: ['3150', '3,150', '315 000'],
         placeholder: 'A number',
       },
       {
@@ -158,7 +158,7 @@ const lesson: OriginalLesson = {
     title: 'Your kit, complete',
     summary: 'Put all five pieces in one folder: network map, internship plan, story bank, resilience plan, offer checklist. Then go and use them.',
   },
-  notes: 'Chapter Challenge and course finale of How to Get Hired. "You\'re hired" fulfils the track promise. Brenda (CastId brenda) and Miracle speak. Level 3 opens with Paul Tabi and a week-two bug (L3 Ch1 choice: hide it or tell Ngozi).',
+  notes: 'Chapter Challenge and course finale of How to Get Hired. "You\'re hired" fulfils the track promise. Brenda (CastId brenda) and Miracle speak. Level 3 opens with Paul Tate and a week-two bug (L3 Ch1 choice: hide it or tell Naomi).',
 };
 
 export default lesson;

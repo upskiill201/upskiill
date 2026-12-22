@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
         { title: '1. Read it out loud', body: 'Your eyes fill in what you meant. Your voice doesn\'t. Read every word aloud, slowly. You\'ll hear missing words and stumble on typos like "Univeristy".' },
         { title: '2. Get a second reader', body: 'Someone who didn\'t write it: a friend, a mentor, a careers adviser. Ask them to check spelling, dates and whether every bullet makes sense to someone who wasn\'t there.' },
         { title: '3. Check the facts and the details', body: 'Same date format everywhere (Jan 2025 or 01/2025, not both). Links that work, opened in a private window. Phone and email exactly right. Numbers that match your documents.' },
-        { title: '4. Name and save it properly', body: 'Save as a PDF unless the advert asks for Word. Name the file with your name: "Clinton-Ndi-CV.pdf", not "final_FINAL_v3.pdf". Open the PDF once to check it looks right.' },
+        { title: '4. Name and save it properly', body: 'Save as a PDF unless the advert asks for Word. Name the file with your name: "Clinton-Nash-CV.pdf", not "final_FINAL_v3.pdf". Open the PDF once to check it looks right.' },
       ],
     },
     {
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line with the typo.',
-        lines: ['BSc Computer Science, University of Buea', 'Strong attention to detial and accuracy', 'Built the Njangi Tracker, used by 42 members'],
+        lines: ['BSc Computer Science, University of Eugene', 'Strong attention to detial and accuracy', 'Built the Club Tracker, used by 42 members'],
         bug: 1,
         fix: 'Strong attention to detail and accuracy',
         explanation: '"Detial". A typo in a line about attention to detail is the worst kind. (Better still: show the detail, don\'t claim it.)',
@@ -55,9 +55,9 @@ const lesson: OriginalLesson = {
         prompt: 'Good file name or bad?',
         groups: ['Good', 'Bad'],
         items: [
-          { text: 'Clinton-Ndi-CV.pdf', group: 0 },
+          { text: 'Clinton-Nash-CV.pdf', group: 0 },
           { text: 'final_FINAL_v3.docx', group: 1 },
-          { text: 'Ngum-Fru-CV-Accounting.pdf', group: 0 },
+          { text: 'Nina-Frost-CV-Accounting.pdf', group: 0 },
           { text: 'cv.pdf', group: 1 },
         ],
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Complete the file name.',
-        template: '[[1]]-Ndi-[[2]].pdf',
+        template: '[[1]]-Nash-[[2]].pdf',
         blanks: [['Clinton'], ['CV']],
         distractors: ['final', 'v3', 'new'],
       },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Himself, again', why: 'He\'ll skip the same mistakes. Get fresh eyes.' },
           { text: 'Nobody, it\'s fine', why: 'David found two typos in one minute.' },
-          { text: 'Someone who didn\'t write it and will be honest, like Mrs Ewane or Miracle' },
+          { text: 'Someone who didn\'t write it and will be honest, like Mrs Evans or Miracle' },
         ],
         answer: 2,
       },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Do all four checks on your CV today. Then rename the file "Firstname-Lastname-CV.pdf".',
   },
-  notes: 'Proofreading practice from careers-service guidance. Ngum\'s surname Fru is introduced as an example file name.',
+  notes: 'Proofreading practice from careers-service guidance. Nina\'s surname Frost is introduced as an example file name.',
 };
 
 export default lesson;

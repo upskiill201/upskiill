@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Headings, big to small',
-  summary: 'Kofi wants everything to be an h1, because big is good, right? Tey explains the six heading sizes, why a page gets one h1, and how headings work like the chapters of a book.',
+  summary: 'Niko wants everything to be an h1, because big is good, right? Tey explains the six heading sizes, why a page gets one h1, and how headings work like the chapters of a book.',
   minutes: 12,
   outcomes: ['Use h1 to h6 in the right order', 'Keep one h1 per page', 'Outline a page with headings'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Kofi has made his heading, his gig, his beats AND his phone number all h1. "Big is good," he says. Is he right?',
+          tey: 'Niko has made his heading, his gig, his beats AND his phone number all h1. "Big is good," he says. Is he right?',
           replies: ['Big IS good', 'Something feels off'],
         },
         {
@@ -32,12 +32,12 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Six sizes',
       caption: 'Here are all six. Look at how they get smaller down the page.',
-      code: '<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n<h3>Sunrise in Osu</h3>\n<h4>Four</h4>\n<h5>Five</h5>\n<h6>Six</h6>\n',
+      code: '<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n<h3>Sunrise in Rio</h3>\n<h4>Four</h4>\n<h5>Five</h5>\n<h6>Six</h6>\n',
       challenge: 'Delete h4, h5 and h6, and add another h2 called Gigs.',
     },
   ],
   apply: {
-    scenario: 'Kofi plans the sections of his page.',
+    scenario: 'Niko plans the sections of his page.',
     items: [
       {
         kind: 'mcq',
@@ -52,28 +52,28 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put the headings in order, from most to least important.',
-        lines: ['<h1>Mensah Beats</h1>', '<h2>My beats</h2>', '<h3>Sunrise in Osu</h3>'],
+        lines: ['<h1>Mendes Beats</h1>', '<h2>My beats</h2>', '<h3>Sunrise in Rio</h3>'],
         language: 'html',
       },
       {
         kind: 'writeCode',
-        prompt: 'Give Kofi\'s page a main title Mensah Beats and two sections: My beats and Gigs',
+        prompt: 'Give Niko\'s page a main title Mendes Beats and two sections: My beats and Gigs',
         starter: '',
-        solution: '<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n<h2>Gigs</h2>\n',
+        solution: '<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n<h2>Gigs</h2>\n',
         hint: 'One h1 for the title, then an h2 for each section.',
         checks: [
-          { message: 'One main title that says Mensah Beats', dom: { selector: 'h1', count: 1, text: 'Mensah Beats' } },
+          { message: 'One main title that says Mendes Beats', dom: { selector: 'h1', count: 1, text: 'Mendes Beats' } },
           { message: 'A section heading that says My beats', dom: { selector: 'h2', text: 'My beats' } },
           { message: 'A section heading that says Gigs', dom: { selector: 'h2', text: 'Gigs' } },
         ],
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each heading to its job on Kofi\'s page.',
+        prompt: 'Match each heading to its job on Niko\'s page.',
         pairs: [
-          ['h1', 'Mensah Beats, the page title'],
+          ['h1', 'Mendes Beats, the page title'],
           ['h2', 'My beats, a section'],
-          ['h3', 'Sunrise in Osu, one beat inside the section'],
+          ['h3', 'Sunrise in Rio, one beat inside the section'],
         ],
       },
       {
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the heading that breaks the "one h1" rule.',
         language: 'html',
-        lines: ['<h1>Mensah Beats</h1>', '<h2>My beats</h2>', '<h1>Gigs</h1>', '<h2>Book me</h2>'],
+        lines: ['<h1>Mendes Beats</h1>', '<h2>My beats</h2>', '<h1>Gigs</h1>', '<h2>Book me</h2>'],
         bug: 2,
         fix: '<h2>Gigs</h2>',
         explanation: 'Gigs is a section, like My beats. It should be an h2.',
@@ -115,17 +115,17 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Kofi\'s outline.',
+        prompt: 'Complete Niko\'s outline.',
         language: 'html',
-        template: '<[[1]]>Mensah Beats</h1>\n<[[2]]>Book me</h2>',
+        template: '<[[1]]>Mendes Beats</h1>\n<[[2]]>Book me</h2>',
         blanks: [['h1'], ['h2']],
         distractors: ['h6', 'p', 'head'],
       },
       {
         kind: 'writeCode',
         prompt: 'Fix the page: Gigs should be a section heading, not a second main title',
-        starter: '<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n<h1>Gigs</h1>\n',
-        solution: '<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n<h2>Gigs</h2>\n',
+        starter: '<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n<h1>Gigs</h1>\n',
+        solution: '<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n<h2>Gigs</h2>\n',
         hint: 'Change both the opening and closing tag of Gigs to h2.',
         checks: [
           { message: 'Only one h1', dom: { selector: 'h1', count: 1 } },

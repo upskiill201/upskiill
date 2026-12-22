@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 1 · Lesson 2. Story: Zanele checks Kamau's "1 in 3". Numbers, maths and variables. */
+/** Chapter 1 · Lesson 2. Story: Yuna checks Berg's "1 in 3". Numbers, maths and variables. */
 const lesson: OriginalLesson = {
   key: 'l02',
   title: 'Is it really 1 in 3?',
-  summary: '5 weeks to Kamau. Kamau said 135 of 400 March deliveries were late. Zanele\'s first instinct as an analyst: check the number before believing it. Python is a calculator that remembers.',
+  summary: '5 weeks to Berg. Berg said 135 of 400 March deliveries were late. Yuna\'s first instinct as an analyst: check the number before believing it. Python is a calculator that remembers.',
   minutes: 10,
   outcomes: [
     'Do maths in Python: + - * /',
@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'chat',
       turns: [
-        { tey: 'Kamau says 135 of 400 deliveries were late. Is that really 1 in 3? Python can check. It does maths like a calculator: + - * and / for divide.', replies: ['Show me'] },
+        { tey: 'Berg says 135 of 400 deliveries were late. Is that really 1 in 3? Python can check. It does maths like a calculator: + - * and / for divide.', replies: ['Show me'] },
         { tey: 'print(135 / 400) shows 0.3375. Times 100, that\'s 33.75%. So yes, about 1 in 3.', replies: ['What if the numbers change?'] },
         { tey: 'Then use variables: names that hold a value. late = 135 stores 135 in a box called late. Now print(late / total) works for any month.', replies: ['Like a named cell in a spreadsheet?'] },
         { tey: 'Exactly like that. Change the cell, and everything that uses it updates when you run it again.' },
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Checking Kamau\'s 1 in 3.',
+    scenario: 'Checking Berg\'s 1 in 3.',
     items: [
       {
         kind: 'mcq',
@@ -109,8 +109,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'remi',
-        message: 'Kamau said 1 in 3. Do we really need to check his number?',
-        prompt: 'Zanele\'s best reply?',
+        message: 'Berg said 1 in 3. Do we really need to check his number?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'No, he\'s the CEO.', why: 'Being senior doesn\'t make a number right.' },
           { text: 'Only if it looks wrong.', why: 'Wrong numbers often look fine.' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l06',
   title: 'Where CSS lives',
-  summary: 'Kofi has seen CSS in three places: inside a tag, in a style tag, and in a file called style.css. Which one should he use? Tey explains all three, and why real sites mostly use the third.',
+  summary: 'Niko has seen CSS in three places: inside a tag, in a style tag, and in a file called style.css. Which one should he use? Tey explains all three, and why real sites mostly use the third.',
   minutes: 11,
   outcomes: ['Name the three places CSS can live', 'Put a style tag in the head of a full page', 'Explain why big sites use a separate stylesheet'],
   learn: [
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
           replies: ['Why not use that now?'],
         },
         {
-          tey: 'Our live pad shows one page at a time, so we\'ll use the style tag while we learn. When Mensah Beats goes live in the next chapter, you\'ll move it into style.css. Same CSS, new home.',
+          tey: 'Our live pad shows one page at a time, so we\'ll use the style tag while we learn. When Mendes Beats goes live in the next chapter, you\'ll move it into style.css. Same CSS, new home.',
         },
       ],
     },
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A full page with its styles in the head',
       caption: 'The style tag sits in the head. The visible page is in the body.',
-      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mensah Beats</title>\n  <style>\n    body { background-color: midnightblue; color: white; }\n  </style>\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n</body>\n</html>\n',
+      code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mendes Beats</title>\n  <style>\n    body { background-color: midnightblue; color: white; }\n  </style>\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n</body>\n</html>\n',
       challenge: 'Add an h1 rule in the same style tag that makes the heading orange.',
     },
     {
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi decides where his CSS should live.',
+    scenario: 'Niko decides where his CSS should live.',
     items: [
       {
         kind: 'matchPairs',
@@ -66,8 +66,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'This full page has no styles yet. Add a style tag in the head that makes the body background black',
-        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mensah Beats</title>\n\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n</body>\n</html>\n',
-        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mensah Beats</title>\n  <style>\n    body { background-color: black; }\n  </style>\n</head>\n<body>\n  <h1>Mensah Beats</h1>\n</body>\n</html>\n',
+        starter: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mendes Beats</title>\n\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n</body>\n</html>\n',
+        solution: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <title>Mendes Beats</title>\n  <style>\n    body { background-color: black; }\n  </style>\n</head>\n<body>\n  <h1>Mendes Beats</h1>\n</body>\n</html>\n',
         hint: 'On the empty line: <style> body { background-color: black; } </style>',
         checks: [
           { message: 'A style tag in the head', dom: { selector: 'head style', count: 1 } },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'orderLines',
         prompt: 'Put the head in order.',
         language: 'html',
-        lines: ['<head>', '  <title>Mensah Beats</title>', '  <link rel="stylesheet" href="style.css">', '</head>'],
+        lines: ['<head>', '  <title>Mendes Beats</title>', '  <link rel="stylesheet" href="style.css">', '</head>'],
       },
       {
         kind: 'chatReply',
@@ -96,7 +96,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line in the wrong place.',
         language: 'html',
-        lines: ['<head>', '  <title>Mensah Beats</title>', '</head>', '<style> body { color: white; } </style>', '<body>'],
+        lines: ['<head>', '  <title>Mendes Beats</title>', '</head>', '<style> body { color: white; } </style>', '<body>'],
         bug: 3,
         explanation: 'Between head and body isn\'t a proper place. Move the style tag inside the head.',
       },
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'predictOutput',
-        prompt: 'Two pages both link to style.css. Kofi changes h1 to pink in style.css. What happens?',
+        prompt: 'Two pages both link to style.css. Niko changes h1 to pink in style.css. What happens?',
         code: '<!-- index.html and gigs.html -->\n<link rel="stylesheet" href="style.css">',
         language: 'html',
         options: [

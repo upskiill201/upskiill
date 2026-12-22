@@ -75,7 +75,7 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'Which ask is the right size for a lift ride?',
         options: [
-          { text: '"Will you invest ₦50 million today?"', why: 'Too big for 30 floors.' },
+          { text: '"Will you invest $500,000 today?"', why: 'Too big for 30 floors.' },
           { text: '"Could I send you a two-minute demo?"' },
           { text: '"Will you think about things?"', why: 'Too vague to act on.' },
         ],

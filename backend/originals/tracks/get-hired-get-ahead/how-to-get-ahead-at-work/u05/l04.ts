@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Five steps to map the bridge',
       steps: [
         { title: '1. List what the target role needs', body: 'From Aïcha\'s advert and conversations: user research, prioritising, writing specs, working across teams, understanding the business, technical judgement.' },
-        { title: '2. Match your evidence', body: 'User research: Bafoussam, support interviews. Specs: two written. Cross-team: payout fix. Business: Q3 goals. Technical judgement: a year of engineering.' },
+        { title: '2. Match your evidence', body: 'User research: Bend, support interviews. Specs: two written. Cross-team: payout fix. Business: Q3 goals. Technical judgement: a year of engineering.' },
         { title: '3. Mark the gaps honestly', body: 'Prioritising a roadmap: never done it. Saying no to stakeholders: only once, with the dashboard request.' },
         { title: '4. Plan one experiment per gap', body: 'Ask Aïcha to let him draft next quarter\'s priority list for offline. Run the next feature-request review with support.' },
         { title: '5. Turn it into a story', body: 'Strengths first, gaps honestly, experiments under way. That\'s his application, and his interview answer.' },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each requirement to Clinton\'s evidence.',
         pairs: [
-          ['User research', 'Bafoussam and support interviews'],
+          ['User research', 'Bend and support interviews'],
           ['Cross-team work', 'The payout fix'],
           ['Technical judgement', 'A year of engineering'],
         ],

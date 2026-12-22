@@ -4,15 +4,15 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l03',
   title: 'The Thursday chat',
-  summary: 'Thursday, Clinton\'s first proper chat with Ngozi. He has two ways to open it. One is polite and useless. The other gets him a clear picture of his first three months in fifteen minutes.',
+  summary: 'Thursday, Clinton\'s first proper chat with Naomi. He has two ways to open it. One is polite and useless. The other gets him a clear picture of his first three months in fifteen minutes.',
   minutes: 11,
   outcomes: ['Open a first conversation with your manager well', 'Ask about expectations at 30, 60, 90 days', 'Agree how you\'ll check in'],
   learn: [
     {
       kind: 'compare',
       title: 'Two ways to open',
-      before: { label: 'Polite and vague', text: '"Everything\'s great, thanks! Let me know if you need anything."\n\nFriendly, but Ngozi now has to work out what to tell him. Fifteen minutes of small talk, and he leaves knowing almost nothing new.' },
-      after: { label: 'Clear and specific', text: '"Thanks for this. I\'d love to understand what success looks like for me. What would you want to see from me at 30, 60 and 90 days? And how would you like me to keep you updated?"\n\nNgozi lights up. By the end he knows: learn the sync service by day 30, ship a small fix by day 60, own a small feature by day 90. Weekly 1:1s on Tuesdays.' },
+      before: { label: 'Polite and vague', text: '"Everything\'s great, thanks! Let me know if you need anything."\n\nFriendly, but Naomi now has to work out what to tell him. Fifteen minutes of small talk, and he leaves knowing almost nothing new.' },
+      after: { label: 'Clear and specific', text: '"Thanks for this. I\'d love to understand what success looks like for me. What would you want to see from me at 30, 60 and 90 days? And how would you like me to keep you updated?"\n\nNaomi lights up. By the end he knows: learn the sync service by day 30, ship a small fix by day 60, own a small feature by day 90. Weekly 1:1s on Tuesdays.' },
       notes: [
         'Ask what success looks like, by time.',
         'Ask how they like to be updated.',
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton\'s first chat with Ngozi.',
+    scenario: 'Clinton\'s first chat with Naomi.',
     items: [
       {
         kind: 'orderLines',
@@ -38,14 +38,14 @@ const lesson: OriginalLesson = {
         prompt: 'Why is "Let me know if you need anything" weak here?',
         options: [
           { text: 'It\'s rude', why: 'It\'s polite, just unhelpful.' },
-          { text: 'It leaves Ngozi to work out what to tell him' },
+          { text: 'It leaves Naomi to work out what to tell him' },
           { text: 'It\'s too specific', why: 'The opposite.' },
         ],
         answer: 1,
       },
       {
         kind: 'matchPairs',
-        prompt: 'Match each milestone to Ngozi\'s answer.',
+        prompt: 'Match each milestone to Naomi\'s answer.',
         pairs: [
           ['Day 30', 'Learn the sync service'],
           ['Day 60', 'Ship a small fix'],
@@ -68,7 +68,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best follow-up email.',
         from: 'clinton',
-        message: 'What should I send Ngozi after the chat?',
+        message: 'What should I send Naomi after the chat?',
         options: [
           { text: 'Nothing.', why: 'A short summary avoids misunderstandings.' },
           { text: 'A five-page plan by tonight.', why: 'Three lines is enough.' },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
         prompt: 'When are Clinton\'s weekly 1:1s?',
         options: [
           { text: 'Tuesdays' },
-          { text: 'Fridays', why: 'Ngozi said Tuesdays.' },
+          { text: 'Fridays', why: 'Naomi said Tuesdays.' },
           { text: 'Never', why: 'Weekly, on Tuesdays.' },
         ],
         answer: 0,

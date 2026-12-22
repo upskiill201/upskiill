@@ -1,6 +1,6 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 3 · Chapter 1 · Lesson 11 — story choice: Clinton's change causes a bug in production. Hide it or tell Ngozi. */
+/** Level 3 · Chapter 1 · Lesson 11 — story choice: Clinton's change causes a bug in production. Hide it or tell Naomi. */
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'The bug in production',
@@ -20,8 +20,8 @@ const lesson: OriginalLesson = {
         prompt: 'What should Clinton do?',
         options: [
           {
-            text: 'Message Ngozi and the on-call engineer now: what he sees, that it\'s likely his change, and that he\'s starting to look.',
-            outcome: 'The on-call engineer rolls the change back in ten minutes. It turns out support had already had three calls. Ngozi\'s reply: "Thank you for flagging it fast. Let\'s look at why our tests missed it."',
+            text: 'Message Naomi and the on-call engineer now: what he sees, that it\'s likely his change, and that he\'s starting to look.',
+            outcome: 'The on-call engineer rolls the change back in ten minutes. It turns out support had already had three calls. Naomi\'s reply: "Thank you for flagging it fast. Let\'s look at why our tests missed it."',
             best: true,
           },
           {
@@ -61,9 +61,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick Clinton\'s message to Ngozi.',
+        prompt: 'Pick Clinton\'s message to Naomi.',
         from: 'clinton',
-        message: 'What exactly do I write to Ngozi at 7:15am?',
+        message: 'What exactly do I write to Naomi at 7:15am?',
         options: [
           { text: '"Small issue, sorted soon, don\'t worry." (vague)', why: 'Be specific and own it.' },
           { text: 'Nothing, fix it quietly.', why: 'Tell the right people fast.' },
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What did Ngozi want to look at afterwards?',
+        prompt: 'What did Naomi want to look at afterwards?',
         options: [
           { text: 'Why the tests missed it' },
           { text: 'Who to blame', why: 'She focused on the system: the tests.' },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write your own "I broke something" message template: what I see, what I think caused it, what I\'m doing, what I need.',
   },
-  notes: 'Outline choice: hide it or tell Ngozi (moved from week 2 to week 5 to fit the plan timeline). Teams where people can admit mistakes learn faster: Edmondson (1999), psychological safety and learning behaviour in work teams; Google\'s Project Aristotle (2015) also highlighted psychological safety. Kept qualitative.',
+  notes: 'Outline choice: hide it or tell Naomi (moved from week 2 to week 5 to fit the plan timeline). Teams where people can admit mistakes learn faster: Edmondson (1999), psychological safety and learning behaviour in work teams; Google\'s Project Aristotle (2015) also highlighted psychological safety. Kept qualitative.',
 };
 
 export default lesson;

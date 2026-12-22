@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'A 30-60-90 plan',
-  summary: 'Clinton turns Ngozi\'s answers into a one-page plan: what he\'ll learn, do and deliver in each month. Miracle says it\'s the most useful page he\'ll write this year.',
+  summary: 'Clinton turns Naomi\'s answers into a one-page plan: what he\'ll learn, do and deliver in each month. Miracle says it\'s the most useful page he\'ll write this year.',
   minutes: 12,
   outcomes: ['Write a one-page 30-60-90 plan', 'Split each phase into learn, do and people', 'Use the plan in your 1:1s'],
   learn: [
@@ -16,7 +16,7 @@ const lesson: OriginalLesson = {
         { title: 'Days 31–60: contribute', body: 'Ship one small fix drivers have complained about. Review two of Paul\'s pull requests to learn his standards. Ask for feedback once.' },
         { title: 'Days 61–90: own', body: 'Own one small feature from start to finish: the "retry failed sync" button. Present it at the team demo.' },
         { title: 'For each phase: people', body: 'Name one or two people to learn from. Days 1–30: Paul and the support lead. Days 31–60: the QA tester. Days 61–90: a product manager.' },
-        { title: 'Use it every week', body: 'Bring the plan to Tuesday 1:1s. Tick off what\'s done, flag what\'s stuck, adjust it with Ngozi. A plan you don\'t look at isn\'t a plan.' },
+        { title: 'Use it every week', body: 'Bring the plan to Tuesday 1:1s. Tick off what\'s done, flag what\'s stuck, adjust it with Naomi. A plan you don\'t look at isn\'t a plan.' },
       ],
     },
     {
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, it\'s done.', why: 'A plan you don\'t look at isn\'t a plan.' },
           { text: 'Rewrite it daily.', why: 'Weekly check-ins are enough.' },
-          { text: 'No: I\'ll bring it to every Tuesday 1:1, tick things off and adjust it with Ngozi.' },
+          { text: 'No: I\'ll bring it to every Tuesday 1:1, tick things off and adjust it with Naomi.' },
         ],
         answer: 2,
       },

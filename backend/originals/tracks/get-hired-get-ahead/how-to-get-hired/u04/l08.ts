@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Feedback to plan in four steps',
       steps: [
         { title: '1. Make it specific', body: '"Light on testing" becomes "I don\'t write automated tests for my sync code."' },
-        { title: '2. One small, real project', body: 'Add automated tests to the Kmer sync: what happens offline, when data returns, when the same confirmation arrives twice. Two weeks, evenings.' },
+        { title: '2. One small, real project', body: 'Add automated tests to the Cascade sync: what happens offline, when data returns, when the same confirmation arrives twice. Two weeks, evenings.' },
         { title: '3. Make it visible', body: 'Put the tests on GitHub with a short write-up. Add one line to his CV: "Added automated tests to offline sync; caught two bugs before release."' },
         { title: '4. Turn it into a story', body: 'Next interview: "A company told me I was light on testing. So I added tests to my sync code, and they caught two bugs before our drivers did." That\'s a great answer to "Tell me about feedback you received."' },
       ],
@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
         prompt: 'Good response to the feedback, or not?',
         groups: ['Good', 'Not good'],
         items: [
-          { text: 'Add tests to the Kmer sync', group: 0 },
+          { text: 'Add tests to the Cascade sync', group: 0 },
           { text: 'Decide he\'s bad at coding', group: 1 },
           { text: 'Write a short GitHub write-up', group: 0 },
           { text: 'Take a 40-hour course and never build anything', group: 1 },

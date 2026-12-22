@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       html:
         '<p>Herminia Ibarra, a professor who studied people changing careers, described what she saw in her book <em>Working Identity</em> (2003). Many people expect to <strong>plan first, then act</strong>: work out exactly who they want to be, then make the switch. The people she followed mostly did the opposite: they <strong>acted their way into new thinking</strong>.</p>' +
         '<p>Three things helped most:</p>' +
-        '<ul><li><strong>Experiments.</strong> Small projects, side work, temporary assignments: trying the new work before committing. Clinton\'s user research and the Bafoussam workshop are experiments.</li>' +
+        '<ul><li><strong>Experiments.</strong> Small projects, side work, temporary assignments: trying the new work before committing. Clinton\'s user research and the Bend workshop are experiments.</li>' +
         '<li><strong>New networks.</strong> People in the new field know things and open doors your current circle can\'t. Aïcha, and the engineer who moved to product.</li>' +
         '<li><strong>Making sense of it.</strong> Telling a story that connects past and future: "I moved from building payments to deciding what we build, because..."</li></ul>' +
         '<p>Change usually takes time, with false starts. That isn\'t failure; it\'s how most people find a direction that fits.</p>',
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each idea to Clinton\'s example.',
         pairs: [
-          ['Experiments', 'The Bafoussam workshop'],
+          ['Experiments', 'The Bend workshop'],
           ['New networks', 'Aïcha and the engineer-turned-PM'],
           ['Making sense', '"From building payments to deciding what we build"'],
         ],

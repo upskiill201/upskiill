@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Your story bank',
-  summary: 'Your turn. By the end of this lesson you\'ll have the one page Clinton carried into Njangi Pay: your opening answer, six stories, your weakness, your "why us" and your questions.',
+  summary: 'Your turn. By the end of this lesson you\'ll have the one page Clinton carried into Penny Pay: your opening answer, six stories, your weakness, your "why us" and your questions.',
   minutes: 12,
   outcomes: ['Write your own one-page story bank', 'Prepare your opening and closing answers', 'Plan how you\'ll practise'],
   learn: [

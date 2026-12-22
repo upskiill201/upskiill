@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Pitch v1 (the lift, word for word)',
-      text: 'Oh! Um. Hi. So, it\'s built in Python, and I started with a list, then a dictionary, and there\'s a SQLite database now, with a members table and a payments table, and the dates were really hard because everyone types them differently, and Tunde\'s name was stored three ways, and anyway it has reminders and an export button. So yeah. That\'s it.',
+      text: 'Oh! Um. Hi. So, it\'s built in Python, and I started with a list, then a dictionary, and there\'s a SQLite database now, with a members table and a payments table, and the dates were really hard because everyone types them differently, and Timur\'s name was stored three ways, and anyway it has reminders and an export button. So yeah. That\'s it.',
       hotspots: [
         { phrase: 'Oh! Um. Hi. So,', note: 'The warm-up. The first ten seconds are the most important, and these are empty.' },
-        { phrase: 'it\'s built in Python', note: 'How it\'s built, not what it does. Mrs Adeyemi still doesn\'t know who the app is for.' },
+        { phrase: 'it\'s built in Python', note: 'How it\'s built, not what it does. Mrs Romano still doesn\'t know who the app is for.' },
         { phrase: 'a members table and a payments table', note: 'Technical detail nobody asked for. This is the curse of knowledge: Ada forgets the listener doesn\'t care about tables.' },
-        { phrase: 'Tunde\'s name was stored three ways', note: 'A story, but the wrong one: it\'s about Ada\'s coding problem, not the user\'s money problem.' },
+        { phrase: 'Timur\'s name was stored three ways', note: 'A story, but the wrong one: it\'s about Ada\'s coding problem, not the user\'s money problem.' },
         { phrase: 'it has reminders and an export button', note: 'Features, with no "so that". What do reminders do for anyone?' },
-        { phrase: 'So yeah. That\'s it.', note: 'No ask. The ending fades out. Mrs Adeyemi has nothing to say yes to.' },
+        { phrase: 'So yeah. That\'s it.', note: 'No ask. The ending fades out. Mrs Romano has nothing to say yes to.' },
       ],
     },
     {
@@ -34,7 +34,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'v2 (end of week 1)',
-        text: 'I help office savings groups track who\'s paid, so nobody argues about money. Most ajo groups use a notebook, and every month someone swears they paid. My app reminds everyone and keeps a record. My office has used it for four months: ten people, zero arguments. I\'m looking for a mentor to take it to a hundred offices.',
+        text: 'I help office savings groups track who\'s paid, so nobody argues about money. Most savings clubs use a notebook, and every month someone swears they paid. My app reminds everyone and keeps a record. My office has used it for four months: ten people, zero arguments. I\'m looking for a mentor to take it to a hundred offices.',
       },
       notes: [
         'One sentence first. No warm-up.',
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
         prompt: 'What\'s missing from Pitch v1 entirely?',
         options: [
           { text: 'Technical detail', why: 'There\'s plenty of that.' },
-          { text: 'Tunde', why: 'Tunde is very much in it.' },
+          { text: 'Timur', why: 'Timur is very much in it.' },
           { text: 'Who it\'s for, the problem and the ask' },
         ],
         answer: 2,
@@ -69,15 +69,15 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Pitch v2 in order.',
-        lines: ['I help office savings groups track who\'s paid.', 'Most ajo groups use a notebook, and someone always swears they paid.', 'My app reminds everyone and keeps a record.', 'Ten people, zero arguments in four months.', 'I\'m looking for a mentor to reach a hundred offices.'],
+        lines: ['I help office savings groups track who\'s paid.', 'Most savings clubs use a notebook, and someone always swears they paid.', 'My app reminds everyone and keeps a record.', 'Ten people, zero arguments in four months.', 'I\'m looking for a mentor to reach a hundred offices.'],
       },
       {
         kind: 'chatReply',
         from: 'ada',
-        message: 'The Tunde story is funny though! Can\'t I keep it?',
+        message: 'The Timur story is funny though! Can\'t I keep it?',
         prompt: 'What does Arjun say?',
         options: [
-          { text: 'Keep a Tunde story, but the money one: "Tunde swore he\'d paid in March." That\'s the user\'s problem, not your code\'s.' },
+          { text: 'Keep a Timur story, but the money one: "Timur swore he\'d paid in March." That\'s the user\'s problem, not your code\'s.' },
           { text: 'Yes, keep the three-names story.', why: 'It\'s about your code, not their problem.' },
           { text: 'No stories ever.', why: 'Stories are great (Chapter 3). Pick the right one.' },
         ],
@@ -98,7 +98,7 @@ const lesson: OriginalLesson = {
           'My office has used it for four months: ten people, zero arguments.',
         ],
         bug: 1,
-        fix: 'Most ajo groups use a notebook, and someone always swears they paid.',
+        fix: 'Most savings clubs use a notebook, and someone always swears they paid.',
         explanation: 'Tables are v1 thinking. The listener needs the problem.',
       },
       {

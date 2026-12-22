@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Opening the file',
-  summary: '5 weeks to Kamau. Felix sends March\'s deliveries as a CSV file. Zanele\'s hand moves to double-click it in a spreadsheet. Remi says: "Try it in pandas." Two lines of code, and 400 deliveries appear.',
+  summary: '5 weeks to Berg. Felix sends March\'s deliveries as a CSV file. Yuna\'s hand moves to double-click it in a spreadsheet. Remi says: "Try it in pandas." Two lines of code, and 400 deliveries appear.',
   minutes: 11,
   outcomes: [
     'Load a CSV file with pandas',

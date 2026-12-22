@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l04',
   title: 'Photo and banner',
-  summary: 'Clinton doesn\'t own a camera and can\'t afford a photographer. He doesn\'t need either. Kofi, who once made his own music website, talks him through a profile photo taken on a phone, by a window, in five minutes.',
+  summary: 'Clinton doesn\'t own a camera and can\'t afford a photographer. He doesn\'t need either. Niko, who once made his own music website, talks him through a profile photo taken on a phone, by a window, in five minutes.',
   minutes: 11,
   outcomes: ['Take a good profile photo with a phone', 'Choose a simple banner', 'Keep your photo professional and safe'],
   learn: [
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi helps Clinton with his photo.',
+    scenario: 'Niko helps Clinton with his photo.',
     items: [
       {
         kind: 'orderLines',
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the banner choice to avoid.',
-        lines: ['A plain blue background', 'A screenshot of his Njangi Tracker', 'A meme about hating Mondays'],
+        lines: ['A plain blue background', 'A screenshot of his Club Tracker', 'A meme about hating Mondays'],
         bug: 2,
         explanation: 'Funny with friends, odd for a recruiter. Keep the banner simple or work-related.',
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Kofi\'s tip.',
+        prompt: 'Complete Niko\'s tip.',
         template: 'Face the [[1]], keep the background [[2]].',
         blanks: [['window', 'light'], ['plain', 'simple']],
         distractors: ['wall', 'busy', 'dark'],
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'A photo of his football team celebrating', why: 'Fun, but not his professional story.' },
           { text: 'The default grey', why: 'Fine, but a work-related banner is better.' },
-          { text: 'A clean screenshot of the Njangi Tracker (with made-up data)' },
+          { text: 'A clean screenshot of the Club Tracker (with made-up data)' },
         ],
         answer: 2,
       },
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Take ten photos by a window with a friend or a timer. Pick the one where you look most like yourself on a good day.',
   },
-  notes: 'Photo guidance (natural light, plain background, head and shoulders, recent, dress for the role) is standard LinkedIn profile advice. Banner screenshots should use anonymised data (Ch2 privacy). Kofi cameo, consistent with HTML & CSS for Beginners.',
+  notes: 'Photo guidance (natural light, plain background, head and shoulders, recent, dress for the role) is standard LinkedIn profile advice. Banner screenshots should use anonymised data (Ch2 privacy). Niko cameo, consistent with HTML & CSS for Beginners.',
 };
 
 export default lesson;

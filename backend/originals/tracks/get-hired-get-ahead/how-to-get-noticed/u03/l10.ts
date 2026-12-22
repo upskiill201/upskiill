@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: David\'s medical CV',
-  summary: 'David is applying for a summer research placement at a hospital in Yaoundé. His CV has a skills wheel, an objective and duties everywhere. Clinton, now an expert (he thinks), offers to help. The top third, bullets, tailoring and layout, mixed together.',
+  summary: 'David is applying for a summer research placement at a hospital in Seattle. His CV has a skills wheel, an objective and duties everywhere. Clinton, now an expert (he thinks), offers to help. The top third, bullets, tailoring and layout, mixed together.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Write a strong top third', 'Turn duties into formula bullets', 'Tailor honestly and keep the layout clean'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Return the favour',
       beats: [
-        { speaker: 'narrator', text: 'Saturday. David sends his CV for a summer research placement at a hospital in Yaoundé. The deadline is Tuesday.' },
+        { speaker: 'narrator', text: 'Saturday. David sends his CV for a summer research placement at a hospital in Seattle. The deadline is Tuesday.' },
         { speaker: 'david', text: 'I used a template from the internet. It has a skills wheel! And a section called "Career Objective".' },
         { speaker: 'clinton', text: 'Oh no. Okay. I\'ve been where you are. Sit down. We have work to do.' },
         { speaker: 'tey', text: 'Teaching is the best test of learning. Let\'s help David, using everything from this week.' },

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'Real quotes only',
-  summary: 'Kofi wants a "What people say" section. He has real quotes from fans, and a very tempting idea: make up a quote from a famous Accra DJ. Nobody would check. Would they?',
+  summary: 'Niko wants a "What people say" section. He has real quotes from fans, and a very tempting idea: make up a quote from a famous Denver DJ. Nobody would check. Would they?',
   minutes: 12,
   outcomes: ['Mark up a quote with blockquote', 'Say who said it with cite', 'Explain why a website only quotes what people really said'],
   learn: [
@@ -12,14 +12,14 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Nobody would check',
       beats: [
-        { speaker: 'narrator', text: 'Friday night. Kofi is building a "What people say" section. He has three real quotes: Clinton ("hardest beat in Buea"), David ("I listened to Night Bus four times"), and a stranger who commented "this one slaps".' },
-        { speaker: 'kofi', text: 'They\'re good. But imagine if a famous DJ had said something. "The future of Accra sound." Who would ever check?' },
-        { speaker: 'narrator', text: 'He types the made-up quote. It looks amazing. He shows Ama.' },
+        { speaker: 'narrator', text: 'Friday night. Niko is building a "What people say" section. He has three real quotes: Clinton ("hardest beat in Eugene"), David ("I listened to Night Bus four times"), and a stranger who commented "this one slaps".' },
+        { speaker: 'kofi', text: 'They\'re good. But imagine if a famous DJ had said something. "The future of Denver sound." Who would ever check?' },
+        { speaker: 'narrator', text: 'He types the made-up quote. It looks amazing. He shows Zoe.' },
         { speaker: 'ama', text: 'When did he say that? Did you meet him? Can I meet him?' },
-        { speaker: 'tey', text: 'Here\'s the thing about websites: they\'re public, they\'re permanent, and people screenshot everything. Accra\'s music scene is small. The DJ could see it. So could the organiser of Sound Up Saturdays.' },
+        { speaker: 'tey', text: 'Here\'s the thing about websites: they\'re public, they\'re permanent, and people screenshot everything. Denver\'s music scene is small. The DJ could see it. So could the organiser of Sound Up Saturdays.' },
       ],
       choice: {
-        prompt: 'What should Kofi do?',
+        prompt: 'What should Niko do?',
         options: [
           {
             text: 'Delete the fake quote and use the three real ones, with names.',
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Keep it. Everyone exaggerates online.',
-            outcome: 'Two weeks later the DJ\'s friend sees it. Kofi\'s first gig starts with an awkward apology. Fake quotes cost more than they bring.',
+            outcome: 'Two weeks later the DJ\'s friend sees it. Niko\'s first gig starts with an awkward apology. Fake quotes cost more than they bring.',
           },
         ],
       },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'What people say',
       caption: 'blockquote marks a quote from someone else. The browser indents it. A cite inside the paragraph under it names the source.',
-      code: '<h2>What people say</h2>\n<blockquote>\n  <p>Hardest beat in Buea.</p>\n</blockquote>\n<p>Clinton, <cite>the group chat</cite></p>\n',
+      code: '<h2>What people say</h2>\n<blockquote>\n  <p>Hardest beat in Eugene.</p>\n</blockquote>\n<p>Clinton, <cite>the group chat</cite></p>\n',
       challenge: 'Add a second quote from David: I listened to Night Bus four times.',
     },
     {
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi builds a "What people say" section.',
+    scenario: 'Niko builds a "What people say" section.',
     items: [
       {
         kind: 'mcq',
@@ -65,24 +65,24 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Put Clinton\'s quote in a blockquote: Hardest beat in Buea.',
-        starter: '<h2>What people say</h2>\n<p>Hardest beat in Buea.</p>\n',
-        solution: '<h2>What people say</h2>\n<blockquote>\n  <p>Hardest beat in Buea.</p>\n</blockquote>\n',
+        prompt: 'Put Clinton\'s quote in a blockquote: Hardest beat in Eugene.',
+        starter: '<h2>What people say</h2>\n<p>Hardest beat in Eugene.</p>\n',
+        solution: '<h2>What people say</h2>\n<blockquote>\n  <p>Hardest beat in Eugene.</p>\n</blockquote>\n',
         hint: 'Wrap the p in <blockquote> and </blockquote>.',
         checks: [
-          { message: 'The quote is in a blockquote', dom: { selector: 'blockquote', text: 'Hardest beat in Buea' } },
+          { message: 'The quote is in a blockquote', dom: { selector: 'blockquote', text: 'Hardest beat in Eugene' } },
           { message: 'The quote is a paragraph inside it', dom: { selector: 'blockquote p', min: 1 } },
         ],
       },
       {
         kind: 'sortGroups',
-        prompt: 'OK to quote on Kofi\'s site, or not?',
+        prompt: 'OK to quote on Niko\'s site, or not?',
         groups: ['OK to quote', 'Not OK'],
         items: [
           { text: 'What Clinton really said, with his name', group: 0 },
-          { text: 'Words Kofi invented for a famous DJ', group: 1 },
+          { text: 'Words Niko invented for a famous DJ', group: 1 },
           { text: 'A real fan comment, credited', group: 0 },
-          { text: 'A "review" Kofi wrote himself under a fake name', group: 1 },
+          { text: 'A "review" Niko wrote himself under a fake name', group: 1 },
         ],
       },
       {
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
         from: 'ama',
         message: 'Did the famous DJ REALLY say that about you?',
         options: [
-          { text: 'Sort of.', why: 'Ama is ten and already sees through it. So will visitors.' },
+          { text: 'Sort of.', why: 'Zoe is ten and already sees through it. So will visitors.' },
           { text: 'He would have, if he\'d heard it.', why: 'That\'s still an invented quote. Real ones only.' },
           { text: 'Not yet. I\'m taking it down and using real quotes from people who heard my beats.' },
         ],
@@ -99,13 +99,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Under the quote, credit David: a paragraph David, with Night Bus to Kumasi in a cite',
+        prompt: 'Under the quote, credit David: a paragraph David, with Night Bus to Boulder in a cite',
         starter: '<blockquote>\n  <p>I listened to it four times.</p>\n</blockquote>\n',
-        solution: '<blockquote>\n  <p>I listened to it four times.</p>\n</blockquote>\n<p>David, on <cite>Night Bus to Kumasi</cite></p>\n',
-        hint: 'A new p under the blockquote: <p>David, on <cite>Night Bus to Kumasi</cite></p>',
+        solution: '<blockquote>\n  <p>I listened to it four times.</p>\n</blockquote>\n<p>David, on <cite>Night Bus to Boulder</cite></p>\n',
+        hint: 'A new p under the blockquote: <p>David, on <cite>Night Bus to Boulder</cite></p>',
         checks: [
           { message: 'David is credited', dom: { selector: 'p', text: 'David' } },
-          { message: 'The beat\'s name is in a cite', dom: { selector: 'cite', text: 'Night Bus to Kumasi' } },
+          { message: 'The beat\'s name is in a cite', dom: { selector: 'cite', text: 'Night Bus to Boulder' } },
         ],
       },
       {
@@ -143,9 +143,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Build the section: an h2 What people say, then two quotes in blockquotes: Hardest beat in Buea, and This one slaps',
+        prompt: 'Build the section: an h2 What people say, then two quotes in blockquotes: Hardest beat in Eugene, and This one slaps',
         starter: '',
-        solution: '<h2>What people say</h2>\n<blockquote>\n  <p>Hardest beat in Buea.</p>\n</blockquote>\n<blockquote>\n  <p>This one slaps.</p>\n</blockquote>\n',
+        solution: '<h2>What people say</h2>\n<blockquote>\n  <p>Hardest beat in Eugene.</p>\n</blockquote>\n<blockquote>\n  <p>This one slaps.</p>\n</blockquote>\n',
         hint: 'An h2, then two blockquotes, each with a p inside.',
         checks: [
           { message: 'A heading What people say', dom: { selector: 'h2', text: 'What people say' } },

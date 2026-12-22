@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'None, I\'ll say I\'m a perfectionist.', why: 'A real mistake, well handled, is stronger.' },
           { text: 'The worst thing I\'ve ever done.', why: 'Pick a real, work-related one with a good ending.' },
-          { text: 'That one: I\'ll say what broke, how fast I told Mr Tamba, the result, and what I test now.' },
+          { text: 'That one: I\'ll say what broke, how fast I told Mr Tanner, the result, and what I test now.' },
         ],
         answer: 2,
       },

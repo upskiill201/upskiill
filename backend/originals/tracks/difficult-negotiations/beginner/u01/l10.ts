@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'reading',
       title: 'Three drafts',
-      html: '<p><strong>Joel\'s:</strong> "Thank you! We can make £28,000 work. Looking forward to it!"</p><p><strong>Kavya\'s:</strong> "Your offer shows a complete lack of respect for our work. £48,000 is our price."</p><p><strong>Arjun\'s:</strong> "Thanks for coming back so quickly, Mr Pryce. £28,000 doesn\'t cover the 16-week scope in our quote, but we\'d really like to work with Harlow &amp; Finch. Could we have a 30-minute call on Wednesday? I\'d like to understand how you reached £28,000, what matters most to Ms Okafor-Lane\'s team, and what the spring launch needs. Then we can look at options together."</p><p>He sends his. An hour later: <em>"Wednesday 2 p.m. UK. I\'ll bring Ms Okafor-Lane."</em></p>',
+      html: '<p><strong>Joel\'s:</strong> "Thank you! We can make $28,000 work. Looking forward to it!"</p><p><strong>Kavya\'s:</strong> "Your offer shows a complete lack of respect for our work. $48,000 is our price."</p><p><strong>Arjun\'s:</strong> "Thanks for coming back so quickly, Mr Pryce. $28,000 doesn\'t cover the 16-week scope in our quote, but we\'d really like to work with Harlow &amp; Finch. Could we have a 30-minute call on Wednesday? I\'d like to understand how you reached $28,000, what matters most to Ms Osborne-Lane\'s team, and what the spring launch needs. Then we can look at options together."</p><p>He sends his. An hour later: <em>"Wednesday 2 p.m. UK. I\'ll bring Ms Osborne-Lane."</em></p>',
     },
     {
       kind: 'story',
@@ -42,9 +42,9 @@ const lesson: OriginalLesson = {
         kind: 'mcq',
         prompt: 'What did Arjun\'s reply achieve?',
         options: [
-          { text: 'It accepted £28,000', why: 'It said £28,000 doesn\'t cover the scope.' },
+          { text: 'It accepted $28,000', why: 'It said $28,000 doesn\'t cover the scope.' },
           { text: 'It ended the negotiation', why: 'It opened a call.' },
-          { text: 'It kept the deal alive and brought Ms Okafor-Lane onto the call' },
+          { text: 'It kept the deal alive and brought Ms Osborne-Lane onto the call' },
         ],
         answer: 2,
       },
@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"Thanks for coming back so quickly"', 'Soft on the person'],
           ['"Doesn\'t cover the 16-week scope"', 'Hard on the problem'],
-          ['"How you reached £28,000"', 'A cooling question'],
+          ['"How you reached $28,000"', 'A cooling question'],
           ['"Look at options together"', 'Shared problem-solving'],
         ],
       },
@@ -67,12 +67,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'joel',
-        message: 'Why didn\'t we just repeat £48,000 in the reply?',
+        message: 'Why didn\'t we just repeat $48,000 in the reply?',
         prompt: "Arjun's best reply?",
         options: [
-          { text: 'Because £48,000 was wrong.', why: 'The quote stands; it\'s about timing.' },
+          { text: 'Because $48,000 was wrong.', why: 'The quote stands; it\'s about timing.' },
           { text: 'Repeating it starts a tug of war. First I want to know what they need. The price conversation is on the call.' },
-          { text: 'Because we\'ll accept £28,000.', why: 'He said it doesn\'t cover the scope.' },
+          { text: 'Because we\'ll accept $28,000.', why: 'He said it doesn\'t cover the scope.' },
         ],
         answer: 1,
       },
@@ -98,8 +98,8 @@ const lesson: OriginalLesson = {
         prompt: 'Which line would ruin Arjun\'s reply?',
         lines: [
           'Thanks for coming back so quickly.',
-          '£28,000 doesn\'t cover the 16-week scope.',
-          'Between us, we could go down to £36,000.',
+          '$28,000 doesn\'t cover the 16-week scope.',
+          'Between us, we could go down to $36,000.',
           'Could we have a call on Wednesday?',
         ],
         bug: 2,
@@ -108,8 +108,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Arjun\'s quote minus his walk-away: £48,000 − £36,000. How much room, in pounds?',
-        answers: ['12000', '12,000', '£12,000'],
+        prompt: 'Arjun\'s quote minus his walk-away: $48,000 − $36,000. How much room, in dollars?',
+        answers: ['12000', '12,000', '$12,000'],
         placeholder: 'A number',
       },
       {
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
     title: 'Get the right people in the room',
     summary: 'Hard negotiations often get easier when the person who needs the result joins. Asking questions about their needs is a polite way to invite them.',
   },
-  notes: 'Chapter 1 challenge (fictional): three drafts; Arjun\'s reply gets a Wednesday 2 p.m. UK call with Mr Pryce and Ms Okafor-Lane. Quote £48,000; walk-away £36,000.',
+  notes: 'Chapter 1 challenge (fictional): three drafts; Arjun\'s reply gets a Wednesday 2 p.m. UK call with Mr Pryce and Ms Okafor-Lane. Quote $48,000; walk-away $36,000.',
 };
 
 export default lesson;

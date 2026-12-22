@@ -15,10 +15,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Pitch v5 (about 130 words)',
-      text: 'Ten colleagues. Two hundred thousand naira a month. One notebook. What could possibly go wrong? One day, Tunde swore he\'d paid in March. The notebook said he hadn\'t. The office split into two teams. So I learned Python and built Ajo Tracker. It records every payment and reminds everyone before payday. Now a church treasurer in Surulere checks forty members in two seconds. One group in June, three groups and 110 members today, and ten more offices start next month. And Tunde has paid on time ever since. I\'m looking for a mentor who has grown a product from one office to many, to help me reach a hundred by next year. If that\'s you, find me after the show. No more fights about who\'s paid.',
+      text: 'Ten colleagues. Two thousand dollars a month. One notebook. What could possibly go wrong? One day, Timur swore he\'d paid in March. The notebook said he hadn\'t. The office split into two teams. So I learned Python and built Club Tracker. It records every payment and reminds everyone before payday. Now a church treasurer in Stamford checks forty members in two seconds. One group in June, three groups and 110 members today, and ten more offices start next month. And Timur has paid on time ever since. I\'m looking for a mentor who has grown a product from one office to many, to help me reach a hundred by next year. If that\'s you, find me after the show. No more fights about who\'s paid.',
       hotspots: [
-        { phrase: 'Ten colleagues. Two hundred thousand naira a month. One notebook. What could possibly go wrong?', note: 'Chapter 3\'s hook, memorised word for word (Chapter 4). It wins the first ten seconds (Chapter 1).' },
-        { phrase: 'One day, Tunde swore he\'d paid in March.', note: 'The Pixar story: a real person and a real moment. The line everyone remembers.' },
+        { phrase: 'Ten colleagues. Two thousand dollars a month. One notebook. What could possibly go wrong?', note: 'Chapter 3\'s hook, memorised word for word (Chapter 4). It wins the first ten seconds (Chapter 1).' },
+        { phrase: 'One day, Timur swore he\'d paid in March.', note: 'The Pixar story: a real person and a real moment. The line everyone remembers.' },
         { phrase: 'It records every payment and reminds everyone before payday.', note: 'Chapter 1: benefits, with features only as the reason they work. No databases.' },
         { phrase: 'checks forty members in two seconds', note: 'Vivid, not vague. You could photograph it.' },
         { phrase: 'One group in June, three groups and 110 members today, and ten more offices start next month.', note: 'Honest numbers that show growth, including the CEO\'s sponsorship from the dress rehearsal.' },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put Pitch v5 in order.',
-        lines: ['Hook', 'Tunde\'s story', 'What the app does', 'The Surulere treasurer', 'Growth numbers', 'The ask', 'The easy next step', 'The rhyme'],
+        lines: ['Hook', 'Timur\'s story', 'What the app does', 'The Stamford treasurer', 'Growth numbers', 'The ask', 'The easy next step', 'The rhyme'],
       },
       {
         kind: 'chatReply',
@@ -107,7 +107,7 @@ const lesson: OriginalLesson = {
         lines: [
           'One group in June, three groups and 110 members today.',
           'It uses a normalised relational schema with two tables.',
-          'And Tunde has paid on time ever since.',
+          'And Timur has paid on time ever since.',
         ],
         bug: 1,
         fix: 'Delete it: v5 is already complete.',

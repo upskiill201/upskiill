@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
         { title: '1. Show you understand', body: '"That sounds useful for your team. I can see why you want it."' },
         { title: '2. Be honest about your priorities', body: '"I\'m focused on cutting failed confirmations this quarter, which is our team\'s main goal."' },
         { title: '3. Offer an alternative', body: '"I could show you the data source in 20 minutes so someone on your team can build it, or we could look at it next quarter."' },
-        { title: '4. Escalate clashes, don\'t absorb them', body: 'If they push: "Let me check with Ngozi on priorities." It\'s her job to decide trade-offs, not yours alone.' },
+        { title: '4. Escalate clashes, don\'t absorb them', body: 'If they push: "Let me check with Naomi on priorities." It\'s her job to decide trade-offs, not yours alone.' },
         { title: '5. Follow up', body: 'If you promised the 20-minute walkthrough, do it this week. A kind "not now" plus a kept promise builds more trust than a resentful yes.' },
       ],
     },
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
         prompt: 'Who should decide when two priorities clash?',
         options: [
           { text: 'Clinton alone, by working nights', why: 'Escalate; don\'t absorb.' },
-          { text: 'Clinton\'s manager, Ngozi' },
+          { text: 'Clinton\'s manager, Naomi' },
           { text: 'Whoever shouts loudest', why: 'His manager.' },
         ],
         answer: 1,
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Understand', 'I can see why you want it'],
           ['Priorities', 'Focused on failed confirmations'],
-          ['Escalate', 'Let me check with Ngozi'],
+          ['Escalate', 'Let me check with Naomi'],
         ],
       },
       {

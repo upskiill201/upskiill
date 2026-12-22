@@ -54,7 +54,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Drivers had no data in some areas', group: 0 },
           { text: 'Zero lost confirmations', group: 1 },
-          { text: 'At my internship at Kmer', group: 0 },
+          { text: 'At my internship at Cascade', group: 0 },
           { text: 'Updates by 2pm', group: 1 },
         ],
       },
@@ -73,7 +73,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: '"I\'m a very fast learner."', why: 'A claim, not a story. Start with the situation.' },
           { text: '"Hmm, never happened."', why: 'Everyone has one. Use STAR.' },
-          { text: '"At Kmer, I had two weeks to learn offline storage. My task was..."' },
+          { text: '"At Cascade, I had two weeks to learn offline storage. My task was..."' },
         ],
         answer: 2,
       },

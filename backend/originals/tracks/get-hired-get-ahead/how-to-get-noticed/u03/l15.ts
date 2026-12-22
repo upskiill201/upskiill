@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Five and five',
       beats: [
-        { speaker: 'narrator', text: 'Monday. An email from Brenda Fon. Subject: "Your question from the careers talk".' },
+        { speaker: 'narrator', text: 'Monday. An email from Brenda Ford. Subject: "Your question from the careers talk".' },
         { speaker: 'brenda', text: 'What I look for: proof of projects, numbers that are real, a clean page, the words from our advert where they\'re true, and a file named with your name. What makes me close the file: invented numbers, typos in contact details, scrambled layouts, buzzwords, and "final_v3.pdf".' },
         { speaker: 'clinton', text: 'She actually answered. She actually ANSWERED.' },
         { speaker: 'tey', text: 'Brenda just summarised the last four lessons. Let\'s make sure Clinton\'s CV passes all ten.' },
@@ -26,7 +26,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that would make Brenda close the file.',
-        lines: ['Njangi Tracker: used by 42 members (link)', 'GPA: 3.0 (transcript: 2.94)', 'French: intermediate'],
+        lines: ['Club Tracker: used by 42 members (link)', 'GPA: 3.0 (transcript: 2.94)', 'Spanish: intermediate'],
         bug: 1,
         explanation: 'An invented number. Write 2.94 or leave it off.',
       },
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write Brenda\'s ten points as a checklist and tick your CV against each one.',
   },
-  notes: 'Checkpoint 3 of Chapter 3 reviews l11–l14. Brenda (course-only, Njangi Pay recruiter). These exercises double as Jump ahead / placement questions.',
+  notes: 'Checkpoint 3 of Chapter 3 reviews l11–l14. Brenda (course-only, Penny Pay recruiter). These exercises double as Jump ahead / placement questions.',
 };
 
 export default lesson;

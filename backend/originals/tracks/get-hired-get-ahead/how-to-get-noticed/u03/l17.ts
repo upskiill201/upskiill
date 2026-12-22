@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Easy Apply',
       beats: [
-        { speaker: 'narrator', text: 'Friday night. A job site shows forty graduate roles in Cameroon and remote. Every one has a blue button: "Easy Apply".' },
+        { speaker: 'narrator', text: 'Friday night. A job site shows forty graduate roles in Oregon and remote. Every one has a blue button: "Easy Apply".' },
         { speaker: 'clinton', text: 'Forty applications before midnight. Same CV. If 10% reply, that\'s four interviews. It\'s maths!' },
         { speaker: 'miracle', text: 'When I hire, I can tell in two seconds if a CV was sent to everyone. It matches nothing in our advert. Those go to the bottom.' },
         { speaker: 'tey', text: 'Here\'s the trap: it feels like work, because it\'s busy. But a generic CV sent to forty places often gets fewer replies than a tailored one sent to five. Recruiters look for a match to their role.' },
@@ -22,7 +22,7 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Pick the five roles he fits best, tailor each CV in fifteen minutes, and track them in a sheet.',
-            outcome: 'Two hours, five strong applications, all in a tracker with dates. Two reply within two weeks, including a Douala start-up offering an internship interview (that\'s Chapter 7).',
+            outcome: 'Two hours, five strong applications, all in a tracker with dates. Two reply within two weeks, including a Portland start-up offering an internship interview (that\'s Chapter 7).',
             best: true,
           },
           {
@@ -60,9 +60,9 @@ const lesson: OriginalLesson = {
         prompt: 'Worth a tailored application, or skip?',
         groups: ['Tailor and apply', 'Skip'],
         items: [
-          { text: 'Njangi Pay graduate developer (strong fit)', group: 0 },
+          { text: 'Penny Pay graduate developer (strong fit)', group: 0 },
           { text: 'Senior manager, 10 years required', group: 1 },
-          { text: 'Douala start-up internship, JavaScript', group: 0 },
+          { text: 'Portland start-up internship, JavaScript', group: 0 },
           { text: 'A role in a field he has no interest in', group: 1 },
           { text: 'Telecom support role using his phone-stall skills', group: 0 },
         ],
@@ -88,9 +88,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each tracker column to an example.',
         pairs: [
-          ['Company and role', 'Njangi Pay, graduate developer'],
+          ['Company and role', 'Penny Pay, graduate developer'],
           ['Date applied', '14 March'],
-          ['CV version', 'CV-Njangi-Pay.pdf'],
+          ['CV version', 'CV-Penny-Pay.pdf'],
           ['Next step', 'Follow up on 28 March'],
         ],
       },
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Make an application tracker today: a sheet with company, role, link, date applied, CV version, contact, next step. Add one row for a role you\'ll apply to this week.',
   },
-  notes: 'Quality-over-volume guidance is common careers advice; no response-rate statistic is claimed (Clinton\'s "10%" is his own guess in-story). Sets up Ch7 (the Douala start-up internship) and Ch6 (hidden jobs).',
+  notes: 'Quality-over-volume guidance is common careers advice; no response-rate statistic is claimed (Clinton\'s "10%" is his own guess in-story). Sets up Ch7 (the Portland start-up internship) and Ch6 (hidden jobs).',
 };
 
 export default lesson;

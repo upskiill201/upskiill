@@ -11,13 +11,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Tap each line of Clinton\'s summary',
-      text: 'Goal 1, failed confirmations: from 8% to 5%, through the retry and sync fixes I owned.\nGoal 2, support calls: sync status cut "where is my confirmation?" calls by about a third.\nGoal 3, old phones: crashes on 2 GB phones down about 90%.\nBeyond my team: fixed the Monday payout report with finance; onboarded Kemi.\nNext: I\'d like to own a larger part of the sync service.',
+      text: 'Goal 1, failed confirmations: from 8% to 5%, through the retry and sync fixes I owned.\nGoal 2, support calls: sync status cut "where is my confirmation?" calls by about a third.\nGoal 3, old phones: crashes on 2 GB phones down about 90%.\nBeyond my team: fixed the Monday payout report with finance; onboarded Kira.\nNext: I\'d like to own a larger part of the sync service.',
       hotspots: [
         { phrase: 'from 8% to 5%, through the retry and sync fixes I owned', note: 'The headline result, with "I owned". It shows his part clearly without claiming the whole team\'s work.' },
         { phrase: 'cut "where is my confirmation?" calls by about a third', note: 'Matches Goal 2 exactly. "About" keeps it honest.' },
         { phrase: 'crashes on 2 GB phones down about 90%', note: 'His rare skill (old phones) shows up as a number.' },
-        { phrase: 'fixed the Monday payout report with finance; onboarded Kemi', note: 'Value beyond his own tasks: a problem nobody owned, and making others better.' },
-        { phrase: 'I\'d like to own a larger part of the sync service.', note: 'He says what he wants next. Without this line, Ngozi has to guess.' },
+        { phrase: 'fixed the Monday payout report with finance; onboarded Kira', note: 'Value beyond his own tasks: a problem nobody owned, and making others better.' },
+        { phrase: 'I\'d like to own a larger part of the sync service.', note: 'He says what he wants next. Without this line, Naomi has to guess.' },
       ],
     },
     {
@@ -52,13 +52,13 @@ const lesson: OriginalLesson = {
           { text: 'Failed confirmations 8% to 5%', group: 0 },
           { text: 'Payout report fixed with finance', group: 1 },
           { text: 'Crashes down about 90%', group: 0 },
-          { text: 'Onboarded Kemi', group: 1 },
+          { text: 'Onboarded Kira', group: 1 },
         ],
       },
       {
         kind: 'findBug',
         prompt: 'Tap the line that overclaims.',
-        lines: ['Failed confirmations down, through fixes I owned.', 'I single-handedly saved the company.', 'Onboarded Kemi.'],
+        lines: ['Failed confirmations down, through fixes I owned.', 'I single-handedly saved the company.', 'Onboarded Kira.'],
         bug: 1,
         explanation: 'Overclaiming hurts trust. Be precise about your part.',
       },
@@ -70,7 +70,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Yes, never say what you want.', why: 'Saying it helps your manager.' },
           { text: 'Demand a promotion instead.', why: 'State what you\'d like to own next.' },
-          { text: 'No: it helps Ngozi plan. Without it, she has to guess.' },
+          { text: 'No: it helps Naomi plan. Without it, she has to guess.' },
         ],
         answer: 2,
       },
@@ -79,7 +79,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each line to its kind of value.',
         pairs: [
           ['Crashes down about 90%', 'Rare skill'],
-          ['Onboarded Kemi', 'Making others better'],
+          ['Onboarded Kira', 'Making others better'],
           ['Calls down by a third', 'Impact on a goal'],
         ],
       },

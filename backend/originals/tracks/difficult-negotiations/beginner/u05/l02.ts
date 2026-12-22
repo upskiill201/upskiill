@@ -18,9 +18,9 @@ const lesson: OriginalLesson = {
       steps: [
         { title: '1. Put every issue on the table', body: 'Scope, price, support, payment, change rate, review. Agreeing them one at a time invites nibbles at the end.' },
         { title: '2. Say "nothing is agreed until everything is agreed"', body: 'So nobody pockets one concession and reopens another.' },
-        { title: '3. Add value they need', body: 'Three months of launch support through the spring sale. Normally £4,000; it costs Arjun\'s team about £2,000.' },
-        { title: '4. Price the whole package', body: 'Phase one (£40,000) plus support (£4,000) is £44,000. Package price: £42,000. Pryce can report £6,000 below the first quote, with support included.' },
-        { title: '5. Check it beats both BATNAs', body: 'Arjun keeps £42,000 − £25,000 − £2,000 = £15,000, more than Kinwell\'s £12,000. They get the app by spring, with help.' },
+        { title: '3. Add value they need', body: 'Three months of launch support through the spring sale. Normally $4,000; it costs Arjun\'s team about $2,000.' },
+        { title: '4. Price the whole package', body: 'Phase one ($40,000) plus support ($4,000) is $44,000. Package price: $42,000. Pryce can report $6,000 below the first quote, with support included.' },
+        { title: '5. Check it beats both BATNAs', body: 'Arjun keeps $42,000 − $25,000 − $2,000 = $15,000, more than Kinwell\'s $12,000. They get the app by spring, with help.' },
       ],
     },
     {
@@ -39,8 +39,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: '£42,000 minus £25,000 costs minus £2,000 support costs. What does Arjun keep, in pounds?',
-        answers: ['15000', '15,000', '£15,000'],
+        prompt: '$42,000 minus $25,000 costs minus $2,000 support costs. What does Arjun keep, in dollars?',
+        answers: ['15000', '15,000', '$15,000'],
         placeholder: 'A number',
       },
       {
@@ -55,8 +55,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'The first quote was £48,000 and the package is £42,000. What saving can Pryce report, in pounds?',
-        answers: ['6000', '6,000', '£6,000'],
+        prompt: 'The first quote was $48,000 and the package is $42,000. What saving can Pryce report, in dollars?',
+        answers: ['6000', '6,000', '$6,000'],
         placeholder: 'A number',
       },
       {
@@ -73,11 +73,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'joel',
-        message: 'Support costs us £2,000. Why include it?',
+        message: 'Support costs us $2,000. Why include it?',
         prompt: "Arjun's best reply?",
         options: [
           { text: 'You\'re right, remove it.', why: 'It\'s what makes the package better for both.' },
-          { text: 'It\'s worth £4,000 to them, costs us £2,000, and lifts the deal from £37,000 to £42,000. We keep £15,000, not £12,000.' },
+          { text: 'It\'s worth $4,000 to them, costs us $2,000, and lifts the deal from $37,000 to $42,000. We keep $15,000, not $12,000.' },
           { text: 'Give it free.', why: 'Price it into the package.' },
         ],
         answer: 1,
@@ -86,9 +86,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the person to what the package gives them.',
         pairs: [
-          ['Ms Okafor-Lane', 'App and support through spring'],
-          ['Mr Pryce', '£6,000 below the first quote'],
-          ['Arjun', '£15,000, beating Kinwell'],
+          ['Ms Osborne-Lane', 'App and support through spring'],
+          ['Mr Pryce', '$6,000 below the first quote'],
+          ['Arjun', '$15,000, beating Kinwell'],
         ],
       },
       {
@@ -113,7 +113,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is support "worth £4,000 to them but costs £2,000"?',
+        prompt: 'Why is support "worth $4,000 to them but costs $2,000"?',
         options: [
           { text: 'The team already knows the app, so supporting it is cheap for them and valuable for the client' },
           { text: 'Arjun is hiding the cost', why: 'It\'s honestly cheaper for the team that built it.' },
@@ -131,7 +131,7 @@ const lesson: OriginalLesson = {
     title: 'Package deals',
     summary: 'Negotiators who discuss several issues together reach better joint deals than those who settle issues one by one, because packages make trades possible.',
   },
-  notes: 'Package (multi-issue) negotiation and "nothing is agreed until everything is agreed": standard practice (e.g. Thompson; diplomatic negotiations). Fictional: phase one £40,000 + support £4,000 (costs £2,000) → package £42,000; Arjun keeps £15,000 vs BATNA £12,000.',
+  notes: 'Package (multi-issue) negotiation and "nothing is agreed until everything is agreed": standard practice (e.g. Thompson; diplomatic negotiations). Fictional: phase one $40,000 + support $4,000 (costs $2,000) → package $42,000; Arjun keeps $15,000 vs BATNA $12,000.',
 };
 
 export default lesson;

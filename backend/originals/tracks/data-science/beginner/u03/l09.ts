@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 9. Story: Auma is "83% late" on long routes, from 6 trips. Small groups swing; always show the count. */
+/** Chapter 3 · Lesson 9. Story: Anna is "83% late" on long routes, from 6 trips. Small groups swing; always show the count. */
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Six trips',
-  summary: '3 weeks to Kamau. Zanele looks only at long routes (over 250 km) and finds the worst driver isn\'t Baraka. It\'s Auma: 83% late. From six trips. Juma looks brilliant at 25%, from four. Small groups make big, wobbly numbers.',
+  summary: '3 weeks to Berg. Yuna looks only at long routes (over 250 km) and finds the worst driver isn\'t Benito. It\'s Anna: 83% late. From six trips. Juan looks brilliant at 25%, from four. Small groups make big, wobbly numbers.',
   minutes: 12,
   outcomes: [
     'Explain why small groups give extreme rates',
@@ -27,7 +27,7 @@ const lesson: OriginalLesson = {
     {
       kind: 'story',
       beats: [
-        { speaker: 'emeka', text: 'Auma? Auma\'s brilliant. She\'s done six long trips in her life.' },
+        { speaker: 'emeka', text: 'Anna? Anna\'s brilliant. She\'s done six long trips in her life.' },
         { speaker: 'zanele', text: 'Exactly. Five of six late could be bad luck, one bad week. I\'m not putting a percentage on a slide without the count next to it.' },
       ],
     },
@@ -37,10 +37,10 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'Auma: 83% late on long routes. Baraka: 60%. What\'s the honest reading?',
+        prompt: 'Anna: 83% late on long routes. Benito: 60%. What\'s the honest reading?',
         options: [
-          { text: 'Auma is the worst long-route driver', why: 'From 6 trips, that rate could easily be luck.' },
-          { text: 'Auma\'s rate comes from 6 trips, so it tells us very little. Baraka\'s comes from 73' },
+          { text: 'Anna is the worst long-route driver', why: 'From 6 trips, that rate could easily be luck.' },
+          { text: 'Anna\'s rate comes from 6 trips, so it tells us very little. Benito\'s comes from 73' },
           { text: 'Long routes don\'t matter', why: 'They might matter a lot. The point is sample size.' },
         ],
         answer: 1,
@@ -61,10 +61,10 @@ const lesson: OriginalLesson = {
         prompt: 'Trust the rate, or need more data?',
         groups: ['Fairly solid', 'Too few to trust'],
         items: [
-          { text: 'Baraka, long routes: 73 trips', group: 0 },
-          { text: 'Auma, long routes: 6 trips', group: 1 },
+          { text: 'Benito, long routes: 73 trips', group: 0 },
+          { text: 'Anna, long routes: 6 trips', group: 1 },
           { text: 'All deliveries: 400', group: 0 },
-          { text: 'Juma, long routes: 4 trips', group: 1 },
+          { text: 'Juan, long routes: 4 trips', group: 1 },
         ],
       },
       {
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nlong = df[df["distance_km"] > 250]\nprint(long.groupby("driver")["is_late"].agg(["mean", "count"]).round(2))\n',
         hint: 'long.groupby("driver")["is_late"].agg(["mean", "count"]).round(2)',
         checks: [
-          { message: 'Show Auma: 0.83 from 6 trips', outputIncludes: 'Auma 0.83 6' },
+          { message: 'Show Anna: 0.83 from 6 trips', outputIncludes: 'Anna 0.83 6' },
           { message: 'Include the count', codeIncludes: '"count"' },
         ],
       },
@@ -89,21 +89,21 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'remi',
-        message: 'Can I put "Auma: 83% late on long routes" on the slide? It\'s dramatic.',
-        prompt: 'Zanele\'s best reply?',
+        message: 'Can I put "Anna: 83% late on long routes" on the slide? It\'s dramatic.',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Only with "(5 of 6 trips)" next to it, and honestly, six trips isn\'t enough to say anything about her.' },
-          { text: 'Yes, drama gets attention.', why: 'And it could wrongly damage Auma\'s reputation.' },
-          { text: 'No, delete Auma from the data.', why: 'Her trips are real. Just report them honestly.' },
+          { text: 'Yes, drama gets attention.', why: 'And it could wrongly damage Anna\'s reputation.' },
+          { text: 'No, delete Anna from the data.', why: 'Her trips are real. Just report them honestly.' },
         ],
         answer: 0,
       },
       {
         kind: 'findBug',
         prompt: 'Which slide line is misleading?',
-        lines: ['Baraka: 60% late (44 of 73 trips).', 'Juma: 25% late on long routes.', 'All deliveries: 34% late (135 of 400).'],
+        lines: ['Benito: 60% late (44 of 73 trips).', 'Juan: 25% late on long routes.', 'All deliveries: 34% late (135 of 400).'],
         bug: 1,
-        fix: 'Juma: 1 of 4 long trips late, too few to judge.',
+        fix: 'Juan: 1 of 4 long trips late, too few to judge.',
         explanation: 'A rate from 4 trips, shown with no count, looks far more certain than it is.',
       },
       {

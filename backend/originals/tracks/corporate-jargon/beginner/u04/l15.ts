@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: Remi meets the board',
-  summary: 'Thursday, 4:00. Five board members walk onto the fourth floor with Mr Kamau. He stops at Remi\'s desk. "This is Remi, one of our interns." Thirty seconds. Go.',
+  summary: 'Thursday, 4:00. Five board members walk onto the fourth floor with Mr Berg. He stops at Remi\'s desk. "This is Remi, one of our interns." Thirty seconds. Go.',
   minutes: 13,
   milestone: 'CHECKPOINT',
   outcomes: ['Introduce yourself, make small talk and thank people under pressure', 'Choose the right register for very senior people'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thursday, 4:00 p.m.',
       beats: [
-        { speaker: 'narrator', text: 'The board walks through the office once a quarter. Today, five of them, in very good suits, with Mr Kamau and Mrs Achieng. The whole floor is suddenly very busy typing.' },
+        { speaker: 'narrator', text: 'The board walks through the office once a quarter. Today, five of them, in very good suits, with Mr Berg and Mrs Petrova. The whole floor is suddenly very busy typing.' },
         { speaker: 'kamau', text: 'And this is Remi, one of our interns. He built the delivery tracker I mentioned.' },
         { speaker: 'narrator', text: 'A board member, a tall woman with silver glasses, smiles at Remi. "Tell me about it."' },
         { speaker: 'remi', text: '(Name. Role. What I\'m working on. A link. Slowly.)' },
@@ -29,15 +29,15 @@ const lesson: OriginalLesson = {
         prompt: 'The board member says, "Tell me about it." Remi\'s opening?',
         options: [
           { text: '"Yo, so basically it\'s a spreadsheet thing..."', why: 'Two problems in five words.' },
-          { text: '"Um, it\'s nothing really."', why: 'Mr Kamau just mentioned it. Don\'t undersell it.' },
-          { text: '"Good afternoon. I\'m Remi, an intern in Strategy and Operations. The tracker shows why our Mombasa deliveries are late."' },
+          { text: '"Um, it\'s nothing really."', why: 'Mr Berg just mentioned it. Don\'t undersell it.' },
+          { text: '"Good afternoon. I\'m Remi, an intern in Strategy and Operations. The tracker shows why our Sudbury deliveries are late."' },
         ],
         answer: 2,
       },
       {
         kind: 'orderLines',
         prompt: 'Remi\'s 30 seconds, in order.',
-        lines: ['Good afternoon, I\'m Remi,', 'an intern in Strategy and Operations.', 'The tracker shows why Mombasa deliveries are late.', 'Would you like to see this week\'s numbers?'],
+        lines: ['Good afternoon, I\'m Remi,', 'an intern in Strategy and Operations.', 'The tracker shows why Sudbury deliveries are late.', 'Would you like to see this week\'s numbers?'],
       },
       {
         kind: 'chatReply',
@@ -45,7 +45,7 @@ const lesson: OriginalLesson = {
         message: 'Remi has been here four weeks. How are you finding Synergix?',
         prompt: 'Small talk in front of the board. Remi\'s answer?',
         options: [
-          { text: 'Really well, thank you. Everyone has been very generous with their time, especially Brian and Mrs Achieng.' },
+          { text: 'Really well, thank you. Everyone has been very generous with their time, especially Brian and Mrs Petrova.' },
           { text: 'Lit, honestly.', why: 'The register has left the building.' },
           { text: 'Fine.', why: 'One word, in front of the board.' },
         ],
@@ -73,16 +73,16 @@ const lesson: OriginalLesson = {
         prompt: 'The board member asks something Remi can\'t answer: "What will this save us per year?" Best reply?',
         options: [
           { text: '"Millions, probably."', why: 'A guess in front of the board is dangerous.' },
-          { text: '"I\'m not sure yet. Let me work it out with Finance and send it to Mr Kamau\'s office this week."' },
+          { text: '"I\'m not sure yet. Let me work it out with Finance and send it to Mr Berg\'s office this week."' },
           { text: '"Not my job."', why: 'In front of the board. No.' },
         ],
         answer: 1,
       },
       {
         kind: 'findBug',
-        prompt: 'Remi\'s thank-you to Mrs Achieng afterwards. Which line is too vague?',
+        prompt: 'Remi\'s thank-you to Mrs Petrova afterwards. Which line is too vague?',
         lines: [
-          'Dear Mrs Achieng,',
+          'Dear Mrs Petrova,',
           'Thanks for stuff.',
           'Kind regards, Remi',
         ],
@@ -121,8 +121,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'fillBlank',
         prompt: 'Remi\'s message to Brian afterwards.',
-        template: 'Hi Brian, the board asked what the tracker will [[1]] per year. I\'ll work it out with [[2]] and send it to Mr Kamau\'s office by [[3]].',
-        blanks: [['save'], ['Finance', 'Wanjiku'], ['Friday', 'Wednesday']],
+        template: 'Hi Brian, the board asked what the tracker will [[1]] per year. I\'ll work it out with [[2]] and send it to Mr Berg\'s office by [[3]].',
+        blanks: [['save'], ['Finance', 'Ingrid'], ['Friday', 'Wednesday']],
         distractors: ['lol', 'stuff'],
       },
       {

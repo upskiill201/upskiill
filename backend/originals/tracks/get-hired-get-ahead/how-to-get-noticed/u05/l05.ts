@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 1 · Chapter 5 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Mrs Ewane's profile clinic. */
+/** Level 1 · Chapter 5 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Mrs Evans's profile clinic. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Mrs Ewane\'s profile clinic',
-  summary: 'The careers office runs a "LinkedIn clinic" on Thursday afternoons. Mrs Ewane projects students\' profiles on the wall (with permission) and asks the room what a recruiter would see. Clinton volunteers. Why profiles matter, recruiters\' searches, headlines and photos, mixed together.',
+  title: 'Checkpoint: Mrs Evans\'s profile clinic',
+  summary: 'The careers office runs a "LinkedIn clinic" on Thursday afternoons. Mrs Evans projects students\' profiles on the wall (with permission) and asks the room what a recruiter would see. Clinton volunteers. Why profiles matter, recruiters\' searches, headlines and photos, mixed together.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain how recruiters check and find people', 'Write a headline that works', 'Choose a professional photo and banner'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'On the wall',
       beats: [
-        { speaker: 'narrator', text: 'Thursday, 3pm. Fifteen students, a projector, and Mrs Ewane with a laser pointer.' },
+        { speaker: 'narrator', text: 'Thursday, 3pm. Fifteen students, a projector, and Mrs Evans with a laser pointer.' },
         { speaker: 'ewane', text: 'Volunteers. Your profile goes on the wall, and the room tells you what a recruiter sees in five seconds. Clinton. Of course.' },
         { speaker: 'clinton', text: 'I fixed it last night! Mostly.' },
         { speaker: 'ewane', text: '"Mostly" is my favourite word. It means there\'s something to find. Room, begin.' },
@@ -37,7 +37,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'The room spots one thing Clinton hasn\'t fixed. Tap it.',
-        lines: ['Photo: clear, by a window, plain wall', 'Headline: Student at UB', 'Banner: screenshot of the Njangi Tracker'],
+        lines: ['Photo: clear, by a window, plain wall', 'Headline: Student at UB', 'Banner: screenshot of the Club Tracker'],
         bug: 1,
         fix: 'Headline: Final-year CS student · JavaScript & Python · Built a tracker used by 42 people',
         explanation: 'The default headline. It shows up everywhere he appears.',
@@ -91,7 +91,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Mrs Ewane\'s rule.',
+        prompt: 'Complete Mrs Evans\'s rule.',
         template: 'The profile must [[1]] the CV: same dates, same projects, same [[2]] numbers.',
         blanks: [['match'], ['honest', 'true']],
         distractors: ['beat', 'rounded', 'bigger'],
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         groups: ['Helps', 'Doesn\'t help'],
         items: [
           { text: 'JavaScript in the headline', group: 0 },
-          { text: 'Location set to Cameroon', group: 0 },
+          { text: 'Location set to Oregon', group: 0 },
           { text: 'A clever headline joke', group: 1 },
           { text: 'An empty skills section', group: 1 },
         ],
@@ -128,7 +128,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'If your profile went on Mrs Ewane\'s wall, what would the room spot first?',
+    prompt: 'If your profile went on Mrs Evans\'s wall, what would the room spot first?',
     starters: ['They\'d spot...', 'I\'ll fix it by...'],
   },
   deepen: {

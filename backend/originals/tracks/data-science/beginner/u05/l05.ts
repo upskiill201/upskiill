@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: the trucks stay',
-  summary: 'Kamau week. Wednesday. Emeka cancels the truck quote. "Six trucks wouldn\'t have moved a single order out of a closed depot on Sunday." He\'s quoting Zanele. Quick check before the what-if.',
+  summary: 'Berg week. Wednesday. Enzo cancels the truck quote. "Six trucks wouldn\'t have moved a single order out of a closed depot on Sunday." He\'s quoting Yuna. Quick check before the what-if.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Separate correlation from causation, and test an explanation', 'Check a trend over time'],
@@ -50,8 +50,8 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'Trucks and late deliveries (distance)', group: 0 },
           { text: 'Tea and lateness over five days', group: 1 },
-          { text: 'Auma\'s six long trips', group: 1 },
-          { text: 'Baraka and lateness (route length)', group: 0 },
+          { text: 'Anna\'s six long trips', group: 1 },
+          { text: 'Benito and lateness (route length)', group: 0 },
         ],
       },
       {
@@ -105,12 +105,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emeka',
-        message: 'Truck quote cancelled. What do I tell the depot managers about Baraka and the trucks?',
-        prompt: 'Zanele\'s best reply?',
+        message: 'Truck quote cancelled. What do I tell the depot managers about Benito and the trucks?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Tell them it was a false alarm: long routes and weekend orders are late, whoever drives and whatever they drive.' },
-          { text: 'Say nothing.', why: 'Rumours about Baraka are already out there.' },
-          { text: 'Tell them Baraka was the problem after all.', why: 'He wasn\'t: it was the routes.' },
+          { text: 'Say nothing.', why: 'Rumours about Benito are already out there.' },
+          { text: 'Tell them Benito was the problem after all.', why: 'He wasn\'t: it was the routes.' },
         ],
         answer: 0,
       },
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Emeka nearly bought six trucks and nearly reported Baraka. What habit would have saved him both times?',
+    prompt: 'Enzo nearly bought six trucks and nearly reported Benito. What habit would have saved him both times?',
     starters: ['The habit is...', 'Next time he could...'],
   },
   notes: 'Checkpoint for Chapter 5 lessons 1-4. deliveries_clean.csv: Friday before/after 14: 0.24/0.91; late rate by band short 0.25, medium 0.25, long 0.56; Saturday mean delay above 1 day (weekend hold 1.91).',

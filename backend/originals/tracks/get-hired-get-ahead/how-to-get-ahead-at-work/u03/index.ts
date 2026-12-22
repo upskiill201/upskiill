@@ -31,7 +31,7 @@ const unit: OriginalUnit = {
   key: 'u03',
   title: 'The promotion conversation',
   marker: 'Month 6',
-  story: 'Probation passed, pay up to 330,000. "I\'d like to be promoted to Developer." Ngozi pauses. "Not yet."',
+  story: 'Probation passed, pay up to $3,300. "I\'d like to be promoted to Developer." Naomi pauses. "Not yet."',
   goal: 'Find the promotion criteria, build a case with evidence, and turn a "not yet" into a dated plan.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

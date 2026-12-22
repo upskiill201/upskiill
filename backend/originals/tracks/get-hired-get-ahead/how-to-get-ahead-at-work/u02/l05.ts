@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l05',
   title: 'Checkpoint: one result',
-  summary: 'Next Tuesday, Clinton brings Ngozi one line, not eleven: "Sync status shipped; calls down from about 40 to 25 a week." She smiles. Then Miracle checks he knows why that worked. Busy vs valuable, four kinds of value, impact entries, team goals.',
+  summary: 'Next Tuesday, Clinton brings Naomi one line, not eleven: "Sync status shipped; calls down from about 40 to 25 a week." She smiles. Then Miracle checks he knows why that worked. Busy vs valuable, four kinds of value, impact entries, team goals.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Tell busy apart from valuable', 'Write impact entries', 'Connect work to team goals'],
@@ -28,7 +28,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'It was shorter', why: 'It showed impact.' },
           { text: 'It showed impact on a team goal, with a number' },
-          { text: 'Ngozi was in a good mood', why: 'It showed impact on a goal.' },
+          { text: 'Naomi was in a good mood', why: 'It showed impact on a goal.' },
         ],
         answer: 1,
       },
@@ -89,7 +89,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'fillBlank',
-        prompt: 'Complete Ngozi\'s praise.',
+        prompt: 'Complete Naomi\'s praise.',
         template: 'That\'s the kind of [[1]] I can take to my [[2]].',
         blanks: [['line'], ['boss']],
         distractors: ['excuse', 'lunch', 'party'],

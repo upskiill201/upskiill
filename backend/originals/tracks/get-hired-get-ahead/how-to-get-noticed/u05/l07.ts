@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Experience, projects and Featured',
-  summary: 'Clinton\'s Experience section is empty because "I\'ve never had a job". Tey shows him that the meet-up, the phone stall and the njangi all belong on his profile, and where to pin his best proof so nobody can miss it.',
+  summary: 'Clinton\'s Experience section is empty because "I\'ve never had a job". Tey shows him that the meet-up, the phone stall and the savings club all belong on his profile, and where to pin his best proof so nobody can miss it.',
   minutes: 11,
   outcomes: ['Add non-job experience honestly', 'Use the Projects and Featured sections', 'Reuse your CV bullets without copying the whole CV'],
   learn: [
@@ -17,7 +17,7 @@ const lesson: OriginalLesson = {
         },
         {
           tey: 'Experience isn\'t only paid jobs. Volunteer roles, leadership roles and part-time work all go there, with honest titles: "Organiser, CS Tech Meet-up". "Weekend assistant, phone-repair stall". Add each one with dates and one or two achievement bullets from your CV.',
-          replies: ['And the Njangi Tracker?'],
+          replies: ['And the Club Tracker?'],
         },
         {
           tey: 'Two places. The Projects section, with the same short case study as your portfolio. And Featured: a box at the top of your profile where you can pin links, posts or documents. Pin the tracker\'s case study there, and it\'s the first proof anyone sees.',
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each piece of proof to the best profile section.',
         pairs: [
           ['The meet-up role', 'Experience'],
-          ['The Njangi Tracker case study', 'Featured and Projects'],
+          ['The Club Tracker case study', 'Featured and Projects'],
           ['JavaScript, Python', 'Skills'],
         ],
       },
@@ -126,7 +126,7 @@ const lesson: OriginalLesson = {
         prompt: 'Pin in Featured, or not?',
         groups: ['Pin it', 'Don\'t'],
         items: [
-          { text: 'The Njangi Tracker case study', group: 0 },
+          { text: 'The Club Tracker case study', group: 0 },
           { text: 'A post about the meet-up\'s 40th member', group: 0 },
           { text: 'A random meme', group: 1 },
           { text: 'A screenshot with members\' real names', group: 1 },

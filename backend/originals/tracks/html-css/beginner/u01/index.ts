@@ -28,7 +28,7 @@ const unit: OriginalUnit = {
   key: 'u01',
   title: 'Hello, web',
   marker: '12 weeks to uni',
-  story: 'A gig offer, one condition: "Send me your website." Kofi has beats, fans and no website.',
+  story: 'A gig offer, one condition: "Send me your website." Niko has beats, fans and no website.',
   goal: 'Explain how a web page works and where HTML came from, and build your first page.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

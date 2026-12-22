@@ -15,10 +15,10 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Arjun\'s deal sheet v2: tactic log',
-      text: 'Flinch at £48,000: don\'t move, explain once. Extreme anchor £28,000: counter with scope, not their number. Good cop Ms Okafor-Lane: one team; ask what spring success looks like. Higher authority, finance limit £30,000: ask what finance needs; offer to explain. Deadline Friday: really finance approvals next week; send options Thursday. Ready for: nibbles (price every extra), take-it-or-leave-it (offer a path).',
+      text: 'Flinch at $48,000: don\'t move, explain once. Extreme anchor $28,000: counter with scope, not their number. Good cop Ms Osborne-Lane: one team; ask what spring success looks like. Higher authority, finance limit $30,000: ask what finance needs; offer to explain. Deadline Friday: really finance approvals next week; send options Thursday. Ready for: nibbles (price every extra), take-it-or-leave-it (offer a path).',
       hotspots: [
-        { phrase: 'Flinch at £48,000', note: 'Lesson 2: a gasp is not information about the work.' },
-        { phrase: 'counter with scope, not their number', note: 'Lesson 2: don\'t bargain up from £28,000.' },
+        { phrase: 'Flinch at $48,000', note: 'Lesson 2: a gasp is not information about the work.' },
+        { phrase: 'counter with scope, not their number', note: 'Lesson 2: don\'t bargain up from $28,000.' },
         { phrase: 'one team', note: 'Lesson 3: judge every offer on its numbers, whoever says it.' },
         { phrase: 'ask what finance needs', note: 'Lesson 6: a fixed budget means a fixed scope.' },
         { phrase: 'really finance approvals next week', note: 'Lesson 4: testing the deadline revealed the real date.' },
@@ -115,8 +115,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What is the finance limit in the log, in pounds?',
-        answers: ['30000', '30,000', '£30,000'],
+        prompt: 'What is the finance limit in the log, in dollars?',
+        answers: ['30000', '30,000', '$30,000'],
         placeholder: 'A number',
       },
       {

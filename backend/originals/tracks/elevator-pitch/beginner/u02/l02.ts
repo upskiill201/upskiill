@@ -47,7 +47,7 @@ const lesson: OriginalLesson = {
         groups: ['Confident', 'Boastful'],
         items: [
           { text: '"I built an app ten colleagues use every month."', group: 0 },
-          { text: '"I\'m the best designer in Lagos, honestly."', group: 1 },
+          { text: '"I\'m the best designer in Boston, honestly."', group: 1 },
           { text: '"I design money apps people actually understand."', group: 0 },
           { text: '"Everyone else\'s apps are rubbish compared to mine."', group: 1 },
         ],

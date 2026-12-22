@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 4 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Efua's second look. */
+/** Chapter 4 · Lesson 5 — Checkpoint 1. Reviews lessons 1–4. Story beat: Emma's second look. */
 const lesson: OriginalLesson = {
   key: 'l05',
-  title: 'Checkpoint: Efua\'s second look',
-  summary: 'Kofi sends Efua the night-mode page. Her reply is two words: "Better. Continue." From Efua, that\'s practically a standing ovation. Before he continues: a quick check on CSS so far.',
+  title: 'Checkpoint: Emma\'s second look',
+  summary: 'Niko sends Emma the night-mode page. Her reply is two words: "Better. Continue." From Emma, that\'s practically a standing ovation. Before he continues: a quick check on CSS so far.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Explain what CSS is for', 'Write a rule with its five parts', 'Style the whole page with body'],
@@ -13,10 +13,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Two words',
       beats: [
-        { speaker: 'narrator', text: 'Kofi sends Efua the new page: midnight-blue background, white text, an orange heading.' },
+        { speaker: 'narrator', text: 'Niko sends Emma the new page: midnight-blue background, white text, an orange heading.' },
         { speaker: 'efua', text: 'Better. Continue.' },
         { speaker: 'kofi', text: 'She said BETTER.' },
-        { speaker: 'tey', text: 'High praise, by Efua standards. Let\'s make sure it stuck before we go on.' },
+        { speaker: 'tey', text: 'High praise, by Emma standards. Let\'s make sure it stuck before we go on.' },
       ],
     },
   ],
@@ -42,8 +42,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Make the page ivory with black text, and every h2 teal',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n',
-        solution: '<style>\n  body { background-color: ivory; color: black; }\n  h2 { color: teal; }\n</style>\n<h1>Mensah Beats</h1>\n<h2>My beats</h2>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n',
+        solution: '<style>\n  body { background-color: ivory; color: black; }\n  h2 { color: teal; }\n</style>\n<h1>Mendes Beats</h1>\n<h2>My beats</h2>\n',
         hint: 'Two rules: one for body, one for h2.',
         checks: [
           { message: 'An ivory page', dom: { selector: 'body', style: 'background-color', styleValue: 'ivory' } },

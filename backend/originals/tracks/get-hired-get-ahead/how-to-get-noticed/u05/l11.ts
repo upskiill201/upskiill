@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Everyone\'s a CEO',
       beats: [
-        { speaker: 'narrator', text: 'Tuesday night. Clinton scrolls his classmates\' profiles. "Founder & CEO, ByteWave." "CEO, Ngum Designs." "Chief Visionary Officer, a WhatsApp group."' },
+        { speaker: 'narrator', text: 'Tuesday night. Clinton scrolls his classmates\' profiles. "Founder & CEO, ByteWave." "CEO, Nina Designs." "Chief Visionary Officer, a WhatsApp group."' },
         { speaker: 'clinton', text: 'I literally started the CS Tech Meet-up. That makes me the founder. And the... CEO?' },
         { speaker: 'miracle', text: 'Does the meet-up have employees? Revenue? A board?' },
         { speaker: 'clinton', text: 'It has 40 people and a snack sponsor.' },
@@ -83,7 +83,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the inflated title.',
-        lines: ['Weekend assistant, phone-repair stall', 'Head of Technology, Mum\'s Njangi', 'Volunteer, church women\'s group tracker'],
+        lines: ['Weekend assistant, phone-repair stall', 'Head of Technology, Mum\'s savings club', 'Volunteer, church women\'s group tracker'],
         bug: 1,
         fix: 'Volunteer developer, savings-group tracker',
         explanation: '"Head of Technology" for a 12-member family savings group oversells it. Say what he did.',
@@ -127,7 +127,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Ngum looked after her club\'s money. Her honest title? (one word)',
+        prompt: 'Nina looked after her club\'s money. Her honest title? (one word)',
         answers: ['treasurer'],
         placeholder: 'One word',
       },
@@ -152,7 +152,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Rewrite each title on your profile as "what you actually were" plus the scale (members, customers, budget).',
   },
-  notes: 'Honesty choice per playbook §8a.7. ByteWave and "Ngum Designs" are fictional classmates\' ventures (no real companies named).',
+  notes: 'Honesty choice per playbook §8a.7. ByteWave and "Nina Designs" are fictional classmates\' ventures (no real companies named).',
 };
 
 export default lesson;

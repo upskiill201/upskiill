@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: worth more',
-  summary: 'Month six is close: the salary review Clinton negotiated, after probation. He sends Ngozi his one-page summary. Her reply: "This is exactly the kind of record promotions are built on. Let\'s talk next week." Everything from this chapter.',
+  summary: 'Month six is close: the salary review Clinton negotiated, after probation. He sends Naomi his one-page summary. Her reply: "This is exactly the kind of record promotions are built on. Let\'s talk next week." Everything from this chapter.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use the whole value toolkit together', 'Show impact on one page', 'Finish your impact record'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The reply',
       beats: [
-        { speaker: 'narrator', text: 'End of month five. Clinton sends Ngozi his one-page summary: results by goal, the payout fix, Kemi, and what he wants next.' },
+        { speaker: 'narrator', text: 'End of month five. Clinton sends Naomi his one-page summary: results by goal, the payout fix, Kira, and what he wants next.' },
         { speaker: 'ngozi', text: 'This is exactly the kind of record promotions are built on. Your probation review is next week. Let\'s talk properly then.' },
         { speaker: 'clinton', text: '(to himself) Promotion? Already? Should I ask for it?' },
         { speaker: 'tey', text: 'That\'s next chapter. First, let\'s put this one together.' },
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Why did Ngozi call Clinton\'s summary promotion material?',
+        prompt: 'Why did Naomi call Clinton\'s summary promotion material?',
         options: [
           { text: 'It was long', why: 'It was one page.' },
           { text: 'Results tied to goals, value beyond his team, and a clear next step' },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
           { text: 'Saying yes to everything', group: 1 },
           { text: 'Sharing results usefully', group: 0 },
           { text: 'Fixing things secretly', group: 1 },
-          { text: 'Onboarding Kemi', group: 0 },
+          { text: 'Onboarding Kira', group: 0 },
         ],
       },
       {
@@ -90,7 +90,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Which kind of value was onboarding Kemi?',
+        prompt: 'Which kind of value was onboarding Kira?',
         options: [
           { text: 'Making others better' },
           { text: 'Rare skills', why: 'Making others better.' },
@@ -154,7 +154,7 @@ const lesson: OriginalLesson = {
     title: 'Your kit, piece 2',
     summary: 'Finish your impact record and send a monthly summary to your manager, teacher or mentor. End with what you want next.',
   },
-  notes: 'Chapter Challenge. Ngozi (CastId ngozi) speaks. The probation/salary review after six months was negotiated in How to Get Hired, Ch5.',
+  notes: 'Chapter Challenge. Naomi (CastId naomi) speaks. The probation/salary review after six months was negotiated in How to Get Hired, Ch5.',
 };
 
 export default lesson;

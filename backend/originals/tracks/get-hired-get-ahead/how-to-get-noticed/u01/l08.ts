@@ -15,7 +15,7 @@ const lesson: OriginalLesson = {
         { title: 'S: Situation', body: 'Where were you, and what was going on? One sentence. "Our tech meet-up had six regular members and no sponsor."' },
         { title: 'T: Task', body: 'What did you need to do? "I wanted to grow it so speakers would take us seriously."' },
         { title: 'A: Action', body: 'What did YOU do? This is the longest part, and it says "I", not "we". "I started posting a weekly update in the faculty group, invited one local developer to speak each month, and asked every member to bring one friend."' },
-        { title: 'R: Result', body: 'What changed? Add a number if you can. "In a year we grew from 6 to 40 regular members, and a Douala start-up sponsored our snacks."' },
+        { title: 'R: Result', body: 'What changed? Add a number if you can. "In a year we grew from 6 to 40 regular members, and a Portland start-up sponsored our snacks."' },
       ],
     },
     {

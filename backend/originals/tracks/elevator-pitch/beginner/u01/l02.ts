@@ -59,7 +59,7 @@ const lesson: OriginalLesson = {
         prompt: 'What does Arjun say?',
         options: [
           { text: 'It\'s not selling. It\'s explaining clearly why your work matters, so the right people want to know more.' },
-          { text: 'You\'re right, skip pitch night.', why: 'Tunde would never forgive her.' },
+          { text: 'You\'re right, skip pitch night.', why: 'Timur would never forgive her.' },
           { text: 'Then fake it.', why: 'Clear and honest beats fake.' },
         ],
         answer: 0,

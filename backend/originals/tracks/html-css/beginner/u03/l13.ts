@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l13',
   title: 'Sound, kindly',
-  summary: 'Clinton wants the beat to blast the moment anyone opens the page. Ama opens it in class. Sound on the web has manners: let people press play themselves.',
+  summary: 'Clinton wants the beat to blast the moment anyone opens the page. Zoe opens it in class. Sound on the web has manners: let people press play themselves.',
   minutes: 11,
   outcomes: ['Explain why sound shouldn\'t play by itself', 'Loop a beat with loop', 'Add fallback text inside audio'],
   learn: [
@@ -12,11 +12,11 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Clinton\'s idea: add autoplay, so Jollof Bounce blasts the second the page opens. "Instant vibes!" What could go wrong?',
+          tey: 'Clinton\'s idea: add autoplay, so Jelly Bounce blasts the second the page opens. "Instant vibes!" What could go wrong?',
           replies: ['A lot?', 'Sounds fun'],
         },
         {
-          tey: 'Ama opened the page in class. Imagine. Sound that starts by itself is one of the most hated things on the web: people close the tab before they even see the page. People using screen readers can\'t hear their reader over it.',
+          tey: 'Zoe opened the page in class. Imagine. Sound that starts by itself is one of the most hated things on the web: people close the tab before they even see the page. People using screen readers can\'t hear their reader over it.',
           replies: ['So no autoplay?'],
         },
         {
@@ -24,7 +24,7 @@ const lesson: OriginalLesson = {
           replies: ['What can I add instead?'],
         },
         {
-          tey: 'Two kind extras. loop makes the beat start again when it ends: nice for a short loop like Kofi\'s. And text between <audio> and </audio> shows only in browsers that can\'t play sound, so nobody gets a blank space. Try both below.',
+          tey: 'Two kind extras. loop makes the beat start again when it ends: nice for a short loop like Niko\'s. And text between <audio> and </audio> shows only in browsers that can\'t play sound, so nobody gets a blank space. Try both below.',
         },
       ],
     },
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'A kind player',
       caption: 'controls so people choose, loop so the beat keeps going, and fallback text for old browsers. No autoplay.',
-      code: '<h2>Jollof Bounce</h2>\n<audio controls loop src="beat-2.mp3">\n  Your browser can\'t play this beat. <a href="beat-2.mp3">Download Jollof Bounce</a>.\n</audio>\n',
+      code: '<h2>Jelly Bounce</h2>\n<audio controls loop src="beat-2.mp3">\n  Your browser can\'t play this beat. <a href="beat-2.mp3">Download Jelly Bounce</a>.\n</audio>\n',
       challenge: 'Remove loop, play it to the end, and hear the difference.',
     },
     {
@@ -42,7 +42,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi makes his players polite.',
+    scenario: 'Niko makes his players polite.',
     items: [
       {
         kind: 'mcq',
@@ -67,7 +67,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make Sunrise in Osu loop: add loop to the beat-1.mp3 player',
+        prompt: 'Make Sunrise in Rio loop: add loop to the beat-1.mp3 player',
         starter: '<audio controls src="beat-1.mp3"></audio>\n',
         solution: '<audio controls loop src="beat-1.mp3"></audio>\n',
         hint: 'Add the word loop inside the opening tag.',
@@ -94,7 +94,7 @@ const lesson: OriginalLesson = {
         message: 'Autoplay = instant vibes. Why are you scared of vibes?',
         options: [
           { text: 'Not scared. People who choose to press play actually listen. People ambushed by sound leave.' },
-          { text: 'Fine, autoplay it is.', why: 'Ama opened it in class. Enough said.' },
+          { text: 'Fine, autoplay it is.', why: 'Zoe opened it in class. Enough said.' },
           { text: 'Vibes are banned.', why: 'Vibes are welcome. Surprise sound isn\'t.' },
         ],
         answer: 0,
@@ -131,13 +131,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'Which attribute should Kofi never put on his players?',
+        prompt: 'Which attribute should Niko never put on his players?',
         answers: ['autoplay'],
         placeholder: 'One word',
       },
       {
         kind: 'writeCode',
-        prompt: 'A kind player for Night Bus to Kumasi: controls, loop, beat-3.mp3, and fallback text inside that says Your browser can\'t play this beat.',
+        prompt: 'A kind player for Night Bus to Boulder: controls, loop, beat-3.mp3, and fallback text inside that says Your browser can\'t play this beat.',
         starter: '',
         solution: '<audio controls loop src="beat-3.mp3">\n  Your browser can\'t play this beat.\n</audio>\n',
         hint: '<audio controls loop src="beat-3.mp3">text</audio>',

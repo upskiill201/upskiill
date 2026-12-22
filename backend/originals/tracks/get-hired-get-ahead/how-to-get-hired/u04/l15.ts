@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Level 2 · Chapter 4 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14. Story beat: Mr Tamba's written offer arrives. */
+/** Level 2 · Chapter 4 · Lesson 15 — Checkpoint 3. Reviews lessons 11–14. Story beat: Mr Tanner's written offer arrives. */
 const lesson: OriginalLesson = {
   key: 'l15',
   title: 'Checkpoint: the offer letter',
-  summary: 'Mr Tamba\'s offer arrives by email: role, salary, start date. Clinton has until Friday next week. Before he even opens the salary line, Miracle quizzes him. Offers on a bad week, momentum, family and staying in touch.',
+  summary: 'Mr Tanner\'s offer arrives by email: role, salary, start date. Clinton has until Friday next week. Before he even opens the salary line, Miracle quizzes him. Offers on a bad week, momentum, family and staying in touch.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Take time with an offer', 'Keep momentum through a search', 'Handle family pressure and stay in touch with past companies'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The email',
       beats: [
-        { speaker: 'narrator', text: 'An email from Mr Tamba: "Junior Developer, full-time. Start: two weeks after graduation. Details attached. Please reply by Friday next week."' },
+        { speaker: 'narrator', text: 'An email from Mr Tanner: "Junior Developer, full-time. Start: two weeks after graduation. Details attached. Please reply by Friday next week."' },
         { speaker: 'miracle', text: 'Don\'t open the attachment yet. Quiz first. Then we read it together, calmly.' },
       ],
     },
@@ -23,7 +23,7 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'mcq',
-        prompt: 'What did Clinton do when Mr Tamba offered the job?',
+        prompt: 'What did Clinton do when Mr Tanner offered the job?',
         options: [
           { text: 'Said yes on the spot', why: 'He asked for time.' },
           { text: 'Thanked him, showed interest, asked for details and a few days' },
@@ -50,7 +50,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the poor reason to accept.',
-        lines: ['The work suits him.', 'To stop feeling bad about Njangi Pay.', 'He\'d learn a lot.'],
+        lines: ['The work suits him.', 'To stop feeling bad about Penny Pay.', 'He\'d learn a lot.'],
         bug: 1,
         explanation: 'Accept because it\'s right, not to escape a feeling.',
       },
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'By which day must Clinton reply to Mr Tamba? (one word)',
+        prompt: 'By which day must Clinton reply to Mr Tanner? (one word)',
         answers: ['friday'],
         placeholder: 'A day',
       },

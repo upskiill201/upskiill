@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l08',
   title: 'Special characters',
-  summary: 'Kofi wants his page to say "I learned the <h1> tag this week", and the browser turns half the sentence into a giant heading. Some characters mean something to HTML, so you write them a special way.',
+  summary: 'Niko wants his page to say "I learned the <h1> tag this week", and the browser turns half the sentence into a giant heading. Some characters mean something to HTML, so you write them a special way.',
   minutes: 11,
   outcomes: ['Show < and > as text with &lt; and &gt;', 'Write & safely as &amp;', 'Add a copyright line with &copy;'],
   learn: [
@@ -36,7 +36,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi\'s page talks about HTML.',
+    scenario: 'Niko\'s page talks about HTML.',
     items: [
       {
         kind: 'matchPairs',
@@ -84,12 +84,12 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Add a copyright line at the bottom: a paragraph with the copyright sign, then 2026 Mensah Beats',
-        starter: '<h1>Mensah Beats</h1>\n',
-        solution: '<h1>Mensah Beats</h1>\n<p>&copy; 2026 Mensah Beats</p>\n',
-        hint: '<p>&copy; 2026 Mensah Beats</p>',
+        prompt: 'Add a copyright line at the bottom: a paragraph with the copyright sign, then 2026 Mendes Beats',
+        starter: '<h1>Mendes Beats</h1>\n',
+        solution: '<h1>Mendes Beats</h1>\n<p>&copy; 2026 Mendes Beats</p>\n',
+        hint: '<p>&copy; 2026 Mendes Beats</p>',
         checks: [
-          { message: 'The page says 2026 Mensah Beats', outputIncludes: '2026 Mensah Beats' },
+          { message: 'The page says 2026 Mendes Beats', outputIncludes: '2026 Mendes Beats' },
           { message: 'It starts with the copyright sign, written as &copy;', codeIncludes: '&copy; 2026' },
         ],
       },
@@ -118,7 +118,7 @@ const lesson: OriginalLesson = {
         message: 'Why does your page say "I learned the" and then the rest is HUGE?',
         options: [
           { text: 'The browser saw <h1> in my sentence and started a heading. I\'ll write it as &lt;h1&gt;.' },
-          { text: 'It\'s a design choice.', why: 'Ama isn\'t buying it. The browser read the < as a tag.' },
+          { text: 'It\'s a design choice.', why: 'Zoe isn\'t buying it. The browser read the < as a tag.' },
           { text: 'Your phone zoomed in.', why: 'The phone is fine. The < in the text started a real heading.' },
         ],
         answer: 0,
@@ -131,13 +131,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Make the page say Genres: R&B & highlife, writing both ampersands as &amp;',
+        prompt: 'Make the page say Genres: R&B & samba, writing both ampersands as &amp;',
         starter: '',
-        solution: '<p>Genres: R&amp;B &amp; highlife</p>\n',
+        solution: '<p>Genres: R&amp;B &amp; samba</p>\n',
         hint: 'Each & becomes &amp;.',
         checks: [
-          { message: 'The page shows Genres: R&B & highlife', outputIncludes: 'Genres: R&B & highlife' },
-          { message: 'The ampersands are written as &amp;', codeIncludes: 'R&amp;B &amp; highlife' },
+          { message: 'The page shows Genres: R&B & samba', outputIncludes: 'Genres: R&B & samba' },
+          { message: 'The ampersands are written as &amp;', codeIncludes: 'R&amp;B &amp; samba' },
         ],
       },
     ],

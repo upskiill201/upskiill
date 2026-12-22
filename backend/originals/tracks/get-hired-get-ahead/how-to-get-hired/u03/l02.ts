@@ -71,7 +71,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'I don\'t know what Njangi Pay\'s stages are. Is it rude to ask?',
+        message: 'I don\'t know what Penny Pay\'s stages are. Is it rude to ask?',
         options: [
           { text: 'Not rude at all. I\'ll ask Brenda what the process looks like.' },
           { text: 'Yes, just guess.', why: 'Recruiters expect the question.' },

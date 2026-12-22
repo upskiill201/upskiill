@@ -82,7 +82,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'My Njangi Tracker bullet is four lines long. Too much?',
+        message: 'My Club Tracker bullet is four lines long. Too much?',
         options: [
           { text: 'Four lines is perfect.', why: 'Long bullets get skimmed. One or two lines.' },
           { text: 'Cut it to "Built an app".', why: 'Too short: no what, no result.' },

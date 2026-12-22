@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       title: 'Your network in four steps',
       steps: [
         { title: '1. List everyone, fast', body: 'Fifteen minutes, no judging. Family, family friends, neighbours, classmates, lecturers, careers staff, people from church or mosque, sport, clubs, old school friends, people from events, people you\'ve messaged online. Clinton\'s list: 47 names.' },
-        { title: '2. Mark who\'s near your field', body: 'Put a star next to anyone who works in, studies, or knows about your field. For Clinton: two meet-up speakers, a cousin in Douala who works in banking, a former student of Mrs Ewane\'s, a Njangi Pay developer.' },
+        { title: '2. Mark who\'s near your field', body: 'Put a star next to anyone who works in, studies, or knows about your field. For Clinton: two meet-up speakers, a cousin in Portland who works in banking, a former student of Mrs Evans\'s, a Penny Pay developer.' },
         { title: '3. Ask "who might they know?"', body: 'Many people won\'t help directly, but they know someone who can. Clinton\'s aunt doesn\'t work in tech, but her best customer\'s son does. Write those second-step names too.' },
         { title: '4. Pick your first five', body: 'Choose five starred names to contact this week: people you know a little, in or near your field. Write one line for each: how you\'re connected and what you\'d ask.' },
       ],
@@ -38,7 +38,7 @@ const lesson: OriginalLesson = {
         groups: ['Include', 'Leave off'],
         items: [
           { text: 'His aunt from the phone stall', group: 0 },
-          { text: 'A former classmate now in Douala', group: 0 },
+          { text: 'A former classmate now in Portland', group: 0 },
           { text: 'A celebrity he\'s never met', group: 1 },
           { text: 'The pastor who runs the youth group', group: 0 },
           { text: 'Someone he\'s never had any contact with', group: 1 },
@@ -69,7 +69,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the first-five choice that\'s too big a jump.',
-        lines: ['Tchami, meet-up speaker, fintech developer', 'Njangi Pay\'s CEO, never met, no connection', 'Mrs Ewane\'s former student, now at a Douala start-up'],
+        lines: ['Chandler, meet-up speaker, fintech developer', 'Penny Pay\'s CEO, never met, no connection', 'Mrs Evans\'s former student, now at a Portland start-up'],
         bug: 1,
         explanation: 'No connection at all. Start with people you know a little.',
       },
@@ -77,9 +77,9 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match each person to how they might help.',
         pairs: [
-          ['Tchami (meet-up speaker)', 'Advice about fintech roles'],
+          ['Chandler (meet-up speaker)', 'Advice about fintech roles'],
           ['His aunt', 'An introduction to a customer\'s son in tech'],
-          ['Mrs Ewane', 'Former students working in Douala'],
+          ['Mrs Evans', 'Former students working in Portland'],
         ],
       },
       {
@@ -111,8 +111,8 @@ const lesson: OriginalLesson = {
         prompt: 'Star them (near his field), or not?',
         groups: ['Star', 'No star'],
         items: [
-          { text: 'A Njangi Pay developer', group: 0 },
-          { text: 'A cousin in banking in Douala', group: 0 },
+          { text: 'A Penny Pay developer', group: 0 },
+          { text: 'A cousin in banking in Portland', group: 0 },
           { text: 'His football team\'s goalkeeper (studies law)', group: 1 },
           { text: 'A meet-up speaker from a fintech', group: 0 },
         ],

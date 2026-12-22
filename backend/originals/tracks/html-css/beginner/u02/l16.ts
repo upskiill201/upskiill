@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l16',
   title: 'Bold isn\'t a heading',
-  summary: 'Kofi found a page online where every "heading" is just bold text, and another where tiny notes are h1s. Myth or fact: what HTML tags are really for, and why meaning beats looks.',
+  summary: 'Niko found a page online where every "heading" is just bold text, and another where tiny notes are h1s. Myth or fact: what HTML tags are really for, and why meaning beats looks.',
   minutes: 12,
   outcomes: ['Pick tags for meaning, not for how they look', 'Know the difference between b and strong, i and em', 'Replace a fake heading with a real one'],
   learn: [
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
         { text: 'If text is big and bold, it\'s a heading.', isFact: false, explain: 'A heading is a heading because of its tag, not its looks. A bold paragraph looks like a heading but screen readers and search engines don\'t see one. Use h2, h3...' },
         { text: 'You should pick h3 instead of h2 if you want smaller text.', isFact: false, explain: 'Heading levels are about the outline of the page, not size. Size is CSS\'s job (Chapter 4). Pick the level that fits the structure.' },
         { text: 'b and strong both look bold, but they mean different things.', isFact: true, explain: 'strong means "important". b just draws attention without extra importance, like a product name in a review. Same look, different meaning.' },
-        { text: 'i and em are the same tag with different names.', isFact: false, explain: 'em means stress ("I did NOT"). i is for words in a different voice: a foreign word like "akwaaba", a thought, a technical term. Both look italic.' },
+        { text: 'i and em are the same tag with different names.', isFact: false, explain: 'em means stress ("I did NOT"). i is for words in a different voice: a foreign word like "bem-vindos", a thought, a technical term. Both look italic.' },
         { text: 'Choosing tags for their meaning helps screen readers and search engines.', isFact: true, explain: 'They read the tags, not the looks. A real heading is announced as a heading; a real list as a list. Meaning first, looks later with CSS.' },
       ],
     },
@@ -27,13 +27,13 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi checks his tags mean what they say.',
+    scenario: 'Niko checks his tags mean what they say.',
     items: [
       {
         kind: 'writeCode',
         prompt: 'Turn the fake heading into a real one: replace the bold paragraph with an h2 Gigs',
-        starter: '<p><b>Gigs</b></p>\n<p>Sound Up Saturdays, Osu.</p>\n',
-        solution: '<h2>Gigs</h2>\n<p>Sound Up Saturdays, Osu.</p>\n',
+        starter: '<p><b>Gigs</b></p>\n<p>Sound Up Saturdays, Baker.</p>\n',
+        solution: '<h2>Gigs</h2>\n<p>Sound Up Saturdays, Baker.</p>\n',
         hint: 'Replace the whole first line with <h2>Gigs</h2>.',
         checks: [
           { message: 'A real heading Gigs', dom: { selector: 'h2', text: 'Gigs' } },
@@ -53,10 +53,10 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Kofi writes the Twi word akwaaba in an English sentence. Which tag fits?',
+        prompt: 'Niko writes the Portuguese word bem-vindos in an English sentence. Which tag fits?',
         options: [
-          { text: 'em', why: 'em is for stress. A word from another language is i (with lang="tw" too).' },
-          { text: 'i, with lang="tw"' },
+          { text: 'em', why: 'em is for stress. A word from another language is i (with lang="pt" too).' },
+          { text: 'i, with lang="pt"' },
           { text: 'h3', why: 'It\'s a word in a sentence, not a heading.' },
         ],
         answer: 1,
@@ -74,13 +74,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Write: We say akwaaba to every guest, with akwaaba in i and marked as Twi with lang="tw"',
+        prompt: 'Write: We say bem-vindos to every guest, with bem-vindos in i and marked as Portuguese with lang="pt"',
         starter: '',
-        solution: '<p>We say <i lang="tw">akwaaba</i> to every guest.</p>\n',
-        hint: '<i lang="tw">akwaaba</i> inside the paragraph.',
+        solution: '<p>We say <i lang="pt">bem-vindos</i> to every guest.</p>\n',
+        hint: '<i lang="pt">bem-vindos</i> inside the paragraph.',
         checks: [
-          { message: 'akwaaba is in i', dom: { selector: 'p i', text: 'akwaaba' } },
-          { message: 'It\'s marked as Twi', dom: { selector: 'i', attr: 'lang', attrValue: 'tw' } },
+          { message: 'bem-vindos is in i', dom: { selector: 'p i', text: 'bem-vindos' } },
+          { message: 'It\'s marked as Portuguese', dom: { selector: 'i', attr: 'lang', attrValue: 'pt' } },
         ],
       },
       {
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Tap the line that picks a tag just for its size.',
         language: 'html',
-        lines: ['<h1>Mensah Beats</h1>', '<h2>Gigs</h2>', '<h6>Free entry before 9pm</h6>', '<p>Osu, Accra.</p>'],
+        lines: ['<h1>Mendes Beats</h1>', '<h2>Gigs</h2>', '<h6>Free entry before 9pm</h6>', '<p>Baker, Denver.</p>'],
         bug: 2,
         fix: '<p><small>Free entry before 9pm</small></p>',
         explanation: 'That\'s a side note, not a sixth-level heading. It\'s been made an h6 only because h6 is small.',

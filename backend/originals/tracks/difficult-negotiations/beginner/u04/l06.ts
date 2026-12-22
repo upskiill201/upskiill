@@ -21,7 +21,7 @@ const lesson: OriginalLesson = {
       },
       after: {
         label: 'By BATNA',
-        text: '£35,000 leaves Arjun £10,000. Kinwell leaves £12,000.\nNon-money: Harlow & Finch would be a great reference; Kinwell is steady and familiar.\nArjun decides: below £37,000, he walks, politely, unless the deal changes.\nHe\'d stay for less than £37,000 only if something else of real value was added.',
+        text: '$35,000 leaves Arjun $10,000. Kinwell leaves $12,000.\nNon-money: Harlow & Finch would be a great reference; Kinwell is steady and familiar.\nArjun decides: below $37,000, he walks, politely, unless the deal changes.\nHe\'d stay for less than $37,000 only if something else of real value was added.',
       },
       notes: [
         'The test: does this deal beat my BATNA, all things considered?',
@@ -50,8 +50,8 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At £35,000 with £25,000 costs, Arjun keeps £10,000. Kinwell gives £12,000. How much better is Kinwell, in pounds?',
-        answers: ['2000', '2,000', '£2,000'],
+        prompt: 'At $35,000 with $25,000 costs, Arjun keeps $10,000. Kinwell gives $12,000. How much better is Kinwell, in dollars?',
+        answers: ['2000', '2,000', '$2,000'],
         placeholder: 'A number',
       },
       {
@@ -60,9 +60,9 @@ const lesson: OriginalLesson = {
         groups: ['Feeling', 'BATNA'],
         items: [
           { text: '"They were rude, walk!"', group: 0 },
-          { text: '"It keeps £10,000 vs Kinwell\'s £12,000."', group: 1 },
+          { text: '"It keeps $10,000 vs Kinwell\'s $12,000."', group: 1 },
           { text: '"Biggest client ever, stay!"', group: 0 },
-          { text: '"Below £37,000 unless something is added."', group: 1 },
+          { text: '"Below $37,000 unless something is added."', group: 1 },
         ],
       },
       {
@@ -77,10 +77,10 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'joel',
-        message: 'The reference alone is worth taking £35,000!',
+        message: 'The reference alone is worth taking $35,000!',
         prompt: "Grace's best reply?",
         options: [
-          { text: 'It\'s worth something, so count it honestly. But don\'t let "reference" excuse any price. Would you take £25,000 for it?' },
+          { text: 'It\'s worth something, so count it honestly. But don\'t let "reference" excuse any price. Would you take $25,000 for it?' },
           { text: 'Yes, references are priceless.', why: 'They have a value, not infinite value.' },
           { text: 'References are worthless.', why: 'They have real value.' },
         ],
@@ -95,7 +95,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'What could make Arjun stay below £37,000?',
+        prompt: 'What could make Arjun stay below $37,000?',
         options: [
           { text: 'Pryce being nicer', why: 'Tone doesn\'t change the numbers.' },
           { text: 'Nothing, ever', why: 'Real added value could change it.' },
@@ -107,19 +107,19 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of the team\'s decision is by feeling?',
         lines: [
-          'Kinwell leaves us £12,000.',
-          '£35,000 leaves us £10,000.',
+          'Kinwell leaves us $12,000.',
+          '$35,000 leaves us $10,000.',
           'Pryce annoyed me, so we walk.',
-          'Walk-away: £37,000 unless value is added.',
+          'Walk-away: $37,000 unless value is added.',
         ],
         bug: 2,
-        fix: 'Walk because £35,000 doesn\'t beat Kinwell.',
+        fix: 'Walk because $35,000 doesn\'t beat Kinwell.',
         explanation: 'Annoyance isn\'t a reason; the numbers are.',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'What is Arjun\'s walk-away for phase one, in pounds?',
-        answers: ['37000', '37,000', '£37,000'],
+        prompt: 'What is Arjun\'s walk-away for phase one, in dollars?',
+        answers: ['37000', '37,000', '$37,000'],
         placeholder: 'A number',
       },
       {
@@ -137,7 +137,7 @@ const lesson: OriginalLesson = {
     title: 'Sunk costs',
     summary: 'After weeks of talks, it feels wasteful to walk away. But the time already spent is gone either way. Only the future matters: does this deal beat your alternative from here?',
   },
-  notes: 'Walk-away decision by BATNA: Getting to Yes. Sunk-cost effect: Arkes & Blumer (1985), OBHDP 35. Fictional: £35,000 → £10,000 kept vs Kinwell £12,000.',
+  notes: 'Walk-away decision by BATNA: Getting to Yes. Sunk-cost effect: Arkes & Blumer (1985), OBHDP 35. Fictional: $35,000 → $10,000 kept vs Kinwell $12,000.',
 };
 
 export default lesson;

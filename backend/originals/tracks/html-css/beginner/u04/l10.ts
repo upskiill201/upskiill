@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: Clinton\'s colour test',
-  summary: 'Clinton bets Kofi he can\'t restyle the whole page in under a minute. Kofi changes one word in a grouped rule and every heading and link switches colour. Clinton pays up (one meat pie). Now: the checkpoint.',
+  summary: 'Clinton bets Niko he can\'t restyle the whole page in under a minute. Niko changes one word in a grouped rule and every heading and link switches colour. Clinton pays up (one meat pie). Now: the checkpoint.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Put CSS in the right place', 'Use colour properties and link rules', 'Group and target selectors'],
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       title: 'One minute',
       beats: [
         { speaker: 'clinton', text: 'Bet you a meat pie you can\'t make everything pink in under a minute.' },
-        { speaker: 'narrator', text: 'Kofi changes one word: h1, h2, a { color: hotpink; }. Every heading and link turns pink. Eleven seconds.' },
+        { speaker: 'narrator', text: 'Niko changes one word: h1, h2, a { color: hotpink; }. Every heading and link turns pink. Eleven seconds.' },
         { speaker: 'clinton', text: '...I\'ll get you the pie.' },
         { speaker: 'tey', text: 'That\'s the power of grouping. Quick check before the next part.' },
       ],
@@ -26,8 +26,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'writeCode',
         prompt: 'Win the bet: make h1, h2 and every link hotpink with one rule',
-        starter: '<style>\n\n</style>\n<h1>Mensah Beats</h1>\n<h2>Gigs</h2>\n<p><a href="#">Book me</a></p>\n',
-        solution: '<style>\n  h1, h2, a { color: hotpink; }\n</style>\n<h1>Mensah Beats</h1>\n<h2>Gigs</h2>\n<p><a href="#">Book me</a></p>\n',
+        starter: '<style>\n\n</style>\n<h1>Mendes Beats</h1>\n<h2>Gigs</h2>\n<p><a href="#">Book me</a></p>\n',
+        solution: '<style>\n  h1, h2, a { color: hotpink; }\n</style>\n<h1>Mendes Beats</h1>\n<h2>Gigs</h2>\n<p><a href="#">Book me</a></p>\n',
         hint: 'h1, h2, a { color: hotpink; }',
         checks: [
           { message: 'Pink h1', dom: { selector: 'h1', style: 'color', styleValue: 'hotpink' } },

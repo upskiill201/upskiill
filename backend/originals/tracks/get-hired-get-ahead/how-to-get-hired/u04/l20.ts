@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l20',
   title: 'Chapter Challenge: the call',
-  summary: 'Thursday, the day before Clinton must answer Mr Tamba. His phone rings: Brenda Fon. "A second graduate role has opened on our offline team. Your reply to our no is part of why I\'m calling." Everything from this chapter.',
+  summary: 'Thursday, the day before Clinton must answer Mr Tanner. His phone rings: Brenda Ford. "A second graduate role has opened on our offline team. Your reply to our no is part of why I\'m calling." Everything from this chapter.',
   minutes: 15,
   milestone: 'UNIT_CHALLENGE',
   outcomes: ['Use the whole rejection toolkit together', 'See how a gracious no opens doors', 'Finish your resilience plan'],
@@ -13,9 +13,9 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thursday, 11am',
       beats: [
-        { speaker: 'narrator', text: 'Thursday, 11am. One day before Mr Tamba needs an answer. Clinton\'s phone: Brenda Fon.' },
-        { speaker: 'brenda', text: 'Clinton, a second graduate role has opened on our offline team. It\'s exactly your Kmer work. Honestly, your reply to our no, and your note about the tests, is part of why I\'m calling. Could you do a short final conversation on Monday?' },
-        { speaker: 'clinton', text: 'Yes. Thank you. Can I be honest about something? I have an offer from Kmer, and I need to answer them by tomorrow.' },
+        { speaker: 'narrator', text: 'Thursday, 11am. One day before Mr Tanner needs an answer. Clinton\'s phone: Brenda Ford.' },
+        { speaker: 'brenda', text: 'Clinton, a second graduate role has opened on our offline team. It\'s exactly your Cascade work. Honestly, your reply to our no, and your note about the tests, is part of why I\'m calling. Could you do a short final conversation on Monday?' },
+        { speaker: 'clinton', text: 'Yes. Thank you. Can I be honest about something? I have an offer from Cascade, and I need to answer them by tomorrow.' },
         { speaker: 'brenda', text: 'Thank you for telling me. Ask them for a few more days, and we\'ll move quickly.' },
         { speaker: 'tey', text: 'A gracious no, a real plan, and several doors open. Let\'s put the chapter together.' },
       ],
@@ -53,9 +53,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick Clinton\'s best message to Mr Tamba.',
+        prompt: 'Pick Clinton\'s best message to Mr Tanner.',
         from: 'clinton',
-        message: 'I need more time from Mr Tamba. What do I write?',
+        message: 'I need more time from Mr Tanner. What do I write?',
         options: [
           { text: 'Say nothing and miss his deadline.', why: 'Be honest and ask for a short extension.' },
           { text: '"Another company wants me more, so wait."', why: 'Honest, but polite and specific.' },
@@ -93,7 +93,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why tell Brenda about the Kmer offer?',
+        prompt: 'Why tell Brenda about the Cascade offer?',
         options: [
           { text: 'Honesty helps both companies plan, and she offered to move quickly' },
           { text: 'To pressure her with a fake deadline', why: 'It\'s a real offer and a real deadline.' },
@@ -108,7 +108,7 @@ const lesson: OriginalLesson = {
         items: [
           { text: 'It was very close', group: 0 },
           { text: 'I\'ll never get a job', group: 1 },
-          { text: 'Kmer offered me a role', group: 0 },
+          { text: 'Cascade offered me a role', group: 0 },
           { text: 'Everyone is ahead of me', group: 1 },
         ],
       },
@@ -121,7 +121,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'On which day is the final conversation with Njangi Pay? (one word)',
+        prompt: 'On which day is the final conversation with Penny Pay? (one word)',
         answers: ['monday'],
         placeholder: 'A day',
       },
@@ -142,8 +142,8 @@ const lesson: OriginalLesson = {
         message: 'Two possible offers in one week. How are you feeling?',
         options: [
           { text: 'I\'ll accept whoever pays most, today.', why: 'Weigh it calmly; next chapter shows how.' },
-          { text: 'Excited and nervous. I\'ll prepare for Monday, ask Mr Tamba for a little time, and decide calmly.' },
-          { text: 'I\'ll reject Kmer now, just in case.', why: 'Keep both open until you decide.' },
+          { text: 'Excited and nervous. I\'ll prepare for Monday, ask Mr Tanner for a little time, and decide calmly.' },
+          { text: 'I\'ll reject Cascade now, just in case.', why: 'Keep both open until you decide.' },
         ],
         answer: 1,
       },
@@ -157,7 +157,7 @@ const lesson: OriginalLesson = {
     title: 'Your kit, piece 4',
     summary: 'Finish your resilience plan and save it on your phone. Next chapter: how to weigh and negotiate an offer.',
   },
-  notes: 'Chapter Challenge. Brenda (CastId brenda) speaks. Sets up Ch5: Njangi Pay\'s offline-team role vs Kmer\'s junior developer offer. Telling an employer about a genuine competing offer is common and fair; inventing one is the Ch5 temptation.',
+  notes: 'Chapter Challenge. Brenda (CastId brenda) speaks. Sets up Ch5: Penny Pay\'s offline-team role vs Cascade\'s junior developer offer. Telling an employer about a genuine competing offer is common and fair; inventing one is the Ch5 temptation.',
 };
 
 export default lesson;

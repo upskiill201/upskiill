@@ -15,14 +15,14 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Arjun\'s deal sheet v1: Harlow & Finch',
-      text: 'Our quote: £48,000, 16 weeks. Their offer: £28,000, answer by Wednesday. Our costs: £22,000 for Kavya, Joel, tools and testing. Walk-away (private): £36,000 for the full scope. People: Mr Pryce, measured on savings; Ms Okafor-Lane, needs it live before the spring sale. Rules: pause before replying; soft on people, hard on the problem; questions, not arguments. Next step: ask for a call.',
+      text: 'Our quote: $48,000, 16 weeks. Their offer: $28,000, answer by Wednesday. Our costs: $22,000 for Kavya, Joel, tools and testing. Walk-away (private): $36,000 for the full scope. People: Mr Pryce, measured on savings; Ms Osborne-Lane, needs it live before the spring sale. Rules: pause before replying; soft on people, hard on the problem; questions, not arguments. Next step: ask for a call.',
       hotspots: [
-        { phrase: 'Their offer: £28,000, answer by Wednesday', note: 'Lesson 1: the reply that made everyone want to react.' },
-        { phrase: 'Walk-away (private): £36,000 for the full scope', note: '£22,000 team costs plus £14,000 for Arjun\'s own 16 weeks.' },
+        { phrase: 'Their offer: $28,000, answer by Wednesday', note: 'Lesson 1: the reply that made everyone want to react.' },
+        { phrase: 'Walk-away (private): $36,000 for the full scope', note: '$22,000 team costs plus $14,000 for Arjun\'s own 16 weeks.' },
         { phrase: 'Mr Pryce, measured on savings', note: 'Lesson 3: hard on purpose, because that\'s his job.' },
         { phrase: 'needs it live before the spring sale', note: 'Lesson 3: a real constraint, and Arjun\'s biggest opportunity.' },
         { phrase: 'soft on people, hard on the problem', note: 'Lesson 4: no to the number, yes to the conversation.' },
-        { phrase: 'questions, not arguments', note: 'Lesson 8: "Help me understand how you got to £28,000."' },
+        { phrase: 'questions, not arguments', note: 'Lesson 8: "Help me understand how you got to $28,000."' },
       ],
     },
     {
@@ -36,23 +36,23 @@ const lesson: OriginalLesson = {
     items: [
       {
         kind: 'typeAnswer',
-        prompt: 'Team costs are £22,000 and Arjun needs £14,000 for his own time. Walk-away, in pounds?',
-        answers: ['36000', '36,000', '£36,000'],
+        prompt: 'Team costs are $22,000 and Arjun needs $14,000 for his own time. Walk-away, in dollars?',
+        answers: ['36000', '36,000', '$36,000'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At £28,000, after £22,000 in team costs, what\'s left for Arjun\'s 16 weeks, in pounds?',
-        answers: ['6000', '6,000', '£6,000'],
+        prompt: 'At $28,000, after $22,000 in team costs, what\'s left for Arjun\'s 16 weeks, in dollars?',
+        answers: ['6000', '6,000', '$6,000'],
         placeholder: 'A number',
       },
       {
         kind: 'mcq',
-        prompt: 'What does £28,000 mean for Arjun?',
+        prompt: 'What does $28,000 mean for Arjun?',
         options: [
-          { text: 'It\'s a good deal', why: 'Only £6,000 left for 16 weeks.' },
+          { text: 'It\'s a good deal', why: 'Only $6,000 left for 16 weeks.' },
           { text: 'It\'s far below his walk-away; he\'d earn very little for four months' },
-          { text: 'It\'s exactly his walk-away', why: 'His walk-away is £36,000.' },
+          { text: 'It\'s exactly his walk-away', why: 'His walk-away is $36,000.' },
         ],
         answer: 1,
       },
@@ -73,8 +73,8 @@ const lesson: OriginalLesson = {
         prompt: "Arjun's best reply?",
         options: [
           { text: 'Yes, be transparent.', why: 'Share interests, not your limit.' },
-          { text: 'Say £20,000 is our limit to trick them.', why: 'Lying destroys trust.' },
-          { text: 'No. It\'s private. If they know £36,000 is our limit, that\'s where they\'ll land.' },
+          { text: 'Say $20,000 is our limit to trick them.', why: 'Lying destroys trust.' },
+          { text: 'No. It\'s private. If they know $36,000 is our limit, that\'s where they\'ll land.' },
         ],
         answer: 2,
       },
@@ -84,7 +84,7 @@ const lesson: OriginalLesson = {
         groups: ['Share', 'Private'],
         items: [
           { text: 'What the quote includes', group: 0 },
-          { text: 'The £36,000 walk-away', group: 1 },
+          { text: 'The $36,000 walk-away', group: 1 },
           { text: 'A request for a call', group: 0 },
           { text: 'How much the team costs', group: 1 },
         ],
@@ -100,8 +100,8 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of this deal sheet copy is wrong?',
         lines: [
-          'Quote: £48,000, 16 weeks.',
-          'Walk-away: £36,000, private.',
+          'Quote: $48,000, 16 weeks.',
+          'Walk-away: $36,000, private.',
           'Mr Pryce: a villain who hates us.',
           'Next step: ask for a call.',
         ],
@@ -111,7 +111,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is Ms Okafor-Lane\'s deadline an opportunity for Arjun?',
+        prompt: 'Why is Ms Osborne-Lane\'s deadline an opportunity for Arjun?',
         options: [
           { text: 'She needs a team that can deliver on time, and his team can' },
           { text: 'It isn\'t', why: 'A real need is a reason to choose him.' },
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
     prompt: 'Start your own deal sheet: numbers, walk-away, people and what they need, your rules, next step.',
     starters: ['Numbers:...', 'People:...'],
   },
-  notes: 'Deal sheet v1 (fictional): team costs £22,000 (Kavya, Joel, tools, testing); Arjun\'s own time £14,000 → walk-away £36,000 for full scope. £28,000 leaves £6,000.',
+  notes: 'Deal sheet v1 (fictional): team costs $22,000 (Kavya, Joel, tools, testing); Arjun\'s own time $14,000 → walk-away $36,000 for full scope. $28,000 leaves $6,000.',
 };
 
 export default lesson;

@@ -4,19 +4,19 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l18',
   title: 'Read a job advert',
-  summary: 'Njangi Pay\'s graduate advert is 300 words long. Miracle shows Clinton how to read it like a recruiter: what\'s required, what\'s a wish, and what the company is really worried about.',
+  summary: 'Penny Pay\'s graduate advert is 300 words long. Miracle shows Clinton how to read it like a recruiter: what\'s required, what\'s a wish, and what the company is really worried about.',
   minutes: 12,
   outcomes: ['Find what an advert really asks for', 'Tell "must have" from "nice to have"', 'Match your evidence to each requirement'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap each part of Njangi Pay\'s advert',
-      text: 'Graduate Developer, Douala. We\'re growing fast and need people who can learn quickly. You\'ll work with our product team to build features used by 200,000 savings groups. You must have: a degree in Computer Science or a related field, experience building at least one project in JavaScript or Python, and clear written communication. Nice to have: experience with APIs, automated testing, French. You\'ll thrive here if you stay calm when things break and enjoy explaining technical ideas to non-technical colleagues.',
+      title: 'Tap each part of Penny Pay\'s advert',
+      text: 'Graduate Developer, Portland. We\'re growing fast and need people who can learn quickly. You\'ll work with our product team to build features used by 200,000 savings groups. You must have: a degree in Computer Science or a related field, experience building at least one project in JavaScript or Python, and clear written communication. Nice to have: experience with APIs, automated testing, Spanish. You\'ll thrive here if you stay calm when things break and enjoy explaining technical ideas to non-technical colleagues.',
       hotspots: [
         { phrase: 'We\'re growing fast and need people who can learn quickly.', note: 'What they\'re worried about: things change fast. Your proof of learning quickly (a gap you closed, a tool you taught yourself) speaks directly to this.' },
         { phrase: 'You must have:', note: 'The real requirements. Make sure you can show proof for every one of these.' },
         { phrase: 'experience building at least one project in JavaScript or Python', note: 'Note "at least one project". Not a job. Clinton\'s fixtures app counts.' },
-        { phrase: 'Nice to have: experience with APIs, automated testing, French.', note: 'Wishes, not requirements. Missing them is normal. An honest level or a gap plan is enough.' },
+        { phrase: 'Nice to have: experience with APIs, automated testing, Spanish.', note: 'Wishes, not requirements. Missing them is normal. An honest level or a gap plan is enough.' },
         { phrase: 'stay calm when things break and enjoy explaining technical ideas to non-technical colleagues', note: 'Personal qualities they\'ll test in the interview. Clinton\'s phone-stall stories fit perfectly.' },
       ],
     },
@@ -27,15 +27,15 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Clinton reads the Njangi Pay advert.',
+    scenario: 'Clinton reads the Penny Pay advert.',
     items: [
       {
         kind: 'sortGroups',
-        prompt: 'Must have or nice to have, in Njangi Pay\'s advert?',
+        prompt: 'Must have or nice to have, in Penny Pay\'s advert?',
         groups: ['Must have', 'Nice to have'],
         items: [
           { text: 'A Computer Science or related degree', group: 0 },
-          { text: 'French', group: 1 },
+          { text: 'Spanish', group: 1 },
           { text: 'At least one JavaScript or Python project', group: 0 },
           { text: 'Automated testing', group: 1 },
           { text: 'Clear written communication', group: 0 },
@@ -65,7 +65,7 @@ const lesson: OriginalLesson = {
         kind: 'chatReply',
         prompt: 'Pick the best reply.',
         from: 'clinton',
-        message: 'I don\'t have APIs, testing OR proper French. Should I even apply?',
+        message: 'I don\'t have APIs, testing OR proper Spanish. Should I even apply?',
         options: [
           { text: 'No, wait until you have everything.', why: 'Adverts are wish lists. He meets every must-have.' },
           { text: 'Yes. Those are all "nice to have". You have proof for every "must have".' },
@@ -76,7 +76,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line where Clinton misreads the advert.',
-        lines: ['They need at least one project, so my fixtures app counts.', 'They want five years of work experience.', 'French is a plus, not a must.'],
+        lines: ['They need at least one project, so my fixtures app counts.', 'They want five years of work experience.', 'Spanish is a plus, not a must.'],
         bug: 1,
         explanation: 'The advert never says that. It\'s a graduate role: they ask for one project, not years of work.',
       },
@@ -134,7 +134,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Do the two-column table for three different adverts. Which skills show up in all three? Those are the ones to lead with.',
   },
-  notes: 'Njangi Pay and its advert are fictional. "200,000 savings groups" is the fictional company\'s own claim. "Must have" vs "nice to have" reading is standard careers-service guidance.',
+  notes: 'Penny Pay and its advert are fictional. "200,000 savings groups" is the fictional company\'s own claim. "Must have" vs "nice to have" reading is standard careers-service guidance.',
 };
 
 export default lesson;

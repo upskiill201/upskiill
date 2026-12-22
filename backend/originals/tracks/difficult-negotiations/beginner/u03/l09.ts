@@ -15,12 +15,12 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Arjun\'s deal sheet v3',
-      text: 'Phase one (12 weeks): app, points, scan in shop, welcome reward. Phase two (priced later): gift cards, referrals, staff dashboard and the rest. Payment: 40% at start, 30% at midpoint demo, 30% at launch; not 120 days. Changes: £450 a day, approved by email before work starts, shared log. Price for phase one: still open; their £32,000 vs our £40,000.',
+      text: 'Phase one (12 weeks): app, points, scan in shop, welcome reward. Phase two (priced later): gift cards, referrals, staff dashboard and the rest. Payment: 40% at start, 30% at midpoint demo, 30% at launch; not 120 days. Changes: $450 a day, approved by email before work starts, shared log. Price for phase one: still open; their $32,000 vs our $40,000.',
       hotspots: [
         { phrase: 'Phase one (12 weeks)', note: 'Lesson 4: she chose the four that matter for spring.' },
         { phrase: 'Phase two (priced later)', note: 'Lesson 2: yes-if, "if it goes in phase two".' },
         { phrase: 'not 120 days', note: 'Lesson 3: the positive no. Yes to paying the team, no to 120 days, yes to 40/30/30.' },
-        { phrase: 'Changes: £450 a day', note: 'Lesson 8: every yes priced, nothing starts before approval.' },
+        { phrase: 'Changes: $450 a day', note: 'Lesson 8: every yes priced, nothing starts before approval.' },
         { phrase: 'Price for phase one: still open', note: 'Chapter 4: power and alternatives will decide this.' },
       ],
     },
@@ -40,13 +40,13 @@ const lesson: OriginalLesson = {
           ['Phase two', 'Yes-if'],
           ['Not 120 days', 'The positive no'],
           ['Four features', 'Trade-offs'],
-          ['£450 a day', 'Change requests'],
+          ['$450 a day', 'Change requests'],
         ],
       },
       {
         kind: 'typeAnswer',
-        prompt: 'At £40,000, how much is the midpoint payment (30%), in pounds?',
-        answers: ['12000', '12,000', '£12,000'],
+        prompt: 'At $40,000, how much is the midpoint payment (30%), in dollars?',
+        answers: ['12000', '12,000', '$12,000'],
         placeholder: 'A number',
       },
       {
@@ -73,12 +73,12 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'joel',
-        message: 'Scope and terms are agreed. Can we just split the price at £36,000?',
+        message: 'Scope and terms are agreed. Can we just split the price at $36,000?',
         prompt: "Arjun's best reply?",
         options: [
-          { text: 'Not yet. £36,000 was our walk-away for the full app. Let\'s work out what phase one really costs first.' },
+          { text: 'Not yet. $36,000 was our walk-away for the full app. Let\'s work out what phase one really costs first.' },
           { text: 'Yes, split it.', why: 'Check phase one costs first.' },
-          { text: 'Demand £48,000 again.', why: 'Phase one is smaller than the full app.' },
+          { text: 'Demand $48,000 again.', why: 'Phase one is smaller than the full app.' },
         ],
         answer: 0,
       },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
           'Price: still open.',
         ],
         bug: 2,
-        fix: 'Changes: £450 a day, approved first.',
+        fix: 'Changes: $450 a day, approved first.',
         explanation: '"Free if small" is how creep starts.',
       },
       {
@@ -129,7 +129,7 @@ const lesson: OriginalLesson = {
     prompt: 'Add a scope, payment terms and a change rule to your own deal sheet.',
     starters: ['Scope:...', 'Changes:...'],
   },
-  notes: 'Deal sheet v3 (fictional): phase one 12 weeks; 40/30/30 payments; £450/day change rate; price open (£32,000 offered vs £40,000 asked).',
+  notes: 'Deal sheet v3 (fictional): phase one 12 weeks; 40/30/30 payments; $450/day change rate; price open ($32,000 offered vs $40,000 asked).',
 };
 
 export default lesson;

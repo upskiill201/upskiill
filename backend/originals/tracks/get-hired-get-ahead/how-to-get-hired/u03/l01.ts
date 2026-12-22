@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: '"So, tell me about yourself"',
-  summary: 'Two weeks until Njangi Pay. David offers to play the interviewer. He sits up straight, puts on a serious face, and asks the first question. Clinton, who talks to 40 people every week, goes completely blank.',
+  summary: 'Two weeks until Penny Pay. David offers to play the interviewer. He sits up straight, puts on a serious face, and asks the first question. Clinton, who talks to 40 people every week, goes completely blank.',
   minutes: 11,
   outcomes: ['Explain why the first question matters', 'Choose a way to prepare that works under pressure', 'Start planning a short, true answer'],
   learn: [
@@ -14,7 +14,7 @@ const lesson: OriginalLesson = {
       beats: [
         { speaker: 'narrator', text: 'Four weeks to graduation. David\'s room. A chair turned round to face the desk. David wears his father\'s tie.' },
         { speaker: 'david', text: '(very serious) Good morning, Mr Clinton. So. Tell me about yourself.' },
-        { speaker: 'clinton', text: 'Well... I was born in Bamenda... I like football... I\'m doing Computer Science, which is, um, computers... I\'m a hard worker?' },
+        { speaker: 'clinton', text: 'Well... I was born in Medford... I like football... I\'m doing Computer Science, which is, um, computers... I\'m a hard worker?' },
         { speaker: 'david', text: '(dropping the voice) Bro. You run a 40-person meet-up. What was that?' },
         { speaker: 'tey', text: '"Tell me about yourself" is often the first question, and it sets the tone. Almost everyone freezes on it once. The fix isn\'t talent; it\'s preparation of the right kind.' },
       ],
@@ -87,7 +87,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the line that doesn\'t answer the question.',
-        lines: ['I\'m a final-year CS student who builds tools for real users.', 'I was born in Bamenda and I like football and my favourite food is ndolé.', 'Right now I\'m building offline delivery confirmations at Kmer.'],
+        lines: ['I\'m a final-year CS student who builds tools for real users.', 'I was born in Medford and I like football and my favourite food is ndolé.', 'Right now I\'m building offline delivery confirmations at Cascade.'],
         bug: 1,
         explanation: 'Interesting, but not what they need to know for this job.',
       },
@@ -126,9 +126,9 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which opening line is best for Njangi Pay?',
+        prompt: 'Which opening line is best for Penny Pay?',
         options: [
-          { text: '"I was born in Bamenda in..."', why: 'Start with what\'s relevant now.' },
+          { text: '"I was born in Medford in..."', why: 'Start with what\'s relevant now.' },
           { text: '"I\'m a hard worker."', why: 'Everyone says it. Show it instead.' },
           { text: '"I\'m a final-year Computer Science student who builds tools for real users."' },
         ],
@@ -139,10 +139,10 @@ const lesson: OriginalLesson = {
         prompt: 'Relevant to the job, or not?',
         groups: ['Relevant', 'Not really'],
         items: [
-          { text: 'The Njangi Tracker', group: 0 },
+          { text: 'The Club Tracker', group: 0 },
           { text: 'His favourite food', group: 1 },
           { text: 'Running the 40-person meet-up', group: 0 },
-          { text: 'The Kmer internship', group: 0 },
+          { text: 'The Cascade internship', group: 0 },
         ],
       },
     ],
@@ -155,7 +155,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Record yourself answering "Tell me about yourself" on your phone. Don\'t prepare. Listen back. You\'ll fix it in lesson 3.',
   },
-  notes: 'Opens L2 Ch3 (founder topics: How to Answer "Tell Me About Yourself"; How to Answer Common Interview Questions; the old Acing Job Interviews plan). Ndolé is a Cameroonian dish.',
+  notes: 'Opens L2 Ch3 (founder topics: How to Answer "Tell Me About Yourself"; How to Answer Common Interview Questions; the old Acing Job Interviews plan).',
 };
 
 export default lesson;

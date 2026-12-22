@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Count, don\'t guess',
-  summary: '5 weeks to Kamau. Kamau\'s 135 came from a report. Zanele wants to count it herself, straight from the rows. One method, value_counts(), counts every value in a column. It\'s the most-used line in data science.',
+  summary: '5 weeks to Berg. Berg\'s 135 came from a report. Yuna wants to count it herself, straight from the rows. One method, value_counts(), counts every value in a column. It\'s the most-used line in data science.',
   minutes: 11,
   outcomes: [
     'Count how often each value appears with value_counts()',
@@ -36,13 +36,13 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Count late deliveries',
       code: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\nprint(df["late"].value_counts())\nprint(df["day"].value_counts())\n',
-      caption: 'Press Run. The first count matches Kamau\'s report: 135 late. The second counts deliveries per day.',
+      caption: 'Press Run. The first count matches Berg\'s report: 135 late. The second counts deliveries per day.',
       challenge: 'Count the vehicle column. Which vehicle is used most?',
     },
     {
       kind: 'story',
       beats: [
-        { speaker: 'zanele', text: 'yes 135. It matches Kamau. And Wednesday is the busiest day, 84 deliveries.' },
+        { speaker: 'zanele', text: 'yes 135. It matches Berg. And Wednesday is the busiest day, 84 deliveries.' },
         { speaker: 'remi', text: 'So now we know the number\'s real. That\'s worth saying in the presentation.' },
       ],
     },
@@ -57,7 +57,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\nprint(df["depot"].value_counts())\n',
         hint: 'print(df["depot"].value_counts())',
         checks: [
-          { message: 'Show Nairobi 198', outputIncludes: 'Nairobi 198' },
+          { message: 'Show Toronto 198', outputIncludes: 'Toronto 198' },
           { message: 'Use value_counts()', codeIncludes: 'value_counts(' },
         ],
       },
@@ -94,20 +94,20 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'From the counts: match the value to how many deliveries.',
         pairs: [
-          ['Nairobi depot', '198'],
-          ['Mombasa depot', '131'],
-          ['Kisumu depot', '71'],
+          ['Toronto depot', '198'],
+          ['Sudbury depot', '131'],
+          ['Kingston depot', '71'],
           ['Wednesday', '84'],
         ],
       },
       {
         kind: 'chatReply',
         from: 'emeka',
-        message: 'Baraka has 73 deliveries. That\'s the joint most. See? He\'s everywhere.',
-        prompt: 'Zanele\'s best reply?',
+        message: 'Benito has 73 deliveries. That\'s the joint most. See? He\'s everywhere.',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'True, so he must be the problem.', why: 'Doing lots of deliveries isn\'t a sign of doing them badly.' },
-          { text: 'Wanjiru has 73 too. Doing the most deliveries doesn\'t tell us who\'s late. That\'s a different count.' },
+          { text: 'Whitney has 73 too. Doing the most deliveries doesn\'t tell us who\'s late. That\'s a different count.' },
           { text: 'That\'s not many.', why: 'It\'s joint top. The point is that this count doesn\'t answer the question.' },
         ],
         answer: 1,

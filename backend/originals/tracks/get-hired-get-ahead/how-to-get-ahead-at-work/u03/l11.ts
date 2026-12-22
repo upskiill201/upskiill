@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: 'The recruiter\'s message',
-  summary: 'Halfway through his plan, a recruiter messages Clinton: "A Yaoundé fintech wants you as a Developer. Title now, more money." It\'s tempting. Should he take the call? Use it to push Ngozi? Ignore it?',
+  summary: 'Halfway through his plan, a recruiter messages Clinton: "A Seattle fintech wants you as a Developer. Title now, more money." It\'s tempting. Should he take the call? Use it to push Naomi? Ignore it?',
   minutes: 11,
   outcomes: ['Handle outside interest honestly', 'Compare an outside offer with your plan', 'Avoid using offers as empty threats'],
   learn: [
@@ -12,25 +12,25 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'A LinkedIn message',
       beats: [
-        { speaker: 'narrator', text: 'Month seven. A LinkedIn message: "Hi Clinton! A fast-growing Yaoundé fintech is hiring Developers. Your offline work is exactly what they need. Title now, about 20% more. Call this week?"' },
-        { speaker: 'clinton', text: '(to himself) Developer, right now. Or I could tell Ngozi I have an offer and get promoted faster.' },
+        { speaker: 'narrator', text: 'Month seven. A LinkedIn message: "Hi Clinton! A fast-growing Seattle fintech is hiring Developers. Your offline work is exactly what they need. Title now, about 20% more. Call this week?"' },
+        { speaker: 'clinton', text: '(to himself) Developer, right now. Or I could tell Naomi I have an offer and get promoted faster.' },
         { speaker: 'tey', text: 'Outside interest is normal and flattering. Learning about it is fine. Using it as a threat you wouldn\'t carry out is risky, and the title is only one part of what a job gives you.' },
       ],
       choice: {
         prompt: 'What should Clinton do?',
         options: [
           {
-            text: 'Take a short call to learn, then compare honestly: title, money, learning, team, and his plan with Ngozi.',
+            text: 'Take a short call to learn, then compare honestly: title, money, learning, team, and his plan with Naomi.',
             outcome: 'The role is mostly maintenance, with no senior developers to learn from. He thanks the recruiter, stays on his plan, and keeps the contact for the future.',
             best: true,
           },
           {
-            text: 'Tell Ngozi: "Promote me now or I\'ll leave," without really meaning it.',
-            outcome: 'Ngozi: "I can\'t change the cycle. If it\'s right for you, you should go." Now he has to leave, or back down.',
+            text: 'Tell Naomi: "Promote me now or I\'ll leave," without really meaning it.',
+            outcome: 'Naomi: "I can\'t change the cycle. If it\'s right for you, you should go." Now he has to leave, or back down.',
           },
           {
             text: 'Accept the title on the spot to feel ahead.',
-            outcome: 'A bigger title, a smaller job. Three months later he misses learning from Paul and Ngozi.',
+            outcome: 'A bigger title, a smaller job. Three months later he misses learning from Paul and Naomi.',
           },
         ],
       },
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the risky move.',
-        lines: ['Takes a short call to learn.', 'Tells Ngozi "promote me or I leave", not meaning it.', 'Compares learning and team, not just title.'],
+        lines: ['Takes a short call to learn.', 'Tells Naomi "promote me or I leave", not meaning it.', 'Compares learning and team, not just title.'],
         bug: 1,
         explanation: 'An empty threat can force you to leave or back down.',
       },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write your own "whole job" comparison list: learning, team, work, pay, growth, title. Keep it for the next offer.',
   },
-  notes: 'Outside offers and counter-offers are common; norms vary. Never bluff. The Yaoundé fintech is unnamed and fictional.',
+  notes: 'Outside offers and counter-offers are common; norms vary. Never bluff. The Seattle fintech is unnamed and fictional.',
 };
 
 export default lesson;

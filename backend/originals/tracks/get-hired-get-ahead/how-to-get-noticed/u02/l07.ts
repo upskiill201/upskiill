@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Start small, finish',
-  summary: 'Two weeks in, Clinton\'s njangi tracker has a login page, a dark mode and a logo, and still can\'t show who paid. Tey explains the most important skill in building anything: deciding what NOT to build yet.',
+  summary: 'Two weeks in, Clinton\'s club tracker has a login page, a dark mode and a logo, and still can\'t show who paid. Tey explains the most important skill in building anything: deciding what NOT to build yet.',
   minutes: 11,
   outcomes: ['Define the smallest useful version of a project', 'Say no to features that can wait', 'Finish something people can use'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'chat',
       turns: [
         {
-          tey: 'Two weeks into the njangi tracker. Clinton has: a login page, a dark mode, a logo, and animations. What can his mum do with it?',
+          tey: 'Two weeks into the club tracker. Clinton has: a login page, a dark mode, a logo, and animations. What can his mum do with it?',
           replies: ['Log in?', 'Admire the logo?'],
         },
         {
@@ -20,7 +20,7 @@ const lesson: OriginalLesson = {
           replies: ['So what should he do?'],
         },
         {
-          tey: 'Write one sentence: "The smallest version that solves the problem is..." For the njangi: "a list of the twelve members, a tick when someone pays this month, and whose turn it is to collect." That\'s it. Build only that.',
+          tey: 'Write one sentence: "The smallest version that solves the problem is..." For the savings club: "a list of the twelve members, a tick when someone pays this month, and whose turn it is to collect." That\'s it. Build only that.',
           replies: ['What about the logo?'],
         },
         {

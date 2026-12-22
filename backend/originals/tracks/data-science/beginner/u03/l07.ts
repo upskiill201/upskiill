@@ -1,10 +1,10 @@
 import type { OriginalLesson } from '../../../../../src/originals/originals-authoring.types';
 
-/** Chapter 3 · Lesson 7. Story: groupby by driver. Baraka 60% late. Emeka: "Told you." */
+/** Chapter 3 · Lesson 7. Story: groupby by driver. Benito 60% late. Enzo: "Told you." */
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'Told you',
-  summary: '3 weeks to Kamau. Zanele runs the late rate for every driver at once with groupby. Baraka: 60% late. Juma: 20%. Emeka doesn\'t say anything. He just shares his screen, which shows a message he\'s typed: "Told you."',
+  summary: '3 weeks to Berg. Yuna runs the late rate for every driver at once with groupby. Benito: 60% late. Juan: 20%. Enzo doesn\'t say anything. He just shares his screen, which shows a message he\'s typed: "Told you."',
   minutes: 12,
   outcomes: [
     'Compare groups at once with groupby()',
@@ -15,13 +15,13 @@ const lesson: OriginalLesson = {
     {
       kind: 'explore',
       title: 'Reading one line of pandas',
-      text: 'df.groupby("driver")["is_late"].mean() splits the 400 deliveries into one pile per driver, takes the is_late column of each pile, and works out its mean. Result: Baraka 0.60, and Juma 0.20.',
+      text: 'df.groupby("driver")["is_late"].mean() splits the 400 deliveries into one pile per driver, takes the is_late column of each pile, and works out its mean. Result: Benito 0.60, and Juan 0.20.',
       hotspots: [
         { phrase: 'groupby("driver")', note: 'Split the rows into groups, one per driver. Nothing is calculated yet.' },
         { phrase: '["is_late"]', note: 'Pick the column to summarise in each group.' },
         { phrase: '.mean()', note: 'Summarise it. On True/False, the mean is the late rate. Try .sum() for counts.' },
-        { phrase: 'Baraka 0.60', note: 'Baraka: 44 of his 73 deliveries were late. The highest rate by far.' },
-        { phrase: 'Juma 0.20', note: 'Juma: 14 of 71 late. The lowest.' },
+        { phrase: 'Benito 0.60', note: 'Benito: 44 of his 73 deliveries were late. The highest rate by far.' },
+        { phrase: 'Juan 0.20', note: 'Juan: 14 of 71 late. The lowest.' },
       ],
     },
     {
@@ -35,8 +35,8 @@ const lesson: OriginalLesson = {
       kind: 'story',
       beats: [
         { speaker: 'emeka', text: '(sharing his screen: a message that says "Told you.")' },
-        { speaker: 'zanele', text: 'It\'s a big gap. But it\'s one number. Before anyone says Baraka\'s name to Kamau, I want to know why.' },
-        { speaker: 'remi', text: 'Why do you think it\'s not just Baraka?' },
+        { speaker: 'zanele', text: 'It\'s a big gap. But it\'s one number. Before anyone says Benito\'s name to Berg, I want to know why.' },
+        { speaker: 'remi', text: 'Why do you think it\'s not just Benito?' },
         { speaker: 'zanele', text: 'I don\'t think anything yet. That\'s the point.' },
       ],
     },
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nprint(df.groupby("driver")["is_late"].mean().round(2))\n',
         hint: 'df.groupby("driver")["is_late"].mean().round(2)',
         checks: [
-          { message: 'Show Baraka 0.6', outputIncludes: 'Baraka 0.6' },
+          { message: 'Show Benito 0.6', outputIncludes: 'Benito 0.6' },
           { message: 'Use groupby', codeIncludes: 'groupby(' },
         ],
       },
@@ -63,11 +63,11 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Baraka\'s late rate is 0.60. What can Zanele say for sure?',
+        prompt: 'Benito\'s late rate is 0.60. What can Yuna say for sure?',
         options: [
-          { text: '60% of Baraka\'s deliveries were late' },
-          { text: 'Baraka is a bad driver', why: 'That\'s a reason. The number doesn\'t give reasons.' },
-          { text: 'Baraka caused 60% of all late deliveries', why: 'He had 44 of the 135 late ones, about a third.' },
+          { text: '60% of Benito\'s deliveries were late' },
+          { text: 'Benito is a bad driver', why: 'That\'s a reason. The number doesn\'t give reasons.' },
+          { text: 'Benito caused 60% of all late deliveries', why: 'He had 44 of the 135 late ones, about a third.' },
         ],
         answer: 0,
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nprint(df.groupby("driver")["is_late"].sum())\n',
         hint: 'df.groupby("driver")["is_late"].sum()',
         checks: [
-          { message: 'Show Baraka 44', outputIncludes: 'Baraka 44' },
+          { message: 'Show Benito 44', outputIncludes: 'Benito 44' },
           { message: 'Use sum()', codeIncludes: 'sum()' },
         ],
       },
@@ -93,8 +93,8 @@ const lesson: OriginalLesson = {
       {
         kind: 'chatReply',
         from: 'emeka',
-        message: 'Told you. 60%. Can we tell Kamau it\'s Baraka?',
-        prompt: 'Zanele\'s best reply?',
+        message: 'Told you. 60%. Can we tell Berg it\'s Benito?',
+        prompt: 'Yuna\'s best reply?',
         options: [
           { text: 'Yes, the data proves it.', why: 'It shows a rate. It doesn\'t show why.' },
           { text: 'It\'s a real gap, and worth checking. Before we name anyone, let\'s see what\'s different about his deliveries.' },
@@ -109,7 +109,7 @@ const lesson: OriginalLesson = {
         solution: 'import pandas as pd\n\ndf = pd.read_csv("deliveries_clean.csv")\ndf["is_late"] = df["late"] == "yes"\nprint(df.groupby("depot")["is_late"].mean().round(2))\n',
         hint: 'Swap "driver" for "depot".',
         checks: [
-          { message: 'Show Nairobi 0.37', outputIncludes: 'Nairobi 0.37' },
+          { message: 'Show Toronto 0.37', outputIncludes: 'Toronto 0.37' },
           { message: 'Group by depot', codeIncludes: 'groupby("depot")' },
         ],
       },
@@ -117,10 +117,10 @@ const lesson: OriginalLesson = {
         kind: 'matchPairs',
         prompt: 'Match the driver to the late rate.',
         pairs: [
-          ['Baraka', '0.60'],
-          ['Auma', '0.38'],
-          ['Kiprop', '0.23'],
-          ['Juma', '0.20'],
+          ['Benito', '0.60'],
+          ['Anna', '0.38'],
+          ['Kieran', '0.23'],
+          ['Juan', '0.20'],
         ],
       },
       {
@@ -141,7 +141,7 @@ const lesson: OriginalLesson = {
     ],
   },
   reflect: {
-    prompt: 'Emeka saw a number that matched what he already believed. Why is that exactly the moment to be most careful?',
+    prompt: 'Enzo saw a number that matched what he already believed. Why is that exactly the moment to be most careful?',
     starters: ['When data agrees with me...', 'I\'d check...'],
   },
   deepen: {

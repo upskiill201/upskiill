@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l11',
   title: '2.94 or 3.0?',
-  summary: 'Njangi Pay\'s advert says "GPA 3.0 or above preferred". Clinton\'s is 2.94. It\'s so close. Everyone rounds, don\'t they? And who checks the second decimal?',
+  summary: 'Penny Pay\'s advert says "GPA 3.0 or above preferred". Clinton\'s is 2.94. It\'s so close. Everyone rounds, don\'t they? And who checks the second decimal?',
   minutes: 12,
   outcomes: ['Explain why exact numbers matter on a CV', 'Handle a "preferred" requirement you just miss', 'Decide when to show a grade and when to leave it out'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '0.06',
       beats: [
-        { speaker: 'narrator', text: 'Tuesday night. Clinton reads the Njangi Pay advert again. New line he hadn\'t noticed: "GPA of 3.0 or above preferred." His transcript says 2.94.' },
+        { speaker: 'narrator', text: 'Tuesday night. Clinton reads the Penny Pay advert again. New line he hadn\'t noticed: "GPA of 3.0 or above preferred." His transcript says 2.94.' },
         { speaker: 'clinton', text: '2.94 is basically 3.0. Rounding is just maths. I\'ll write "GPA: 3.0".' },
         { speaker: 'david', text: 'Don\'t they ask for your transcript at the offer stage?' },
         { speaker: 'clinton', text: '...Do they?' },
@@ -23,12 +23,12 @@ const lesson: OriginalLesson = {
         options: [
           {
             text: 'Write the exact 2.94, or leave the GPA off, and let his projects do the work.',
-            outcome: 'He leaves the GPA off his CV, puts the Njangi Tracker high up, and if asked, says "2.94, with my best results in my final-year modules." Brenda later tells him she cares more about the tracker than the decimal.',
+            outcome: 'He leaves the GPA off his CV, puts the Club Tracker high up, and if asked, says "2.94, with my best results in my final-year modules." Brenda later tells him she cares more about the tracker than the decimal.',
             best: true,
           },
           {
             text: 'Write "3.0". It\'s only 0.06.',
-            outcome: 'At the offer stage, Njangi Pay asks for his transcript. The 2.94 is right there. The offer is withdrawn, not for the grade, but for the 0.06 he invented.',
+            outcome: 'At the offer stage, Penny Pay asks for his transcript. The 2.94 is right there. The offer is withdrawn, not for the grade, but for the 0.06 he invented.',
           },
           {
             text: 'Don\'t apply, because he misses the preference.',
@@ -92,7 +92,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the CV line that won\'t survive a background check.',
-        lines: ['BSc Computer Science, University of Buea, expected June', 'GPA: 3.0 (transcript says 2.94)', 'Njangi Tracker: used by 42 members'],
+        lines: ['BSc Computer Science, University of Eugene, expected June', 'GPA: 3.0 (transcript says 2.94)', 'Club Tracker: used by 42 members'],
         bug: 1,
         explanation: 'Numbers must match documents exactly. Leave it out or write 2.94.',
       },
@@ -149,7 +149,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Check every date, grade and number on your CV against your documents: transcripts, certificates, contracts. Fix anything that doesn\'t match exactly.',
   },
-  notes: 'Honesty choice per playbook §8a.7 (the outline\'s original "fluent in French" choice was already used in Ch1 l11, so this chapter uses GPA rounding). Many employers verify education and employment before or after offering (pre-employment screening); practices vary by country and employer, stated generally. University of Buea uses a GPA scale (4.0 max).',
+  notes: 'Honesty choice per playbook §8a.7 (the outline\'s original "fluent in Spanish" choice was already used in Ch1 l11, so this chapter uses GPA rounding). Many employers verify education and employment before or after offering (pre-employment screening); practices vary by country and employer, stated generally. University of Eugene uses a GPA scale (4.0 max).',
 };
 
 export default lesson;

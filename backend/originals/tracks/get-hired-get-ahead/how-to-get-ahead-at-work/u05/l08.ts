@@ -12,10 +12,10 @@ const lesson: OriginalLesson = {
       kind: 'steps',
       title: 'Five steps for an internal move',
       steps: [
-        { title: '1. Tell your manager first', body: 'Before applying, Clinton tells Ngozi. She already knows his plan, so it\'s no surprise. "I\'m applying for Aïcha\'s APM role. I wanted you to hear it from me."' },
+        { title: '1. Tell your manager first', body: 'Before applying, Clinton tells Naomi. She already knows his plan, so it\'s no surprise. "I\'m applying for Aïcha\'s APM role. I wanted you to hear it from me."' },
         { title: '2. Follow the official process', body: 'Apply through the internal job system, even though he knows Aïcha. Fair process protects everyone.' },
         { title: '3. Prepare like an outside job', body: 'Tailored CV, the bridge story, STAR stories for product skills, questions for the panel. Internal candidates who coast often lose.' },
-        { title: '4. Keep your current work excellent', body: 'The sync-service split still matters. Slipping now would hurt both his reputation and Ngozi\'s team.' },
+        { title: '4. Keep your current work excellent', body: 'The sync-service split still matters. Slipping now would hurt both his reputation and Naomi\'s team.' },
         { title: '5. Plan the handover', body: 'Offer a handover plan early: who takes what, how long. It shows care for the team he\'s leaving.' },
       ],
     },
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why tell Ngozi before applying?',
+        prompt: 'Why tell Naomi before applying?',
         options: [
           { text: 'She has to approve every thought', why: 'It\'s about respect and trust.' },
           { text: 'So she hears it from him, not from someone else' },
@@ -58,15 +58,15 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the internal-candidate mistake.',
-        lines: ['Tells Ngozi first.', 'Doesn\'t prepare because "they know me".', 'Plans the handover.'],
+        lines: ['Tells Naomi first.', 'Doesn\'t prepare because "they know me".', 'Plans the handover.'],
         bug: 1,
         explanation: 'Internal candidates who coast often lose. Prepare properly.',
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick Clinton\'s message to Ngozi.',
+        prompt: 'Pick Clinton\'s message to Naomi.',
         from: 'clinton',
-        message: 'What do I say to Ngozi before applying?',
+        message: 'What do I say to Naomi before applying?',
         options: [
           { text: 'Nothing; she\'ll find out.', why: 'Tell her first.' },
           { text: '"I\'m leaving your team."', why: 'Be warm and specific about the plan.' },
@@ -112,7 +112,7 @@ const lesson: OriginalLesson = {
         prompt: 'Builds trust, or risks it?',
         groups: ['Builds', 'Risks'],
         items: [
-          { text: 'No surprises for Ngozi', group: 0 },
+          { text: 'No surprises for Naomi', group: 0 },
           { text: 'Skipping the process', group: 1 },
           { text: 'Early handover plan', group: 0 },
           { text: 'Coasting on reputation', group: 1 },

@@ -4,26 +4,26 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Jump to the gigs',
-  summary: 'Kofi\'s page is long now: about, beats, gigs, quotes, book me. Ama scrolls and scrolls on her old phone and gives up before the gigs. A menu at the top that jumps straight to each section would fix it.',
+  summary: 'Niko\'s page is long now: about, beats, gigs, quotes, book me. Zoe scrolls and scrolls on her old phone and gives up before the gigs. A menu at the top that jumps straight to each section would fix it.',
   minutes: 12,
   outcomes: ['Give a section an id', 'Link to it with #', 'Build a "jump to" menu for a long page'],
   learn: [
     {
       kind: 'story',
-      title: 'Ama gives up',
+      title: 'Zoe gives up',
       beats: [
-        { speaker: 'narrator', text: 'Friday. Ama is testing the page on Mum\'s old phone, the one with the cracked screen. She scrolls. And scrolls.' },
+        { speaker: 'narrator', text: 'Friday. Zoe is testing the page on Mum\'s old phone, the one with the cracked screen. She scrolls. And scrolls.' },
         { speaker: 'ama', text: 'Where are the gigs? I\'m bored. I\'m going to watch cartoons.' },
         { speaker: 'kofi', text: 'They\'re right... there. Four screens down.' },
         { speaker: 'miracle', text: 'Long pages are fine, if people can jump. Give each section a name, and put links to them at the top.' },
         { speaker: 'tey', text: 'Two pieces. An id gives an element a name nobody else on the page has: id="gigs". A link with # and that name jumps straight to it: href="#gigs".' },
       ],
       choice: {
-        prompt: 'How should Kofi fix the long page?',
+        prompt: 'How should Niko fix the long page?',
         options: [
           {
             text: 'Add a small menu at the top with jump links to each section.',
-            outcome: 'Ama taps "Gigs" and lands right on them. "Oh. That\'s easy." Highest praise.',
+            outcome: 'Zoe taps "Gigs" and lands right on them. "Oh. That\'s easy." Highest praise.',
             best: true,
           },
           {
@@ -32,7 +32,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Move the gigs to the very bottom so it feels like a reward.',
-            outcome: 'Ama is already at the cartoons. People who came for the gigs leave first.',
+            outcome: 'Zoe is already at the cartoons. People who came for the gigs leave first.',
           },
         ],
       },
@@ -41,7 +41,7 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'Jump links',
       caption: 'Tap "Gigs" in the page: it jumps down to the section with id="gigs". The # means "on this page".',
-      code: '<p><a href="#beats">Beats</a> · <a href="#gigs">Gigs</a> · <a href="#book">Book me</a></p>\n<h2 id="beats">Beats</h2>\n<p>Three beats, all made on a phone.</p>\n<p>(Imagine a lot more here.)</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<h2 id="gigs">Gigs</h2>\n<p>Sound Up Saturdays, the 14th.</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<h2 id="book">Book me</h2>\n<p><a href="mailto:book@mensahbeats.com">Email book@mensahbeats.com</a></p>\n',
+      code: '<p><a href="#beats">Beats</a> · <a href="#gigs">Gigs</a> · <a href="#book">Book me</a></p>\n<h2 id="beats">Beats</h2>\n<p>Three beats, all made on a phone.</p>\n<p>(Imagine a lot more here.)</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<h2 id="gigs">Gigs</h2>\n<p>Sound Up Saturdays, the 14th.</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<p>...</p>\n<h2 id="book">Book me</h2>\n<p><a href="mailto:book@mendesbeats.com">Email book@mendesbeats.com</a></p>\n',
       challenge: 'Add a "Back to top" link at the bottom: give the first p an id="top" and link to #top.',
     },
     {
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'Kofi adds a jump menu.',
+    scenario: 'Niko adds a jump menu.',
     items: [
       {
         kind: 'matchPairs',
@@ -110,7 +110,7 @@ const lesson: OriginalLesson = {
         message: 'Can I have a button that takes me back to the top? My thumb is tired.',
         options: [
           { text: 'Yes: a link to #top at the bottom, and id="top" at the start of the page.' },
-          { text: 'Scroll faster.', why: 'Ama\'s thumb has spoken. A Back to top link is easy.' },
+          { text: 'Scroll faster.', why: 'Zoe\'s thumb has spoken. A Back to top link is easy.' },
           { text: 'Only apps can do that.', why: 'One jump link does it on any page.' },
         ],
         answer: 0,

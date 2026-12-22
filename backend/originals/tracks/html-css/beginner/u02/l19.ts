@@ -4,19 +4,19 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l19',
   title: 'Read a finished page',
-  summary: 'Before he builds v0.2, Miracle sends Kofi a finished page to read: a gig listing from a Lagos venue. Every tag from this chapter is in it. Can you name them all?',
+  summary: 'Before he builds v0.2, Miracle sends Niko a finished page to read: a gig listing from a Boston venue. Every tag from this chapter is in it. Can you name them all?',
   minutes: 12,
   outcomes: ['Read a full text page and name every element', 'Explain why each tag was chosen', 'Improve one part of a page that\'s already good'],
   learn: [
     {
       kind: 'explore',
-      title: 'Tap every part of the Lagos venue\'s page',
-      text: '<h1>The Yard, Lagos</h1>\n<p>Live music <strong>every Friday</strong>.</p>\n<h2>This week</h2>\n<ol>\n  <li>DJ Tolu</li>\n  <li>The Brass Bus</li>\n</ol>\n<dl>\n  <dt>Doors</dt>\n  <dd>7pm</dd>\n</dl>\n<blockquote><p>Best Friday in Yaba.</p></blockquote>\n<details>\n  <summary>Getting here</summary>\n  <p>Ten minutes from Yaba bus stop.</p>\n</details>\n<hr>\n<p><small>&copy; 2026 The Yard</small></p>',
+      title: 'Tap every part of the Boston venue\'s page',
+      text: '<h1>The Yard, Boston</h1>\n<p>Live music <strong>every Friday</strong>.</p>\n<h2>This week</h2>\n<ol>\n  <li>DJ Toni</li>\n  <li>The Brass Bus</li>\n</ol>\n<dl>\n  <dt>Doors</dt>\n  <dd>7pm</dd>\n</dl>\n<blockquote><p>Best Friday in York.</p></blockquote>\n<details>\n  <summary>Getting here</summary>\n  <p>Ten minutes from York bus stop.</p>\n</details>\n<hr>\n<p><small>&copy; 2026 The Yard</small></p>',
       hotspots: [
         { phrase: '<strong>every Friday</strong>', note: 'strong: the one thing a visitor must not miss. Used once, so it stands out.' },
-        { phrase: '<ol>', note: 'ol, because the running order matters: DJ Tolu plays first.' },
+        { phrase: '<ol>', note: 'ol, because the running order matters: DJ Toni plays first.' },
         { phrase: '<dt>Doors</dt>', note: 'A description list: Doors is the name, 7pm its value.' },
-        { phrase: '<blockquote><p>Best Friday in Yaba.</p></blockquote>', note: 'A real quote from a visitor, marked as a quote.' },
+        { phrase: '<blockquote><p>Best Friday in York.</p></blockquote>', note: 'A real quote from a visitor, marked as a quote.' },
         { phrase: '<summary>Getting here</summary>', note: 'Directions behind a tap: useful, but not everyone needs them.' },
         { phrase: '<hr>', note: 'A change of topic before the footer: the listings are over.' },
         { phrase: '<small>&copy; 2026 The Yard</small>', note: 'Fine print in small, with the copyright sign written as &copy;.' },
@@ -26,12 +26,12 @@ const lesson: OriginalLesson = {
       kind: 'tryIt',
       title: 'The Yard\'s page, live',
       caption: 'The same page, rendered. Tap "Getting here" to open it. Notice how quickly you can scan it.',
-      code: '<h1>The Yard, Lagos</h1>\n<p>Live music <strong>every Friday</strong>.</p>\n<h2>This week</h2>\n<ol>\n  <li>DJ Tolu</li>\n  <li>The Brass Bus</li>\n</ol>\n<dl>\n  <dt>Doors</dt>\n  <dd>7pm</dd>\n</dl>\n<blockquote><p>Best Friday in Yaba.</p></blockquote>\n<details>\n  <summary>Getting here</summary>\n  <p>Ten minutes from Yaba bus stop.</p>\n</details>\n<hr>\n<p><small>&copy; 2026 The Yard</small></p>\n',
-      challenge: 'Add a third act to the running order: Mensah Beats.',
+      code: '<h1>The Yard, Boston</h1>\n<p>Live music <strong>every Friday</strong>.</p>\n<h2>This week</h2>\n<ol>\n  <li>DJ Toni</li>\n  <li>The Brass Bus</li>\n</ol>\n<dl>\n  <dt>Doors</dt>\n  <dd>7pm</dd>\n</dl>\n<blockquote><p>Best Friday in York.</p></blockquote>\n<details>\n  <summary>Getting here</summary>\n  <p>Ten minutes from York bus stop.</p>\n</details>\n<hr>\n<p><small>&copy; 2026 The Yard</small></p>\n',
+      challenge: 'Add a third act to the running order: Mendes Beats.',
     },
   ],
   apply: {
-    scenario: 'Kofi studies a page that works.',
+    scenario: 'Niko studies a page that works.',
     items: [
       {
         kind: 'matchPairs',
@@ -55,13 +55,13 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'writeCode',
-        prompt: 'Kofi got booked! Add Mensah Beats as the third act in the running order',
-        starter: '<h2>This week</h2>\n<ol>\n  <li>DJ Tolu</li>\n  <li>The Brass Bus</li>\n</ol>\n',
-        solution: '<h2>This week</h2>\n<ol>\n  <li>DJ Tolu</li>\n  <li>The Brass Bus</li>\n  <li>Mensah Beats</li>\n</ol>\n',
+        prompt: 'Niko got booked! Add Mendes Beats as the third act in the running order',
+        starter: '<h2>This week</h2>\n<ol>\n  <li>DJ Toni</li>\n  <li>The Brass Bus</li>\n</ol>\n',
+        solution: '<h2>This week</h2>\n<ol>\n  <li>DJ Toni</li>\n  <li>The Brass Bus</li>\n  <li>Mendes Beats</li>\n</ol>\n',
         hint: 'A new li before </ol>.',
         checks: [
           { message: 'Three acts', dom: { selector: 'ol > li', count: 3 } },
-          { message: 'Mensah Beats is on the bill', dom: { selector: 'ol li', text: 'Mensah Beats' } },
+          { message: 'Mendes Beats is on the bill', dom: { selector: 'ol li', text: 'Mendes Beats' } },
         ],
       },
       {
@@ -81,7 +81,7 @@ const lesson: OriginalLesson = {
         from: 'miracle',
         message: 'So what\'s the one thing you\'re stealing from this page for yours?',
         options: [
-          { text: 'Nothing, mine is better.', why: 'Miracle sent it because there\'s something to learn. Kofi\'s page isn\'t done yet.' },
+          { text: 'Nothing, mine is better.', why: 'Miracle sent it because there\'s something to learn. Niko\'s page isn\'t done yet.' },
           { text: 'The whole page. I\'ll change the name.', why: 'That\'s copying, not learning. Take the ideas, not the page.' },
           { text: 'The idea of a gig card with a dl, and directions behind a tap.' },
         ],
@@ -91,27 +91,27 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'The Yard\'s developer made one slip. Tap it.',
         language: 'html',
-        lines: ['<dl>', '  <dt>Doors</dt>', '  <dd>7pm</dd>', '  <dt>Price</dt>', '  <dt>2,000 naira</dt>', '</dl>'],
+        lines: ['<dl>', '  <dt>Doors</dt>', '  <dd>7pm</dd>', '  <dt>Price</dt>', '  <dt>$20</dt>', '</dl>'],
         bug: 4,
-        fix: '  <dd>2,000 naira</dd>',
+        fix: '  <dd>$20</dd>',
         explanation: 'The price is a value, so it goes in dd, not dt.',
       },
       {
         kind: 'writeCode',
-        prompt: 'Add a Price pair to The Yard\'s gig card: Price / 2,000 naira',
+        prompt: 'Add a Price pair to The Yard\'s gig card: Price / $20',
         starter: '<dl>\n  <dt>Doors</dt>\n  <dd>7pm</dd>\n</dl>\n',
-        solution: '<dl>\n  <dt>Doors</dt>\n  <dd>7pm</dd>\n  <dt>Price</dt>\n  <dd>2,000 naira</dd>\n</dl>\n',
-        hint: 'A dt Price and a dd 2,000 naira before </dl>.',
+        solution: '<dl>\n  <dt>Doors</dt>\n  <dd>7pm</dd>\n  <dt>Price</dt>\n  <dd>$20</dd>\n</dl>\n',
+        hint: 'A dt Price and a dd $20 before </dl>.',
         checks: [
           { message: 'A Price name', dom: { selector: 'dt', text: 'Price' } },
-          { message: 'Its value 2,000 naira', dom: { selector: 'dd', text: '2,000 naira' } },
+          { message: 'Its value $20', dom: { selector: 'dd', text: '$20' } },
         ],
       },
       {
         kind: 'mcq',
         variant: 'predictOutput',
         prompt: 'What does a visitor see before they tap anything?',
-        code: '<details>\n  <summary>Getting here</summary>\n  <p>Ten minutes from Yaba bus stop.</p>\n</details>',
+        code: '<details>\n  <summary>Getting here</summary>\n  <p>Ten minutes from York bus stop.</p>\n</details>',
         language: 'html',
         options: [
           { text: 'Both lines', why: 'The paragraph stays hidden until they tap.' },
@@ -130,7 +130,7 @@ const lesson: OriginalLesson = {
         kind: 'fillBlank',
         prompt: 'Complete the venue\'s quote.',
         language: 'html',
-        template: '<[[1]]><p>Best Friday in Yaba.</p></[[2]]>',
+        template: '<[[1]]><p>Best Friday in York.</p></[[2]]>',
         blanks: [['blockquote'], ['blockquote']],
         distractors: ['cite', 'quote', 'mark'],
       },
@@ -144,7 +144,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Find an events page for a venue near you. View the source (or just look) and spot the lists, the gig details and the fine print.',
   },
-  notes: 'The Yard (Yaba, Lagos), DJ Tolu and The Brass Bus are fictional. Reviews the whole chapter as a read-the-code lesson before the Chapter Challenge.',
+  notes: 'The Yard (York, Boston), DJ Toni and The Brass Bus are fictional. Reviews the whole chapter as a read-the-code lesson before the Chapter Challenge.',
 };
 
 export default lesson;

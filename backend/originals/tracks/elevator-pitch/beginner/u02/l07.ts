@@ -60,7 +60,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['"I\'m here for my startup"', '"What does it do?"'],
           ['"I\'m in HR at a bank"', '"What\'s the hardest part of hiring right now?"'],
-          ['"I just moved to Lagos"', '"What brought you here?"'],
+          ['"I just moved to Boston"', '"What brought you here?"'],
         ],
       },
       {
@@ -106,7 +106,7 @@ const lesson: OriginalLesson = {
           'Shall we connect on LinkedIn? I\'ll message you tomorrow.',
         ],
         bug: 1,
-        fix: 'Oh, do your staff run an ajo too?',
+        fix: 'Oh, do your staff run a savings club too?',
         explanation: 'Dragging it back to her own pitch (with features!) kills the conversation. Find a connection instead.',
       },
       {

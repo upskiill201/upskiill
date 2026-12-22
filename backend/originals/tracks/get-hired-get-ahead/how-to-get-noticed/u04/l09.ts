@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Apologising vs. inviting',
       before: { label: 'Weak close', text: 'I hope you will consider my application, if possible. I know there are many better candidates than me. Thank you for your time and consideration.\nYours faithfully,\nClinton\n\nIt apologises ("if possible"), talks him down ("many better candidates") and ends on filler. The last thing Brenda reads makes her doubt him.' },
-      after: { label: 'Strong close', text: 'I\'d love to talk about how I could help Njangi Pay bring that same trust to more savings groups. Thank you for reading.\nKind regards,\nClinton Ndi\nclinton.ndi@email.com · github.com/clintonndi\n\nOne clear, polite next step, linked to their mission. Thanks, without grovelling. His full name and contact under the sign-off, so replying is easy.' },
+      after: { label: 'Strong close', text: 'I\'d love to talk about how I could help Penny Pay bring that same trust to more savings groups. Thank you for reading.\nKind regards,\nClinton Nash\nclinton.nash@email.com · github.com/clintonnash\n\nOne clear, polite next step, linked to their mission. Thanks, without grovelling. His full name and contact under the sign-off, so replying is easy.' },
       notes: [
         'Invite a next step: "I\'d love to talk about how I could help..."',
         'Never talk yourself down. They\'ll decide who\'s better; that\'s their job.',
@@ -74,7 +74,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['I hope you will consider me, if possible', 'I\'d love to talk about how I could help'],
           ['Thank you for your time and consideration', 'Thank you for reading'],
-          ['Yours, Clinton', 'Kind regards, Clinton Ndi, with contact details'],
+          ['Yours, Clinton', 'Kind regards, Clinton Nash, with contact details'],
         ],
       },
       {
@@ -90,11 +90,11 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Which close links back to Njangi Pay\'s mission?',
+        prompt: 'Which close links back to Penny Pay\'s mission?',
         options: [
           { text: '"I need this job, please."', why: 'About him, not them.' },
           { text: '"Looking forward to your reply."', why: 'Fine, but no link to their mission.' },
-          { text: '"I\'d love to talk about how I could help Njangi Pay bring that same trust to more savings groups."' },
+          { text: '"I\'d love to talk about how I could help Penny Pay bring that same trust to more savings groups."' },
         ],
         answer: 2,
       },

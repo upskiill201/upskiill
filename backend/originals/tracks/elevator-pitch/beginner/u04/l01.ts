@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l01',
   title: 'The first rehearsal',
-  summary: 'Monday lunchtime. Ada rehearses Pitch v3 for eight colleagues in the meeting room. She reads it off her phone, eyes on the floor, and finishes in 41 seconds flat. Silence. Then Tunde, kindly: "Great words. But it sounded like a hostage video."',
+  summary: 'Monday lunchtime. Ada rehearses Pitch v3 for eight colleagues in the meeting room. She reads it off her phone, eyes on the floor, and finishes in 41 seconds flat. Silence. Then Timur, kindly: "Great words. But it sounded like a hostage video."',
   minutes: 12,
   outcomes: [
     'See how delivery can sink great words',
@@ -16,10 +16,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'The meeting room, Monday, 1 p.m. Two weeks to go.',
       beats: [
-        { speaker: 'narrator', text: 'Eight colleagues with jollof rice. Ada at the front, holding her phone like a shield.' },
-        { speaker: 'ada', text: '(reading fast, eyes on the screen) "Tencolleaguestwohundredthousandnairaamonthonenotebookwhatcouldpossiblygowrong." (scrolls) "OnedayTundeswore..."' },
+        { speaker: 'narrator', text: 'Eight colleagues with fried rice. Ada at the front, holding her phone like a shield.' },
+        { speaker: 'ada', text: '(reading fast, eyes on the screen) "Tencolleaguestwothousanddollarsamonthonenotebookwhatcouldpossiblygowrong." (scrolls) "OnedayTimurswore..."' },
         { speaker: 'narrator', text: '41 seconds later, she looks up for the first time. Silence. Someone\'s spoon clinks.' },
-        { speaker: 'narrator', text: 'Tunde: "Ada. Those are great words. Really. But it sounded like a hostage video. Blink twice if you need help."' },
+        { speaker: 'narrator', text: 'Timur: "Ada. Those are great words. Really. But it sounded like a hostage video. Blink twice if you need help."' },
         { speaker: 'ada', text: '(texting Arjun) The words are good. Everyone says so. So why did it feel so bad?' },
         { speaker: 'arjun', text: 'Because pitch night isn\'t an essay. People will judge you as much on HOW you say it. Two weeks. Let\'s work on you, not the words.' },
       ],
@@ -56,7 +56,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'The words were bad', why: 'Everyone agreed they were good.' },
           { text: 'She read from her phone, looked at the floor and rushed' },
-          { text: 'Her colleagues were eating', why: 'Jollof isn\'t the problem.' },
+          { text: 'Her colleagues were eating', why: 'Fried rice isn\'t the problem.' },
         ],
         answer: 1,
       },
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'orderLines',
         prompt: 'Put the rehearsal in order.',
-        lines: ['Ada holds her phone like a shield.', 'She reads fast, eyes on the screen.', 'She finishes in 41 seconds.', 'Silence. A spoon clinks.', 'Tunde: "a hostage video".'],
+        lines: ['Ada holds her phone like a shield.', 'She reads fast, eyes on the screen.', 'She finishes in 41 seconds.', 'Silence. A spoon clinks.', 'Timur: "a hostage video".'],
       },
       {
         kind: 'findBug',
@@ -135,7 +135,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'tapBuild',
-        prompt: 'Build Tunde\'s verdict.',
+        prompt: 'Build Timur\'s verdict.',
         tiles: ['Great', 'words.', 'But', 'say', 'it', 'like', 'you', 'mean', 'it.'],
         distractors: ['faster'],
       },

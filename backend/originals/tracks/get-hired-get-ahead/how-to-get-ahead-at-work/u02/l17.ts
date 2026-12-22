@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Too much on the plate',
-  summary: 'Month five. Goal 1, sync status updates, Kemi, the payout fix, two code-review rotations, and a "small favour" for finance. Clinton is answering messages at midnight and his tests are getting sloppy. Something has to give.',
+  summary: 'Month five. Goal 1, sync status updates, Kira, the payout fix, two code-review rotations, and a "small favour" for finance. Clinton is answering messages at midnight and his tests are getting sloppy. Something has to give.',
   minutes: 11,
   outcomes: ['Recognise overload before it causes mistakes', 'Renegotiate priorities with your manager', 'Drop or hand off work openly'],
   learn: [
@@ -20,8 +20,8 @@ const lesson: OriginalLesson = {
         prompt: 'What should Clinton do?',
         options: [
           {
-            text: 'Bring his full list to Ngozi, ask which two things matter most, and agree what to drop or hand off.',
-            outcome: 'Ngozi takes one look: "You\'re doing two people\'s jobs. Drop the second review rotation, hand the finance favour back, keep Goal 1 and the payout fix." He sleeps that night.',
+            text: 'Bring his full list to Naomi, ask which two things matter most, and agree what to drop or hand off.',
+            outcome: 'Naomi takes one look: "You\'re doing two people\'s jobs. Drop the second review rotation, hand the finance favour back, keep Goal 1 and the payout fix." He sleeps that night.',
             best: true,
           },
           {
@@ -30,7 +30,7 @@ const lesson: OriginalLesson = {
           },
           {
             text: 'Quietly stop doing some things without telling anyone.',
-            outcome: 'Finance waits for an answer that never comes. Kemi doesn\'t know he\'s stopped reviewing her code. Trust drops on two fronts.',
+            outcome: 'Finance waits for an answer that never comes. Kira doesn\'t know he\'s stopped reviewing her code. Trust drops on two fronts.',
           },
         ],
       },
@@ -68,9 +68,9 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'chatReply',
-        prompt: 'Pick Clinton\'s message to Ngozi.',
+        prompt: 'Pick Clinton\'s message to Naomi.',
         from: 'clinton',
-        message: 'How do I bring this up with Ngozi?',
+        message: 'How do I bring this up with Naomi?',
         options: [
           { text: '"I\'m fine!" (he isn\'t)', why: 'Be honest early.' },
           { text: '"Everyone gives me too much."', why: 'Bring the list and ask for priorities.' },
@@ -81,20 +81,20 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the choice that damages trust.',
-        lines: ['Brings the full list to Ngozi.', 'Silently stops reviewing Kemi\'s code.', 'Hands the finance favour back with a note.'],
+        lines: ['Brings the full list to Naomi.', 'Silently stops reviewing Kira\'s code.', 'Hands the finance favour back with a note.'],
         bug: 1,
         explanation: 'Dropping work silently leaves people waiting. Tell them.',
       },
       {
         kind: 'orderLines',
         prompt: 'Put Clinton\'s steps in order.',
-        lines: ['Write down everything he\'s doing', 'Bring it to Ngozi', 'Agree the top priorities', 'Tell people what he\'s dropping or handing off'],
+        lines: ['Write down everything he\'s doing', 'Bring it to Naomi', 'Agree the top priorities', 'Tell people what he\'s dropping or handing off'],
       },
       {
         kind: 'matchPairs',
         prompt: 'Match each choice to its result.',
         pairs: [
-          ['Renegotiate with Ngozi', 'A manageable plan, and sleep'],
+          ['Renegotiate with Naomi', 'A manageable plan, and sleep'],
           ['Keep going', 'A bug reaches drivers'],
           ['Drop things silently', 'People left waiting'],
         ],
@@ -102,7 +102,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'What did Ngozi say Clinton was doing?',
+        prompt: 'What did Naomi say Clinton was doing?',
         options: [
           { text: '"Two people\'s jobs"' },
           { text: '"Not enough"', why: 'She said two people\'s jobs.' },
@@ -125,7 +125,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'sortGroups',
-        prompt: 'Keep, or drop / hand off (per Ngozi)?',
+        prompt: 'Keep, or drop / hand off (per Naomi)?',
         groups: ['Keep', 'Drop or hand off'],
         items: [
           { text: 'Goal 1', group: 0 },

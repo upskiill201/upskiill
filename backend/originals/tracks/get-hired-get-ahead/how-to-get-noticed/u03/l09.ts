@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l09',
   title: 'Simple beats fancy',
-  summary: 'Clinton downloads a stunning CV template: two columns, icons, a skills wheel, a timeline graphic. It looks like a magazine. Then Mrs Ewane uploads it to a job site, and half the text comes out scrambled.',
+  summary: 'Clinton downloads a stunning CV template: two columns, icons, a skills wheel, a timeline graphic. It looks like a magazine. Then Mrs Evans uploads it to a job site, and half the text comes out scrambled.',
   minutes: 11,
   outcomes: ['Choose a layout that\'s easy to read and easy for software to read', 'Avoid graphics that hide information', 'Format a CV cleanly in any free tool'],
   learn: [
@@ -103,7 +103,7 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Ngum is applying for graphic design. Should her CV be fancy?',
+        prompt: 'Nina is applying for graphic design. Should her CV be fancy?',
         options: [
           { text: 'Yes, as fancy as possible', why: 'Designers can add a little style, but clarity still wins. The portfolio shows the rest.' },
           { text: 'No CV at all', why: 'Most applications still need one.' },

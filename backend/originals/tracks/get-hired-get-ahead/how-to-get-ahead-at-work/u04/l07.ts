@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l07',
   title: 'When values clash',
-  summary: 'A Lagos fintech posts a product role that sounds perfect for Clinton\'s top value. But it\'s in Lagos, and his fourth value is staying near family. Tey helps him think through trade-offs without pretending they don\'t exist.',
+  summary: 'A Boston fintech posts a product role that sounds perfect for Clinton\'s top value. But it\'s in Boston, and his fourth value is staying near family. Tey helps him think through trade-offs without pretending they don\'t exist.',
   minutes: 11,
   outcomes: ['Recognise when values conflict', 'Look for options that satisfy more than one', 'Decide which value leads, for now'],
   learn: [
@@ -16,11 +16,11 @@ const lesson: OriginalLesson = {
           replies: ['Impact and staying near family'],
         },
         {
-          tey: 'Good to name it. First, look for options that satisfy both. Could Clinton do product work at Njangi Pay, in Douala? Is there a remote product role? Often the clash isn\'t as total as it first looks.',
+          tey: 'Good to name it. First, look for options that satisfy both. Could Clinton do product work at Penny Pay, in Portland? Is there a remote product role? Often the clash isn\'t as total as it first looks.',
           replies: ['And if there\'s no option for both?'],
         },
         {
-          tey: 'Then decide which value leads for this stage of life, not forever. "For the next two years, staying near family leads; I\'ll look for product work in Cameroon." That\'s a choice, not a failure.',
+          tey: 'Then decide which value leads for this stage of life, not forever. "For the next two years, staying near family leads; I\'ll look for product work in Oregon." That\'s a choice, not a failure.',
           replies: ['What if I regret it?'],
         },
         {
@@ -35,7 +35,7 @@ const lesson: OriginalLesson = {
     },
   ],
   apply: {
-    scenario: 'The Lagos product role.',
+    scenario: 'The Boston product role.',
     items: [
       {
         kind: 'mcq',
@@ -52,9 +52,9 @@ const lesson: OriginalLesson = {
         prompt: 'Satisfies both values (product + near family), or only one?',
         groups: ['Both', 'Only one'],
         items: [
-          { text: 'Product work at Njangi Pay, Douala', group: 0 },
-          { text: 'The Lagos role', group: 1 },
-          { text: 'A remote product role from Douala', group: 0 },
+          { text: 'Product work at Penny Pay, Portland', group: 0 },
+          { text: 'The Boston role', group: 1 },
+          { text: 'A remote product role from Portland', group: 0 },
           { text: 'Staying a developer forever', group: 1 },
         ],
       },
@@ -136,7 +136,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write down one value clash in your career. List three options, and mark any that satisfy both values.',
   },
-  notes: 'The Lagos fintech is unnamed. Trade-off thinking is general career-coaching practice.',
+  notes: 'The Boston fintech is unnamed. Trade-off thinking is general career-coaching practice.',
 };
 
 export default lesson;

@@ -33,14 +33,14 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'typeAnswer',
-        prompt: 'An alternative pays £20,000 with £8,000 costs. What\'s it worth to you, in pounds?',
-        answers: ['12000', '12,000', '£12,000'],
+        prompt: 'An alternative pays $20,000 with $8,000 costs. What\'s it worth to you, in dollars?',
+        answers: ['12000', '12,000', '$12,000'],
         placeholder: 'A number',
       },
       {
         kind: 'typeAnswer',
-        prompt: 'A deal costs you £30,000 to deliver. To beat a £12,000 alternative, what\'s the walk-away, in pounds?',
-        answers: ['42000', '42,000', '£42,000'],
+        prompt: 'A deal costs you $30,000 to deliver. To beat a $12,000 alternative, what\'s the walk-away, in dollars?',
+        answers: ['42000', '42,000', '$42,000'],
         placeholder: 'A number',
       },
       {
@@ -87,13 +87,13 @@ const lesson: OriginalLesson = {
         kind: 'findBug',
         prompt: 'Which line of this BATNA working is wrong?',
         lines: [
-          'Alternative: £18,000 revenue.',
-          'Its costs: £6,000.',
-          'Delivery cost of the main deal: £25,000.',
-          'Walk-away: £25,000, just cover costs.',
+          'Alternative: $18,000 revenue.',
+          'Its costs: $6,000.',
+          'Delivery cost of the main deal: $25,000.',
+          'Walk-away: $25,000, just cover costs.',
         ],
         bug: 3,
-        fix: 'Walk-away: £37,000, to beat the alternative.',
+        fix: 'Walk-away: $37,000, to beat the alternative.',
         explanation: 'The walk-away must beat what he\'d keep elsewhere.',
       },
       {

@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'compare',
       title: 'Two ways to see the move',
       before: { label: 'Starting from zero', text: '"I\'m a developer who wants to try product. I don\'t have product experience, so I\'ll be a beginner again."\n\nIt sounds like a loss. It also isn\'t true.' },
-      after: { label: 'A bridge', text: '"I\'ve spent a year building offline payments for drivers on basic phones. I\'ve run user research with support and drivers, written two specs, and joined the Bafoussam discovery workshop. I want to use that to decide what we build, not just how."\n\nSame person, same facts. Now his engineering year is the reason he\'d be good at product.' },
+      after: { label: 'A bridge', text: '"I\'ve spent a year building offline payments for drivers on basic phones. I\'ve run user research with support and drivers, written two specs, and joined the Bend discovery workshop. I want to use that to decide what we build, not just how."\n\nSame person, same facts. Now his engineering year is the reason he\'d be good at product.' },
       notes: [
         'List what carries over: skills, knowledge, relationships.',
         'Show the experiments you\'ve already done.',
@@ -80,7 +80,7 @@ const lesson: OriginalLesson = {
         pairs: [
           ['Building offline sync', 'Knows what\'s technically possible'],
           ['Support interviews', 'User research skills'],
-          ['Bafoussam workshop', 'Discovery experience'],
+          ['Bend workshop', 'Discovery experience'],
         ],
       },
       {

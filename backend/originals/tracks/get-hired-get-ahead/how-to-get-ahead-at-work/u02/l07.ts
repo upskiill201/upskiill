@@ -99,7 +99,7 @@ const lesson: OriginalLesson = {
         options: [
           { text: 'Being clear and reliable about when he\'ll reply' },
           { text: 'Never telling anyone', why: 'Tell them.' },
-          { text: 'Only doing it when Ngozi is away', why: 'Be open about it.' },
+          { text: 'Only doing it when Naomi is away', why: 'Be open about it.' },
         ],
         answer: 0,
       },

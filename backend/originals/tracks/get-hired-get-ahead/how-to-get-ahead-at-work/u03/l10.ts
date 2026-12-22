@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l10',
   title: 'Checkpoint: signed off',
-  summary: 'Ngozi replies to Clinton\'s summary: "Yes, that\'s the plan. 1 March." Paul, overhearing, says: "Retry-service design doc? Send it to me first." Before he starts, a quiz. The ladder, dates, gap plans and asking clearly.',
+  summary: 'Naomi replies to Clinton\'s summary: "Yes, that\'s the plan. 1 March." Paul, overhearing, says: "Retry-service design doc? Send it to me first." Before he starts, a quiz. The ladder, dates, gap plans and asking clearly.',
   minutes: 12,
   milestone: 'CHECKPOINT',
   outcomes: ['Read a career ladder for evidence and gaps', 'Turn "not yet" into a dated plan', 'Ask clearly, without hinting'],
@@ -13,7 +13,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Yes, that\'s the plan',
       beats: [
-        { speaker: 'narrator', text: 'Ngozi\'s reply: "Yes, that\'s the plan. 1 March."' },
+        { speaker: 'narrator', text: 'Naomi\'s reply: "Yes, that\'s the plan. 1 March."' },
         { speaker: 'paul', text: 'Retry-service design doc? Send it to me first. I\'ll be honest.' },
         { speaker: 'clinton', text: '(to himself) He will. That\'s the point.' },
       ],
@@ -51,7 +51,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'findBug',
         prompt: 'Tap the weak gap-plan line.',
-        lines: ['Lead the retry rebuild with Kemi.', 'Become a better person overall.', 'Write the design doc; Paul reviews it.'],
+        lines: ['Lead the retry rebuild with Kira.', 'Become a better person overall.', 'Write the design doc; Paul reviews it.'],
         bug: 1,
         explanation: 'Too vague. Name real projects and observable "done".',
       },
@@ -72,7 +72,7 @@ const lesson: OriginalLesson = {
         prompt: 'Match each plan part to Clinton\'s version.',
         pairs: [
           ['Date', '1 March'],
-          ['Gap 1', 'Lead the retry rebuild with Kemi'],
+          ['Gap 1', 'Lead the retry rebuild with Kira'],
           ['Gap 2', 'Write the design doc'],
         ],
       },
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
         prompt: 'Evidence he has, or a gap?',
         groups: ['Has it', 'Gap'],
         items: [
-          { text: 'Mentoring Kemi', group: 0 },
+          { text: 'Mentoring Kira', group: 0 },
           { text: 'Leading a two-person project', group: 1 },
           { text: 'End-to-end delivery', group: 0 },
           { text: 'A design doc', group: 1 },

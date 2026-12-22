@@ -21,16 +21,16 @@ import l19 from './l19';
 import l20 from './l20';
 
 /**
- * Chapter 4 — Hello, CSS. Efua: "It looks like 1996." Kofi learns rules,
+ * Chapter 4 — Hello, CSS. Emma: "It looks like 1996." Niko learns rules,
  * where CSS lives, colours, selectors, text, which rule wins, fonts and
- * debugging, and resists the rainbow page: Mensah Beats v0.4.
+ * debugging, and resists the rainbow page: Mendes Beats v0.4.
  * Outline: docs/originals/html-css-beginner-outline.md.
  */
 const unit: OriginalUnit = {
   key: 'u04',
   title: 'Hello, CSS',
   marker: '9 weeks to uni',
-  story: 'Efua opens Mensah Beats, scrolls once and says: "It works. It also looks like 1996."',
+  story: 'Emma opens Mendes Beats, scrolls once and says: "It works. It also looks like 1996."',
   goal: 'Style a whole page with a small, clear stylesheet: colours, fonts and text that\'s easy to read.',
   lessons: [l01, l02, l03, l04, l05, l06, l07, l08, l09, l10, l11, l12, l13, l14, l15, l16, l17, l18, l19, l20],
 };

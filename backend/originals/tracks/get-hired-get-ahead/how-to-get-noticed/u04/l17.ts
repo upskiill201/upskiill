@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: '"Dear Afiya team"',
-  summary: 'Clinton presses Send on his application to a Douala start-up, Kmer Logistics. Thirty seconds later he sees it: the letter begins "Dear Afiya team". He reused Miracle\'s company from a practice draft. What now?',
+  summary: 'Clinton presses Send on his application to a Portland start-up, Cascade Logistics. Thirty seconds later he sees it: the letter begins "Dear Afiya team". He reused Miracle\'s company from a practice draft. What now?',
   minutes: 12,
   outcomes: ['Recover calmly from an application mistake', 'Write a short, professional correction', 'Build a check that stops it happening again'],
   learn: [
@@ -12,7 +12,7 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: 'Thirty seconds',
       beats: [
-        { speaker: 'narrator', text: 'Tuesday, 9:41pm. Clinton presses Send on his application to Kmer Logistics, a Douala start-up with a junior developer opening. He feels great.' },
+        { speaker: 'narrator', text: 'Tuesday, 9:41pm. Clinton presses Send on his application to Cascade Logistics, a Portland start-up with a junior developer opening. He feels great.' },
         { speaker: 'narrator', text: '9:42pm. He opens his sent folder to admire it. First line: "Dear Afiya team,". He\'d practised with Miracle using Afiya as an example, and never changed it.' },
         { speaker: 'clinton', text: 'No. No no no. It\'s over. My career is over before it started.' },
         { speaker: 'miracle', text: 'Breathe. It\'s a mistake, not a crime. Recruiters see this every week. What matters now is how you handle it, and that\'s something they notice too.' },
@@ -145,7 +145,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write your own pre-send checklist: company name, role title, attachment opened, links work, sent to yourself first. Stick it next to your laptop.',
   },
-  notes: 'Recovery guidance (one brief, factual correction) is common careers-coach advice. Kmer Logistics is a fictional Douala start-up (seeds the Ch7 internship).',
+  notes: 'Recovery guidance (one brief, factual correction) is common careers-coach advice. Cascade Logistics is a fictional Portland start-up (seeds the Ch7 internship).',
 };
 
 export default lesson;

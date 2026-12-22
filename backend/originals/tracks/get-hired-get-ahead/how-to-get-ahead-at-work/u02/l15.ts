@@ -39,18 +39,18 @@ const lesson: OriginalLesson = {
       },
       {
         kind: 'mcq',
-        prompt: 'Why is onboarding Kemi real value?',
+        prompt: 'Why is onboarding Kira real value?',
         options: [
           { text: 'It isn\'t', why: 'Multipliers are valuable.' },
           { text: 'It makes the whole team faster' },
-          { text: 'It only helps Kemi', why: 'It helps the whole team.' },
+          { text: 'It only helps Kira', why: 'It helps the whole team.' },
         ],
         answer: 1,
       },
       {
         kind: 'findBug',
         prompt: 'Tap the ownership mistake.',
-        lines: ['Agreed two weeks with Ngozi.', 'Changed finance\'s system without telling them.', 'Paired with someone in finance.'],
+        lines: ['Agreed two weeks with Naomi.', 'Changed finance\'s system without telling them.', 'Paired with someone in finance.'],
         bug: 1,
         explanation: 'Work with the other team, openly.',
       },
@@ -78,7 +78,7 @@ const lesson: OriginalLesson = {
       {
         kind: 'mcq',
         variant: 'pickPrompt',
-        prompt: 'Should Clinton fix Kemi\'s bugs for her?',
+        prompt: 'Should Clinton fix Kira\'s bugs for her?',
         options: [
           { text: 'Usually not: pair with her while she drives' },
           { text: 'Yes, always', why: 'She won\'t learn.' },
@@ -105,7 +105,7 @@ const lesson: OriginalLesson = {
         groups: ['Goals', 'Making others better'],
         items: [
           { text: 'Crashes on 2 GB phones down', group: 0 },
-          { text: 'Onboarded Kemi', group: 1 },
+          { text: 'Onboarded Kira', group: 1 },
           { text: 'Failed confirmations down', group: 0 },
           { text: 'Updated the onboarding doc', group: 1 },
         ],

@@ -4,7 +4,7 @@ import type { OriginalLesson } from '../../../../../src/originals/originals-auth
 const lesson: OriginalLesson = {
   key: 'l17',
   title: 'Everyone else is ahead',
-  summary: 'Clinton opens LinkedIn at 1am. A classmate has an internship in Lagos. Another "just finished" a Google certificate. Someone is "thrilled to announce" something. Clinton closes his skills list and feels like a fraud.',
+  summary: 'Clinton opens LinkedIn at 1am. A classmate has an internship in Boston. Another "just finished" a Google certificate. Someone is "thrilled to announce" something. Clinton closes his skills list and feels like a fraud.',
   minutes: 12,
   outcomes: ['Recognise comparison and imposter feelings', 'Compare yourself with your past self instead of others', 'Keep going on the days it feels like everyone is ahead'],
   learn: [
@@ -12,10 +12,10 @@ const lesson: OriginalLesson = {
       kind: 'story',
       title: '1am',
       beats: [
-        { speaker: 'narrator', text: '1am. Clinton should be asleep. Instead he\'s scrolling. Internship in Lagos. "Thrilled to announce." A certificate. Another internship. Someone his age with "Founder" in their title.' },
+        { speaker: 'narrator', text: '1am. Clinton should be asleep. Instead he\'s scrolling. Internship in Boston. "Thrilled to announce." A certificate. Another internship. Someone his age with "Founder" in their title.' },
         { speaker: 'clinton', text: 'Everyone is so far ahead. My list says I fix phones and run a group chat. Who am I kidding?' },
         { speaker: 'narrator', text: 'He messages David, who is also awake, revising.' },
-        { speaker: 'david', text: 'You know that "founder" guy runs an Instagram page with 40 followers, right? And Ngum\'s internship is unpaid and she hates it. People post the highlights, bro.' },
+        { speaker: 'david', text: 'You know that "founder" guy runs an Instagram page with 40 followers, right? And Nina\'s internship is unpaid and she hates it. People post the highlights, bro.' },
         { speaker: 'tey', text: 'That feeling has a name: imposter feelings, the sense that you\'re less capable than people think and will be "found out". Psychologists first described it in 1978, and it\'s common, especially in people starting something new. It\'s a feeling, not a fact.' },
       ],
       choice: {
@@ -151,7 +151,7 @@ const lesson: OriginalLesson = {
     title: 'Try it now',
     summary: 'Write down three things you can do now that you couldn\'t do a year ago. Keep the list in your evidence bank for 1am.',
   },
-  notes: 'Pauline Rose Clance and Suzanne Imes, "The Imposter Phenomenon in High Achieving Women: Dynamics and Therapeutic Intervention", Psychotherapy: Theory, Research & Practice (1978). Kept non-clinical per playbook §9; the David exchange points to talking to someone if it gets heavy. Ngum (classmate) is a named-only extra.',
+  notes: 'Pauline Rose Clance and Suzanne Imes, "The Imposter Phenomenon in High Achieving Women: Dynamics and Therapeutic Intervention", Psychotherapy: Theory, Research & Practice (1978). Kept non-clinical per playbook §9; the David exchange points to talking to someone if it gets heavy. Nina (classmate) is a named-only extra.',
 };
 
 export default lesson;
