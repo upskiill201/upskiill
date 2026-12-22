@@ -372,7 +372,7 @@ export function TimeStep(props: { selected?: string; onPick: (id: string) => voi
           <p className="mb-2 text-[13px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">Your reminder</p>
           <div className={css.note}>
             <span className={css.noteIcon}>
-              <Image src="/Icons/icon-192.png" alt="" width={40} height={40} />
+              <Image src="/Icons/tey-look-192.png" alt="" width={40} height={40} />
             </span>
             <span className="flex-1 min-w-0">
               <span className={css.noteHead}>

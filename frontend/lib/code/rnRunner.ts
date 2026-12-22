@@ -33,6 +33,8 @@ export function phoneFrameHtml(origin: string): string {
 <script src="${origin}${RN_RUNTIME_URL}"></script></head><body><div id="root"></div>
 <script>
 (function(){
+  // Its words must never count as text on the learner's screen.
+  document.currentScript.remove();
   var rn = window.__TEYRO_RN__, current = null, root = document.getElementById('root');
   function send(msg){ parent.postMessage(Object.assign({ teyroRn: true }, msg), '*'); }
   function late(e){ send({ kind: 'error', error: { message: String(e && e.message ? e.message : e) } }); }

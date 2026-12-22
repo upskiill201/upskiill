@@ -18,6 +18,7 @@ import React, { useEffect, useMemo, useState, useSyncExternalStore } from 'react
 import Link from 'next/link';
 import useSWR from 'swr';
 import { useReducedMotion } from 'framer-motion';
+import { extractErrorMessage } from '@/lib/apiError';
 import { Glyph, type GlyphName } from '@/components/art/Glyph';
 import { fetcher } from '@/lib/swr';
 import { playHaptic, isHapticsEnabled, setHapticsEnabled } from '@/lib/haptics';
@@ -821,8 +822,17 @@ function AccountSection() {
     setDeleteError(null);
     try {
       const res = await fetch('/api/profile', { method: 'DELETE', credentials: 'include' });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) {
+        // The server says why when it's something to act on (they run courses,
+        // or their payments couldn't be stopped, so nothing was deleted).
+        const why = res.status === 409 || res.status === 502 ? extractErrorMessage(await res.json().catch(() => null), res.status) : null;
+        setDeleteError(why ?? "We couldn't delete your account just now. Please try again.");
+        setDeleting(false);
+        return;
+      }
       clearClientSession();
+      // The account is gone; this only clears its cookie from the browser.
+      await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => undefined);
       window.location.href = '/';
     } catch {
       setDeleteError("We couldn't delete your account just now. Please try again.");
@@ -856,7 +866,7 @@ function AccountSection() {
       <Modal isOpen={confirming} onClose={() => !deleting && setConfirming(false)} title="Delete your account?" size="sm">
         <div className={styles.modalBody}>
           <p className={styles.modalText}>
-            This removes your progress, streak, coins, courses and badges for good. It can&apos;t be undone.
+            This removes your progress, streak, coins, courses, posts and badges for good, and stops your plan so you won&apos;t be charged again. It can&apos;t be undone.
           </p>
           <label className={styles.field}>
             <span className={styles.fieldLabel}>Type DELETE to confirm</span>

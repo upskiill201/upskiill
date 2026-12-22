@@ -61,7 +61,7 @@ export const PERSONAS: Persona[] = [
     week: [
       'Day 1 — Tell Tey your level and goal; your path is ready in under two minutes',
       'Day 2 — One lesson on the bus. Your first streak day and first daily quest',
-      'Day 3 — Second lesson unlocks your course community; ask the question you were too shy to ask in class',
+      'Day 3 — Your community; ask the question you were too shy to ask in class',
       'Day 4 — A busy day: one short lesson keeps the streak alive',
       'Day 5 — Collect your daily reward and spend coins in the shop',
       'Day 6 — Check the league board; you are probably closer to promotion than you think',
@@ -92,12 +92,12 @@ export const PERSONAS: Persona[] = [
     points: [
       { title: 'A path, not a catalogue', body: 'Tell Tey your goal and level and your path is ready in minutes. You never have to decide what to learn next.', visual: 'method' },
       { title: 'Built for month two', body: 'Streaks with freezes, three daily quests and a weekly league keep the habit alive after the excitement wears off.', visual: 'rewards' },
-      { title: 'People on the same road', body: 'After your second lesson you join the course community, where other learners answer questions and cheer your wins.', visual: 'friends' },
+      { title: 'People on the same road', body: 'You join your topic’s community the day you start, where other learners answer questions and cheer your wins.', visual: 'friends' },
     ],
     week: [
       'Day 1 — Set your goal and level; pick a 10-minute daily goal you can keep on your worst day',
       'Day 2 — Lesson at lunch. Apply the idea straight away, then reflect',
-      'Day 3 — Second lesson: you join the course community',
+      'Day 3 — Say hello in your topic’s community',
       'Day 4 — Tired evening: one short lesson, streak kept',
       'Day 5 — Complete all three daily quests and open the chest',
       'Day 6 — Weekend: two lessons and a look at next week’s path',
@@ -133,7 +133,7 @@ export const PERSONAS: Persona[] = [
     week: [
       'Day 1 — Install Teyro to your Home Screen and set the smallest daily goal',
       'Day 2 — One lesson during nap time',
-      'Day 3 — Second lesson unlocks the course community',
+      'Day 3 — Ask your first question in the community',
       'Day 4 — The day falls apart: your freeze covers it',
       'Day 5 — A lesson in the pickup queue; finish a daily quest',
       'Day 6 — Weekend lesson with coffee',
@@ -168,7 +168,7 @@ export const PERSONAS: Persona[] = [
     week: [
       'Day 1 — Install Teyro to your Home Screen before you leave home',
       'Day 2 — One lesson on the way in',
-      'Day 3 — Second lesson unlocks the course community',
+      'Day 3 — Ask your first question in the community',
       'Day 4 — Lesson on the way home; finish a daily quest',
       'Day 5 — Try a lesson with no signal',
       'Day 6 — Check your league position',
@@ -204,7 +204,7 @@ export const PERSONAS: Persona[] = [
       'Day 1 (day off) — Set your level and goal; do two lessons',
       'Day 2 (shift) — Freeze covers it',
       'Day 3 (shift) — One lesson on break',
-      'Day 4 (day off) — Second lesson unlocks the course community',
+      'Day 4 (day off) — Ask your first question in the community',
       'Day 5 (day off) — Complete your daily quests',
       'Day 6 (night shift) — One lesson before you leave',
       'Day 7 — Decide whether coding or AI automations fits your goals',
@@ -238,7 +238,7 @@ export const PERSONAS: Persona[] = [
     week: [
       'Day 1 — Set level "complete beginner" and a 10-minute goal',
       'Day 2 — First lesson: one idea, used straight away',
-      'Day 3 — Second lesson unlocks the course community',
+      'Day 3 — Ask your first question in the community',
       'Day 4 — Reflect step: note what clicked',
       'Day 5 — Daily quests and your first chest',
       'Day 6 — Revisit anything that felt shaky',
@@ -267,12 +267,12 @@ export const PERSONAS: Persona[] = [
     points: [
       { title: 'Build as you learn', body: 'Each lesson has you apply the idea straight away, with instant feedback.', visual: 'lesson' },
       { title: 'Protect the habit through crunch', body: 'Freezes cover deadline days so the streak survives crunch.', visual: 'streak' },
-      { title: 'Learn with others', body: 'Your course community answers questions after your second lesson.', visual: 'friends' },
+      { title: 'Learn with others', body: 'Your topic’s community answers questions from day one.', visual: 'friends' },
     ],
     week: [
       'Day 1 — Start web development at your level',
       'Day 2 — One lesson: structure a page',
-      'Day 3 — Second lesson unlocks the community',
+      'Day 3 — Ask your first question in the community',
       'Day 4 — Deadline day: freeze',
       'Day 5 — Styling lesson; compare with your latest design',
       'Day 6 — Daily quests and chest',
@@ -306,7 +306,7 @@ export const PERSONAS: Persona[] = [
     week: [
       'Day 1 — Pick the AI track; set a 10-minute goal',
       'Day 2 — Using AI tools well',
-      'Day 3 — Second lesson unlocks the course community',
+      'Day 3 — Ask your first question in the community',
       'Day 4 — Apply a lesson to a real task at work',
       'Day 5 — Daily quests',
       'Day 6 — Automations: pick one repetitive task',
@@ -335,12 +335,12 @@ export const PERSONAS: Persona[] = [
     points: [
       { title: 'Practical from lesson one', body: 'Learn an idea, apply it, reflect — in minutes.', visual: 'method' },
       { title: 'Fits a busy day', body: 'Pick a daily goal as small as about 5 minutes; freezes cover the chaotic days.', visual: 'streak' },
-      { title: 'Learn with other owners', body: 'Each course has a community you join after two lessons.', visual: 'friends' },
+      { title: 'Learn with other owners', body: 'Each topic has a community you join the day you start.', visual: 'friends' },
     ],
     week: [
       'Day 1 — Start the AI track at beginner level',
       'Day 2 — AI tools for writing and admin',
-      'Day 3 — Second lesson unlocks the community',
+      'Day 3 — Ask your first question in the community',
       'Day 4 — List three repetitive tasks',
       'Day 5 — Automations lesson; try one on a real task',
       'Day 6 — Daily quests',
@@ -374,7 +374,7 @@ export const PERSONAS: Persona[] = [
     week: [
       'Day 1 — Start the AI track; smallest goal',
       'Day 2 — Using AI tools well',
-      'Day 3 — Second lesson unlocks the community',
+      'Day 3 — Ask your first question in the community',
       'Day 4 — Marking day: freeze',
       'Day 5 — Try one idea on next week’s planning',
       'Day 6 — Daily quests',

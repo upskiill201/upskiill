@@ -112,7 +112,7 @@ export function Thumbnail({ still }: SceneProps) {
     <Stage tone="blue" width={512} height={512} still={still} loopMs={6000}>
       <Fx at={{ left: 106, top: 106, z: 3 }} from="pop" delay={0.1} float={8}>
         <Image
-          src="/Icons/icon-512.png"
+          src="/Icons/tey-look-512.png"
           alt=""
           width={300}
           height={300}
@@ -399,7 +399,7 @@ export function S3Habit({ still }: SceneProps) {
       </Card>
       <Card at={{ left: 940, top: 24, width: 310 }} delay={1.1} from="down" float={6} tilt={2}>
         <div className={css.notif}>
-          <Image src="/Icons/icon-192.png" alt="" width={52} height={52} className={css.notifIcon} />
+          <Image src="/Icons/tey-look-192.png" alt="" width={52} height={52} className={css.notifIcon} />
           <span>
             <span className={css.notifApp}>Teyro · now</span>
             <span className={css.notifTitle}>Keep your 128-day streak alive!</span>
@@ -776,7 +776,7 @@ export function S8Start({ still }: SceneProps) {
               <span key={i} className={css.appSlot}>
                 <Fx from="down" delay={0.9}>
                   <span className={css.teyroApp}>
-                    <Image src="/Icons/icon-192.png" alt="" width={52} height={52} />
+                    <Image src="/Icons/tey-look-192.png" alt="" width={52} height={52} />
                   </span>
                 </Fx>
                 <span className={css.appName}>Teyro</span>

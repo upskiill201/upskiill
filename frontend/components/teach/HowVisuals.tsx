@@ -307,7 +307,7 @@ export function LaunchVisual() {
         </span>
         <span>
           <strong>12 learners joined on launch day</strong>
-          <span className={h.meta}>Your course community just started</span>
+          <span className={h.meta}>Your community just got busier</span>
         </span>
       </Pop>
     </div>

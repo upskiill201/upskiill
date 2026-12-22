@@ -37,8 +37,8 @@ export const TEYRO = {
   leagues: 'Weekly leagues with real learners (no bots), Bronze up to Diamond',
   // missions.service.ts QUEST_POOL, daily-reward.ts, chest.service.ts (streak chests)
   rewards: 'Three daily quests, a daily reward, streak chests, coins and a shop',
-  // community.service.ts COMMUNITY_UNLOCK_LESSONS = 2
-  community: 'Each course has a community you join after your second lesson',
+  // community-topics.ts: one per topic, joined on enrolling with a plan or trial
+  community: 'One community per topic, joined the day you start a course',
   // homepage: installs to Home Screen, no app store, works offline
   platforms: 'Runs in the browser and installs to your Home Screen on iPhone and Android in one tap — no app store',
   platformsShort: 'Web + Home Screen app',

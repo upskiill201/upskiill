@@ -29,6 +29,7 @@ import {
   relativeTime,
   useAdminData,
 } from '@/components/admin/AdminUI';
+import { AmbassadorApplications } from '@/components/admin/AmbassadorApplications';
 import ns from '../network/NetworkAdmin.module.css';
 
 interface Rules {
@@ -141,6 +142,16 @@ const NUMBERS: { key: keyof Omit<Rules, 'enabled'>; label: string; hint: string;
 ];
 
 export default function AdminAmbassadorsPage() {
+  return (
+    <>
+      <PageHeader title="Ambassadors" subtitle="People applying to be paid ambassadors, then the invite-friends program inside the app." />
+      <AmbassadorApplications />
+      <InviteFriends />
+    </>
+  );
+}
+
+function InviteFriends() {
   const { data, error, isLoading } = useAdminData<Overview>(KEY);
   if (isLoading) return <Loading />;
   if (error) return <ErrorState error={error} />;
@@ -152,8 +163,8 @@ export default function AdminAmbassadorsPage() {
   return (
     <>
       <PageHeader
-        title="Ambassadors"
-        subtitle="Invite friends, earn Pro. Pro stays on while an ambassador's friends keep learning."
+        title="Invite friends, earn Pro"
+        subtitle="The free program inside the app. Pro stays on while an ambassador's friends keep learning."
       />
 
       <Controls rules={data.rules} />

@@ -41,7 +41,7 @@ export function articleSchema(opts: {
     publisher: {
       '@type': 'Organization',
       name: 'Teyro',
-      logo: { '@type': 'ImageObject', url: `${SITE_URL}/teyro-logo-blue.png` },
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/Icons/tey-look-512.png` },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,

@@ -41,9 +41,10 @@ export const studioKeys = {
   unread: '/api/notifications/unread-count?scope=creator',
   nudges: (q = '') => `/api/students/nudges${q}`,
   communities: '/api/communities/manage',
-  communityPosts: (id: string, tab: string) => `/api/communities/${encodeURIComponent(id)}/manage/posts?tab=${tab}`,
-  communityMembers: (id: string, search: string, filter: string) =>
-    `/api/communities/${encodeURIComponent(id)}/manage/members?search=${encodeURIComponent(search)}&filter=${filter}`,
+  communityPosts: (id: string, courseId: string, tab: string) =>
+    `/api/communities/${encodeURIComponent(id)}/manage/posts?course=${encodeURIComponent(courseId)}&tab=${tab}`,
+  communityMembers: (id: string, courseId: string, search: string, filter: string) =>
+    `/api/communities/${encodeURIComponent(id)}/manage/members?course=${encodeURIComponent(courseId)}&search=${encodeURIComponent(search)}&filter=${filter}`,
 };
 
 /* ── shapes ───────────────────────────────────────────────────────────── */
@@ -141,7 +142,7 @@ export interface CoursePulse {
 }
 
 export interface LessonInsight {
-  course: { id: string; title: string; communityId: string | null };
+  course: { id: string; title: string };
   lesson: {
     id: string;
     title: string;

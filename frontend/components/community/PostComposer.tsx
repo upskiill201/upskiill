@@ -96,7 +96,7 @@ export default function PostComposer({ community, lessonLink, defaultOpen = fals
 
   const types = [
     ...LEARNER_TYPES,
-    ...(community.isModerator ? MOD_TYPES : []),
+    ...(community.canAnnounce ? MOD_TYPES : []),
   ];
 
   const isPoll = postType === 'POLL';
@@ -257,7 +257,7 @@ export default function PostComposer({ community, lessonLink, defaultOpen = fals
                 key={t}
                 className={`${styles.typeChip} ${postType === t ? styles.chipActive : ''}`}
                 onClick={() => setPostType(t)}
-                disabled={community.isModerator ? false : t === 'ANNOUNCEMENT' || t === 'CHALLENGE'}
+                disabled={community.canAnnounce ? false : t === 'ANNOUNCEMENT' || t === 'CHALLENGE'}
               >
                 {t.toLowerCase()}
               </button>

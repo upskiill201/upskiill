@@ -42,6 +42,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      // The paid ambassador program.
+      url: 'https://www.teyro.app/ambassadors',
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: 'https://www.teyro.app/blog',
       changeFrequency: 'daily',
       priority: 0.9,

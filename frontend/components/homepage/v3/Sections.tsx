@@ -302,7 +302,7 @@ const PILLARS = [
   {
     art: '/User onbarding Assets/tey/podium.webp',
     title: 'People who notice',
-    line: 'Leagues, friends and a course community make showing up feel good, and skipping feel like missing out.',
+    line: 'Leagues, friends and a busy community make showing up feel good, and skipping feel like missing out.',
   },
 ];
 
@@ -490,8 +490,8 @@ export function Features() {
             Learning is better <em>with friends.</em>
           </>
         }
-        copy="Follow friends and see their streaks. After two lessons you join your course's community, where classmates answer questions and cheer your wins."
-        points={['Follow friends and race their streaks', 'Ask questions, share wins, get cheered on', 'Level up in your course community']}
+        copy="Follow friends and see their streaks. The day you start, you join your topic's community, where classmates answer questions and cheer your wins."
+        points={['Follow friends and race their streaks', 'Ask questions, share wins, get cheered on', 'Level up in your community']}
         visual={<FriendsVisual />}
       />
       <Split
@@ -633,7 +633,7 @@ export function Creators() {
           <div className={s.creatorStats}>
             {[
               ['Course builder', 'Lessons in four steps'],
-              ['Your community', 'Learners join after 2 lessons'],
+              ['Your community', 'Learners join the day they start'],
               ['Real analytics', 'See how learners progress'],
               ['Earn from it', 'Free or paid courses'],
             ].map(([t, sub]) => (

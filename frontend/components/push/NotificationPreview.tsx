@@ -29,7 +29,7 @@ export function NotificationPreview({
       animate={{ y: 0, opacity: 1, scale: 1 }}
       transition={{ type: 'spring', stiffness: 380, damping: 20, delay }}
     >
-      <Image src="/Icons/icon-192.png" alt="" width={40} height={40} className={styles.icon} />
+      <Image src="/Icons/tey-look-192.png" alt="" width={40} height={40} className={styles.icon} />
       <span className={styles.text}>
         <span className={styles.head}>
           <span className={styles.app}>Teyro</span>

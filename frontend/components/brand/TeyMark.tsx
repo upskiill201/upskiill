@@ -10,7 +10,7 @@ import Image from 'next/image';
 export function TeyMark({ size = 40, className, priority = false }: { size?: number; className?: string; priority?: boolean }) {
   return (
     <Image
-      src={size > 96 ? '/Icons/icon-512.png' : '/Icons/icon-192.png'}
+      src={size > 96 ? '/Icons/tey-look-512.png' : '/Icons/tey-look-192.png'}
       alt="Teyro"
       width={size}
       height={size}

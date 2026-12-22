@@ -110,7 +110,7 @@ export default function MyLearningPage() {
           <div className={styles.empty}>
             <Image src="/dashboard tey.webp" alt="" width={140} height={140} />
             <h2 className={styles.emptyTitle}>Your first course is one tap away</h2>
-            <p className={styles.emptyText}>Pick a skill, finish two lessons, and you&apos;re in its community.</p>
+            <p className={styles.emptyText}>Pick a skill and you&apos;re in its community.</p>
             <Link href="/dashboard/explore" className={styles.primaryBtn} onClick={() => playSound('navTap', 1)}>
               Explore courses
             </Link>

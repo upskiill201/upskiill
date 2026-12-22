@@ -10,7 +10,7 @@
  *   Teyro Pro pool        backend pro/pool (50% per subscriber, by capped minutes, first completion only),
  *                         the same for every creator, Founding Creators included
  *   nudges                backend analytics/course-pulse.service (72h / 24h cooldowns, 50 max)
- *   community             learners join after 2 lessons; mute 1 / 7 / 30 days
+ *   community             one per topic, learners join on enrolling; mute 1 / 7 / 30 days
  *
  * Text supports **bold**.
  */
@@ -503,7 +503,7 @@ export const GUIDE: GuideArticle[] = [
   {
     slug: 'community',
     group: 'grow',
-    title: 'Run your course community',
+    title: 'Look after your learners in the community',
     summary: 'Answer questions, post announcements and set challenges.',
     minutes: 3,
     icon: 'messages',
@@ -514,14 +514,14 @@ export const GUIDE: GuideArticle[] = [
           { t: 'visual', v: 'communityAdmin', caption: 'Unanswered questions are flagged until you reply.' },
           {
             t: 'p',
-            text: 'Every live course gets its own community, and you’re its admin. Learners join after they finish **two lessons**, so the people inside are genuinely learning.',
+            text: 'Every topic has one community, shared by all its courses, so it’s busy from day one. Your learners join **the day they enroll**, and you look after their posts.',
           },
           {
             t: 'list',
             items: [
               '**Questions** waiting for an answer show a red dot on Community and appear on your Home screen.',
-              '**Announcements** and **challenges** reach every member.',
-              '**Mute** someone for 1, 7 or 30 days if they break the rules.',
+              '**Announcements** and **challenges** reach your course’s learners.',
+              '**Mute** someone for 1, 7 or 30 days if one of your learners breaks the rules.',
             ],
           },
         ],

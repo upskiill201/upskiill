@@ -121,7 +121,7 @@ export function reactionFor(step: CreatorStepId, pending: Partial<CreatorAnswers
         case 'impact':
           return beat('Same! Getting people to the finish line is what Teyro is for.', 'celebrating');
         case 'community':
-          return beat('Every course gets its own community. You run it.', 'excited');
+          return beat('Your learners get a community. Their questions come to you.', 'excited');
         default:
           return null;
       }

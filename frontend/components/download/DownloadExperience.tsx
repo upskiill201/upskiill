@@ -153,7 +153,7 @@ function DesktopMock() {
         <span />
         <span />
         <strong>
-          <Image src="/Icons/icon-192.png" alt="" width={16} height={16} /> Teyro
+          <Image src="/Icons/tey-look-192.png" alt="" width={16} height={16} /> Teyro
         </strong>
       </div>
       <div className={d.deskBody}>

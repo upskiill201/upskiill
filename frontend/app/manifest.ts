@@ -43,19 +43,19 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#0172FD',
     icons: [
       {
-        src: '/Icons/icon-192.png',
+        src: '/Icons/tey-look-192.png',
         sizes: '192x192',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/Icons/icon-512.png',
+        src: '/Icons/tey-look-512.png',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'any',
       },
       {
-        src: '/Icons/icon-512-maskable.png',
+        src: '/Icons/tey-look-512-maskable.png',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'maskable',

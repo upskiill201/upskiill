@@ -13,7 +13,7 @@ export interface CommunityAuthor {
   streakDays: number;
   /** Community level (1–9) from all-time community points — Skool's number on the avatar. */
   level?: number;
-  /** The course creator, who runs this community (the CREATOR badge). */
+  /** Teaches a course in this topic (the CREATOR badge). */
   isCreator?: boolean;
 }
 
@@ -41,6 +41,10 @@ export interface CommunityPost {
   createdAt: string;
   author: CommunityAuthor;
   lesson: { id: string; title: string } | null;
+  /** The course it came from: one community covers a whole topic. */
+  course?: { id: string; title: string } | null;
+  /** The viewer looks after this post (pin, lock, remove). */
+  canModerate?: boolean;
   attachments: CommunityAttachment[];
   poll: { options: Array<{ id: string; text: string; voteCount: number }>; myOptionId: string | null } | null;
   likedByMe: boolean;
@@ -123,8 +127,11 @@ async function jsonFetch<T>(url: string, init?: RequestInit): Promise<T> {
 export interface CommunityOverview {
   id: string;
   name: string;
+  /** One community per topic ('coding', 'money'…). */
+  topic: string;
   description: string | null;
   memberCount: number;
+  /** The learner's course the link came from, or their latest in the topic. */
   course: {
     id: string;
     title: string;
@@ -136,6 +143,10 @@ export interface CommunityOverview {
   stats: { totalPosts: number; totalMembers: number };
   myMembership: { role: string; joinedAt: string | null };
   isModerator: boolean;
+  /** May post announcements and challenges. */
+  canAnnounce: boolean;
+  /** Courses here the viewer teaches. */
+  teaches: string[];
   membersPreview: Array<CommunityAuthor & { isCreator: boolean }>;
 }
 
@@ -145,6 +156,7 @@ export const getCommunityByCourse = (courseId: string) =>
 export interface MyCommunity {
   id: string;
   name: string;
+  topic: string;
   memberCount: number;
   totalPosts: number;
   isModerator: boolean;

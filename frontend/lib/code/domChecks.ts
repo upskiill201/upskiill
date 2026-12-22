@@ -38,20 +38,37 @@ type Win = { getComputedStyle(el: Element): CSSStyleDeclaration };
 /** Normalise a CSS value the way this engine computes it (e.g. a colour to rgb()). */
 function normalise(doc: Document, win: Win, tag: string, prop: string, value: string): string {
   const probe = doc.createElement(tag);
-  probe.style.setProperty(prop, value);
+  probe.style.setProperty(prop, value, 'important');
   doc.body.appendChild(probe);
   const out = win.getComputedStyle(probe).getPropertyValue(prop);
   probe.remove();
   return out.trim();
 }
 
+/** Reads a style as the rule says it: a laid-out element answers in final pixels instead ("auto" as 0px, no grid columns as 342px). */
+function asWritten(win: Win, e: Element, prop: string, value?: string): string {
+  const style = (e as HTMLElement).style as CSSStyleDeclaration | undefined;
+  if (!style) return win.getComputedStyle(e).getPropertyValue(prop).trim();
+  const before = e.getAttribute('style');
+  if (prop !== 'display') style.setProperty('display', 'none', 'important');
+  if (value !== undefined) style.setProperty(prop, value, 'important');
+  const out = win.getComputedStyle(e).getPropertyValue(prop).trim();
+  if (before === null) e.removeAttribute('style');
+  else e.setAttribute('style', before);
+  return out;
+}
+
+/** Values that depend on what's around the element, so a loose probe can't stand in for it. */
+const RELATIVE = /^(auto|inherit)$|%/;
+
 /** What this engine gives a fresh element of the same tag, with no author styles. */
 function defaultValue(win: Win, el: Element, prop: string, blank: Document): string {
   const fresh = blank.createElement(el.tagName.toLowerCase());
   blank.body.appendChild(fresh);
-  const out = (blank.defaultView as unknown as Win | null)?.getComputedStyle(fresh).getPropertyValue(prop) ?? '';
+  const view = blank.defaultView as unknown as Win | null;
+  const out = view ? asWritten(view, fresh, prop) : '';
   fresh.remove();
-  return out.trim();
+  return out;
 }
 
 /**
@@ -86,8 +103,11 @@ export function passesDomTest(doc: Document, win: Win, t: DomTest, blank: Docume
   if (t.style !== undefined) {
     const prop = t.style;
     const ok = els.some((e) => {
-      const got = win.getComputedStyle(e).getPropertyValue(prop).trim();
-      if (t.styleValue !== undefined) return got === normalise(doc, win, e.tagName.toLowerCase(), prop, t.styleValue);
+      if (t.styleValue !== undefined) {
+        if (RELATIVE.test(t.styleValue.trim())) return asWritten(win, e, prop) === asWritten(win, e, prop, t.styleValue);
+        return win.getComputedStyle(e).getPropertyValue(prop).trim() === normalise(doc, win, e.tagName.toLowerCase(), prop, t.styleValue);
+      }
+      const got = asWritten(win, e, prop);
       return got !== '' && got !== defaultValue(win, e, prop, blank);
     });
     if (!ok) return false;

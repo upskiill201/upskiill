@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { isCreatorLink } from '@/lib/acquisition/creators';
+import { isHomePath } from '@/lib/seo/homePath';
 import WaitlistFooter from './WaitlistFooter';
 
 export default function FooterWrapper() {
@@ -11,7 +12,10 @@ export default function FooterWrapper() {
     // Full-bleed app surfaces — see the matching note in HeaderWrapper.
     pathname === '/start' ||
     // The homepage carries its own small footer (components/homepage/air/AirAbout).
-    pathname === '/' ||
+    isHomePath(pathname) ||
+    // The ambassador page and its form share the homepage's sky, links and small footer.
+    pathname === '/ambassadors' ||
+    pathname.startsWith('/ambassadors/') ||
     // Social campaign landing pages: one hero, one button, no exits.
     pathname === '/money' ||
     // Creator partner links and their private dashboards (lib/acquisition/creators).
