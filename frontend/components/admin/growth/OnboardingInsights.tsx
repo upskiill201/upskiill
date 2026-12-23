@@ -2,9 +2,9 @@
 
 /**
  * Teyro HQ — Onboarding. Who finishes onboarding, where the rest stop and
- * why: the funnel, every screen (reached, stopped, time spent), the reasons
- * people give when they quit, completion by how they heard about Teyro, their
- * goal, course and device, and each device's own journey.
+ * why: the conversion block shared with the Overview (rates, funnel, new
+ * against old, who converts), every screen (reached, stopped, time spent), the
+ * reasons people give when they quit, the paywall, and each device's journey.
  *
  * Cohorts: devices that STARTED in the range, followed through everything
  * they did since. Data: GET /admin/insights/onboarding (+ /journeys).
@@ -12,38 +12,25 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Glyph } from '@/components/art/Glyph';
 import { Pagination, TabGroup, useAdminData } from '@/components/admin/AdminUI';
 import {
   Bars,
-  Funnel,
   Hero,
   LoadError,
   Panel,
   RangeSwitch,
-  SeriesChart,
   Skeleton,
-  Tile,
   ago,
   compact,
   hq as h,
-  periodOf,
   rangeQuery,
   type GrowthRange,
   type Stat,
 } from '@/components/admin/hq/HQ';
 import g from '@/components/admin/hq/growth.module.css';
 import { answerLabel, quitLabel, stepLabel } from '@/lib/admin/growthLabels';
+import { Conversion } from '@/components/admin/growth/Conversion';
 import { PaywallInsights } from '@/components/admin/growth/PaywallInsights';
-
-interface Segment {
-  key: string;
-  label: string;
-  people: number;
-  signedUp: number;
-  completed: number;
-  completionPct: number;
-}
 
 interface OnboardingInsights {
   range: GrowthRange;
@@ -67,17 +54,11 @@ interface OnboardingInsights {
     completionPct: number;
     lessonFinishPct: number;
   };
-  funnel: { key: string; label: string; count: number; pctOfSignups: number }[];
   screens: { step: string; index: number | null; reached: number; stopped: number; stoppedPct: number; medianSeconds: number | null; backs: number }[];
   quitReasons: { reason: string; count: number }[];
   quitSteps: { step: string; count: number }[];
-  bySource: Segment[];
-  byGoal: Segment[];
-  byCourse: Segment[];
-  byDevice: Segment[];
   signupMethods: { method: string; count: number }[];
   paths: { path: string; count: number }[];
-  series: { day: string; started: number; completed: number }[];
 }
 
 interface Journeys {
@@ -103,26 +84,6 @@ interface Journeys {
 
 const FILTERS = ['all', 'completed', 'stopped', 'signed_up'] as const;
 const FILTER_LABEL: Record<string, string> = { all: 'Everyone', completed: 'Finished', stopped: 'Stopped', signed_up: 'Signed up' };
-
-/** Completion per segment: the people count first, the finish rate as the bar. */
-function SegmentPanel({ title, note, rows, answers = true }: { title: string; note: string; rows: Segment[]; answers?: boolean }) {
-  return (
-    <Panel title={title} note={note}>
-      {rows.length === 0 ? (
-        <p className={h.empty}>Nobody yet.</p>
-      ) : (
-        <Bars
-          tone="var(--success-green)"
-          unit={(v) => `${v}%`}
-          rows={rows.slice(0, 8).map((r) => ({
-            label: `${answers && r.key ? answerLabel(r.label) : r.label || 'Not answered'} · ${compact(r.people)}`,
-            value: r.completionPct,
-          }))}
-        />
-      )}
-    </Panel>
-  );
-}
 
 const ZERO: Stat = { value: 0, prev: 0, deltaPct: 0 };
 
@@ -158,17 +119,11 @@ function normalize(d: OnboardingInsights): OnboardingInsights {
       completionPct: num(t.completionPct),
       lessonFinishPct: num(t.lessonFinishPct),
     },
-    funnel: arr(d.funnel),
     screens: arr(d.screens),
     quitReasons: arr(d.quitReasons),
     quitSteps: arr(d.quitSteps),
-    bySource: arr(d.bySource),
-    byGoal: arr(d.byGoal),
-    byCourse: arr(d.byCourse),
-    byDevice: arr(d.byDevice),
     signupMethods: arr(d.signupMethods),
     paths: arr(d.paths),
-    series: arr(d.series),
   };
 }
 
@@ -186,9 +141,6 @@ export function OnboardingInsights() {
   if (!data) return <Skeleton />;
 
   const t = data.totals;
-  const period = periodOf(range);
-  const isToday = range === 'today';
-  const vs = isToday ? 'vs the same hours yesterday' : undefined;
   const worst = [...data.screens].filter((s) => s.reached >= 3).sort((a, b) => b.stoppedPct - a.stoppedPct).slice(0, 3);
   const hot = new Set(worst.filter((s) => s.stopped > 0).map((s) => s.step));
   const maxStopped = Math.max(1, ...data.screens.map((s) => s.stoppedPct));
@@ -198,62 +150,18 @@ export function OnboardingInsights() {
       <Hero
         pose="pointing"
         title="Onboarding"
-        sub={`${compact(t.started.value)} ${t.started.value === 1 ? 'person' : 'people'} opened onboarding ${isToday ? 'today so far' : `in the ${period}`}${vs ? ` (${vs})` : ''}. Who finishes, where the rest stop, and why.`}
+        sub="Who gets through, where the rest stop, and why."
         right={<RangeSwitch value={range} onChange={setRange} today />}
       />
 
-      <div className={h.tiles}>
-        <Tile icon={<Glyph name="funnel" size={19} />} tone="var(--color-brand)" label="Started onboarding" value={compact(t.started.value)} stat={t.started} />
-        <Tile
-          icon={<Glyph name="userCheck" size={19} />}
-          tone="var(--brand-purple)"
-          label="Saved progress"
-          value={compact(t.signedUp.value)}
-          stat={t.signedUp}
-          foot={<>{t.signupPct}% signed up</>}
-        />
-        <Tile
-          icon={<Glyph name="check" size={19} />}
-          tone="var(--success-green)"
-          label="Finished onboarding"
-          value={compact(t.completed.value)}
-          stat={t.completed}
-          foot={<>{t.completionPct}% of starters</>}
-        />
-        <Tile
-          icon={<Glyph name="crown" size={19} />}
-          tone="var(--warning)"
-          label="Started the trial or Pro"
-          value={compact(t.wentPro)}
-          stat={t.wentProStat}
-          foot={t.sawPaywall ? <>{t.paywallPct}% of the {compact(t.sawPaywall)} who saw the paywall</> : 'No one saw the paywall yet'}
-        />
-      </div>
-
-      <SeriesChart
-        title={isToday ? 'Every hour, today so far' : `Every day, ${period}`}
-        tabs={[
-          { key: 'started', label: 'Started', tone: 'var(--color-brand)', unit: (v) => `${compact(v)} started`, points: data.series.map((p) => ({ day: p.day, value: p.started })) },
-          { key: 'completed', label: 'Finished', tone: 'var(--success-green)', unit: (v) => `${compact(v)} finished`, points: data.series.map((p) => ({ day: p.day, value: p.completed })) },
-        ]}
-      />
+      {/* The same block as the Overview, plus who converts. */}
+      <Conversion range={range} detail />
 
       <div className={h.grid2}>
-        <Panel title="How far people get" note={`Devices that started ${isToday ? 'today' : `in the ${period}`}, followed through everything since`}>
-          <Funnel steps={data.funnel} />
-        </Panel>
-
         {/* The taste lesson was cut on 2026-12-04: this panel follows the
-            close instead (gift → sign-up → paywall). */}
-        <Panel title="The close" note="The gift, the sign-up and the paywall, where the deal is made">
+            gift and the sign-up instead. */}
+        <Panel title="The gift and sign-up" note="The last two screens before their plan and the paywall">
           <div className={h.bigNums}>
-            <span className={h.bigNum}>
-              <strong style={{ color: 'var(--warning)' }}>{t.paywallPct}%</strong>
-              <span>Paywall conversion</span>
-              <em>
-                {compact(t.wentPro)} of {compact(t.sawPaywall)} who saw it
-              </em>
-            </span>
             <span className={h.bigNum}>
               <strong style={{ color: 'var(--brand-purple)' }}>{t.gift ? Math.round((t.signedUp.value / t.gift) * 100) : 0}%</strong>
               <span>Signed up after the gift</span>
@@ -275,11 +183,21 @@ export function OnboardingInsights() {
             {`Skipped their name: ${compact(t.nameSkipped)}. Logged in from Welcome (not counted as drop-offs): ${compact(t.logins)}. Came back later: ${compact(t.resumed)}.`}
           </p>
         </Panel>
+        <Panel title="Why they quit" note="The one-tap answer on Tey's 'wait, don't go' sheet, and the screen they left from">
+          {data.quitReasons.length === 0 ? (
+            <p className={h.empty}>No one has quit from the sheet in this period.</p>
+          ) : (
+            <>
+              <Bars tone="var(--error-red)" rows={data.quitReasons.map((r) => ({ label: quitLabel(r.reason), value: r.count }))} />
+              <p className={h.note}>Left from: {data.quitSteps.map((r) => `${stepLabel(r.step)} ${compact(r.count)}`).join(' · ')}.</p>
+            </>
+          )}
+        </Panel>
       </div>
 
       <Panel
         title="Screen by screen"
-        note="Reached: people who saw the screen. Stopped: their last screen and they never finished (this includes anyone still on it right now). The three worst are tinted."
+        note="Reached: people who saw the screen. Stopped: their last screen and they never finished (this includes anyone still on it right now). The three worst are tinted. Counted by device, so it can run a little higher than the people above."
       >
         {data.screens.length === 0 ? (
           <p className={h.empty}>No one has started onboarding in this period.</p>
@@ -320,35 +238,9 @@ export function OnboardingInsights() {
         )}
       </Panel>
 
-      <div className={h.grid2}>
-        <Panel title="Why they quit" note="The one-tap answer on Tey's 'wait, don't go' sheet">
-          {data.quitReasons.length === 0 ? (
-            <p className={h.empty}>No one has quit from the sheet in this period.</p>
-          ) : (
-            <Bars tone="var(--error-red)" rows={data.quitReasons.map((r) => ({ label: quitLabel(r.reason), value: r.count }))} />
-          )}
-        </Panel>
-        <Panel title="Where they quit" note="The screen they were on when they left from the sheet">
-          {data.quitSteps.length === 0 ? (
-            <p className={h.empty}>Nothing to show yet.</p>
-          ) : (
-            <Bars tone="var(--warning)" rows={data.quitSteps.map((r) => ({ label: stepLabel(r.step), value: r.count }))} />
-          )}
-        </Panel>
-      </div>
-
-      <div className={h.grid2}>
-        <SegmentPanel title="Finish rate by how they heard" note="Share who finished onboarding · people" rows={data.bySource} />
-        <SegmentPanel title="Finish rate by goal" note="Share who finished onboarding · people" rows={data.byGoal} />
-      </div>
-      <div className={h.grid2}>
-        <SegmentPanel title="Finish rate by course" note="The course picked first · people" rows={data.byCourse} answers={false} />
-        <SegmentPanel title="Finish rate by device" note="Share who finished onboarding · people" rows={data.byDevice} />
-      </div>
-
       <header style={{ display: 'grid', gap: 4, marginTop: 16 }}>
         <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: 'var(--text-primary)' }}>The paywall at the end of onboarding</h2>
-        <p style={{ margin: 0, color: 'var(--text-secondary)' }}>What people do on it: how far they read, which plan they pick, what they tap, and how they leave.</p>
+        <p style={{ margin: 0, color: 'var(--text-secondary)' }}>What people do on it: which plan they pick, where they stop, what stopped them, and how they leave. Counted by visit, and one person can visit more than once.</p>
       </header>
       <PaywallInsights range={range} moment="ONBOARDING" />
 

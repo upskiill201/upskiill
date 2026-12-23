@@ -19,7 +19,7 @@ import { Glyph } from '@/components/art/Glyph';
 import { Pagination, TabGroup, useAdminData } from '@/components/admin/AdminUI';
 import { Bars, Funnel, Panel, SeriesChart, Tile, ago, compact, hq as h, rangeQuery, type GrowthRange } from '@/components/admin/hq/HQ';
 import g from '@/components/admin/hq/growth.module.css';
-import { exitReasonLabel, momentLabel, planLabel } from '@/lib/admin/growthLabels';
+import { exitReasonLabel, stopLabel, momentLabel, planLabel } from '@/lib/admin/growthLabels';
 
 interface PaywallData {
   funnel: { key: string; label: string; count: number; pct: number }[];
@@ -80,14 +80,6 @@ const LEFT_LABEL: Record<string, string> = {
   unknown: 'Unknown',
 };
 
-const STOP_LABEL: Record<string, string> = {
-  CARD_SURPRISE: "Didn't expect to need a card",
-  CHARGE_WORRY: "Worried they'd be charged",
-  NO_CARD: 'No card',
-  TOO_EXPENSIVE: 'Too expensive',
-  FORM_PROBLEM: "The form didn't work",
-};
-
 const MOMO_LABEL: Record<string, string> = {
   submitted: 'Sent their number',
   waiting_approval: 'Waiting to approve on the phone',
@@ -121,7 +113,7 @@ function describe(e: SessionEvent): string {
     case 'CARD_STARTED':
       return 'Started typing a card';
     case 'RECOVERY_REASON':
-      return `Said what stopped them: ${STOP_LABEL[String(m.reason)] ?? String(m.reason ?? '')}`;
+      return `Said what stopped them: ${stopLabel(String(m.reason ?? ''))}`;
     case 'PLANS_SEEN':
       return 'The plans came into view';
     case 'TIMELINE_SEEN':
@@ -238,15 +230,10 @@ export function PaywallInsights({ range, moment }: { range: GrowthRange; moment:
 
   const t = data.totals;
   const funnel = (data.funnel ?? []).map((s) => ({ key: s.key, label: s.label, count: s.count, pctOfSignups: s.pct }));
-  const depthRows = (data.depth ?? []).map((d) => ({
-    label: d.depth === 0 ? "Didn't scroll" : d.depth === 100 ? 'All the way down' : `${d.depth}% down`,
-    value: d.sessions,
-  }));
-
   return (
     <>
       <div className={h.tiles}>
-        <Tile icon={<Glyph name="eye" size={19} />} tone="var(--color-brand)" label="Saw the paywall" value={compact(t.saw)} />
+        <Tile icon={<Glyph name="eye" size={19} />} tone="var(--color-brand)" label="Paywall visits" value={compact(t.saw)} foot="One person can visit more than once" />
         <Tile
           icon={<Glyph name="crown" size={19} />}
           tone="var(--success-green)"
@@ -291,8 +278,18 @@ export function PaywallInsights({ range, moment }: { range: GrowthRange; moment:
             </p>
           )}
         </Panel>
-        <Panel title="How far down they read" note="Deepest point each session reached">
-          <Bars tone="var(--color-brand)" rows={depthRows} />
+        <Panel title="What stopped them" note="Tapped on the paywall’s “What stopped you?”, or answered as they left">
+          {data.surveys.length === 0 && !data.stops?.length ? (
+            <p className={h.empty}>Nobody has said yet.</p>
+          ) : (
+            <Bars
+              tone="var(--error-red)"
+              rows={[
+                ...(data.stops ?? []).map((r) => ({ label: stopLabel(r.reason), value: r.count })),
+                ...data.surveys.map((r) => ({ label: exitReasonLabel(r.reason), value: r.count })),
+              ].sort((x, y) => y.value - x.value)}
+            />
+          )}
         </Panel>
       </div>
 
@@ -309,16 +306,12 @@ export function PaywallInsights({ range, moment }: { range: GrowthRange; moment:
           />
         </Panel>
         <Panel title="How the rest left" note="Sessions that didn't start a trial">
-          {data.left.length === 0 && data.surveys.length === 0 && !data.stops?.length ? (
+          {data.left.length === 0 ? (
             <p className={h.empty}>Nobody yet.</p>
           ) : (
             <Bars
               tone="var(--error-red)"
-              rows={[
-                ...data.left.map((r) => ({ label: LEFT_LABEL[r.how] ?? r.how, value: r.count })),
-                ...(data.stops ?? []).map((r) => ({ label: `Stopped by: ${STOP_LABEL[r.reason] ?? r.reason}`, value: r.count })),
-                ...data.surveys.map((r) => ({ label: `Said: ${exitReasonLabel(r.reason)}`, value: r.count })),
-              ]}
+              rows={data.left.map((r) => ({ label: LEFT_LABEL[r.how] ?? r.how, value: r.count }))}
             />
           )}
         </Panel>

@@ -104,8 +104,14 @@ export class AdminController {
 
   /** The paid-growth dashboard: signups, trials, ended trials, paid, leaks, email health. */
   @Get('insights/growth')
-  insightGrowth(@Query('range') range?: string) {
-    return this.revenue.growth(toRange(range));
+  insightGrowth(@Query('range') range?: string, @Query('tz') tz?: string) {
+    return this.revenue.growth(toGrowthRange(range), toTzOffset(tz));
+  }
+
+  /** Opened onboarding → sign-up → paywall → trial → paid, and the new onboarding against the old. */
+  @Get('insights/conversion')
+  insightConversion(@Query('range') range?: string, @Query('tz') tz?: string) {
+    return this.growth.conversion(toGrowthRange(range), toTzOffset(tz));
   }
 
   @Get('insights/overview')

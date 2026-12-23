@@ -118,6 +118,15 @@ const EXIT_ROUTE: Record<string, string> = {
   THANKS: 'thanked',
 };
 
+/** Taps on the paywall's "What stopped you?" panel. */
+const STOP: Record<string, string> = {
+  CARD_SURPRISE: "Didn't expect to need a card",
+  CHARGE_WORRY: "Worried they'd be charged",
+  NO_CARD: 'No card',
+  TOO_EXPENSIVE: 'Too expensive',
+  FORM_PROBLEM: "The form didn't work",
+};
+
 const STATUS: Record<string, string> = {
   TRIALING: 'On trial',
   ACTIVE: 'Active',
@@ -133,6 +142,7 @@ export const answerLabel = (v: string | null | undefined) => (v ? ANSWER[v] ?? t
 export const momentLabel = (v: string | null | undefined) => (v ? MOMENT[v] ?? tidy(v) : 'Unknown');
 export const exitReasonLabel = (v: string | null | undefined) => (v ? EXIT_REASON[v] ?? tidy(v) : tidy(v));
 export const exitRouteLabel = (v: string | null | undefined) => (v ? EXIT_ROUTE[v] ?? tidy(v) : tidy(v));
+export const stopLabel = (v: string | null | undefined) => (v ? STOP[v] ?? tidy(v) : tidy(v));
 export const proStatusLabel = (v: string | null | undefined) => (v ? STATUS[v] ?? tidy(v) : tidy(v));
 export const planLabel = (v: string | null | undefined) => (v === 'YEARLY' ? 'Yearly' : v === 'MONTHLY' ? 'Monthly' : tidy(v));
 export const providerLabel = (v: string | null | undefined) => (v === 'MESOMB' ? 'Mobile Money' : v === 'STRIPE' ? 'Card' : tidy(v));

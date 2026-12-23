@@ -9,9 +9,13 @@
  * test accounts), so signups, trials and paid always agree with each other.
  * The paywall panel reads /admin/insights/paywall.
  *
- * Top to bottom: what is leaking money right now (only when something is),
- * the four money numbers, the period, every day on one chart, the road from
- * signup to paid, the paywall, the people on trial, and the newest signups.
+ * Rebuilt around conversion on 2026-12-23 ("I need to see how this new update
+ * is doing"). Top to bottom: what is leaking money right now (only when
+ * something is), the four money numbers, conversion from opening onboarding
+ * to the trial (components/admin/growth/Conversion.tsx, its own endpoint: it
+ * counts visitors, where the rest of this page counts accounts), why people
+ * don't start, the money of the period, countries, payment problems, the
+ * people on trial, and the newest signups.
  */
 
 import { useState, type CSSProperties } from 'react';
@@ -19,6 +23,7 @@ import Link from 'next/link';
 import { Glyph, type GlyphName } from '@/components/art/Glyph';
 import { useAdminData } from '@/components/admin/AdminUI';
 import {
+  Bars,
   Face,
   Hero,
   LoadError,
@@ -32,11 +37,15 @@ import {
   greeting,
   hq as h,
   money,
-  type Range,
+  periodOf,
+  rangeQuery,
+  type GrowthRange,
   type Stat,
 } from '@/components/admin/hq/HQ';
-import { Donut, StageBar, StepFunnel, TrendChart } from '@/components/admin/hq/GrowthCharts';
+import { Donut, StageBar, TrendChart } from '@/components/admin/hq/GrowthCharts';
+import { Conversion } from '@/components/admin/growth/Conversion';
 import g from '@/components/admin/hq/growth.module.css';
+import { exitReasonLabel, stopLabel } from '@/lib/admin/growthLabels';
 
 interface Person {
   id: string;
@@ -73,7 +82,7 @@ function countryName(code: string): string {
 }
 
 interface Growth {
-  range: Range;
+  range: GrowthRange;
   trialGateFrom: string;
   now: {
     paying: number;
@@ -96,7 +105,6 @@ interface Growth {
     signupToTrialPct: number;
     trialToPaidPct: number;
   };
-  funnel: { key: string; label: string; count: number; pctOfSignups: number }[];
   /** By country (founder, 2026-12-21). Older servers don't send it. */
   byCountry?: CountryRow[];
   stages: { stage: Stage; count: number }[];
@@ -165,10 +173,10 @@ const ISSUE: Record<IssueKind, { label: string; tone: string; help: string }> = 
 };
 
 interface Paywall {
-  funnel: { key: string; label: string; count: number; pct: number }[];
   totals: { saw: number; won: number; winPct: number; closed: number; mobileMoney: number };
-  plans: { plan: string; pickedTo: number; tapped: number; won: number }[];
   surveys: { reason: string; count: number }[];
+  /** Taps on the paywall's "What stopped you?". */
+  stops?: { reason: string; count: number }[];
   errors: { type: string; code: string; count: number }[];
 }
 
@@ -179,14 +187,6 @@ const STAGE: Record<Stage, { label: string; tone: string; hint?: string }> = {
   IN_APP_FREE: { label: 'In the app, no trial', tone: 'var(--warning)', hint: 'older accounts, or slipped past the gate' },
   AT_PAYWALL: { label: 'Stopped at the paywall', tone: 'var(--error-red)' },
   ONBOARDING: { label: 'Left before the paywall', tone: 'var(--color-brand)' },
-};
-
-const SURVEY: Record<string, string> = {
-  TOO_EXPENSIVE: 'Too expensive',
-  NOT_SURE: 'Not sure it’s worth it',
-  JUST_LOOKING: 'Just looking',
-  DECIDE_LATER: 'Will decide later',
-  OTHER: 'Something else',
 };
 
 const plural = (n: number, one: string, many = `${one}s`) => `${compact(n)} ${n === 1 ? one : many}`;
@@ -226,9 +226,9 @@ function Alert({ tone, icon, title, children, href, go }: { tone: string; icon: 
 }
 
 export default function AdminOverviewPage() {
-  const [range, setRange] = useState<Range>(30);
-  const { data, error, mutate } = useAdminData<Growth>(`/api/admin/insights/growth?range=${range}`);
-  const { data: pw } = useAdminData<Paywall>(`/api/admin/insights/paywall?range=${range}`);
+  const [range, setRange] = useState<GrowthRange>(30);
+  const { data, error, mutate } = useAdminData<Growth>(`/api/admin/insights/growth?${rangeQuery(range)}`);
+  const { data: pw } = useAdminData<Paywall>(`/api/admin/insights/paywall?${rangeQuery(range)}`);
 
   if (error && !data) return <LoadError onRetry={() => void mutate()} />;
   if (!data || !data.now) return <Skeleton />;
@@ -237,7 +237,9 @@ export default function AdminOverviewPage() {
   const payments = data.payments;
   const paymentIssues = payments?.issues ?? [];
   const openIssues = paymentIssues.filter((i) => i.kind !== 'LOST_TRIAL' && i.kind !== 'RENEWAL_FAILED').length;
-  const periodText = `last ${range} days`;
+  const isToday = range === 'today';
+  const periodText = periodOf(range);
+  const inPeriod = isToday ? 'today' : `in the ${periodText}`;
   const lost = leaks.lostCheckouts.length;
   const trialOutcomes = {
     paid: data.endedTrials.filter((t) => t.outcome === 'PAID').length,
@@ -250,12 +252,12 @@ export default function AdminOverviewPage() {
     <div className={h.page}>
       <Hero
         pose={!email.ok || lost > 0 ? 'pointing' : 'cheering'}
-        title={`${greeting()}! Here’s the money.`}
+        title={`${greeting()}! Here’s how Teyro is converting.`}
         sub={`${plural(now.paying, 'paying subscriber')}, ${plural(now.trialing, 'person', 'people')} on a free trial, and ${plural(
           period.signups.value,
           'new signup',
-        )} in the ${periodText}.`}
-        right={<RangeSwitch value={range} onChange={setRange} />}
+        )} ${inPeriod}.`}
+        right={<RangeSwitch value={range} onChange={setRange} today />}
       />
 
       {/* What is leaking money right now. Silent when nothing is. */}
@@ -359,117 +361,86 @@ export default function AdminOverviewPage() {
           <span className={g.moneyHint}>
             {period.trialsEnded.value > 0
               ? `${period.converted.value} of ${plural(period.trialsEnded.value, 'trial')} that ended`
-              : `no trials ended, ${periodText}`}
+              : `no trials ended ${inPeriod}`}
           </span>
         </div>
       </div>
 
-      {/* The period. */}
-      <h2 className={g.sectionTitle}>The {periodText}</h2>
-      <div className={g.tiles3}>
-        <Tile icon={<Glyph name="userPlus" size={19} />} tone="var(--color-brand)" label="Signups" value={compact(period.signups.value)} stat={period.signups} href="/admin/users" />
-        <Tile
-          icon={<Glyph name="eye" size={19} />}
-          tone="var(--error-red)"
-          label="Saw the paywall"
-          value={compact(period.sawPaywall.value)}
-          stat={period.sawPaywall}
-          href="/admin/pro"
-        />
+      {/* Conversion: the reason to open this page. */}
+      <Conversion range={range} action={<MoreLink href="/admin/onboarding">Screen by screen</MoreLink>} />
+
+      <div className={h.grid2}>
+        {pw && pw.surveys && (
+          <Panel
+            title="Why they don’t start the trial"
+            note="What people told the paywall when they left, and the card problems it saw."
+            action={<MoreLink href="/admin/pro">Paywall detail</MoreLink>}
+          >
+            {pw.surveys.length === 0 && pw.errors.length === 0 && !pw.stops?.length ? (
+              <p className={h.empty}>No answers or card problems {isToday ? 'today' : 'in this period'}.</p>
+            ) : (
+              <>
+                {(pw.stops?.length ?? 0) + pw.surveys.length > 0 && (
+                  <Bars
+                    tone="var(--error-red)"
+                    rows={[
+                      ...(pw.stops ?? []).map((r) => ({ label: stopLabel(r.reason), value: r.count })),
+                      ...pw.surveys.map((r) => ({ label: exitReasonLabel(r.reason), value: r.count })),
+                    ].sort((x, y) => y.value - x.value)}
+                  />
+                )}
+                <div className={g.facts}>
+                  {pw.errors.map((e) => (
+                    <span key={`${e.type}-${e.code}`} className={g.fact}>
+                      Card {e.type === 'CARD_ERROR' ? 'error' : 'declined'}: <strong>{e.code.replace(/_/g, ' ')}</strong> ×{e.count}
+                    </span>
+                  ))}
+                  <span className={g.fact}>
+                    Mobile Money opened <strong>{pw.totals.mobileMoney}</strong>
+                  </span>
+                </div>
+              </>
+            )}
+          </Panel>
+        )}
+        <Panel title="Where new accounts are now" note={stopAtPaywall > 0 ? `Accounts made ${inPeriod}. ${compact(stopAtPaywall)} reached the paywall and stopped there.` : `Accounts made ${inPeriod}.`}>
+          <StageBar parts={data.stages.map((s) => ({ label: STAGE[s.stage].label, hint: STAGE[s.stage].hint, tone: STAGE[s.stage].tone, value: s.count }))} />
+        </Panel>
+      </div>
+
+      {/* The money of the period: every account, however it signed up. */}
+      <h2 className={g.sectionTitle}>Money, {periodText}</h2>
+      <div className={h.tiles}>
+        <Tile icon={<Glyph name="userPlus" size={19} />} tone="var(--color-brand)" label="New accounts" value={compact(period.signups.value)} stat={period.signups} href="/admin/users" />
         <Tile
           icon={<Glyph name="hourglass" size={19} />}
           tone="var(--brand-purple)"
           label="Trials started"
           value={compact(period.trials.value)}
           stat={period.trials}
-          foot={<span className={h.deltaLabel}>{period.signupToTrialPct}% of signups</span>}
           href="/admin/pro"
         />
-        <Tile icon={<Glyph name="clock" size={19} />} tone="var(--text-muted)" label="Trials ended" value={compact(period.trialsEnded.value)} stat={period.trialsEnded} upIsGood={false} href="/admin/pro" />
         <Tile icon={<Glyph name="crown" size={19} />} tone="var(--success-green)" label="New paying" value={compact(period.newPaying.value)} stat={period.newPaying} href="/admin/pro" />
         <Tile icon={<Glyph name="coinDollar" size={19} />} tone="var(--warning)" label="Revenue" value={money(period.revenueMinor.value)} stat={period.revenueMinor} href="/admin/pro" />
       </div>
 
-      <Panel title="Every day" note="Tap a name to hide its line. Hover a day for its numbers.">
-        <TrendChart
-          days={data.series.map((p) => p.day)}
-          series={[
-            { key: 'signups', label: 'Signups', tone: 'var(--color-brand)', area: true, values: data.series.map((p) => p.signups) },
-            { key: 'trials', label: 'Trials started', tone: 'var(--brand-purple)', values: data.series.map((p) => p.trials) },
-            { key: 'ended', label: 'Trials ended', tone: 'var(--warning)', values: data.series.map((p) => p.ended) },
-            { key: 'paid', label: 'New paying', tone: 'var(--success-green)', values: data.series.map((p) => p.paid) },
-          ]}
-        />
-      </Panel>
-
-      <div className={h.grid2}>
-        <Panel title="From signup to paid" note={`Everyone who signed up in the ${periodText}, followed to today. The dashed step is where most are lost.`}>
-          <StepFunnel tone="var(--color-brand)" steps={data.funnel} />
+      {!isToday && (
+        <Panel title="Trials and payments, day by day" note="Tap a name to hide its line. Hover a day for its numbers.">
+          <TrendChart
+            days={data.series.map((p) => p.day)}
+            series={[
+              { key: 'trials', label: 'Trials started', tone: 'var(--brand-purple)', values: data.series.map((p) => p.trials) },
+              { key: 'ended', label: 'Trials ended', tone: 'var(--warning)', values: data.series.map((p) => p.ended) },
+              { key: 'paid', label: 'New paying', tone: 'var(--success-green)', values: data.series.map((p) => p.paid) },
+            ]}
+          />
         </Panel>
-        <Panel title="Where those signups are now" note={stopAtPaywall > 0 ? `${compact(stopAtPaywall)} reached the paywall and stopped there.` : undefined}>
-          <StageBar parts={data.stages.map((s) => ({ label: STAGE[s.stage].label, hint: STAGE[s.stage].hint, tone: STAGE[s.stage].tone, value: s.count }))} />
-        </Panel>
-      </div>
-
-      {/* The paywall itself. */}
-      {pw && pw.funnel && (
-        <div className={h.grid2}>
-          <Panel
-            title="The paywall"
-            note={`${plural(pw.totals.saw, 'paywall visit')} in the ${periodText}; ${pw.totals.winPct}% started a trial or paid.`}
-            action={<MoreLink href="/admin/pro">Paywall detail</MoreLink>}
-          >
-            <StepFunnel
-              tone="var(--error-red)"
-              steps={pw.funnel.filter((s) => s.key !== 'plansSeen' && s.key !== 'timelineSeen').map((s) => ({ key: s.key, label: s.label, count: s.count }))}
-            />
-            <div className={g.facts}>
-              {pw.plans.map((p) => (
-                <span key={p.plan} className={g.fact}>
-                  {p.plan === 'YEARLY' ? 'Yearly' : 'Monthly'}: <strong>{p.tapped}</strong> tapped · <strong>{p.won}</strong> started
-                </span>
-              ))}
-              <span className={g.fact}>
-                Mobile Money opened <strong>{pw.totals.mobileMoney}</strong>
-              </span>
-              <span className={g.fact}>
-                Closed it <strong>{pw.totals.closed}</strong>
-              </span>
-            </div>
-          </Panel>
-          <Panel title="Why they don’t start" note="What people told the paywall when they left, and the card problems it saw.">
-            {pw.surveys.length === 0 && pw.errors.length === 0 ? (
-              <p className={h.empty}>No answers or card problems yet.</p>
-            ) : (
-              <>
-                <Donut
-                  centre={compact(pw.surveys.reduce((a, s) => a + s.count, 0))}
-                  centreLabel="answers"
-                  parts={pw.surveys.map((s, i) => ({
-                    label: SURVEY[s.reason] ?? s.reason,
-                    value: s.count,
-                    tone: ['var(--error-red)', 'var(--warning)', 'var(--brand-purple)', 'var(--color-brand)', 'var(--text-muted)'][i % 5],
-                  }))}
-                />
-                {pw.errors.length > 0 && (
-                  <div className={g.facts}>
-                    {pw.errors.map((e) => (
-                      <span key={`${e.type}-${e.code}`} className={g.fact}>
-                        Card {e.type === 'CARD_ERROR' ? 'error' : 'declined'}: <strong>{e.code.replace(/_/g, ' ')}</strong> ×{e.count}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </>
-            )}
-          </Panel>
-        </div>
       )}
 
       {data.byCountry && (
         <Panel
           title="By country"
-          note={`Onboarding by where visitors were in the ${periodText}; signups to paid by the country each account was made from. Tier is the price that country sees.`}
+          note={`Onboarding by where visitors were ${inPeriod}; signups to paid by the country each account was made from. Tier is the price that country sees.`}
           flush
         >
           {data.byCountry.length === 0 ? (

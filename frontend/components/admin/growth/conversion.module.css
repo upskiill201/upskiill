@@ -1,0 +1,483 @@
+/* Teyro HQ: the conversion block (Overview and Onboarding). Tokens only. */
+
+.stack {
+  display: grid;
+  gap: 20px;
+}
+
+/* ── The three rates ───────────────────────────────────────────────── */
+
+.rates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rate {
+  --tone: var(--color-brand);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px 20px 20px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 22px;
+  background: var(--bg-card);
+}
+
+.rateTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--tone);
+}
+
+.rateRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.rateValue {
+  font-size: clamp(38px, 4.6vw, 54px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.rateWords {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.rateWords strong {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+.meter {
+  position: relative;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 16%, var(--bg-card));
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: 999px;
+  background: var(--tone);
+}
+
+.goal {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 2px var(--bg-card);
+}
+
+.rateFoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ── The funnel: columns on a computer, rows on a phone ────────────── */
+
+.funnel {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  border-radius: 12px;
+}
+
+.step:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+.stepCount {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.stepCount span {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.column {
+  position: relative;
+  height: 180px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-brand) 7%, var(--bg-card));
+  overflow: hidden;
+}
+
+/* Those who left right here: between this bar and the one before it. */
+.gone,
+.here {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.gone {
+  height: var(--before);
+  background: color-mix(in srgb, var(--color-brand) 22%, var(--bg-card));
+}
+
+.worst .gone {
+  background: color-mix(in srgb, var(--error-red) 32%, var(--bg-card));
+}
+
+.here {
+  height: var(--now);
+  border-top: 2px solid var(--bg-card);
+  border-radius: 6px 6px 0 0;
+  background: var(--color-brand);
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.stepLabel {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.lost {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.worst .lost {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--error-red) 13%, var(--bg-card));
+  color: color-mix(in srgb, var(--error-red) 70%, var(--color-ink));
+  font-weight: 800;
+}
+
+.tip {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  width: 190px;
+  transform: translateX(-50%);
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tip strong {
+  display: block;
+  color: var(--color-ink);
+}
+
+.step:hover .tip,
+.step:focus-visible .tip {
+  opacity: 1;
+}
+
+.step:first-child .tip {
+  left: 0;
+  transform: none;
+}
+
+.step:last-child .tip {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.headline {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.headline strong {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+/* ── New against old ───────────────────────────────────────────────── */
+
+.compare {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) 150px;
+  align-items: center;
+  gap: 10px 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.pair:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.pairName {
+  display: flex;
+  flex-direction: column;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.pairName span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.bars {
+  display: grid;
+  gap: 5px;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 118px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.bar strong {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+.barTrack {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--bg-section);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--tone);
+}
+
+.verdict {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 14%, var(--bg-card));
+  color: color-mix(in srgb, var(--tone) 55%, var(--color-ink));
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--bg-section);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.waiting svg {
+  flex-shrink: 0;
+  color: var(--color-brand);
+}
+
+/* ── Who converts ──────────────────────────────────────────────────── */
+
+.cellRate {
+  display: grid;
+  grid-template-columns: 1fr 46px;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.cellTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 14%, var(--bg-card));
+}
+
+.cellFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tone);
+}
+
+.few td {
+  color: var(--text-secondary);
+}
+
+.few .cellFill {
+  opacity: 0.45;
+}
+
+/* ── Numbers behind a chart ────────────────────────────────────────── */
+
+.table summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-brand);
+}
+
+.tableScroll {
+  max-height: 320px;
+  margin-top: 10px;
+  overflow: auto;
+}
+
+@media (max-width: 1000px) {
+  .rates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .funnel {
+    grid-auto-flow: row;
+    gap: 14px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+  }
+
+  .stepText {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    grid-row: 1;
+  }
+
+  .stepCount {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 16px;
+  }
+
+  .column {
+    grid-column: 1 / -1;
+    height: 18px;
+  }
+
+  .gone,
+  .here {
+    top: 0;
+    right: auto;
+    height: 100%;
+  }
+
+  .gone {
+    width: var(--before);
+  }
+
+  .here {
+    width: var(--now);
+    border-top: none;
+    border-right: 2px solid var(--bg-card);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .tip {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bar {
+    grid-template-columns: 32px minmax(0, 1fr) 104px;
+  }
+}

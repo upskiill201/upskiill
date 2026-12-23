@@ -3,6 +3,8 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PRO_FOUNDING_OFFER } from '../pro/pro.config';
 import { toRange, type InsightRange, type Stat } from './admin-insights.service';
+import { buildConversion, daysBefore, type ConversionRow } from './admin-conversion';
+import { internalEmails } from './internal-emails';
 
 /**
  * Growth pages also offer "today" (founder, 2026-12-04): from midnight in the
@@ -200,6 +202,82 @@ export class AdminGrowthService {
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'RESUME') AS resumed,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'PAYWALL' AND "answerValue" = 'pro') AS went_pro
       FROM ev`).then((r) => r[0]);
+  }
+
+  /**
+   * Everyone who opened onboarding, followed to the trial and the money: the
+   * one report behind the Overview and the top of the Onboarding page.
+   *
+   * Left out, because they were never there to be converted: the team, and
+   * anyone whose account is older than their visit (a learner logging in on a
+   * new phone). Trials are real subscriptions, not what the page reported.
+   */
+  conversion(range: GrowthRange, tzOffsetMin = 0) {
+    return this.cached(`conversion:${range}:${tzOffsetMin}`, async () => {
+      const w = windowOf(range, tzOffsetMin);
+      const [latest] = await this.q<{ version: string; at: Date }>(Prisma.sql`
+        SELECT "answerValue" AS version, MIN("createdAt") AS at FROM onboarding_events
+        WHERE type = 'VIEW' AND "answerKey" = 'flow' AND "answerValue" IS NOT NULL
+        GROUP BY 1 ORDER BY 2 DESC LIMIT 1`);
+      const release = latest ? { version: latest.version, at: new Date(latest.at) } : null;
+      // Six extra days so the first point of the weekly line has a full week.
+      let since = w.prevFrom.getTime() - 6 * DAY;
+      if (release) since = Math.min(since, release.at.getTime() - daysBefore(release.at, w.to) * DAY);
+
+      const found = await this.q<ConversionRow & { existing: boolean; team: boolean }>(Prisma.sql`
+        WITH d AS (
+          SELECT "anonymousId" AS a, MIN("createdAt") AS started,
+            (ARRAY_AGG("userId" ORDER BY "createdAt" DESC) FILTER (WHERE "userId" IS NOT NULL))[1] AS user_id,
+            MIN("createdAt") FILTER (WHERE type = 'VIEW' AND step = 'name') AS picked,
+            MIN("createdAt") FILTER (WHERE type = 'VIEW' AND step = 'save') AS reached_signup,
+            MIN("createdAt") FILTER (WHERE type = 'SIGNUP') AS signed,
+            MIN("createdAt") FILTER (WHERE type = 'VIEW' AND step = 'paywall') AS paywall,
+            MIN("answerValue") FILTER (WHERE type = 'VIEW' AND "answerKey" = 'flow') AS flow,
+            (ARRAY_AGG(device ORDER BY "createdAt") FILTER (WHERE device IS NOT NULL))[1] AS device,
+            (ARRAY_AGG(country ORDER BY "createdAt") FILTER (WHERE country IS NOT NULL))[1] AS country,
+            (ARRAY_AGG(source ORDER BY "createdAt") FILTER (WHERE source IS NOT NULL))[1] AS source,
+            (ARRAY_AGG("answerValue" ORDER BY "createdAt" DESC) FILTER (WHERE type = 'ANSWER' AND "answerKey" = 'goal'))[1] AS goal,
+            (ARRAY_AGG("answerValue" ORDER BY "createdAt" DESC) FILTER (WHERE type = 'ANSWER' AND "answerKey" = 'courseId'))[1] AS course,
+            BOOL_OR(type = 'ANSWER' AND "answerKey" = 'login') AS login
+          FROM onboarding_events WHERE ${IN_ONBOARDING}
+          GROUP BY 1 HAVING MIN("createdAt") >= ${new Date(since)} AND MIN("createdAt") < ${w.to}
+        )
+        SELECT d.a, d.user_id, d.started, d.picked, d.reached_signup, d.signed, d.paywall, d.flow, d.device, d.country,
+          d.source, d.goal, d.course, pe.tapped, pe.typed, pe.card, ps.trial, COALESCE(ps.paid, false) AS paid,
+          (COALESCE(u."createdAt" < d.started - interval '15 minutes', false) OR (d.login AND d.signed IS NULL)) AS existing,
+          COALESCE(u.role <> 'STUDENT' OR u."hasCreatorAccess" OR lower(u.email) = ANY(${internalEmails()}::text[]), false) AS team
+        FROM d
+        LEFT JOIN "User" u ON u.id = d.user_id
+        LEFT JOIN LATERAL (
+          SELECT
+            MIN(p."createdAt") FILTER (WHERE p.type IN ('CTA_TAP', 'SHEET_OPEN', 'MOBILE_MONEY_OPEN')) AS tapped,
+            MIN(p."createdAt") FILTER (WHERE p.type = 'CARD_STARTED') AS typed,
+            MIN(p."createdAt") FILTER (WHERE p.type = 'PAYMENT_SUBMIT') AS card
+          FROM paywall_events p WHERE p."userId" = d.user_id AND p."createdAt" >= d.started
+        ) pe ON true
+        LEFT JOIN LATERAL (
+          SELECT MIN(s."createdAt") AS trial, BOOL_OR(s."hasPaid") AS paid
+          FROM pro_subscriptions s WHERE s."userId" = d.user_id AND s.status <> 'INCOMPLETE'
+        ) ps ON true`);
+
+      const people = found.filter((r) => !r.team && !r.existing);
+      const inWindow = (r: ConversionRow) => r.started >= w.from && r.started < w.to;
+      const report = buildConversion(people, w, tzOffsetMin, release);
+
+      const courseIds = report.segments.course.map((s) => s.key).filter(Boolean);
+      const titles = courseIds.length
+        ? await this.q<{ id: string; title: string }>(Prisma.sql`SELECT id, title FROM "Course" WHERE id IN (${Prisma.join(courseIds)})`)
+        : [];
+      return {
+        range,
+        ...report,
+        courseTitles: Object.fromEntries(titles.map((t) => [t.id, t.title])),
+        leftOut: {
+          existing: found.filter((r) => inWindow(r) && r.existing && !r.team).length,
+          team: found.filter((r) => inWindow(r) && r.team).length,
+        },
+      };
+    });
   }
 
   onboarding(range: GrowthRange, tzOffsetMin = 0) {

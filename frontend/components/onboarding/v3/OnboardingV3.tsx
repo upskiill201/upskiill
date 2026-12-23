@@ -236,7 +236,10 @@ export default function OnboardingV3() {
   // Analytics: one VIEW per screen.
   useEffect(() => {
     if (!state) return;
-    trackOnboarding(state.anonymousId, step, 'VIEW', { stepIndex: STEP_INDEX[step] });
+    trackOnboarding(state.anonymousId, step, 'VIEW', {
+      stepIndex: STEP_INDEX[step],
+      ...(state.flow ? { answerKey: 'flow', answerValue: state.flow } : {}),
+    });
     viewedAt.current = Date.now();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, state?.anonymousId]);

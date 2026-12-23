@@ -57,7 +57,7 @@ function describe(e: Journey['events'][number]): string {
     case 'SIGNUP':
       return `Saved progress${e.answerValue ? ` with ${answerLabel(e.answerValue)}` : ''}`;
     case 'PAYWALL':
-      return e.answerValue === 'pro' ? 'Started Pro' : 'Stayed on the free plan';
+      return e.answerValue === 'pro' ? 'Started the trial or Pro' : e.answerValue === 'ambassador' ? 'Chose the ambassador path' : 'Left the paywall without starting';
     case 'COMPLETE':
       return 'Finished onboarding';
     default:

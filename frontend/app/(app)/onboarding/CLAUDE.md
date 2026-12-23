@@ -253,3 +253,7 @@ INSTALL, PUSH, COMPLETE.
 - In the browser: run the whole flow signed out on a 375×812 viewport with a
   throwaway `@example.com` signup, then check the DB for the enrolment,
   lesson 1, the chest and the linked events.
+
+## Measuring a change (Teyro HQ)
+
+Every screen view carries `FLOW_VERSION` (`lib/onboarding/v3/flow.ts`). HQ's "New onboarding against the old one" compares the newest version with the 14 to 60 days before it. Change the value only when shipping a change worth measuring on its own: the comparison restarts from that day. The arithmetic is `backend/src/admin/admin-conversion.ts` (one row per person, tested); the Overview and the Onboarding page both read `GET /admin/insights/conversion`.

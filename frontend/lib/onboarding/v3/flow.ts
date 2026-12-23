@@ -31,6 +31,13 @@
  */
 export const TASTE_BEFORE_PAYWALL: boolean = false;
 
+/**
+ * Which onboarding someone opened, sent with every screen view so Teyro HQ can
+ * set the new one against the one before it. Change it only with a change big
+ * enough to measure: HQ then starts a fresh comparison from that day.
+ */
+export const FLOW_VERSION = '2026-12-trial-first';
+
 export type StepId =
   | 'splash'
   | 'welcome'

@@ -4,7 +4,7 @@
  * waiting."), with the lesson they finished and the rewards waiting for them.
  */
 
-import { STEP_DEF, STEP_INDEX, flowFor, nextOf, type AnswersV3, type StepId } from './flow';
+import { FLOW_VERSION, STEP_DEF, STEP_INDEX, flowFor, nextOf, type AnswersV3, type StepId } from './flow';
 import { readCampaign, storedVisitorId } from '@/lib/acquisition/campaign';
 
 export const V3_STORAGE_KEY = 'teyro_onboarding_v3';
@@ -23,6 +23,8 @@ export interface OnboardingV3State {
   answers: AnswersV3;
   anonymousId: string;
   startedAt: string;
+  /** The onboarding version they opened it on (FLOW_VERSION); missing on older saves. */
+  flow?: string;
   lastSeen: string;
   rewards: PendingRewards | null;
   signedUp: boolean;
@@ -52,6 +54,7 @@ function fresh(): OnboardingV3State {
     answers: { anonymousId },
     anonymousId,
     startedAt: now,
+    flow: FLOW_VERSION,
     lastSeen: now,
     rewards: null,
     signedUp: false,
