@@ -27,7 +27,6 @@ Duolingo's order (founder, 2026-10-23: "follow Duolingo closely, make it ours, b
 | ~~`splash`, `intro`, `projection`, `install`~~ | **Retired 2026-12-23** (founder: "this is a web app"; and never show when a course ends or how long it takes, it scares people off). Still in `STEPS` so stored step numbers never move. Install + reminders are asked in the app (`lib/push/askPolicy.ts`) | |
 | `learn` | **"I want to learn…"**: every catalog course grouped under topic headers, the cover as its "flag"; a tap answers and moves on | Duolingo's first question |
 | `name` | What should I call you? | Used on every later screen |
-| `source` | How did you hear about Teyro (brand tiles) | Attribution (+ playbook lift) |
 | `goal` | "Why are you learning {topic}?" (8 goals, `lib/onboarding/goals.ts`) | Drives the paywall headline |
 | `experience` | "How much {topic} do you know?" (seed / sprout / tree) | Picks which path card is recommended |
 | `daily` | Casual / Regular / Serious / Intense with minutes, "Recommended" on 10 | Duolingo's daily goal |
@@ -40,7 +39,8 @@ Duolingo's order (founder, 2026-10-23: "follow Duolingo closely, make it ours, b
 | `chest` | "A gift for coming this far": two taps open it (each tap feeds the .riv several of its 5 clicks); +20 Coins, +1 freeze via a `GIFT` claim, held until saved. Rive wasm + .riv are prefetched when the course is picked | Variable reward |
 | `save` | What's waiting, then Google, or email → password → code, one field per screen | Loss aversion |
 | `plan` | "Building {name}'s plan" naming their answers | Name the goal right before the paywall |
-| `paywall` | `ProPaywall moment="ONBOARDING"`: two short screens (what you get, then how the free days work + plan). Prices and the card form are fetched ahead (`lib/pro/warm.ts`) | Paywall moment 1. Pro goes straight to `enter` |
+| `paywall` | `ProPaywall moment="ONBOARDING"`: two short screens (what you get, then how the free days work + plan). Prices and the card form are fetched ahead (`lib/pro/warm.ts`) | Paywall moment 1. The server marks onboarding complete right here |
+| `character` → `class` → `source` | Pick a character, meet your class, "How did you hear about Teyro?" (skippable) | **After the paywall since 2026-12-23** (founder): nothing that isn't needed for the plan sits before it. Order in `AFTER_PAYWALL`; stored step numbers are unchanged |
 | `result` | Free: "Chapter {n} of {course} is yours, two lessons a day" | End on a high |
 | `enter` | Marks the server session complete; opens lesson 1 at card 2 (taste) or the course home (placement) | |
 

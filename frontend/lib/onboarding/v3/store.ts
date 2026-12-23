@@ -4,7 +4,7 @@
  * waiting."), with the lesson they finished and the rewards waiting for them.
  */
 
-import { STEP_INDEX, flowFor, nextOf, type AnswersV3, type StepId } from './flow';
+import { STEP_DEF, STEP_INDEX, flowFor, nextOf, type AnswersV3, type StepId } from './flow';
 import { readCampaign, storedVisitorId } from '@/lib/acquisition/campaign';
 
 export const V3_STORAGE_KEY = 'teyro_onboarding_v3';
@@ -26,6 +26,8 @@ export interface OnboardingV3State {
   lastSeen: string;
   rewards: PendingRewards | null;
   signedUp: boolean;
+  /** Past the paywall (trial, Pro, or no trial possible): the last screens may show. */
+  pastPaywall?: boolean;
   completedAt: string | null;
 }
 
@@ -80,6 +82,9 @@ export function loadV3(): OnboardingV3State {
     // the trial, the install screen…): on to the next one that's still here.
     const path = parsed.answers?.path;
     if (!flowFor(path).some((s) => s.id === parsed.step)) parsed.step = nextOf(parsed.step, path);
+    // Parked on a screen that now comes after the paywall, without having been
+    // through it: back on the way there.
+    if (STEP_DEF[parsed.step].afterPaywall && !parsed.pastPaywall) parsed.step = parsed.signedUp ? 'plan' : 'goal';
     return parsed;
   } catch {
     return fresh();

@@ -34,7 +34,7 @@ export function lineFor(
     case 'name':
       return beat(extra.topic ? `${extra.topic}, great choice! I'll start building your course. What should I call you?` : 'What should I call you?', 'excited');
     case 'source':
-      return beat(name ? `Nice to meet you, ${name}! How did you hear about Teyro?` : 'How did you hear about Teyro?', 'curious');
+      return beat(name ? `Last one, ${name}: how did you hear about Teyro?` : 'Last one: how did you hear about Teyro?', 'curious');
     case 'goal':
       return beat(`Why are you learning ${topic}? I'll shape your course around it.`, 'thinking');
     case 'experience':

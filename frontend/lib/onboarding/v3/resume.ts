@@ -5,8 +5,7 @@
  * trial back to /onboarding. On a device with no saved progress (cleared, or
  * a different device) the flow would otherwise start again from the splash;
  * instead it picks up from the account's own copy of the answers, at the step
- * the account reached (never before "pick your character", never past the
- * paywall).
+ * the account reached (never before the plan, never past the paywall).
  */
 
 import { STEPS, STEP_INDEX, type AnswersV3, type StepId } from './flow';
@@ -27,8 +26,8 @@ export async function resumeFromAccount(local: OnboardingV3State): Promise<Onboa
     // Only a v3 session (it has a goal) that isn't finished.
     if (!s?.exists || s.onboardingComplete || !s.answers?.goal) return null;
     const reached = typeof s.currentStep === 'number' ? s.currentStep : -1;
-    const idx = Math.min(Math.max(reached, STEP_INDEX.character), STEP_INDEX.paywall);
-    const step: StepId = STEPS[idx]?.id ?? 'character';
+    const idx = Math.min(Math.max(reached, STEP_INDEX.plan), STEP_INDEX.paywall);
+    const step: StepId = STEPS[idx]?.id ?? 'plan';
     const anonymousId = s.answers.anonymousId ?? local.anonymousId;
     return {
       ...local,

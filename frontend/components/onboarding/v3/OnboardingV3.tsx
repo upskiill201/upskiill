@@ -41,6 +41,7 @@ import type { Beat } from '@/lib/onboarding/dialogue/types';
 import { fetchCatalog, type CatalogCourse } from '@/lib/onboarding/v3/catalog';
 import {
   STEP_DEF,
+  AFTER_PAYWALL,
   STEP_INDEX,
   TASTE_BEFORE_PAYWALL,
   TIME_OPTIONS,
@@ -266,9 +267,11 @@ export default function OnboardingV3() {
   useEffect(() => {
     if (STEP_INDEX[step] >= STEP_INDEX.commit) warmPaywallCode();
     if (state?.signedUp) warmPlans();
+    // The class they meet right after.
+    if (step === 'paywall') prefetchCohort(mutateSwr);
     // Where they land once the trial starts.
-    if (step === 'paywall' && course && path !== 'placement') router.prefetch(lessonHref(course.id, 0, course.firstLesson.id));
-  }, [step, state?.signedUp, course, path, router]);
+    if (STEP_INDEX[step] >= STEP_INDEX.paywall && course && path !== 'placement') router.prefetch(lessonHref(course.id, 0, course.firstLesson.id));
+  }, [step, state?.signedUp, course, path, router, mutateSwr]);
 
   // The gift for coming this far: a single-use claim, paid into the account
   // at signup. The taste lesson and the placement test bring their own claim;
@@ -329,6 +332,16 @@ export default function OnboardingV3() {
     [update],
   );
 
+  /**
+   * Through the paywall. The server hears it at once, so someone who pays and
+   * closes the tab is never held up by the last screens; `enter` asks again.
+   */
+  const pastPaywall = () => {
+    if (state) void syncServer(true, { ...state, step: 'enter' });
+    update((s) => ({ ...s, pastPaywall: true }));
+    go(AFTER_PAYWALL[0]);
+  };
+
   const startMusic = () => {
     if (musicStarted.current) return;
     musicStarted.current = true;
@@ -381,7 +394,7 @@ export default function OnboardingV3() {
       trackOnboarding(state.anonymousId, step, 'QUIT_PROMPT', { stepIndex: STEP_INDEX[step] });
       return;
     }
-    if (def.postSignup) return;
+    if (def.postSignup || def.afterPaywall) return;
     trackOnboarding(state.anonymousId, step, 'BACK', { stepIndex: STEP_INDEX[step] });
     const prev = prevOf(step, path);
     go(prev, -1);
@@ -622,11 +635,11 @@ export default function OnboardingV3() {
   }
 
   if (step === 'character') {
-    return <CharacterStep direction={direction} name={name} onDone={() => go('class')} />;
+    return <CharacterStep direction={direction} name={name} onDone={() => go(nextOf('character', path))} />;
   }
 
   if (step === 'class') {
-    return <ClassStep direction={direction} courseTitle={course?.title} onDone={() => go('plan')} />;
+    return <ClassStep direction={direction} courseTitle={course?.title} onDone={() => go(nextOf('class', path))} />;
   }
 
   if (step === 'plan') {
@@ -677,8 +690,7 @@ export default function OnboardingV3() {
         onPro={() => {
           trackOnboarding(state.anonymousId, step, 'PAYWALL', { answerKey: 'outcome', answerValue: 'pro' });
           setPro(true);
-          // Paid for: straight to lesson 1, nothing in between.
-          go('enter');
+          pastPaywall();
         }}
         onAmbassador={() => {
           trackOnboarding(state.anonymousId, step, 'PAYWALL', { answerKey: 'outcome', answerValue: 'ambassador' });
@@ -694,7 +706,7 @@ export default function OnboardingV3() {
   }
 
   if (step === 'ambassador') {
-    return <AmbassadorStep direction={direction} name={name} onDone={() => go('enter')} />;
+    return <AmbassadorStep direction={direction} name={name} onDone={pastPaywall} />;
   }
 
   if (step === 'result') {
@@ -709,7 +721,7 @@ export default function OnboardingV3() {
               variant="green"
               onClick={() => {
                 celebrationHaptic('soft');
-                go('enter');
+                pastPaywall();
               }}
             >
               Continue
@@ -887,12 +899,12 @@ export default function OnboardingV3() {
             onLogin={() => router.push('/login?mode=signin&next=%2Fonboarding')}
             onSaved={async (how) => {
               trackOnboarding(state.anonymousId, step, 'SIGNUP', { answerKey: 'method', answerValue: how });
-              const next = { ...state, signedUp: true, step: 'character' as StepId };
+              const next = { ...state, signedUp: true, step: 'plan' as StepId };
               // On to the next screen at once; the account settles behind it.
               // Never navigate after these awaits: they may be further along.
               update((s) => ({ ...s, signedUp: true }));
               celebrationHaptic('win');
-              go('character');
+              go('plan');
               try {
                 // Logged in to an existing account ("Log in" on this step):
                 // signup never ran, so the lesson they just played joins the
@@ -961,7 +973,7 @@ export default function OnboardingV3() {
           <TopBar
             progress={progressFor(step, path)}
             onBack={back}
-            backHidden={busy || def.postSignup}
+            backHidden={busy || def.postSignup || def.afterPaywall}
             muted={isMuted}
             onToggleSound={toggleMute}
           />
@@ -1009,6 +1021,24 @@ export default function OnboardingV3() {
                     update((s) => ({ ...s, answers: { ...s.answers, name: undefined } }));
                     playHaptic('light');
                     go(nextOf('name', path));
+                  }}
+                >
+                  Skip
+                </Btn>
+              )}
+              {step === 'source' && (
+                <Btn
+                  variant="ghost"
+                  onClick={() => {
+                    // They're in: a question for us never holds them up.
+                    trackOnboarding(state.anonymousId, step, 'ANSWER', {
+                      stepIndex: STEP_INDEX[step],
+                      ms: Date.now() - viewedAt.current,
+                      answerKey: 'source',
+                      answerValue: 'skipped',
+                    });
+                    playHaptic('light');
+                    go(nextOf('source', path));
                   }}
                 >
                   Skip

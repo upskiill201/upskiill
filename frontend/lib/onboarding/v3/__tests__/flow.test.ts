@@ -1,10 +1,10 @@
-import { STEP_INDEX, flowFor, losesProgress, nextOf, prevOf, progressFor } from '../flow';
+import { AFTER_PAYWALL, STEP_INDEX, flowFor, losesProgress, nextOf, prevOf, progressFor } from '../flow';
 import { topicOf } from '../lines';
 
 describe('onboarding v3 flow', () => {
   it('starts like Duolingo: "I want to learn…" is the first question', () => {
     const ids = flowFor('start').map((s) => s.id);
-    expect(ids.slice(0, 5)).toEqual(['welcome', 'learn', 'name', 'source', 'goal']);
+    expect(ids.slice(0, 5)).toEqual(['welcome', 'learn', 'name', 'goal', 'experience']);
   });
 
   it('lets the experience answer pick the path: no separate "new or know some?" screen', () => {
@@ -35,6 +35,22 @@ describe('onboarding v3 flow', () => {
     }
     expect(nextOf('splash', undefined)).toBe('welcome');
     expect(nextOf('install', 'start')).toBe('enter');
+  });
+
+  it('asks nothing between signup and the paywall but the plan (2026-12-23)', () => {
+    for (const path of ['start', 'placement'] as const) {
+      const ids = flowFor(path).map((s) => s.id);
+      expect(nextOf('save', path)).toBe('plan');
+      expect(nextOf('plan', path)).toBe('paywall');
+      expect(nextOf('name', path)).toBe('goal');
+      expect(prevOf('goal', path)).toBe('name');
+      expect(ids.slice(-4)).toEqual([...AFTER_PAYWALL, 'enter']);
+      expect(nextOf('character', path)).toBe('class');
+      expect(nextOf('class', path)).toBe('source');
+      expect(nextOf('source', path)).toBe('enter');
+    }
+    expect(STEP_INDEX.source).toBe(5);
+    expect(STEP_INDEX.character).toBe(20);
   });
 
   it('never walks a step from the other path', () => {

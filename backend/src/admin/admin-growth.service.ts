@@ -139,6 +139,20 @@ interface Headline {
   went_pro: bigint;
 }
 
+/**
+ * Screens in the order people meet them. These three moved behind the paywall
+ * on 2026-12-23 but keep their old stored numbers.
+ */
+const AFTER_PAYWALL_SCREENS = ['character', 'class', 'source'];
+function inScreenOrder<T extends { step: string; idx: number | null }>(rows: T[]): T[] {
+  const place = (r: T) => {
+    const i = AFTER_PAYWALL_SCREENS.indexOf(r.step);
+    if (i >= 0) return 25.1 + i / 10; // after 'result' (25), before 'install' and 'enter'
+    return r.idx ?? Number.MAX_SAFE_INTEGER;
+  };
+  return [...rows].sort((a, b) => place(a) - place(b));
+}
+
 @Injectable()
 export class AdminGrowthService {
   private cache = new Map<string, { at: number; value: unknown }>();
@@ -344,7 +358,7 @@ export class AdminGrowthService {
           { key: 'pro', label: 'Started the trial or Pro', count: n(cur.went_pro) },
           { key: 'complete', label: 'Entered the app', count: n(cur.completed) },
         ].map((f) => ({ ...f, pctOfSignups: pct(f.count, started) })),
-        screens: screens.map((s) => {
+        screens: inScreenOrder(screens).map((s) => {
           const reached = n(s.reached);
           const stopped = n(s.stopped);
           return {
@@ -359,7 +373,7 @@ export class AdminGrowthService {
         }),
         quitReasons: quitReasons.map((r) => ({ reason: r.reason, count: n(r.c) })),
         quitSteps: quitSteps.map((r) => ({ step: r.step, count: n(r.c) })),
-        bySource: dim('source', (v) => v ?? 'Left before answering'),
+        bySource: dim('source', (v) => (v === 'skipped' ? 'Skipped' : v) ?? 'Not asked or left first'),
         byGoal: dim('goal', (v) => v ?? 'Left before answering'),
         byCourse: dim('course', (v) => (v ? titleOf.get(v) ?? 'A course no longer live' : 'Left before picking')),
         byDevice: dim('device', (v) => v ?? 'unknown'),
