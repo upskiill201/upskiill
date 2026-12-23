@@ -2,21 +2,32 @@
  * Onboarding v3 — the flow as data (founder, 2026-10-22; Duolingo's order
  * 2026-10-23).
  *
- *   splash → welcome → Tey → "I want to learn…" (every course) → name →
+ *   welcome → "I want to learn…" (every course) → name →
  *   how did you hear → why → how much do you know (this also picks where they
  *   start; the separate "New to it, or know some?" screen was folded into it,
- *   2026-10-27) → daily goal → what you'll get → projection → reminder time →
+ *   2026-10-27) → daily goal → what you'll get → reminder time →
  *   commit →
- *     new:        first-lesson hero → taste of lesson 1 (every Learn card, then
- *                 3 questions; back 2026-12-10) → what you earned
+ *     new:        straight on. Lesson 1 opens right after the trial starts
+ *                 (founder, 2026-12-23; see TASTE_BEFORE_PAYWALL)
  *     know some:  "jump ahead" hero → placement test (ends on where you placed)
  *   → gift chest for coming this far → save your progress (signup) → pick your character →
- *   meet your class (founder, 2026-10-28) → your plan → Pro → result →
- *   install + reminders → the app.
+ *   meet your class (founder, 2026-10-28) → your plan → Pro → the app.
+ *
+ * Retired 2026-12-23 (founder: "this is a web app"): the splash, Tey's extra
+ * hello, the projection (it put an end date on the course) and the install
+ * screen (the app asks after a lesson instead, lib/push/askPolicy.ts).
  *
  * Every question must change a later screen (the playbook's cutting rule).
  * The order is the array; the two lesson paths are branches of it.
  */
+
+/**
+ * Lesson 1 before signup and the paywall. Off since 2026-12-23 (founder): one
+ * in three who started it never reached signup, and those who finished it
+ * started the trial no more often than those who skipped it. The steps stay
+ * in STEPS because accounts and HQ store step numbers.
+ */
+export const TASTE_BEFORE_PAYWALL: boolean = false;
 
 export type StepId =
   | 'splash'
@@ -60,12 +71,14 @@ export interface StepDef {
   answerKey?: keyof AnswersV3;
   /** Only on one of the two lesson paths. */
   branch?: LessonPath;
+  /** No longer shown. Kept so stored step numbers never move. */
+  retired?: true;
 }
 
 export const STEPS: StepDef[] = [
-  { id: 'splash', chrome: false },
+  { id: 'splash', chrome: false, retired: true },
   { id: 'welcome', chrome: false },
-  { id: 'intro', chrome: true },
+  { id: 'intro', chrome: true, retired: true },
   { id: 'learn', chrome: true, answerKey: 'courseId' },
   { id: 'name', chrome: true, answerKey: 'name' },
   { id: 'source', chrome: true, answerKey: 'source' },
@@ -73,7 +86,7 @@ export const STEPS: StepDef[] = [
   { id: 'experience', chrome: true, answerKey: 'experienceLevel' },
   { id: 'daily', chrome: true, answerKey: 'dailyCommitment' },
   { id: 'outcome', chrome: true },
-  { id: 'projection', chrome: true },
+  { id: 'projection', chrome: true, retired: true },
   { id: 'reminder-time', chrome: true, answerKey: 'preferredTime' },
   { id: 'commit', chrome: true, answerKey: 'committed' },
   // The taste of lesson 1, back on 2026-12-10 (founder): people must see
@@ -95,7 +108,7 @@ export const STEPS: StepDef[] = [
   // Only reached from the paywall's last door (earn Pro with friends).
   { id: 'ambassador', chrome: false, postSignup: true },
   { id: 'result', chrome: false, postSignup: true },
-  { id: 'install', chrome: true, postSignup: true },
+  { id: 'install', chrome: true, postSignup: true, retired: true },
   { id: 'enter', chrome: false, postSignup: true },
 ];
 
@@ -111,19 +124,18 @@ export const STEP_DEF: Record<StepId, StepDef> = Object.fromEntries(STEPS.map((s
 /** The steps this learner walks: the shared ones plus their lesson path. */
 export function flowFor(path: LessonPath | undefined): StepDef[] {
   const p = path ?? 'start';
-  return STEPS.filter((s) => !s.branch || s.branch === p);
+  return STEPS.filter((s) => !s.retired && (!s.branch || s.branch === p) && (TASTE_BEFORE_PAYWALL || s.branch !== 'start'));
 }
 
 export function nextOf(step: StepId, path: LessonPath | undefined): StepId {
   const flow = flowFor(path);
-  const i = flow.findIndex((s) => s.id === step);
-  return flow[Math.min(flow.length - 1, i + 1)].id;
+  // By position, so a step that has left the flow still leads forward.
+  return (flow.find((s) => STEP_INDEX[s.id] > STEP_INDEX[step]) ?? flow[flow.length - 1]).id;
 }
 
 export function prevOf(step: StepId, path: LessonPath | undefined): StepId {
   const flow = flowFor(path);
-  const i = flow.findIndex((s) => s.id === step);
-  return flow[Math.max(0, i - 1)].id;
+  return (flow.filter((s) => STEP_INDEX[s.id] < STEP_INDEX[step]).pop() ?? flow[0]).id;
 }
 
 /**

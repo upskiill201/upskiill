@@ -11,6 +11,7 @@ import type { PlacementTest } from '@/lib/path/testOut';
 import { NETWORK_KEYS, type CohortPayload } from '@/lib/network';
 import { fetcher } from '@/lib/swr';
 import type { CatalogCourse } from './catalog';
+import { TASTE_BEFORE_PAYWALL } from './flow';
 
 export type FirstLessonPayload = { lesson: Record<string, unknown> & { id: string } };
 
@@ -82,9 +83,11 @@ function warmLessonImages(payload: FirstLessonPayload) {
  *  - the placement test, for people who say they know some.
  */
 export function prefetchStart(course: Pick<CatalogCourse, 'id' | 'placement'>) {
-  firstLessonOf(course.id)
-    .then(warmLessonImages)
-    .catch(() => undefined);
+  if (TASTE_BEFORE_PAYWALL) {
+    firstLessonOf(course.id)
+      .then(warmLessonImages)
+      .catch(() => undefined);
+  }
   if (course.placement) placementOf(course.id).catch(() => undefined);
 }
 
@@ -114,8 +117,8 @@ export function prefetchChest() {
  * page load; a failed fetch is forgotten so the screen's own fetch retries.
  */
 let cohortWarm = false;
-export function prefetchCohort(mutate: ScopedMutator) {
-  if (cohortWarm || typeof window === 'undefined') return;
+export function prefetchCohort(mutate: ScopedMutator, again = false) {
+  if ((cohortWarm && !again) || typeof window === 'undefined') return;
   cohortWarm = true;
   mutate(NETWORK_KEYS.cohort, fetcher<CohortPayload>(NETWORK_KEYS.cohort), { revalidate: false }).catch(() => {
     cohortWarm = false;

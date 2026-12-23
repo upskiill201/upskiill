@@ -214,7 +214,12 @@ export type PaywallEventType =
   | 'APP_RETURN'
   | 'SCREEN_LEFT'
   | 'CARD_ERROR'
-  | 'MOBILE_MONEY_STEP';
+  | 'MOBILE_MONEY_STEP'
+  // 2026-12-23: the two-screen paywall and what happens on the card form.
+  | 'VALUE_CONTINUE'
+  | 'SHEET_READY'
+  | 'CARD_STARTED'
+  | 'RECOVERY_REASON';
 
 export interface PaywallNext {
   type: 'EXIT_SURVEY' | 'LEAVE' | 'RECOVERY';

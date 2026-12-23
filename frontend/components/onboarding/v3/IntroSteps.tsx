@@ -1,6 +1,6 @@
 'use client';
 
-/** The first two screens: the splash, and Duolingo's "Get started / I have an account". */
+/** The first screen: Duolingo's "Get started / I have an account". */
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
@@ -8,33 +8,8 @@ import { useEffect, useState } from 'react';
 import { playOnboardingCue } from '@/lib/audio/onboardingAudio';
 import { playHaptic } from '@/lib/haptics';
 import { Art, type ArtName } from '@/components/art/Art';
-import { TeyMark } from '@/components/brand/TeyMark';
 import { Btn, kitCss as css } from '@/components/kit/Kit';
 import { readCampaign } from '@/lib/acquisition/campaign';
-
-export function SplashStep({ onDone }: { onDone: () => void }) {
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    const t = window.setTimeout(onDone, reduce ? 300 : 700);
-    return () => window.clearTimeout(t);
-  }, [onDone, reduce]);
-  return (
-    <button
-      type="button"
-      onClick={onDone}
-      aria-label="Start"
-      className="fixed inset-0 flex flex-col items-center justify-center bg-[var(--color-brand)]"
-    >
-      <motion.div
-        initial={reduce ? false : { scale: 0.4, y: 40, opacity: 0 }}
-        animate={{ scale: [0.4, 1.12, 1], y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, times: [0, 0.6, 1], ease: 'easeOut' }}
-      >
-        <TeyMark size={132} priority className="rounded-[28px]" />
-      </motion.div>
-    </button>
-  );
-}
 
 /** The skills floating around Tey: where each sits, its size and its bob. */
 const ORBIT: { art: ArtName; x: number; y: number; size: number; delay: number }[] = [

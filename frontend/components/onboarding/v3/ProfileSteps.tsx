@@ -13,7 +13,7 @@
  *               your first connections before your first full lesson.
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { memo, useCallback, useEffect, useState } from 'react';
 import useSWR, { useSWRConfig } from 'swr';
 import { motion, useReducedMotion } from 'framer-motion';
 import Avatar from '@/components/ui/Avatar';
@@ -32,6 +32,30 @@ import { playOnboardingCue } from '@/lib/audio/onboardingAudio';
 import { celebrationHaptic, playHaptic } from '@/lib/haptics';
 import styles from './ProfileSteps.module.css';
 
+/** The first sound can take a moment to start; never let it hold up what they see. */
+const afterPaint = (fn: () => void) => requestAnimationFrame(() => window.setTimeout(fn, 0));
+
+/** A face that never redraws unless it's a different face: a tap stays instant on slow phones. */
+const Face = memo(Avatar);
+
+/** One character. Memoised: a tap redraws the two tiles that change, not all of them. */
+const CharacterTile = memo(function CharacterTile(props: { persona: Persona; on: boolean; onPick: (p: Persona) => void }) {
+  const { persona: p, on } = props;
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={on}
+      className={`${styles.tile} ${on ? styles.tileOn : ''}`}
+      onClick={() => props.onPick(p)}
+    >
+      <Face src={builtAvatarUrl(p.config)} px={64} name={p.name} />
+      <span className={styles.tileName}>{p.name}</span>
+      <span className={styles.tileVibe}>{p.vibe}</span>
+    </button>
+  );
+});
+
 // ── Pick your character ──────────────────────────────────────────────────
 
 export function CharacterStep(props: { direction: 1 | -1; name?: string; onDone: () => void }) {
@@ -39,8 +63,6 @@ export function CharacterStep(props: { direction: 1 | -1; name?: string; onDone:
   const save = useSaveAvatar();
   const reduce = useReducedMotion();
   const [picked, setPicked] = useState<Persona | null>(null);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [photoSheet, setPhotoSheet] = useState(false);
   const hasPhoto = isPhoto(avatarUrl);
   const { mutate } = useSWRConfig();
@@ -48,18 +70,24 @@ export function CharacterStep(props: { direction: 1 | -1; name?: string; onDone:
   // Warm the next screen's class list while they pick, so it opens full.
   useEffect(() => prefetchCohort(mutate), [mutate]);
 
-  const confirm = async () => {
-    if (!picked) return props.onDone();
-    setSaving(true);
-    setError(null);
-    try {
-      await save(builtAvatarUrl(picked.config));
+  // The highlight first, then the sound.
+  const pick = useCallback((p: Persona) => {
+    setPicked(p);
+    playHaptic('selection');
+    afterPaint(() => playOnboardingCue('optionSelect'));
+  }, []);
+
+  // Straight on: the pick saves behind the next screen, with one more try if
+  // it fails (they can always change it from their profile).
+  const confirm = () => {
+    if (picked) {
+      const url = builtAvatarUrl(picked.config);
       celebrationHaptic('soft');
-      props.onDone();
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "That didn't save. Try again.");
-      setSaving(false);
+      save(url)
+        .catch(() => save(url))
+        .catch(() => undefined);
     }
+    props.onDone();
   };
 
   return (
@@ -68,8 +96,8 @@ export function CharacterStep(props: { direction: 1 | -1; name?: string; onDone:
       direction={props.direction}
       footer={
         <Footer>
-          <Btn variant="green" disabled={saving || (!picked && !hasPhoto)} onClick={() => void confirm()}>
-            {saving ? 'Saving…' : picked ? `I'm ${picked.name}` : hasPhoto ? 'Continue' : 'Pick one to continue'}
+          <Btn variant="green" disabled={!picked && !hasPhoto} onClick={confirm}>
+            {picked ? `I'm ${picked.name}` : hasPhoto ? 'Continue' : 'Pick one to continue'}
           </Btn>
         </Footer>
       }
@@ -110,33 +138,14 @@ export function CharacterStep(props: { direction: 1 | -1; name?: string; onDone:
         </motion.div>
 
         <div className={styles.grid} role="radiogroup" aria-label="Characters">
-          {PERSONAS.map((p) => {
-            const on = picked?.id === p.id;
-            return (
-              <button
-                key={p.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                className={`${styles.tile} ${on ? styles.tileOn : ''}`}
-                onClick={() => {
-                  playOnboardingCue('optionSelect');
-                  playHaptic('selection');
-                  setPicked(p);
-                }}
-              >
-                <Avatar src={builtAvatarUrl(p.config)} px={64} name={p.name} />
-                <span className={styles.tileName}>{p.name}</span>
-                <span className={styles.tileVibe}>{p.vibe}</span>
-              </button>
-            );
-          })}
+          {PERSONAS.map((p) => (
+            <CharacterTile key={p.id} persona={p} on={picked?.id === p.id} onPick={pick} />
+          ))}
         </div>
 
         <button type="button" className={styles.photoLink} onClick={() => setPhotoSheet(true)}>
           <Glyph name="camera" size={16} strokeWidth={2.5} /> {hasPhoto ? 'Change your photo' : 'Or add a real photo'}
         </button>
-        {error && <p className={styles.error} role="alert">{error}</p>}
       </div>
       <AvatarSheet open={photoSheet} onClose={() => setPhotoSheet(false)} />
     </Screen>
@@ -159,9 +168,9 @@ export function ClassStep(props: { direction: 1 | -1; courseTitle?: string; onDo
   // Optimistic: the tap answers at once (cue, haptic, "Sent"); the request
   // runs behind it and only a failure flips the row to "Try again".
   const add = (id: string) => {
-    playOnboardingCue('reactionPositive');
-    celebrationHaptic('soft');
     setSent((s) => ({ ...s, [id]: 'sent' }));
+    celebrationHaptic('soft');
+    afterPaint(() => playOnboardingCue('reactionPositive'));
     // They picked their face a screen ago: no "add a photo?" ask here.
     requestBuddy(id, undefined, { askPhoto: false }).catch(() => {
       playHaptic('error');
@@ -223,7 +232,7 @@ export function ClassStep(props: { direction: 1 | -1; courseTitle?: string; onDo
               const st = sent[m.id];
               return (
                 <li key={m.id} className={styles.classRow}>
-                  <Avatar src={m.avatar} seed={m.id} name={m.name} px={48} />
+                  <Face src={m.avatar} seed={m.id} name={m.name} px={48} />
                   <span className={styles.classText}>
                     <strong>{m.name}</strong>
                     <span>{m.learning ? `Learning ${m.learning}` : 'Just joined'}</span>

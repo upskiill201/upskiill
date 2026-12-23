@@ -169,7 +169,7 @@ export class AdminGrowthService {
       WITH ${cohort(from, to)}
       SELECT
         (SELECT COUNT(*) FROM cohort) AS started,
-        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step = 'intro') AS got_started,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step IN ('intro', 'learn', 'name')) AS got_started,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step = 'name') AS picked,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'ANSWER' AND step = 'commit') AS committed,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step = 'chest') AS gift,
@@ -324,16 +324,20 @@ export class AdminGrowthService {
           completionPct: pct(n(cur.completed), started),
           lessonFinishPct: pct(n(cur.lesson_done), n(cur.lesson_started)),
         },
-        // The flow since 2026-12-10 (taste lesson back: every Learn card + 3
-        // questions, which starts the streak). Each bar is "got at least this
-        // far"; people who took the placement test skip the two lesson bars.
+        // The flow since 2026-12-23: lesson 1 opens after the trial starts, so
+        // its two bars only show for days when people still met it here. Each
+        // bar is "got at least this far".
         funnel: [
           { key: 'started', label: 'Opened onboarding', count: started },
           { key: 'getStarted', label: 'Tapped Get started', count: n(cur.got_started) },
           { key: 'picked', label: 'Picked a course', count: n(cur.picked) },
           { key: 'committed', label: 'Made the promise', count: n(cur.committed) },
-          { key: 'lessonStarted', label: 'Started lesson 1', count: n(cur.taste_started) },
-          { key: 'lessonDone', label: 'Finished it (streak started)', count: n(cur.taste_done) },
+          ...(n(cur.taste_started) > 0
+            ? [
+                { key: 'lessonStarted', label: 'Started lesson 1 (old flow)', count: n(cur.taste_started) },
+                { key: 'lessonDone', label: 'Finished it (old flow)', count: n(cur.taste_done) },
+              ]
+            : []),
           { key: 'gift', label: 'Reached the gift', count: n(cur.gift) },
           { key: 'signup', label: 'Signed up', count: n(cur.signed_up) },
           { key: 'paywall', label: 'Saw the paywall', count: sawPaywall },
@@ -995,8 +999,9 @@ export class AdminGrowthService {
         SELECT * FROM paywall_events WHERE "createdAt" >= ${since} AND "createdAt" < ${now} ${momentSql}
       )`;
 
-      const [funnelRows, planRows, depthRows, timeRows, leftRows, surveyRows, errorRows, momoRows, seriesRows] =
+      const [funnelRows, planRows, depthRows, timeRows, leftRows, surveyRows, errorRows, momoRows, seriesRows, stopRows] =
         await Promise.all([
+
           this.q<Record<string, bigint>>(Prisma.sql`
             WITH ${ev}
             SELECT
@@ -1006,6 +1011,8 @@ export class AdminGrowthService {
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PLAN_SELECT') AS switched,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type IN ('CTA_TAP', 'SHEET_OPEN')) AS tapped,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'SHEET_OPEN') AS sheet,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'SHEET_READY') AS form_ready,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'CARD_STARTED') AS typed,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PAYMENT_SUBMIT') AS submitted,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'MOBILE_MONEY_OPEN') AS momo,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PAYMENT_SUCCEEDED') AS won,
@@ -1057,6 +1064,10 @@ export class AdminGrowthService {
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'VIEW') AS views,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PAYMENT_SUCCEEDED') AS won
             FROM ev GROUP BY 1`),
+          this.q<{ reason: string | null; c: bigint }>(Prisma.sql`
+            WITH ${ev}
+            SELECT meta->>'reason' AS reason, COUNT(DISTINCT "sessionId") AS c FROM ev
+            WHERE type = 'RECOVERY_REASON' GROUP BY 1 ORDER BY 2 DESC`),
         ]);
 
       const f = funnelRows[0] ?? {};
@@ -1072,10 +1083,12 @@ export class AdminGrowthService {
         hourly: w.hourly,
         funnel: [
           step('saw', 'Saw the paywall', saw),
-          step('plansSeen', 'Scrolled to the plans', n(f.plans_seen)),
+          step('plansSeen', 'Saw the plans', n(f.plans_seen)),
           step('timelineSeen', 'Saw how the trial works', n(f.timeline_seen)),
           step('tapped', 'Tapped Start my free trial', n(f.tapped)),
           step('sheet', 'Card form opened', n(f.sheet)),
+          step('formReady', 'Card form finished loading', n(f.form_ready)),
+          step('typed', 'Started typing a card', n(f.typed)),
           step('submitted', 'Sent their card', n(f.submitted)),
           step('won', 'Started the trial or paid', n(f.won)),
         ],
@@ -1104,6 +1117,7 @@ export class AdminGrowthService {
         })),
         left: leftRows.map((r) => ({ how: r.how ?? 'unknown', count: n(r.c) })),
         surveys: surveyRows.map((r) => ({ reason: r.reason, count: n(r.c) })),
+        stops: stopRows.map((r) => ({ reason: r.reason ?? 'unknown', count: n(r.c) })),
         errors: errorRows.map((r) => ({ type: r.type, code: r.code ?? 'unknown', count: n(r.c) })),
         mobileMoney: momoRows.map((r) => ({ step: r.step ?? 'unknown', count: n(r.c) })),
         series: keys.map((d) => ({ day: d, views: n(seriesMap.get(d)?.views), won: n(seriesMap.get(d)?.won) })),

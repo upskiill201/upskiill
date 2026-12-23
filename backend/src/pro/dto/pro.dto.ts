@@ -91,6 +91,12 @@ export const PAYWALL_EVENT_TYPES = [
   'SCREEN_LEFT',
   'CARD_ERROR',
   'MOBILE_MONEY_STEP',
+  // 2026-12-23: the two-screen paywall, and what happens on the card form
+  // (did it load, which wallets showed, did they type, what stopped them).
+  'VALUE_CONTINUE',
+  'SHEET_READY',
+  'CARD_STARTED',
+  'RECOVERY_REASON',
 ] as const;
 
 export class PaywallEventDto {

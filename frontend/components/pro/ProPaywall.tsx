@@ -22,6 +22,13 @@
  *      used) keeps the normal, closable paywall: the gate is the trial, never
  *      a forced payment.
  *
+ *   7. Two short screens (founder, 2026-12-23: "our paywall is too long"):
+ *      first what they get, then how the free trial works with the plans and
+ *      the button, each fitting a phone without scrolling. The card form is
+ *      loaded quietly behind them, so it's ready the moment they tap, and
+ *      whoever closes it is asked once what stopped them and gets a straight
+ *      answer.
+ *
  * Everything shown is real: prices and savings come from /pro/plans, the
  * offer countdown from the server's expiry, the trial dates from today.
  */
@@ -58,8 +65,11 @@ import {
   formatPrice,
   headlineFor,
   planLabel,
+  pointsFor,
   type PaywallContext,
+  type StopReason,
 } from '@/lib/pro/copy';
+import { forgetPlans, peekPlans } from '@/lib/pro/warm';
 import { useLocalPricing } from '@/lib/localPrice';
 import { MOMO_COUNTRIES } from '@/lib/mesomb-countries.client';
 import ProMobileMoney from './ProMobileMoney';
@@ -123,6 +133,15 @@ const BENEFIT_ART: Record<string, ArtName> = {
   people: 'friends',
   limits: 'infinity',
 };
+
+/** Asked once someone closes the card form: one tap, then an honest answer. */
+const STOPS: { reason: StopReason; label: string; art: ArtName }[] = [
+  { reason: 'CARD_SURPRISE', label: "I didn't expect to need a card", art: 'card' },
+  { reason: 'CHARGE_WORRY', label: "I'm worried I'll be charged", art: 'bell' },
+  { reason: 'NO_CARD', label: "I don't have a card", art: 'wallet' },
+  { reason: 'TOO_EXPENSIVE', label: "It's too expensive", art: 'coins' },
+  { reason: 'FORM_PROBLEM', label: "The form didn't work", art: 'question' },
+];
 
 const REASONS: { reason: ExitReason; label: string; art: ArtName }[] = [
   { reason: 'TOO_EXPENSIVE', label: "It's too expensive", art: 'wallet' },
@@ -200,13 +219,18 @@ export default function ProPaywall({
     }
   }
   const sessionId = useMemo(() => newId(), []);
-  const [plans, setPlans] = useState<ProPlans | null>(null);
+  const [plans, setPlans] = useState<ProPlans | null>(peekPlans);
   const [loadError, setLoadError] = useState(false);
   const [view, setView] = useState<View>('plans');
   // Onboarding opens on Monthly (founder, 2026-12-13): the smaller number
   // first. Every other moment still opens on the yearly saving.
   const [selected, setSelected] = useState<ProPlan>(moment === 'ONBOARDING' ? 'MONTHLY' : 'YEARLY');
+  // The plans view's two screens: 1 = what you get, 2 = how the trial works + plans.
+  const [step, setStep] = useState<1 | 2>(1);
+  const [stop, setStop] = useState<StopReason | null>(null);
   const [sheet, setSheet] = useState<SheetPlan | null>(null);
+  // A new number gives a fresh card form (after a decline, or for another card).
+  const [formRound, setFormRound] = useState(0);
   const [offer, setOffer] = useState<OfferView | null>(null);
   const [failure, setFailure] = useState<SheetFailure | null>(null);
   const [note, setNote] = useState<{ title: string; body: string; why: PaywallDismissal } | null>(null);
@@ -246,7 +270,8 @@ export default function ProPaywall({
         setPlans(p);
         if (p.offer) setOffer(p.offer);
       })
-      .catch(() => !cancelled && setLoadError(true));
+      // Prices fetched ahead are still on screen: nothing to report.
+      .catch(() => !cancelled && !peekPlans() && setLoadError(true));
     return () => {
       cancelled = true;
     };
@@ -255,7 +280,6 @@ export default function ProPaywall({
   useEffect(() => {
     if (!plans || viewed.current) return;
     viewed.current = true;
-    shownAt.current = Date.now();
     void track('VIEW', { meta: { trialEligible: !!plans.trialEligible, checkoutReady: plans.checkoutReady } });
     playWhoosh('up');
   }, [plans, track]);
@@ -264,15 +288,19 @@ export default function ProPaywall({
   // How far they scroll, whether the plans and the trial timeline were ever
   // on screen, leaving the app and coming back, and how long they stayed.
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  const plansRef = useRef<HTMLDivElement | null>(null);
-  const timelineRef = useRef<HTMLDivElement | null>(null);
+  // State, not refs: the second screen mounts after the first has animated out.
+  const [plansEl, setPlansEl] = useState<HTMLElement | null>(null);
+  const [timelineEl, setTimelineEl] = useState<HTMLElement | null>(null);
   const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
   const maxDepth = useRef(0);
   const depthSent = useRef(new Set<number>());
   const seen = useRef(new Set<string>());
   const hiddenAt = useRef<number | null>(null);
   const live = useRef({ view: 'plans' as string, selected: 'YEARLY' as ProPlan });
-  live.current = { view, selected };
+  live.current = { view: view === 'plans' ? (step === 1 ? 'value' : 'plans') : view, selected };
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -295,8 +323,8 @@ export default function ProPaywall({
   useEffect(() => {
     if (!plans || view !== 'plans' || typeof IntersectionObserver === 'undefined') return;
     const targets: [Element | null, 'PLANS_SEEN' | 'TIMELINE_SEEN'][] = [
-      [plansRef.current, 'PLANS_SEEN'],
-      [timelineRef.current, 'TIMELINE_SEEN'],
+      [plansEl, 'PLANS_SEEN'],
+      [timelineEl, 'TIMELINE_SEEN'],
     ];
     const io = new IntersectionObserver(
       (entries) => {
@@ -315,7 +343,12 @@ export default function ProPaywall({
       io.observe(el);
     }
     return () => io.disconnect();
-  }, [plans, view, track]);
+  }, [plans, view, plansEl, timelineEl, track]);
+
+  // Every screen starts at its top.
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [step, view]);
 
   useEffect(() => {
     if (!plans) return;
@@ -414,17 +447,18 @@ export default function ProPaywall({
         : null;
   const headline = headlineFor(moment, context);
   const benefits = benefitsFor(moment, context);
+  const points = pointsFor(moment, context);
   const value = context.value ?? null;
 
-  const openSheet = useCallback(
-    (plan: ProPlan, opts: { offer?: OfferView | null; trial?: boolean } = {}) => {
+  const buildSheet = useCallback(
+    (plan: ProPlan, opts: { offer?: OfferView | null; trial?: boolean } = {}): SheetPlan | null => {
       const p = plans?.plans.find((x) => x.plan === plan);
-      if (!p) return;
+      if (!p) return null;
       // A live founding price applies to every checkout without being asked for.
       const candidate = opts.offer === undefined ? founding : opts.offer;
       const useOffer = candidate && candidate.plans.includes(plan) ? candidate : null;
       const offerMinor = useOffer?.prices[plan]?.offerMinor;
-      setSheet({
+      return {
         plan,
         trial: opts.trial ?? trialEligible,
         trialDays,
@@ -433,12 +467,26 @@ export default function ProPaywall({
         offerId: useOffer?.id,
         offerPercentOff: useOffer?.percentOff,
         tier: plans?.tier ?? 'T1',
-      });
-      playHaptic('light');
-      void track('SHEET_OPEN', { plan, offerId: useOffer?.id });
+      };
     },
-    [plans, trialEligible, trialDays, track, founding],
+    [plans, trialEligible, trialDays, founding],
   );
+
+  const openSheet = useCallback(
+    (plan: ProPlan, opts: { offer?: OfferView | null; trial?: boolean } = {}) => {
+      const next = buildSheet(plan, opts);
+      if (!next) return;
+      setSheet(next);
+      playHaptic('light');
+      void track('SHEET_OPEN', { plan, offerId: next.offerId });
+    },
+    [buildSheet, track],
+  );
+
+  // The card form, loaded behind the paywall from the start. Before this it
+  // began loading only after the tap: seconds of grey boxes on a phone
+  // connection, and two in three people left the form within ten seconds.
+  const warmSheet = useMemo(() => buildSheet(selected), [buildSheet, selected]);
 
   const close = useCallback(async () => {
     playHaptic('light');
@@ -511,12 +559,13 @@ export default function ProPaywall({
     }
   }
 
-  async function onSheetClosed(attemptId: string | null) {
+  async function onSheetClosed(attemptId: string | null, seenForm: Record<string, unknown>) {
     const plan = sheet?.plan ?? selected;
     setSheet(null);
-    const next = await track('SHEET_CLOSE', { plan, attemptId: attemptId ?? undefined });
+    const next = await track('SHEET_CLOSE', { plan, attemptId: attemptId ?? undefined, meta: seenForm });
     if (next?.type === 'RECOVERY') {
       if (next.offer) setOffer(next.offer);
+      setStop(null);
       setView('recovery');
       void track('RECOVERY_SHOWN', { plan, offerId: next.offer?.id });
     }
@@ -524,6 +573,7 @@ export default function ProPaywall({
 
   function onSucceeded(status: ProStatus, trial: boolean) {
     setSheet(null);
+    forgetPlans();
     setProStatus(status);
     setStartedTrial(trial);
     setView('success');
@@ -538,6 +588,7 @@ export default function ProPaywall({
 
   function onFailed(f: SheetFailure, attemptId: string | null) {
     setSheet(null);
+    setFormRound((r) => r + 1);
     setFailure(f);
     setView('failed');
     playHaptic('error');
@@ -560,6 +611,81 @@ export default function ProPaywall({
             Try again
           </button>
         </div>
+      </Shell>
+    );
+  }
+
+  const goOn = (
+    <button
+      type="button"
+      className={`${styles.cta} ${styles.ctaGreen}`}
+      onClick={() => {
+        playHaptic('light');
+        void track('VALUE_CONTINUE', { meta: { ms: Date.now() - shownAt.current } });
+        setStep(2);
+      }}
+    >
+      Continue
+    </button>
+  );
+  const valueScreen = (
+            <div className={styles.valueView}>
+              <motion.div
+                className={styles.hero}
+                initial={reduce ? false : { scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 16 }}
+              >
+                <Image src={`${TEY}/cheering.webp`} alt="" width={128} height={128} priority className={styles.valueTey} />
+                <span className={styles.proPill}>PRO</span>
+              </motion.div>
+
+              <h1 className={styles.title}>{headline.title}</h1>
+              {value?.outcome ? (
+                <p className={styles.valueOutcome}>{value.outcome}</p>
+              ) : (
+                <p className={styles.subtitle}>{headline.sub}</p>
+              )}
+
+              <ul className={styles.points} aria-label="What you get">
+                {points.map((p, i) => (
+                  <motion.li
+                    key={p.key}
+                    initial={reduce ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.12 + i * 0.07 }}
+                  >
+                    <Art name={BENEFIT_ART[p.key] ?? 'spark'} size={36} />
+                    <span>{p.text}</span>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+  );
+
+  // What they get needs no prices, so it shows at once; the prices arrive
+  // while they read. Same shape as the full render below, so nothing blinks.
+  if ((!plans || !yearly || !monthly) && step === 1) {
+    return (
+      <Shell
+        onClose={() => dismiss('closed')}
+        showClose={false}
+        scrollRef={scrollRef}
+        dock={
+          <div className={styles.dock}>
+            <div className={styles.dockInner}>
+              {goOn}
+              <p className={styles.reassure}>&nbsp;</p>
+            </div>
+          </div>
+        }
+      >
+        <AnimatePresence mode="wait">
+          <motion.div key="plans-1" className={styles.viewWrap}>
+            {valueScreen}
+          </motion.div>
+        </AnimatePresence>
+        {null}
       </Shell>
     );
   }
@@ -622,7 +748,20 @@ export default function ProPaywall({
   };
 
   const dock =
-    view === 'plans' && momoFirst ? (
+    view === 'plans' && step === 1 ? (
+      <div className={styles.dock}>
+        <div className={styles.dockInner}>
+          {goOn}
+          <p className={styles.reassure}>
+            {trialEligible
+              ? momoFirst
+                ? `Next: Mobile Money, or ${trialDays} days free with a card.`
+                : `Free for ${trialDays} days. You pay $0 today.`
+              : 'Next: choose monthly or yearly.'}
+          </p>
+        </div>
+      </div>
+    ) : view === 'plans' && momoFirst ? (
       <div className={styles.dock}>
         <div className={styles.dockInner}>
           <button
@@ -639,7 +778,7 @@ export default function ProPaywall({
             <Art name="wallet" size={22} /> Start with Mobile Money
           </button>
           <p className={styles.reassure}>
-            {`${showPrice(momoChosen.priceMinor)} a ${selected === 'YEARLY' ? 'year' : 'month'}, paid from your phone in your currency.`}
+            {`${showPrice(momoChosen.priceMinor)} a ${selected === 'YEARLY' ? 'year' : 'month'}, paid from your phone.`}
           </p>
           {plans.checkoutReady && (
             <button
@@ -682,10 +821,10 @@ export default function ProPaywall({
               ? 'Card payments are switched off in this environment.'
               : founding
                 ? trialEligible
-                  ? `You pay nothing today. Then ${showPrice(priceOf(selected))} a ${selected === 'YEARLY' ? 'year' : 'month'}, your founding price for as long as you stay. Cancel anytime in 2 taps.`
+                  ? `$0 today. Next you add a card: we charge ${showPrice(priceOf(selected))} on ${formatDay(trialEnd)}. Cancel before then and pay nothing.`
                   : 'Your founding price stays for as long as you stay. Cancel anytime in 2 taps.'
                 : trialEligible
-                  ? `You pay us nothing today. Only pay ${showPrice(chosen.priceMinor)} on ${formatDay(trialEnd)}. Cancel anytime in 2 taps.`
+                  ? `$0 today. Next you add a card: we charge ${showPrice(chosen.priceMinor)} on ${formatDay(trialEnd)}. Cancel before then and pay nothing.`
                   : 'Cancel anytime in 2 taps.'}
           </p>
           {plans.mobileMoney.enabled && (
@@ -694,7 +833,7 @@ export default function ProPaywall({
               className={styles.ghostLink}
               onClick={openMomo}
             >
-              <Art name="wallet" size={22} /> Pay with Mobile Money instead
+              <Art name="wallet" size={20} /> Pay with Mobile Money instead
             </button>
           )}
         </div>
@@ -710,28 +849,43 @@ export default function ProPaywall({
     >
       <AnimatePresence mode="wait">
         <motion.div
-          key={view}
+          key={view === 'plans' ? `plans-${step}` : view}
           className={styles.viewWrap}
           initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, x: -24 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
         >
-          {view === 'plans' && (
-            <div className={styles.plansView}>
-              <motion.div
-                className={styles.hero}
-                initial={reduce ? false : { scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 16 }}
-              >
-                <Image src={`${TEY}/cheering.webp`} alt="" width={96} height={96} priority className={styles.heroTey} />
-                <span className={styles.proPill}>PRO</span>
-              </motion.div>
+          {view === 'plans' && step === 1 && valueScreen}
 
-              <h1 className={styles.title}>{headline.title}</h1>
-              <p className={styles.subtitle}>{headline.sub}</p>
+          {view === 'plans' && step === 2 && (
+            <div className={styles.startView}>
+              <button type="button" className={styles.stepBack} aria-label="Back" onClick={() => setStep(1)}>
+                <Glyph name="back" size={20} strokeWidth={3} />
+              </button>
+              <h1 className={styles.startTitle}>
+                {!trialEligible
+                  ? 'Choose your plan'
+                  : momoFirst
+                    ? 'Two ways to start'
+                    : `How your ${trialDays} free days work`}
+              </h1>
+              {trialEligible && momoFirst && (
+                <p className={styles.subtitle}>
+                  Mobile Money now, or {trialDays} days free with a card:
+                </p>
+              )}
 
+              {trialEligible && (
+                <div ref={setTimelineEl}>
+                  <TrialTimeline
+                    reminder={reminder}
+                    charge={trialEnd}
+                    amount={showPrice(priceOf(selected))}
+                    interval={selected === 'YEARLY' ? 'year' : 'month'}
+                  />
+                </div>
+              )}
               {founding && foundingLeft !== null && foundingLeft > 0 ? (
                 <FoundingPanel percentOff={founding.percentOff} leftMs={foundingLeft} />
               ) : (
@@ -742,65 +896,7 @@ export default function ProPaywall({
                 )
               )}
 
-              {value && (value.outcome || (value.builds?.length ?? 0) > 0) && (
-                <motion.section
-                  className={styles.outcome}
-                  aria-label="Where this takes you"
-                  initial={reduce ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 }}
-                >
-                  <p className={styles.kicker}>Where this takes you</p>
-                  {value.outcome && <p className={styles.outcomeText}>{value.outcome}</p>}
-                  {(value.builds?.length ?? 0) > 0 && (
-                    <ul className={styles.builds}>
-                      {value.builds!.map((b, i) => (
-                        <li key={b}>
-                          <Art name={i === 0 ? 'laptop' : i === 1 ? 'rocket' : 'spark'} size={30} />
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {value.finishDate && (
-                    <p className={styles.finish}>
-                      <Art name="trophy" size={26} />
-                      <span>
-                        The whole course by <strong>{value.finishDate}</strong>
-                        {value.minutesPerDay ? ` at ${value.minutesPerDay} min a day` : ''}
-                      </span>
-                    </p>
-                  )}
-                </motion.section>
-              )}
-
-              <section aria-label="What you unlock today">
-                {value && <p className={styles.kicker}>What you unlock today</p>}
-                <ul className={styles.benefits}>
-                  {benefits.map((b, i) => {
-                    const art = BENEFIT_ART[b.key] ?? 'spark';
-                    return (
-                      <motion.li
-                        key={b.key}
-                        className={styles.benefit}
-                        initial={reduce ? false : { opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.15 + i * 0.06 }}
-                      >
-                        <span className={styles.benefitIcon}>
-                          <Art name={art} size={34} />
-                        </span>
-                        <span>
-                          <strong>{b.title}</strong>
-                          <span className={styles.benefitBody}>{b.body}</span>
-                        </span>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
-              </section>
-
-              <div ref={plansRef} className={styles.planCards} role="radiogroup" aria-label="Choose a plan">
+              <div ref={setPlansEl} className={styles.planPair} role="radiogroup" aria-label="Choose a plan">
                 <PlanCard
                   active={selected === 'YEARLY'}
                   onClick={() => {
@@ -808,11 +904,10 @@ export default function ProPaywall({
                     setSelected('YEARLY');
                   }}
                   label="Yearly"
-                  badge={yearly.savingsPct > 0 ? `Best value · Save ${yearly.savingsPct}%` : 'Best value'}
+                  badge={yearly.savingsPct > 0 ? `Save ${yearly.savingsPct}%` : 'Best value'}
                   price={`${showPrice(Math.ceil(priceOf('YEARLY') / 12))}/mo`}
-                  detail={`${showPrice(priceOf('YEARLY'))} a year${trialEligible ? ` after your ${trialDays}-day free trial` : ''}`}
-                  strike={founding ? showPrice(yearly.priceMinor) : showPrice(monthly.priceMinor * 12)}
-                  strikeNote={founding ? ' a year' : ' on Monthly'}
+                  strike={founding ? showPrice(yearly.priceMinor) : undefined}
+                  detail={`${showPrice(priceOf('YEARLY'))} a year`}
                 />
                 <PlanCard
                   active={selected === 'MONTHLY'}
@@ -822,29 +917,15 @@ export default function ProPaywall({
                   }}
                   label="Monthly"
                   price={`${showPrice(priceOf('MONTHLY'))}/mo`}
-                  detail={trialEligible ? `After your ${trialDays}-day free trial` : 'Billed every month'}
                   strike={founding ? showPrice(monthly.priceMinor) : undefined}
-                  strikeNote=" a month"
+                  detail="Pay monthly"
                 />
               </div>
 
-              {trialEligible && (
-                <div ref={timelineRef}>
-                  <TrialTimeline
-                    trialDays={trialDays}
-                    reminder={reminder}
-                    charge={trialEnd}
-                    amount={showPrice(priceOf(selected))}
-                    interval={selected === 'YEARLY' ? 'year' : 'month'}
-                  />
-                </div>
-              )}
-
               {localPricing.country ? (
                 <p className={styles.fine}>
-                  Prices in {localPricing.currency === 'XAF' || localPricing.currency === 'XOF' ? 'FCFA' : localPricing.currency} are
-                  at today&apos;s rate. A card is charged {formatPrice(priceOf(selected))} {selected === 'YEARLY' ? 'a year' : 'a month'} in US
-                  dollars; Mobile Money is charged in your currency.
+                  Prices in {localPricing.currency === 'XAF' || localPricing.currency === 'XOF' ? 'FCFA' : localPricing.currency}{' '}
+                  at today&apos;s rate. Cards are charged {formatPrice(priceOf(selected))} {selected === 'YEARLY' ? 'a year' : 'a month'}.
                 </p>
               ) : (
                 plans.tier &&
@@ -996,62 +1077,49 @@ export default function ProPaywall({
           )}
 
           {view === 'recovery' && (
-            <div className={styles.panel}>
-              <Image src={`${TEY}/flame.webp`} alt="" width={96} height={96} className={styles.panelTey} />
-              <h2 className={styles.panelTitle}>Still want Teyro Pro {planLabel(selected)}?</h2>
-              <p className={styles.panelBody}>
-                {trialEligible
-                  ? `You're one step from your free trial. Nothing is charged today.`
-                  : `You're one step away. Cancel anytime in 2 taps.`}
-              </p>
-              <button
-                type="button"
-                className={`${styles.cta} ${styles.ctaGreen}`}
-                onClick={() => {
-                  void track('RECOVERY_ACCEPTED', { plan: selected });
-                  openSheet(selected);
-                }}
-              >
-                Continue with {planLabel(selected)}
-              </button>
-              {selected === 'YEARLY' && offer?.kind === 'EXIT' && (
-                <button
-                  type="button"
-                  className={styles.offerChip}
-                  onClick={() => {
-                    void track('OFFER_ACCEPTED', { offerId: offer.id, plan: 'YEARLY' });
-                    openSheet('YEARLY', { offer });
-                  }}
-                >
-                  Or take {offer.percentOff}% off your first year: {showPrice(offer.firstYearMinor)}
-                </button>
-              )}
-              {selected === 'YEARLY' && (
-                <button
-                  type="button"
-                  className={styles.secondaryBtn}
-                  onClick={() => {
-                    setSelected('MONTHLY');
-                    void track('RECOVERY_ACCEPTED', { plan: 'MONTHLY' });
-                    openSheet('MONTHLY');
-                  }}
-                >
-                  Try Monthly instead · {showPrice(priceOf('MONTHLY'))}/mo
-                </button>
-              )}
-              {!locked && (
-                <button
-                  type="button"
-                  className={styles.ghostLink}
-                  onClick={() => {
-                    void track('RECOVERY_DISMISSED', { plan: selected });
-                    onDismiss('closed');
-                  }}
-                >
-                  Not now
-                </button>
-              )}
-            </div>
+            <StopPanel
+              stop={stop}
+              trial={trialEligible}
+              trialDays={trialDays}
+              chargeDay={formatDay(trialEnd)}
+              remindDay={formatDay(reminder)}
+              selected={selected}
+              monthlyPrice={showPrice(priceOf('MONTHLY'))}
+              yearlyMonthPrice={showPrice(Math.ceil(priceOf('YEARLY') / 12))}
+              yearlyPrice={showPrice(priceOf('YEARLY'))}
+              mobileMoney={plans.mobileMoney.enabled}
+              exitOffer={selected === 'YEARLY' && offer?.kind === 'EXIT' ? offer : null}
+              offerPrice={offer ? showPrice(offer.firstYearMinor) : ''}
+              onStop={(reason) => {
+                playHaptic('selection');
+                setStop(reason);
+                void track('RECOVERY_REASON', { plan: selected, meta: { reason } });
+              }}
+              onContinue={(plan) => {
+                setSelected(plan);
+                if (stop === 'FORM_PROBLEM') setFormRound((r) => r + 1);
+                void track('RECOVERY_ACCEPTED', { plan, meta: { reason: stop } });
+                openSheet(plan);
+              }}
+              onOffer={() => {
+                if (!offer) return;
+                void track('OFFER_ACCEPTED', { offerId: offer.id, plan: 'YEARLY' });
+                openSheet('YEARLY', { offer });
+              }}
+              onMomo={openMomo}
+              onBack={() => {
+                setStep(2);
+                setView('plans');
+              }}
+              onLeave={
+                locked
+                  ? null
+                  : () => {
+                      void track('RECOVERY_DISMISSED', { plan: selected, meta: { reason: stop } });
+                      onDismiss('closed');
+                    }
+              }
+            />
           )}
 
           {view === 'failed' && failure && (
@@ -1115,6 +1183,7 @@ export default function ProPaywall({
               plans={momoPlans}
               foundingPrice={momoFounding}
               initialPlan={selected}
+              visitorCountry={plans.country ?? null}
               onBack={() => setView('plans')}
               onPro={(status) => onSucceeded(status, false)}
               onStep={(step, meta) => void track('MOBILE_MONEY_STEP', { meta: { step, ...meta } })}
@@ -1186,21 +1255,25 @@ export default function ProPaywall({
         </motion.div>
       </AnimatePresence>
 
-      {sheet && (
+      {(sheet || (warmSheet && plans.checkoutReady && view !== 'success')) && (
         <ProPaymentSheet
+          key={`form-${formRound}`}
           open={!!sheet}
-          sheet={sheet}
+          sheet={(sheet ?? warmSheet)!}
+          localAmount={localPricing.country ? showPrice((sheet ?? warmSheet)!.amountMinor) : null}
           moment={moment}
           paywallSessionId={sessionId}
           onClose={onSheetClosed}
-          onSubmit={(attemptId) => void track('PAYMENT_SUBMIT', { plan: sheet.plan, attemptId, offerId: sheet.offerId })}
+          onSubmit={(attemptId) => void track('PAYMENT_SUBMIT', { plan: sheet?.plan ?? selected, attemptId, offerId: sheet?.offerId })}
+          onFormSeen={(type, meta) => void track(type, { plan: sheet?.plan ?? selected, meta })}
           onCardError={(message, code) =>
-            void track('CARD_ERROR', { plan: sheet.plan, errorCode: code ?? undefined, meta: { message: message.slice(0, 160) } })
+            void track('CARD_ERROR', { plan: sheet?.plan ?? selected, errorCode: code ?? undefined, meta: { message: message.slice(0, 160) } })
           }
           onSuccess={onSucceeded}
           onFailed={onFailed}
           onTrialUsed={() => {
             setSheet(null);
+            setFormRound((r) => r + 1);
             setView('trialUsed');
           }}
         />
@@ -1257,52 +1330,45 @@ function PlanCard(props: {
   price: string;
   detail: string;
   badge?: string;
+  /** The full price, struck through while the founding price runs. */
   strike?: string;
-  /** What the struck price is: " on Monthly", " a year". */
-  strikeNote?: string;
 }) {
   return (
     <button
       type="button"
       role="radio"
       aria-checked={props.active}
-      className={`${styles.planCard} ${props.active ? styles.planCardOn : ''}`}
+      className={`${styles.pairCard} ${props.active ? styles.pairCardOn : ''}`}
       onClick={props.onClick}
     >
-      {props.badge && <span className={styles.planBadge}>{props.badge}</span>}
-      <span className={styles.planRadio} aria-hidden>
-        {props.active && <Glyph name="check" size={14} strokeWidth={3.8} />}
-      </span>
-      <span className={styles.planText}>
+      <span className={styles.pairTop}>
         <span className={styles.planLabel}>{props.label}</span>
-        <span className={styles.planDetail}>{props.detail}</span>
+        <span className={`${styles.pairRadio} ${props.active ? styles.pairRadioOn : ''}`} aria-hidden>
+          {props.active && <Glyph name="check" size={12} strokeWidth={4} />}
+        </span>
       </span>
-      <span className={styles.planPriceCol}>
-        <span className={styles.planPrice}>{props.price}</span>
-        {props.strike && (
-          <span className={styles.planStrike}>
-            <s>{props.strike}</s>
-            {props.strikeNote ?? ' on Monthly'}
-          </span>
-        )}
+      <span className={styles.pairPrice}>{props.price}</span>
+      <span className={styles.planDetail}>
+        {props.strike && <s>{props.strike}</s>} {props.detail}
       </span>
+      {props.badge && <span className={styles.pairBadge}>{props.badge}</span>}
     </button>
   );
 }
 
 /** Playbook: remove the fear of forgetting to cancel, right on the paywall. */
-function TrialTimeline(props: { trialDays: number; reminder: Date; charge: Date; amount: string; interval: string }) {
+function TrialTimeline(props: { reminder: Date; charge: Date; amount: string; interval: string }) {
   const steps = [
-    { art: 'gift' as ArtName, title: 'Today', body: 'You pay nothing, you start learning. No limits, unlimited hearts.' },
-    { art: 'bell' as ArtName, title: formatDay(props.reminder), body: 'We remind you your trial ends in 2 days.' },
-    { art: 'card' as ArtName, title: formatDay(props.charge), body: `You pay ${props.amount}/${props.interval}. Cancel anytime before.` },
+    { art: 'gift' as ArtName, title: 'Today', body: 'You pay $0 and everything opens.' },
+    { art: 'bell' as ArtName, title: formatDay(props.reminder), body: 'We remind you it ends in 2 days.' },
+    { art: 'card' as ArtName, title: formatDay(props.charge), body: `${props.amount} a ${props.interval}, only if you stay.` },
   ];
   return (
-    <ol className={styles.timeline} aria-label="How your free trial works">
+    <ol className={`${styles.timeline} ${styles.timelineShort}`} aria-label="How your free trial works">
       {steps.map((s, i) => (
         <li key={s.title} className={styles.timelineStep}>
           <span className={`${styles.timelineDot} ${i === 0 ? styles.timelineDotNow : ''}`}>
-            <Art name={s.art} size={30} />
+            <Art name={s.art} size={26} />
           </span>
           <span>
             <strong>{s.title}</strong>
@@ -1311,6 +1377,144 @@ function TrialTimeline(props: { trialDays: number; reminder: Date; charge: Date;
         </li>
       ))}
     </ol>
+  );
+}
+
+/**
+ * After someone closes the card form: one question, then a straight answer to
+ * that worry. Nothing here is a trick: every line repeats the real terms.
+ */
+function StopPanel(props: {
+  stop: StopReason | null;
+  trial: boolean;
+  trialDays: number;
+  chargeDay: string;
+  remindDay: string;
+  selected: ProPlan;
+  monthlyPrice: string;
+  yearlyMonthPrice: string;
+  yearlyPrice: string;
+  mobileMoney: boolean;
+  exitOffer: OfferView | null;
+  offerPrice: string;
+  onStop: (reason: StopReason) => void;
+  onContinue: (plan: ProPlan) => void;
+  onOffer: () => void;
+  onMomo: () => void;
+  onBack: () => void;
+  onLeave: (() => void) | null;
+}) {
+  const go = props.trial ? 'Continue my free trial' : `Continue with ${planLabel(props.selected)}`;
+
+  if (!props.stop) {
+    return (
+      <div className={styles.panel}>
+        <Image src={`${TEY}/thinking.webp`} alt="" width={88} height={88} className={styles.panelTey} />
+        <h2 className={styles.panelTitle}>What stopped you?</h2>
+        <p className={styles.panelBody}>Nothing was charged. Tap one and we&apos;ll help.</p>
+        <div className={styles.stops}>
+          {STOPS.map(({ reason, label, art }) => (
+            <button key={reason} type="button" className={styles.stop} onClick={() => props.onStop(reason)}>
+              <Art name={art} size={30} />
+              {label}
+            </button>
+          ))}
+        </div>
+        <button type="button" className={styles.ghostLink} onClick={() => props.onContinue(props.selected)}>
+          Nothing, take me back to the card form
+        </button>
+        {props.onLeave && (
+          <button type="button" className={styles.ghostLink} onClick={props.onLeave}>
+            Not now
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  const answer: Record<StopReason, { art: ArtName; title: string; body: string }> = {
+    CARD_SURPRISE: {
+      art: 'card',
+      title: 'Why we ask for a card',
+      body: props.trial
+        ? `It keeps your lessons open after day ${props.trialDays}, and keeps it to one free trial each. You pay $0 today, and nothing at all if you cancel before ${props.chargeDay}.`
+        : 'It pays for your plan and keeps your lessons open. You can cancel in 2 taps.',
+    },
+    CHARGE_WORRY: {
+      art: 'bell',
+      title: "You won't be caught out",
+      body: props.trial
+        ? `We remind you on ${props.remindDay}. Cancel in Settings before ${props.chargeDay} and you pay nothing. You keep the rest of your free days either way.`
+        : 'You see the price before you pay, and you can cancel the next payment anytime in Settings.',
+    },
+    NO_CARD: {
+      art: 'wallet',
+      title: 'A debit card works too',
+      body: props.mobileMoney
+        ? 'So does Mobile Money, if you have it: you pay for a month or a year up front, and it never renews by itself.'
+        : 'Any Visa or Mastercard debit card is fine. If your phone has Apple Pay or Google Pay set up, that works as well.',
+    },
+    TOO_EXPENSIVE: {
+      art: 'coins',
+      title: props.trial ? `Your first ${props.trialDays} days cost nothing` : 'There is a smaller price',
+      body:
+        props.selected === 'YEARLY'
+          ? `After that, Monthly is ${props.monthlyPrice} a month and you can stop whenever you like.`
+          : `After that, Yearly works out at ${props.yearlyMonthPrice} a month (${props.yearlyPrice} a year) instead of ${props.monthlyPrice}.`,
+    },
+    FORM_PROBLEM: {
+      art: 'question',
+      title: "Sorry about that. Let's try again",
+      body: "We'll load a fresh form. If it still doesn't work, check your connection or try another card. Nothing was charged.",
+    },
+  };
+  const a = answer[props.stop];
+  const other: ProPlan = props.selected === 'YEARLY' ? 'MONTHLY' : 'YEARLY';
+
+  return (
+    <div className={styles.panel}>
+      <span className={styles.noteIcon}>
+        <Art name={a.art} size={80} />
+      </span>
+      <h2 className={styles.panelTitle}>{a.title}</h2>
+      <p className={styles.panelBody}>{a.body}</p>
+      {props.stop === 'TOO_EXPENSIVE' ? (
+        <>
+          {props.exitOffer && (
+            <button type="button" className={styles.offerChip} onClick={props.onOffer}>
+              Take {props.exitOffer.percentOff}% off your first year: {props.offerPrice}
+            </button>
+          )}
+          <button type="button" className={`${styles.cta} ${styles.ctaGreen}`} onClick={() => props.onContinue(other)}>
+            {props.trial ? `Try ${planLabel(other)} free` : `Choose ${planLabel(other)}`}
+          </button>
+          <button type="button" className={styles.secondaryBtn} onClick={() => props.onContinue(props.selected)}>
+            Stay with {planLabel(props.selected)}
+          </button>
+        </>
+      ) : props.stop === 'NO_CARD' && props.mobileMoney ? (
+        <>
+          <button type="button" className={`${styles.cta} ${styles.ctaGreen}`} onClick={props.onMomo}>
+            Pay with Mobile Money
+          </button>
+          <button type="button" className={styles.secondaryBtn} onClick={() => props.onContinue(props.selected)}>
+            Use a debit card
+          </button>
+        </>
+      ) : (
+        <button type="button" className={`${styles.cta} ${styles.ctaGreen}`} onClick={() => props.onContinue(props.selected)}>
+          {go}
+        </button>
+      )}
+      <button type="button" className={styles.ghostLink} onClick={props.onBack}>
+        Back to plans
+      </button>
+      {props.onLeave && (
+        <button type="button" className={styles.ghostLink} onClick={props.onLeave}>
+          Not now
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -1405,13 +1609,10 @@ function FoundingPanel({ percentOff, leftMs }: { percentOff: number; leftMs: num
   return (
     <section className={styles.founding} aria-label="Founding member price">
       <span className={styles.foundingArt} aria-hidden>
-        <Art name="gift" size={40} />
+        <Art name="gift" size={30} />
       </span>
       <span className={styles.foundingText}>
-        <span className={styles.foundingKicker}>Founding member price</span>
-        <strong className={styles.foundingLine}>
-          Join before the timer ends and keep {percentOff}% off for as long as you stay.
-        </strong>
+        <strong className={styles.foundingLine}>Founding price: {percentOff}% off, for good</strong>
         <span className={styles.foundingTimer} aria-live="off">
           Ends in {pad(h)}:{pad(m)}:{pad(sec)}
         </span>

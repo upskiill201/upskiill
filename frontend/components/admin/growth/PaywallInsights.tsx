@@ -40,6 +40,8 @@ interface PaywallData {
   depth: { depth: number; sessions: number }[];
   left: { how: string; count: number }[];
   surveys: { reason: string; count: number }[];
+  /** What stopped them at the card form (asked since 2026-12-23). */
+  stops?: { reason: string; count: number }[];
   errors: { type: string; code: string; count: number }[];
   mobileMoney: { step: string; count: number }[];
   series: { day: string; views: number; won: number }[];
@@ -78,6 +80,14 @@ const LEFT_LABEL: Record<string, string> = {
   unknown: 'Unknown',
 };
 
+const STOP_LABEL: Record<string, string> = {
+  CARD_SURPRISE: "Didn't expect to need a card",
+  CHARGE_WORRY: "Worried they'd be charged",
+  NO_CARD: 'No card',
+  TOO_EXPENSIVE: 'Too expensive',
+  FORM_PROBLEM: "The form didn't work",
+};
+
 const MOMO_LABEL: Record<string, string> = {
   submitted: 'Sent their number',
   waiting_approval: 'Waiting to approve on the phone',
@@ -104,6 +114,14 @@ function describe(e: SessionEvent): string {
       return m.trialEligible === false ? 'Saw the paywall (no trial: already used)' : 'Saw the paywall';
     case 'SCROLL_DEPTH':
       return `Scrolled ${m.depth}% of the way down`;
+    case 'VALUE_CONTINUE':
+      return `Continued to the plans${secs(m.ms) ? ` after ${secs(m.ms)}` : ''}`;
+    case 'SHEET_READY':
+      return `Card form ready${secs(m.ms) ? ` after ${secs(m.ms)}` : ' at once'}${Array.isArray(m.wallets) && m.wallets.length ? ` (${m.wallets.join(', ')})` : ''}`;
+    case 'CARD_STARTED':
+      return 'Started typing a card';
+    case 'RECOVERY_REASON':
+      return `Said what stopped them: ${STOP_LABEL[String(m.reason)] ?? String(m.reason ?? '')}`;
     case 'PLANS_SEEN':
       return 'The plans came into view';
     case 'TIMELINE_SEEN':
@@ -111,11 +129,11 @@ function describe(e: SessionEvent): string {
     case 'PLAN_SELECT':
       return `Switched to ${plan ?? 'a plan'}`;
     case 'CTA_TAP':
-      return m.enabled === false ? `Tapped Start (${plan}) while card payments were off` : `Tapped Try for $0.00 (${plan})`;
+      return m.enabled === false ? `Tapped Start (${plan}) while card payments were off` : `Tapped Start my free trial (${plan})`;
     case 'SHEET_OPEN':
       return `Card form opened (${plan})`;
     case 'SHEET_CLOSE':
-      return 'Closed the card form';
+      return `Closed the card form${secs(m.ms) ? ` after ${secs(m.ms)}` : ''}${m.ready === false ? ', before it loaded' : ''}`;
     case 'CARD_ERROR':
       return `Card problem: ${String(m.message ?? e.code ?? 'unknown')}`;
     case 'PAYMENT_SUBMIT':
@@ -141,7 +159,7 @@ function describe(e: SessionEvent): string {
     case 'MOBILE_MONEY_OPEN':
       return 'Opened Mobile Money';
     case 'MOBILE_MONEY_STEP':
-      return `Mobile Money: ${MOMO_LABEL[String(m.step)] ?? String(m.step ?? '')}`;
+      return `Mobile Money: ${MOMO_LABEL[String(m.step)] ?? String(m.step ?? '')}${m.message ? ` (${String(m.message)})` : ''}`;
     case 'OFFER_SHOWN':
       return 'Was shown the one-time offer';
     case 'OFFER_ACCEPTED':
@@ -149,7 +167,7 @@ function describe(e: SessionEvent): string {
     case 'OFFER_DISMISSED':
       return 'Said no to the offer';
     case 'RECOVERY_SHOWN':
-      return 'Was offered another way to pay';
+      return 'Was asked what stopped them';
     case 'RECOVERY_ACCEPTED':
       return 'Tried again';
     case 'RECOVERY_DISMISSED':
@@ -291,13 +309,14 @@ export function PaywallInsights({ range, moment }: { range: GrowthRange; moment:
           />
         </Panel>
         <Panel title="How the rest left" note="Sessions that didn't start a trial">
-          {data.left.length === 0 && data.surveys.length === 0 ? (
+          {data.left.length === 0 && data.surveys.length === 0 && !data.stops?.length ? (
             <p className={h.empty}>Nobody yet.</p>
           ) : (
             <Bars
               tone="var(--error-red)"
               rows={[
                 ...data.left.map((r) => ({ label: LEFT_LABEL[r.how] ?? r.how, value: r.count })),
+                ...(data.stops ?? []).map((r) => ({ label: `Stopped by: ${STOP_LABEL[r.reason] ?? r.reason}`, value: r.count })),
                 ...data.surveys.map((r) => ({ label: `Said: ${exitReasonLabel(r.reason)}`, value: r.count })),
               ]}
             />

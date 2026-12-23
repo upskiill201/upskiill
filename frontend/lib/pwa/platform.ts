@@ -145,6 +145,19 @@ export function isIpad(): boolean {
   );
 }
 
+/**
+ * Google refuses to sign anyone in inside another app's built-in browser
+ * (Instagram, Facebook, TikTok, LinkedIn, Snapchat…), so there the Google
+ * button can only fail. Wider than isInAppBrowser, which is about installing.
+ */
+export function blocksGoogleSignIn(): boolean {
+  const agent = ua();
+  if (!agent || detectStandalone()) return false;
+  if (/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|LinkedInApp|Snapchat|Line\//i.test(agent)) return true;
+  // Android's own mark for a page shown inside an app.
+  return /Android.*; wv\)/.test(agent);
+}
+
 /** In-app webviews render a stripped browser with no install affordance. */
 export function isInAppBrowser(browser: PwaBrowser = detectBrowser()): boolean {
   return browser === 'facebook' || browser === 'instagram';

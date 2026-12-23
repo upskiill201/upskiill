@@ -54,10 +54,7 @@ export interface PaywallValue {
   builds?: string[];
   /** Teyro Originals: lessons written as stories. */
   story?: boolean;
-  /** The whole course at their pace, e.g. "March 3". */
-  finishDate?: string | null;
   minutesPerDay?: number;
-  totalLessons?: number;
 }
 
 /** First name only, and only if it looks like a name. */
@@ -207,6 +204,36 @@ export function benefitsFor(moment: PaywallMoment, ctx: PaywallContext = {}): { 
         : [all.courses, all.habit, all.practice, all.certificate, all.people, all.limits];
   }
 }
+
+/**
+ * The paywall's first screen (founder, 2026-12-23: "our paywall is too
+ * long"): the same benefits, one line each, so the screen never scrolls.
+ */
+export function pointsFor(moment: PaywallMoment, ctx: PaywallContext = {}): { key: string; text: string }[] {
+  const course = ctx.courseTitle?.trim();
+  const minutes = ctx.value?.minutesPerDay;
+  const when = ctx.when?.trim() || 'a day';
+  const text: Record<string, string> = {
+    plan: course ? `All of ${course}, starting at your level` : 'A course built from your answers',
+    courses: 'Every course on Teyro, from coding to money',
+    habit: minutes
+      ? `${minutes} minutes ${when}, with a nudge from Tey`
+      : 'A few minutes a day, with a nudge from Tey',
+    practice: ctx.value?.story
+      ? 'Lessons that read like a story, with practice built in'
+      : 'You use every idea straight away, so it sticks',
+    certificate: 'A certificate with your name when you finish',
+    people: 'Weekly leagues and friends to race',
+    limits: 'No daily limit and unlimited hearts',
+  };
+  const keys = benefitsFor(moment, ctx).map((b) => b.key);
+  // In onboarding the fourth line is what they'd miss most: no limits.
+  const picked = moment === 'ONBOARDING' ? ['plan', 'habit', 'practice', 'limits'] : keys.slice(0, 4);
+  return picked.map((key) => ({ key, text: text[key] }));
+}
+
+/** What stopped someone at the card form, and an honest answer to it. */
+export type StopReason = 'CARD_SURPRISE' | 'CHARGE_WORRY' | 'NO_CARD' | 'TOO_EXPENSIVE' | 'FORM_PROBLEM';
 
 export function planLabel(plan: ProPlan): string {
   return plan === 'YEARLY' ? 'Yearly' : 'Monthly';

@@ -1,5 +1,6 @@
+import { pointsFor } from '@/lib/pro/copy';
 import type { CatalogCourse } from '../catalog';
-import { buildsOf, canDoOf, courseFinish, goalWhy, headlineOutcome, spanOf } from '../value';
+import { buildsOf, canDoOf, goalWhy, headlineOutcome } from '../value';
 
 const base: CatalogCourse = {
   id: 'c1',
@@ -36,17 +37,21 @@ describe('onboarding value story', () => {
     expect(headlineOutcome({ ...base, endOutcome: 'Write small programs.' })).toBe('Write small programs');
   });
 
-  it('finishes the whole course from real minutes at their pace', () => {
-    const from = new Date('2026-12-04T00:00:00Z');
-    const f = courseFinish({ ...base, totalMinutes: 500 }, 10, from);
-    expect(f.days).toBe(50);
-    expect(spanOf(f.days)).toBe('about 7 weeks');
-    expect(spanOf(4)).toBe('4 days');
-  });
-
   it('has a reason for every goal and none for an unknown one', () => {
     expect(goalWhy('tech-job')).toMatch(/skills/i);
     expect(goalWhy('nope')).toBeNull();
     expect(goalWhy(undefined)).toBeNull();
+  });
+});
+
+describe('the paywall points', () => {
+  it('are four short lines with no end date or course length', () => {
+    const points = pointsFor('ONBOARDING', {
+      courseTitle: 'Python for Beginners',
+      when: 'every evening',
+      value: { outcome: 'Write small programs', builds: [], story: true, minutesPerDay: 10 },
+    });
+    expect(points).toHaveLength(4);
+    expect(JSON.stringify(points)).not.toMatch(/finish|weeks|months|\blessons in\b/i);
   });
 });
