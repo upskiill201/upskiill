@@ -111,3 +111,8 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-22 | /blog/best-apps-to-learn-javascript | New |
 | 2026-12-22 | /blog/apps-like-headway | New |
 | 2026-12-22 | /blog/how-to-learn-sql-for-beginners, javascript-for-beginners-guide, apps-like-imprint | One internal link added |
+| 2026-12-23 | /blog/is-udemy-worth-it | New |
+| 2026-12-23 | /blog/is-freecodecamp-worth-it | New |
+| 2026-12-23 | /blog/freecodecamp-vs-the-odin-project | New |
+| 2026-12-23 | /blog/are-coursera-certificates-worth-it | New |
+| 2026-12-23 | /blog/teyro-vs-udemy, is-udemy-certificate-valid, udemy-for-students, codecademy-vs-freecodecamp, how-to-teach-yourself-to-code, do-employers-care-about-app-based-course-certificates | One internal link added |
