@@ -116,3 +116,9 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-23 | /blog/freecodecamp-vs-the-odin-project | New |
 | 2026-12-23 | /blog/are-coursera-certificates-worth-it | New |
 | 2026-12-23 | /blog/teyro-vs-udemy, is-udemy-certificate-valid, udemy-for-students, codecademy-vs-freecodecamp, how-to-teach-yourself-to-code, do-employers-care-about-app-based-course-certificates | One internal link added |
+| 2026-12-24 | /blog/duolingo-vs-khan-academy | New |
+| 2026-12-24 | /blog/ai-tutor-app-for-adults | Strengthened (Khanmigo alternatives), new title + description |
+| 2026-12-24 | /blog/best-free-app-to-learn-ai | Title + description |
+| 2026-12-24 | /blog/how-to-learn-a-new-skill-as-an-adult | Strengthened (apps section), new title + description |
+| 2026-12-24 | /blog/best-learning-apps-2027 | Title + description |
+| 2026-12-24 | /blog/brilliant-vs-duolingo | One internal link added |
