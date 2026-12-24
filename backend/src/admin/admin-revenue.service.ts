@@ -2,7 +2,9 @@ import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { trialGateFrom } from '../user-onboarding/trial-gate';
-import type { InsightRange, Stat } from './admin-insights.service';
+import type { Stat } from './admin-insights.service';
+import { windowOf, type GrowthRange } from './admin-growth.service';
+import { internalEmails } from './internal-emails';
 import { tierForCountry } from '../pro/pricing-tiers';
 
 /**
@@ -83,14 +85,6 @@ export function countryRows(
   return [...rows.values()]
     .sort((a, b) => b.signups - a.signups || b.onboardingStarted - a.onboardingStarted || a.country.localeCompare(b.country))
     .slice(0, 30);
-}
-
-/** Addresses that are the team's own (lower-cased), from HQ_INTERNAL_EMAILS. */
-export function internalEmails(raw = process.env.HQ_INTERNAL_EMAILS ?? ''): string[] {
-  return raw
-    .split(',')
-    .map((e) => e.trim().toLowerCase())
-    .filter((e) => e.includes('@'));
 }
 
 /** `u` is a real learner (see the header). */
@@ -177,16 +171,16 @@ export class AdminRevenueService {
     };
   }
 
-  async growth(range: InsightRange) {
-    return this.cached(`growth:${range}`, async () => {
+  async growth(range: GrowthRange, tzOffsetMin = 0) {
+    return this.cached(`growth:${range}:${range === 'today' ? tzOffsetMin : ''}`, async () => {
       const now = Date.now();
+      const w = windowOf(range, tzOffsetMin, now);
       const nowD = new Date(now);
-      const since = new Date(now - range * DAY);
-      const prevSince = new Date(now - 2 * range * DAY);
+      const since = w.from;
       const in48h = new Date(now + 2 * DAY);
       const gate = trialGateFrom();
 
-      const [cur, prev] = await Promise.all([this.window(since, nowD), this.window(prevSince, since)]);
+      const [cur, prev] = await Promise.all([this.window(since, nowD), this.window(w.prevFrom, w.prevTo)]);
 
       const [live] = await this.q<{
         paying: bigint;

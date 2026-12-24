@@ -42,6 +42,13 @@ const day = (v: unknown) =>
   typeof v === 'string' ? new Date(v).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : '–';
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
 
+/** Why the bank refused a charge, when the server noted it. */
+function bankReason(data: unknown): string {
+  const d = (data ?? {}) as { declineCode?: string | null; code?: string | null };
+  const code = d.declineCode ?? d.code;
+  return typeof code === 'string' ? `bank said ${code.replace(/_/g, ' ')}` : '';
+}
+
 export default function ProTimelinePage() {
   const params = useParams<{ userId: string }>();
   const id = params?.userId;
@@ -141,6 +148,7 @@ export default function ProTimelinePage() {
                         · {proStatusLabel(str(e.fromStatus) || '–')} → {proStatusLabel(str(e.toStatus) || '–')}
                       </span>
                     ) : null}
+                    {bankReason(e.data) ? <span className={g.muted}> · {bankReason(e.data)}</span> : null}
                   </span>
                 </li>
               ))}

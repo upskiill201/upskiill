@@ -23,27 +23,25 @@ Duolingo's order (founder, 2026-10-23: "follow Duolingo closely, make it ours, b
 
 | Step | What happens | Why it's there |
 |---|---|---|
-| `splash`, `welcome` | Tey with the skill art floating round him; Get started / I have an account | Duolingo's entry |
-| `intro` | Tey says hi | The app talks to them |
+| `welcome` | Tey with the skill art floating round him; Get started / I have an account | Duolingo's entry |
+| ~~`splash`, `intro`, `projection`, `install`~~ | **Retired 2026-12-23** (founder: "this is a web app"; and never show when a course ends or how long it takes, it scares people off). Still in `STEPS` so stored step numbers never move. Install + reminders are asked in the app (`lib/push/askPolicy.ts`) | |
 | `learn` | **"I want to learn…"**: every catalog course grouped under topic headers, the cover as its "flag"; a tap answers and moves on | Duolingo's first question |
 | `name` | What should I call you? | Used on every later screen |
-| `source` | How did you hear about Teyro (brand tiles) | Attribution (+ playbook lift) |
 | `goal` | "Why are you learning {topic}?" (8 goals, `lib/onboarding/goals.ts`) | Drives the paywall headline |
 | `experience` | "How much {topic} do you know?" (seed / sprout / tree) | Picks which path card is recommended |
 | `daily` | Casual / Regular / Serious / Intense with minutes, "Recommended" on 10 | Duolingo's daily goal |
 | `outcome` | What the course really gives: lessons, chapters, practice, certificate | A promise made of facts |
-| `projection` | "Chapter 1 done by {date}" from the REAL lesson count and minutes | A personal result before any ask |
 | `reminder-time` | When should Tey remind you, with a live preview of the notification | Sets the reminder hour |
 | `commit` | Hold-to-commit (1.5 s) on "my promise" | Commitment and consistency |
 | `path` | **"New to {topic}?" / "Already know some {topic}?"** (Duolingo's path cards) | Beginner or placement |
-| ~~`lesson-intro` → `lesson` → `taste-done`~~ | **Cut 2026-12-04** (founder): the taste lost 29% of everyone who reached it. Brand-new learners go commit → chest | |
+| ~~`lesson-intro` → `lesson` → `taste-done`~~ | **Off again since 2026-12-23** (`TASTE_BEFORE_PAYWALL` in flow.ts; lesson 1 opens right after the trial starts). First cut 2026-12-04 (founder): the taste lost 29% of everyone who reached it. Brand-new learners go commit → chest | |
 | `placement-intro` → `placement` | "Take a test to jump ahead!", then the course's real placement test | For people who know some |
 | `chest` | "A gift for coming this far": two taps open it (each tap feeds the .riv several of its 5 clicks); +20 Coins, +1 freeze via a `GIFT` claim, held until saved. Rive wasm + .riv are prefetched when the course is picked | Variable reward |
 | `save` | What's waiting, then Google, or email → password → code, one field per screen | Loss aversion |
 | `plan` | "Building {name}'s plan" naming their answers | Name the goal right before the paywall |
-| `paywall` | `ProPaywall moment="ONBOARDING"` | Paywall moment 1 |
+| `paywall` | `ProPaywall moment="ONBOARDING"`: two short screens (what you get, then how the free days work + plan). Prices and the card form are fetched ahead (`lib/pro/warm.ts`) | Paywall moment 1. The server marks onboarding complete right here |
+| `character` → `class` → `source` | Pick a character, meet your class, "How did you hear about Teyro?" (skippable) | **After the paywall since 2026-12-23** (founder): nothing that isn't needed for the plan sits before it. Order in `AFTER_PAYWALL`; stored step numbers are unchanged |
 | `result` | Free: "Chapter {n} of {course} is yours, two lessons a day" | End on a high |
-| `install` | `InstallStep`: Home Screen first, then reminders, then "Enter Teyro" | Duolingo order |
 | `enter` | Marks the server session complete; opens lesson 1 at card 2 (taste) or the course home (placement) | |
 
 **Every question must change a later screen** (the playbook's cutting rule).
@@ -255,3 +253,7 @@ INSTALL, PUSH, COMPLETE.
 - In the browser: run the whole flow signed out on a 375×812 viewport with a
   throwaway `@example.com` signup, then check the DB for the enrolment,
   lesson 1, the chest and the linked events.
+
+## Measuring a change (Teyro HQ)
+
+Every screen view carries `FLOW_VERSION` (`lib/onboarding/v3/flow.ts`). HQ's "New onboarding against the old one" compares the newest version with the 14 to 60 days before it. Change the value only when shipping a change worth measuring on its own: the comparison restarts from that day. The arithmetic is `backend/src/admin/admin-conversion.ts` (one row per person, tested); the Overview and the Onboarding page both read `GET /admin/insights/conversion`.

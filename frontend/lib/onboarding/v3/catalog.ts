@@ -43,13 +43,3 @@ export function fetchCatalog(): Promise<CatalogCourse[]> {
   }
   return cache;
 }
-
-/**
- * Projection: when they finish Chapter 1 at their daily pace. Real numbers
- * from the course (lesson count and minutes), never a promise about skill.
- */
-export function chapterOneFinish(course: CatalogCourse, minutesPerDay: number, from = new Date()) {
-  const days = Math.max(1, Math.ceil(course.chapterOneMinutes / Math.max(5, minutesPerDay)));
-  const date = new Date(from.getTime() + days * 24 * 60 * 60 * 1000);
-  return { days, date };
-}

@@ -66,20 +66,6 @@ export function isStory(c: CatalogCourse): boolean {
   return c.isOriginal;
 }
 
-/** When the whole course is done at their daily pace (real lesson minutes). */
-export function courseFinish(c: CatalogCourse, minutesPerDay: number, from = new Date()) {
-  const total = c.totalMinutes && c.totalMinutes > 0 ? c.totalMinutes : c.totalLessons * Math.max(1, c.firstLesson.durationMinutes);
-  const days = Math.max(1, Math.ceil(total / Math.max(5, minutesPerDay)));
-  return { days, date: new Date(from.getTime() + days * 24 * 60 * 60 * 1000), minutes: total };
-}
-
-/** "≈ 6 weeks", "≈ 3 months": a readable span for the finish line. */
-export function spanOf(days: number): string {
-  if (days <= 10) return `${days} ${days === 1 ? 'day' : 'days'}`;
-  if (days <= 60) return `about ${Math.round(days / 7)} weeks`;
-  return `about ${Math.round(days / 30)} months`;
-}
-
 /**
  * Why this course matters for the goal they picked: a plain statement of
  * what the skill is for, never a promise of a job, a raise or a result.
@@ -88,10 +74,3 @@ export function goalWhy(goalId: string | undefined): string | null {
   return goalById(goalId)?.why ?? null;
 }
 
-export function day(d: Date) {
-  return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-}
-
-export function monthDay(d: Date) {
-  return d.toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
-}

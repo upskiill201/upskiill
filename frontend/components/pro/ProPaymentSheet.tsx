@@ -6,9 +6,15 @@
  * for a card below, inside our own bottom sheet, so the paywall knows when someone
  * backs out (moment 4: checkout recovery) or their card is declined.
  *
+ * Loaded before it's asked for (2026-12-23): the paywall mounts this sheet
+ * parked and invisible, so Stripe's form is ready when someone taps instead
+ * of starting to load then, and a card they typed is still there if they go
+ * back and return.
+ *
  * Flow (server confirms, setup-first for trials):
  *   elements.submit → createConfirmationToken → POST /pro/subscribe
- *     succeeded              → finalize → onSuccess
+ *     (lib/pro/checkout: resent with the same attempt id if the connection drops)
+ *     succeeded              → onSuccess (the answer carries the new access)
  *     requires_action        → stripe.handleNextAction (3DS) → finalize
  *     requires_confirmation  → stripe.confirmPayment (pay-now plans) → finalize
  *   402 PAYMENT_FAILED       → onFailed (decline screen)
@@ -24,18 +30,18 @@ import {
   type StripeElementsOptions,
   type StripeExpressCheckoutElementConfirmEvent,
 } from '@stripe/stripe-js';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Glyph } from '@/components/art/Glyph';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   newId,
-  proApi,
   ProApiError,
   type PaywallMoment,
   type PricingTier,
   type ProPlan,
   type ProStatus,
 } from '@/lib/pro/api';
+import { finalizeWithPatience, submitCard } from '@/lib/pro/checkout';
 import { formatDay, formatPrice } from '@/lib/pro/copy';
 import { playHaptic } from '@/lib/haptics';
 import styles from './ProPaywall.module.css';
@@ -74,12 +80,17 @@ export interface SheetFailure {
 }
 
 interface Props {
+  /** False = parked: loaded and invisible, waiting for the tap. */
   open: boolean;
   sheet: SheetPlan;
   moment: PaywallMoment;
   paywallSessionId: string;
   /** Called when the learner closes the sheet without paying. attemptId if they had pressed pay. */
-  onClose: (attemptId: string | null) => void;
+  onClose: (attemptId: string | null, seen: Record<string, unknown>) => void;
+  /** The price in the visitor's own currency, when the paywall showed one. */
+  localAmount?: string | null;
+  /** What happened on the form: it became ready, they started typing a card. For HQ. */
+  onFormSeen?: (type: 'SHEET_READY' | 'CARD_STARTED', meta: Record<string, unknown>) => void;
   onSuccess: (status: ProStatus, trial: boolean) => void;
   onFailed: (failure: SheetFailure, attemptId: string | null) => void;
   onTrialUsed: () => void;
@@ -140,24 +151,6 @@ function stripeAppearance(dark: boolean) {
   };
 }
 
-/**
- * Finishes the checkout, giving a slow bank check time to land (founder,
- * 2026-12-14: a learner must never be told a trial started when it didn't,
- * and never be told it failed when the bank is still deciding). Asks again
- * every 3 seconds for about 20 seconds while the server answers
- * CARD_CHECK_PENDING; anything else is final.
- */
-async function finalizeWithPatience(attemptId: string): Promise<ProStatus> {
-  for (let i = 0; ; i++) {
-    try {
-      return await proApi.finalize(attemptId);
-    } catch (err) {
-      if (!(err instanceof ProApiError) || err.code !== 'CARD_CHECK_PENDING' || i >= 3) throw err;
-      await new Promise((r) => setTimeout(r, 3000));
-    }
-  }
-}
-
 export default function ProPaymentSheet(props: Props) {
   const { open, sheet } = props;
   const reduce = useReducedMotion();
@@ -174,38 +167,36 @@ export default function ProPaymentSheet(props: Props) {
   }, [sheet.trial, sheet.amountMinor, dark]);
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className={styles.sheetBackdrop}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={() => props.onClose(null)}
-        >
-          <motion.div
-            className={styles.sheet}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Payment details"
-            initial={reduce ? { opacity: 0 } : { y: '100%' }}
-            animate={reduce ? { opacity: 1 } : { y: 0 }}
-            exit={reduce ? { opacity: 0 } : { y: '100%' }}
-            transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Elements key={dark ? 'dark' : 'light'} stripe={getStripe()} options={options}>
-              <SheetBody {...props} />
-            </Elements>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <motion.div
+      className={`${styles.sheetBackdrop} ${open ? '' : styles.sheetParked}`}
+      inert={!open}
+      aria-hidden={!open}
+      initial={false}
+      animate={{ opacity: open ? 1 : 0 }}
+      transition={{ duration: 0.2 }}
+    >
+      <motion.div
+        className={styles.sheet}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Payment details"
+        initial={false}
+        animate={{ y: open || reduce ? 0 : 48 }}
+        transition={{ type: 'spring', damping: 30, stiffness: 320 }}
+      >
+        <Elements key={`${dark ? 'dark' : 'light'}-${sheet.trial ? 'trial' : 'pay'}`} stripe={getStripe()} options={options}>
+          <SheetBody {...props} />
+        </Elements>
+      </motion.div>
+    </motion.div>
   );
 }
 
 function SheetBody({
+  open,
   sheet: shown,
+  localAmount,
+  onFormSeen,
   moment,
   paywallSessionId,
   onClose,
@@ -231,6 +222,35 @@ function SheetBody({
   const [wallets, setWallets] = useState<string[]>([]);
   const [inlineError, setInlineError] = useState<string | null>(null);
   const attemptRef = useRef<string | null>(null);
+
+  // What HQ needs to tell "changed their mind" from "the form never came".
+  const openedAt = useRef(0);
+  const readyLogged = useRef(false);
+  const typed = useRef(false);
+  useEffect(() => {
+    if (!open) return;
+    openedAt.current = Date.now();
+    attemptRef.current = null;
+    setInlineError(null);
+  }, [open]);
+  useEffect(() => {
+    if (!open || !ready || readyLogged.current) return;
+    readyLogged.current = true;
+    onFormSeen?.('SHEET_READY', { ms: Date.now() - openedAt.current, wallets });
+  }, [open, ready, wallets, onFormSeen]);
+  const close = () => {
+    if (busy) return;
+    onClose(attemptRef.current, { ms: Date.now() - openedAt.current, ready, typed: typed.current, wallets });
+  };
+  // Escape closes it, like tapping the cross.
+  const closeRef = useRef(close);
+  closeRef.current = close;
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && closeRef.current();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   const trialEnd = useMemo(() => new Date(Date.now() + sheet.trialDays * 86_400_000), [sheet.trialDays]);
   const intervalWord = sheet.plan === 'YEARLY' ? 'year' : 'month';
@@ -308,7 +328,7 @@ function SheetBody({
     }
 
     try {
-      const result = await proApi.subscribe({
+      const sent = await submitCard({
         plan: sheet.plan,
         confirmationTokenId: confirmationToken.id,
         attemptId,
@@ -319,35 +339,40 @@ function SheetBody({
         returnPath: '/pro/welcome',
         tier: sheet.tier,
       });
-
-      if (result.status === 'requires_action' && result.clientSecret) {
-        const { error } = await stripe.handleNextAction({ clientSecret: result.clientSecret });
-        if (error) throw error;
-      } else if (result.status === 'requires_confirmation' && result.clientSecret) {
-        const { error } = await stripe.confirmPayment({
-          clientSecret: result.clientSecret,
-          confirmParams: {
-            confirmation_token: confirmationToken.id,
-            return_url: `${window.location.origin}/pro/welcome`,
-          },
-          redirect: 'if_required',
-        });
-        if (error) throw error;
+      if (sent.kind === 'next') {
+        const { result } = sent;
+        if (result.status === 'requires_action' && result.clientSecret) {
+          const { error } = await stripe.handleNextAction({ clientSecret: result.clientSecret });
+          if (error) throw error;
+        } else if (result.status === 'requires_confirmation' && result.clientSecret) {
+          const { error } = await stripe.confirmPayment({
+            clientSecret: result.clientSecret,
+            confirmParams: {
+              confirmation_token: confirmationToken.id,
+              return_url: `${window.location.origin}/pro/welcome`,
+            },
+            redirect: 'if_required',
+          });
+          if (error) throw error;
+        }
       }
 
-      const status = await finalizeWithPatience(attemptId);
+      const status = sent.kind === 'on' ? sent.status : await finalizeWithPatience(attemptId);
+      const trial = sent.kind === 'on' ? sent.trial : sent.result.trial;
       // Never celebrate a trial the server doesn't have (2026-12-13: one
       // learner saw "trial started" with no subscription behind it).
       if (!status.isPro) {
         throw new ProApiError(
-          "Your trial didn't start yet. Nothing was charged. Try again in a moment.",
+          trial
+            ? "Your trial didn't start yet. Nothing was charged. Try again in a moment."
+            : "We can't see your payment yet. Wait a minute and reopen Teyro before you try again, so you don't pay twice.",
           409,
           'NOT_ACTIVE_YET',
           {},
         );
       }
       playHaptic('success');
-      onSuccess(status, result.trial);
+      onSuccess(status, trial);
     } catch (err) {
       setBusy(false);
       wallet?.paymentFailed({ reason: 'fail' });
@@ -403,7 +428,7 @@ function SheetBody({
         <div>
           <p className={styles.sheetEyebrow}>Teyro Pro · {sheet.plan === 'YEARLY' ? 'Yearly' : 'Monthly'}</p>
           <h2 className={styles.sheetTitle}>
-            {sheet.trial ? `$0 today, then ${formatPrice(sheet.amountMinor)}/${intervalWord}` : `${formatPrice(sheet.amountMinor)} today`}
+            {sheet.trial ? 'Start my free trial' : `${formatPrice(sheet.amountMinor)} today`}
           </h2>
         </div>
         <button
@@ -411,23 +436,39 @@ function SheetBody({
           className={styles.sheetClose}
           aria-label="Close payment"
           disabled={busy}
-          onClick={() => onClose(attemptRef.current)}
+          onClick={close}
         >
           <Glyph name="close" size={20} strokeWidth={3} />
         </button>
       </div>
 
-      <ul className={styles.sheetPerks}>
-        {(sheet.trial
-          ? [`$0 today, free for ${sheet.trialDays} days`, 'We remind you 2 days before it ends', 'Cancel anytime in Settings']
-          : [`${formatPrice(sheet.amountMinor)} today, then every ${intervalWord}`, 'Cancel anytime in Settings']
-        ).map((t) => (
-          <li key={t}>
-            <Glyph name="checkCircle" size={16} strokeWidth={2.6} />
-            {t}
-          </li>
-        ))}
-      </ul>
+      {sheet.trial ? (
+        <div className={styles.due}>
+          <p className={styles.dueRow}>
+            <strong>Due today</strong>
+            <strong className={styles.dueZero}>{formatPrice(0)}</strong>
+          </p>
+          <p className={styles.dueRow}>
+            <span>Due {formatDay(trialEnd)}, only if you stay</span>
+            <span>
+              {formatPrice(sheet.amountMinor)}
+              {localAmount && !localAmount.startsWith('$') ? ` (about ${localAmount})` : ''}
+            </span>
+          </p>
+          <p className={styles.dueWhy}>
+            Why a card? So your lessons don&rsquo;t stop when the free days end. We remind you 2 days before.
+          </p>
+        </div>
+      ) : (
+        <ul className={styles.sheetPerks}>
+          {[`${formatPrice(sheet.amountMinor)} today, then every ${intervalWord}`, 'Cancel anytime in Settings'].map((t) => (
+            <li key={t}>
+              <Glyph name="checkCircle" size={16} strokeWidth={2.6} />
+              {t}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {!loadFailed && (
         <div className={wallets.length > 0 ? styles.sheetWallets : undefined}>
@@ -494,10 +535,16 @@ function SheetBody({
             onCardError?.(e.error?.message ?? 'The card form failed to load', 'element_load_failed');
           }}
           onReady={() => setReady(true)}
+          onChange={(e) => {
+            if (e.empty || typed.current) return;
+            typed.current = true;
+            onFormSeen?.('CARD_STARTED', { method: e.value.type, ms: Date.now() - openedAt.current });
+          }}
           options={{
             layout: 'tabs',
             // The wallets have their own big buttons above when the device has them.
-            wallets: wallets.length > 0 ? { applePay: 'never', googlePay: 'never' } : undefined,
+            // Link stays out, as it does above: one form, one decision.
+            wallets: wallets.length > 0 ? { applePay: 'never', googlePay: 'never', link: 'never' } : { link: 'never' },
             applePay,
           }}
         />
@@ -512,7 +559,7 @@ function SheetBody({
         disabled={!stripe || !ready || busy}
         onClick={() => void pay()}
       >
-        {busy ? 'Checking your card…' : sheet.trial ? `Try for ${formatPrice(0)}` : `Pay ${formatPrice(sheet.amountMinor)}`}
+        {busy ? 'Checking your card…' : sheet.trial ? 'Start my free trial' : `Pay ${formatPrice(sheet.amountMinor)}`}
       </button>
       {slow && (
         <p className={styles.sheetWait} role="status">
@@ -523,9 +570,9 @@ function SheetBody({
       <p className={styles.sheetFine}>
         <Glyph name="lock" size={13} strokeWidth={2.6} />
         {sheet.trial
-          ? `Nothing is charged today. ${formatPrice(sheet.amountMinor)} on ${formatDay(trialEnd)}, then every ${intervalWord}${
+          ? `Nothing is charged today. Then ${formatPrice(sheet.amountMinor)} every ${intervalWord} from ${formatDay(trialEnd)}${
               sheet.renewalMinor !== sheet.amountMinor ? ` (${formatPrice(sheet.renewalMinor)} from the second year)` : ''
-            }. We remind you 2 days before. Cancel anytime in Settings.`
+            }. Cancel anytime in Settings.`
           : `Charged today, then every ${intervalWord}. Cancel anytime in Settings.`}
       </p>
     </div>

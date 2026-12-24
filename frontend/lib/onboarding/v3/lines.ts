@@ -29,14 +29,12 @@ export function lineFor(
   const name = firstName(a.name);
   const topic = extra.topic ?? 'it';
   switch (step) {
-    case 'intro':
-      return beat("Hi there! I'm Tey. Let's find the right course and get you learning today.", 'greeting');
     case 'learn':
       return beat('What do you want to learn?', 'curious');
     case 'name':
       return beat(extra.topic ? `${extra.topic}, great choice! I'll start building your course. What should I call you?` : 'What should I call you?', 'excited');
     case 'source':
-      return beat(name ? `Nice to meet you, ${name}! How did you hear about Teyro?` : 'How did you hear about Teyro?', 'curious');
+      return beat(name ? `Last one, ${name}: how did you hear about Teyro?` : 'Last one: how did you hear about Teyro?', 'curious');
     case 'goal':
       return beat(`Why are you learning ${topic}? I'll shape your course around it.`, 'thinking');
     case 'experience':
@@ -45,16 +43,12 @@ export function lineFor(
       return beat(name ? `What's your daily learning goal, ${name}?` : "What's your daily learning goal?", 'encouraging');
     case 'outcome':
       return beat(extra.topic ? `Here's what ${extra.topic} will do for you${name ? `, ${name}` : ''}.` : "Here's what this course will do for you.", 'excited');
-    case 'projection':
-      return beat("Here's what your daily goal adds up to, all the way to the finish line.", 'excited');
     case 'reminder-time':
       return beat('When should I remind you to learn?', 'mischievous');
     case 'commit':
       return beat('Make it official. Hold the button to commit.', 'encouraging');
     case 'save':
       return beat(name ? `Your plan is ready, ${name}! Save it so it's all here tomorrow.` : "Your plan is ready! Save it so it's all here tomorrow.", 'celebrating');
-    case 'install':
-      return beat(name ? `Last thing, ${name}: keep me close so I can nudge you at your time.` : 'Last thing: keep me close so I can nudge you at your time.', 'supportive');
     default:
       return null;
   }

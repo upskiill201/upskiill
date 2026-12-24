@@ -388,9 +388,8 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--text-secondary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .barTrack {

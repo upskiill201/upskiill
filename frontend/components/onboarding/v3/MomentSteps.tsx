@@ -13,8 +13,8 @@ import { Glyph } from '@/components/art/Glyph';
 import { playOnboardingCue, resetCommitTicks } from '@/lib/audio/onboardingAudio';
 import { duckOnboardingMusic } from '@/lib/audio/onboardingMusic';
 import { celebrationHaptic, playHaptic } from '@/lib/haptics';
-import { chapterOneFinish, type CatalogCourse } from '@/lib/onboarding/v3/catalog';
-import { buildsOf, canDoOf, courseFinish, day, goalWhy, headlineOutcome, isStory, monthDay, spanOf } from '@/lib/onboarding/v3/value';
+import type { CatalogCourse } from '@/lib/onboarding/v3/catalog';
+import { buildsOf, canDoOf, goalWhy, headlineOutcome, isStory } from '@/lib/onboarding/v3/value';
 import { kitCss as css } from '@/components/kit/Kit';
 
 
@@ -55,7 +55,7 @@ export function OutcomeStep(props: { course: CatalogCourse; minutes: number; goa
   const how: { art: ArtName; title: string; sub: string }[] = [
     isStory(c)
       ? { art: 'book', title: 'Lessons that read like a story', sub: 'Follow characters through real problems, so you want to open the next one.' }
-      : { art: 'cards', title: `${c.totalLessons} bite-size lessons`, sub: `${c.chapters} ${c.chapters === 1 ? 'chapter' : 'chapters'}, about ${c.firstLesson.durationMinutes} minutes each` },
+      : { art: 'cards', title: 'Bite-size lessons', sub: `About ${c.firstLesson.durationMinutes} minutes each, one small step at a time.` },
     {
       art: 'target',
       title: 'You do it, not just watch it',
@@ -146,127 +146,6 @@ export function OutcomeStep(props: { course: CatalogCourse; minutes: number; goa
           ))}
         </ul>
       </section>
-    </div>
-  );
-}
-
-/** "At 10 min a day you finish Chapter 1 by Fri, Nov 6", drawn as a rising curve. */
-export function ProjectionStep(props: { course: CatalogCourse; minutes: number }) {
-  const reduce = useReducedMotion();
-  const { days, date } = chapterOneFinish(props.course, props.minutes);
-  const finish = courseFinish(props.course, props.minutes);
-  const headline = headlineOutcome(props.course);
-  const builds = buildsOf(props.course, 2);
-  const [drawn, setDrawn] = useState(false);
-
-  useEffect(() => {
-    playOnboardingCue('projection');
-    const t = window.setTimeout(() => {
-      setDrawn(true);
-      playHaptic('success');
-    }, reduce ? 0 : 1100);
-    return () => window.clearTimeout(t);
-  }, [reduce]);
-
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="w-full rounded-[20px] border-2 border-[var(--border)] bg-[var(--bg-page)] p-4" style={{ boxShadow: '0 4px 0 var(--border)' }}>
-        <svg viewBox="0 0 320 160" className="w-full h-auto" role="img" aria-label={`Chapter 1 done in ${days} days`}>
-          <defs>
-            <linearGradient id="ob-area" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="var(--color-brand)" stopOpacity="0.22" />
-              <stop offset="1" stopColor="var(--color-brand)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          {[40, 75, 110].map((y) => (
-            <line key={y} x1="16" y1={y} x2="304" y2={y} stroke="var(--border)" strokeWidth="1.5" strokeDasharray="4 6" />
-          ))}
-          <line x1="16" y1="136" x2="304" y2="136" stroke="var(--border)" strokeWidth="2" />
-          <motion.path
-            d="M16 134 C 90 130, 150 106, 200 78 S 280 28, 300 24 L300 136 L16 136 Z"
-            fill="url(#ob-area)"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: drawn ? 1 : 0 }}
-            transition={{ duration: 0.5 }}
-          />
-          <motion.path
-            d="M16 134 C 90 130, 150 106, 200 78 S 280 28, 300 24"
-            fill="none"
-            stroke="var(--color-brand)"
-            strokeWidth="7"
-            strokeLinecap="round"
-            initial={reduce ? false : { pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.1, ease: 'easeOut' }}
-          />
-          <circle cx="16" cy="134" r="7" fill="var(--color-brand)" />
-          <motion.g
-            initial={reduce ? false : { scale: 0, opacity: 0 }}
-            animate={{ scale: drawn ? 1 : 0, opacity: drawn ? 1 : 0 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 12 }}
-            style={{ transformOrigin: '300px 24px' }}
-          >
-            <circle cx="300" cy="24" r="13" fill="var(--success-green)" />
-            <path d="M294 24l4 4 8-9" stroke="var(--bg-page)" strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          </motion.g>
-          <text x="16" y="154" fontSize="12" fontWeight="800" fill="var(--text-secondary)">
-            Today
-          </text>
-          <text x="304" y="154" fontSize="12" fontWeight="800" fill="var(--text-secondary)" textAnchor="end">
-            {day(date)}
-          </text>
-        </svg>
-      </div>
-      <motion.p
-        className="text-center text-[19px] leading-snug font-extrabold text-[var(--color-ink)]"
-        style={{ fontFamily: 'var(--font-celebration), var(--font-jakarta), sans-serif' }}
-        initial={reduce ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: drawn ? 1 : 0, y: drawn ? 0 : 8 }}
-      >
-        At {props.minutes} min a day, you finish Chapter 1 by {day(date)}
-      </motion.p>
-      <p className="text-center text-[14px] font-semibold text-[var(--text-secondary)]">
-        {props.course.chapterOneLessons} lessons, about {props.course.chapterOneMinutes} minutes in all. That&apos;s {days}{' '}
-        {days === 1 ? 'day' : 'days'} from now.
-      </p>
-
-      {/* The finish line (founder, 2026-12-04): not just Chapter 1, the whole
-          course, and what they'll be able to do by then. Real minutes. */}
-      <motion.div
-        className="rounded-[20px] border-2 p-4"
-        style={{
-          borderColor: 'color-mix(in srgb, var(--success-green) 45%, var(--border))',
-          background: 'color-mix(in srgb, var(--success-green) 7%, var(--bg-page))',
-          boxShadow: '0 4px 0 color-mix(in srgb, var(--success-green) 45%, var(--border))',
-        }}
-        initial={reduce ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: drawn ? 1 : 0, y: drawn ? 0 : 12 }}
-        transition={{ delay: reduce ? 0 : 0.25, duration: 0.3 }}
-      >
-        <div className="flex items-center gap-3">
-          <Art name="trophy" size={52} />
-          <div>
-            <p className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-[var(--text-muted)]">The finish line</p>
-            <p className="text-[17px] font-extrabold leading-snug text-[var(--color-ink)]">
-              The whole course by {monthDay(finish.date)}
-            </p>
-            <p className="text-[13.5px] font-semibold text-[var(--text-secondary)]">
-              {props.course.totalLessons} lessons, {spanOf(finish.days)} at {props.minutes} min a day
-            </p>
-          </div>
-        </div>
-        {(headline || builds.length > 0) && (
-          <div className="mt-3 border-t-2 border-dashed border-[var(--border)] pt-3">
-            <p className="mb-2 text-[14px] font-extrabold text-[var(--color-ink)]">By then, you&apos;ll be able to:</p>
-            <ul className="flex flex-col gap-2">
-              {headline && <Can text={headline} i={0} reduce={reduce} />}
-              {builds.map((b, i) => (
-                <Can key={b} text={b} i={i + 1} reduce={reduce} />
-              ))}
-            </ul>
-          </div>
-        )}
-      </motion.div>
     </div>
   );
 }
@@ -387,7 +266,8 @@ export function PlanStep(props: { name?: string; goalPhrase?: string; courseTitl
   const pctText = useTransform(pct, (v) => `${Math.round(v)}%`);
 
   useEffect(() => {
-    const per = reduce ? 150 : 380;
+    // Quick on purpose (founder, 2026-12-23): about a second, not two.
+    const per = reduce ? 100 : 190;
     const timers = lines.map((_, i) =>
       window.setTimeout(() => {
         setShown(i + 1);
@@ -401,7 +281,7 @@ export function PlanStep(props: { name?: string; goalPhrase?: string; courseTitl
       playOnboardingCue('planReady');
       celebrationHaptic('soft');
       props.onDone();
-    }, total + 250);
+    }, total + 150);
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
       window.clearTimeout(end);

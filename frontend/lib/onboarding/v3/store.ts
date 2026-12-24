@@ -4,7 +4,7 @@
  * waiting."), with the lesson they finished and the rewards waiting for them.
  */
 
-import { STEP_INDEX, type AnswersV3, type StepId } from './flow';
+import { FLOW_VERSION, STEP_DEF, STEP_INDEX, flowFor, nextOf, type AnswersV3, type StepId } from './flow';
 import { readCampaign, storedVisitorId } from '@/lib/acquisition/campaign';
 
 export const V3_STORAGE_KEY = 'teyro_onboarding_v3';
@@ -23,9 +23,13 @@ export interface OnboardingV3State {
   answers: AnswersV3;
   anonymousId: string;
   startedAt: string;
+  /** The onboarding version they opened it on (FLOW_VERSION); missing on older saves. */
+  flow?: string;
   lastSeen: string;
   rewards: PendingRewards | null;
   signedUp: boolean;
+  /** Past the paywall (trial, Pro, or no trial possible): the last screens may show. */
+  pastPaywall?: boolean;
   completedAt: string | null;
 }
 
@@ -45,11 +49,12 @@ function fresh(): OnboardingV3State {
   const anonymousId = readCampaign()?.funnelId ?? storedVisitorId() ?? uuid();
   return {
     schemaVersion: 3,
-    step: 'splash',
-    furthest: 'splash',
+    step: 'welcome',
+    furthest: 'welcome',
     answers: { anonymousId },
     anonymousId,
     startedAt: now,
+    flow: FLOW_VERSION,
     lastSeen: now,
     rewards: null,
     signedUp: false,
@@ -76,6 +81,13 @@ export function loadV3(): OnboardingV3State {
     // can't resume mid-lesson, so the lesson starts over from there.
     if ((parsed?.step as string) === 'lesson') parsed.step = 'lesson-intro';
     if (parsed?.schemaVersion !== 3 || !(parsed.step in STEP_INDEX)) return fresh();
+    // Parked on a screen that has left the flow (the splash, lesson 1 before
+    // the trial, the install screen…): on to the next one that's still here.
+    const path = parsed.answers?.path;
+    if (!flowFor(path).some((s) => s.id === parsed.step)) parsed.step = nextOf(parsed.step, path);
+    // Parked on a screen that now comes after the paywall, without having been
+    // through it: back on the way there.
+    if (STEP_DEF[parsed.step].afterPaywall && !parsed.pastPaywall) parsed.step = parsed.signedUp ? 'plan' : 'goal';
     return parsed;
   } catch {
     return fresh();

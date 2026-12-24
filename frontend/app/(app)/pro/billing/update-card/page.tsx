@@ -14,7 +14,7 @@ export default function UpdateCardPage() {
 
   useEffect(() => {
     proApi
-      .portal('payment_method_update', '/dashboard')
+      .portal('payment_method_update', '/pro/billing/updated')
       .then(({ url }) => window.location.assign(url))
       .catch((err) => setError(err instanceof ProApiError ? err.message : 'Could not open billing. Try again.'));
   }, []);

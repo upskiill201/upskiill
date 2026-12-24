@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  HttpException,
   Injectable,
   Logger,
   ServiceUnavailableException,
@@ -68,7 +69,10 @@ export class ProWebhookService {
       await this.prisma.processedWebhookEvent.create({
         data: { provider: PROVIDER, eventId: event.id, eventType: event.type },
       });
-    } catch {
+    } catch (err) {
+      // Only "already have it" is a duplicate. Anything else (database away)
+      // must fail, so Stripe sends the event again instead of us losing it.
+      if ((err as { code?: string } | null)?.code !== 'P2002') throw err;
       return { received: true, duplicate: true };
     }
 
@@ -119,6 +123,7 @@ export class ProWebhookService {
         if (!subId) return;
         const synced = await this.sync.syncSubscription(subId, { stripeEventId: event.id });
         if (!synced) return;
+        await this.noteFailure(obj, synced.userId, event.id);
         this.events.emit('pro.payment_failed', {
           userId: synced.userId,
           invoiceId: obj.id,
@@ -168,6 +173,10 @@ export class ProWebhookService {
         } catch (err) {
           // A declined card is a normal outcome, already recorded on the attempt.
           this.logger.log(`Pro setup ${obj.id} finalize: ${(err as Error).message}`);
+          // Our own hiccup: have Stripe send it again.
+          const outcome = err instanceof HttpException && err.getStatus() < 500;
+          const body = err instanceof HttpException ? (err.getResponse() as { code?: string }) : null;
+          if (!outcome || body?.code === 'CARD_CHECK_PENDING') throw err;
         }
         return;
       }
@@ -212,6 +221,24 @@ export class ProWebhookService {
 
       default:
         return;
+    }
+  }
+
+  /** Keeps the bank's reason for a failed charge, for the person's page in HQ. */
+  private async noteFailure(invoice: Record<string, any>, userId: string, stripeEventId: string): Promise<void> {
+    try {
+      const stripe = this.client.stripe;
+      const payments = await stripe.invoicePayments.list({ invoice: invoice.id, limit: 1 });
+      const pi = idOf(payments.data[0]?.payment?.payment_intent);
+      const e = pi ? (await stripe.paymentIntents.retrieve(pi)).last_payment_error : null;
+      await this.grants.recordEvent(this.prisma, {
+        userId,
+        stripeEventId,
+        type: 'CHARGE_FAILED',
+        data: { code: e?.code ?? null, declineCode: e?.decline_code ?? null, attempt: invoice.attempt_count ?? null },
+      });
+    } catch (err) {
+      this.logger.warn(`Reason for failed invoice ${invoice.id}: ${(err as Error).message}`);
     }
   }
 

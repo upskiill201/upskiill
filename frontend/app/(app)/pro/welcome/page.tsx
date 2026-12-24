@@ -11,6 +11,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { proApi, ProApiError, type ProStatus } from '@/lib/pro/api';
+import { finalizeWithPatience } from '@/lib/pro/checkout';
 import { formatDay } from '@/lib/pro/copy';
 import { celebrationHaptic } from '@/lib/haptics';
 import styles from '@/components/pro/ProPaywall.module.css';
@@ -31,7 +32,7 @@ export default function ProWelcomePage() {
         attemptId = null;
       }
       try {
-        let status = attemptId ? await proApi.finalize(attemptId) : await proApi.status();
+        let status = attemptId ? await finalizeWithPatience(attemptId) : await proApi.status();
         // The webhook may still be on its way: give it a few seconds.
         for (let i = 0; !status.isPro && i < 5; i++) {
           await new Promise((r) => setTimeout(r, 2000));
@@ -47,7 +48,7 @@ export default function ProWelcomePage() {
           celebrationHaptic('big');
           setState({ kind: 'done', status });
         } else {
-          setState({ kind: 'failed', message: "We couldn't confirm your payment yet. Nothing extra was charged." });
+          setState({ kind: 'failed', message: "We couldn't confirm your payment yet. Wait a minute and check again before you pay a second time." });
         }
       } catch (err) {
         if (!cancelled) {

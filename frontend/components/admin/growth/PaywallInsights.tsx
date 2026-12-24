@@ -19,7 +19,7 @@ import { Glyph } from '@/components/art/Glyph';
 import { Pagination, TabGroup, useAdminData } from '@/components/admin/AdminUI';
 import { Bars, Funnel, Panel, SeriesChart, Tile, ago, compact, hq as h, rangeQuery, type GrowthRange } from '@/components/admin/hq/HQ';
 import g from '@/components/admin/hq/growth.module.css';
-import { exitReasonLabel, momentLabel, planLabel } from '@/lib/admin/growthLabels';
+import { exitReasonLabel, stopLabel, momentLabel, planLabel } from '@/lib/admin/growthLabels';
 
 interface PaywallData {
   funnel: { key: string; label: string; count: number; pct: number }[];
@@ -40,6 +40,8 @@ interface PaywallData {
   depth: { depth: number; sessions: number }[];
   left: { how: string; count: number }[];
   surveys: { reason: string; count: number }[];
+  /** What stopped them at the card form (asked since 2026-12-23). */
+  stops?: { reason: string; count: number }[];
   errors: { type: string; code: string; count: number }[];
   mobileMoney: { step: string; count: number }[];
   series: { day: string; views: number; won: number }[];
@@ -104,6 +106,14 @@ function describe(e: SessionEvent): string {
       return m.trialEligible === false ? 'Saw the paywall (no trial: already used)' : 'Saw the paywall';
     case 'SCROLL_DEPTH':
       return `Scrolled ${m.depth}% of the way down`;
+    case 'VALUE_CONTINUE':
+      return `Continued to the plans${secs(m.ms) ? ` after ${secs(m.ms)}` : ''}`;
+    case 'SHEET_READY':
+      return `Card form ready${secs(m.ms) ? ` after ${secs(m.ms)}` : ' at once'}${Array.isArray(m.wallets) && m.wallets.length ? ` (${m.wallets.join(', ')})` : ''}`;
+    case 'CARD_STARTED':
+      return 'Started typing a card';
+    case 'RECOVERY_REASON':
+      return `Said what stopped them: ${stopLabel(String(m.reason ?? ''))}`;
     case 'PLANS_SEEN':
       return 'The plans came into view';
     case 'TIMELINE_SEEN':
@@ -111,11 +121,11 @@ function describe(e: SessionEvent): string {
     case 'PLAN_SELECT':
       return `Switched to ${plan ?? 'a plan'}`;
     case 'CTA_TAP':
-      return m.enabled === false ? `Tapped Start (${plan}) while card payments were off` : `Tapped Try for $0.00 (${plan})`;
+      return m.enabled === false ? `Tapped Start (${plan}) while card payments were off` : `Tapped Start my free trial (${plan})`;
     case 'SHEET_OPEN':
       return `Card form opened (${plan})`;
     case 'SHEET_CLOSE':
-      return 'Closed the card form';
+      return `Closed the card form${secs(m.ms) ? ` after ${secs(m.ms)}` : ''}${m.ready === false ? ', before it loaded' : ''}`;
     case 'CARD_ERROR':
       return `Card problem: ${String(m.message ?? e.code ?? 'unknown')}`;
     case 'PAYMENT_SUBMIT':
@@ -141,7 +151,7 @@ function describe(e: SessionEvent): string {
     case 'MOBILE_MONEY_OPEN':
       return 'Opened Mobile Money';
     case 'MOBILE_MONEY_STEP':
-      return `Mobile Money: ${MOMO_LABEL[String(m.step)] ?? String(m.step ?? '')}`;
+      return `Mobile Money: ${MOMO_LABEL[String(m.step)] ?? String(m.step ?? '')}${m.message ? ` (${String(m.message)})` : ''}`;
     case 'OFFER_SHOWN':
       return 'Was shown the one-time offer';
     case 'OFFER_ACCEPTED':
@@ -149,7 +159,7 @@ function describe(e: SessionEvent): string {
     case 'OFFER_DISMISSED':
       return 'Said no to the offer';
     case 'RECOVERY_SHOWN':
-      return 'Was offered another way to pay';
+      return 'Was asked what stopped them';
     case 'RECOVERY_ACCEPTED':
       return 'Tried again';
     case 'RECOVERY_DISMISSED':
@@ -220,15 +230,10 @@ export function PaywallInsights({ range, moment }: { range: GrowthRange; moment:
 
   const t = data.totals;
   const funnel = (data.funnel ?? []).map((s) => ({ key: s.key, label: s.label, count: s.count, pctOfSignups: s.pct }));
-  const depthRows = (data.depth ?? []).map((d) => ({
-    label: d.depth === 0 ? "Didn't scroll" : d.depth === 100 ? 'All the way down' : `${d.depth}% down`,
-    value: d.sessions,
-  }));
-
   return (
     <>
       <div className={h.tiles}>
-        <Tile icon={<Glyph name="eye" size={19} />} tone="var(--color-brand)" label="Saw the paywall" value={compact(t.saw)} />
+        <Tile icon={<Glyph name="eye" size={19} />} tone="var(--color-brand)" label="Paywall visits" value={compact(t.saw)} foot="One person can visit more than once" />
         <Tile
           icon={<Glyph name="crown" size={19} />}
           tone="var(--success-green)"
@@ -273,8 +278,18 @@ export function PaywallInsights({ range, moment }: { range: GrowthRange; moment:
             </p>
           )}
         </Panel>
-        <Panel title="How far down they read" note="Deepest point each session reached">
-          <Bars tone="var(--color-brand)" rows={depthRows} />
+        <Panel title="What stopped them" note="Tapped on the paywall’s “What stopped you?”, or answered as they left">
+          {data.surveys.length === 0 && !data.stops?.length ? (
+            <p className={h.empty}>Nobody has said yet.</p>
+          ) : (
+            <Bars
+              tone="var(--error-red)"
+              rows={[
+                ...(data.stops ?? []).map((r) => ({ label: stopLabel(r.reason), value: r.count })),
+                ...data.surveys.map((r) => ({ label: exitReasonLabel(r.reason), value: r.count })),
+              ].sort((x, y) => y.value - x.value)}
+            />
+          )}
         </Panel>
       </div>
 
@@ -291,15 +306,12 @@ export function PaywallInsights({ range, moment }: { range: GrowthRange; moment:
           />
         </Panel>
         <Panel title="How the rest left" note="Sessions that didn't start a trial">
-          {data.left.length === 0 && data.surveys.length === 0 ? (
+          {data.left.length === 0 ? (
             <p className={h.empty}>Nobody yet.</p>
           ) : (
             <Bars
               tone="var(--error-red)"
-              rows={[
-                ...data.left.map((r) => ({ label: LEFT_LABEL[r.how] ?? r.how, value: r.count })),
-                ...data.surveys.map((r) => ({ label: `Said: ${exitReasonLabel(r.reason)}`, value: r.count })),
-              ]}
+              rows={data.left.map((r) => ({ label: LEFT_LABEL[r.how] ?? r.how, value: r.count }))}
             />
           )}
         </Panel>

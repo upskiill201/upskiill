@@ -93,7 +93,10 @@ export class ProController {
    * only. `show=1` comes only from the paywall as it opens: that is the
    * moment a learner sees the founding price, so it starts their 24 hours.
    */
-  @Throttle({ default: { limit: 60, ttl: 60000 } })
+  // Everyone reaches these through the website's own servers, so one address
+  // can stand for many people: a tight per-address limit here refused real
+  // customers. Card tries are capped per account in ProCheckoutService.
+  @Throttle({ default: { limit: 300, ttl: 60000 } })
   @UseGuards(OptionalJwtAuthGuard)
   @Get('plans')
   async plans(@Req() req: Request & { user?: { id: string } | null }, @Query('show') show?: string) {
@@ -153,7 +156,7 @@ export class ProController {
     };
   }
 
-  @Throttle({ default: { limit: 60, ttl: 60000 } })
+  @Throttle({ default: { limit: 300, ttl: 60000 } })
   @UseGuards(AuthGuard('jwt'))
   @Get('status')
   async status(@Req() req: AuthedRequest) {
@@ -190,7 +193,7 @@ export class ProController {
     };
   }
 
-  @Throttle({ default: { limit: 5, ttl: 60000 } })
+  @Throttle({ default: { limit: 60, ttl: 60000 } })
   @UseGuards(AuthGuard('jwt'))
   @HttpCode(HttpStatus.OK)
   @Post('subscribe')
@@ -198,7 +201,7 @@ export class ProController {
     return this.checkout.subscribe(req.user.id, dto);
   }
 
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle({ default: { limit: 120, ttl: 60000 } })
   @UseGuards(AuthGuard('jwt'))
   @HttpCode(HttpStatus.OK)
   @Post('subscribe/finalize')
@@ -214,11 +217,12 @@ export class ProController {
     return this.mesomb.start(req.user.id, dto);
   }
 
-  @Throttle({ default: { limit: 60, ttl: 60000 } })
+  @Throttle({ default: { limit: 600, ttl: 60000 } })
   @UseGuards(AuthGuard('jwt'))
   @HttpCode(HttpStatus.OK)
   @Post('paywall-events')
   async paywallEvents(@Req() req: AuthedRequest, @Body() dto: PaywallEventsDto) {
+    if (dto.events.some((e) => e.type === 'SHEET_OPEN')) void this.checkout.prepare(req.user.id);
     const { country, tier } = await this.displayTier(req);
     return this.paywall.recordEvents({ userId: req.user.id, anonymousId: null }, dto.events, { country, tier });
   }
@@ -230,6 +234,15 @@ export class ProController {
   async exitSurvey(@Req() req: AuthedRequest, @Body() dto: ExitSurveyDto) {
     const { tier } = await this.displayTier(req);
     return this.paywall.exitSurvey(req.user.id, dto, tier);
+  }
+
+  /** Back from "Update card" after a failed payment: charge the new card now. */
+  @Throttle({ default: { limit: 30, ttl: 60000 } })
+  @UseGuards(AuthGuard('jwt'))
+  @HttpCode(HttpStatus.OK)
+  @Post('retry-payment')
+  retryPayment(@Req() req: AuthedRequest) {
+    return this.checkout.retryOverdue(req.user.id);
   }
 
   /** Stripe's hosted page to update the card, switch plan or cancel. */

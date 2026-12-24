@@ -3,12 +3,12 @@
 /**
  * Onboarding v3 (founder, 2026-10-22; Duolingo's order and look 2026-10-23).
  *
- *   splash → welcome → Tey → "I want to learn…" → name → how did you hear →
- *   why → how much do you know → daily goal → what you'll get → projection →
+ *   welcome → "I want to learn…" → name → how did you hear →
+ *   why → how much do you know → daily goal → what you'll get →
  *   reminder time → commit → (know some: jump-ahead hero → placement test)
  *   → gift chest for coming this far → save your progress
- *   (signup) → building your plan → Pro paywall → result → install +
- *   reminders → the app (straight back into lesson 1, or the placed chapter).
+ *   (signup) → building your plan → Pro paywall → the app (straight
+ *   into lesson 1, or the placed chapter).
  *
  * What keeps people going, all honest: a progress bar with a head start, Tey
  * typing every line to them by name with keyboard clicks, a sound and a
@@ -18,10 +18,11 @@
  * resume, and a "wait, don't go" sheet only when leaving would lose something.
  */
 
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSWRConfig } from 'swr';
-import ProPaywall from '@/components/pro/ProPaywall';
+import { loadPaywall, warmPaywallCode, warmPlans } from '@/lib/pro/warm';
 import { useAudioContext } from '@/context/AudioContext';
 import { lessonHref } from '@/hooks/useCourse';
 import { ME_KEY } from '@/hooks/useMe';
@@ -40,7 +41,9 @@ import type { Beat } from '@/lib/onboarding/dialogue/types';
 import { fetchCatalog, type CatalogCourse } from '@/lib/onboarding/v3/catalog';
 import {
   STEP_DEF,
+  AFTER_PAYWALL,
   STEP_INDEX,
+  TASTE_BEFORE_PAYWALL,
   TIME_OPTIONS,
   losesProgress,
   nextOf,
@@ -58,12 +61,11 @@ import { CAMPAIGN_COURSE_SLUG, readCampaign } from '@/lib/acquisition/campaign';
 import { clearClientSession } from '@/lib/user-cache';
 import { markFirstSession } from '@/lib/awareness/firstSession';
 import { Art } from '@/components/art/Art';
-import { InstallStep } from './InstallStep';
-import { SplashStep, WelcomeStep } from './IntroSteps';
+import { WelcomeStep } from './IntroSteps';
 import { ChestStep, LessonStep, PlacementStep, requestGiftClaim } from './LessonSteps';
-import { prefetchChest, prefetchStart } from '@/lib/onboarding/v3/prefetch';
-import { buildsOf, courseFinish, headlineOutcome, isStory, monthDay } from '@/lib/onboarding/v3/value';
-import { CommitStep, OutcomeStep, PlanStep, ProjectionStep } from './MomentSteps';
+import { prefetchChest, prefetchCohort, prefetchStart } from '@/lib/onboarding/v3/prefetch';
+import { buildsOf, headlineOutcome, isStory } from '@/lib/onboarding/v3/value';
+import { CommitStep, OutcomeStep, PlanStep } from './MomentSteps';
 import { LessonIntroStep, PlacementIntroStep, TasteDoneStep } from './PathSteps';
 import { DailyStep, ExperienceStep, GoalStep, LearnStep, NameStep, SourceStep, TimeStep } from './QuestionSteps';
 import { QuitSheet } from './QuitSheet';
@@ -73,6 +75,13 @@ import { AmbassadorStep } from './AmbassadorStep';
 import { ambassadorApi } from '@/lib/ambassador';
 import { Btn, Footer, Hero, Screen, TeyHero, TeyLine, TopBar, kitCss as css } from '@/components/kit/Kit';
 
+// Its own chunk, fetched a few screens ahead: Stripe's script used to load
+// with the very first onboarding screen.
+const ProPaywall = dynamic(loadPaywall, {
+  ssr: false,
+  loading: () => <div className="h-[100dvh] bg-[var(--bg-page)]" aria-busy="true" />,
+});
+
 const TRANSITION_MS = 200;
 const TEY = (pose: string) => `/User onbarding Assets/tey/${pose}.webp`;
 
@@ -80,7 +89,7 @@ const TEY = (pose: string) => `/User onbarding Assets/tey/${pose}.webp`;
 function moodFor(step: StepId) {
   if (step === 'taste-done' || step === 'chest' || step === 'save' || step === 'result') return 'reward' as const;
   if (step === 'plan' || step === 'paywall') return 'tension' as const;
-  if (step === 'splash' || step === 'welcome' || step === 'intro' || step === 'install') return 'intro' as const;
+  if (step === 'welcome') return 'intro' as const;
   return 'build' as const;
 }
 
@@ -153,13 +162,13 @@ export default function OnboardingV3() {
         .catch(() => undefined);
     }
     const away = Date.now() - new Date(loaded.lastSeen).getTime();
-    if (STEP_INDEX[loaded.step] > STEP_INDEX.intro && !loaded.completedAt && away > 5 * 60 * 1000) {
+    if (STEP_INDEX[loaded.step] > STEP_INDEX.learn && !loaded.completedAt && away > 5 * 60 * 1000) {
       setResumeShown(true);
       trackOnboarding(loaded.anonymousId, loaded.step, 'RESUME', { stepIndex: STEP_INDEX[loaded.step] });
     }
   }, []);
 
-  const step = state?.step ?? 'splash';
+  const step = state?.step ?? 'welcome';
   const def = STEP_DEF[step];
   const answers = useMemo(() => state?.answers ?? {}, [state?.answers]);
   const path = answers.path;
@@ -227,7 +236,10 @@ export default function OnboardingV3() {
   // Analytics: one VIEW per screen.
   useEffect(() => {
     if (!state) return;
-    trackOnboarding(state.anonymousId, step, 'VIEW', { stepIndex: STEP_INDEX[step] });
+    trackOnboarding(state.anonymousId, step, 'VIEW', {
+      stepIndex: STEP_INDEX[step],
+      ...(state.flow ? { answerKey: 'flow', answerValue: state.flow } : {}),
+    });
     viewedAt.current = Date.now();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, state?.anonymousId]);
@@ -253,6 +265,16 @@ export default function OnboardingV3() {
     // The chest's engine and art too, a dozen screens before it opens.
     prefetchChest();
   }, [course]);
+
+  // The paywall's code from the promise on, its prices from signup on.
+  useEffect(() => {
+    if (STEP_INDEX[step] >= STEP_INDEX.commit) warmPaywallCode();
+    if (state?.signedUp) warmPlans();
+    // The class they meet right after.
+    if (step === 'paywall') prefetchCohort(mutateSwr);
+    // Where they land once the trial starts.
+    if (STEP_INDEX[step] >= STEP_INDEX.paywall && course && path !== 'placement') router.prefetch(lessonHref(course.id, 0, course.firstLesson.id));
+  }, [step, state?.signedUp, course, path, router, mutateSwr]);
 
   // The gift for coming this far: a single-use claim, paid into the account
   // at signup. The taste lesson and the placement test bring their own claim;
@@ -313,6 +335,16 @@ export default function OnboardingV3() {
     [update],
   );
 
+  /**
+   * Through the paywall. The server hears it at once, so someone who pays and
+   * closes the tab is never held up by the last screens; `enter` asks again.
+   */
+  const pastPaywall = () => {
+    if (state) void syncServer(true, { ...state, step: 'enter' });
+    update((s) => ({ ...s, pastPaywall: true }));
+    go(AFTER_PAYWALL[0]);
+  };
+
   const startMusic = () => {
     if (musicStarted.current) return;
     musicStarted.current = true;
@@ -355,7 +387,7 @@ export default function OnboardingV3() {
     // screen returns to where they skipped it.
     if (step === 'save' && !state.signedUp && !state.answers.lesson && !state.answers.placement) {
       trackOnboarding(state.anonymousId, step, 'BACK', { stepIndex: STEP_INDEX[step] });
-      go(path === 'placement' ? 'placement-intro' : 'lesson-intro', -1);
+      go(path === 'placement' ? 'placement-intro' : TASTE_BEFORE_PAYWALL ? 'lesson-intro' : 'commit', -1);
       return;
     }
     // After the lesson or test, going back would mean losing it: ask instead.
@@ -365,10 +397,10 @@ export default function OnboardingV3() {
       trackOnboarding(state.anonymousId, step, 'QUIT_PROMPT', { stepIndex: STEP_INDEX[step] });
       return;
     }
-    if (def.postSignup) return;
+    if (def.postSignup || def.afterPaywall) return;
     trackOnboarding(state.anonymousId, step, 'BACK', { stepIndex: STEP_INDEX[step] });
     const prev = prevOf(step, path);
-    go(prev === 'splash' ? 'welcome' : prev, -1);
+    go(prev, -1);
   }, [state, step, def, path, go]);
 
   const answer = useCallback(
@@ -434,13 +466,12 @@ export default function OnboardingV3() {
   );
 
   // ── Full-screen steps ─────────────────────────────────────────────────────
-  if (step === 'splash') return <SplashStep onDone={() => go('welcome')} />;
   if (step === 'welcome') {
     return (
       <WelcomeStep
         onStart={() => {
           startMusic();
-          go('intro');
+          go(nextOf('welcome', path));
         }}
         onLogin={() => {
           // Not a drop-off: they already have an account (Teyro HQ leaves
@@ -607,11 +638,11 @@ export default function OnboardingV3() {
   }
 
   if (step === 'character') {
-    return <CharacterStep direction={direction} name={name} onDone={() => go('class')} />;
+    return <CharacterStep direction={direction} name={name} onDone={() => go(nextOf('character', path))} />;
   }
 
   if (step === 'class') {
-    return <ClassStep direction={direction} courseTitle={course?.title} onDone={() => go('plan')} />;
+    return <ClassStep direction={direction} courseTitle={course?.title} onDone={() => go(nextOf('class', path))} />;
   }
 
   if (step === 'plan') {
@@ -646,9 +677,7 @@ export default function OnboardingV3() {
                 outcome: headlineOutcome(course),
                 builds: buildsOf(course, 3),
                 story: isStory(course),
-                finishDate: monthDay(courseFinish(course, minutes).date),
                 minutesPerDay: minutes,
-                totalLessons: course.totalLessons,
               }
             : null,
         }}
@@ -664,7 +693,7 @@ export default function OnboardingV3() {
         onPro={() => {
           trackOnboarding(state.anonymousId, step, 'PAYWALL', { answerKey: 'outcome', answerValue: 'pro' });
           setPro(true);
-          go('install');
+          pastPaywall();
         }}
         onAmbassador={() => {
           trackOnboarding(state.anonymousId, step, 'PAYWALL', { answerKey: 'outcome', answerValue: 'ambassador' });
@@ -680,7 +709,7 @@ export default function OnboardingV3() {
   }
 
   if (step === 'ambassador') {
-    return <AmbassadorStep direction={direction} name={name} onDone={() => go('install')} />;
+    return <AmbassadorStep direction={direction} name={name} onDone={pastPaywall} />;
   }
 
   if (step === 'result') {
@@ -695,7 +724,7 @@ export default function OnboardingV3() {
               variant="green"
               onClick={() => {
                 celebrationHaptic('soft');
-                go('install');
+                pastPaywall();
               }}
             >
               Continue
@@ -708,8 +737,8 @@ export default function OnboardingV3() {
           title={`You're in${name ? `, ${name}` : ''}!`}
           body={
             course
-              ? `Chapter ${answers.placement?.chapter ?? 1} of ${course.title} is yours, free. Two lessons a day, every day. Go Pro any time for everything.`
-              : 'Your first chapter is yours, free. Two lessons a day, every day. Go Pro any time for everything.'
+              ? `${course.title} is set up and waiting for you.`
+              : 'Your course is set up and waiting for you.'
           }
         />
       </Screen>
@@ -739,8 +768,9 @@ export default function OnboardingV3() {
           // The rest of this session stays calm: the path and Tey, no medal
           // scenes or auto tour on top (lib/awareness/firstSession).
           markFirstSession();
-          // Straight back into lesson 1 at the next card, or to the chapter they placed into.
-          const lessonId = answers.lesson?.lessonId;
+          // Lesson 1, straight away, or the chapter they placed into.
+          // The catalog knows lesson 1 even when the gift's claim never came back.
+          const lessonId = answers.lesson?.lessonId ?? course?.firstLesson.id;
           router.replace(
             answers.courseId && answers.path !== 'placement' && lessonId
               ? lessonHref(answers.courseId, 0, lessonId)
@@ -781,8 +811,6 @@ export default function OnboardingV3() {
       return catalogError ? <CatalogError onRetry={() => setCatalogError(false)} /> : <ListSkeleton />;
     }
     switch (step) {
-      case 'intro':
-        return null;
       case 'learn':
         return (
           <LearnStep
@@ -834,8 +862,6 @@ export default function OnboardingV3() {
         return <DailyStep selected={answers.dailyCommitment} onPick={(id) => answer('dailyCommitment', id as AnswersV3['dailyCommitment'], id)} />;
       case 'outcome':
         return course ? <OutcomeStep course={course} minutes={minutes} goalId={answers.goal} goalPhrase={goal?.phrase} /> : <ListSkeleton />;
-      case 'projection':
-        return course ? <ProjectionStep course={course} minutes={minutes} /> : <ListSkeleton />;
       case 'reminder-time':
         return (
           <TimeStep
@@ -865,11 +891,23 @@ export default function OnboardingV3() {
           <SaveStep
             answers={answers}
             held={held}
+            onTried={(what) =>
+              trackOnboarding(state.anonymousId, step, 'ANSWER', {
+                stepIndex: STEP_INDEX[step],
+                ms: Date.now() - viewedAt.current,
+                answerKey: 'signup',
+                answerValue: what,
+              })
+            }
             onLogin={() => router.push('/login?mode=signin&next=%2Fonboarding')}
             onSaved={async (how) => {
               trackOnboarding(state.anonymousId, step, 'SIGNUP', { answerKey: 'method', answerValue: how });
-              const next = { ...state, signedUp: true, step: 'character' as StepId };
-              update(() => next);
+              const next = { ...state, signedUp: true, step: 'plan' as StepId };
+              // On to the next screen at once; the account settles behind it.
+              // Never navigate after these awaits: they may be further along.
+              update((s) => ({ ...s, signedUp: true }));
+              celebrationHaptic('win');
+              go('plan');
               try {
                 // Logged in to an existing account ("Log in" on this step):
                 // signup never ran, so the lesson they just played joins the
@@ -896,26 +934,13 @@ export default function OnboardingV3() {
                   // the new user so the app never paints someone else.
                   clearClientSession();
                   await mutateSwr(ME_KEY, me, { revalidate: false });
+                  // The cleared caches took the class list with them.
+                  prefetchCohort(mutateSwr, true);
                 }
               } catch {
                 /* the app refetches the user itself */
               }
-              await syncServer(false, next);
-              celebrationHaptic('win');
-              go('character');
-            }}
-          />
-        );
-      case 'install':
-        return (
-          <InstallStep
-            name={name}
-            minutes={minutes}
-            courseTitle={course?.title}
-            onDone={() => go('enter')}
-            onNotificationsAnswer={(value) => {
-              trackOnboarding(state.anonymousId, step, 'PUSH', { answerKey: 'permission', answerValue: value.permission ?? String(value.enabled) });
-              update((s) => ({ ...s, answers: { ...s.answers, notifications: value } }));
+              void syncServer(false, next);
             }}
           />
         );
@@ -924,7 +949,7 @@ export default function OnboardingV3() {
     }
   })();
 
-  const ownsCta = step === 'save' || step === 'install';
+  const ownsCta = step === 'save';
   const canContinue =
     step === 'commit'
       ? !!answers.committed
@@ -933,10 +958,9 @@ export default function OnboardingV3() {
         : def.answerKey
             ? answers[def.answerKey] !== undefined && answers[def.answerKey] !== ''
             : true;
-  const hero = step === 'intro' || step === 'lesson-intro' || step === 'placement-intro';
+  const hero = step === 'lesson-intro' || step === 'placement-intro';
 
   const cta = (() => {
-    if (step === 'intro') return "Let's go";
     if (step === 'lesson-intro') return 'Start lesson';
     if (step === 'placement-intro') return 'Start the test';
     return 'Continue';
@@ -952,7 +976,7 @@ export default function OnboardingV3() {
           <TopBar
             progress={progressFor(step, path)}
             onBack={back}
-            backHidden={busy || def.postSignup}
+            backHidden={busy || def.postSignup || def.afterPaywall}
             muted={isMuted}
             onToggleSound={toggleMute}
           />
@@ -1005,6 +1029,24 @@ export default function OnboardingV3() {
                   Skip
                 </Btn>
               )}
+              {step === 'source' && (
+                <Btn
+                  variant="ghost"
+                  onClick={() => {
+                    // They're in: a question for us never holds them up.
+                    trackOnboarding(state.anonymousId, step, 'ANSWER', {
+                      stepIndex: STEP_INDEX[step],
+                      ms: Date.now() - viewedAt.current,
+                      answerKey: 'source',
+                      answerValue: 'skipped',
+                    });
+                    playHaptic('light');
+                    go(nextOf('source', path));
+                  }}
+                >
+                  Skip
+                </Btn>
+              )}
               {step === 'lesson-intro' && (
                 <Btn
                   variant="ghost"
@@ -1032,7 +1074,7 @@ export default function OnboardingV3() {
                   onClick={() => {
                     // Not now: lesson 1 instead, like a brand-new learner.
                     update((s) => ({ ...s, answers: { ...s.answers, path: 'start' } }));
-                    go('lesson-intro');
+                    go(nextOf('commit', 'start'));
                   }}
                 >
                   Maybe later
@@ -1047,9 +1089,7 @@ export default function OnboardingV3() {
           )
         }
       >
-        {step === 'intro' ? (
-          <Hero art={<TeyHero teySrc={teyArt("greeting")} text={line?.text} size={190} />} />
-        ) : step === 'lesson-intro' || step === 'placement-intro' || step === 'install' ? (
+        {step === 'lesson-intro' || step === 'placement-intro' ? (
           content
         ) : (
           <>
@@ -1064,7 +1104,7 @@ export default function OnboardingV3() {
       {resumeShown && (
         <ResumeCard
           name={name}
-          lessonWaiting={STEP_INDEX[step] <= STEP_INDEX.lesson && answers.path !== 'placement'}
+          lessonWaiting={TASTE_BEFORE_PAYWALL && STEP_INDEX[step] <= STEP_INDEX.lesson && answers.path !== 'placement'}
           onContinue={() => {
             setResumeShown(false);
             startMusic();

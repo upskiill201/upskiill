@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { FaGoogle } from 'react-icons/fa';
 import { signInWithGoogle } from '@/lib/firebase';
 import { saveAccount } from '@/lib/auth/savedAccount';
+import { blocksGoogleSignIn } from '@/lib/pwa/platform';
 import { playHaptic } from '@/lib/haptics';
 import type { AnswersV3 } from '@/lib/onboarding/v3/flow';
 import { Art, type ArtName } from '@/components/art/Art';
@@ -39,6 +40,8 @@ export function SaveStep(props: {
   held: HeldReward[];
   onSaved: (how: 'google' | 'email' | 'existing') => void;
   onLogin: () => void;
+  /** For HQ: what they tried here, so a stop on this screen has a reason. */
+  onTried?: (what: string) => void;
 }) {
   const reduce = useReducedMotion();
   const [view, setView] = useState<View>('options');
@@ -54,6 +57,8 @@ export function SaveStep(props: {
   // and the setup panel ticks its last step.
   const [popup, setPopup] = useState(false);
   const [ready, setReady] = useState(false);
+  // Client only (this step never renders on the server).
+  const [noGoogle] = useState(blocksGoogleSignIn);
 
   // Already signed in (finished onboarding from inside the app): nothing to
   // create, the answers sync to the account instead.
@@ -80,7 +85,7 @@ export function SaveStep(props: {
   const finish = (how: 'google' | 'email') => {
     setReady(true);
     playHaptic('success');
-    window.setTimeout(() => props.onSaved(how), reduce ? 0 : 450);
+    window.setTimeout(() => props.onSaved(how), reduce ? 0 : 250);
   };
 
   /** Back from the setup panel to the form the learner was on, with why. */
@@ -94,6 +99,7 @@ export function SaveStep(props: {
     setError('');
     setBusy(true);
     setPopup(true);
+    props.onTried?.('google');
     let result: Awaited<ReturnType<typeof signInWithGoogle>>;
     try {
       result = await signInWithGoogle();
@@ -101,7 +107,9 @@ export function SaveStep(props: {
       setPopup(false);
       setBusy(false);
       // Closing the popup is a change of mind, not an error.
-      if (!isPopupDismissed(err)) setError("Google didn't cooperate. Try again?");
+      const closed = isPopupDismissed(err);
+      props.onTried?.(closed ? 'google_closed' : 'google_failed');
+      if (!closed) setError("Google didn't open. Try again, or use your email.");
       return;
     }
     // An account was picked: show progress right away, not a silent screen.
@@ -157,6 +165,7 @@ export function SaveStep(props: {
         return;
       }
       setView('code');
+      props.onTried?.('code_sent');
       setCooldown(60);
     } catch (err) {
       failTo('password', err, "That didn't go through. Try again?");
@@ -203,6 +212,8 @@ export function SaveStep(props: {
 
   const go = (v: View) => {
     setError('');
+    if (v === 'email' && view === 'options') props.onTried?.('email');
+    if (v === 'password') props.onTried?.('email_typed');
     setView(v);
   };
 
@@ -240,18 +251,23 @@ export function SaveStep(props: {
             {errorLine}
             {/* Google first and filled (founder, 2026-12-04: 1 in 3 stopped
                 here): one tap, no password, no code to wait for. */}
+            {!noGoogle && (
             <Btn onClick={google} disabled={busy} aria-busy={popup}>
               <span className="inline-flex items-center justify-center gap-3">
                 {popup ? <InlineSpinner /> : <FaGoogle aria-hidden="true" />}
                 {popup ? 'Opening Google…' : 'Continue with Google'}
               </span>
             </Btn>
-            <Btn variant="outline" onClick={() => go('email')} disabled={popup}>
+            )}
+            <Btn variant={noGoogle ? undefined : 'outline'} onClick={() => go('email')} disabled={popup}>
               <span className="inline-flex items-center justify-center gap-2">
                 <Glyph name="mail" size={22} strokeWidth={2.6} /> Use my email
               </span>
             </Btn>
-            <p className="-mt-1 text-center text-[13px] font-semibold text-[var(--text-muted)]">Takes about 10 seconds.</p>
+            <p className="-mt-1 text-center text-[13px] font-semibold text-[var(--text-muted)]">{noGoogle
+                ? 'Want to use Google? Open teyro.app in Safari or Chrome: it doesn’t work inside other apps.'
+                : 'Takes about 10 seconds.'}
+            </p>
             <p className="text-center text-[14px] font-semibold text-[var(--text-secondary)]">
               Already have an account?{' '}
               <button type="button" onClick={props.onLogin} className="font-extrabold text-[var(--color-brand)]">

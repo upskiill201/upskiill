@@ -3,6 +3,8 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { PRO_FOUNDING_OFFER } from '../pro/pro.config';
 import { toRange, type InsightRange, type Stat } from './admin-insights.service';
+import { buildConversion, daysBefore, type ConversionRow } from './admin-conversion';
+import { internalEmails } from './internal-emails';
 
 /**
  * Growth pages also offer "today" (founder, 2026-12-04): from midnight in the
@@ -139,6 +141,20 @@ interface Headline {
   went_pro: bigint;
 }
 
+/**
+ * Screens in the order people meet them. These three moved behind the paywall
+ * on 2026-12-23 but keep their old stored numbers.
+ */
+const AFTER_PAYWALL_SCREENS = ['character', 'class', 'source'];
+function inScreenOrder<T extends { step: string; idx: number | null }>(rows: T[]): T[] {
+  const place = (r: T) => {
+    const i = AFTER_PAYWALL_SCREENS.indexOf(r.step);
+    if (i >= 0) return 25.1 + i / 10; // after 'result' (25), before 'install' and 'enter'
+    return r.idx ?? Number.MAX_SAFE_INTEGER;
+  };
+  return [...rows].sort((a, b) => place(a) - place(b));
+}
+
 @Injectable()
 export class AdminGrowthService {
   private cache = new Map<string, { at: number; value: unknown }>();
@@ -169,7 +185,7 @@ export class AdminGrowthService {
       WITH ${cohort(from, to)}
       SELECT
         (SELECT COUNT(*) FROM cohort) AS started,
-        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step = 'intro') AS got_started,
+        COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step IN ('intro', 'learn', 'name')) AS got_started,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step = 'name') AS picked,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'ANSWER' AND step = 'commit') AS committed,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'VIEW' AND step = 'chest') AS gift,
@@ -186,6 +202,82 @@ export class AdminGrowthService {
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'RESUME') AS resumed,
         COUNT(DISTINCT "anonymousId") FILTER (WHERE type = 'PAYWALL' AND "answerValue" = 'pro') AS went_pro
       FROM ev`).then((r) => r[0]);
+  }
+
+  /**
+   * Everyone who opened onboarding, followed to the trial and the money: the
+   * one report behind the Overview and the top of the Onboarding page.
+   *
+   * Left out, because they were never there to be converted: the team, and
+   * anyone whose account is older than their visit (a learner logging in on a
+   * new phone). Trials are real subscriptions, not what the page reported.
+   */
+  conversion(range: GrowthRange, tzOffsetMin = 0) {
+    return this.cached(`conversion:${range}:${tzOffsetMin}`, async () => {
+      const w = windowOf(range, tzOffsetMin);
+      const [latest] = await this.q<{ version: string; at: Date }>(Prisma.sql`
+        SELECT "answerValue" AS version, MIN("createdAt") AS at FROM onboarding_events
+        WHERE type = 'VIEW' AND "answerKey" = 'flow' AND "answerValue" IS NOT NULL
+        GROUP BY 1 ORDER BY 2 DESC LIMIT 1`);
+      const release = latest ? { version: latest.version, at: new Date(latest.at) } : null;
+      // Six extra days so the first point of the weekly line has a full week.
+      let since = w.prevFrom.getTime() - 6 * DAY;
+      if (release) since = Math.min(since, release.at.getTime() - daysBefore(release.at, w.to) * DAY);
+
+      const found = await this.q<ConversionRow & { existing: boolean; team: boolean }>(Prisma.sql`
+        WITH d AS (
+          SELECT "anonymousId" AS a, MIN("createdAt") AS started,
+            (ARRAY_AGG("userId" ORDER BY "createdAt" DESC) FILTER (WHERE "userId" IS NOT NULL))[1] AS user_id,
+            MIN("createdAt") FILTER (WHERE type = 'VIEW' AND step = 'name') AS picked,
+            MIN("createdAt") FILTER (WHERE type = 'VIEW' AND step = 'save') AS reached_signup,
+            MIN("createdAt") FILTER (WHERE type = 'SIGNUP') AS signed,
+            MIN("createdAt") FILTER (WHERE type = 'VIEW' AND step = 'paywall') AS paywall,
+            MIN("answerValue") FILTER (WHERE type = 'VIEW' AND "answerKey" = 'flow') AS flow,
+            (ARRAY_AGG(device ORDER BY "createdAt") FILTER (WHERE device IS NOT NULL))[1] AS device,
+            (ARRAY_AGG(country ORDER BY "createdAt") FILTER (WHERE country IS NOT NULL))[1] AS country,
+            (ARRAY_AGG(source ORDER BY "createdAt") FILTER (WHERE source IS NOT NULL))[1] AS source,
+            (ARRAY_AGG("answerValue" ORDER BY "createdAt" DESC) FILTER (WHERE type = 'ANSWER' AND "answerKey" = 'goal'))[1] AS goal,
+            (ARRAY_AGG("answerValue" ORDER BY "createdAt" DESC) FILTER (WHERE type = 'ANSWER' AND "answerKey" = 'courseId'))[1] AS course,
+            BOOL_OR(type = 'ANSWER' AND "answerKey" = 'login') AS login
+          FROM onboarding_events WHERE ${IN_ONBOARDING}
+          GROUP BY 1 HAVING MIN("createdAt") >= ${new Date(since)} AND MIN("createdAt") < ${w.to}
+        )
+        SELECT d.a, d.user_id, d.started, d.picked, d.reached_signup, d.signed, d.paywall, d.flow, d.device, d.country,
+          d.source, d.goal, d.course, pe.tapped, pe.typed, pe.card, ps.trial, COALESCE(ps.paid, false) AS paid,
+          (COALESCE(u."createdAt" < d.started - interval '15 minutes', false) OR (d.login AND d.signed IS NULL)) AS existing,
+          COALESCE(u.role <> 'STUDENT' OR u."hasCreatorAccess" OR lower(u.email) = ANY(${internalEmails()}::text[]), false) AS team
+        FROM d
+        LEFT JOIN "User" u ON u.id = d.user_id
+        LEFT JOIN LATERAL (
+          SELECT
+            MIN(p."createdAt") FILTER (WHERE p.type IN ('CTA_TAP', 'SHEET_OPEN', 'MOBILE_MONEY_OPEN')) AS tapped,
+            MIN(p."createdAt") FILTER (WHERE p.type = 'CARD_STARTED') AS typed,
+            MIN(p."createdAt") FILTER (WHERE p.type = 'PAYMENT_SUBMIT') AS card
+          FROM paywall_events p WHERE p."userId" = d.user_id AND p."createdAt" >= d.started
+        ) pe ON true
+        LEFT JOIN LATERAL (
+          SELECT MIN(s."createdAt") AS trial, BOOL_OR(s."hasPaid") AS paid
+          FROM pro_subscriptions s WHERE s."userId" = d.user_id AND s.status <> 'INCOMPLETE'
+        ) ps ON true`);
+
+      const people = found.filter((r) => !r.team && !r.existing);
+      const inWindow = (r: ConversionRow) => r.started >= w.from && r.started < w.to;
+      const report = buildConversion(people, w, tzOffsetMin, release);
+
+      const courseIds = report.segments.course.map((s) => s.key).filter(Boolean);
+      const titles = courseIds.length
+        ? await this.q<{ id: string; title: string }>(Prisma.sql`SELECT id, title FROM "Course" WHERE id IN (${Prisma.join(courseIds)})`)
+        : [];
+      return {
+        range,
+        ...report,
+        courseTitles: Object.fromEntries(titles.map((t) => [t.id, t.title])),
+        leftOut: {
+          existing: found.filter((r) => inWindow(r) && r.existing && !r.team).length,
+          team: found.filter((r) => inWindow(r) && r.team).length,
+        },
+      };
+    });
   }
 
   onboarding(range: GrowthRange, tzOffsetMin = 0) {
@@ -324,23 +416,27 @@ export class AdminGrowthService {
           completionPct: pct(n(cur.completed), started),
           lessonFinishPct: pct(n(cur.lesson_done), n(cur.lesson_started)),
         },
-        // The flow since 2026-12-10 (taste lesson back: every Learn card + 3
-        // questions, which starts the streak). Each bar is "got at least this
-        // far"; people who took the placement test skip the two lesson bars.
+        // The flow since 2026-12-23: lesson 1 opens after the trial starts, so
+        // its two bars only show for days when people still met it here. Each
+        // bar is "got at least this far".
         funnel: [
           { key: 'started', label: 'Opened onboarding', count: started },
           { key: 'getStarted', label: 'Tapped Get started', count: n(cur.got_started) },
           { key: 'picked', label: 'Picked a course', count: n(cur.picked) },
           { key: 'committed', label: 'Made the promise', count: n(cur.committed) },
-          { key: 'lessonStarted', label: 'Started lesson 1', count: n(cur.taste_started) },
-          { key: 'lessonDone', label: 'Finished it (streak started)', count: n(cur.taste_done) },
+          ...(n(cur.taste_started) > 0
+            ? [
+                { key: 'lessonStarted', label: 'Started lesson 1 (old flow)', count: n(cur.taste_started) },
+                { key: 'lessonDone', label: 'Finished it (old flow)', count: n(cur.taste_done) },
+              ]
+            : []),
           { key: 'gift', label: 'Reached the gift', count: n(cur.gift) },
           { key: 'signup', label: 'Signed up', count: n(cur.signed_up) },
           { key: 'paywall', label: 'Saw the paywall', count: sawPaywall },
           { key: 'pro', label: 'Started the trial or Pro', count: n(cur.went_pro) },
           { key: 'complete', label: 'Entered the app', count: n(cur.completed) },
         ].map((f) => ({ ...f, pctOfSignups: pct(f.count, started) })),
-        screens: screens.map((s) => {
+        screens: inScreenOrder(screens).map((s) => {
           const reached = n(s.reached);
           const stopped = n(s.stopped);
           return {
@@ -355,7 +451,7 @@ export class AdminGrowthService {
         }),
         quitReasons: quitReasons.map((r) => ({ reason: r.reason, count: n(r.c) })),
         quitSteps: quitSteps.map((r) => ({ step: r.step, count: n(r.c) })),
-        bySource: dim('source', (v) => v ?? 'Left before answering'),
+        bySource: dim('source', (v) => (v === 'skipped' ? 'Skipped' : v) ?? 'Not asked or left first'),
         byGoal: dim('goal', (v) => v ?? 'Left before answering'),
         byCourse: dim('course', (v) => (v ? titleOf.get(v) ?? 'A course no longer live' : 'Left before picking')),
         byDevice: dim('device', (v) => v ?? 'unknown'),
@@ -956,7 +1052,7 @@ export class AdminGrowthService {
           "amountRefundedMinor", "amountDisputedMinor", currency, "periodStart", "periodEnd", "paidAt"
         FROM pro_invoices WHERE "userId" = ${userId} ORDER BY "paidAt" DESC LIMIT 50`),
       this.q<Record<string, unknown>>(Prisma.sql`
-        SELECT id, type, "fromStatus", "toStatus", "createdAt" FROM pro_billing_events
+        SELECT id, type, "fromStatus", "toStatus", data, "createdAt" FROM pro_billing_events
         WHERE "userId" = ${userId} ORDER BY "createdAt" DESC LIMIT 100`),
       this.q<Record<string, unknown>>(Prisma.sql`
         SELECT moment, type, plan, "declineCode", "createdAt" FROM paywall_events
@@ -995,8 +1091,9 @@ export class AdminGrowthService {
         SELECT * FROM paywall_events WHERE "createdAt" >= ${since} AND "createdAt" < ${now} ${momentSql}
       )`;
 
-      const [funnelRows, planRows, depthRows, timeRows, leftRows, surveyRows, errorRows, momoRows, seriesRows] =
+      const [funnelRows, planRows, depthRows, timeRows, leftRows, surveyRows, errorRows, momoRows, seriesRows, stopRows] =
         await Promise.all([
+
           this.q<Record<string, bigint>>(Prisma.sql`
             WITH ${ev}
             SELECT
@@ -1006,6 +1103,8 @@ export class AdminGrowthService {
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PLAN_SELECT') AS switched,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type IN ('CTA_TAP', 'SHEET_OPEN')) AS tapped,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'SHEET_OPEN') AS sheet,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'SHEET_READY') AS form_ready,
+              COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'CARD_STARTED') AS typed,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PAYMENT_SUBMIT') AS submitted,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'MOBILE_MONEY_OPEN') AS momo,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PAYMENT_SUCCEEDED') AS won,
@@ -1057,6 +1156,10 @@ export class AdminGrowthService {
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'VIEW') AS views,
               COUNT(DISTINCT "sessionId") FILTER (WHERE type = 'PAYMENT_SUCCEEDED') AS won
             FROM ev GROUP BY 1`),
+          this.q<{ reason: string | null; c: bigint }>(Prisma.sql`
+            WITH ${ev}
+            SELECT meta->>'reason' AS reason, COUNT(DISTINCT "sessionId") AS c FROM ev
+            WHERE type = 'RECOVERY_REASON' GROUP BY 1 ORDER BY 2 DESC`),
         ]);
 
       const f = funnelRows[0] ?? {};
@@ -1072,10 +1175,12 @@ export class AdminGrowthService {
         hourly: w.hourly,
         funnel: [
           step('saw', 'Saw the paywall', saw),
-          step('plansSeen', 'Scrolled to the plans', n(f.plans_seen)),
+          step('plansSeen', 'Saw the plans', n(f.plans_seen)),
           step('timelineSeen', 'Saw how the trial works', n(f.timeline_seen)),
           step('tapped', 'Tapped Start my free trial', n(f.tapped)),
           step('sheet', 'Card form opened', n(f.sheet)),
+          step('formReady', 'Card form finished loading', n(f.form_ready)),
+          step('typed', 'Started typing a card', n(f.typed)),
           step('submitted', 'Sent their card', n(f.submitted)),
           step('won', 'Started the trial or paid', n(f.won)),
         ],
@@ -1104,6 +1209,7 @@ export class AdminGrowthService {
         })),
         left: leftRows.map((r) => ({ how: r.how ?? 'unknown', count: n(r.c) })),
         surveys: surveyRows.map((r) => ({ reason: r.reason, count: n(r.c) })),
+        stops: stopRows.map((r) => ({ reason: r.reason ?? 'unknown', count: n(r.c) })),
         errors: errorRows.map((r) => ({ type: r.type, code: r.code ?? 'unknown', count: n(r.c) })),
         mobileMoney: momoRows.map((r) => ({ step: r.step ?? 'unknown', count: n(r.c) })),
         series: keys.map((d) => ({ day: d, views: n(seriesMap.get(d)?.views), won: n(seriesMap.get(d)?.won) })),

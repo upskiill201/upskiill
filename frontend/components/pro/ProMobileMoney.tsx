@@ -27,15 +27,19 @@ interface Props {
   onStep?: (step: string, meta?: Record<string, unknown>) => void;
   /** The prices above are the founding price (the server charges the same). */
   foundingPrice?: boolean;
+  /** Where they are, so the form opens on their own country (it used to open on Cameroon for everyone). */
+  visitorCountry?: string | null;
 }
 
 const POLL_MS = 3000;
 const POLL_LIMIT = 60; // three minutes to approve on the phone
 
-export default function ProMobileMoney({ plans, initialPlan, onBack, onPro, onStep, foundingPrice = false }: Props) {
+export default function ProMobileMoney({ plans, initialPlan, onBack, onPro, onStep, foundingPrice = false, visitorCountry = null }: Props) {
   const countries = useMemo(() => MOMO_COUNTRIES.filter((c) => c.enabled), []);
   const [plan, setPlan] = useState<ProPlan>(initialPlan);
-  const [countryCode, setCountryCode] = useState(DEFAULT_MOMO_COUNTRY_CODE);
+  const [countryCode, setCountryCode] = useState(() =>
+    countries.some((c) => c.code === visitorCountry) ? visitorCountry! : DEFAULT_MOMO_COUNTRY_CODE,
+  );
   const country = getMomoCountry(countryCode) ?? countries[0];
   const [operator, setOperator] = useState<string | undefined>(country?.operators[0]?.code);
   const [phone, setPhone] = useState('');
@@ -95,7 +99,13 @@ export default function ProMobileMoney({ plans, initialPlan, onBack, onPro, onSt
       }
     } catch (err) {
       setError(err instanceof ProApiError ? err.message : 'Mobile Money is unavailable right now. Try a card instead.');
-      onStep?.('error', { code: err instanceof ProApiError ? err.code : 'unknown' });
+      // The words too: the code alone said "Bad Request" and hid the cause (2026-12-23).
+      onStep?.('error', {
+        code: err instanceof ProApiError ? err.code : 'unknown',
+        message: (err instanceof Error ? err.message : 'unknown').slice(0, 160),
+        country: country.code,
+        operator,
+      });
     } finally {
       setBusy(false);
     }
