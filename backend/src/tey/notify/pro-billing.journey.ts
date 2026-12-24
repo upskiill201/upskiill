@@ -165,6 +165,8 @@ export class ProBillingJourney {
     await this.safely('status_changed', async () => {
       const sub = await this.prisma.proSubscription.findUnique({ where: { id: e.proSubscriptionId } });
       if (!sub) return;
+      // Replaced by a plan that works: nothing ended for them.
+      if (await this.isPro(e.userId, new Date())) return;
       let kind: ProBillingEmailKind | null = null;
       if (sub.provider === 'MESOMB') kind = 'prepaid-ended';
       else if (e.from === 'TRIALING' && !sub.hasPaid) kind = 'trial-ended';

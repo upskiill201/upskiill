@@ -13,7 +13,8 @@
  *
  * Flow (server confirms, setup-first for trials):
  *   elements.submit → createConfirmationToken → POST /pro/subscribe
- *     succeeded              → finalize → onSuccess
+ *     (lib/pro/checkout: resent with the same attempt id if the connection drops)
+ *     succeeded              → onSuccess (the answer carries the new access)
  *     requires_action        → stripe.handleNextAction (3DS) → finalize
  *     requires_confirmation  → stripe.confirmPayment (pay-now plans) → finalize
  *   402 PAYMENT_FAILED       → onFailed (decline screen)
@@ -34,13 +35,13 @@ import { Glyph } from '@/components/art/Glyph';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   newId,
-  proApi,
   ProApiError,
   type PaywallMoment,
   type PricingTier,
   type ProPlan,
   type ProStatus,
 } from '@/lib/pro/api';
+import { finalizeWithPatience, submitCard } from '@/lib/pro/checkout';
 import { formatDay, formatPrice } from '@/lib/pro/copy';
 import { playHaptic } from '@/lib/haptics';
 import styles from './ProPaywall.module.css';
@@ -148,24 +149,6 @@ function stripeAppearance(dark: boolean) {
       '.Tab--selected': { borderColor: brand, boxShadow: `0 0 0 1px ${brand}` },
     },
   };
-}
-
-/**
- * Finishes the checkout, giving a slow bank check time to land (founder,
- * 2026-12-14: a learner must never be told a trial started when it didn't,
- * and never be told it failed when the bank is still deciding). Asks again
- * every 3 seconds for about 20 seconds while the server answers
- * CARD_CHECK_PENDING; anything else is final.
- */
-async function finalizeWithPatience(attemptId: string): Promise<ProStatus> {
-  for (let i = 0; ; i++) {
-    try {
-      return await proApi.finalize(attemptId);
-    } catch (err) {
-      if (!(err instanceof ProApiError) || err.code !== 'CARD_CHECK_PENDING' || i >= 3) throw err;
-      await new Promise((r) => setTimeout(r, 3000));
-    }
-  }
 }
 
 export default function ProPaymentSheet(props: Props) {
@@ -345,7 +328,7 @@ function SheetBody({
     }
 
     try {
-      const result = await proApi.subscribe({
+      const sent = await submitCard({
         plan: sheet.plan,
         confirmationTokenId: confirmationToken.id,
         attemptId,
@@ -356,35 +339,40 @@ function SheetBody({
         returnPath: '/pro/welcome',
         tier: sheet.tier,
       });
-
-      if (result.status === 'requires_action' && result.clientSecret) {
-        const { error } = await stripe.handleNextAction({ clientSecret: result.clientSecret });
-        if (error) throw error;
-      } else if (result.status === 'requires_confirmation' && result.clientSecret) {
-        const { error } = await stripe.confirmPayment({
-          clientSecret: result.clientSecret,
-          confirmParams: {
-            confirmation_token: confirmationToken.id,
-            return_url: `${window.location.origin}/pro/welcome`,
-          },
-          redirect: 'if_required',
-        });
-        if (error) throw error;
+      if (sent.kind === 'next') {
+        const { result } = sent;
+        if (result.status === 'requires_action' && result.clientSecret) {
+          const { error } = await stripe.handleNextAction({ clientSecret: result.clientSecret });
+          if (error) throw error;
+        } else if (result.status === 'requires_confirmation' && result.clientSecret) {
+          const { error } = await stripe.confirmPayment({
+            clientSecret: result.clientSecret,
+            confirmParams: {
+              confirmation_token: confirmationToken.id,
+              return_url: `${window.location.origin}/pro/welcome`,
+            },
+            redirect: 'if_required',
+          });
+          if (error) throw error;
+        }
       }
 
-      const status = await finalizeWithPatience(attemptId);
+      const status = sent.kind === 'on' ? sent.status : await finalizeWithPatience(attemptId);
+      const trial = sent.kind === 'on' ? sent.trial : sent.result.trial;
       // Never celebrate a trial the server doesn't have (2026-12-13: one
       // learner saw "trial started" with no subscription behind it).
       if (!status.isPro) {
         throw new ProApiError(
-          "Your trial didn't start yet. Nothing was charged. Try again in a moment.",
+          trial
+            ? "Your trial didn't start yet. Nothing was charged. Try again in a moment."
+            : "We can't see your payment yet. Wait a minute and reopen Teyro before you try again, so you don't pay twice.",
           409,
           'NOT_ACTIVE_YET',
           {},
         );
       }
       playHaptic('success');
-      onSuccess(status, result.trial);
+      onSuccess(status, trial);
     } catch (err) {
       setBusy(false);
       wallet?.paymentFailed({ reason: 'fail' });

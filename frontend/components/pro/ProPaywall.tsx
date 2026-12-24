@@ -1127,7 +1127,15 @@ export default function ProPaywall({
               <span className={styles.failIcon}>
                 <Art name="card" size={72} />
               </span>
-              <h2 className={styles.panelTitle}>That payment didn&apos;t go through</h2>
+              <h2 className={styles.panelTitle}>
+                {failure.code === 'CONNECTION_LOST'
+                  ? 'The connection dropped'
+                  : failure.code === 'CARD_CHECK_PENDING' || failure.code === 'NOT_ACTIVE_YET'
+                    ? 'Still waiting for your bank'
+                    : trialEligible
+                      ? "Your card wasn't accepted"
+                      : "That payment didn't go through"}
+              </h2>
               <p className={styles.panelBody}>{failure.message}</p>
               <button type="button" className={`${styles.cta} ${styles.ctaGreen}`} onClick={() => openSheet(selected, { offer })}>
                 Try again

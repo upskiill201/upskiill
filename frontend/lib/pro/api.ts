@@ -113,6 +113,8 @@ export interface CheckoutResult {
   trial: boolean;
   trialEndsAt?: string | null;
   amountDueTodayMinor: number;
+  /** Set when Pro is already on: nothing left to ask. */
+  access?: ProStatus;
 }
 
 /** An API error with the server's code and any extra fields (reason, next, …). */
@@ -146,8 +148,12 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return body as T;
 }
 
-const post = <T>(path: string, body: unknown) =>
-  call<T>(path, { method: 'POST', body: JSON.stringify(body) });
+const post = <T>(path: string, body: unknown, init?: RequestInit) =>
+  call<T>(path, { method: 'POST', body: JSON.stringify(body), ...init });
+
+/** A connection that hangs is given up after this, and asked again (lib/pro/checkout). */
+const patience = (): RequestInit =>
+  typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? { signal: AbortSignal.timeout(30_000) } : {};
 
 export const proApi = {
   /** `show` only when the paywall is opening: it starts the founding countdown. */
@@ -163,8 +169,10 @@ export const proApi = {
     moment?: PaywallMoment;
     returnPath?: string;
     tier?: PricingTier;
-  }) => post<CheckoutResult>('/pro/subscribe', body),
-  finalize: (attemptId: string) => post<ProStatus>('/pro/subscribe/finalize', { attemptId }),
+  }) => post<CheckoutResult>('/pro/subscribe', body, patience()),
+  /** After "Update card": charges the new card for a payment that failed. */
+  retryPayment: () => post<{ paid: boolean }>('/pro/retry-payment', {}),
+  finalize: (attemptId: string) => post<ProStatus>('/pro/subscribe/finalize', { attemptId }, patience()),
   mobileMoney: (body: { plan: ProPlan; phone: string; service: string; country?: string }) =>
     post<{ status: 'ACTIVE' | 'PENDING'; message: string }>('/pro/mobile-money', body),
   exitSurvey: (body: {

@@ -19,9 +19,10 @@ function makeCheckout(over: { prisma?: any; stripe?: any; hasPro?: boolean } = {
     },
     proCheckoutAttempt: {
       findUnique: jest.fn().mockResolvedValue(null),
-      count: jest.fn().mockResolvedValue(0),
-      create: jest.fn().mockResolvedValue({}),
+      findMany: jest.fn().mockResolvedValue([]),
+      create: jest.fn().mockImplementation(({ data }: any) => Promise.resolve({ status: 'CREATED', createdAt: new Date(), ...data })),
       update: jest.fn().mockResolvedValue({}),
+      updateMany: jest.fn().mockResolvedValue({ count: 1 }),
     },
     proTrialClaim: {
       findUnique: jest.fn().mockResolvedValue(null),
@@ -42,11 +43,11 @@ function makeCheckout(over: { prisma?: any; stripe?: any; hasPro?: boolean } = {
   };
   const client: any = { stripe, ready: true };
   const catalog: any = { priceId: jest.fn().mockResolvedValue('price_y'), tierReady: jest.fn().mockResolvedValue(true), exitCouponId: jest.fn().mockResolvedValue('cp'), couponIdFor: jest.fn().mockResolvedValue('cp') };
-  const access: any = { hasPro: jest.fn().mockResolvedValue(!!over.hasPro), getAccess: jest.fn() };
-  const sync: any = { applySubscription: jest.fn() };
+  const access: any = { hasPro: jest.fn().mockResolvedValue(!!over.hasPro), getAccess: jest.fn().mockResolvedValue({ isPro: true, status: 'TRIALING' }) };
+  const sync: any = { applySubscription: jest.fn(), syncSubscription: jest.fn() };
   const events: any = { emit: jest.fn() };
   const svc = new ProCheckoutService(prisma, client, catalog, access, sync, events);
-  return { svc, prisma, stripe };
+  return { svc, prisma, stripe, events, sync, access, catalog };
 }
 
 const input = (over: object = {}) => ({
@@ -76,7 +77,9 @@ describe('ProCheckoutService.subscribe', () => {
 
   it('caps payment attempts (card-testing defence)', async () => {
     const { svc, prisma } = makeCheckout();
-    prisma.proCheckoutAttempt.count.mockResolvedValue(5);
+    prisma.proCheckoutAttempt.findMany.mockResolvedValue(
+      Array.from({ length: 5 }, (_, i) => ({ id: `a${i}`, createdAt: new Date(), status: 'FAILED', lastDeclineCode: null })),
+    );
     await expect(svc.subscribe('u1', input())).rejects.toMatchObject({ status: 429 });
   });
 
@@ -166,7 +169,7 @@ describe('ProCheckoutService.subscribe', () => {
     const { svc, prisma, stripe } = makeCheckout({
       stripe: {
         paymentMethods: { retrieve: jest.fn().mockResolvedValue({ card: { fingerprint: 'fp_1' } }) },
-        customers: { update: jest.fn() },
+        customers: { update: jest.fn().mockResolvedValue({}) },
         subscriptions: { create: jest.fn().mockResolvedValue({ id: 'sub_1', trial_end: null }), cancel: jest.fn() },
       },
     });
@@ -178,7 +181,6 @@ describe('ProCheckoutService.subscribe', () => {
       status: 'REQUIRES_ACTION',
       createdAt: pressedPay,
     });
-    prisma.proTrialClaim.update = jest.fn();
     prisma.proOffer.findUnique.mockResolvedValue({
       id: 'o1',
       userId: 'u1',

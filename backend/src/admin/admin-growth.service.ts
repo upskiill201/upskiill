@@ -1052,7 +1052,7 @@ export class AdminGrowthService {
           "amountRefundedMinor", "amountDisputedMinor", currency, "periodStart", "periodEnd", "paidAt"
         FROM pro_invoices WHERE "userId" = ${userId} ORDER BY "paidAt" DESC LIMIT 50`),
       this.q<Record<string, unknown>>(Prisma.sql`
-        SELECT id, type, "fromStatus", "toStatus", "createdAt" FROM pro_billing_events
+        SELECT id, type, "fromStatus", "toStatus", data, "createdAt" FROM pro_billing_events
         WHERE "userId" = ${userId} ORDER BY "createdAt" DESC LIMIT 100`),
       this.q<Record<string, unknown>>(Prisma.sql`
         SELECT moment, type, plan, "declineCode", "createdAt" FROM paywall_events

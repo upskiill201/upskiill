@@ -604,13 +604,28 @@ function ProPlanRow() {
     setOpening(true);
     setPortalError(null);
     try {
-      const { url } = await proApi.portal(flow, '/dashboard/settings');
+      const { url } = await proApi.portal(flow, flow ? '/pro/billing/updated' : '/dashboard/settings');
       window.location.assign(url);
     } catch (err) {
       setPortalError(err instanceof ProApiError ? err.message : 'Billing is unavailable right now.');
       setOpening(false);
     }
   };
+
+  // The first charge after a trial failed: they need their card, not the plans.
+  if (!pro.isPro && pro.status === 'PAST_DUE') {
+    return (
+      <div className={styles.subRow}>
+        <span className={styles.rowText}>
+          <span className={styles.rowTitle}>Teyro Pro is paused</span>
+          <span className={styles.rowSub}>{portalError ?? "Your last payment didn't go through. Update your card to turn it back on."}</span>
+        </span>
+        <button type="button" className={styles.primaryBtn} disabled={opening} onClick={() => void openPortal('payment_method_update')}>
+          Update card
+        </button>
+      </div>
+    );
+  }
 
   if (!pro.isPro) {
     return (
