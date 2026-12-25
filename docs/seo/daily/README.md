@@ -122,3 +122,10 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-24 | /blog/how-to-learn-a-new-skill-as-an-adult | Strengthened (apps section), new title + description |
 | 2026-12-24 | /blog/best-learning-apps-2027 | Title + description |
 | 2026-12-24 | /blog/brilliant-vs-duolingo | One internal link added |
+| 2026-12-25 | /blog/mimo-vs-codecademy | New |
+| 2026-12-25 | /blog/sololearn-vs-codecademy | New |
+| 2026-12-25 | /blog/best-apps-to-learn-html-and-css | New |
+| 2026-12-25 | /blog/css-grid-layout-patterns | Strengthened (best practices section), new title + description |
+| 2026-12-25 | /blog/robot-kits-for-kids-to-learn-coding | Title + description |
+| 2026-12-25 | /blog/best-learning-app-for-engineers | Title + description |
+| 2026-12-25 | /blog/mimo-vs-sololearn, is-codecademy-worth-it, is-sololearn-worth-it, how-to-learn-html-and-css | One internal link added |
