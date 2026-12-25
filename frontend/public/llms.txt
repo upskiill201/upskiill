@@ -308,11 +308,11 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 
 ### Responsive Web Design with CSS ([course](https://www.teyro.app/courses/responsive-web-design-with-css))
 
-- [5 CSS Grid Layout Patterns Every Beginner Should Know](https://www.teyro.app/blog/css-grid-layout-patterns)
 - [CSS aspect-ratio: Keep Images and Videos in Proportion](https://www.teyro.app/blog/css-aspect-ratio)
 - [CSS Breakpoints: How to Choose Them for Responsive Design](https://www.teyro.app/blog/css-breakpoints-guide)
 - [CSS clamp(): Min, Preferred and Max Values Explained](https://www.teyro.app/blog/clamp-css-function)
 - [CSS Container Queries: Style Components Based on Their Container](https://www.teyro.app/blog/css-container-queries)
+- [CSS Grid Best Practices: 5 Layout Patterns With Code](https://www.teyro.app/blog/css-grid-layout-patterns)
 - [CSS Media Queries Explained: Syntax, Breakpoints and Examples](https://www.teyro.app/blog/css-media-queries-explained)
 - [CSS min(), max() and clamp(): When to Use Each](https://www.teyro.app/blog/css-min-max-functions)
 - [CSS Tutorial for Beginners: Styling, Flexbox and Grid Explained](https://www.teyro.app/blog/css-tutorial-for-beginners)
@@ -328,6 +328,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 
 ### HTML & CSS for Beginners ([course](https://www.teyro.app/courses/html-and-css-for-beginners))
 
+- [Best Apps to Learn HTML and CSS in 2027: 7 Beginner Picks](https://www.teyro.app/blog/best-apps-to-learn-html-and-css)
 - [CSS Grid Explained: Rows, Columns and Layouts for Beginners](https://www.teyro.app/blog/css-grid-explained)
 - [CSS Position Explained: static, relative, absolute, fixed and sticky](https://www.teyro.app/blog/css-positioning-explained)
 - [CSS Pseudo-Classes: hover, focus, first-child and nth-child](https://www.teyro.app/blog/css-pseudo-classes)

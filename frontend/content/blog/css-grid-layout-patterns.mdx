@@ -1,9 +1,10 @@
 ---
-title: "5 CSS Grid Layout Patterns Every Beginner Should Know"
-description: "Five practical CSS Grid layouts with code: holy grail page, responsive cards, sidebar, masonry-like columns and a centred hero."
+title: "CSS Grid Best Practices: 5 Layout Patterns With Code"
+description: "CSS Grid best practices for beginners, plus five layouts to copy: named page areas, responsive cards, a stacking sidebar, centring and full-bleed sections."
 publishedDate: "2026-10-26"
+updatedDate: "2026-12-25"
 category: skill-building
-tags: [css grid layout, css grid examples, grid layout patterns, holy grail layout, responsive grid]
+tags: [css grid best practices, css grid layout, css grid examples, grid layout patterns, holy grail layout, responsive grid]
 authorSlug: teyro-team
 draft: false
 cta:
@@ -16,15 +17,17 @@ faq:
     answer: "Page layouts with header, sidebar, main and footer, responsive card grids and centred content."
   - question: "How do I centre something with Grid?"
     answer: "Use display grid with place-items center on the container."
+  - question: "What are CSS Grid best practices?"
+    answer: "Use Grid for two-dimensional layout and Flexbox for one row or column, name your areas, use fr units and gap instead of margins, let auto-fit and minmax handle responsive columns, keep the HTML in a sensible reading order, and avoid fixed heights."
   - question: "Can Grid replace frameworks?"
     answer: "For layout, often yes, though you may still use frameworks for components."
 ---
 
-Five patterns cover most pages.
+Five patterns cover most pages, and a handful of habits keep them easy to change later.
 
 ## Direct answer
 
-The most useful CSS Grid layouts are the page layout with named areas, auto-fitting card grids, sidebar layouts, equal-height columns and centred content. Each takes only a few lines.
+The most useful CSS Grid layouts are the page layout with named areas, auto-fitting card grids, sidebar layouts, full-bleed sections and centred content. Each takes only a few lines. The best practices behind them: use Grid when you need rows and columns at once, size tracks with `fr` and `minmax()`, space items with `gap`, and keep your HTML in reading order so the page still makes sense to screen readers.
 
 ## 1. Page layout
 
@@ -81,13 +84,42 @@ footer { grid-area: footer; }
 .wrap > .full { grid-column: 1 / -1; }
 ```
 
+## CSS Grid best practices
+
+These habits matter more than memorising every property.
+
+1. **Grid for two directions, Flexbox for one.** Use Grid when you're placing things in rows and columns together, such as a page or a gallery. For a single row of buttons or a nav bar, Flexbox is simpler.
+2. **Name your areas.** `grid-template-areas` reads like a picture of the layout, so you (and whoever edits the code next) can see the page at a glance. Changing the layout for phones becomes a matter of redrawing the picture in a media query.
+3. **Use `fr` and `minmax()` instead of fixed widths.** `minmax(220px, 1fr)` means "at least 220px, otherwise share the space", which works on every screen without extra breakpoints.
+4. **Space with `gap`, not margins.** `gap` puts space only between items, so you never fight extra margin on the last card.
+5. **Let `auto-fit` do the responsive work.** `repeat(auto-fit, minmax(...))` adds and removes columns as the screen changes. Reach for a media query only when the layout itself must change, like moving a sidebar under the main content.
+6. **Keep the HTML order logical.** Grid can move items anywhere on screen, but keyboard and screen reader users follow the HTML order. Place things visually with Grid; don't use it to fix HTML that's in the wrong order.
+7. **Avoid fixed heights.** Let content decide row height (`auto` or `minmax(100px, auto)`) so text never spills out when it's longer than you expected.
+
+Here's the page layout from pattern 1, redrawn for phones with one media query:
+
+```css
+@media (max-width: 700px) {
+  .page {
+    grid-template-areas:
+      "header"
+      "main"
+      "sidebar"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+The HTML doesn't change at all; only the picture does.
+
 ## Where Teyro fits
 
 Teyro's [Responsive Web Design with CSS](/courses/responsive-web-design-with-css) course turns this into short lessons you can play in a few minutes a day. It has 100 lessons, and you can start free.
 
 ## The bottom line
 
-Learn these five and you can build most layouts.
+Learn these five patterns and the habits above, and you can build most layouts without a framework.
 
 ## More guides
 
