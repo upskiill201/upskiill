@@ -207,7 +207,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [React Native vs Native Development: Pros, Cons and When to Choose](https://www.teyro.app/blog/react-native-vs-native)
 - [useEffect in React Native: Side Effects, Dependencies and Cleanup](https://www.teyro.app/blog/useeffect-in-react-native)
 - [useState in React Native: Add State to Your Components](https://www.teyro.app/blog/usestate-in-react-native)
-- [What Is Expo? The Easiest Way to Start With React Native](https://www.teyro.app/blog/what-is-expo-react-native)
+- [What Is Expo? The React Native Framework and Expo Go Explained](https://www.teyro.app/blog/what-is-expo-react-native)
 
 ### C for Beginners ([course](https://www.teyro.app/courses/c-for-beginners))
 
@@ -225,7 +225,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [Segmentation Fault in C: Causes and How to Debug It](https://www.teyro.app/blog/segmentation-fault-c)
 - [Strings in C: char Arrays, the Null Terminator and string.h](https://www.teyro.app/blog/c-strings-guide)
 - [Structs in C: Group Related Data Into One Type](https://www.teyro.app/blog/c-structs-guide)
-- [Undefined Behavior in C: What It Is and Common Examples](https://www.teyro.app/blog/undefined-behavior-c)
+- [Undefined Behavior in C: Meaning, Examples and How to Avoid It](https://www.teyro.app/blog/undefined-behavior-c)
 
 ### Interactive Web Pages with JavaScript ([course](https://www.teyro.app/courses/interactive-web-pages-with-javascript))
 
@@ -408,7 +408,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [AI Image Tools: What They Can Do and How to Use Them Responsibly](https://www.teyro.app/blog/ai-image-tools-guide)
 - [AI Meeting Summaries: How to Get Useful Notes From Every Meeting](https://www.teyro.app/blog/ai-meeting-summaries)
 - [AI Note-Taking: How It Works, Benefits and Privacy Tips](https://www.teyro.app/blog/ai-note-taking-tools)
-- [Best AI Tools for Productivity at Work (2026 Guide)](https://www.teyro.app/blog/best-ai-tools-for-productivity)
+- [AI Productivity Tools for Work: Which Type to Use for Each Task](https://www.teyro.app/blog/best-ai-tools-for-productivity)
 - [ChatGPT Prompts for Beginners: 15 Templates You Can Copy](https://www.teyro.app/blog/chatgpt-prompts-for-beginners)
 - [Custom GPTs and Custom Assistants: How to Build One for Your Work](https://www.teyro.app/blog/custom-gpts-guide)
 - [How to Use ChatGPT for Beginners: A Step-by-Step Guide](https://www.teyro.app/blog/how-to-use-chatgpt-for-beginners)
@@ -811,7 +811,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 ### How to Manage Conflict at Work ([course](https://www.teyro.app/courses/how-to-manage-conflict-at-work))
 
 - [5 Conflict Resolution Styles and When to Use Each](https://www.teyro.app/blog/conflict-resolution-styles)
-- [Compromise vs Collaboration: What's the Difference?](https://www.teyro.app/blog/compromise-vs-collaboration)
+- [Compromise vs Collaboration: The Difference, With Examples](https://www.teyro.app/blog/compromise-vs-collaboration)
 - [De-Escalation Techniques: How to Calm a Tense Conversation](https://www.teyro.app/blog/de-escalation-techniques)
 - [How to Answer 'Tell Me About a Time You Handled Conflict at Work'](https://www.teyro.app/blog/conflict-at-work-interview-question)
 - [How to Deal With Difficult Coworkers: 7 Strategies That Work](https://www.teyro.app/blog/how-to-deal-with-difficult-coworkers)

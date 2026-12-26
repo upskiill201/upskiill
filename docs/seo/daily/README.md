@@ -46,6 +46,7 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-16 | 2026-11-17 to 2026-12-14 | 614 | 21.9 | 28.3 | 142,376 | 0.43% | 12.0 |
 | 2026-12-17 | 2026-11-18 to 2026-12-15 | 634 | 22.6 | 30.7 | 145,511 | 0.44% | 12.0 |
 | 2026-12-18 | 2026-11-19 to 2026-12-16 | 651 | 23.3 | 30.6 | 152,019 | 0.43% | 12.05 |
+| 2026-12-26 | 2026-11-27 to 2026-12-24 | 783 | 28.0 | 26.0 | 215,438 | 0.36% | n/a |
 
 ## Pages changed (do not re-touch within 28 days)
 
@@ -122,3 +123,10 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-24 | /blog/how-to-learn-a-new-skill-as-an-adult | Strengthened (apps section), new title + description |
 | 2026-12-24 | /blog/best-learning-apps-2027 | Title + description |
 | 2026-12-24 | /blog/brilliant-vs-duolingo | One internal link added |
+| 2026-12-26 | /blog/codecademy-vs-coursera | New |
+| 2026-12-26 | /blog/codecademy-vs-udemy | New |
+| 2026-12-26 | /blog/is-imprint-worth-it | New |
+| 2026-12-26 | /blog/3-month-computer-courses-list | Rewritten (real course name list), new title + description |
+| 2026-12-26 | /blog/cool-skills-to-learn | Title + description (said 21, page has 13), intro fixed |
+| 2026-12-26 | /blog/undefined-behavior-c, what-is-expo-react-native, ict-skills-guide, best-ai-tools-for-productivity, compromise-vs-collaboration | Title + description |
+| 2026-12-26 | /blog/udemy-vs-coursera-which-is-better, is-udemy-worth-it, codecademy-vs-freecodecamp, apps-like-imprint | One internal link added |
