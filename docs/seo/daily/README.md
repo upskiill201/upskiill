@@ -122,3 +122,9 @@ The goal is to go from about 30 to 80 Search Console clicks a day on `sc-domain:
 | 2026-12-24 | /blog/how-to-learn-a-new-skill-as-an-adult | Strengthened (apps section), new title + description |
 | 2026-12-24 | /blog/best-learning-apps-2027 | Title + description |
 | 2026-12-24 | /blog/brilliant-vs-duolingo | One internal link added |
+| 2026-12-27 | /blog/coursera-vs-edx | New |
+| 2026-12-27 | /blog/skillshare-vs-udemy | New |
+| 2026-12-27 | /blog/is-google-ai-essentials-worth-it | New |
+| 2026-12-27 | /blog/c-arrays-guide, how-long-does-it-take-to-learn-a-new-skill, best-skills-to-learn-in-2027, best-learning-app-for-students-on-a-budget | Title + description |
+| 2026-12-27 | /alternatives/brilliant-alternatives | Title + description (altMeta) |
+| 2026-12-27 | /blog/is-coursera-plus-worth-it, sites-like-coursera, is-skillshare-worth-it-2026, cheap-alternative-to-skillshare, best-ai-course-for-beginners | One internal link added |

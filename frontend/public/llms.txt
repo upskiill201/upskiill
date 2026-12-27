@@ -211,7 +211,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 
 ### C for Beginners ([course](https://www.teyro.app/courses/c-for-beginners))
 
-- [Arrays in C: Declare, Initialize and Loop Through Them](https://www.teyro.app/blog/c-arrays-guide)
+- [Array in C: How to Declare, Initialize and Loop, With Examples](https://www.teyro.app/blog/c-arrays-guide)
 - [Bitwise Operators in C: AND, OR, XOR, NOT and Shifts](https://www.teyro.app/blog/bitwise-operators-c)
 - [C Programming Course Online: Free Options, Certificates and Duration](https://www.teyro.app/blog/c-programming-course-free-online)
 - [Data Types in C: int, float, char, double and Sizes](https://www.teyro.app/blog/c-data-types)
@@ -444,7 +444,7 @@ Plain-language guides grouped by the Teyro course they support. Each guide has a
 - [AI Bias Explained: Where It Comes From and Why It Matters at Work](https://www.teyro.app/blog/ai-bias-explained)
 - [AI Note Taker at Work: Setup, Etiquette and What to Check](https://www.teyro.app/blog/ai-note-taker-at-work)
 - [Best Learning Apps for 2027: For Adults Learning New Skills](https://www.teyro.app/blog/best-learning-apps-2027)
-- [Best Skills to Learn in 2027: 12 Worth Your Time (and Where to Start)](https://www.teyro.app/blog/best-skills-to-learn-in-2027)
+- [Top Skills for 2027: 12 Best Skills to Learn and Where to Start](https://www.teyro.app/blog/best-skills-to-learn-in-2027)
 - [ChatGPT at Work: What to Use It For and What to Keep Out](https://www.teyro.app/blog/chatgpt-at-work)
 - [Data Privacy and AI at Work: What You Should Never Paste Into AI](https://www.teyro.app/blog/data-privacy-and-ai-at-work)
 - [Goals for 2027: How to Set Learning Goals You Will Actually Keep](https://www.teyro.app/blog/goals-for-2027)
