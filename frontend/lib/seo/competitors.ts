@@ -307,6 +307,11 @@ export const COMPETITORS: Competitor[] = [
       { id: 'freecodecamp', name: 'freeCodeCamp', bestFor: 'Free programming projects', why: 'Project-based curriculum and certifications at no cost.' },
       { id: 'datacamp', name: 'DataCamp', bestFor: 'Data science and AI', why: 'Hands-on Python, SQL and machine learning exercises.' },
     ],
+    altMeta: {
+      title: 'Brilliant Alternatives in {year}: Free Picks for Maths, Coding and AI',
+      description:
+        'What is better than Brilliant? Khan Academy and freeCodeCamp (free), Teyro (free to start, short coding and AI lessons) and DataCamp for data.',
+    },
     visual: 'method',
     faq: [
       {
